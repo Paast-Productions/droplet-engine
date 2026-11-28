@@ -6,6 +6,8 @@
 #include <vector>
 #include <array>
 #include <string>
+#include <unordered_map>
+#include <unordered_set>
 #include <Math/Bounds/AABB.hpp>
 #include <Math/Bounds/Frustum.hpp>
 #include <SceneSystem/Node.hpp>
@@ -135,10 +137,9 @@ namespace Droplet::Scene
 
 		/// @brief Helper function for removing elements from the octree
 		/// @param p_node The Node to be removed
+		/// @param p_placementBounds The fat bounds the Node was inserted with, used to skip non-intersecting children. nullptr searches the whole subtree.
 		/// @param p_treeNode The TreeNode where to check for the Node element
-		void RemoveFromTreeNode(const std::weak_ptr<Node> &p_node, const std::unique_ptr<TreeNode> &p_treeNode);
-		/// @copydoc RemoveFromTreeNode()
-		void RemoveFromTreeNode(const Node *p_node, const std::unique_ptr<TreeNode> &p_treeNode);
+		void RemoveFromTreeNode(const Node *p_node, const Math::AABB *p_placementBounds, const std::unique_ptr<TreeNode> &p_treeNode);
 
 		/// @brief Subdivides octants into eights
 		/// @param p_parentOctant The octant to be subdivided
@@ -257,7 +258,14 @@ namespace Droplet::Scene
 
 		std::unique_ptr<TreeNode> m_root;
 		
-		std::vector<std::weak_ptr<Node>> m_containedNodes;
+		struct ContainedNode
+		{
+			std::weak_ptr<Node> node;
+			const Node *raw = nullptr; // Kept so the set entry can be erased after the Node expires
+		};
+
+		std::vector<ContainedNode> m_containedNodes;
+		std::unordered_set<const Node *> m_containedSet; // Mirrors m_containedNodes for O(1) containment checks
 		std::unordered_map<Node *, FatBounds> m_placements; // Contains fat bounds
 	};
 }

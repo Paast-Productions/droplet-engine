@@ -205,6 +205,11 @@ namespace Droplet::Scene
 		/// @return A vector containing this Node's children.
 		[[nodiscard]] const std::vector<std::shared_ptr<Node>> GetChildren(bool p_recursive = false) const; // TODO: (SCENE) Make weak pointer
 
+		/// @brief Gets the direct child Nodes by reference, without copying.
+		///
+		/// @return A const reference to this Node's direct children.
+		[[nodiscard]] const std::vector<std::shared_ptr<Node>> &GetDirectChildren() const noexcept { return m_children; }
+
 		/// @brief Gets the Scene that owns this Node.
 		///
 		/// @return A shared pointer to the Scene, or nullptr if the Node
@@ -363,8 +368,17 @@ namespace Droplet::Scene
 		template<typename T>
 		[[nodiscard]] std::shared_ptr<T> GetComponent()
 		{
-			const auto components = GetComponents<T>();
-			return components.empty() ? nullptr : components.front();
+			static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component.");
+
+			for (const auto &component : m_components)
+			{
+				if (auto result = std::dynamic_pointer_cast<T>(component))
+				{
+					return result;
+				}
+			}
+
+			return nullptr;
 		}
 
 		template<typename T>
@@ -396,6 +410,8 @@ namespace Droplet::Scene
 					}
 				}
 			}
+
+			return nullptr;
 		}
 
 		/// @brief Gets the HealthComponent attached to this Node.

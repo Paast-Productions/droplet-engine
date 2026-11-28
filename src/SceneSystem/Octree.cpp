@@ -67,7 +67,8 @@ void Octree::Update()
 			}
 		}
 
-		RemoveFromTreeNode(node, m_root);
+		const auto placement = m_placements.find(nodePtr.get());
+		RemoveFromTreeNode(nodePtr.get(), placement != m_placements.end() ? &placement->second.fatBounds : nullptr, m_root);
 		
 		glm::vec3 corners[8];
 		nodeBounds.GetCorners(corners);
@@ -89,12 +90,12 @@ void Octree::AddNode(const std::weak_ptr<Node> &p_node)
 		return;
 	}
 
-	if (std::find_if(m_containedNodes.begin(), m_containedNodes.end(), [&p_node](const std::weak_ptr<Node> &n) { return n.lock() == p_node.lock(); }) != m_containedNodes.end())
+	auto nodePtr = p_node.lock();
+	if (m_containedSet.contains(nodePtr.get()))
 	{
 		return; // Node is already in the octree
 	}
-		
-	auto nodePtr = p_node.lock();
+
 	Math::OBB nodeBounds = nodePtr->GetBounds()->GetTransformedOBB(nodePtr->GetTransform().GetMatrix(Transform::Space::World));
 
 	glm::vec3 corners[8];
@@ -103,7 +104,8 @@ void Octree::AddNode(const std::weak_ptr<Node> &p_node)
 
 	fatBounds.extents += m_fatAabbMargin; // Add a margin to the fat AABB to reduce reinsertion frequency
 	
-	m_containedNodes.push_back(p_node);
+	m_containedNodes.push_back({ p_node, nodePtr.get() });
+	m_containedSet.insert(nodePtr.get());
 	m_placements[nodePtr.get()].fatBounds = fatBounds;
 	AddToTreeNode(p_node, m_root, fatBounds);
 }
@@ -116,11 +118,17 @@ void Octree::RemoveNode(const Node *p_node)
 {
 	ZoneScoped;
 
-	RemoveFromTreeNode(p_node, m_root);
+	if (p_node == nullptr || !m_containedSet.contains(p_node))
+	{
+		return;
+	}
+
+	const auto placement = m_placements.find(const_cast<Node *>(p_node));
+	RemoveFromTreeNode(p_node, placement != m_placements.end() ? &placement->second.fatBounds : nullptr, m_root);
 
 	// Remove the node from the contained nodes list
-	m_containedNodes.erase(std::remove_if(m_containedNodes.begin(), m_containedNodes.end(),
-		[&p_node](const std::weak_ptr<Node> &n) { return n.lock().get() == p_node; }), m_containedNodes.end());
+	m_containedSet.erase(p_node);
+	std::erase_if(m_containedNodes, [p_node](const ContainedNode &n) { return n.raw == p_node; });
 }
 
 void Octree::GetNodesFromCulling(const Frustum &p_frustum, std::vector<std::weak_ptr<Node>> &p_outNodes, CollisionLayer p_layerMask)
@@ -591,22 +599,30 @@ void Octree::CollectDirtyNodes(std::vector<std::weak_ptr<Node>> &p_dirtyNodes)
 	p_dirtyNodes.clear();
 	p_dirtyNodes.reserve(m_containedNodes.size());
 
-	for (int i = 0; i < m_containedNodes.size(); i++)
-	{
-		std::weak_ptr<Node> &node = m_containedNodes[i];
-		if (node.expired())
+	std::erase_if(m_containedNodes, [this](const ContainedNode &n)
 		{
-			m_containedNodes.erase(m_containedNodes.begin() + i);
-			i--;
+			if (!n.node.expired())
+			{
+				return false;
+			}
+
+			m_containedSet.erase(n.raw);
+			return true;
+		});
+
+	for (const ContainedNode &entry : m_containedNodes)
+	{
+		auto nodePtr = entry.node.lock();
+		if (nodePtr == nullptr)
+		{
 			continue;
 		}
 
-		auto nodePtr = node.lock();
 		Transform &t = nodePtr->GetTransform();
 
-		if (nodePtr != nullptr && (t.HasBeenChanged() || t.HasPhysicsChanged()))
+		if (t.HasBeenChanged() || t.HasPhysicsChanged())
 		{
-			p_dirtyNodes.push_back(node);
+			p_dirtyNodes.push_back(entry.node);
 			t.ResetPhysicsDirty();
 			continue;
 		}
@@ -615,7 +631,7 @@ void Octree::CollectDirtyNodes(std::vector<std::weak_ptr<Node>> &p_dirtyNodes)
 
 		if (meshComp != nullptr && !m_placements[nodePtr.get()].hasUpdated && meshComp->GetMeshResource().IsReady())
 		{
-			p_dirtyNodes.push_back(node);
+			p_dirtyNodes.push_back(entry.node);
 			m_placements[nodePtr.get()].hasUpdated = true;
 			m_placements[nodePtr.get()].meshGuid = meshComp->GetMeshResource().GetGUID();
 			continue;
@@ -625,9 +641,18 @@ void Octree::CollectDirtyNodes(std::vector<std::weak_ptr<Node>> &p_dirtyNodes)
 
 void Octree::FindUniqueNodes(const std::vector<std::weak_ptr<Node>> &p_inNodes, std::vector<std::weak_ptr<Node>> &p_outNodes)
 {
-	// std::ranges::sort(p_inNodes.begin(), p_inNodes.end());
-	// p_inNodes.erase(std::ranges::unique(p_inNodes).begin(), p_inNodes.end());
-	// This for loop does the same thing as the commented code above, except this works for weak_ptr.
+	// Hash set of Nodes already present in the output, so each input is checked in O(1) while keeping first-occurrence order.
+	std::unordered_set<const Node *> seen;
+	seen.reserve(p_inNodes.size() + p_outNodes.size());
+
+	for (const std::weak_ptr<Node> &existing : p_outNodes)
+	{
+		if (auto existingPtr = existing.lock())
+		{
+			seen.insert(existingPtr.get());
+		}
+	}
+
 	for (const std::weak_ptr<Node> &node : p_inNodes)
 	{
 		auto nodePtr = node.lock();
@@ -635,15 +660,8 @@ void Octree::FindUniqueNodes(const std::vector<std::weak_ptr<Node>> &p_inNodes, 
 		{
 			continue;
 		}
-			
-		bool exists = std::ranges::any_of(
-			p_outNodes,
-			[&nodePtr](const std::weak_ptr<Node> &existing)
-			{
-				return existing.lock() == nodePtr;
-			});
-			
-		if (!exists)
+
+		if (seen.insert(nodePtr.get()).second)
 		{
 			p_outNodes.push_back(node);
 		}
@@ -748,40 +766,7 @@ void Octree::AddToTreeNode(const std::weak_ptr<Node> &p_node, const std::unique_
 	}
 }
 
-void Octree::RemoveFromTreeNode(const std::weak_ptr<Node> &p_node, const std::unique_ptr<TreeNode> &p_treeNode)
-{
-	ZoneScoped;
-
-	auto nodePtr = p_node.lock();
-	if (nodePtr == nullptr || p_treeNode == nullptr)
-	{
-		return;
-	}
-
-	// Remove target Node from local storage if present
-	auto it = std::ranges::remove_if(
-		p_treeNode->nodes,
-		[&p_node](const std::weak_ptr<Node> &node)
-		{
-			return node.lock() == p_node.lock();
-		}).begin();
-	p_treeNode->nodes.erase(it, p_treeNode->nodes.end());
-
-	// Recurse down if subdivided
-	if (p_treeNode->isSubdivided)
-	{
-		for (std::unique_ptr<TreeNode> &child : p_treeNode->children)
-		{
-			if (child != nullptr)
-			{
-				RemoveFromTreeNode(p_node, child);
-			}
-		}
-
-		TryMerge(p_treeNode);
-	}
-}
-void Octree::RemoveFromTreeNode(const Node *p_node, const std::unique_ptr<TreeNode> &p_treeNode)
+void Octree::RemoveFromTreeNode(const Node *p_node, const Math::AABB *p_placementBounds, const std::unique_ptr<TreeNode> &p_treeNode)
 {
 	ZoneScoped;
 
@@ -791,23 +776,25 @@ void Octree::RemoveFromTreeNode(const Node *p_node, const std::unique_ptr<TreeNo
 	}
 
 	// Remove target Node from local storage if present
-	auto it = std::ranges::remove_if(
-		p_treeNode->nodes,
-		[&p_node](const std::weak_ptr<Node> &node)
-		{
-			return node.lock().get() == p_node;
-		}).begin();
-	p_treeNode->nodes.erase(it, p_treeNode->nodes.end());
+	std::erase_if(p_treeNode->nodes, [p_node](const std::weak_ptr<Node> &node) { return node.lock().get() == p_node; });
 
-	// Recurse down if subdivided
+	// Recurse down if subdivided. Insertion only routes a Node into children that intersect its placement bounds,
+	// so children that do not intersect them cannot contain it.
 	if (p_treeNode->isSubdivided)
 	{
 		for (std::unique_ptr<TreeNode> &child : p_treeNode->children)
 		{
-			if (child != nullptr)
+			if (child == nullptr)
 			{
-				RemoveFromTreeNode(p_node, child);
+				continue;
 			}
+
+			if (p_placementBounds != nullptr && Intersects(*p_placementBounds, child->octant) == IntersectType::None)
+			{
+				continue;
+			}
+
+			RemoveFromTreeNode(p_node, p_placementBounds, child);
 		}
 
 		TryMerge(p_treeNode);
