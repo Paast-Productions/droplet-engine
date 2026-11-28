@@ -22,6 +22,7 @@ void NodeInspectorWindow::InitImpl()
 {
 	// Initialization for the node inspector window
 	SetName("Node Inspector");
+	ToggleToolbar(true);
 }
 
 void NodeInspectorWindow::CloseImpl()
@@ -29,18 +30,70 @@ void NodeInspectorWindow::CloseImpl()
 	// Cleanup for the node inspector window
 }
 
+void NodeInspectorWindow::RenderToolbar()
+{
+	// Unlocking is always allowed, locking needs a node to lock onto
+	const bool canToggleLock = m_isLocked || !m_currentNode.expired();
+
+	if (!canToggleLock)
+	{
+		ImGui::BeginDisabled();
+	}
+
+	if (m_isLocked)
+	{
+		ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+	}
+
+	if (ImGui::Button(m_isLocked ? ICON_LC_LOCK : ICON_LC_LOCK_OPEN))
+	{
+		m_isLocked = !m_isLocked;
+	}
+
+	if (m_isLocked)
+	{
+		ImGui::PopStyleColor();
+	}
+
+	if (ImGui::IsItemHovered())
+	{
+		ImGui::SetTooltip(m_isLocked ? "Unlock inspector" : "Lock inspector to the current node");
+	}
+
+	if (!canToggleLock)
+	{
+		ImGui::EndDisabled();
+	}
+}
+
 void NodeInspectorWindow::RenderImpl()
 {
 	const auto &selectedNodes = m_editorContext->GetInteractionState().GetSelectedNodes();
 
+	// A locked inspector keeps its node until that node is destroyed
+	if (m_isLocked && m_currentNode.expired())
+	{
+		m_isLocked = false;
+	}
+
+	if (!m_isLocked)
+	{
+		if (selectedNodes.empty())
+		{
+			m_currentNode.reset();
+		}
+		else
+		{
+			m_currentNode = selectedNodes.back().lock();
+		}
+	}
+
 	// No selected node
-	if (selectedNodes.empty())
+	if (m_currentNode.expired())
 	{
 		ImGui::Text("Select a node");
 		return;
 	}
-
-	m_currentNode = selectedNodes.back().lock();
 
 	// Push ID
 	uintptr_t nodeNumber = (uintptr_t)(m_currentNode.lock().get());
@@ -345,11 +398,6 @@ void NodeInspectorWindow::RenderImpl()
 	}
 
 	ImGui::PopID();
-}
-
-void NodeInspectorWindow::RenderToolbar()
-{
-	// Toolbar will render here
 }
 
 bool NodeInspectorWindow::DragFloat3Snapped(const char *p_label, glm::vec3 &p_value, float p_speed, float p_snapIncrement, bool p_relative, int *p_changedAxis)

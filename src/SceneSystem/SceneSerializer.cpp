@@ -107,6 +107,11 @@ std::shared_ptr<Node> Droplet::Scene::SceneSerializer::DeserializeLonsesomeNode(
         uint16_t collisionLayerMaskValue = p_json["collisionLayerMask"];
         node->SetCollisionLayerMask(static_cast<CollisionLayer>(collisionLayerMaskValue));
     }
+
+    if (p_json.contains("active"))
+    {
+        node->SetActiveSelf(p_json["active"]);
+    }
     
     DeserializeTransform(p_json["transform"], node->GetTransform());
     if (p_overridePosition.has_value())
