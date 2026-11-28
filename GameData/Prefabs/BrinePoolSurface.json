@@ -9,8 +9,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 9231716951358039710,
-                        "fsName": "BrineFS",
+                        "fs": 8831448997838766551,
+                        "fsName": "BrineLayer1.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "BrinePoolLayer1",
@@ -59,8 +59,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 9231716951358039710,
-                        "fsName": "BrineFS",
+                        "fs": 7015514721383411364,
+                        "fsName": "BrineLayer2.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "BrinePoolLayer2",
@@ -109,8 +109,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 9231716951358039710,
-                        "fsName": "BrineFS",
+                        "fs": 4183954732194342676,
+                        "fsName": "BrineLayer3.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "BrinePoolLayer3",
