@@ -1,0 +1,386 @@
+{
+    "name": "Dive3",
+    "roots": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 4700928726894490275,
+                        "fsName": "Screen.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "SeaFloor",
+                        "meshGUID": 10217964150388832841,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "DeepSeaFloor",
+                        "textureGUID": 12438710227993555912,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "h": 0.0,
+                        "halfExtentsX": 0.0,
+                        "halfExtentsY": 0.0,
+                        "halfExtentsZ": 0.0,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 10217964150388832841,
+                        "motionType": 0,
+                        "offsetX": 0.0,
+                        "offsetY": 0.0,
+                        "offsetZ": 0.0,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 4
+                    },
+                    "id": 2,
+                    "type": "PhysicsComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 474,
+            "name": "SeaFloor",
+            "transform": {
+                "position": [
+                    -4.817797660827637,
+                    13.495599746704102,
+                    24.318086624145508
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 4700928726894490275,
+                        "fsName": "Screen.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Ship",
+                        "meshGUID": 14144947830466232061,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "White",
+                        "textureGUID": 13855953862202670664,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 475,
+            "name": "Mesh Node",
+            "transform": {
+                "position": [
+                    -67.716064453125,
+                    -30.64722442626953,
+                    83.28732299804688
+                ],
+                "rotation": [
+                    0.9930163621902466,
+                    0.11797670274972916,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    0.9999999403953552,
+                    0.9999999403953552
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 33,
+            "drawLayer": 1,
+            "id": 476,
+            "name": "Drone",
+            "prefab": "GameData\\Prefabs\\Drone.json",
+            "transform": {
+                "position": [
+                    157.66099548339844,
+                    14.231413841247559,
+                    183.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0000039339065552,
+                    1.0000039339065552
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 485,
+            "name": "BrinePoolSurface",
+            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "transform": {
+                "position": [
+                    -70.67803955078125,
+                    -28.652355194091797,
+                    105.96676635742188
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    61.66145706176758,
+                    0.47999998927116394,
+                    62.26272201538086
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 489,
+            "name": "BrinePoolSurface",
+            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "transform": {
+                "position": [
+                    45.373130798339844,
+                    -21.996747970581055,
+                    -65.0667724609375
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    73.4417724609375,
+                    0.47999998927116394,
+                    77.1112060546875
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 493,
+            "name": "BrinePoolSurface",
+            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "transform": {
+                "position": [
+                    -192.7896728515625,
+                    -68.3797836303711,
+                    -182.6096954345703
+                ],
+                "rotation": [
+                    0.9252286553382874,
+                    0.0,
+                    -0.37940993905067444,
+                    0.0
+                ],
+                "scale": [
+                    278.5660095214844,
+                    1.0,
+                    107.44497680664063
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 497,
+            "name": "Pod Exterior",
+            "prefab": "GameData\\Prefabs\\Pod Exterior.json",
+            "transform": {
+                "position": [
+                    157.66062927246094,
+                    9.51986026763916,
+                    183.7030029296875
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 9231716951358039710,
+                        "fsName": "BrineFS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "BrinePoolLayer3",
+                        "meshGUID": 9785540404026015327,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "White",
+                        "textureGUID": 13855953862202670664,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 498,
+            "name": "Layer 3",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.5,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 499,
+            "name": "BrinePoolSurface",
+            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "transform": {
+                "position": [
+                    204.49093627929688,
+                    1.9114294052124023,
+                    -28.601747512817383
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    52.08842468261719,
+                    0.47999998927116394,
+                    134.1536865234375
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 503,
+            "name": "BrinePoolSurface",
+            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "transform": {
+                "position": [
+                    171.5897216796875,
+                    1.9114294052124023,
+                    126.79700469970703
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    27.2737979888916,
+                    1.0,
+                    29.982898712158203
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 507,
+            "name": "BrinePoolSurface",
+            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "transform": {
+                "position": [
+                    65.3298110961914,
+                    1.9114339351654053,
+                    213.33229064941406
+                ],
+                "rotation": [
+                    0.9601849317550659,
+                    0.0,
+                    0.2793651223182678,
+                    0.0
+                ],
+                "scale": [
+                    80.06977081298828,
+                    1.0,
+                    46.74363327026367
+                ]
+            }
+        }
+    ],
+    "version": 1
+}
