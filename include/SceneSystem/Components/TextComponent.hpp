@@ -70,6 +70,7 @@ namespace Droplet::Scene
 		
 		glm::vec4 m_textColor = {1, 1, 1, 1};
 		float m_emSize = 0.5f;
+		float m_characterSpacingModifier = 1.0f;
 		std::string m_text = "Text";
 		
 		std::shared_ptr<const std::vector<Common::GlyphInstance>> m_glyphInstances;

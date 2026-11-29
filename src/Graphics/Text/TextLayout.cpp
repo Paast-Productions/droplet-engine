@@ -1,7 +1,7 @@
 #include "Text/TextLayout.hpp"
 
 Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayout(const FontResource &p_font,
-	const std::string_view &p_text, float p_emSize)
+	const std::string_view &p_text, float p_emSize, float p_characterSpacingModifier)
 {
 	ZoneScopedN("Text / Layout")
 	
@@ -84,7 +84,7 @@ Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayo
 		}
 		
 		if (glyph)
-			advance = static_cast<float>(glyph->advanceWidth) * fontScale;
+			advance = (static_cast<float>(glyph->advanceWidth) * fontScale) * p_characterSpacingModifier;
 		
 		pen.x += advance;
 		

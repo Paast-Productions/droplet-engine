@@ -157,6 +157,22 @@ void Droplet::Scene::TextComponent::RenderUIImpl()
 		ColorEdit4("##textColor", glm::value_ptr(m_textColor), ImGuiColorEditFlags_Float);
 		PopID();
 		
+		PushID("Character spacing");
+		TableNextRow();
+		TableNextColumn();
+		AlignTextToFramePadding();
+		TextUnformatted("Character spacing");
+		TableNextColumn();
+		if (InputFloat("##charSpace", &m_characterSpacingModifier, 0.05f, 0.5f, "%.2f"))
+		{
+			if (m_characterSpacingModifier < 0.1f)
+				m_characterSpacingModifier = 0.1f;
+			
+			m_textIsDirty = true;
+		}
+		SameLine();
+		PopID();
+		
 		Separator();
 		
 		PushID("Text");
@@ -287,7 +303,7 @@ void Droplet::Scene::TextComponent::RebuildText()
 	if (!font)
 		return;
 	
-	auto layout = Graphics::Text::BuildTextLayout(*font, m_text, m_emSize);
+	auto layout = Graphics::Text::BuildTextLayout(*font, m_text, m_emSize, m_characterSpacingModifier);
 	
 	bool hasGlyphs = !layout.instances.empty();
 	UpdateBounds(hasGlyphs, layout.minBounds, layout.maxBounds);
