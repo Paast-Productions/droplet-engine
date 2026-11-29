@@ -12,6 +12,7 @@ Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayo
 	float fontScale = p_emSize / static_cast<float>(fontHeader.unitsPerEm);
 	const float lineHeight = (static_cast<float>(fontHeader.ascent - fontHeader.descent + fontHeader.lineGap) * fontScale) * p_lineHeightModifier;
 	
+	const float unitsPerEm = static_cast<float>(fontHeader.unitsPerEm);
 	TextLayoutResult result{};
 	glm::vec2 pen{0.0f};
 	result.instances.reserve((p_text.size()));
@@ -26,70 +27,72 @@ Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayo
 		
 		const FontResource::SlugGlyph* glyph = p_font.GetGlyph(codePoint);
 		
-		float advance = 0.0f;
+		float advanceWidth = 0.0f;
+		float width = 0.0f;
+		float height = 0.0f;
+		
+		float xMin = 0.0f;
+		float yMin = 0.0f;
+		
 		bool shouldRender = false;
 		Common::GlyphInstance instance{};
 		
 		if (!glyph)
 		{
-			advance = p_emSize * 0.6f;
-			const float width = p_emSize * 0.5f;
-			const float height = p_emSize * 0.7f;
+			advanceWidth = unitsPerEm * 0.6f;
 			
-			instance = {
-				.scaleBias = {
-					width,
-					height,
-					pen.x + advance * 0.5f,
-					pen.y + height * 0.5f,
-				},
-				.glyphBandScale = glm::vec4(0.0f),
-				.bandMaxTexCoords = glm::uvec4(0)
-			};
+			width = unitsPerEm * 0.5f;
+			height = unitsPerEm * 0.7f;
+			
+			xMin = (advanceWidth - width) * 0.5f;
+			yMin = 0.0f;
+			
 			shouldRender = true; // We want to render a "missing char" glyph
 		}
-		else if (glyph->bandCount > 0 && glyph->bandDimX && glyph->bandDimY)
+		else
 		{
-			const float width = static_cast<float>(glyph->width);
-			const float height = static_cast<float>(glyph->height);
+			advanceWidth = static_cast<float>(glyph->advanceWidth);
 			
-			const float quadWidth = width * fontScale;
-			const float quadHeight = height * fontScale;
+			if (glyph->bandCount > 0 && glyph->bandDimX > 0 && glyph->bandDimY > 0)
+			{
+				width = static_cast<float>(glyph->width);
+				height = static_cast<float>(glyph->height);
 			
-			const float glyphX = pen.x + static_cast<float>(glyph->xMin) * fontScale;
-			const float glyphY = pen.y + static_cast<float>(glyph->yMin) * fontScale;
+				xMin = static_cast<float>(glyph->xMin);
+				yMin = static_cast<float>(glyph->yMin);
 			
-			instance = {
-				.scaleBias = {
-					quadWidth,
-					quadHeight,
-					glyphX + quadWidth * 0.5f,
-					glyphY + quadHeight * 0.5f
-				},
-				.glyphBandScale = {
+				instance.glyphBandScale = {
 					width,
 					height,
 					width / static_cast<float>(glyph->bandDimX),
 					height / static_cast<float>(glyph->bandDimY)
-				},
-				.bandMaxTexCoords = {
+				};
+				instance.bandMaxTexCoords = {
 					glyph->bandCount - 1,
 					glyph->bandCount - 1,
 					glyph->bandsTexCoordX,
 					glyph->bandsTexCoordY
-				}
-			};
+				};
 			
-			shouldRender = true;
+				shouldRender = true;
+			}
 		}
-		
-		if (glyph)
-			advance = (static_cast<float>(glyph->advanceWidth) * fontScale) * p_characterSpacingModifier;
-		
-		pen.x += advance;
 		
 		if (shouldRender)
 		{
+			const float quadWidth = width * fontScale;
+			const float quadHeight = height * fontScale;
+			
+			const float glyphX = pen.x + xMin * fontScale;
+			const float glyphY = pen.y + yMin * fontScale;
+			
+			instance.scaleBias = {
+				quadWidth,
+				quadHeight,
+				glyphX + quadWidth * 0.5f,
+				glyphY + quadHeight * 0.5f
+			};
+			
 			const glm::vec2 halfSize = glm::vec2(instance.scaleBias) * 0.5f;
 			const glm::vec2 center = glm::vec2(instance.scaleBias.z, instance.scaleBias.w);
 			
@@ -98,6 +101,8 @@ Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayo
 			
 			result.instances.push_back(instance);
 		}
+		
+		pen.x += advanceWidth * fontScale * p_characterSpacingModifier;
 	}
 	
 	if (!result.instances.empty())
