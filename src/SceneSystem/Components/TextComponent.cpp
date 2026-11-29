@@ -173,6 +173,22 @@ void Droplet::Scene::TextComponent::RenderUIImpl()
 		SameLine();
 		PopID();
 		
+		PushID("Line height");
+		TableNextRow();
+		TableNextColumn();
+		AlignTextToFramePadding();
+		TextUnformatted("Line height");
+		TableNextColumn();
+		if (InputFloat("##lineHeight", &m_lineHeightModifier, 0.05f, 0.5f, "%.2f"))
+		{
+			if (m_lineHeightModifier < 0.1f)
+				m_lineHeightModifier = 0.1f;
+			
+			m_textIsDirty = true;
+		}
+		SameLine();
+		PopID();
+		
 		Separator();
 		
 		PushID("Text");
@@ -303,7 +319,7 @@ void Droplet::Scene::TextComponent::RebuildText()
 	if (!font)
 		return;
 	
-	auto layout = Graphics::Text::BuildTextLayout(*font, m_text, m_emSize, m_characterSpacingModifier);
+	auto layout = Graphics::Text::BuildTextLayout(*font, m_text, m_emSize, m_characterSpacingModifier, m_lineHeightModifier);
 	
 	bool hasGlyphs = !layout.instances.empty();
 	UpdateBounds(hasGlyphs, layout.minBounds, layout.maxBounds);

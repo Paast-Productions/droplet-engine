@@ -20,7 +20,8 @@ namespace Droplet::Graphics::Text
 		const FontResource& p_font,
 		const std::string_view &p_text,
 		float p_emSize,
-		float p_characterSpacingModifier
+		float p_characterSpacingModifier,
+		float p_lineHeightModifier
 	);
 	
 	[[nodiscard]] std::vector<std::uint32_t> DecodeUTF8(const std::string_view &p_text);

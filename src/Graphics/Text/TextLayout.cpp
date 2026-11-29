@@ -1,7 +1,7 @@
 #include "Text/TextLayout.hpp"
 
 Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayout(const FontResource &p_font,
-	const std::string_view &p_text, float p_emSize, float p_characterSpacingModifier)
+	const std::string_view &p_text, float p_emSize, float p_characterSpacingModifier, float p_lineHeightModifier)
 {
 	ZoneScopedN("Text / Layout")
 	
@@ -10,7 +10,7 @@ Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayo
 	
 	const FontResource::SlugFontHeader& fontHeader = p_font.GetFontHeader();
 	float fontScale = p_emSize / static_cast<float>(fontHeader.unitsPerEm);
-	const float lineHeight = static_cast<float>(fontHeader.ascent - fontHeader.descent + fontHeader.lineGap) * fontScale;
+	const float lineHeight = (static_cast<float>(fontHeader.ascent - fontHeader.descent + fontHeader.lineGap) * fontScale) * p_lineHeightModifier;
 	
 	TextLayoutResult result{};
 	glm::vec2 pen{0.0f};
