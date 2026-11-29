@@ -36,6 +36,12 @@ void Droplet::Scene::TextComponent::SetFontGUID(GUID p_guid)
 	m_textIsDirty = true;
 }
 
+void Droplet::Scene::TextComponent::SetText(const std::string &p_text)
+{
+	m_text = p_text;
+	m_textIsDirty = true;
+}
+
 void Droplet::Scene::TextComponent::StartImpl()
 {
 	SetRenderable();

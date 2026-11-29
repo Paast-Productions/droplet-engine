@@ -26,6 +26,7 @@
 #include <Behaviour.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
+#include <TextComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 
@@ -180,6 +181,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node, const std::string &p_name)
 		{
 			return node.GetAudioPlayer(p_name).lock();
+		},
+		"GetTextComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::TextComponent>();
 		}
 	);
 
@@ -199,7 +205,8 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetHealthComponent", "HealthComponent", {}},
 		{"GetPlayerComponent", "PlayerComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
-		{"GetAudioBehaviour", "AudioBehaviour", {}}
+		{"GetAudioBehaviour", "AudioBehaviour", {}},
+		{"GetTextComponent", "TextComponent", {}}
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);

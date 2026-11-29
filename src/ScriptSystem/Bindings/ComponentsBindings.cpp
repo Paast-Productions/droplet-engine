@@ -6,6 +6,7 @@
 #include <SceneSystem/Components/DamageComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
+#include <SceneSystem/Components/TextComponent.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
@@ -28,6 +29,7 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	RegisterPlayerBehaviour(p_luaState);
 	RegisterDamageComponent(p_luaState);
     RegisterPhysicsComponent(p_luaState);
+    RegisterTextComponent(p_luaState);
     
     RegisterAudioBehaviour(p_luaState);
     RegisterAudioEmitterComponent(p_luaState);
@@ -713,6 +715,27 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
     };
 
     LuaBindings::PushLuaClassDefinition(registryDef);
+}
+
+void Bindings::RegisterTextComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::TextComponent>(
+        "TextComponent",
+        "SetText", &Scene::TextComponent::SetText,
+        "SetFontGUID", &Scene::TextComponent::SetFontGUID
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "TextComponent";
+
+    classDef.functions = {
+            {"GetTypeName", "string", {}},
+
+            {"SetText", "void", {{"text", "string"}}},
+            {"SetFontGUID", "void", {{"guid", "GUID"}}},
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
 }
 
 void Bindings::RegisterAudioBehaviour(sol::state_view p_luaState)
