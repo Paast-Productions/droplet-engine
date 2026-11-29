@@ -722,7 +722,10 @@ void Bindings::RegisterTextComponent(sol::state_view p_luaState)
     p_luaState.new_usertype<Scene::TextComponent>(
         "TextComponent",
         "SetText", &Scene::TextComponent::SetText,
-        "SetFontGUID", &Scene::TextComponent::SetFontGUID
+        "SetFontGUID", &Scene::TextComponent::SetFontGUID,
+        "SetColorVec", &Scene::TextComponent::SetColorVec,
+        "SetColor", &Scene::TextComponent::SetColor,
+        "SetSize", &Scene::TextComponent::SetSize
     );
 
     LuaClassDefinition classDef;
@@ -733,6 +736,9 @@ void Bindings::RegisterTextComponent(sol::state_view p_luaState)
 
             {"SetText", "void", {{"text", "string"}}},
             {"SetFontGUID", "void", {{"guid", "GUID"}}},
+            {"SetColorVec", "void", {{"color", "Vec4"}}},
+            {"SetColor", "void", {{"r", "float"},{"g", "float"},{"b", "float"},{"a", "float"}}},
+            {"SetSize", "void", {{"emSize", "float"}}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
