@@ -3,9 +3,9 @@ local suctionSystem = require("SuctionSystem")
 local suctionParticles = require("SuctionParticles")
 local scene
 
-local interactionRange = 5.0
+local interactionRange = 8.0
 local interactionAngle = 30.0
-local suctionSpeed = 4.0
+local suctionSpeed = 8.0
 local suctionDistance = 0.3
 
 local activeTargets = {}
@@ -271,7 +271,7 @@ function OnStart()
 
      for _, child in ipairs(self:GetChildren()) do
         if child:GetName() == "Suction Particles" then
-            SuctionParticles.Initialize(child, interactionRange)
+            SuctionParticles.Initialize(self, child, interactionRange)
             break
         end
     end
@@ -286,6 +286,7 @@ function OnUpdate(dt)
         return
     else
         suctionParticles.StartSuction()
+        --suctionParticles.Update(dt, self)
         FindNewTargets()
         SuctionUpdateAll(dt)
     end

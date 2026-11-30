@@ -977,6 +977,19 @@ void Droplet::Script::Bindings::RegisterParticleEmitterComponent(sol::state_view
 		"Emit", &Scene::ParticleEmitterComponent::Emit,
 		"SetPlaying", &Scene::ParticleEmitterComponent::SetPlaying,
 		"IsPlaying", &Scene::ParticleEmitterComponent::IsPlaying,
-		"IsPaused", &Scene::ParticleEmitterComponent::IsPaused
-	);
+		"IsPaused", &Scene::ParticleEmitterComponent::IsPaused,
+        "GetDirectionMode", &Scene::ParticleEmitterComponent::GetDirectionMode,
+        "SetTargetPoint", &Scene::ParticleEmitterComponent::SetTargetPoint,
+        "SetLifetimeRange", [](ParticleEmitterComponent &emitter, float min, float max)
+        {
+            emitter.SetLifetimeRange(Scene::ParticleEmitterComponent::FloatRange{ min, max });
+        },
+        "SetTargetWorldMatrix",
+        [](ParticleEmitterComponent &emitter, const glm::mat4 &matrix)
+        {
+            emitter.SetTargetWorldMatrix(matrix);
+        }
+
+	); 
+
 }
