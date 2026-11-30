@@ -40,7 +40,8 @@ void NodeInspectorWindow::RenderToolbar()
 		ImGui::BeginDisabled();
 	}
 
-	if (m_isLocked)
+	bool wasLocked = m_isLocked;
+	if (wasLocked)
 	{
 		ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
 	}
@@ -50,7 +51,7 @@ void NodeInspectorWindow::RenderToolbar()
 		m_isLocked = !m_isLocked;
 	}
 
-	if (m_isLocked)
+	if (wasLocked)
 	{
 		ImGui::PopStyleColor();
 	}
