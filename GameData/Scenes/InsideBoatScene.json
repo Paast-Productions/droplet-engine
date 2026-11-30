@@ -6,7 +6,503 @@
     "roots": [
         {
             "active": true,
-            "children": [],
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Pipes",
+                                "meshGUID": 14314199266263371449,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "Pipes",
+                                "textureGUID": 13663974122301667307,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 2,
+                    "name": "Pipes",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Wall_Lamp",
+                                "meshGUID": 16838197134552661534,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "WallLamp",
+                                "textureGUID": 5818360496612006174,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 3,
+                    "name": "WallLamp",
+                    "transform": {
+                        "position": [
+                            1.302128682656445e-10,
+                            1.7015001773834229,
+                            -0.5745028853416443
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Wall_Lamp",
+                                "meshGUID": 16838197134552661534,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "WallLamp",
+                                "textureGUID": 5818360496612006174,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4,
+                    "name": "WallLamp",
+                    "transform": {
+                        "position": [
+                            -6.861343715414137e-10,
+                            1.7015001773834229,
+                            -0.2122974693775177
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            -4.371138828673793e-08,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Wall_Lamp",
+                                "meshGUID": 16838197134552661534,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "WallLamp",
+                                "textureGUID": 5818360496612006174,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 5,
+                    "name": "WallLamp",
+                    "transform": {
+                        "position": [
+                            -1.8262905143728858e-07,
+                            1.7020000219345093,
+                            4.718057632446289
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Cube.002",
+                                        "meshGUID": 9974923480756127311,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "LadderTexture",
+                                        "textureGUID": 18253026009604601898,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": null,
+                                    "id": 3,
+                                    "type": "InteractableComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "targetSceneName": "BoatScene"
+                                    },
+                                    "id": 5,
+                                    "type": "LadderComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": "ladder.lua"
+                                    },
+                                    "id": 4,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 7,
+                            "name": "Mesh Node",
+                            "transform": {
+                                "position": [
+                                    -0.3674602508544922,
+                                    -1.893765926361084,
+                                    -0.03041219711303711
+                                ],
+                                "rotation": [
+                                    0.9999703764915466,
+                                    0.007710580248385668,
+                                    -3.711029261665999e-09,
+                                    1.890672729487619e-09
+                                ],
+                                "scale": [
+                                    1.0000537633895874,
+                                    0.9999998211860657,
+                                    0.9999999403953552
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Cube.002",
+                                        "meshGUID": 9974923480756127311,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "LadderTexture",
+                                        "textureGUID": 18253026009604601898,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "friction": 0.20000000298023224,
+                                        "h": 0.0,
+                                        "halfExtentsX": 0.0,
+                                        "halfExtentsY": 0.0,
+                                        "halfExtentsZ": 0.0,
+                                        "layer": 0,
+                                        "mass": 1.0,
+                                        "meshGUID": 9974923480756127311,
+                                        "motionType": 0,
+                                        "offsetX": 0.0,
+                                        "offsetY": 0.0,
+                                        "offsetZ": 0.0,
+                                        "r": 0.0,
+                                        "restitution": 0.0,
+                                        "shapeType": 4
+                                    },
+                                    "id": 2,
+                                    "type": "PhysicsComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 8,
+                            "name": "Mesh Node",
+                            "transform": {
+                                "position": [
+                                    -0.3674507141113281,
+                                    0.1024775505065918,
+                                    -0.00011396408081054688
+                                ],
+                                "rotation": [
+                                    0.9999703764915466,
+                                    0.007710583508014679,
+                                    -3.711132734451894e-09,
+                                    1.8918748789786832e-09
+                                ],
+                                "scale": [
+                                    1.0,
+                                    0.9999998211860657,
+                                    0.9999999403953552
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "targetSceneName": "BoatScene"
+                                    },
+                                    "id": 1,
+                                    "type": "LadderComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": null,
+                                    "id": 2,
+                                    "type": "InteractableComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": "ladder.lua"
+                                    },
+                                    "id": 3,
+                                    "type": "ScriptComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "busName": "Master",
+                                        "looping": false,
+                                        "pitch": 1.0,
+                                        "soundGuid": 16874356715363899019,
+                                        "startTimeSeconds": 0.0,
+                                        "stereoPan": 0.0,
+                                        "volumeDb": -10.0
+                                    },
+                                    "id": 4,
+                                    "type": "AudioPlayerComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 9,
+                            "name": "InteractionNode",
+                            "transform": {
+                                "position": [
+                                    -0.00045871734619140625,
+                                    -0.407195508480072,
+                                    0.315532922744751
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    1.2999399394918697e-14,
+                                    -7.157575088179158e-10,
+                                    -1.2200269548963416e-14
+                                ],
+                                "scale": [
+                                    1.1588549613952637,
+                                    2.1863863468170166,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 15104664662864096133,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 10,
+                            "name": "Ladderhatch",
+                            "transform": {
+                                "position": [
+                                    -0.36667537689208984,
+                                    0.7021174430847168,
+                                    0.40023255348205566
+                                ],
+                                "rotation": [
+                                    -1.9106858886811786e-15,
+                                    -4.371028339278382e-08,
+                                    1.0,
+                                    -4.371248607526468e-08
+                                ],
+                                "scale": [
+                                    0.8134589195251465,
+                                    0.02668679505586624,
+                                    0.5100100636482239
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 6,
+                    "name": "Ladder",
+                    "transform": {
+                        "position": [
+                            1.2764477729797363,
+                            1.5560226440429688,
+                            4.574217796325684
+                        ],
+                        "rotation": [
+                            1.910685465164705e-15,
+                            -4.371138828673793e-08,
+                            1.0,
+                            -4.371138828673793e-08
+                        ],
+                        "scale": [
+                            1.119971752166748,
+                            1.1200000047683716,
+                            1.119971752166748
+                        ]
+                    }
+                }
+            ],
             "collisionLayerMask": 1,
             "components": [
                 {
@@ -56,7 +552,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1069,
+            "id": 1,
             "name": "BoatInside",
             "transform": {
                 "position": [
@@ -113,7 +609,7 @@
                                 }
                             ],
                             "drawLayer": 32,
-                            "id": 1072,
+                            "id": 13,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -138,7 +634,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1071,
+                    "id": 12,
                     "name": "Body",
                     "transform": {
                         "position": [
@@ -192,7 +688,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1074,
+                            "id": 15,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -266,7 +762,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1075,
+                            "id": 16,
                             "name": "Camera",
                             "transform": {
                                 "position": [
@@ -291,7 +787,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1073,
+                    "id": 14,
                     "name": "Head",
                     "transform": {
                         "position": [
@@ -377,7 +873,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1070,
+            "id": 11,
             "name": "BasePlayer",
             "transform": {
                 "position": [
@@ -395,152 +891,6 @@
                     1.0,
                     1.0,
                     1.0
-                ]
-            }
-        },
-        {
-            "active": false,
-            "children": [
-                {
-                    "active": false,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": false,
-                            "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Postit-CurveBottomAndOneTop",
-                                "meshGUID": 9885575008883634193,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "postit_inventory",
-                                "textureGUID": 18076552713249502673,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 1077,
-                    "name": "Postit",
-                    "transform": {
-                        "position": [
-                            2.8831186294555664,
-                            3.8713009357452393,
-                            2.8904080390930176
-                        ],
-                        "rotation": [
-                            0.7234962582588196,
-                            0.00903584249317646,
-                            0.6902152895927429,
-                            -0.008621319197118282
-                        ],
-                        "scale": [
-                            0.949958860874176,
-                            0.9499421715736389,
-                            0.9499813914299011
-                        ]
-                    }
-                },
-                {
-                    "active": false,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": false,
-                            "data": null,
-                            "id": 1,
-                            "type": "InteractableComponent"
-                        },
-                        {
-                            "active": false,
-                            "data": {
-                                "data": "",
-                                "filepath": "RepairBench.lua"
-                            },
-                            "id": 2,
-                            "type": "ScriptComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 1078,
-                    "name": "New Node",
-                    "transform": {
-                        "position": [
-                            -2.86102294921875e-06,
-                            2.0453040599823,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            7.951821327209473,
-                            7.951988220214844,
-                            7.951988220214844
-                        ]
-                    }
-                }
-            ],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": false,
-                    "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Table",
-                        "meshGUID": 6417566881658024141,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "WoodTexture",
-                        "textureGUID": 1466059150086384494,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1076,
-            "name": "repair bench",
-            "transform": {
-                "position": [
-                    -2.919306755065918,
-                    -0.7092272043228149,
-                    3.3567302227020264
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    0.20000000298023224,
-                    0.19999998807907104,
-                    0.19999998807907104
                 ]
             }
         },
@@ -586,7 +936,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1080,
+                    "id": 18,
                     "name": "wheel",
                     "transform": {
                         "position": [
@@ -637,7 +987,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1081,
+                    "id": 19,
                     "name": "enginePart1",
                     "transform": {
                         "position": [
@@ -688,7 +1038,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1082,
+                    "id": 20,
                     "name": "Postit",
                     "transform": {
                         "position": [
@@ -713,7 +1063,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1083,
+                    "id": 21,
                     "name": "BlackParticleSystem",
                     "prefab": "GameData\\Prefabs\\BlackParticleSystem.json",
                     "transform": {
@@ -739,7 +1089,7 @@
                     "active": false,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1091,
+                    "id": 29,
                     "name": "WhiteParticleSystem",
                     "prefab": "GameData\\Prefabs\\WhiteParticleSystem.json",
                     "transform": {
@@ -791,7 +1141,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1099,
+                    "id": 37,
                     "name": "EnginePart2",
                     "transform": {
                         "position": [
@@ -911,7 +1261,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1079,
+            "id": 17,
             "name": "engine",
             "transform": {
                 "position": [
@@ -929,297 +1279,6 @@
                     1.9990884065628052,
                     2.0,
                     1.9990884065628052
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Cube",
-                        "meshGUID": 15104664662864096133,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "White",
-                        "textureGUID": 13855953862202670664,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1100,
-            "name": "Ladderhatch",
-            "transform": {
-                "position": [
-                    1.687113642692566,
-                    2.3423941135406494,
-                    4.1259684562683105
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    0.9110510349273682,
-                    0.029889211058616638,
-                    0.5711968541145325
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Cube.002",
-                                "meshGUID": 9974923480756127311,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "LadderTexture",
-                                "textureGUID": 18253026009604601898,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": null,
-                            "id": 3,
-                            "type": "InteractableComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "targetSceneName": "BoatScene"
-                            },
-                            "id": 5,
-                            "type": "LadderComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "ladder.lua"
-                            },
-                            "id": 4,
-                            "type": "ScriptComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 1102,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            -0.3674602508544922,
-                            -1.893765926361084,
-                            -0.03041219711303711
-                        ],
-                        "rotation": [
-                            0.9999703764915466,
-                            0.007710580248385668,
-                            -3.711029261665999e-09,
-                            1.890672729487619e-09
-                        ],
-                        "scale": [
-                            1.0000537633895874,
-                            0.9999998211860657,
-                            0.9999999403953552
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Cube.002",
-                                "meshGUID": 9974923480756127311,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "LadderTexture",
-                                "textureGUID": 18253026009604601898,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "friction": 0.20000000298023224,
-                                "h": 0.0,
-                                "halfExtentsX": 0.0,
-                                "halfExtentsY": 0.0,
-                                "halfExtentsZ": 0.0,
-                                "layer": 0,
-                                "mass": 1.0,
-                                "meshGUID": 9974923480756127311,
-                                "motionType": 0,
-                                "offsetX": 0.0,
-                                "offsetY": 0.0,
-                                "offsetZ": 0.0,
-                                "r": 0.0,
-                                "restitution": 0.0,
-                                "shapeType": 4
-                            },
-                            "id": 2,
-                            "type": "PhysicsComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 1103,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            -0.3674507141113281,
-                            0.1024775505065918,
-                            -0.00011396408081054688
-                        ],
-                        "rotation": [
-                            0.9999703764915466,
-                            0.007710583508014679,
-                            -3.711132734451894e-09,
-                            1.8918748789786832e-09
-                        ],
-                        "scale": [
-                            1.0,
-                            0.9999998211860657,
-                            0.9999999403953552
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "targetSceneName": "BoatScene"
-                            },
-                            "id": 1,
-                            "type": "LadderComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": null,
-                            "id": 2,
-                            "type": "InteractableComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "ladder.lua"
-                            },
-                            "id": 3,
-                            "type": "ScriptComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "busName": "Master",
-                                "looping": false,
-                                "pitch": 1.0,
-                                "soundGuid": 16874356715363899019,
-                                "startTimeSeconds": 0.0,
-                                "stereoPan": 0.0,
-                                "volumeDb": -10.0
-                            },
-                            "id": 4,
-                            "type": "AudioPlayerComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 1104,
-                    "name": "InteractionNode",
-                    "transform": {
-                        "position": [
-                            -0.00045871734619140625,
-                            -0.407195508480072,
-                            0.315532922744751
-                        ],
-                        "rotation": [
-                            1.0,
-                            1.2999399394918697e-14,
-                            -7.157575088179158e-10,
-                            -1.2200269548963416e-14
-                        ],
-                        "scale": [
-                            1.1588549613952637,
-                            2.1863863468170166,
-                            1.0
-                        ]
-                    }
-                }
-            ],
-            "collisionLayerMask": 1,
-            "components": [],
-            "drawLayer": 1,
-            "id": 1101,
-            "name": "Ladder",
-            "transform": {
-                "position": [
-                    1.2764477729797363,
-                    1.5560226440429688,
-                    4.574217796325684
-                ],
-                "rotation": [
-                    1.910685465164705e-15,
-                    -4.371138828673793e-08,
-                    1.0,
-                    -4.371138828673793e-08
-                ],
-                "scale": [
-                    1.119971752166748,
-                    1.1200000047683716,
-                    1.119971752166748
                 ]
             }
         },
@@ -1253,24 +1312,24 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1105,
+            "id": 38,
             "name": "Postit",
             "transform": {
                 "position": [
-                    2.9943790435791016,
-                    1.3304433822631836,
-                    2.979800224304199
+                    -0.5209758877754211,
+                    1.65985906124115,
+                    4.708400726318359
                 ],
                 "rotation": [
-                    0.5033799409866333,
-                    0.4967830181121826,
-                    -0.49657508730888367,
-                    0.5032181143760681
+                    3.0908619663705394e-08,
+                    3.090859479470964e-08,
+                    -0.7071067094802856,
+                    0.7071068286895752
                 ],
                 "scale": [
-                    0.1799859255552292,
-                    0.17874076962471008,
-                    0.17876145243644714
+                    0.17998597025871277,
+                    0.1787300705909729,
+                    0.17875029146671295
                 ]
             }
         },
@@ -1329,7 +1388,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1107,
+                    "id": 40,
                     "name": "Crate Mesh",
                     "transform": {
                         "position": [
@@ -1357,7 +1416,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1109,
+                            "id": 42,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1383,7 +1442,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1110,
+                            "id": 43,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1409,7 +1468,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1111,
+                            "id": 44,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1435,7 +1494,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1112,
+                            "id": 45,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1461,7 +1520,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1113,
+                            "id": 46,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1487,7 +1546,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1114,
+                            "id": 47,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1513,7 +1572,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1115,
+                            "id": 48,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1539,7 +1598,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1116,
+                            "id": 49,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1565,7 +1624,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1117,
+                            "id": 50,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1591,7 +1650,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1118,
+                            "id": 51,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1617,7 +1676,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1119,
+                            "id": 52,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1643,7 +1702,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1120,
+                            "id": 53,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1669,7 +1728,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1121,
+                            "id": 54,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1695,7 +1754,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1122,
+                            "id": 55,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1721,7 +1780,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1123,
+                            "id": 56,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1747,7 +1806,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1124,
+                            "id": 57,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1773,7 +1832,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1125,
+                            "id": 58,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1799,7 +1858,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1126,
+                            "id": 59,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1825,7 +1884,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1127,
+                            "id": 60,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1851,7 +1910,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1128,
+                            "id": 61,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1877,7 +1936,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1129,
+                            "id": 62,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1903,7 +1962,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1130,
+                            "id": 63,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1929,7 +1988,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1131,
+                            "id": 64,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1955,7 +2014,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1132,
+                            "id": 65,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -1981,7 +2040,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1133,
+                            "id": 66,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2007,7 +2066,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1134,
+                            "id": 67,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2033,7 +2092,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1135,
+                            "id": 68,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2059,7 +2118,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1136,
+                            "id": 69,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2085,7 +2144,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1137,
+                            "id": 70,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2111,215 +2170,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1138,
-                            "name": "Cog",
-                            "prefab": "GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    -0.24932074546813965,
-                                    0.7982883453369141,
-                                    -0.063720703125
-                                ],
-                                "rotation": [
-                                    0.5772697329521179,
-                                    0.5503585934638977,
-                                    0.5665916800498962,
-                                    -0.20697566866874695
-                                ],
-                                "scale": [
-                                    0.9999882578849792,
-                                    0.9999896287918091,
-                                    1.000001311302185
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 1139,
-                            "name": "Cog",
-                            "prefab": "GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 1140,
-                            "name": "Cog",
-                            "prefab": "GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 1141,
-                            "name": "Cog",
-                            "prefab": "GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 1142,
-                            "name": "Cog",
-                            "prefab": "GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 1143,
-                            "name": "Cog",
-                            "prefab": "GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 1144,
-                            "name": "Cog",
-                            "prefab": "GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 1145,
-                            "name": "Cog",
-                            "prefab": "GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 1146,
+                            "id": 71,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2345,7 +2196,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1147,
+                            "id": 72,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2371,7 +2222,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1148,
+                            "id": 73,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2397,7 +2248,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1149,
+                            "id": 74,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2423,7 +2274,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1150,
+                            "id": 75,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2449,7 +2300,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1151,
+                            "id": 76,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2475,7 +2326,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1152,
+                            "id": 77,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2501,7 +2352,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1153,
+                            "id": 78,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2527,7 +2378,215 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 1154,
+                            "id": 79,
+                            "name": "Cog",
+                            "prefab": "GameData\\Prefabs\\Cog.json",
+                            "transform": {
+                                "position": [
+                                    -0.24932074546813965,
+                                    0.7982883453369141,
+                                    -0.063720703125
+                                ],
+                                "rotation": [
+                                    0.5772697329521179,
+                                    0.5503585934638977,
+                                    0.5665916800498962,
+                                    -0.20697566866874695
+                                ],
+                                "scale": [
+                                    0.9999882578849792,
+                                    0.9999896287918091,
+                                    1.000001311302185
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 80,
+                            "name": "Cog",
+                            "prefab": "GameData\\Prefabs\\Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 81,
+                            "name": "Cog",
+                            "prefab": "GameData\\Prefabs\\Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 82,
+                            "name": "Cog",
+                            "prefab": "GameData\\Prefabs\\Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 83,
+                            "name": "Cog",
+                            "prefab": "GameData\\Prefabs\\Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 84,
+                            "name": "Cog",
+                            "prefab": "GameData\\Prefabs\\Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 85,
+                            "name": "Cog",
+                            "prefab": "GameData\\Prefabs\\Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 86,
+                            "name": "Cog",
+                            "prefab": "GameData\\Prefabs\\Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 87,
                             "name": "Cog",
                             "prefab": "GameData\\Prefabs\\Cog.json",
                             "transform": {
@@ -2553,7 +2612,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1108,
+                    "id": 41,
                     "name": "Contents",
                     "transform": {
                         "position": [
@@ -2578,7 +2637,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1106,
+            "id": 39,
             "name": "Crate",
             "transform": {
                 "position": [
@@ -2629,7 +2688,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1155,
+            "id": 88,
             "name": "Boots",
             "transform": {
                 "position": [
@@ -2647,210 +2706,6 @@
                     1.5,
                     1.5,
                     1.5
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Wall_Lamp",
-                        "meshGUID": 16838197134552661534,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "WallLamp",
-                        "textureGUID": 5818360496612006174,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1156,
-            "name": "WallLamp",
-            "transform": {
-                "position": [
-                    1.302128682656445e-10,
-                    1.7015001773834229,
-                    -0.5745028853416443
-                ],
-                "rotation": [
-                    -4.371138828673793e-08,
-                    0.0,
-                    1.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Wall_Lamp",
-                        "meshGUID": 16838197134552661534,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "WallLamp",
-                        "textureGUID": 5818360496612006174,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1157,
-            "name": "WallLamp",
-            "transform": {
-                "position": [
-                    -6.861343715414137e-10,
-                    1.7015001773834229,
-                    -0.2122974693775177
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    -4.371138828673793e-08,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Pipes",
-                        "meshGUID": 14314199266263371449,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "Pipes",
-                        "textureGUID": 13663974122301667307,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1158,
-            "name": "Pipes",
-            "transform": {
-                "position": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Wall_Lamp",
-                        "meshGUID": 16838197134552661534,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "WallLamp",
-                        "textureGUID": 5818360496612006174,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1159,
-            "name": "WallLamp",
-            "transform": {
-                "position": [
-                    -1.8262905143728858e-07,
-                    1.7020000219345093,
-                    4.718057632446289
-                ],
-                "rotation": [
-                    -4.371138828673793e-08,
-                    0.0,
-                    1.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
                 ]
             }
         },
@@ -2906,7 +2761,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1160,
+            "id": 89,
             "name": "Desk",
             "transform": {
                 "position": [
@@ -2979,7 +2834,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1161,
+            "id": 90,
             "name": "Chair",
             "transform": {
                 "position": [
@@ -3052,7 +2907,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1162,
+            "id": 91,
             "name": "Bed",
             "transform": {
                 "position": [
@@ -3103,7 +2958,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1163,
+            "id": 92,
             "name": "NoteBoard",
             "transform": {
                 "position": [
@@ -3191,7 +3046,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1164,
+            "id": 93,
             "name": "UpgradeTable",
             "transform": {
                 "position": [
@@ -3216,7 +3071,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1165,
+            "id": 94,
             "name": "Bookshelf",
             "prefab": "GameData\\Prefabs\\Bookshelf.json",
             "transform": {
