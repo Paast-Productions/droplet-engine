@@ -90,7 +90,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     float density = smoothstep(0.0, 0.85, fracNoise);
     float alpha = 0.27 + density * 0.25;
 
-    float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, -vertIn.fragTexCoord.y));
+    float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y));
     
     float3 normal = normalize(vertIn.fragNormal.xyz);
     float3 viewDir = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
