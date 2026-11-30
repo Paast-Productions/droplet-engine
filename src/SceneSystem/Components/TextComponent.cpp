@@ -36,6 +36,31 @@ void Droplet::Scene::TextComponent::SetFontGUID(GUID p_guid)
 	m_textIsDirty = true;
 }
 
+void Droplet::Scene::TextComponent::SetText(const std::string &p_text)
+{
+	m_text = p_text;
+	m_textIsDirty = true;
+}
+
+void Droplet::Scene::TextComponent::SetColorVec(const glm::vec4 &p_color)
+{
+	m_textColor = p_color;
+}
+
+void Droplet::Scene::TextComponent::SetColor(float p_r, float p_g, float p_b, float p_a)
+{
+	m_textColor = {p_r, p_g, p_b, p_a};
+}
+
+void Droplet::Scene::TextComponent::SetSize(float p_emSize)
+{
+	if (p_emSize > 0)
+	{
+		m_emSize = p_emSize;
+		m_textIsDirty = true;
+	}
+}
+
 void Droplet::Scene::TextComponent::StartImpl()
 {
 	SetRenderable();

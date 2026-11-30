@@ -26,6 +26,7 @@
 #include <Behaviour.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
+#include <TextComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 #include <SceneSystem/Components/InteractableComponent.hpp>
@@ -245,6 +246,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 					return script;
 				}
 			}
+		},
+		"GetTextComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::TextComponent>();
         }	
 	);
 
@@ -268,11 +274,8 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetHealthComponent", "HealthComponent", {} },
 		{"GetPlayerComponent", "PlayerComponent", {} },
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
-		{"GetAudioBehaviour", "AudioBehaviour", {} },
-		{"GetInteractableComponent", "InteractableComponent", {} },
-		{"GetLadderComponent", "LadderComponent", {} },
-		{"GetScriptComponent", "ScriptComponent", {{"path", "string"} }}
-	};  
+		{"GetAudioBehaviour", "AudioBehaviour", {}}
+	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);
 }

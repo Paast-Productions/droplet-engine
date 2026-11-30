@@ -12,6 +12,7 @@ namespace Droplet::Script::Bindings
 	void RegisterHazardComponent(sol::state_view p_luaState);
 	void RegisterPlayerComponent(sol::state_view p_luaState);
 	void RegisterPlayerBehaviour(sol::state_view p_luaState);
+	void RegisterTextComponent(sol::state_view p_luaState);
 	void RegisterInteractableComponent(sol::state_view p_luaState);
 	void RegisterLadderComponent(sol::state_view p_luaState);
 	void RegisterCollectibleTypeComponent(sol::state_view p_luaState);

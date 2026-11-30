@@ -8,6 +8,7 @@
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Components/InteractableComponent.hpp>
 #include <SceneSystem/Components/CollectibleTypeComponent.hpp>
+#include <SceneSystem/Components/TextComponent.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
@@ -33,6 +34,7 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	RegisterPlayerBehaviour(p_luaState);
 	RegisterHazardComponent(p_luaState);
     RegisterPhysicsComponent(p_luaState);
+    RegisterTextComponent(p_luaState);
     RegisterAudioPlayerComponent(p_luaState);
     RegisterAudioBehaviour(p_luaState);
     RegisterAudioEmitterComponent(p_luaState);
@@ -838,6 +840,33 @@ void Droplet::Script::Bindings::RegisterCollectibleTypeComponent(sol::state_view
 		{ "SetAmount", "void", { { "amount", "integer" } } }
 	};
 	LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterTextComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::TextComponent>(
+        "TextComponent",
+        "SetText", &Scene::TextComponent::SetText,
+        "SetFontGUID", &Scene::TextComponent::SetFontGUID,
+        "SetColorVec", &Scene::TextComponent::SetColorVec,
+        "SetColor", &Scene::TextComponent::SetColor,
+        "SetSize", &Scene::TextComponent::SetSize
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "TextComponent";
+
+    classDef.functions = {
+            {"GetTypeName", "string", {}},
+
+            {"SetText", "void", {{"text", "string"}}},
+            {"SetFontGUID", "void", {{"guid", "GUID"}}},
+            {"SetColorVec", "void", {{"color", "Vec4"}}},
+            {"SetColor", "void", {{"r", "float"},{"g", "float"},{"b", "float"},{"a", "float"}}},
+            {"SetSize", "void", {{"emSize", "float"}}}
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
 }
 
 void Bindings::RegisterAudioBehaviour(sol::state_view p_luaState)
