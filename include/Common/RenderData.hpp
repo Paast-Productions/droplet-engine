@@ -17,9 +17,9 @@ namespace Droplet::Common
         glm::mat4 world{};
         float cameraDir[4]{};
         float cameraPos[4]{};
+        float clearCol[4]{};
         glm::float32_t time{0};
         std::uint32_t textureID{0};
-        float clearCol[4]{};
     };
 
     /// @brief The view's matrices at set 0, binding 0 of the scene shaders
