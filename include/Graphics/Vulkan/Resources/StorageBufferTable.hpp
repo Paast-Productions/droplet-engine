@@ -143,4 +143,18 @@ namespace Droplet::Graphics::Vulkan
         std::uint64_t m_nextVersion = 1; ///< for version tracking
         std::vector<FrameSet> m_sets; ///< one with USE_BINDLESS, else one per frame slot
     };
+
+    /**
+     * Storage buffers that are rewritten every frame
+     */
+    class PerFrameBuffers
+    {
+    public:
+        /// smallest buffer made for a frame slot
+        static constexpr vk::DeviceSize MINIMUM_CAPACITY = 4 * 1024;
+        
+        
+        
+        // PerFrameBuffers
+    };
 }

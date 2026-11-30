@@ -113,7 +113,7 @@ namespace Droplet::Graphics::Vulkan
         });
 
         // when not using bindless there needs to be one descriptor set entry for every buffer up to capacity
-        constexpr std::uint32_t setCount = USE_BINDLESS ? 1 : framesInFlight;
+        const std::uint32_t setCount = USE_BINDLESS ? 1 : framesInFlight;
         for (std::uint32_t setIndex = 0; setIndex < setCount; ++setIndex)
         {
             m_sets.push_back(AllocateSet(m_capacity));
@@ -142,6 +142,16 @@ namespace Droplet::Graphics::Vulkan
         }
         else
         {
+            index = static_cast<std::uint32_t>(m_entries.size());
+            if (index >= m_maxCapacity)
+            {
+                throw std::runtime_error("StorageBufferTable: more buffers than the device allows in one array");
+            }
+            m_entries.emplace_back();
+            while (index >= m_capacity)
+            {
+                m_capacity = std::min(m_capacity * 2, m_maxCapacity); // the sets grow in BeginFrame
+            }
         }
         m_entries[index] = Entry{
             .buffer = buffer,
@@ -194,7 +204,7 @@ namespace Droplet::Graphics::Vulkan
     {
         FrameSet frameSet;
         const vk::DescriptorPoolSize poolSize{
-            .type = vk::DescriptorType::eCombinedImageSampler, .descriptorCount = capacity
+            .type = vk::DescriptorType::eStorageBuffer, .descriptorCount = capacity
         };
         frameSet.pool = vk::raii::DescriptorPool(m_context.GetDevice(), vk::DescriptorPoolCreateInfo{
                                                      .flags = vk::DescriptorPoolCreateFlagBits::eFreeDescriptorSet

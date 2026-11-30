@@ -116,7 +116,7 @@ namespace Droplet::Graphics::Vulkan
             MemoryAccess access = MemoryAccess::Dynamic,
             vk::BufferUsageFlags extra = {})
         {
-            return For(size, vk::BufferUsageFlagBits::eStorageBuffer | extra, access);
+            return For(size, vk::BufferUsageFlagBits::eUniformBuffer | extra, access);
         }
 
         /**
