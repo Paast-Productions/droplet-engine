@@ -2,7 +2,7 @@
     "resources": [
         {
             "displayName": "Bed",
-            "guid": 4192439387417472288,
+            "guid": 1400943547830900697,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_normals": true,
