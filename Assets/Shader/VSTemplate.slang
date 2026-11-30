@@ -1,10 +1,11 @@
-//Values that are quick to receive in the shader but have limited space, 128-256 bytes
-//Most values are unused in this shader but are accessible
+// Values that are quick to receive in the shader but have limited space, 128-256 bytes
+// Most values are unused in this shader but are accessible
 struct PushConstants
 {
     float4x4 world;
     float4 cameraDir;
     float4 cameraPos;
+    float4 clearColor;
     float32_t time;
     uint32_t sampler;
 };

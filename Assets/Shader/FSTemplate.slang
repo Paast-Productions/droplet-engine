@@ -1,10 +1,11 @@
-//Values that are quick to receive in the shader but have limited space, 128-256 bytes
-//pc.sampler is used for finding the texture in the Sampler2D array
+// Values that are quick to receive in the shader but have limited space, 128-256 bytes
+// pc.sampler is used for finding the texture in the Sampler2D array
 struct PushConstants
 {
     float4x4 world;
     float4 cameraDir;
     float4 cameraPos;
+    float4 clearColor;
     float32_t time;
     uint32_t sampler;
 };
