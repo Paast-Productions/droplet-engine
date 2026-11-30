@@ -137,11 +137,16 @@ namespace Droplet::Common
     
     struct alignas(16) LightData
     {
-      glm::vec4 positionAndRange{};
-      glm::vec4 colorAndIntensity{}; 
+        glm::vec4 positionAndRange{};
+        glm::vec4 colorAndIntensity{};
+        glm::vec4 directionAndInnerCos{};
+        
+        float outerCos{};
+        uint32_t type{};
+        uint32_t padding[2]{};
     };
     
-    static_assert(sizeof(LightData) == 32);
+    static_assert(sizeof(LightData) == 64);
 
 #ifdef _EDITOR
     // == ImGui ==

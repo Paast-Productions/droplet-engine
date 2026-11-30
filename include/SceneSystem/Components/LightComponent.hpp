@@ -6,14 +6,25 @@ namespace Droplet::Scene
 {
     class LightComponent : public Component
     {
+        enum class LightType : uint32_t
+        {
+            Point = 0,
+            Spot = 1,
+            Directional = 2,
+        };
+        
     public:
-        DamageComponent() = default;
+        LightComponent() = default;
 
         std::string_view GetTypeName() const override { return "LightComponent"; }
 
         /// @brief Gets the amount of damage per second, only used in Lua scripts
         /// @return The amount of damage
-        [[nodiscard]] float GetDamageLua() const { return m_damage; }
+        [[nodiscard]] glm::vec3 GetColor();
+        [[nodiscard]] float GetIntensity();
+        [[nodiscard]] float GetRange();
+        
+        void QueueRenderImpl();
 
     protected:
         void RenderUIImpl() override;
@@ -23,10 +34,14 @@ namespace Droplet::Scene
         void DeserializeImpl([[maybe_unused]] const nlohmann::json p_compJson) override;
 
     private:
+        LightType m_lightType{ LightType::Point };
         
-        glm::vec3 m : color{ 1.0f };
-        float intensity{ 5.0f };
+        glm::vec3 m_color{ 1.0f };
+        float m_intensity{ 5.0f };
         float m_range{ 20.0f };
+        
+        float m_innerAngle{20.0f};
+        float m_outerAngle{30.0f};
 
     };
 }

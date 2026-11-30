@@ -18,7 +18,29 @@ namespace Droplet::Scene
 		ImGui::ColorEdit3("Color", &m_color.x);
 
 		ImGui::DragFloat("Intensity", &m_intensity, 0.1f, 0.0f, FLT_MAX);
-		ImGui::DragFloat("Range", &m_range, 0.1f, 0.0f, FLT_MAX);
+		if (m_lightType != LightType::Directional)
+		{
+			ImGui::DragFloat("Range", &m_range, 0.1f, 0.0f, FLT_MAX);
+		}
+		const char* lightTypes[] = {
+			"Point Light",
+			"Spot Light",
+			"Directional Light"
+		};
+
+		int currentType = static_cast<int>(m_lightType);
+		if (ImGui::Combo("Light Type", &currentType, lightTypes, 3))
+		{
+			m_lightType = static_cast<LightType>(currentType);
+		}
+		
+		if (m_lightType == LightType::Spot)
+		{
+			ImGui::DragFloat("Inner Angle", &m_innerAngle, 0.1f, 0.0f, m_outerAngle - 0.1f, "%.1f", ImGuiSliderFlags_AlwaysClamp);
+			
+			ImGui::DragFloat("Outer Angle", &m_outerAngle, 0.1f, m_innerAngle + 0.1f, 89.0f,"%.1f", ImGuiSliderFlags_AlwaysClamp);
+		}
+		
 	}
 
 	glm::vec3 LightComponent::GetColor()
@@ -37,11 +59,17 @@ namespace Droplet::Scene
 	void LightComponent::QueueRenderImpl()
 	{
 		glm::vec3 pos = GetOwner()->GetTransform().GetPosition(Transform::Space::World);
+		glm::vec3 direction = GetOwner()->GetTransform().GetForward(Transform::Space::World);
+		
+		float innerCos = glm::cos(glm::radians(m_innerAngle));
+		float outerCos = glm::cos(glm::radians(m_outerAngle));
 		
 		Common::LightData lightData{};
 		lightData.colorAndIntensity = { m_color.r, m_color.g, m_color.b, m_intensity };
 		lightData.positionAndRange = { pos.x, pos.y, pos.z, m_range };
-
+		lightData.directionAndInnerCos = {direction.x, direction.y, direction.z, innerCos};
+		lightData.outerCos = outerCos;
+		lightData.type = static_cast<uint32_t>(m_lightType);
 		GetOwner()->GetScene()->QueueLight(lightData);
 	}
 
