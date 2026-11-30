@@ -586,11 +586,12 @@ bool Droplet::Audio::AudioSystem::CreateEffect(dalia::EffectHandle &p_handle, co
     dalia::Result res;
     res = m_daliaEngine->CreateEffect(p_handle, p_params);
 
-    std::string messageStr = std::string(dalia::GetResultString(res));
-    Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
+
     if (res != dalia::Result::Ok)
     {
-        std::cout << "failed to creaate handle" << std::endl;
+        std::string messageStr = std::string(dalia::GetResultString(res));
+        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
+       
         return false;
     }
 
@@ -600,8 +601,6 @@ bool Droplet::Audio::AudioSystem::CreateEffect(dalia::EffectHandle &p_handle, co
 bool AudioSystem::CreateEffect(dalia::EffectHandle &p_handle, const dalia::FdnReverbParams &p_params)
 {
 	dalia::Result res = m_daliaEngine->CreateEffect(p_handle, p_params);
-    std::string messageStr = std::string(dalia::GetResultString(res));
-    Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
 	if (res != dalia::Result::Ok)
 	{
 		Debug::Log(Debug::LogType::Error, "AudioSystem: Failed to create reverb effect (" +
@@ -616,11 +615,10 @@ bool Droplet::Audio::AudioSystem::AttachEffect(dalia::EffectHandle &p_effect, co
 {
     dalia::Result res;
     res = m_daliaEngine->AttachEffect(p_effect, p_busname.c_str(), p_slot);
-
-    std::string messageStr = std::string(dalia::GetResultString(res));
-    Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
     if (res != dalia::Result::Ok)
     {
+        std::string messageStr = std::string(dalia::GetResultString(res));
+        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
         return false;
     }
 
@@ -659,11 +657,12 @@ bool Droplet::Audio::AudioSystem::DetachEffect(dalia::EffectHandle &p_effect)
 {
     dalia::Result res;
     res = m_daliaEngine->DetachEffect(p_effect);
-    std::string messageStr = std::string(dalia::GetResultString(res));
-    Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
+
    
     if (res != dalia::Result::Ok)
     {
+        std::string messageStr = std::string(dalia::GetResultString(res));
+        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
         return false;
     }
     return true;
@@ -673,10 +672,11 @@ bool Droplet::Audio::AudioSystem::DestroyEffect(dalia::EffectHandle &p_effect)
 {
     dalia::Result res;
     res = m_daliaEngine->DestroyEffect(p_effect);
-    std::string messageStr = std::string(dalia::GetResultString(res));
-    Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
+
     if (res != dalia::Result::Ok)
     {
+        std::string messageStr = std::string(dalia::GetResultString(res));
+        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
         std::cout << "Could not destroy effect" << std::endl;
         return false;
     }
@@ -689,6 +689,8 @@ bool Droplet::Audio::AudioSystem::ChangeEffectSetting(dalia::EffectHandle &p_eff
     res = m_daliaEngine->SetEffectParams(p_effect, p_params);
     if (res != dalia::Result::Ok)
     {
+        std::string messageStr = std::string(dalia::GetResultString(res));
+        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
         return false;
     }
     return true;
