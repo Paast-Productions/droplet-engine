@@ -1954,48 +1954,6 @@
                     0.999984860420227
                 ]
             }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "intensity": 5.0,
-                        "range": 20.0
-                    },
-                    "id": 1,
-                    "type": "LightComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 56,
-            "name": "Empty Node",
-            "transform": {
-                "position": [
-                    -1.6670222282409668,
-                    0.9248753786087036,
-                    1.7635776996612549
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
         }
     ],
     "version": 1
