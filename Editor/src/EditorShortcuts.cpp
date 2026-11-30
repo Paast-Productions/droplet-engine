@@ -112,7 +112,7 @@ void Editor::EditorShortcuts::ProcessSceneViewKeyShortcuts(EditorContext &p_edit
 				parentNode = parentNode.lock()->GetParent();
 			}
 
-			PasteNodes(p_editorContext);
+			PasteNodes(p_editorContext, parentNode);
 		}
 
 		if (input.KeyPressed(Key::KeyS) && !EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode))
