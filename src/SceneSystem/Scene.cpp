@@ -245,7 +245,7 @@ void Scene::PostRender()
     m_lights.clear();
 }
 
-std::shared_ptr<Node> Scene::AddNode(const std::string &p_name) // TODO: (SCENE) Make weak pointer
+std::shared_ptr<Node> Scene::AddNode(const std::string &p_name, bool p_skipActiveChange) // TODO: (SCENE) Make weak pointer
 {
     ZoneScoped;
     ZoneText(m_name.c_str(), m_name.size());
@@ -257,7 +257,7 @@ std::shared_ptr<Node> Scene::AddNode(const std::string &p_name) // TODO: (SCENE)
 
     node->Construct();
 
-    if (m_active)
+    if (m_active && !p_skipActiveChange)
     {
         node->Start();
     }
