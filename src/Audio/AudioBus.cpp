@@ -271,6 +271,7 @@ void Droplet::Audio::AudioBus::RemoveEffect(Effect *p_effect)
 	}
 
 	m_effects[slot].reset();
+	m_effects[slot] = nullptr;
 
 }
 
@@ -291,7 +292,13 @@ void Droplet::Audio::AudioBus::RemoveEffect(uint32_t p_slot)
 		return;
 	}
 
+	if (!Audio::AudioSystem::GetInstance().DestroyEffect(m_effects[p_slot]->GetEffectHandle()))
+	{
+		return;
+	}
+
 	m_effects[p_slot].reset();
+	m_effects[p_slot] = nullptr;
 }
 
 void Droplet::Audio::AudioBus::MoveEffect(uint32_t p_fromSlot, uint32_t p_toSlot)
