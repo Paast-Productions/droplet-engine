@@ -1,14 +1,6 @@
 // Particle emitter vertex stage: places each particle's centre in world space. Particle.GS expands it into a quad.
 
-struct PushConstants
-{
-    float4x4 world;
-    float4 cameraDir;
-    float4 cameraPos;
-    float time;
-    uint textureID;
-};
-[[vk::push_constant]] PushConstants pc;
+import "Modules/PushConstants.md.slang"; // Push Constants
 
 struct VSInput
 {

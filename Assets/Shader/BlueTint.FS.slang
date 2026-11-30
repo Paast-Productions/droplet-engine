@@ -1,13 +1,4 @@
-struct PushConstants
-{
-    float4x4 world;
-    float4 cameraDir;
-    float4 cameraPos;
-    float32_t time;
-    uint32_t sampler;
-};
-
-[[vk::push_constant]] PushConstants pc;
+import "Modules/PushConstants.md.slang"; // Push Constants
 
 struct FSInput 
 {
@@ -31,7 +22,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     float viewDotNormal = (dot(vertIn.fragNormal.xyz, camToFrag));
     color.xyz *= saturate((viewDotNormal + 1.0.rrr) / 2.0);
 
-    float4 blueTintColour = lerp(color, float4(0.00f, 0.00f, 0.3f, 1.0), saturate(length(pc.cameraPos.xyz - vertIn.wPos.xyz) / 50));
+    float4 blueTintColour = lerp(color, pc.clearColor, saturate(length(pc.cameraPos.xyz - vertIn.wPos.xyz) / 50));
 
     return blueTintColour;
 }
