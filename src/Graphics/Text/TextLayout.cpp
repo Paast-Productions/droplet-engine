@@ -11,16 +11,86 @@ Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayo
 	const FontResource::SlugFontHeader& fontHeader = p_font.GetFontHeader();
 	float fontScale = p_emSize / static_cast<float>(fontHeader.unitsPerEm);
 	const float lineHeight = (static_cast<float>(fontHeader.ascent - fontHeader.descent + fontHeader.lineGap) * fontScale) * p_lineHeightModifier;
-	
 	const float unitsPerEm = static_cast<float>(fontHeader.unitsPerEm);
+	
 	TextLayoutResult result{};
-	glm::vec2 pen{0.0f};
-	result.instances.reserve((p_text.size()));
-	for (uint32_t codePoint : DecodeUTF8(p_text))
+	std::vector<uint32_t> codePoints = DecodeUTF8(p_text);
+	result.instances.reserve(codePoints.size());
+	
+	std::vector<float> lineOffsets;
+	
+	float linePenX = 0.0f;
+	float lineMinX = std::numeric_limits<float>::max();
+	float lineMaxX = std::numeric_limits<float>::lowest();
+	bool hasVisibleGlyphs = false;
+	
+	auto FinishLine = [&]()
+	{
+		const float offset = hasVisibleGlyphs ? -(lineMinX + lineMaxX) * 0.5f : 0.0f;
+		lineOffsets.push_back(offset);
+		
+		linePenX = 0.0f;
+		lineMinX = std::numeric_limits<float>::max();
+		lineMaxX = std::numeric_limits<float>::lowest();
+		hasVisibleGlyphs = false;
+	};
+	
+	for (uint32_t codePoint : codePoints)
 	{
 		if (codePoint == U'\n')
 		{
-			pen.x = 0.0f;
+			FinishLine();
+			continue;
+		}
+
+		const FontResource::SlugGlyph* glyph = p_font.GetGlyph(codePoint);
+		
+		float advanceWidth = 0.0f;
+		float width = 0.0f;
+		float xMin = 0.0f;
+		bool shouldRender = false;
+		
+		if (!glyph)
+		{
+			advanceWidth = unitsPerEm * 0.6f;
+			width = unitsPerEm * 0.5f;
+			
+			xMin = (advanceWidth - width) * 0.5f;
+			shouldRender = true;
+		}
+		else
+		{
+			advanceWidth = static_cast<float>(glyph->advanceWidth);
+			if (glyph->bandCount > 0 && glyph->bandDimX > 0 && glyph->bandDimY > 0)
+			{
+				width = static_cast<float>(glyph->width);
+				xMin = static_cast<float>(glyph->xMin);
+				shouldRender = true;
+			}
+		}
+		
+		if (shouldRender)
+		{
+			const float left = linePenX + xMin * fontScale;
+			const float right = left + width * fontScale;
+			
+			lineMinX = std::min(lineMinX, left);
+			lineMaxX = std::max(lineMaxX, right);
+			
+			hasVisibleGlyphs = true;
+		}
+		linePenX += advanceWidth * fontScale * p_characterSpacingModifier;
+	}
+	FinishLine();
+	
+	
+	glm::vec2 pen{lineOffsets[0], 0.0f};
+	int currentLine = 0;
+	for (uint32_t codePoint : codePoints)
+	{
+		if (codePoint == U'\n')
+		{
+			pen.x = lineOffsets[++currentLine];
 			pen.y -= lineHeight;
 			continue;
 		}
