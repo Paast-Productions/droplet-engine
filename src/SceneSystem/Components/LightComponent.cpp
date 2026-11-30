@@ -4,6 +4,7 @@
 #include <SceneSystem/Node.hpp>
 #include <Common/RenderData.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
+
 #ifdef _EDITOR
 #include <ImGui/imgui.h>
 #endif
@@ -43,7 +44,7 @@ namespace Droplet::Scene
 			
 			ImGui::DragFloat("Outer Angle", &m_outerAngle, 0.1f, m_innerAngle + 0.1f, 89.0f,"%.1f", ImGuiSliderFlags_AlwaysClamp);
 		}
-
+		
 #endif
 	}
 
