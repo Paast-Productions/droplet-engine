@@ -1,15 +1,5 @@
 // Particle emitter fragment stage: the emitter's texture tinted by the particle colour
-
-struct PushConstants
-{
-    float4x4 world;
-    float4 cameraDir;
-    float4 cameraPos;
-    float4 clearColor;
-    float32_t time;
-    uint32_t sampler;
-};
-[[vk::push_constant]] PushConstants pc;
+import "Modules/PushConstants.md.slang"; // Push Constants
 
 layout(set = 2, binding = 0) Sampler2D textureArr[];
 
