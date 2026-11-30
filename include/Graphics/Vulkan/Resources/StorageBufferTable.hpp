@@ -11,6 +11,7 @@
 
 #include <vulkan/vulkan_raii.hpp>
 
+#include "Graphics/Render/Handles.hpp"
 #include "Graphics/Vulkan/Abstraction/Buffer.hpp"
 #include "Graphics/Vulkan/Core/QueueTimelineValues.hpp"
 
@@ -89,8 +90,8 @@ namespace Droplet::Graphics::Vulkan
          * @returns The slot holding the index; the index is reused once the slot is destroyed
          */
         [[nodiscard]] StorageBufferSlot Add(vk::Buffer buffer,
-                                     vk::DeviceSize offset = 0,
-                                     vk::DeviceSize range = vk::WholeSize);
+                                            vk::DeviceSize offset = 0,
+                                            vk::DeviceSize range = vk::WholeSize);
 
         /**
          * @brief Brings the set the frame binds up to date
@@ -150,11 +151,82 @@ namespace Droplet::Graphics::Vulkan
     class PerFrameBuffers
     {
     public:
-        /// smallest buffer made for a frame slot
+        /// smallest buffer made for a frame slot, useful for small sizes. Size of one memory page
         static constexpr vk::DeviceSize MINIMUM_CAPACITY = 4 * 1024;
+
+        /**
+         * 
+         * @param context Context with device; must outline this
+         * @param table Table that buffers get added too; must outlive htis
+         * @param deletionQueue Takes removed buffers until the GPU is done with them; must outline this
+         * @param framesInFlight The number of frame slots
+         */
+        PerFrameBuffers(
+            const Context& context, 
+            StorageBufferTable& table, 
+            DeletionQueue& deletionQueue,
+            std::uint32_t framesInFlight);
+        ~PerFrameBuffers() = default;
         
+        // no copy no move
+        PerFrameBuffers(const PerFrameBuffers&) = delete;
+        PerFrameBuffers& operator=(const PerFrameBuffers&) = delete;
+        PerFrameBuffers(PerFrameBuffers&&) = delete;
+        PerFrameBuffers& operator=(PerFrameBuffers&&) = delete;
+
+        /**
+         * @brief Creates a new buffer in the table, kept as the zero buffer until written to
+         * @return The handle to the buffer. 
+         */
+        [[nodiscard]] Render::StorageBufferHandle Create();
+
+        /**
+         * Removes the buffer, its frame slot buffers are destroyed once the GPU is finished with them
+         * @param buffer Handle of the buffer being removed
+         * @param retireValues When the GPU will be finished with the frames recorded so far in the timeline
+         * @note Nothing happens if buffer is invalid
+         */
+        void Remove(Render::StorageBufferHandle buffer, const QueueTimelineValues& retireValues);
         
+        /**
+         * Replaces a frame slot's contents, growing its buffer if needed
+         * @param buffer A buffer from Create
+         * @param frameSlot The frame slot being prepared whose previous frame is finished
+         * @param data The bytes, can be empty
+         * @returns The table index that shaders read this frame's data with, defaults to 0 (zero buffer)
+         * @throws std::invalid_argument if buffer has been removed/is invalid
+         */
+        std::uint32_t Write(Render::StorageBufferHandle buffer, std::uint32_t frameSlot, std::span<const std::byte> data);
         
-        // PerFrameBuffers
+        /// Write for an array of plain structs, lay them out as the shader reads them
+        template<typename T>
+        std::uint32_t Write(Render::StorageBufferHandle buffer, std::uint32_t frameSlot, std::span<const T> elements)
+        {
+            static_assert(std::is_trivially_copyable_v<T>, "PerFrameBuffer: elements are copied as bytes");
+            return Write(buffer, frameSlot, std::as_bytes(elements));
+        }
+        
+        /// The table index of the frame slot's data; 0 if buffer was removed or never existed in that framesSlot
+        [[nodiscard]] std::uint32_t Index(Render::StorageBufferHandle buffer, std::uint32_t frameSlot);
+        
+    private:
+        /// one frame's slot copy, the buffer and its index
+        struct SlotCopy
+        {
+            StorageBufferSlot slot;
+            Buffer buffer;
+        };
+        
+        /// One buffer, a copy per frame slot
+        struct Entry
+        {
+            std::vector<SlotCopy> copies;
+        };
+        
+        const Context &m_context;
+        StorageBufferTable &m_table;
+        DeletionQueue &m_deletionQueue;
+        std::uint32_t m_framesInFlight{0};
+        HandlePool<Render::StorageBufferTag, Entry> m_entries;
     };
 }
