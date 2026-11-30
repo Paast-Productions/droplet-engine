@@ -5,7 +5,9 @@
 #include <Common/RenderData.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
 
+#ifdef _EDITOR
 #include <ImGui/imgui.h>
+#endif
 
 namespace Droplet::Scene
 {
