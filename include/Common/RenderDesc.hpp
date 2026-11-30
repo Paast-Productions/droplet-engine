@@ -22,7 +22,8 @@ namespace Droplet::Common
     enum class PixelFormat
     {
         RGBA8_SRGB,
-        RGBA8_UNORM
+        RGBA8_UNORM,
+        RGBA32_FLOAT
     };
 
     // == Post-processing ==
@@ -81,7 +82,7 @@ namespace Droplet::Common
         bool generateMips = true;                     ///< a full mip chain is built when the texture is uploaded
         TextureFilter filter = TextureFilter::Linear; ///< @copydoc Common::TextureFilter
         float maxAnisotropy = 1.0f;                   ///< 1: off; clamped to what the device supports
-        bool repeat = true;                           ///< false: clamp to the edge
+        bool repeat = false;                           ///< false: clamp to the edge
 
         friend bool operator==(const TextureSampling&, const TextureSampling&) = default;
     };
@@ -105,6 +106,9 @@ namespace Droplet::Common
         std::string moduleName;               ///< Slang module name
         std::filesystem::path sourcePath;     ///< relative to the working directory
         std::string vertexEntry = "vMain";
+        std::string tessCtrlEntry = "tcMain";
+        std::string tessEvalEntry = "teMain";
+		std::string geometryEntry = "gMain";
         std::string fragmentEntry = "fMain";
     };
 }

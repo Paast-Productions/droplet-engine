@@ -1,8 +1,12 @@
 #pragma once
 
 #include <memory>
+#include <mutex>
 #include <string>
+#include <unordered_set>
 #include <vector>
+
+#include <resource/GuidUtils.hpp>
 
 #include <Math/Bounds/Intersection.hpp>
 #include <SceneSystem/Octree.hpp>
@@ -132,7 +136,7 @@ namespace Droplet::Scene
 		/// @brief Sets whether a Node is a root Node of the Scene.
 		/// @param p_node Node to set as a root Node.
 		/// @param p_makeRoot true to set the Node as a root Node, false to remove it from the root Nodes.
-		void SetRoot(const std::shared_ptr<Node> &p_node, bool p_makeRoot); // TODO: (SCENE) Make weak pointer
+		void SetRoot(const std::shared_ptr<Node> &p_node, bool p_makeRoot, bool p_skipActiveChange = false); // TODO: (SCENE) Make weak pointer
 
         /// @brief Removes a root Node from the Scene.
         ///
@@ -145,7 +149,7 @@ namespace Droplet::Scene
         ///
         /// @throws std::invalid_argument if p_node is nullptr.
         /// @throws std::runtime_error if the Node is not a root of this Scene.
-        void RemoveRoot(const std::shared_ptr<Node> &p_node); // TODO: Make weak pointer
+        void RemoveRoot(const std::shared_ptr<Node> &p_node, bool p_skipActiveChange = false); // TODO: Make weak pointer
 
 		/// @brief Notifies the Scene that a Node is being destructed.
 		/// @param p_node The Node being destructed.
@@ -172,6 +176,22 @@ namespace Droplet::Scene
         ///
         /// @return true if the Scene is loaded, otherwise false.
         bool IsLoaded() const;
+
+        /// @brief Notifies the Scene that a resource it depends on has started loading.
+        ///
+        /// Tracking is per guid, so repeated loads of the same guid count once. Must be paired with
+        /// EndResourceLoad(). Prefer LoadTrackedResource(), which handles the pairing. Thread safe.
+        /// @param p_guid The guid of the resource.
+        void BeginResourceLoad(GUID p_guid);
+
+        /// @brief Notifies the Scene that a resource it depends on has finished loading or has failed. Thread safe.
+        /// @param p_guid The guid of the resource.
+        void EndResourceLoad(GUID p_guid);
+
+        /// @brief Checks whether all resources the Scene depends on have finished loading.
+        ///
+        /// @return true if no tracked resource loads are pending, otherwise false.
+        [[nodiscard]] bool AreResourcesLoaded() const;
 
         /// @brief Checks whether the Scene is active.
         ///
@@ -227,13 +247,15 @@ namespace Droplet::Scene
 		/// @param p_ray The ray to check for intersections
 		/// @param[out] p_hit Optional pointer to a RayHit struct to store hit information
 		/// @param p_ignoreNodes Optional pointer to a vector of weak pointers to Nodes to ignore during the raycast
+		/// @param p_maxLength Maximum hit distance from the ray origin. Hits beyond it are ignored and octants past it are skipped
 		/// @return A weak pointer to the first Node instance intersecting with the ray, or an empty weak pointer if no intersection is found
-		[[nodiscard]] std::weak_ptr<Node> RaycastNode(const Math::Ray &p_ray, Math::RayHit *p_hit = nullptr, std::vector<std::weak_ptr<Node>> *p_ignoreNodes = nullptr, CollisionLayer p_layerMask = CollisionLayer::All);
+		[[nodiscard]] std::weak_ptr<Node> RaycastNode(const Math::Ray &p_ray, Math::RayHit *p_hit = nullptr, std::vector<std::weak_ptr<Node>> *p_ignoreNodes = nullptr, CollisionLayer p_layerMask = CollisionLayer::All, float p_maxLength = std::numeric_limits<float>::infinity());
 
 		/// @brief Finds all Node instances intersecting with a ray
 		/// @param p_ray The ray to check for intersections
+		/// @param p_maxLength Maximum hit distance from the ray origin. Hits beyond it are ignored and octants past it are skipped
 		/// @return A vector of weak pointers to all Node instances intersecting with the ray
-		[[nodiscard]] std::vector<std::weak_ptr<Node>> RaycastNodes(const Math::Ray &p_ray, CollisionLayer p_layerMask = CollisionLayer::All);
+		[[nodiscard]] std::vector<std::weak_ptr<Node>> RaycastNodes(const Math::Ray &p_ray, CollisionLayer p_layerMask = CollisionLayer::All, float p_maxLength = std::numeric_limits<float>::infinity());
 
         /// @brief Finds all Node instances whose world-space bounds intersect a frustum
         /// @param p_frustum The frustum that must intersect the nodes
@@ -264,6 +286,8 @@ namespace Droplet::Scene
 		/// @param p_node The camera component to be used for rendering
 		void QueueRenderer(std::shared_ptr<CameraComponent> p_node);
 
+    	void QueueLight(const Common::LightData &p_light);
+    	
 		const std::vector<std::pair<std::shared_ptr<Node>, std::shared_ptr<Component>>> &GetRenderables() { return m_renderables; }
 
 		void SetSceneManager(SceneManager *p_sceneManager) { m_sceneManager = p_sceneManager; }
@@ -281,7 +305,7 @@ namespace Droplet::Scene
             return nullptr;
         }
 
-        const std::vector<std::shared_ptr<Behaviour>> &GetBehaviours() { return m_sceneManager->GetBehaviours(); } // TODO: (SCENE) Make weak pointer
+        std::vector<std::shared_ptr<Behaviour>> GetBehaviours() { return m_sceneManager->GetBehaviours(); } // TODO: (SCENE) Make weak pointer
 
         std::weak_ptr<Behaviour> StartBehaviour(const std::string &p_behaviourTypeName) { return m_sceneManager->StartBehaviour(p_behaviourTypeName); }
 
@@ -290,6 +314,8 @@ namespace Droplet::Scene
 		/// @brief Gets the camera stack for the scene.
 		/// @return A vector of weak pointers to CameraComponent instances representing the camera stack for the scene.
         const std::vector<std::weak_ptr<CameraComponent>> GetCameraStack();
+    	
+    	const std::vector<Common::LightData> &GetLights() const;
 
     private:
 		friend class SceneManager;
@@ -306,9 +332,13 @@ namespace Droplet::Scene
 
         std::vector<std::pair<std::shared_ptr<Node>, std::shared_ptr<Component>>> m_renderables;
         std::vector<std::shared_ptr<CameraComponent>> m_renderers;
+    	std::vector<Common::LightData> m_lights;
 
         bool m_loaded = false;
         bool m_active = false;
+
+        std::unordered_set<GUID> m_pendingResourceLoads;
+        mutable std::mutex m_resourceLoadMutex;
 
 		SceneManager *m_sceneManager = nullptr;
     };     

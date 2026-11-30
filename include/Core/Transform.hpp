@@ -118,7 +118,7 @@ namespace Droplet::Scene
 		void MakeDirty();
 		
 		/// @brief Mark the transform as dirty, indicating that it has been modified by physics.
-		void MakePhysicsDirty();
+		void MakePhysicsDirty(bool p_thisOnly = false);
 
 		/// @brief Runs at the end of scene update and resets the transform's "was changed" state for the next frame. 
 		/// This is used to track if the transform was ever modified during the frame.
@@ -206,6 +206,18 @@ namespace Droplet::Scene
 		void TransformByMatrix(const glm::mat4 &p_matrix, Space p_space = Space::Local);
 
 	private:
+		/// @brief Marks this transform and all descendants dirty and increments their versions in a single pass.
+		void MarkSubtreeDirty();
+
+		/// @brief Increments the position and scale versions of all descendants in a single pass.
+		void IncrementDescendantScaleVersions();
+
+		/// @brief Increments the position and rotation versions of all descendants in a single pass.
+		void IncrementDescendantRotationVersions();
+
+		/// @brief Clears the "was changed" state of this transform and all descendants in a single pass.
+		void ResetSubtreeFrame();
+
 		Node			*m_owner{ nullptr };  // Raw pointer because it is guaranteed to be valid as long as the Transform exists.
 		bool			m_isDirty{ true };	  // Tracks whether the transform has been changed since last calculating the world matrix.
 		bool			m_wasChanged{ true }; // Tracks whether the transform was ever changed during the frame.
