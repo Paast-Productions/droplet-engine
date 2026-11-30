@@ -44,7 +44,7 @@ workspace "DropletEngine"
     filter {}
 
     if _OPTIONS["game"] then
-        defines { "_GAME" }
+        defines { "_GAME", "IMGUI_DISABLE" }
     else
         defines { "_EDITOR" }
     end

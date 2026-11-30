@@ -12,6 +12,7 @@ project "Game"
     UseGamePCH()
 
     defines{ 
+        "IMGUI_DISABLE",
         "_GAME",
 		"TRACY_ENABLE", 
 		"TRACY_ON_DEMAND",
