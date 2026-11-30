@@ -12,18 +12,9 @@
 #include <Time.hpp>
 #include <Common/Camera.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/LightComponent.hpp>
 
 using namespace Droplet::Scene;
-
-Droplet::Scene::SceneManager::SceneManager()
-{
-
-}
-
-Droplet::Scene::SceneManager::~SceneManager()
-{
-    
-}
 
 std::weak_ptr<Scene> SceneManager::LoadScene(const std::string &p_name)
 {
@@ -393,6 +384,39 @@ using namespace Droplet::Common;
     return renderViews;
 }
 
+std::vector<Droplet::Common::LightData> SceneManager::GetLightData()
+{
+    ZoneScoped;
+
+    using namespace Droplet::Common;
+    std::vector<LightData> lightData;
+
+    for (auto it = m_activeScenes.begin(); it != m_activeScenes.end();)
+    {
+
+        auto scene = it->lock();
+        if (!scene)
+        {
+            it = m_activeScenes.erase(it);
+            continue;
+        }
+
+        if (!scene->IsActive())
+        {
+            it = m_activeScenes.erase(it);
+            continue;
+        }
+        
+        const auto &sceneLights = scene->GetLights();
+        
+        lightData.insert(lightData.end(), sceneLights.begin(), sceneLights.end());
+
+        ++it;
+    }
+
+    return lightData;
+}
+
 void SceneManager::PostRender()
 {
     ZoneScoped;
@@ -425,7 +449,7 @@ void SceneManager::SerializeToFile(std::shared_ptr<Scene> p_scene, const std::st
     Droplet::Core::JsonIO::Write(p_filePath, json);
 }
 
-void SceneManager::LoadFromFile(const std::string &p_filePath)
+std::weak_ptr<Scene> SceneManager::LoadFromFile(const std::string &p_filePath)
 {
     ZoneScoped;
 
@@ -439,6 +463,8 @@ void SceneManager::LoadFromFile(const std::string &p_filePath)
     }
 
     m_scenes[name] = scene;
+
+	return scene;
 }
 
 void SceneManager::LoadFromFileAsync(const std::string &p_filePath, std::function<void(std::shared_ptr<Scene>)> p_onLoaded)
@@ -569,6 +595,68 @@ void SceneManager::SerializeNodeToFile(Node &p_node, const std::string &p_filePa
     ).string();
 
     p_node.SetPrefabPath(relativePath);
+}
+
+void SceneManager::SerializeBehaviours()
+{
+	nlohmann::json data;
+    
+	data["behaviours"] = nlohmann::json::array();
+	for (const auto& behaviour : m_behaviours)
+	{
+		data["behaviours"].push_back(behaviour->Serialize());
+	}
+    
+	if (!std::filesystem::exists(std::filesystem::path(BEHAVIOUR_SAVE_PATH)))
+	{
+		Core::JsonIO::CreateFile(std::string(BEHAVIOUR_SAVE_PATH));
+	}
+
+	try
+	{
+		Core::JsonIO::Write(std::string(BEHAVIOUR_SAVE_PATH), data);
+	}
+	catch (const std::runtime_error& e)
+	{
+		Debug::Log(Debug::LogType::Error, std::string("SceneManager: Failed to save behaviour data: ") + e.what());
+	}
+}
+
+void SceneManager::DeserializeBehaviours()
+{
+	m_behaviours.clear();
+    
+	nlohmann::json data;
+	try
+	{
+		data = Core::JsonIO::Read(std::string(BEHAVIOUR_SAVE_PATH));
+	}
+	catch (const std::runtime_error &e)
+	{
+		Debug::Log(Debug::LogType::Error, std::string("SceneManager: Failed to read saved behaviour data: ") + e.what());
+		return;
+	}
+    
+	if (data.contains("behaviours"))
+	{
+		for (const auto &entry : data["behaviours"])
+		{
+			if (entry.contains("type"))
+			{
+				std::string type = entry["type"];
+				auto behaviour = BehaviourFactory::CreateBehaviour(type);
+				if (!behaviour)
+				{
+					Debug::Log(Debug::LogType::Warning, "SceneManager: Failed to deserialize unknown behaviour type: "+ type);
+					continue;
+				}
+				behaviour->SetSceneManager(this);
+				m_behaviours.push_back(std::move(behaviour));   
+				m_behaviours.back()->Deserialize(entry);
+				m_behaviours.back()->Start();
+			}
+		}
+	}
 }
 
 std::weak_ptr<Behaviour> SceneManager::StartBehaviour(const std::string &p_behaviourTypeName)
