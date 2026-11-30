@@ -901,6 +901,8 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
         ImGui::PopStyleColor(3);
         ImGui::PopID();
         ImGui::SetCursorScreenPos(restoreCursorPos);
+        ImGui::Dummy(ImVec2(1, 1));
+        ImGui::SetCursorScreenPos(restoreCursorPos);
     }
 
     if (opened)
