@@ -4,6 +4,7 @@
 #include <SceneSystem/Node.hpp>
 #include <Common/RenderData.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
+
 #include <ImGui/imgui.h>
 
 namespace Droplet::Scene
@@ -11,6 +12,7 @@ namespace Droplet::Scene
 
 	void LightComponent::RenderUIImpl()
 	{
+#ifdef _EDITOR
 		/*ImGui::DragFloat("Red", &m_color.x, 0.05f, 0.0f, 1.0f);
 		ImGui::DragFloat("Green", &m_color.y, 0.05f, 0.0f, 1.0f);
 		ImGui::DragFloat("Blue", &m_color.z, 0.05f, 0.0f, 1.0f);*/
@@ -41,6 +43,7 @@ namespace Droplet::Scene
 			ImGui::DragFloat("Outer Angle", &m_outerAngle, 0.1f, m_innerAngle + 0.1f, 89.0f,"%.1f", ImGuiSliderFlags_AlwaysClamp);
 		}
 		
+#endif
 	}
 
 	glm::vec3 LightComponent::GetColor()
