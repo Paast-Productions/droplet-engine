@@ -77,16 +77,20 @@ namespace Droplet::Scene
 	{
 		nlohmann::json json;
 
+		json["type"] = m_lightType;
 		json["color"] = { m_color.r, m_color.g, m_color.b };
-
+		
 		json["intensity"] = m_intensity;
 		json["range"] = m_range;
+		json["innerAngle"] = m_innerAngle;
+		json["outerAngle"] = m_outerAngle;
 
 		return json;
 	}
 
 	void LightComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	{
+		m_lightType = p_compJson["type"];
 		if (p_compJson.contains("color"))
 		{
 			auto& color = p_compJson["color"];
@@ -101,6 +105,8 @@ namespace Droplet::Scene
 
 		m_intensity = p_compJson["intensity"];
 		m_range = p_compJson["range"];
+		m_innerAngle = p_compJson["innerAngle"];
+		m_outerAngle = p_compJson["outerAngle"];
 
 	}
 
