@@ -1,14 +1,6 @@
 // Particle emitter vertex stage: places each particle's centre in world space. Particle.GS expands it into a quad.
 
-struct PushConstants
-{
-    float4x4 world;
-    float4 cameraDir;
-    float4 cameraPos;
-    float time;
-    uint textureID;
-};
-[[vk::push_constant]] PushConstants pc;
+import "Modules/PushConstants.md.slang"; // Push Constants
 
 struct VSInput
 {
@@ -17,6 +9,7 @@ struct VSInput
     [[vk::location(2)]] float2 size : SIZE;
     [[vk::location(3)]] float rotation : ROTATION;
     [[vk::location(4)]] float2 billboardOffset : BILLBOARDOFFSET;
+    [[vk::location(5)]] float4 uvRect : TEXCOORD1;
 };
 
 struct VSOutput
@@ -26,6 +19,7 @@ struct VSOutput
     [[vk::location(2)]] float2 size : SIZE;
     [[vk::location(3)]] float rotation : ROTATION;
     [[vk::location(4)]] float2 billboardOffset : BILLBOARDOFFSET;
+    [[vk::location(5)]] float4 uvRect : TEXCOORD1;
 };
 
 [shader("vertex")]
@@ -39,5 +33,6 @@ VSOutput main(VSInput input)
     output.billboardOffset = input.billboardOffset * scale;
     output.color = input.color;
     output.rotation = input.rotation;
+    output.uvRect = input.uvRect;
     return output;
 }
