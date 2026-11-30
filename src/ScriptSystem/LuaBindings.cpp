@@ -6,8 +6,10 @@
 #include <GameInput.hpp>
 #include <SDL3/SDL_scancode.h>
 #include <SDL3/SDL_video.h>
+#ifdef _EDITOR
 #include <ImGui/imgui.h>
 #include <ImGui/imgui_stdlib.h>
+#endif
 #include <DebugDrawBindings.hpp>
 #include <BoundsBindings.hpp>
 #include <SceneBindings.hpp>
@@ -15,7 +17,6 @@
 #include <OctreeBindings.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <tracy/public/tracy/TracyLua.hpp>
-#include <Scene.hpp>
 #include <Component.hpp>
 #include <HealthComponent.hpp>
 #include <DamageComponent.hpp>
