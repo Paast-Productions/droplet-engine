@@ -19,6 +19,7 @@ namespace Droplet::Common
         float cameraPos[4]{};
         glm::float32_t time{0};
         std::uint32_t textureID{0};
+        std::uint32_t lightCount{0};
     };
 
     /// @brief The view's matrices at set 0, binding 0 of the scene shaders
@@ -162,6 +163,19 @@ namespace Droplet::Common
         // DEBUG
         bool debug = false;
     };
+    
+    struct alignas(16) LightData
+    {
+        glm::vec4 positionAndRange{};
+        glm::vec4 colorAndIntensity{};
+        glm::vec4 directionAndInnerCos{};
+        
+        float outerCos{};
+        uint32_t type{};
+        uint32_t padding[2]{};
+    };
+    
+    static_assert(sizeof(LightData) == 64);
 
 #ifdef _EDITOR
     // == ImGui ==
