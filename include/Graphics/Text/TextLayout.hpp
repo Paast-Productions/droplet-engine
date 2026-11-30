@@ -9,6 +9,20 @@
 
 namespace Droplet::Graphics::Text
 {
+	enum class TextAlignment
+	{
+		Left,
+		Center,
+		Right
+	};
+	
+	enum class TextAnchorX
+	{
+		Left,
+		Center,
+		Right
+	};
+	
 	struct TextLayoutResult
 	{
 		std::vector<Common::GlyphInstance> instances;
@@ -20,6 +34,8 @@ namespace Droplet::Graphics::Text
 		const FontResource& p_font,
 		const std::string_view &p_text,
 		float p_emSize,
+		TextAlignment p_alignment,
+		TextAnchorX p_anchorX,
 		float p_characterSpacingModifier,
 		float p_lineHeightModifier
 	);

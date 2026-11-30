@@ -72,6 +72,8 @@ namespace Droplet::Scene
 		float m_emSize = 0.5f;
 		float m_characterSpacingModifier = 1.0f;
 		float m_lineHeightModifier = 1.0f;
+		Graphics::Text::TextAlignment m_alignment = Graphics::Text::TextAlignment::Left;
+		Graphics::Text::TextAnchorX m_anchorX = Graphics::Text::TextAnchorX::Left;
 		std::string m_text = "Text";
 		
 		std::shared_ptr<const std::vector<Common::GlyphInstance>> m_glyphInstances;

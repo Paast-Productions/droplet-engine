@@ -101,11 +101,83 @@ void Droplet::Scene::TextComponent::RenderUIImpl()
 #ifdef _EDITOR
 	using namespace ImGui;
 	
+	auto PropertyRow = [](const char* p_label, const char* p_tooltip = nullptr)
+	{
+		TableNextRow();
+		TableSetColumnIndex(0);
+		
+		AlignTextToFramePadding();
+		TextUnformatted(p_label);
+		
+		if (p_tooltip && IsItemHovered())
+			SetTooltip("%s", p_tooltip);
+		
+		TableSetColumnIndex(1);
+	};
+	
+	auto ToggleButton = [](const char* p_label, const char* p_tooltip, bool p_selected, float p_width) -> bool
+	{
+		if (p_selected)
+		{
+			const ImVec4 active = GetStyleColorVec4(ImGuiCol_ButtonActive);
+			
+			PushStyleColor(ImGuiCol_Button, active);
+			PushStyleColor(ImGuiCol_ButtonHovered, active);
+		}
+		
+		const bool clicked = Button(p_label, ImVec2(p_width, 0.0f));
+		
+		if (p_selected)
+			PopStyleColor(2);
+		
+		if (IsItemHovered())
+			SetTooltip("%s", p_tooltip);
+		
+		return clicked && !p_selected;
+	};
+	
+	auto ThreeChoices = [&](
+		const char* p_id,
+		const std::array<const char*, 3>& p_labels,
+		const std::array<const char*, 3>& p_tooltips,
+		int p_selected) -> int
+	{
+		PushID(this);
+		
+		const float spacing = GetStyle().ItemSpacing.x;
+		const float availableWidth = GetContentRegionAvail().x;
+		
+		const float width = std::max(1.0f, (availableWidth - spacing * 2.0f) / 3.0f);
+		
+		int selection = p_selected;
+
+		for (int i = 0; i < 3; ++i)
+		{
+			if (i > 0)
+				SameLine();
+			
+			if (ToggleButton(p_labels[i], p_tooltips[i], p_selected == i, width))
+			{
+				selection = i;
+			}
+		}
+		PopID();
+		return selection;
+	};
+	
 	PushID(this);
 	
-	if (BeginTable("TextProps", 2, ImGuiTableFlags_SizingStretchProp))
+	TextUnformatted("Text");
+	if (InputTextMultiline("##Text", &m_text, ImVec2(-FLT_MIN, GetTextLineHeight() * 5.0f)))
+		m_textIsDirty = true;
+
+	Spacing();
+	SeparatorText("Appearance");
+	
+	
+	if (BeginTable("TextAppearance", 2, ImGuiTableFlags_SizingStretchProp))
 	{
-		TableSetupColumn("label", ImGuiTableColumnFlags_WidthFixed, 80.0f);
+		TableSetupColumn("label", ImGuiTableColumnFlags_WidthFixed, 88.0f);
 		TableSetupColumn("value", ImGuiTableColumnFlags_WidthStretch);
 		
 		GUID newGUID = C_INVALID_GUID;
@@ -123,90 +195,119 @@ void Droplet::Scene::TextComponent::RenderUIImpl()
 			m_fontDisplayName = newName;
 		}
 		
-		PushID("Font size");
-		TableNextRow();
-		TableNextColumn();
-		AlignTextToFramePadding();
-		TextUnformatted("Font size");
-		TableNextColumn();
-		if (InputFloat("##emSize", &m_emSize, 0.1f, 1.0f, "%.1f"))
+		PropertyRow("Size", "Font size in world units. 1 em corresponds " "to the configured size.");
+		SetNextItemWidth(-FLT_MIN);
+		
+		if (DragFloat("##emSize", &m_emSize, 0.02f, 0.1f, 100.0f, "%.2f"))
 		{
-			if (m_emSize < 0.1f)
-				m_emSize = 0.1f;
-			
+			m_emSize = std::max(m_emSize, 0.1f);
 			m_textIsDirty = true;
 		}
-		SameLine();
 		
-		ImGui::TextDisabled("(?)");
-		if (ImGui::BeginItemTooltip())
-		{
-			ImGui::PushTextWrapPos(ImGui::GetFontSize() * 35.0f);
-			ImGui::Text("em-to-world conversion - 1 em = %.1f units", m_emSize);
-			ImGui::PopTextWrapPos();
-			ImGui::EndTooltip();
-		}
-		PopID();
-		
-		PushID("Color");
-		TableNextRow();
-		TableNextColumn();
-		AlignTextToFramePadding();
-		TextUnformatted("Color");
-		TableNextColumn();
-		ColorEdit4("##textColor", glm::value_ptr(m_textColor), ImGuiColorEditFlags_Float);
-		PopID();
-		
-		PushID("Character spacing");
-		TableNextRow();
-		TableNextColumn();
-		AlignTextToFramePadding();
-		TextUnformatted("Character spacing");
-		TableNextColumn();
-		if (InputFloat("##charSpace", &m_characterSpacingModifier, 0.05f, 0.5f, "%.2f"))
-		{
-			if (m_characterSpacingModifier < 0.1f)
-				m_characterSpacingModifier = 0.1f;
-			
-			m_textIsDirty = true;
-		}
-		SameLine();
-		PopID();
-		
-		PushID("Line height");
-		TableNextRow();
-		TableNextColumn();
-		AlignTextToFramePadding();
-		TextUnformatted("Line height");
-		TableNextColumn();
-		if (InputFloat("##lineHeight", &m_lineHeightModifier, 0.05f, 0.5f, "%.2f"))
-		{
-			if (m_lineHeightModifier < 0.1f)
-				m_lineHeightModifier = 0.1f;
-			
-			m_textIsDirty = true;
-		}
-		SameLine();
-		PopID();
-		
-		Separator();
-		
-		PushID("Text");
-		TableNextRow();
-		TableNextColumn();
-		AlignTextToFramePadding();
-		TextUnformatted("Text");
-		TableNextColumn();
-		if (InputTextMultiline("##input", &m_text, ImVec2(-FLT_MIN, GetTextLineHeight() * 16)))
-		{
-			m_textIsDirty = true;
-		}
-		PopID();
+		PropertyRow("Color", "Text color and opacity,");
+		ColorEdit4("##textColor", glm::value_ptr(m_textColor),
+			ImGuiColorEditFlags_Float |
+			ImGuiColorEditFlags_NoInputs |
+			ImGuiColorEditFlags_AlphaBar |
+			ImGuiColorEditFlags_AlphaPreviewHalf);
 		
 		EndTable();
 	}
 	
+	Spacing();
+	SeparatorText("Layout");
+	
+	if (BeginTable("TextLayout", 2, ImGuiTableFlags_SizingStretchProp))
+	{
+		TableSetupColumn("label", ImGuiTableColumnFlags_WidthFixed, 88.0f);
+		TableSetupColumn("value", ImGuiTableColumnFlags_WidthStretch);
+		
+		PropertyRow("Spacing", "Character advance multiplier. " "1.0 is the font's normal spacing.");
+		
+		SetNextItemWidth(-FLT_MIN);
+		
+		if (DragFloat("##charSpace", &m_characterSpacingModifier, 0.01f, 0.1f, 20.0f, "%.2f"))
+		{
+			m_characterSpacingModifier = std::max(m_characterSpacingModifier, 0.1f);
+			m_textIsDirty = true;
+		}
+		
+		PropertyRow("Line height", "Multiplier for the distance between text baselines. " "1.0 uses the font's line metrics.");
+		
+		SetNextItemWidth(-FLT_MIN);
+		
+		if (DragFloat("##lineHeight", &m_lineHeightModifier, 0.01f, 0.1f, 20.0f, "%.2f"))
+		{
+			m_lineHeightModifier = std::max(m_lineHeightModifier, 0.1f);
+			m_textIsDirty = true;
+		}
+		
+		PropertyRow("Alignment", "How individual lines are aligned " "within the text block.");
+		
+		const int alignmentIndex =	m_alignment == Graphics::Text::TextAlignment::Left ? 0 :
+									m_alignment == Graphics::Text::TextAlignment::Center ? 1 : 2;
+		
+		const int newAlignment = ThreeChoices(
+			"Alignment",
+			{
+				ICON_LC_ALIGN_LEFT,
+				ICON_LC_ALIGN_CENTER,
+				ICON_LC_ALIGN_RIGHT
+			},
+			{
+				"Align text left",
+				"Center-align text",
+				"Align text right"
+			},
+			alignmentIndex
+		);
+		
+		if (newAlignment != alignmentIndex)
+		{
+			constexpr std::array values {
+				Graphics::Text::TextAlignment::Left,
+				Graphics::Text::TextAlignment::Center,
+				Graphics::Text::TextAlignment::Right,
+			};
+			m_alignment = values[newAlignment];
+			m_textIsDirty = true;
+		}
+		
+		PropertyRow("Anchor X", "Where the node's local X origin lies " "relative to the complete text block.");
+		
+		const int anchorIndex =	m_anchorX == Graphics::Text::TextAnchorX::Left ? 0 :
+								m_anchorX == Graphics::Text::TextAnchorX::Center ? 1 : 2;
+		
+		const bool narrow = GetContentRegionAvail().x < 190.0f;
+		
+		const int newAnchor = ThreeChoices(
+			"AnchorX",
+			narrow
+			? std::array<const char*, 3>{"L", "C", "R"}
+			: std::array<const char*, 3>{"Left", "Center", "Right"},
+			{
+				"Anchor the text block's left edge to the node",
+				"Anchor the text block's center to the node",
+				"Anchor the text block's right edge to the node"
+			},
+			anchorIndex
+		);
+		
+		if (newAnchor != anchorIndex)
+		{
+			constexpr std::array values {
+				Graphics::Text::TextAnchorX::Left,
+				Graphics::Text::TextAnchorX::Center,
+				Graphics::Text::TextAnchorX::Right,
+			};
+			m_anchorX = values[newAnchor];
+			m_textIsDirty = true;
+		}
+		
+		EndTable();
+	}
 	PopID();
+		
 #endif
 }
 
@@ -319,7 +420,7 @@ void Droplet::Scene::TextComponent::RebuildText()
 	if (!font)
 		return;
 	
-	auto layout = Graphics::Text::BuildTextLayout(*font, m_text, m_emSize, m_characterSpacingModifier, m_lineHeightModifier);
+	auto layout = Graphics::Text::BuildTextLayout(*font, m_text, m_emSize, m_alignment, m_anchorX, m_characterSpacingModifier, m_lineHeightModifier);
 	
 	bool hasGlyphs = !layout.instances.empty();
 	UpdateBounds(hasGlyphs, layout.minBounds, layout.maxBounds);

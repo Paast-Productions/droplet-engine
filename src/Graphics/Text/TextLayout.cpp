@@ -1,7 +1,8 @@
 #include "Text/TextLayout.hpp"
 
 Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayout(const FontResource &p_font,
-	const std::string_view &p_text, float p_emSize, float p_characterSpacingModifier, float p_lineHeightModifier)
+	const std::string_view &p_text, float p_emSize, TextAlignment p_alignment, TextAnchorX p_anchorX,
+	float p_characterSpacingModifier, float p_lineHeightModifier)
 {
 	ZoneScopedN("Text / Layout")
 	
@@ -9,15 +10,22 @@ Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayo
 	glm::vec2 maxBounds{std::numeric_limits<float>::lowest()};
 	
 	const FontResource::SlugFontHeader& fontHeader = p_font.GetFontHeader();
-	float fontScale = p_emSize / static_cast<float>(fontHeader.unitsPerEm);
-	const float lineHeight = (static_cast<float>(fontHeader.ascent - fontHeader.descent + fontHeader.lineGap) * fontScale) * p_lineHeightModifier;
+	
 	const float unitsPerEm = static_cast<float>(fontHeader.unitsPerEm);
+	float fontScale = p_emSize / unitsPerEm;
+	const float lineHeight = (static_cast<float>(fontHeader.ascent - fontHeader.descent + fontHeader.lineGap) * fontScale) * p_lineHeightModifier;
 	
 	TextLayoutResult result{};
+	
 	std::vector<uint32_t> codePoints = DecodeUTF8(p_text);
 	result.instances.reserve(codePoints.size());
 	
-	std::vector<float> lineOffsets;
+	struct LineBounds
+	{
+		float minX = 0.0f;
+		float maxX = 0.0f;
+	};
+	std::vector<LineBounds> lineBounds;
 	
 	float linePenX = 0.0f;
 	float lineMinX = std::numeric_limits<float>::max();
@@ -26,8 +34,10 @@ Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayo
 	
 	auto FinishLine = [&]()
 	{
-		const float offset = hasVisibleGlyphs ? -(lineMinX + lineMaxX) * 0.5f : 0.0f;
-		lineOffsets.push_back(offset);
+		lineBounds.push_back({
+			hasVisibleGlyphs ? lineMinX : 0.0f,
+			hasVisibleGlyphs ? lineMaxX : 0.0f
+		});
 		
 		linePenX = 0.0f;
 		lineMinX = std::numeric_limits<float>::max();
@@ -83,6 +93,53 @@ Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayo
 	}
 	FinishLine();
 	
+	float blockWidth = 0.0f;
+	for (const LineBounds& line : lineBounds)
+	{
+		const float width = line.maxX - line.minX;
+		blockWidth = std::max(blockWidth, width);
+	}
+	
+	float anchorOffset = 0.0f;
+	switch (p_anchorX)
+	{
+	case TextAnchorX::Left:
+		anchorOffset = 0.0f;
+		break;
+		
+	case TextAnchorX::Center:
+		anchorOffset = -blockWidth * 0.5f;
+		break;
+		
+	case TextAnchorX::Right:
+		anchorOffset = -blockWidth;
+		break;
+	}
+	
+	std::vector<float> lineOffsets;
+	lineOffsets.reserve(lineBounds.size());
+	for (const LineBounds& line : lineBounds)
+	{
+		const float lineWidth = line.maxX - line.minX;
+		float alignmentOffset = 0.0f;
+		switch (p_alignment)
+		{
+		case TextAlignment::Left:
+			alignmentOffset = 0.0f;
+			break;
+			
+		case TextAlignment::Center:
+			alignmentOffset = (blockWidth - lineWidth) * 0.5f;
+			break;
+			
+		case TextAlignment::Right:
+			alignmentOffset = blockWidth - lineWidth;
+			break;
+		}
+		
+		const float offset = -line.minX + alignmentOffset + anchorOffset;
+		lineOffsets.push_back(offset);
+	}
 	
 	glm::vec2 pen{lineOffsets[0], 0.0f};
 	int currentLine = 0;
