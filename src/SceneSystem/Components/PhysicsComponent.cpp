@@ -1238,8 +1238,7 @@ void PhysicsComponent::CreateCollider(JPH::ShapeSettings *p_shapeSettings, const
 	}
 	
 	Transform &t = GetTransform();
-	JPH::Ref<JPH::ScaledShapeSettings> scaledSettings = new JPH::ScaledShapeSettings(p_shapeSettings, GLMtoJPH(t.GetScale()));
-	JPH::Ref<JPH::RotatedTranslatedShapeSettings> offsetSettings = new JPH::RotatedTranslatedShapeSettings(p_offset, JPH::Quat::sIdentity(), scaledSettings);
+	JPH::Ref<JPH::RotatedTranslatedShapeSettings> offsetSettings = new JPH::RotatedTranslatedShapeSettings(p_offset, JPH::Quat::sIdentity(), p_shapeSettings);
 	
 	JPH::ShapeSettings::ShapeResult result = offsetSettings->Create();
 
@@ -1247,8 +1246,14 @@ void PhysicsComponent::CreateCollider(JPH::ShapeSettings *p_shapeSettings, const
 	{
 		throw std::runtime_error(result.GetError().c_str());
 	}
+	
+	JPH::Shape::ShapeResult scaleResult = result.Get()->ScaleShape(GLMtoJPH(t.GetScale()));
+	if (scaleResult.HasError())
+	{
+		throw std::runtime_error(scaleResult.GetError().c_str());
+	}
 
-	m_shape = result.Get();
+	m_shape = scaleResult.Get();
 	JPH::BodyCreationSettings bodySettings(m_shape, GLMtoJPH(t.GetPosition(Transform::Space::World)), 
 		GLMtoJPH(t.GetRotation(Transform::Space::World)), JPH::EMotionType::Static, Layers::NON_MOVING);
 	bodySettings.mFriction = 0.2f;

@@ -12,8 +12,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Boat",
@@ -1934,7 +1934,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 56,
+            "id": 55,
             "name": "Empty Node",
             "transform": {
                 "position": [
@@ -1952,6 +1952,48 @@
                     0.9999848008155823,
                     0.9999997019767761,
                     0.999984860420227
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "intensity": 5.0,
+                        "range": 20.0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 56,
+            "name": "Empty Node",
+            "transform": {
+                "position": [
+                    -1.6670222282409668,
+                    0.9248753786087036,
+                    1.7635776996612549
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             }
         }

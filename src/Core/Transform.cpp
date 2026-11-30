@@ -455,14 +455,18 @@ void Transform::SetMatrix(const mat4 &p_matrix, Space p_space)
 
 void Transform::MakeDirty()
 {
+	MarkSubtreeDirty();
+}
+
+void Transform::MarkSubtreeDirty()
+{
 	m_isDirty = true;
 	m_wasChanged = true;
-	IncrementVersion();
+	++m_version;
 
-	// Recursively mark children as dirty
-	for (const auto &child : m_owner->GetChildren())
+	for (const auto &child : m_owner->GetDirectChildren())
 	{
-		child->GetTransform().MakeDirty();
+		child->GetTransform().MarkSubtreeDirty();
 	}
 }
 
@@ -475,8 +479,7 @@ void Transform::MakePhysicsDirty(bool p_thisOnly)
 		return;
 	}
 	
-	// Recursively mark children as dirty
-	for (const auto &child : m_owner->GetChildren())
+	for (const auto &child : m_owner->GetDirectChildren())
 	{
 		child->GetTransform().MakePhysicsDirty();
 	}
@@ -486,12 +489,16 @@ void Transform::ResetFrame()
 {
 	ZoneScoped;
 
+	ResetSubtreeFrame();
+}
+
+void Transform::ResetSubtreeFrame()
+{
 	m_wasChanged = false;
 
-	// Recursively reset children
-	for (const auto &child : m_owner->GetChildren())
+	for (const auto &child : m_owner->GetDirectChildren())
 	{
-		child->GetTransform().ResetFrame();
+		child->GetTransform().ResetSubtreeFrame();
 	}
 }
 
@@ -504,7 +511,7 @@ void Transform::IncrementVersion()
 {
 	++m_version;
 
-	for (const auto &child : m_owner->GetChildren())
+	for (const auto &child : m_owner->GetDirectChildren())
 	{
 		child->GetTransform().IncrementVersion();
 	}
@@ -514,7 +521,7 @@ void Transform::IncrementPositionVersion()
 {
 	++m_posVersion;
 
-	for (const auto &child : m_owner->GetChildren())
+	for (const auto &child : m_owner->GetDirectChildren())
 	{
 		child->GetTransform().IncrementPositionVersion();
 	}
@@ -523,22 +530,34 @@ void Transform::IncrementPositionVersion()
 void Transform::IncrementRotationVersion()
 {
 	++m_rotVersion;
+	IncrementDescendantRotationVersions();
+}
 
-	for (const auto &child : m_owner->GetChildren())
+void Transform::IncrementDescendantRotationVersions()
+{
+	for (const auto &child : m_owner->GetDirectChildren())
 	{
-		++(child->GetTransform().m_posVersion);
-		child->GetTransform().IncrementRotationVersion();
+		Transform &childTransform = child->GetTransform();
+		++childTransform.m_posVersion;
+		++childTransform.m_rotVersion;
+		childTransform.IncrementDescendantRotationVersions();
 	}
 }
 
 void Transform::IncrementScaleVersion()
 {
 	++m_scaleVersion;
+	IncrementDescendantScaleVersions();
+}
 
-	for (const auto &child : m_owner->GetChildren())
+void Transform::IncrementDescendantScaleVersions()
+{
+	for (const auto &child : m_owner->GetDirectChildren())
 	{
-		child->GetTransform().IncrementPositionVersion();
-		child->GetTransform().IncrementScaleVersion();
+		Transform &childTransform = child->GetTransform();
+		++childTransform.m_posVersion;
+		++childTransform.m_scaleVersion;
+		childTransform.IncrementDescendantScaleVersions();
 	}
 }
 
