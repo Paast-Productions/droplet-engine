@@ -21,6 +21,7 @@
                         "tesName": "",
                         "textureDisplayName": "Drone",
                         "textureGUID": 1365390299680718017,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -30,7 +31,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 124,
+            "id": 858,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -71,6 +72,7 @@
                         "tesName": "",
                         "textureDisplayName": "FreezeColor",
                         "textureGUID": 4599309985099221335,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -89,7 +91,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 125,
+            "id": 859,
             "name": "currenthealth",
             "transform": {
                 "position": [
@@ -130,6 +132,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -139,7 +142,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 126,
+            "id": 860,
             "name": "Healthbar",
             "transform": {
                 "position": [
@@ -180,6 +183,7 @@
                         "tesName": "",
                         "textureDisplayName": "FreezeEffect_ver3_1",
                         "textureGUID": 13378112930153838476,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -195,7 +199,8 @@
                             0.0,
                             0.0,
                             1.0
-                        ]
+                        ],
+                        "zone": 1
                     },
                     "id": 3,
                     "type": "HazardComponent"
@@ -211,7 +216,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 127,
+            "id": 861,
             "name": "Freeze UI Level 1",
             "transform": {
                 "position": [
@@ -252,6 +257,7 @@
                         "tesName": "",
                         "textureDisplayName": "FreezeEffect_ver3_2",
                         "textureGUID": 16967291178797757359,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -276,14 +282,15 @@
                             0.0,
                             0.0,
                             1.0
-                        ]
+                        ],
+                        "zone": 1
                     },
                     "id": 3,
                     "type": "HazardComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 128,
+            "id": 862,
             "name": "Freeze UI Level 2",
             "transform": {
                 "position": [
@@ -324,6 +331,7 @@
                         "tesName": "",
                         "textureDisplayName": "FreezeEffect_ver3_3",
                         "textureGUID": 7860564897902025064,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -348,14 +356,15 @@
                             0.0,
                             0.0,
                             1.0
-                        ]
+                        ],
+                        "zone": 1
                     },
                     "id": 3,
                     "type": "HazardComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 129,
+            "id": 863,
             "name": "Freeze UI Level 3",
             "transform": {
                 "position": [
@@ -396,6 +405,7 @@
                         "tesName": "",
                         "textureDisplayName": "FreezeEffect_ver3_4",
                         "textureGUID": 7653706612453229096,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -420,14 +430,15 @@
                             0.0,
                             0.0,
                             1.0
-                        ]
+                        ],
+                        "zone": 1
                     },
                     "id": 3,
                     "type": "HazardComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 130,
+            "id": 864,
             "name": "Freeze UI Level 4",
             "transform": {
                 "position": [
@@ -468,6 +479,7 @@
                         "tesName": "",
                         "textureDisplayName": "FreezeEffect_ver3_5",
                         "textureGUID": 4120819183314893811,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -492,14 +504,15 @@
                             0.0,
                             0.0,
                             1.0
-                        ]
+                        ],
+                        "zone": 1
                     },
                     "id": 3,
                     "type": "HazardComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 131,
+            "id": 865,
             "name": "Freeze UI Level 5",
             "transform": {
                 "position": [
@@ -529,6 +542,8 @@
                 "autoRender": true,
                 "camera": {
                     "fov": 75.0,
+                    "orthographic": false,
+                    "orthographicHeight": 10.0,
                     "planes": [
                         0.10000000149011612,
                         500.0
@@ -540,12 +555,14 @@
                     0.30000001192092896,
                     1.0
                 ],
+                "debugDraw": false,
                 "drawLayerMask": 65471,
                 "priority": 0,
                 "resolution": [
                     1920,
                     1080
-                ]
+                ],
+                "targetId": 875232968622374453
             },
             "id": 9,
             "type": "CameraComponent"
@@ -563,7 +580,9 @@
             "active": true,
             "data": {
                 "health": 100.0,
-                "maxHealth": 100.0
+                "hullIntegrity": 100.0,
+                "maxHealth": 100.0,
+                "maxHullIntegrity": 100.0
             },
             "id": 4,
             "type": "HealthComponent"
@@ -652,17 +671,20 @@
         {
             "active": true,
             "data": {
+                "friction": 1.0,
                 "h": 0.10000000149011612,
                 "halfExtentsX": 0.0,
                 "halfExtentsY": 0.0,
                 "halfExtentsZ": 0.0,
                 "layer": 1,
+                "mass": 80.0,
                 "meshGUID": 0,
                 "motionType": 2,
                 "offsetX": 0.0,
                 "offsetY": 0.0,
                 "offsetZ": 0.0,
                 "r": 1.0,
+                "restitution": 0.0,
                 "shapeType": 7
             },
             "id": 15,
@@ -671,8 +693,8 @@
         {
             "active": true,
             "data": {
-                "data": "",
-                "filepath": "FreezeControl.lua"
+                "data": "{\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10}",
+                "filepath": "TempControl.lua"
             },
             "id": 18,
             "type": "ScriptComponent"
@@ -704,10 +726,24 @@
             },
             "id": 20,
             "type": "AudioPlayerComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "busName": "Master",
+                "looping": false,
+                "pitch": 1.0,
+                "soundGuid": 1853965128819197757,
+                "startTimeSeconds": 0.0,
+                "stereoPan": 0.0,
+                "volumeDb": -12.0
+            },
+            "id": 21,
+            "type": "AudioPlayerComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 123,
+    "id": 857,
     "name": "Drone",
     "transform": {
         "position": [
