@@ -22,7 +22,7 @@ namespace Droplet::Graphics::Vulkan
     class Context;
     class RenderDevice;
 
-    static_assert(sizeof(Common::PushConstantData) == 104, "the push constants game shaders declare");
+    static_assert(sizeof(Common::PushConstantData) == 124, "the push constants game shaders declare");
 
     enum class DrawFilter
     {
@@ -69,16 +69,17 @@ namespace Droplet::Graphics::Vulkan
 
         /**
          * @brief The pipeline description for objects drawn with the scene layout
-         * @param vertexShader The vertex stage's shader GUID
-         * @param fragmentShader The fragment stage's shader GUID
+         * @param shaders A group of shader GUIDs
          * @param colorFormat The view's colour format
          * @param depthFormat The view's depth format
          * @param transparent Alpha blended without depth writes
          * @returns A description for PipelineLibrary::GetOrCreate
          */
         [[nodiscard]] GraphicsPipelineDesc MakePipelineDesc(
-			GUID vertexShader, GUID fragmentShader, GUID tessCtrlShader, GUID tessEvalShader, GUID geometryShader,
-            vk::Format colorFormat, vk::Format depthFormat, bool transparent = false) const;
+            const ShaderGroup &shaders,
+            vk::Format colorFormat, 
+            vk::Format depthFormat, 
+            bool transparent = false) const;
 
         /**
          * @brief The built-in shader interface a mesh's vertex layout fits
@@ -89,8 +90,7 @@ namespace Droplet::Graphics::Vulkan
 
         /**
          * @brief The pipeline description for a dynamic mesh: its own vertex layout, topology and depth test
-         * @param vertexShader The vertex stage's shader GUID
-         * @param fragmentShader The fragment stage's shader GUID
+         * @param shaders Group of shader ids
          * @param mesh A mesh whose interface is not None
          * @param colorFormat The view's colour format
          * @param depthFormat The view's depth format
@@ -98,7 +98,7 @@ namespace Droplet::Graphics::Vulkan
          * @returns A description for PipelineLibrary::GetOrCreate
          */
         [[nodiscard]] GraphicsPipelineDesc MakeMeshPipelineDesc(
-			GUID vertexShader, GUID fragmentShader, GUID tessCtrlShader, GUID tessEvalShader, GUID geometryShader,
+			const ShaderGroup &shaders,
             const Common::DynamicMeshData& mesh,
             vk::Format colorFormat, vk::Format depthFormat, bool transparent) const;
 
@@ -124,19 +124,27 @@ namespace Droplet::Graphics::Vulkan
         TextureTable* m_textures;  ///< the device's; not owned
 
         vk::raii::DescriptorSetLayout m_viewSetLayout{nullptr};
-        vk::raii::DescriptorSetLayout m_reservedSetLayout{nullptr}; ///< set 1: empty for now
+        vk::raii::DescriptorSetLayout m_lightSetLayout{nullptr}; ///< replaced the reservedSetLayout
+        //vk::raii::DescriptorSetLayout m_reservedSetLayout{nullptr}; ///< set 1: empty for now
         vk::raii::PipelineLayout m_pipelineLayout{nullptr};
 
         // == Per-view uniforms == a buffer and a set per frame slot; the pool is declared before the sets
         vk::raii::DescriptorPool m_viewPool{nullptr};
         std::vector<vk::raii::DescriptorSet> m_viewSets;
         std::vector<Buffer> m_viewBuffers;
+        
+        // == Per-Frame lighting
+        vk::raii::DescriptorPool m_lightPool{nullptr};
+        std::vector<vk::raii::DescriptorSet> m_lightSets;
+        std::vector<Buffer> m_lightBuffers;
 
         // == Dynamic geometry == rewritten every frame, a vertex and an index buffer per frame slot
         std::vector<Buffer> m_dynamicVertexBuffers;
         std::vector<Buffer> m_dynamicIndexBuffers;
+        
         vk::DeviceSize m_viewUniformStride = 0; ///< sizeof(ViewProjectionBuffer), aligned for dynamic offsets
         std::uint32_t m_frameSlot = 0;
+        std::uint32_t m_lightCount = 0;
         float m_time = 0.0f; ///< the frame's PreparedFrame::time
     };
 }
