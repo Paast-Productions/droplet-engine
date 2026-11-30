@@ -101,5 +101,8 @@ namespace Droplet::Graphics::Render
         std::vector<std::uint32_t> dynamicIndices;
         
         std::vector<Common::GlyphInstance> glyphInstances;
+        
+        // lighting
+        std::vector<Common::LightData> lights;
     };
 }
