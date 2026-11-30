@@ -628,27 +628,41 @@ void HierarchyWindow::DrawSceneWindow()
                 bool isActiveScene = (m_editorContext->GetActiveScene().lock() == scene);
                 bool isSceneActive = scene->IsActive();
 
-                if (ImGui::MenuItem("Focused", nullptr, isActiveScene, isSceneActive) && !isActiveScene)
+                if (isActiveScene)
                 {
-                    m_editorContext->SetActiveScene(sceneName);
+                    ImGui::Text("Focused Scene");
+				}
+                else
+                {
+                    ImGui::BeginDisabled(!isSceneActive);
+                    if (ImGui::Button("Focus Scene"))
+                    {
+                        m_editorContext->SetActiveScene(sceneName);
 
-                    std::strncpy(fileName, sceneName.c_str(), sceneName.size() - 1);
-                    fileName[sceneName.size() - 1] = '\0';
+                        std::strncpy(fileName, sceneName.c_str(), sceneName.size() - 1);
+                        fileName[sceneName.size() - 1] = '\0';
+                    }
+                    ImGui::EndDisabled();
                 }
 
-                if (ImGui::MenuItem("Active", nullptr, isSceneActive, !isActiveScene))
+				ImGui::BeginDisabled(isActiveScene);
+                if (ImGui::Checkbox("Active", &isSceneActive))
                 {
                     if (isSceneActive)
                     {
-                        m_editorContext->GetEngine().GetSceneManager().DeactivateScene(sceneName);
+                        m_editorContext->GetEngine().GetSceneManager().ActivateScene(sceneName);
                     }
                     else
                     {
-                        m_editorContext->GetEngine().GetSceneManager().ActivateScene(sceneName);
+                        m_editorContext->GetEngine().GetSceneManager().DeactivateScene(sceneName);
 					}
                 }
+				ImGui::EndDisabled();
+
+                ImGui::EndMenu();
             }
         }
+
         ImGui::EndMenu();
     }
 }
