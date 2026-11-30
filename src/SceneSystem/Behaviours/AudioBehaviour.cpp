@@ -2,8 +2,10 @@
 #include "Time.hpp"
 #include "Editor/ResourceSlot.hpp"
 
+#ifdef _EDITOR
 #include <ImGui/imgui.h>
 #include <ImGui/imgui_stdlib.h>
+#endif
 
 #include <algorithm>
 #include <cmath>

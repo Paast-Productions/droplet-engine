@@ -449,7 +449,7 @@ void SceneManager::SerializeToFile(std::shared_ptr<Scene> p_scene, const std::st
     Droplet::Core::JsonIO::Write(p_filePath, json);
 }
 
-void SceneManager::LoadFromFile(const std::string &p_filePath)
+std::weak_ptr<Scene> SceneManager::LoadFromFile(const std::string &p_filePath)
 {
     ZoneScoped;
 
@@ -463,6 +463,8 @@ void SceneManager::LoadFromFile(const std::string &p_filePath)
     }
 
     m_scenes[name] = scene;
+
+	return scene;
 }
 
 void SceneManager::LoadFromFileAsync(const std::string &p_filePath, std::function<void(std::shared_ptr<Scene>)> p_onLoaded)
