@@ -95,6 +95,8 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] TextureTable& Textures() noexcept { return m_textureTable; }
         /// @brief The storage buffer array (set 1)
         [[nodiscard]] StorageBufferTable& StorageBuffers() noexcept { return m_storageBufferTable; }
+        /// @brief Storage buffers this frame
+        [[nodiscard]] PerFrameBuffers & PerFrame() noexcept{ return m_perFrameBuffers; }
 
     private:
         // dependency order top to bottom
@@ -102,6 +104,7 @@ namespace Droplet::Graphics::Vulkan
         TextureTable m_textureTable;      ///< Outlives the deletion queue, which frees retired slots into it
         StorageBufferTable m_storageBufferTable; ///< Outlives the deletion queue, which frees retired slots into it
         DeletionQueue m_deletionQueue;    ///< Destroyed after the resources that retire into it
+        PerFrameBuffers m_perFrameBuffers; ///< Retires removed buffers into deletion queue
         GpuResourceManager m_resources;   ///< Retires evicted and replaced resources into m_deletionQueue
         ShaderLibrary m_shaders;          ///< Scene shaders; owns the Slang compiler
         std::vector<ReleaseListener> m_releaseListeners;

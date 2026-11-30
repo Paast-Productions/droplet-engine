@@ -155,10 +155,12 @@ void Renderer::Render(const Render::RenderWorld& world, [[maybe_unused]] ImDrawD
     m_effectPass.BeginFrame(frame->frameSlot);
     // the texture array this frame binds holds every texture and target Prepare gave an index
     m_device.Textures().BeginFrame(frame->frameSlot, m_device.Deletions(), m_device.Submitter().FrameRetireValues());
-    // the storage buffer array this frame binds holds every texture and target Prepare gave an index
-    m_device.StorageBuffers().BeginFrame(frame->frameSlot, m_device.Deletions(), m_device.Submitter().FrameRetireValues());
-
+    
     m_drawPass.BeginFrame(frame->frameSlot, m_preparedFrame);
+    
+    // the buffer array once every pass has written its per-frame buffers: the frame's set holds their indices
+    m_device.StorageBuffers().BeginFrame(frame->frameSlot, m_device.Deletions(), m_device.Submitter().FrameRetireValues());
+    
     m_textPass.BeginFrame(frame->frameSlot, m_preparedFrame);
 
 #ifdef _EDITOR
