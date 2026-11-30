@@ -1,5 +1,6 @@
 #pragma once
 #include <SceneSystem/Component.hpp>
+#include <Resource/ResourceManager.hpp>
 
 namespace Droplet::Scene
 {
@@ -30,13 +31,27 @@ namespace Droplet::Scene
 		void UpdateImpl() override;
 
 		void RenderUIImpl() override;
+
+		[[nodiscard]] Droplet::Common::RenderData GetRenderDataImpl() override;
+
+
 		nlohmann::json SerializeImpl() override;
 		void DeserializeImpl(nlohmann::json p_compJson) override;
 
 	private:
+
+		void BuildQuad();
+
 		std::string m_soundName = "None";
 		glm::vec2 m_cursor={0,0};
 		
 		bool m_pressed = false;
+
+		//Texture related
+		bool m_transparent = false;
+		glm::vec2 m_size{};
+		
+		StaticResourceHandle<Texture2DResource> m_texture{};
+		std::string m_textureDisplayName;
 	};
 }
