@@ -29,9 +29,12 @@ namespace Droplet::Graphics::Vulkan
             Timeline ///< a 64-bit counter the GPU raises; the CPU and GPU wait for values
         };
         
-        /// @param device MUST outlive the semaphore
-        /// @param initialValue timeline only
-        Semaphore(const vk::raii::Device& device, Type type, TimelineValue initialValue = 0);
+        Semaphore() = delete;
+        Semaphore(std::nullptr_t) {}
+        
+        /// @param p_device MUST outlive the semaphore
+        /// @param p_initialValue timeline only
+        Semaphore(const vk::raii::Device& p_device, Type p_type, TimelineValue p_initialValue = 0);
 
         Semaphore(Semaphore&&) noexcept = default;
         Semaphore& operator=(Semaphore&&) noexcept = default;
@@ -40,40 +43,45 @@ namespace Droplet::Graphics::Vulkan
 
         ///@brief Get the vulkan handle of the stored semaphore, not the raii instance
         [[nodiscard]] vk::Semaphore Handle() const noexcept { return *m_semaphore; }
+        
         ///@brief stored type enum, timeline or binary 
         [[nodiscard]] Type GetType() const noexcept { return m_type; }
+        
         ///@brief true if semaphore is timeline, false if binary
         [[nodiscard]] bool IsTimeline() const noexcept { return m_type == Type::Timeline; }
 
         /// @brief How a submit waits on / signals the semaphore
-        /// @param stages the stage that needs to be signalled
-        /// @param value the value to wait for. Ignored for binary semaphore
+        /// @param p_stages the stage that needs to be signalled
+        /// @param p_value the value to wait for. Ignored for binary semaphore
         /// @returns a vk::SemaphoreSubmitInfo to be used by the queue submit2
-        [[nodiscard]] vk::SemaphoreSubmitInfo SubmitInfo(vk::PipelineStageFlags2 stages, TimelineValue value = 0) const;
+        [[nodiscard]] vk::SemaphoreSubmitInfo SubmitInfo(vk::PipelineStageFlags2 p_stages, TimelineValue p_value = 0) const;
 
-        /// @brief The highest value the GPU has signalled. @throws std::logic_error on a binary semaphore
+        /// @brief The highest value the GPU has signalled. 
+        /// @throws std::logic_error on a binary semaphore
         [[nodiscard]] TimelineValue Completed() const;
 
-        /// @brief True if the GPU has signalled `value` (or a later one). @throws std::logic_error on a binary semaphore
-        [[nodiscard]] bool IsComplete(TimelineValue value) const { return Completed() >= value; }
+        /// @brief True if the GPU has signalled `value` (or a later one). 
+        /// @throws std::logic_error on a binary semaphore
+        [[nodiscard]] bool IsComplete(TimelineValue p_value) const { return Completed() >= p_value; }
 
-        /// @brief The highest value handed out by Reserve. @throws std::logic_error on a binary semaphore
+        /// @brief The highest value handed out by Reserve. 
+        /// @throws std::logic_error on a binary semaphore
         [[nodiscard]] TimelineValue Issued() const;
 
         /// @brief Blocks the CPU until the GPU has signalled `value`; 0 returns at once.
         /// @throws std::logic_error on a binary semaphore; std::runtime_error if the wait fails or times out
-        void Wait(TimelineValue value, std::uint64_t timeoutNs = std::numeric_limits<std::uint64_t>::max()) const;
+        void Wait(TimelineValue p_value, std::chrono::nanoseconds p_timeout = std::chrono::nanoseconds::max()) const;
 
         /// @brief Reserves `count` values for one frame and returns the base (values base + 1 .. base + count).
         /// @throws std::logic_error on a binary semaphore
-        TimelineValue Reserve(std::uint32_t count);
+        TimelineValue Reserve(std::uint32_t p_count);
 
     private:
         /// @throws std::logic_error naming `operation` if this is a binary semaphore
-        void RequireTimeline(const char* operation) const;
+        void RequireTimeline(const char* p_operation) const;
 
-        const vk::raii::Device* m_device;
-        Type m_type;
+        const vk::raii::Device* m_device{nullptr};
+        Type m_type{};
         vk::raii::Semaphore m_semaphore{nullptr};
         TimelineValue m_issued{0}; ///< timeline only: the highest value handed out by Reserve
     };
