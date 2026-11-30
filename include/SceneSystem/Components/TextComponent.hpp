@@ -41,6 +41,11 @@ namespace Droplet::Scene
 		/// @return The bounding box provided by the component.
 		[[nodiscard]] const NodeBounds *GetBounds() const override { return &m_bounds; }
 		
+		void SetText(const std::string& p_text);
+		void SetColorVec(const glm::vec4& p_color);
+		void SetColor(float p_r, float p_g, float p_b, float p_a);
+		void SetSize(float p_emSize);
+		
 	protected:
 		void StartImpl() override;
 		void UpdateImpl() override;
