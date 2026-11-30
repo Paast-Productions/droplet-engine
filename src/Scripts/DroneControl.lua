@@ -17,10 +17,10 @@ local keyUp      = Key.Space   -- was Key.SPACE in one place, Key.Space in anoth
 local keyDown    = Key.LCTRL   -- was Key.CTRL in one place, Key.LCTRL in another
 
 -- Movement settings
-local maxSpeed = 10.0
-local acceleration = 5.0     -- speeding up along the input direction
-local deceleration = 4.0     -- no input: slowing to a stop
-local braking = 8.0          -- input opposes current motion: turning around
+local maxSpeed = 4.0
+local acceleration = 3.0     -- speeding up along the input direction
+local deceleration = 6.0     -- no input: slowing to a stop
+local braking = 6.0          -- input opposes current motion: turning around
 
 local moveSpeed = 0.0
 
@@ -63,7 +63,7 @@ local fovKick = 0.0
 local AudioPlayer = nil
 
 -- Camera settings
-local mouseSensitivity = 0.005   -- radians per pixel
+local mouseSensitivity = 0.0015   -- radians per pixel
 local maxPitch = math.rad(80.0)      -- pitch limit up/down
 local invertY = false
 
