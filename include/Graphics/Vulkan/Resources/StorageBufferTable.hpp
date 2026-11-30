@@ -18,36 +18,36 @@ namespace Droplet::Graphics::Vulkan
 {
     class Context;
     class DeletionQueue;
-    class BufferTable;
+    class StorageBufferTable;
 
     /// @brief An index in the texture table, freed when the slot is destroyed (retire it with its image)
-    class BufferSlot
+    class StorageBufferSlot
     {
     public:
-        BufferSlot() = default;
+        StorageBufferSlot() = default;
 
-        BufferSlot(BufferTable& table, std::uint32_t index) : m_table(&table), m_index(index)
+        StorageBufferSlot(StorageBufferTable& table, std::uint32_t index) : m_table(&table), m_index(index)
         {
         }
 
-        ~BufferSlot();
+        ~StorageBufferSlot();
 
         // no copy
-        BufferSlot(const BufferSlot&) = delete;
-        BufferSlot& operator=(const BufferSlot&) = delete;
+        StorageBufferSlot(const StorageBufferSlot&) = delete;
+        StorageBufferSlot& operator=(const StorageBufferSlot&) = delete;
 
-        BufferSlot(BufferSlot&& other) noexcept
+        StorageBufferSlot(StorageBufferSlot&& other) noexcept
             : m_table(std::exchange(other.m_table, nullptr)), m_index(other.m_index)
         {
         }
 
-        BufferSlot& operator=(BufferSlot&& other) noexcept;
+        StorageBufferSlot& operator=(StorageBufferSlot&& other) noexcept;
 
         /// @brief The index shaders read the buffer with; 0 for an empty slot
         [[nodiscard]] std::uint32_t Index() const noexcept { return m_index; }
 
     private:
-        BufferTable* m_table = nullptr;
+        StorageBufferTable* m_table = nullptr;
         std::uint32_t m_index = 0;
     };
 
@@ -61,7 +61,7 @@ namespace Droplet::Graphics::Vulkan
      *         An index always names the same range: data rewritten every frame needs a buffer (and slot) per frame
      *         slot, since earlier frames may still be reading the previous one
      */
-    class BufferTable
+    class StorageBufferTable
     {
     public:
         /// Buffer count for zeroed buffer at index 0
@@ -72,14 +72,14 @@ namespace Droplet::Graphics::Vulkan
          * @param context The device; must outlive the table
          * @param framesInFlight The number of frame slots
          */
-        BufferTable(const Context& context, std::uint32_t framesInFlight);
-        ~BufferTable() = default;
+        StorageBufferTable(const Context& context, std::uint32_t framesInFlight);
+        ~StorageBufferTable() = default;
 
         // no copy no move
-        BufferTable(const BufferTable&) = delete;
-        BufferTable& operator=(const BufferTable&) = delete;
-        BufferTable(BufferTable&&) = delete;
-        BufferTable& operator=(BufferTable&&) = delete;
+        StorageBufferTable(const StorageBufferTable&) = delete;
+        StorageBufferTable& operator=(const StorageBufferTable&) = delete;
+        StorageBufferTable(StorageBufferTable&&) = delete;
+        StorageBufferTable& operator=(StorageBufferTable&&) = delete;
 
         /**
          * @brief Gives a buffer an index in the array
@@ -88,7 +88,7 @@ namespace Droplet::Graphics::Vulkan
          * @param range the range shaders can read, defaults to vk::WholeSize to use the entire buffer.
          * @returns The slot holding the index; the index is reused once the slot is destroyed
          */
-        [[nodiscard]] BufferSlot Add(vk::Buffer buffer,
+        [[nodiscard]] StorageBufferSlot Add(vk::Buffer buffer,
                                      vk::DeviceSize offset = 0,
                                      vk::DeviceSize range = vk::WholeSize);
 
@@ -106,7 +106,7 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] vk::DescriptorSetLayout Layout() const noexcept { return *m_layout; }
 
     private:
-        friend class BufferSlot;
+        friend class StorageBufferSlot;
 
         /// @brief What an index currently holds; `version` changes whenever it is (re)assigned
         struct Entry

@@ -2,7 +2,7 @@
  * @file BufferTable.cpp
  * @brief Droplet::Graphics::Vulkan::BufferTable implementation
  */
-#include "Graphics/Vulkan/Resources/BufferTable.hpp"
+#include "Graphics/Vulkan/Resources/StorageBufferTable.hpp"
 
 #include <algorithm>
 #include <array>
@@ -26,7 +26,7 @@ namespace Droplet::Graphics::Vulkan
             vk::ShaderStageFlagBits::eCompute;
     }
 
-    BufferSlot::~BufferSlot()
+    StorageBufferSlot::~StorageBufferSlot()
     {
         // tell the table to free index slot for this on destruction
         if (m_table)
@@ -35,7 +35,7 @@ namespace Droplet::Graphics::Vulkan
         }
     }
 
-    BufferSlot& BufferSlot::operator=(BufferSlot&& other) noexcept
+    StorageBufferSlot& StorageBufferSlot::operator=(StorageBufferSlot&& other) noexcept
     {
         if (this != &other)
         {
@@ -49,7 +49,7 @@ namespace Droplet::Graphics::Vulkan
         return *this;
     }
 
-    BufferTable::BufferTable(const Context& context, std::uint32_t framesInFlight)
+    StorageBufferTable::StorageBufferTable(const Context& context, std::uint32_t framesInFlight)
         : m_context(context)
     {
         // update-after-bind storage sets have their own limits that are usually larger than normal storage buffers
@@ -122,7 +122,7 @@ namespace Droplet::Graphics::Vulkan
     }
 
 
-    BufferSlot BufferTable::Add(vk::Buffer buffer, vk::DeviceSize offset, vk::DeviceSize range)
+    StorageBufferSlot StorageBufferTable::Add(vk::Buffer buffer, vk::DeviceSize offset, vk::DeviceSize range)
     {
         if (!buffer)
         {
@@ -149,18 +149,18 @@ namespace Droplet::Graphics::Vulkan
             .range = range,
             .version = m_nextVersion++
         };
-        return BufferSlot(*this, index);
+        return StorageBufferSlot(*this, index);
     }
 
 
-    void BufferTable::Free(std::uint32_t index)
+    void StorageBufferTable::Free(std::uint32_t index)
     {
         // gpu is done with the buffer, so the index can be reused for another
         m_entries[index] = Entry{};
         m_free.push_back(index);
     }
 
-    void BufferTable::BeginFrame(
+    void StorageBufferTable::BeginFrame(
         std::uint32_t frameSlot,
         DeletionQueue& deletionQueue,
         const QueueTimelineValues& retireValues)
@@ -184,13 +184,13 @@ namespace Droplet::Graphics::Vulkan
         Write(frameSet);
     }
 
-    vk::DescriptorSet BufferTable::Set(std::uint32_t frameSlot) const
+    vk::DescriptorSet StorageBufferTable::Set(std::uint32_t frameSlot) const
     {
         return *m_sets[USE_BINDLESS ? 0 : frameSlot].set;
     }
 
 
-    BufferTable::FrameSet BufferTable::AllocateSet(std::uint32_t capacity) const
+    StorageBufferTable::FrameSet StorageBufferTable::AllocateSet(std::uint32_t capacity) const
     {
         FrameSet frameSet;
         const vk::DescriptorPoolSize poolSize{
@@ -222,7 +222,7 @@ namespace Droplet::Graphics::Vulkan
         return frameSet;
     }
 
-    void BufferTable::Write(FrameSet& frameSet)
+    void StorageBufferTable::Write(FrameSet& frameSet)
     {
         std::vector<vk::DescriptorBufferInfo> infos;
         std::vector<std::uint32_t> indices;

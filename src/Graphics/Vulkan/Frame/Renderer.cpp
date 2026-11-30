@@ -32,7 +32,6 @@ using namespace Droplet;
 
 namespace
 {
-    
     constexpr auto FULLSCREEN_SHADER_PATH = ROOT_PATH "/Assets/Shaders/fullscreen.vs.slang"; ///< fullscreen-triangle vertex shader
     constexpr auto POST_PROCESSING_SHADER_PATH = ROOT_PATH "/Assets/Shaders/postprocess.fs.slang"; ///< post-process fragment shader
     constexpr auto EFFECT_SHADER_PATH = ROOT_PATH "/Assets/Shaders/postprocess.cs.slang"; ///< post-process compute shader
@@ -156,6 +155,9 @@ void Renderer::Render(const Render::RenderWorld& world, [[maybe_unused]] ImDrawD
     m_effectPass.BeginFrame(frame->frameSlot);
     // the texture array this frame binds holds every texture and target Prepare gave an index
     m_device.Textures().BeginFrame(frame->frameSlot, m_device.Deletions(), m_device.Submitter().FrameRetireValues());
+    // the storage buffer array this frame binds holds every texture and target Prepare gave an index
+    m_device.StorageBuffers().BeginFrame(frame->frameSlot, m_device.Deletions(), m_device.Submitter().FrameRetireValues());
+
     m_drawPass.BeginFrame(frame->frameSlot, m_preparedFrame);
     m_textPass.BeginFrame(frame->frameSlot, m_preparedFrame);
 
