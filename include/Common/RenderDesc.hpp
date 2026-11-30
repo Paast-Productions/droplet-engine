@@ -35,7 +35,8 @@ namespace Droplet::Common
         Contrast,    ///< amount: contrast factor (1 = unchanged)
         Invert,
         Blur,        ///< amount: radius in pixels
-        AutoExposure ///< amount: brightness the average is brought to, relative to mid grey (1 = 0.18)
+        AutoExposure,///< amount: brightness the average is brought to, relative to mid grey (1 = 0.18)
+        Noise
     };
 
     inline const char* ToString(PostEffect effect)
@@ -47,6 +48,7 @@ namespace Droplet::Common
         case PostEffect::Invert: return "Invert";
         case PostEffect::Blur: return "Blur";
         case PostEffect::AutoExposure: return "AutoExposure";
+        case PostEffect::Noise: return "Noise";
         }
         return "UNKNOWN";
     }
