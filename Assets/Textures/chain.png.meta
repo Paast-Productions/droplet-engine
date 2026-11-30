@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "chain",
+            "guid": 1145391030251767110,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "chain",
+            "type": 1
+        }
+    ]
+}

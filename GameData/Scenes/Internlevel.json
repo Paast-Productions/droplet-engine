@@ -56,7 +56,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7854,
+            "id": 8459,
             "name": "Seafloor",
             "transform": {
                 "position": [
@@ -135,7 +135,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 7857,
+                            "id": 8462,
                             "name": "Pod Exterior",
                             "transform": {
                                 "position": [
@@ -211,7 +211,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 7859,
+                                    "id": 8464,
                                     "name": "Door",
                                     "transform": {
                                         "position": [
@@ -236,7 +236,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 7858,
+                            "id": 8463,
                             "name": "Pod Door",
                             "transform": {
                                 "position": [
@@ -263,7 +263,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 7860,
+                            "id": 8465,
                             "name": "InteractionButton",
                             "transform": {
                                 "position": [
@@ -290,8 +290,8 @@
                         {
                             "active": true,
                             "data": {
-                                "button": 7860,
-                                "drone": 7963,
+                                "button": 8465,
+                                "drone": 8568,
                                 "hasTransitionPeriod": false,
                                 "reach": 1.0,
                                 "targetSceneName": "BoatScene"
@@ -301,7 +301,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 7856,
+                    "id": 8461,
                     "name": "Pod",
                     "transform": {
                         "position": [
@@ -329,7 +329,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7862,
+                            "id": 8467,
                             "name": "Seagrass_2_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_1.json",
                             "transform": {
@@ -355,7 +355,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7863,
+                            "id": 8468,
                             "name": "Seagrass_2_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_1.json",
                             "transform": {
@@ -381,7 +381,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7864,
+                            "id": 8469,
                             "name": "Seagrass_2_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_3.json",
                             "transform": {
@@ -407,7 +407,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7865,
+                            "id": 8470,
                             "name": "Seagrass_3_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_2.json",
                             "transform": {
@@ -433,7 +433,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7866,
+                            "id": 8471,
                             "name": "Seagrass_2_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_1.json",
                             "transform": {
@@ -459,7 +459,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7867,
+                            "id": 8472,
                             "name": "Seagrass_3_5",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_5.json",
                             "transform": {
@@ -485,7 +485,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7868,
+                            "id": 8473,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -511,7 +511,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7872,
+                            "id": 8477,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -537,7 +537,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7876,
+                            "id": 8481,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -563,7 +563,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7880,
+                            "id": 8485,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -589,7 +589,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7884,
+                            "id": 8489,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -615,7 +615,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7888,
+                            "id": 8493,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -641,7 +641,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7892,
+                            "id": 8497,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -667,7 +667,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7896,
+                            "id": 8501,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -693,7 +693,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7900,
+                            "id": 8505,
                             "name": "Seagrass_2_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_2.json",
                             "transform": {
@@ -719,7 +719,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7901,
+                            "id": 8506,
                             "name": "Seagrass_2_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_3.json",
                             "transform": {
@@ -745,7 +745,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7902,
+                            "id": 8507,
                             "name": "Seagrass_3_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_3.json",
                             "transform": {
@@ -774,7 +774,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7904,
+                                    "id": 8509,
                                     "name": "Seagrass_4_1",
                                     "prefab": "GameData\\Prefabs\\Seagrass_4_1.json",
                                     "transform": {
@@ -800,7 +800,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7905,
+                                    "id": 8510,
                                     "name": "Kelp",
                                     "prefab": "GameData\\Prefabs\\Kelp.json",
                                     "transform": {
@@ -826,7 +826,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7909,
+                                    "id": 8514,
                                     "name": "Kelp",
                                     "prefab": "GameData\\Prefabs\\Kelp.json",
                                     "transform": {
@@ -852,7 +852,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7913,
+                                    "id": 8518,
                                     "name": "Kelp",
                                     "prefab": "GameData\\Prefabs\\Kelp.json",
                                     "transform": {
@@ -878,7 +878,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 7903,
+                            "id": 8508,
                             "name": "LeftHill",
                             "transform": {
                                 "position": [
@@ -906,7 +906,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7918,
+                                    "id": 8523,
                                     "name": "Seagrass_4_1",
                                     "prefab": "GameData\\Prefabs\\Seagrass_4_1.json",
                                     "transform": {
@@ -932,7 +932,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7919,
+                                    "id": 8524,
                                     "name": "Seagrass_4_1",
                                     "prefab": "GameData\\Prefabs\\Seagrass_4_1.json",
                                     "transform": {
@@ -958,7 +958,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7920,
+                                    "id": 8525,
                                     "name": "Seagrass_4_1",
                                     "prefab": "GameData\\Prefabs\\Seagrass_4_1.json",
                                     "transform": {
@@ -984,7 +984,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7921,
+                                    "id": 8526,
                                     "name": "Kelp",
                                     "prefab": "GameData\\Prefabs\\Kelp.json",
                                     "transform": {
@@ -1010,7 +1010,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7925,
+                                    "id": 8530,
                                     "name": "Kelp",
                                     "prefab": "GameData\\Prefabs\\Kelp.json",
                                     "transform": {
@@ -1036,7 +1036,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7929,
+                                    "id": 8534,
                                     "name": "Kelp",
                                     "prefab": "GameData\\Prefabs\\Kelp.json",
                                     "transform": {
@@ -1062,7 +1062,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7933,
+                                    "id": 8538,
                                     "name": "Kelp",
                                     "prefab": "GameData\\Prefabs\\Kelp.json",
                                     "transform": {
@@ -1088,7 +1088,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7937,
+                                    "id": 8542,
                                     "name": "Kelp",
                                     "prefab": "GameData\\Prefabs\\Kelp.json",
                                     "transform": {
@@ -1114,7 +1114,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7941,
+                                    "id": 8546,
                                     "name": "Kelp",
                                     "prefab": "GameData\\Prefabs\\Kelp.json",
                                     "transform": {
@@ -1140,7 +1140,7 @@
                                     "active": true,
                                     "collisionLayerMask": 1,
                                     "drawLayer": 1,
-                                    "id": 7945,
+                                    "id": 8550,
                                     "name": "Kelp",
                                     "prefab": "GameData\\Prefabs\\Kelp.json",
                                     "transform": {
@@ -1166,7 +1166,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 7917,
+                            "id": 8522,
                             "name": "RightHill",
                             "transform": {
                                 "position": [
@@ -1191,7 +1191,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 7861,
+                    "id": 8466,
                     "name": "Valleyfoliage",
                     "transform": {
                         "position": [
@@ -1219,7 +1219,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7950,
+                            "id": 8555,
                             "name": "Seagrass_2_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_1.json",
                             "transform": {
@@ -1245,7 +1245,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7951,
+                            "id": 8556,
                             "name": "Seagrass_3_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_3.json",
                             "transform": {
@@ -1271,7 +1271,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7952,
+                            "id": 8557,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -1297,7 +1297,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7953,
+                            "id": 8558,
                             "name": "Seagrass_1_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_1_3.json",
                             "transform": {
@@ -1323,7 +1323,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7954,
+                            "id": 8559,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -1349,7 +1349,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7955,
+                            "id": 8560,
                             "name": "Scallop",
                             "prefab": "GameData\\Prefabs\\Scallop.json",
                             "transform": {
@@ -1375,7 +1375,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7956,
+                            "id": 8561,
                             "name": "Seagrass_4_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_4_1.json",
                             "transform": {
@@ -1401,7 +1401,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7957,
+                            "id": 8562,
                             "name": "Scallop",
                             "prefab": "GameData\\Prefabs\\Scallop.json",
                             "transform": {
@@ -1427,7 +1427,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7958,
+                            "id": 8563,
                             "name": "Scallop",
                             "prefab": "GameData\\Prefabs\\Scallop.json",
                             "transform": {
@@ -1453,7 +1453,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7959,
+                            "id": 8564,
                             "name": "Scallop",
                             "prefab": "GameData\\Prefabs\\Scallop.json",
                             "transform": {
@@ -1479,7 +1479,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7960,
+                            "id": 8565,
                             "name": "Scallop",
                             "prefab": "GameData\\Prefabs\\Scallop.json",
                             "transform": {
@@ -1505,7 +1505,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7961,
+                            "id": 8566,
                             "name": "Scallop",
                             "prefab": "GameData\\Prefabs\\Scallop.json",
                             "transform": {
@@ -1531,7 +1531,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 7962,
+                            "id": 8567,
                             "name": "Scallop",
                             "prefab": "GameData\\Prefabs\\Scallop.json",
                             "transform": {
@@ -1557,7 +1557,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 7949,
+                    "id": 8554,
                     "name": "Environment",
                     "transform": {
                         "position": [
@@ -1582,7 +1582,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 7855,
+            "id": 8460,
             "name": "Spawn",
             "transform": {
                 "position": [
@@ -1607,7 +1607,7 @@
             "active": true,
             "collisionLayerMask": 33,
             "drawLayer": 1,
-            "id": 7963,
+            "id": 8568,
             "name": "Drone",
             "prefab": "GameData\\Prefabs\\Drone.json",
             "transform": {
@@ -1665,7 +1665,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 7974,
+                            "id": 8579,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -1751,7 +1751,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"overlayGracePeriod\":0.1,\"outsideTemp\":150,\"activeTime\":5,\"inactiveTime\":15,\"temperatureScaling\":0.05,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"temperatureChangeRate\":2,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTimeMin\":4}",
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"temperatureChangeRate\":2,\"temperatureScaling\":0.05,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"overlayGracePeriod\":0.1,\"damageScaling\":5,\"outsideTemp\":150}",
                                         "filepath": "Heat.lua"
                                     },
                                     "id": 6,
@@ -1776,7 +1776,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 7975,
+                            "id": 8580,
                             "name": "Heat",
                             "transform": {
                                 "position": [
@@ -1830,7 +1830,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7977,
+                                    "id": 8582,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -1881,7 +1881,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7978,
+                                    "id": 8583,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -1932,7 +1932,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7979,
+                                    "id": 8584,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -1983,7 +1983,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7980,
+                                    "id": 8585,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2034,7 +2034,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7981,
+                                    "id": 8586,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2085,7 +2085,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7982,
+                                    "id": 8587,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2136,7 +2136,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7983,
+                                    "id": 8588,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2187,7 +2187,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7984,
+                                    "id": 8589,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2214,7 +2214,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.08500000089407},\"velRange\":{\"max\":{\"z\":0.30000001192093,\"x\":0.30000001192093,\"y\":2.5},\"min\":{\"z\":-0.30000001192093,\"x\":-0.30000001192093,\"y\":0.89999997615814}},\"sizeRange\":{\"max\":3,\"min\":1},\"lifetimeRange\":{\"max\":5.5,\"min\":2.5},\"spawnBox\":{\"max\":{\"z\":0,\"x\":0,\"y\":0},\"min\":{\"z\":0,\"x\":0,\"y\":0}}}",
+                                        "data": "{\"sizeRange\":{\"min\":1,\"max\":3},\"lifetimeRange\":{\"min\":2.5,\"max\":5.5},\"space\":0,\"grav\":{\"y\":0.08500000089407,\"z\":0,\"x\":0},\"spawnBox\":{\"min\":{\"y\":0,\"z\":0,\"x\":0},\"max\":{\"y\":0,\"z\":0,\"x\":0}},\"velRange\":{\"min\":{\"y\":0.89999997615814,\"z\":-0.30000001192093,\"x\":-0.30000001192093},\"max\":{\"y\":2.5,\"z\":0.30000001192093,\"x\":0.30000001192093}}}",
                                         "filepath": "HazardEffect.lua"
                                     },
                                     "id": 1,
@@ -2222,7 +2222,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 7976,
+                            "id": 8581,
                             "name": "Heat ParticleSystem",
                             "transform": {
                                 "position": [
@@ -2247,7 +2247,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 7973,
+                    "id": 8578,
                     "name": "VolcanoMedium",
                     "transform": {
                         "position": [
@@ -2301,7 +2301,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 7986,
+                            "id": 8591,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -2387,7 +2387,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"overlayGracePeriod\":0.1,\"outsideTemp\":150,\"activeTime\":5,\"inactiveTime\":15,\"temperatureScaling\":0.05,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"temperatureChangeRate\":2,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTimeMin\":4}",
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"overlayGracePeriod\":0.10000000149012,\"damageScaling\":5,\"outsideTemp\":150}",
                                         "filepath": "Heat.lua"
                                     },
                                     "id": 6,
@@ -2412,7 +2412,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 7987,
+                            "id": 8592,
                             "name": "Heat",
                             "transform": {
                                 "position": [
@@ -2466,7 +2466,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7989,
+                                    "id": 8594,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2517,7 +2517,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7990,
+                                    "id": 8595,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2568,7 +2568,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7991,
+                                    "id": 8596,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2619,7 +2619,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7992,
+                                    "id": 8597,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2670,7 +2670,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7993,
+                                    "id": 8598,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2721,7 +2721,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7994,
+                                    "id": 8599,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2772,7 +2772,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7995,
+                                    "id": 8600,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2823,7 +2823,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 7996,
+                                    "id": 8601,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -2850,7 +2850,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.08500000089407},\"velRange\":{\"max\":{\"z\":0.30000001192093,\"x\":0.30000001192093,\"y\":2.5},\"min\":{\"z\":-0.30000001192093,\"x\":-0.30000001192093,\"y\":0.89999997615814}},\"sizeRange\":{\"max\":3,\"min\":1},\"lifetimeRange\":{\"max\":5.5,\"min\":2.5},\"spawnBox\":{\"max\":{\"z\":0,\"x\":0,\"y\":0},\"min\":{\"z\":0,\"x\":0,\"y\":0}}}",
+                                        "data": "{\"sizeRange\":{\"min\":1,\"max\":3},\"lifetimeRange\":{\"min\":2.5,\"max\":5.5},\"space\":0,\"grav\":{\"y\":0.08500000089407,\"z\":0,\"x\":0},\"spawnBox\":{\"min\":{\"y\":0,\"z\":0,\"x\":0},\"max\":{\"y\":0,\"z\":0,\"x\":0}},\"velRange\":{\"min\":{\"y\":0.89999997615814,\"z\":-0.30000001192093,\"x\":-0.30000001192093},\"max\":{\"y\":2.5,\"z\":0.30000001192093,\"x\":0.30000001192093}}}",
                                         "filepath": "HazardEffect.lua"
                                     },
                                     "id": 1,
@@ -2858,7 +2858,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 7988,
+                            "id": 8593,
                             "name": "Heat ParticleSystem",
                             "transform": {
                                 "position": [
@@ -2883,7 +2883,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 7985,
+                    "id": 8590,
                     "name": "VolcanoMedium",
                     "transform": {
                         "position": [
@@ -2937,7 +2937,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 7998,
+                            "id": 8603,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -3023,7 +3023,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"overlayGracePeriod\":0.1,\"outsideTemp\":150,\"activeTime\":5,\"inactiveTime\":15,\"temperatureScaling\":0.05,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"temperatureChangeRate\":2,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTimeMin\":4}",
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"overlayGracePeriod\":0.10000000149012,\"damageScaling\":5,\"outsideTemp\":150}",
                                         "filepath": "Heat.lua"
                                     },
                                     "id": 6,
@@ -3048,7 +3048,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 7999,
+                            "id": 8604,
                             "name": "Heat",
                             "transform": {
                                 "position": [
@@ -3102,7 +3102,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8001,
+                                    "id": 8606,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3153,7 +3153,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8002,
+                                    "id": 8607,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3204,7 +3204,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8003,
+                                    "id": 8608,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3255,7 +3255,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8004,
+                                    "id": 8609,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3306,7 +3306,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8005,
+                                    "id": 8610,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3357,7 +3357,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8006,
+                                    "id": 8611,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3408,7 +3408,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8007,
+                                    "id": 8612,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3459,7 +3459,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8008,
+                                    "id": 8613,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3486,7 +3486,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.08500000089407},\"velRange\":{\"max\":{\"z\":0.30000001192093,\"x\":0.30000001192093,\"y\":2.5},\"min\":{\"z\":-0.30000001192093,\"x\":-0.30000001192093,\"y\":0.89999997615814}},\"sizeRange\":{\"max\":3,\"min\":1},\"lifetimeRange\":{\"max\":5.5,\"min\":2.5},\"spawnBox\":{\"max\":{\"z\":0,\"x\":0,\"y\":0},\"min\":{\"z\":0,\"x\":0,\"y\":0}}}",
+                                        "data": "{\"sizeRange\":{\"min\":1,\"max\":3},\"lifetimeRange\":{\"min\":2.5,\"max\":5.5},\"space\":0,\"grav\":{\"y\":0.08500000089407,\"z\":0,\"x\":0},\"spawnBox\":{\"min\":{\"y\":0,\"z\":0,\"x\":0},\"max\":{\"y\":0,\"z\":0,\"x\":0}},\"velRange\":{\"min\":{\"y\":0.89999997615814,\"z\":-0.30000001192093,\"x\":-0.30000001192093},\"max\":{\"y\":2.5,\"z\":0.30000001192093,\"x\":0.30000001192093}}}",
                                         "filepath": "HazardEffect.lua"
                                     },
                                     "id": 1,
@@ -3494,7 +3494,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8000,
+                            "id": 8605,
                             "name": "Heat ParticleSystem",
                             "transform": {
                                 "position": [
@@ -3519,7 +3519,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 7997,
+                    "id": 8602,
                     "name": "VolcanoMedium",
                     "transform": {
                         "position": [
@@ -3573,7 +3573,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8010,
+                            "id": 8615,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -3659,7 +3659,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"overlayGracePeriod\":0.1,\"outsideTemp\":150,\"activeTime\":5,\"inactiveTime\":15,\"temperatureScaling\":0.05,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"temperatureChangeRate\":2,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTimeMin\":4}",
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"temperatureChangeRate\":2,\"temperatureScaling\":0.05,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"overlayGracePeriod\":0.1,\"damageScaling\":5,\"outsideTemp\":150}",
                                         "filepath": "Heat.lua"
                                     },
                                     "id": 6,
@@ -3684,7 +3684,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8011,
+                            "id": 8616,
                             "name": "Heat",
                             "transform": {
                                 "position": [
@@ -3738,7 +3738,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8013,
+                                    "id": 8618,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3789,7 +3789,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8014,
+                                    "id": 8619,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3840,7 +3840,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8015,
+                                    "id": 8620,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3891,7 +3891,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8016,
+                                    "id": 8621,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3942,7 +3942,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8017,
+                                    "id": 8622,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -3993,7 +3993,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8018,
+                                    "id": 8623,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -4020,7 +4020,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232},\"velRange\":{\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5},\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5}},\"sizeRange\":{\"max\":0.69999998807907,\"min\":0.30000001192093},\"lifetimeRange\":{\"max\":5,\"min\":2},\"spawnBox\":{\"max\":{\"z\":0,\"x\":0,\"y\":0},\"min\":{\"z\":0,\"x\":0,\"y\":0}}}",
+                                        "data": "{\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"space\":0,\"grav\":{\"y\":0.075000002980232,\"z\":0,\"x\":0},\"spawnBox\":{\"min\":{\"y\":0,\"z\":0,\"x\":0},\"max\":{\"y\":0,\"z\":0,\"x\":0}},\"velRange\":{\"min\":{\"y\":0.5,\"z\":-0.20000000298023,\"x\":-0.20000000298023},\"max\":{\"y\":1.5,\"z\":0.20000000298023,\"x\":0.20000000298023}}}",
                                         "filepath": "HazardEffect.lua"
                                     },
                                     "id": 1,
@@ -4028,7 +4028,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8012,
+                            "id": 8617,
                             "name": "Heat ParticleSystem",
                             "transform": {
                                 "position": [
@@ -4053,7 +4053,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8009,
+                    "id": 8614,
                     "name": "VolcanoSmall",
                     "transform": {
                         "position": [
@@ -4107,7 +4107,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8020,
+                            "id": 8625,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -4193,7 +4193,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"overlayGracePeriod\":0.1,\"outsideTemp\":150,\"activeTime\":5,\"inactiveTime\":15,\"temperatureScaling\":0.05,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"temperatureChangeRate\":2,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTimeMin\":4}",
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"temperatureChangeRate\":2,\"temperatureScaling\":0.05,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"overlayGracePeriod\":0.1,\"damageScaling\":5,\"outsideTemp\":150}",
                                         "filepath": "Heat.lua"
                                     },
                                     "id": 6,
@@ -4218,7 +4218,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8021,
+                            "id": 8626,
                             "name": "Heat",
                             "transform": {
                                 "position": [
@@ -4272,7 +4272,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8023,
+                                    "id": 8628,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -4323,7 +4323,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8024,
+                                    "id": 8629,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -4374,7 +4374,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8025,
+                                    "id": 8630,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -4425,7 +4425,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8026,
+                                    "id": 8631,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -4476,7 +4476,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8027,
+                                    "id": 8632,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -4527,7 +4527,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8028,
+                                    "id": 8633,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -4554,7 +4554,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232},\"velRange\":{\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5},\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5}},\"sizeRange\":{\"max\":0.69999998807907,\"min\":0.30000001192093},\"lifetimeRange\":{\"max\":5,\"min\":2},\"spawnBox\":{\"max\":{\"z\":0,\"x\":0,\"y\":0},\"min\":{\"z\":0,\"x\":0,\"y\":0}}}",
+                                        "data": "{\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"space\":0,\"grav\":{\"y\":0.075000002980232,\"z\":0,\"x\":0},\"spawnBox\":{\"min\":{\"y\":0,\"z\":0,\"x\":0},\"max\":{\"y\":0,\"z\":0,\"x\":0}},\"velRange\":{\"min\":{\"y\":0.5,\"z\":-0.20000000298023,\"x\":-0.20000000298023},\"max\":{\"y\":1.5,\"z\":0.20000000298023,\"x\":0.20000000298023}}}",
                                         "filepath": "HazardEffect.lua"
                                     },
                                     "id": 1,
@@ -4562,7 +4562,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8022,
+                            "id": 8627,
                             "name": "Heat ParticleSystem",
                             "transform": {
                                 "position": [
@@ -4587,7 +4587,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8019,
+                    "id": 8624,
                     "name": "VolcanoSmall",
                     "transform": {
                         "position": [
@@ -4641,7 +4641,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8030,
+                            "id": 8635,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -4727,7 +4727,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"overlayGracePeriod\":0.1,\"outsideTemp\":150,\"activeTime\":5,\"inactiveTime\":15,\"temperatureScaling\":0.05,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"temperatureChangeRate\":2,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTimeMin\":4}",
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"temperatureChangeRate\":2,\"temperatureScaling\":0.05,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"overlayGracePeriod\":0.1,\"damageScaling\":5,\"outsideTemp\":150}",
                                         "filepath": "Heat.lua"
                                     },
                                     "id": 6,
@@ -4752,7 +4752,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8031,
+                            "id": 8636,
                             "name": "Heat",
                             "transform": {
                                 "position": [
@@ -4806,7 +4806,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8033,
+                                    "id": 8638,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -4857,7 +4857,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8034,
+                                    "id": 8639,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -4908,7 +4908,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8035,
+                                    "id": 8640,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -4959,7 +4959,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8036,
+                                    "id": 8641,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -5010,7 +5010,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8037,
+                                    "id": 8642,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -5061,7 +5061,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8038,
+                                    "id": 8643,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -5088,7 +5088,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232},\"velRange\":{\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5},\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5}},\"sizeRange\":{\"max\":0.69999998807907,\"min\":0.30000001192093},\"lifetimeRange\":{\"max\":5,\"min\":2},\"spawnBox\":{\"max\":{\"z\":0,\"x\":0,\"y\":0},\"min\":{\"z\":0,\"x\":0,\"y\":0}}}",
+                                        "data": "{\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"space\":0,\"grav\":{\"y\":0.075000002980232,\"z\":0,\"x\":0},\"spawnBox\":{\"min\":{\"y\":0,\"z\":0,\"x\":0},\"max\":{\"y\":0,\"z\":0,\"x\":0}},\"velRange\":{\"min\":{\"y\":0.5,\"z\":-0.20000000298023,\"x\":-0.20000000298023},\"max\":{\"y\":1.5,\"z\":0.20000000298023,\"x\":0.20000000298023}}}",
                                         "filepath": "HazardEffect.lua"
                                     },
                                     "id": 1,
@@ -5096,7 +5096,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8032,
+                            "id": 8637,
                             "name": "Heat ParticleSystem",
                             "transform": {
                                 "position": [
@@ -5121,7 +5121,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8029,
+                    "id": 8634,
                     "name": "VolcanoSmall",
                     "transform": {
                         "position": [
@@ -5175,7 +5175,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8040,
+                            "id": 8645,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -5261,7 +5261,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"overlayGracePeriod\":0.1,\"outsideTemp\":150,\"activeTime\":5,\"inactiveTime\":15,\"temperatureScaling\":0.05,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"temperatureChangeRate\":2,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTimeMin\":4}",
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"temperatureChangeRate\":2,\"temperatureScaling\":0.05,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"overlayGracePeriod\":0.1,\"damageScaling\":5,\"outsideTemp\":150}",
                                         "filepath": "Heat.lua"
                                     },
                                     "id": 6,
@@ -5286,7 +5286,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8041,
+                            "id": 8646,
                             "name": "Heat",
                             "transform": {
                                 "position": [
@@ -5340,7 +5340,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8043,
+                                    "id": 8648,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -5391,7 +5391,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8044,
+                                    "id": 8649,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -5442,7 +5442,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8045,
+                                    "id": 8650,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -5493,7 +5493,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8046,
+                                    "id": 8651,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -5544,7 +5544,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8047,
+                                    "id": 8652,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -5595,7 +5595,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8048,
+                                    "id": 8653,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -5622,7 +5622,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232},\"velRange\":{\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5},\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5}},\"sizeRange\":{\"max\":0.69999998807907,\"min\":0.30000001192093},\"lifetimeRange\":{\"max\":5,\"min\":2},\"spawnBox\":{\"max\":{\"z\":0,\"x\":0,\"y\":0},\"min\":{\"z\":0,\"x\":0,\"y\":0}}}",
+                                        "data": "{\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"space\":0,\"grav\":{\"y\":0.075000002980232,\"z\":0,\"x\":0},\"spawnBox\":{\"min\":{\"y\":0,\"z\":0,\"x\":0},\"max\":{\"y\":0,\"z\":0,\"x\":0}},\"velRange\":{\"min\":{\"y\":0.5,\"z\":-0.20000000298023,\"x\":-0.20000000298023},\"max\":{\"y\":1.5,\"z\":0.20000000298023,\"x\":0.20000000298023}}}",
                                         "filepath": "HazardEffect.lua"
                                     },
                                     "id": 1,
@@ -5630,7 +5630,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8042,
+                            "id": 8647,
                             "name": "Heat ParticleSystem",
                             "transform": {
                                 "position": [
@@ -5655,7 +5655,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8039,
+                    "id": 8644,
                     "name": "VolcanoSmall",
                     "transform": {
                         "position": [
@@ -5709,7 +5709,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8050,
+                            "id": 8655,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -5795,7 +5795,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"overlayGracePeriod\":0.1,\"outsideTemp\":150,\"activeTime\":5,\"inactiveTime\":15,\"temperatureScaling\":0.05,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"temperatureChangeRate\":2,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTimeMin\":4}",
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"temperatureChangeRate\":2,\"temperatureScaling\":0.05,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"overlayGracePeriod\":0.1,\"damageScaling\":5,\"outsideTemp\":150}",
                                         "filepath": "Heat.lua"
                                     },
                                     "id": 6,
@@ -5820,7 +5820,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8051,
+                            "id": 8656,
                             "name": "Heat",
                             "transform": {
                                 "position": [
@@ -5874,7 +5874,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8053,
+                                    "id": 8658,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -5925,7 +5925,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8054,
+                                    "id": 8659,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -5976,7 +5976,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8055,
+                                    "id": 8660,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -6027,7 +6027,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8056,
+                                    "id": 8661,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -6078,7 +6078,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8057,
+                                    "id": 8662,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -6129,7 +6129,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8058,
+                                    "id": 8663,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -6180,7 +6180,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8059,
+                                    "id": 8664,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -6231,7 +6231,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8060,
+                                    "id": 8665,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -6282,7 +6282,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8061,
+                                    "id": 8666,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -6333,7 +6333,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8062,
+                                    "id": 8667,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -6384,7 +6384,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8063,
+                                    "id": 8668,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -6435,7 +6435,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8064,
+                                    "id": 8669,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -6486,7 +6486,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8065,
+                                    "id": 8670,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -6537,7 +6537,7 @@
                                         }
                                     ],
                                     "drawLayer": 4,
-                                    "id": 8066,
+                                    "id": 8671,
                                     "name": "Heat Particle",
                                     "transform": {
                                         "position": [
@@ -6564,7 +6564,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.25},\"velRange\":{\"max\":{\"z\":0.5,\"x\":0.5,\"y\":8},\"min\":{\"z\":-0.5,\"x\":-0.5,\"y\":2}},\"sizeRange\":{\"max\":18,\"min\":5},\"lifetimeRange\":{\"max\":6,\"min\":3},\"spawnBox\":{\"max\":{\"z\":0,\"x\":0,\"y\":0},\"min\":{\"z\":0,\"x\":0,\"y\":0}}}",
+                                        "data": "{\"sizeRange\":{\"min\":5,\"max\":18},\"lifetimeRange\":{\"min\":3,\"max\":6},\"space\":0,\"grav\":{\"y\":0.25,\"z\":0,\"x\":0},\"spawnBox\":{\"min\":{\"y\":0,\"z\":0,\"x\":0},\"max\":{\"y\":0,\"z\":0,\"x\":0}},\"velRange\":{\"min\":{\"y\":2,\"z\":-0.5,\"x\":-0.5},\"max\":{\"y\":8,\"z\":0.5,\"x\":0.5}}}",
                                         "filepath": "HazardEffect.lua"
                                     },
                                     "id": 1,
@@ -6572,7 +6572,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8052,
+                            "id": 8657,
                             "name": "Heat ParticleSystem",
                             "transform": {
                                 "position": [
@@ -6597,7 +6597,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8049,
+                    "id": 8654,
                     "name": "VolcanoLarge",
                     "transform": {
                         "position": [
@@ -6622,7 +6622,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 7972,
+            "id": 8577,
             "name": "Volcanoes",
             "transform": {
                 "position": [
@@ -6653,7 +6653,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8069,
+                            "id": 8674,
                             "name": "Seagrass_2_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_2.json",
                             "transform": {
@@ -6679,7 +6679,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8070,
+                            "id": 8675,
                             "name": "Seagrass_2_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_3.json",
                             "transform": {
@@ -6705,7 +6705,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8071,
+                            "id": 8676,
                             "name": "Seagrass_2_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_3.json",
                             "transform": {
@@ -6731,7 +6731,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8072,
+                            "id": 8677,
                             "name": "Seagrass_2_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_2.json",
                             "transform": {
@@ -6757,7 +6757,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8073,
+                            "id": 8678,
                             "name": "Seagrass_3_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_1.json",
                             "transform": {
@@ -6783,7 +6783,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8074,
+                            "id": 8679,
                             "name": "Seagrass_2_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_2.json",
                             "transform": {
@@ -6809,7 +6809,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8075,
+                            "id": 8680,
                             "name": "Seagrass_2_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_2.json",
                             "transform": {
@@ -6835,7 +6835,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8076,
+                            "id": 8681,
                             "name": "Seagrass_2_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_3.json",
                             "transform": {
@@ -6861,7 +6861,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8077,
+                            "id": 8682,
                             "name": "Seagrass_2_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_3.json",
                             "transform": {
@@ -6887,7 +6887,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8078,
+                            "id": 8683,
                             "name": "Seagrass_2_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_2.json",
                             "transform": {
@@ -6913,7 +6913,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8079,
+                            "id": 8684,
                             "name": "Seagrass_3_5",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_5.json",
                             "transform": {
@@ -6939,7 +6939,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8080,
+                            "id": 8685,
                             "name": "Seagrass_3_5",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_5.json",
                             "transform": {
@@ -6965,7 +6965,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8081,
+                            "id": 8686,
                             "name": "Seagrass_3_5",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_5.json",
                             "transform": {
@@ -6991,7 +6991,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8082,
+                            "id": 8687,
                             "name": "Seagrass_3_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_2.json",
                             "transform": {
@@ -7017,7 +7017,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8083,
+                            "id": 8688,
                             "name": "Seagrass_2_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_3.json",
                             "transform": {
@@ -7043,7 +7043,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8084,
+                            "id": 8689,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7069,7 +7069,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8088,
+                            "id": 8693,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7095,7 +7095,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8092,
+                            "id": 8697,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7121,7 +7121,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8096,
+                            "id": 8701,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7147,7 +7147,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8100,
+                            "id": 8705,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7173,7 +7173,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8104,
+                            "id": 8709,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7199,7 +7199,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8108,
+                            "id": 8713,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7225,7 +7225,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8112,
+                            "id": 8717,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7251,7 +7251,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8116,
+                            "id": 8721,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7277,7 +7277,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8120,
+                            "id": 8725,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7303,7 +7303,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8124,
+                            "id": 8729,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7329,7 +7329,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8128,
+                            "id": 8733,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7355,7 +7355,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8132,
+                            "id": 8737,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7381,7 +7381,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8136,
+                            "id": 8741,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7407,7 +7407,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8068,
+                    "id": 8673,
                     "name": "Foliage",
                     "transform": {
                         "position": [
@@ -7435,7 +7435,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8141,
+                            "id": 8746,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -7461,7 +7461,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8142,
+                            "id": 8747,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -7487,7 +7487,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8143,
+                            "id": 8748,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -7513,7 +7513,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8144,
+                            "id": 8749,
                             "name": "Seagrass_4_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_4_1.json",
                             "transform": {
@@ -7539,7 +7539,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8145,
+                            "id": 8750,
                             "name": "Seagrass_4_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_4_1.json",
                             "transform": {
@@ -7565,7 +7565,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8146,
+                            "id": 8751,
                             "name": "Seagrass_4_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_4_1.json",
                             "transform": {
@@ -7591,7 +7591,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8147,
+                            "id": 8752,
                             "name": "Seagrass_4_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_4_1.json",
                             "transform": {
@@ -7617,7 +7617,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8148,
+                            "id": 8753,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7643,7 +7643,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8152,
+                            "id": 8757,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7669,7 +7669,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8156,
+                            "id": 8761,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7695,7 +7695,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8160,
+                            "id": 8765,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7721,7 +7721,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8164,
+                            "id": 8769,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7747,7 +7747,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8168,
+                            "id": 8773,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7773,7 +7773,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8172,
+                            "id": 8777,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7799,7 +7799,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8176,
+                            "id": 8781,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7825,7 +7825,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8180,
+                            "id": 8785,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7851,7 +7851,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8184,
+                            "id": 8789,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7877,7 +7877,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8188,
+                            "id": 8793,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -7903,7 +7903,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8140,
+                    "id": 8745,
                     "name": "Opening",
                     "transform": {
                         "position": [
@@ -7931,7 +7931,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8193,
+                            "id": 8798,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -7957,7 +7957,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8194,
+                            "id": 8799,
                             "name": "Seagrass_2_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_2.json",
                             "transform": {
@@ -7983,7 +7983,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8195,
+                            "id": 8800,
                             "name": "Seagrass_3_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_2.json",
                             "transform": {
@@ -8009,7 +8009,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8196,
+                            "id": 8801,
                             "name": "Seagrass_3_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_1.json",
                             "transform": {
@@ -8035,7 +8035,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8197,
+                            "id": 8802,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -8061,7 +8061,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8201,
+                            "id": 8806,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -8087,7 +8087,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8192,
+                    "id": 8797,
                     "name": "BigCliffRock",
                     "transform": {
                         "position": [
@@ -8115,7 +8115,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8206,
+                            "id": 8811,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -8141,7 +8141,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8207,
+                            "id": 8812,
                             "name": "Seagrass_2_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_2.json",
                             "transform": {
@@ -8167,7 +8167,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8208,
+                            "id": 8813,
                             "name": "Seagrass_3_5",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_5.json",
                             "transform": {
@@ -8193,7 +8193,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8209,
+                            "id": 8814,
                             "name": "Seagrass_1_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_1_1.json",
                             "transform": {
@@ -8219,7 +8219,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8210,
+                            "id": 8815,
                             "name": "Seagrass_1_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_1_3.json",
                             "transform": {
@@ -8245,7 +8245,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8211,
+                            "id": 8816,
                             "name": "Seagrass_3_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_2.json",
                             "transform": {
@@ -8271,7 +8271,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8212,
+                            "id": 8817,
                             "name": "Seagrass_1_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_1_3.json",
                             "transform": {
@@ -8297,7 +8297,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8213,
+                            "id": 8818,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -8323,7 +8323,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8214,
+                            "id": 8819,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -8349,7 +8349,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8218,
+                            "id": 8823,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -8375,7 +8375,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8222,
+                            "id": 8827,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -8401,7 +8401,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8226,
+                            "id": 8831,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -8427,7 +8427,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8230,
+                            "id": 8835,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -8453,7 +8453,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8205,
+                    "id": 8810,
                     "name": "StoneOnStone",
                     "transform": {
                         "position": [
@@ -8481,7 +8481,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8235,
+                            "id": 8840,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -8507,7 +8507,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8234,
+                    "id": 8839,
                     "name": "BigRock",
                     "transform": {
                         "position": [
@@ -8535,7 +8535,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8237,
+                            "id": 8842,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -8561,7 +8561,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8238,
+                            "id": 8843,
                             "name": "Seagrass_2_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_2.json",
                             "transform": {
@@ -8587,7 +8587,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8239,
+                            "id": 8844,
                             "name": "Seagrass_3_5",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_5.json",
                             "transform": {
@@ -8613,7 +8613,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8240,
+                            "id": 8845,
                             "name": "Seagrass_1_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_1_1.json",
                             "transform": {
@@ -8639,7 +8639,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8241,
+                            "id": 8846,
                             "name": "Seagrass_1_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_1_3.json",
                             "transform": {
@@ -8665,7 +8665,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8242,
+                            "id": 8847,
                             "name": "Seagrass_3_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_2.json",
                             "transform": {
@@ -8691,7 +8691,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8243,
+                            "id": 8848,
                             "name": "Seagrass_1_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_1_3.json",
                             "transform": {
@@ -8717,7 +8717,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8244,
+                            "id": 8849,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -8743,7 +8743,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8245,
+                            "id": 8850,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -8769,7 +8769,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8249,
+                            "id": 8854,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -8795,7 +8795,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8253,
+                            "id": 8858,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -8821,7 +8821,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8257,
+                            "id": 8862,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -8847,7 +8847,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8261,
+                            "id": 8866,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -8873,7 +8873,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8236,
+                    "id": 8841,
                     "name": "StoneOnStone2",
                     "transform": {
                         "position": [
@@ -8898,7 +8898,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 8067,
+            "id": 8672,
             "name": "UpperCave",
             "transform": {
                 "position": [
@@ -8949,7 +8949,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8265,
+            "id": 8870,
             "name": "SecretLab",
             "transform": {
                 "position": [
@@ -9049,7 +9049,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8266,
+            "id": 8871,
             "name": "DeepSeaFreeze",
             "transform": {
                 "position": [
@@ -9076,7 +9076,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 8267,
+            "id": 8872,
             "name": "VolcanoFish",
             "transform": {
                 "position": [
@@ -9107,7 +9107,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8270,
+                            "id": 8875,
                             "name": "Seagrass_2_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_3.json",
                             "transform": {
@@ -9133,7 +9133,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8271,
+                            "id": 8876,
                             "name": "Seagrass_4_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_4_1.json",
                             "transform": {
@@ -9159,7 +9159,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8272,
+                            "id": 8877,
                             "name": "Seagrass_2_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_2.json",
                             "transform": {
@@ -9185,7 +9185,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8273,
+                            "id": 8878,
                             "name": "Seagrass_3_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_3.json",
                             "transform": {
@@ -9211,7 +9211,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8274,
+                            "id": 8879,
                             "name": "Seagrass_3_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_3.json",
                             "transform": {
@@ -9237,7 +9237,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8275,
+                            "id": 8880,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -9263,7 +9263,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8279,
+                            "id": 8884,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -9289,7 +9289,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8283,
+                            "id": 8888,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -9315,7 +9315,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8287,
+                            "id": 8892,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -9341,7 +9341,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8291,
+                            "id": 8896,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -9367,7 +9367,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8295,
+                            "id": 8900,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -9393,7 +9393,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8299,
+                            "id": 8904,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -9419,7 +9419,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8303,
+                            "id": 8908,
                             "name": "Kelp",
                             "prefab": "GameData\\Prefabs\\Kelp.json",
                             "transform": {
@@ -9445,7 +9445,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8269,
+                    "id": 8874,
                     "name": "Right",
                     "transform": {
                         "position": [
@@ -9473,7 +9473,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8308,
+                            "id": 8913,
                             "name": "Seagrass_2_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_3.json",
                             "transform": {
@@ -9499,7 +9499,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8309,
+                            "id": 8914,
                             "name": "Seagrass_3_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_3.json",
                             "transform": {
@@ -9525,7 +9525,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8310,
+                            "id": 8915,
                             "name": "Seagrass_2_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_1.json",
                             "transform": {
@@ -9551,7 +9551,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8311,
+                            "id": 8916,
                             "name": "Seagrass_2_2",
                             "prefab": "GameData\\Prefabs\\Seagrass_2_2.json",
                             "transform": {
@@ -9577,7 +9577,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8312,
+                            "id": 8917,
                             "name": "Seagrass_3_3",
                             "prefab": "GameData\\Prefabs\\Seagrass_3_3.json",
                             "transform": {
@@ -9603,7 +9603,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8307,
+                    "id": 8912,
                     "name": "Left",
                     "transform": {
                         "position": [
@@ -9628,7 +9628,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 8268,
+            "id": 8873,
             "name": "SlopeFoliage",
             "transform": {
                 "position": [
@@ -9655,7 +9655,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 8313,
+            "id": 8918,
             "name": "SlopeFih",
             "transform": {
                 "position": [
@@ -9686,7 +9686,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8316,
+                            "id": 8921,
                             "name": "Seagrass_4_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_4_1.json",
                             "transform": {
@@ -9712,7 +9712,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8317,
+                            "id": 8922,
                             "name": "Seagrass_4_1",
                             "prefab": "GameData\\Prefabs\\Seagrass_4_1.json",
                             "transform": {
@@ -9738,7 +9738,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8318,
+                            "id": 8923,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -9764,7 +9764,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8319,
+                            "id": 8924,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -9790,7 +9790,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8320,
+                            "id": 8925,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -9816,7 +9816,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8321,
+                            "id": 8926,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -9842,7 +9842,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8322,
+                            "id": 8927,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -9868,7 +9868,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8323,
+                            "id": 8928,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -9894,7 +9894,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8315,
+                    "id": 8920,
                     "name": "Opening",
                     "transform": {
                         "position": [
@@ -9919,7 +9919,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 8314,
+            "id": 8919,
             "name": "LowerCave",
             "transform": {
                 "position": [
@@ -9950,7 +9950,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8326,
+                            "id": 8931,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -9976,7 +9976,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8327,
+                            "id": 8932,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -10002,7 +10002,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8328,
+                            "id": 8933,
                             "name": "Stone",
                             "prefab": "GameData\\Prefabs\\Stone.json",
                             "transform": {
@@ -10028,7 +10028,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 8325,
+                    "id": 8930,
                     "name": "Rocks",
                     "transform": {
                         "position": [
@@ -10053,7 +10053,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 8324,
+            "id": 8929,
             "name": "Slope",
             "transform": {
                 "position": [
@@ -10081,7 +10081,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 8330,
+                    "id": 8935,
                     "name": "Stone",
                     "prefab": "GameData\\Prefabs\\Stone.json",
                     "transform": {
@@ -10107,7 +10107,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 8331,
+                    "id": 8936,
                     "name": "Seagrass_1_4",
                     "prefab": "GameData\\Prefabs\\Seagrass_1_4.json",
                     "transform": {
@@ -10133,7 +10133,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 8329,
+            "id": 8934,
             "name": "RepairPartSection",
             "transform": {
                 "position": [
@@ -10158,7 +10158,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8332,
+            "id": 8937,
             "name": "WoodRoach",
             "prefab": "GameData\\Prefabs\\WoodRoach.json",
             "transform": {
@@ -10184,7 +10184,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8334,
+            "id": 8939,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10210,7 +10210,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8336,
+            "id": 8941,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10236,7 +10236,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8338,
+            "id": 8943,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10262,7 +10262,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8340,
+            "id": 8945,
             "name": "WoodRoach",
             "prefab": "GameData\\Prefabs\\WoodRoach.json",
             "transform": {
@@ -10288,7 +10288,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8342,
+            "id": 8947,
             "name": "WoodRoach",
             "prefab": "GameData\\Prefabs\\WoodRoach.json",
             "transform": {
@@ -10314,7 +10314,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8344,
+            "id": 8949,
             "name": "WoodRoach",
             "prefab": "GameData\\Prefabs\\WoodRoach.json",
             "transform": {
@@ -10340,7 +10340,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8346,
+            "id": 8951,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10366,7 +10366,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8348,
+            "id": 8953,
             "name": "WoodRoach",
             "prefab": "GameData\\Prefabs\\WoodRoach.json",
             "transform": {
@@ -10392,7 +10392,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8350,
+            "id": 8955,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10418,7 +10418,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8352,
+            "id": 8957,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10444,7 +10444,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8354,
+            "id": 8959,
             "name": "WoodRoach",
             "prefab": "GameData\\Prefabs\\WoodRoach.json",
             "transform": {
@@ -10470,7 +10470,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8356,
+            "id": 8961,
             "name": "WoodRoach",
             "prefab": "GameData\\Prefabs\\WoodRoach.json",
             "transform": {
@@ -10496,7 +10496,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8358,
+            "id": 8963,
             "name": "WoodRoach",
             "prefab": "GameData\\Prefabs\\WoodRoach.json",
             "transform": {
@@ -10522,7 +10522,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8360,
+            "id": 8965,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10548,7 +10548,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8362,
+            "id": 8967,
             "name": "Fish_Metal",
             "prefab": "GameData\\Prefabs\\Fish_Metal.json",
             "transform": {
@@ -10574,7 +10574,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8364,
+            "id": 8969,
             "name": "Fish_Metal",
             "prefab": "GameData\\Prefabs\\Fish_Metal.json",
             "transform": {
@@ -10600,7 +10600,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8366,
+            "id": 8971,
             "name": "Fish_Metal",
             "prefab": "GameData\\Prefabs\\Fish_Metal.json",
             "transform": {
@@ -10626,7 +10626,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8368,
+            "id": 8973,
             "name": "Fish_Metal",
             "prefab": "GameData\\Prefabs\\Fish_Metal.json",
             "transform": {
@@ -10652,7 +10652,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8370,
+            "id": 8975,
             "name": "Fish_Metal",
             "prefab": "GameData\\Prefabs\\Fish_Metal.json",
             "transform": {
@@ -10678,7 +10678,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8372,
+            "id": 8977,
             "name": "Fish_Metal",
             "prefab": "GameData\\Prefabs\\Fish_Metal.json",
             "transform": {
@@ -10704,7 +10704,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8374,
+            "id": 8979,
             "name": "Fish_Metal",
             "prefab": "GameData\\Prefabs\\Fish_Metal.json",
             "transform": {
@@ -10730,7 +10730,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8376,
+            "id": 8981,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10756,7 +10756,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8378,
+            "id": 8983,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10782,7 +10782,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8380,
+            "id": 8985,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10808,7 +10808,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8382,
+            "id": 8987,
             "name": "WoodRoach",
             "prefab": "GameData\\Prefabs\\WoodRoach.json",
             "transform": {
@@ -10834,7 +10834,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8384,
+            "id": 8989,
             "name": "WoodRoach",
             "prefab": "GameData\\Prefabs\\WoodRoach.json",
             "transform": {
@@ -10860,7 +10860,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8386,
+            "id": 8991,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10886,7 +10886,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8388,
+            "id": 8993,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10912,7 +10912,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8390,
+            "id": 8995,
             "name": "Fish",
             "prefab": "GameData\\Prefabs\\Fish.json",
             "transform": {
@@ -10983,7 +10983,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8392,
+            "id": 8997,
             "name": "RepairPart",
             "transform": {
                 "position": [
@@ -11060,7 +11060,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8393,
+            "id": 8998,
             "name": "No-need-to-be-upset",
             "transform": {
                 "position": [
@@ -11137,7 +11137,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8394,
+            "id": 8999,
             "name": "No-need-to-be-upset",
             "transform": {
                 "position": [
@@ -11190,7 +11190,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8396,
+                    "id": 9001,
                     "name": "Physics Node",
                     "transform": {
                         "position": [
@@ -11240,7 +11240,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8397,
+                    "id": 9002,
                     "name": "Physics Node",
                     "transform": {
                         "position": [
@@ -11290,7 +11290,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8398,
+                    "id": 9003,
                     "name": "Physics Node",
                     "transform": {
                         "position": [
@@ -11340,7 +11340,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8399,
+                    "id": 9004,
                     "name": "Physics Node",
                     "transform": {
                         "position": [
@@ -11390,7 +11390,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8400,
+                    "id": 9005,
                     "name": "Physics Node",
                     "transform": {
                         "position": [
@@ -11415,13 +11415,39 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 8395,
+            "id": 9000,
             "name": "Bounds",
             "transform": {
                 "position": [
                     0.0,
                     0.0,
                     0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 9006,
+            "name": "Mine",
+            "prefab": "GameData\\Prefabs\\Mine.json",
+            "transform": {
+                "position": [
+                    45.88706588745117,
+                    7.4342241287231445,
+                    -5.825369834899902
                 ],
                 "rotation": [
                     1.0,
