@@ -34,7 +34,6 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	RegisterHazardComponent(p_luaState);
     RegisterPhysicsComponent(p_luaState);
     RegisterAudioPlayerComponent(p_luaState);
-    
     RegisterAudioBehaviour(p_luaState);
     RegisterAudioEmitterComponent(p_luaState);
 	RegisterMeshComponent(p_luaState);
@@ -42,7 +41,6 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	RegisterLadderComponent(p_luaState);
 	RegisterCollectibleTypeComponent(p_luaState);
     RegisterScriptComponent(p_luaState);
-    RegisterAudioPlayerComponent(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
