@@ -19,17 +19,24 @@ namespace Droplet::Graphics::Vulkan
         std::vector<const char*> validationLayers{"VK_LAYER_KHRONOS_validation"}; ///< validation layers are enabled based on enableValidation
         std::vector<const char*> platformExtensions{};
         bool enableValidation = DEFAULT_ENABLE_VALIDATION; ///< sets validationLayers on Instance creation
-        std::uint32_t minimumApiVersion{vk::ApiVersion13}; ///< lowest acceptable API version
-        std::uint32_t apiVersion{vk::ApiVersion13}; ///< target api version
-        const char* appName{"Vulkan App"};  ///< name of the application as visible to vulkan
-        const char* engineName{"VulkanEngine"}; ///< name of the engine as visible to vulkan
+        std::uint32_t minimumApiVersion{vk::ApiVersion14}; ///< lowest acceptable API version
+        std::uint32_t apiVersion{vk::ApiVersion14}; ///< target api version
+#ifdef _EDITOR
+        const char* appName{"Editor"};  ///< name of the application as visible to vulkan
+#elifdef _GAME
+        const char* appName{"Game"}
+#endif
+        const char* engineName{"Droplet Engine"}; ///< name of the engine as visible to vulkan
     };
 
     /// Vulkan instance abstraction + debug messenger when validation is enabled
     class Instance
     {
     public:
-        explicit Instance(const InstanceConfig& cfg);
+        Instance() = delete;
+        Instance(std::nullptr_t) {}
+        
+        explicit Instance(const InstanceConfig& p_config);
         ~Instance() = default;
 
         // immutable
@@ -46,18 +53,19 @@ namespace Droplet::Graphics::Vulkan
     private:
         /**
          * Creates m_instance
-         * @param cfg valid config
+         * @param p_config valid config
          * @throws std::runtime_error see constructor
          */
-        void CreateInstance(const InstanceConfig& cfg);
+        void CreateInstance(const InstanceConfig& p_config);
 
         /// Sets up the debug messenger to report on validation layers
         void SetupDebugMessenger();
 
     private:
-        bool m_validationEnabled{false}; ///< whether to use validation layers
-
         // dependency order top to bottom
+        // DISCUSSION: Should this be IFDEF'd?
+        bool m_validationEnabled{false}; ///< whether to use validation layers
+        
         vk::raii::Context m_context; ///< stored context
         vk::raii::Instance m_instance{nullptr}; ///< stored instance
         vk::raii::DebugUtilsMessengerEXT m_debugMessenger{nullptr}; ///< debug messenger instance
