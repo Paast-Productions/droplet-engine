@@ -4,18 +4,12 @@
 
 #include "RenderData.hpp"
 
+#include <vector>
+#include <span>
+#include <array>
+#include <cmath>
+
 using namespace Droplet::Scene;
-
-namespace 
-{
-	struct QuadVertex
-	{
-		glm::vec3 position;
-		glm::vec3 normal;
-		glm::vec2 uv;
-	};
-}
-
 
 bool UIComponent::IsPointInsideTriangle(glm::vec2 p_corner_a, glm::vec2 p_corner_b, glm::vec2 p_corner_c)
 {
@@ -145,7 +139,14 @@ void UIComponent::RenderUIImpl()
 
 Droplet::Common::RenderData Droplet::Scene::UIComponent::GetRenderDataImpl()
 {
-	return Droplet::Common::RenderData();
+	Common::RenderData renderData{};
+	renderData.dynamicMesh = m_UIMesh;
+	renderData.texData.GUID = m_texture.GetGUID();
+	renderData.vsData.guid = C_INVALID_GUID;
+	renderData.gsData.guid = C_INVALID_GUID;
+	renderData.fsData.guid = C_INVALID_GUID;
+	renderData.transparent = m_transparent;
+	return renderData;
 }
 
 nlohmann::json UIComponent::SerializeImpl()
@@ -160,8 +161,17 @@ void UIComponent::DeserializeImpl(nlohmann::json p_compJson)
 
 }
 
-void UIComponent::BuildQuad()
+void UIComponent::BuildUIQuad()
 {
+	ZoneScoped;
+
+	struct QuadVertex
+	{
+		glm::vec3 position;
+		glm::vec3 normal;
+		glm::vec2 uv;
+	};
+	
 	const float halfWidth = 0.5f;
 
 	const std::array<QuadVertex, 6> vertices{
@@ -172,5 +182,19 @@ void UIComponent::BuildQuad()
 		}
 	};
 
+	const std::span<const std::byte> bytes = std::as_bytes(std::span<const QuadVertex>(vertices));
 
+	m_UIMesh = std::make_shared<const Common::DynamicMeshData>(Common::DynamicMeshData{
+		.vertexStride = sizeof(QuadVertex),
+		.attributes = {
+			{.location = 0, .format = Common::VertexFormat::Float3, .offset = offsetof(QuadVertex, position)},
+			{.location = 1, .format = Common::VertexFormat::Float3, .offset = offsetof(QuadVertex, normal)},
+			{.location = 2, .format = Common::VertexFormat::Float2, .offset = offsetof(QuadVertex, uv)}
+		},
+		.vertexData ={bytes.begin(), bytes.end()},
+		.indices = {}
+	});
+		
+		
+		
 }

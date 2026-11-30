@@ -50,7 +50,7 @@ namespace Droplet::Scene
 		//Texture related
 		bool m_transparent = false;
 		glm::vec2 m_size{};
-		
+		std::shared_ptr<const Common::DynamicMeshData> m_UIMesh{};
 		StaticResourceHandle<Texture2DResource> m_texture{};
 		std::string m_textureDisplayName;
 	};
