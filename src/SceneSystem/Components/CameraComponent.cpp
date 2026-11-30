@@ -31,6 +31,44 @@ namespace
 	}
 }
 
+void CameraComponent::AddEffect(const std::string &p_effect)
+{
+	PostEffect effect = ToEnum(p_effect);
+	if (effect == PostEffect::Unknown)
+		return;
+	
+	m_postEffects.push_back({.effect = effect, .amount = 1.0f});
+}
+
+void CameraComponent::RemoveEffect(const std::string &p_effect)
+{
+	PostEffect effect = ToEnum(p_effect);
+	int i = 0;
+	for (auto effectDesc : m_postEffects)
+	{
+		if (effectDesc.effect == effect)
+		{
+			m_postEffects.erase(m_postEffects.begin() + i);
+			break;
+		}
+		++i;
+	}
+}
+
+void CameraComponent::SetEffectAmount(const std::string &p_effect, float p_amount)
+{
+	PostEffect effect = ToEnum(p_effect);
+	
+	for (auto& effectDesc : m_postEffects)
+	{
+		if (effectDesc.effect == effect)
+		{
+			effectDesc.amount = p_amount;
+			break;
+		}
+	}
+}
+
 void CameraComponent::StartImpl()
 {
 	// store target id case meshes refer to it
