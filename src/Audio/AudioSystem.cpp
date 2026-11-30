@@ -655,9 +655,10 @@ void AudioSystem::ProcessFinishedPlaybacks()
 bool Droplet::Audio::AudioSystem::DetachEffect(dalia::EffectHandle &p_effect)
 {
     dalia::Result res;
+    res = m_daliaEngine->DetachEffect(p_effect);
     std::string messageStr = std::string(dalia::GetResultString(res));
     Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
-    res = m_daliaEngine->DetachEffect(p_effect);
+   
     if (res != dalia::Result::Ok)
     {
         return false;
