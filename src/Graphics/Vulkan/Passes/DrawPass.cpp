@@ -96,6 +96,8 @@ namespace Droplet::Graphics::Vulkan
                 .pushConstantRangeCount = 1,
                 .pPushConstantRanges = &pushRange
             });
+        
+        m_lights = m_perFrame->Create(); // create new handle for the frame
 
         // the view sets point at their slot's buffer once it exists (BeginFrame)
         const vk::DeviceSize alignment = context.GetPhysicalDevice().getProperties().limits.
@@ -172,7 +174,7 @@ namespace Droplet::Graphics::Vulkan
         
         // all scene lights, through the storage buffer table (shaders: pc.lightBuffer, pc.lightCount)
         m_lightCount = static_cast<std::uint32_t>(frame.lights.size());
-        m_lightBuffer = m_perFrame->Write(m_lights, frameSlot, std::span(frame.lights));
+        m_lightBuffer = m_perFrame->Write(m_lights, frameSlot, std::span<const Common::LightData>(frame.lights));
 
 		// the frame's dynamic geometry; the slot's buffers are not in use any more, so a small one is replaced
 		const auto writeStream = [this](Buffer& stream, const void* data, vk::DeviceSize byteSize, bool isIndex)

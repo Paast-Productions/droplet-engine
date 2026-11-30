@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "light.FS",
+            "guid": 3363997298118514977,
+            "loadFlags": 3,
+            "loadSettings": {
+                "shader_type": 1
+            },
+            "sourceName": "light.FS",
+            "type": 6
+        }
+    ]
+}
