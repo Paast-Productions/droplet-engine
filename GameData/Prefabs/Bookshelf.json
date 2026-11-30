@@ -13,14 +13,15 @@
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
-                        "meshDisplayName": "Cube.007",
-                        "meshGUID": 18195477296200930384,
+                        "meshDisplayName": "Books",
+                        "meshGUID": 2370198886951082880,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
                         "textureDisplayName": "T_Bookrow1",
                         "textureGUID": 1147602990638187171,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -30,24 +31,24 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 89,
+            "id": 285,
             "name": "Books",
             "transform": {
                 "position": [
-                    2.3954410552978516,
-                    -0.011886954307556152,
-                    0.3057851791381836
+                    1.2599999904632568,
+                    0.0,
+                    0.4000000059604645
                 ],
                 "rotation": [
-                    3.8138161926326575e-06,
+                    -4.371138828673793e-08,
                     0.0,
                     1.0,
                     0.0
                 ],
                 "scale": [
-                    0.9998433589935303,
-                    0.9999978542327881,
-                    0.9998433589935303
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             }
         },
@@ -63,14 +64,15 @@
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
-                        "meshDisplayName": "Cube.007",
-                        "meshGUID": 18195477296200930384,
+                        "meshDisplayName": "Books",
+                        "meshGUID": 2370198886951082880,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
                         "textureDisplayName": "T_Bookrow2",
                         "textureGUID": 8852506309314562784,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -80,24 +82,24 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 90,
+            "id": 286,
             "name": "Books",
             "transform": {
                 "position": [
-                    2.395502805709839,
-                    -0.6739515066146851,
-                    0.30577898025512695
+                    1.2599999904632568,
+                    -0.33000001311302185,
+                    0.4000000059604645
                 ],
                 "rotation": [
-                    4.000203261966817e-06,
+                    -4.371138828673793e-08,
                     0.0,
                     1.0,
                     0.0
                 ],
                 "scale": [
-                    0.9998707175254822,
-                    0.9999978542327881,
-                    0.9998707175254822
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             }
         },
@@ -113,14 +115,15 @@
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
-                        "meshDisplayName": "Cube.007",
-                        "meshGUID": 18195477296200930384,
+                        "meshDisplayName": "Books",
+                        "meshGUID": 2370198886951082880,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
                         "textureDisplayName": "T_Bookrow3",
                         "textureGUID": 1860999159056633409,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -130,24 +133,24 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 91,
+            "id": 287,
             "name": "Books",
             "transform": {
                 "position": [
-                    2.395502805709839,
-                    -1.3128150701522827,
-                    0.30577898025512695
+                    1.2599999904632568,
+                    -0.6600000262260437,
+                    0.4000000059604645
                 ],
                 "rotation": [
-                    1.8834745105777984e-06,
+                    -4.371138828673793e-08,
                     0.0,
                     1.0,
                     0.0
                 ],
                 "scale": [
-                    0.9998567700386047,
-                    0.9999978542327881,
-                    0.9998567700386047
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             }
         },
@@ -163,14 +166,15 @@
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
-                        "meshDisplayName": "Cube.007",
-                        "meshGUID": 18195477296200930384,
+                        "meshDisplayName": "Books",
+                        "meshGUID": 2370198886951082880,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
                         "textureDisplayName": "T_Bookrow4",
                         "textureGUID": 2311689133199628985,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -180,24 +184,24 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 92,
+            "id": 288,
             "name": "Books",
             "transform": {
                 "position": [
-                    2.395503520965576,
-                    -1.9788191318511963,
-                    0.30577921867370605
+                    1.2599999904632568,
+                    -0.9900000095367432,
+                    0.4000000059604645
                 ],
                 "rotation": [
-                    2.016271764659905e-06,
+                    -4.371138828673793e-08,
                     0.0,
                     1.0,
                     0.0
                 ],
                 "scale": [
-                    0.9998438954353333,
-                    0.9999978542327881,
-                    0.9998438954353333
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             }
         }
@@ -212,40 +216,63 @@
                 "gs": 0,
                 "gsName": "",
                 "meshDisplayName": "Bookshelf",
-                "meshGUID": 1447338291679625972,
+                "meshGUID": 4558913536518964581,
                 "tcs": 0,
                 "tcsName": "",
                 "tes": 0,
                 "tesName": "",
                 "textureDisplayName": "Cog",
                 "textureGUID": 14398772776344451943,
+                "textureIsRenderTarget": false,
                 "transparent": false,
                 "vs": 7809030845991192100,
                 "vsName": "Base.VS"
             },
             "id": 1,
             "type": "MeshComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "friction": 0.20000000298023224,
+                "h": 0.0,
+                "halfExtentsX": 0.6299999952316284,
+                "halfExtentsY": 1.0,
+                "halfExtentsZ": 0.20000000298023224,
+                "layer": 0,
+                "mass": 1.0,
+                "meshGUID": 0,
+                "motionType": 0,
+                "offsetX": 0.6299999952316284,
+                "offsetY": 1.0,
+                "offsetZ": 0.20000000298023224,
+                "r": 0.0,
+                "restitution": 0.0,
+                "shapeType": 1
+            },
+            "id": 2,
+            "type": "PhysicsComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 88,
+    "id": 284,
     "name": "Bookshelf",
     "transform": {
         "position": [
-            -3.368739128112793,
-            0.9795874953269958,
-            2.7088279724121094
+            -2.6089391708374023,
+            0.00016105175018310547,
+            -0.20470881462097168
         ],
         "rotation": [
-            0.7071067094802856,
+            1.0,
             0.0,
-            0.7071068286895752,
+            0.0,
             0.0
         ],
         "scale": [
-            0.7997611165046692,
-            0.8000000715255737,
-            0.7997611165046692
+            1.0,
+            1.0,
+            1.0
         ]
     }
 }
