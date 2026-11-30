@@ -90,9 +90,11 @@ function RenderUI()
 
     _, moveSpeed = ImGui.DragFloat("Move Speed", moveSpeed, 0.1)
 	_, targetRadius = ImGui.DragFloat("Target Radius", targetRadius, 0.1)
+    _, respawnTime = ImGui.DragFloat("respawnTime", respawnTime, 0.1)
 
 	ImGui.Text("Current Move Speed: " .. moveSpeed)
 	ImGui.Text("Current Radius: " .. targetRadius)
+    ImGui.Text("Current Respawn Time: " .. respawnTime)
 
     if trans then
         local fishPos = trans:GetPosition(TransformSpace.World)
@@ -159,7 +161,8 @@ end
 function Serialize()
     local data = {
         speed = moveSpeed,
-        radius = targetRadius
+        radius = targetRadius,
+        respawn = respawnTime
     }
     return json.encode(data)
 end
@@ -172,6 +175,9 @@ function Deserialize(data)
         end
         if decoded.radius then
             targetRadius = decoded.radius
+        end
+        if decoded.respawn then
+            respawnTime = decoded.respawn
         end
     end
 end
