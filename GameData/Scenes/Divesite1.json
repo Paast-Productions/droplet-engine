@@ -34,8 +34,8 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 72,
-            "name": "Mesh Node",
+            "id": 32,
+            "name": "SeaFloorCave",
             "transform": {
                 "position": [
                     0.0,
@@ -49,9 +49,9 @@
                     0.0
                 ],
                 "scale": [
-                    0.6000000238418579,
-                    0.6000000238418579,
-                    0.6000000238418579
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             }
         },
@@ -110,7 +110,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 74,
+                    "id": 34,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -161,7 +161,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 75,
+                    "id": 35,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -186,7 +186,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 73,
+            "id": 33,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -211,7 +211,7 @@
             "active": true,
             "collisionLayerMask": 33,
             "drawLayer": 1,
-            "id": 76,
+            "id": 36,
             "name": "Drone",
             "prefab": "GameData\\Prefabs\\Drone.json",
             "transform": {
@@ -235,7 +235,164 @@
         },
         {
             "active": true,
-            "children": [],
+            "children": [
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 46,
+                    "name": "Stone",
+                    "prefab": "GameData\\Prefabs\\Stone.json",
+                    "transform": {
+                        "position": [
+                            -40.04222106933594,
+                            -40.888580322265625,
+                            26.765548706054688
+                        ],
+                        "rotation": [
+                            0.5561415553092957,
+                            0.0,
+                            0.8310875296592712,
+                            0.0
+                        ],
+                        "scale": [
+                            6.28149938583374,
+                            6.76588773727417,
+                            7.047342300415039
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 47,
+                    "name": "Stone",
+                    "prefab": "GameData\\Prefabs\\Stone.json",
+                    "transform": {
+                        "position": [
+                            -10.483230590820313,
+                            -49.00340270996094,
+                            49.37385559082031
+                        ],
+                        "rotation": [
+                            0.5561416745185852,
+                            0.0,
+                            0.8310875296592712,
+                            0.0
+                        ],
+                        "scale": [
+                            12.124999046325684,
+                            13.060004234313965,
+                            13.60328197479248
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 48,
+                    "name": "Stone",
+                    "prefab": "GameData\\Prefabs\\Stone.json",
+                    "transform": {
+                        "position": [
+                            -41.66062927246094,
+                            -37.12388610839844,
+                            -12.655303955078125
+                        ],
+                        "rotation": [
+                            0.5561416745185852,
+                            0.0,
+                            0.8310875296592712,
+                            0.0
+                        ],
+                        "scale": [
+                            4.0355000495910645,
+                            4.346681118011475,
+                            4.527515888214111
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 49,
+                    "name": "Stone",
+                    "prefab": "GameData\\Prefabs\\Stone.json",
+                    "transform": {
+                        "position": [
+                            21.99448585510254,
+                            -48.56272888183594,
+                            -37.92835998535156
+                        ],
+                        "rotation": [
+                            0.5561416745185852,
+                            0.0,
+                            0.8310875296592712,
+                            0.0
+                        ],
+                        "scale": [
+                            12.124999046325684,
+                            13.060004234313965,
+                            13.60328197479248
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 50,
+                    "name": "Stone",
+                    "prefab": "GameData\\Prefabs\\Stone.json",
+                    "transform": {
+                        "position": [
+                            -25.708845138549805,
+                            -48.30615234375,
+                            -30.198135375976563
+                        ],
+                        "rotation": [
+                            0.5561416149139404,
+                            0.0,
+                            0.831087589263916,
+                            0.0
+                        ],
+                        "scale": [
+                            13.260998725891113,
+                            14.28360366821289,
+                            14.877778053283691
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 51,
+                    "name": "Stone",
+                    "prefab": "GameData\\Prefabs\\Stone.json",
+                    "transform": {
+                        "position": [
+                            37.42302703857422,
+                            -35.562477111816406,
+                            7.160072326660156
+                        ],
+                        "rotation": [
+                            0.5561416149139404,
+                            0.0,
+                            0.831087589263916,
+                            0.0
+                        ],
+                        "scale": [
+                            9.565998077392578,
+                            10.303668975830078,
+                            10.732281684875488
+                        ]
+                    }
+                }
+            ],
             "collisionLayerMask": 1,
             "components": [
                 {
@@ -263,18 +420,419 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 85,
+            "id": 45,
             "name": "Secretlab",
             "transform": {
                 "position": [
-                    -8.964863777160645,
-                    -230.2769775390625,
-                    -219.31109619140625
+                    -9.0,
+                    -170.0,
+                    -220.0
                 ],
                 "rotation": [
                     -4.371138828673793e-08,
                     0.0,
                     1.0,
+                    0.0
+                ],
+                "scale": [
+                    2.0,
+                    2.0,
+                    2.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Cube",
+                                "meshGUID": 15104664662864096133,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "White",
+                                "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 53,
+                    "name": "Mesh Node",
+                    "transform": {
+                        "position": [
+                            209.03208923339844,
+                            27.67303466796875,
+                            -41.125450134277344
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            2.734999895095825,
+                            28.54400062561035,
+                            108.37699890136719
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Cube",
+                                "meshGUID": 15104664662864096133,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "White",
+                                "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 54,
+                    "name": "Mesh Node",
+                    "transform": {
+                        "position": [
+                            -107.86005401611328,
+                            26.12392807006836,
+                            -46.33775329589844
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            2.734999895095825,
+                            28.54400062561035,
+                            108.37699890136719
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 52,
+            "name": "GrayBoxing_TODO",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    140.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 55,
+            "name": "Hills",
+            "transform": {
+                "position": [
+                    50.0,
+                    20.0,
+                    70.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 56,
+            "name": "HeatCave",
+            "transform": {
+                "position": [
+                    0.0,
+                    -40.0,
+                    230.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 57,
+            "name": "LabCave",
+            "transform": {
+                "position": [
+                    0.0,
+                    -200.0,
+                    -200.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 58,
+            "name": "Stone",
+            "prefab": "GameData\\Prefabs\\Stone.json",
+            "transform": {
+                "position": [
+                    -24.57347297668457,
+                    109.58234405517578,
+                    -90.35404968261719
+                ],
+                "rotation": [
+                    0.8310875296592712,
+                    0.0,
+                    -0.5561416149139404,
+                    0.0
+                ],
+                "scale": [
+                    18.003000259399414,
+                    19.391265869140625,
+                    20.197975158691406
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 59,
+            "name": "Stone",
+            "prefab": "GameData\\Prefabs\\Stone.json",
+            "transform": {
+                "position": [
+                    88.52570343017578,
+                    116.40415954589844,
+                    -93.97062683105469
+                ],
+                "rotation": [
+                    0.8310875296592712,
+                    0.0,
+                    -0.5561416149139404,
+                    0.0
+                ],
+                "scale": [
+                    19.288000106811523,
+                    20.775310516357422,
+                    21.639633178710938
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 60,
+            "name": "Stone",
+            "prefab": "GameData\\Prefabs\\Stone.json",
+            "transform": {
+                "position": [
+                    195.57791137695313,
+                    113.77847290039063,
+                    -92.24938201904297
+                ],
+                "rotation": [
+                    0.8310875296592712,
+                    0.0,
+                    -0.5561416149139404,
+                    0.0
+                ],
+                "scale": [
+                    17.81100082397461,
+                    19.184410095214844,
+                    19.982545852661133
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "{\"speed\":50,\"radius\":100}",
+                                "filepath": "FishOrbit.lua"
+                            },
+                            "id": 2,
+                            "type": "ScriptComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 62,
+                    "name": "OrbitFish",
+                    "transform": {
+                        "position": [
+                            -100.0,
+                            3.814697265625e-06,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            100.0,
+                            100.00003051757813,
+                            100.00003051757813
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Cube",
+                        "meshGUID": 15104664662864096133,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "White",
+                        "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 61,
+            "name": "OrbitCube",
+            "transform": {
+                "position": [
+                    9.566287994384766,
+                    -48.497459411621094,
+                    213.72007751464844
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
                     0.0
                 ],
                 "scale": [
