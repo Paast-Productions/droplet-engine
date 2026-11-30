@@ -14,6 +14,7 @@
 namespace Droplet::Common
 {
 	struct CameraRenderData;
+	struct LightData;
 }
 
 namespace Droplet::Game 
