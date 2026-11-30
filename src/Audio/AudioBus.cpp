@@ -221,22 +221,33 @@ Effect *Droplet::Audio::AudioBus::AttachEffect(std::unique_ptr<Effect> p_effect,
 	{
 		return nullptr;
 	}
-	p_effect->SetSlot(slot);
-	m_effects[slot] = std::move(p_effect); // HACK: (AUDIO) This would replace the effect in the spot that is selected, do we want this or should we reject new effect?
-	
-	if (m_started)
-	{
-		m_effects[slot].get()->Start();
-	}
 
-	m_effects[slot]->SetOwner(this);
-	if (!AudioSystem::GetInstance().AttachEffect(m_effects[slot]->GetEffectHandle(), m_name, slot))
+	if (m_effects[slot]) 
 	{
+		Droplet::Debug::Log(Droplet::Debug::LogType::Error, "effect slot occupied");
 		return nullptr;
 	}
 
 
-	return m_effects[slot].get();
+	p_effect->SetSlot(slot);
+	p_effect->SetOwner(this);
+
+	if (!p_effect->IsStarted())
+	{
+		p_effect->Start();
+	}
+
+	if (!AudioSystem::GetInstance().AttachEffect(p_effect->GetEffectHandle(), m_name, slot))
+	{
+		Droplet::Debug::Log(Droplet::Debug::LogType::Error, "Could not attach effect:" + p_effect->GetEffectTypeName());
+		return nullptr;
+	}
+
+	Effect *effectPtr = p_effect.get();
+
+	m_effects[slot] = std::move(p_effect);
+
+	return effectPtr;
 }
 
 void Droplet::Audio::AudioBus::RemoveEffect(Effect *p_effect)
@@ -303,6 +314,19 @@ void Droplet::Audio::AudioBus::RemoveEffect(uint32_t p_slot)
 
 void Droplet::Audio::AudioBus::MoveEffect(uint32_t p_fromSlot, uint32_t p_toSlot)
 {
+
+	if (p_fromSlot >= MAX_EFFECTS || p_toSlot >= MAX_EFFECTS)
+	{
+		Droplet::Debug::Log(Droplet::Debug::LogType::Error, "Out of bounds slots");
+		return;
+	}
+
+	if (p_fromSlot == p_toSlot)
+	{
+		Droplet::Debug::Log(Droplet::Debug::LogType::Warning, "Same slot type");
+		return;
+	}
+
 	if (!m_effects[p_fromSlot])
 	{
 		//can't move nullptr;

@@ -585,6 +585,9 @@ bool Droplet::Audio::AudioSystem::CreateEffect(dalia::EffectHandle &p_handle, co
 {
     dalia::Result res;
     res = m_daliaEngine->CreateEffect(p_handle, p_params);
+
+    std::string messageStr = std::string(dalia::GetResultString(res));
+    Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
     if (res != dalia::Result::Ok)
     {
         std::cout << "failed to creaate handle" << std::endl;

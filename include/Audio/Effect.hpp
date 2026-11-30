@@ -38,6 +38,8 @@ namespace Droplet::Audio
 		[[nodiscard]] uint32_t &GetSlot() { return m_effectSlot; }
 		void SetSlot(uint32_t p_slot);
 
+		[[nodiscard]] bool IsStarted() { return m_started; }
+
 		nlohmann::json Serialize();
 		void Deserialize(nlohmann::json p_json);
 

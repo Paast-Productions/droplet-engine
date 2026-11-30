@@ -51,7 +51,7 @@ void Effect::RenderUI()
 
 		ImGui::SameLine();
 		ImGui::Text(" Effect slot: %u" , GetSlot()+1);
-
+		ImGui::Text(" Effect rawID: %llu", GetEffectHandle().GetRawId());
 		ImGui::Dummy(ImVec2(0, 8.0f));
 		ImGui::Separator();
 		RenderUIImpl();

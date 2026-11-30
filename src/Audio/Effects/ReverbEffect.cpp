@@ -83,4 +83,6 @@ void Droplet::Audio::ReverbEffect::DeserializeImpl(nlohmann::json p_json)
 	if (p_json.contains("lowCutHz")) m_params.lowCutHz					= p_json["lowCutHz"];
 	if (p_json.contains("modulation")) m_params.modulation				= p_json["modulation"];
 	if (p_json.contains("freeze")) m_params.freeze						= p_json["freeze"];
+
+	StartImpl();
 }
