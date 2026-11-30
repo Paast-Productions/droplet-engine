@@ -6,7 +6,7 @@ local damageComp = nil
 -- Freeze configuration
 local freezeConfig = {}
 freezeConfig.maxFreeze = 1000.0
-freezeConfig.minSpeedMultiplier = 0.8
+freezeConfig.minSpeedMultiplier = 0.9
 
 local freezeRate = 50
 local damageScaling = 5
@@ -114,7 +114,7 @@ function OnTrigger(dt, node)
             freezePercent * (1.0 - freezeConfig.minSpeedMultiplier)
 
         -- Freeze makes the drone harder to accelerate and control.
-        local handlingMultiplier = 1.0 - freezePercent * 0.65
+        local handlingMultiplier = 1.0 - freezePercent * 0.8
 
         MovementModifiers.SetSlow(speedMultiplier)
         MovementModifiers.SetHandling(handlingMultiplier)
@@ -123,7 +123,7 @@ function OnTrigger(dt, node)
         local damagePerSecond = 1.0 +
             damageScaling * freezeSeverity * freezeSeverity
 
-        --health:TakeDamage(damagePerSecond * dt)
+        health:TakeDamage(damagePerSecond * dt)
     end
 
     -- Prevent immediate recovery after leaving the hazard.
