@@ -80,7 +80,25 @@ namespace Droplet::Graphics::Vulkan
                 .bindingCount = 1,
                 .pBindings = &viewBinding
             });
-
+        //m_reservedSetLayout = vk::raii::DescriptorSetLayout(context.GetDevice(), vk::DescriptorSetLayoutCreateInfo{});
+		
+        constexpr vk::DescriptorSetLayoutBinding lightBinding{
+            .binding = 0,
+            .descriptorType = vk::DescriptorType::eStorageBuffer,
+            .descriptorCount = 1,
+            .stageFlags = vk::ShaderStageFlagBits::eFragment
+        };
+		
+        m_lightSetLayout = vk::raii::DescriptorSetLayout(
+            context.GetDevice(),
+            vk::DescriptorSetLayoutCreateInfo{
+            .bindingCount = 1,
+            .pBindings = &lightBinding
+            }
+        );
+		
+        //const std::array setLayouts{ *m_viewSetLayout, *m_reservedSetLayout, m_textures->Layout() };
+        // const std::array setLayouts{ *m_viewSetLayout, *m_lightSetLayout, m_textures->Layout() };
         const std::array setLayouts{*m_viewSetLayout, m_storageBuffers->Layout(), m_textures->Layout()};
         constexpr vk::PushConstantRange pushRange{
             .stageFlags = ALL_SHADER_STAGES,
@@ -101,28 +119,60 @@ namespace Droplet::Graphics::Vulkan
                                                  minUniformBufferOffsetAlignment;
         m_viewUniformStride = (sizeof(Common::ViewProjectionBuffer) + alignment - 1) / alignment * alignment;
 
-        const vk::DescriptorPoolSize viewPoolSize{
-            .type = vk::DescriptorType::eUniformBufferDynamic,
+		const vk::DescriptorPoolSize viewPoolSize{
+			.type = vk::DescriptorType::eUniformBufferDynamic,
+			.descriptorCount = info.framesInFlight
+		};
+		m_viewPool = vk::raii::DescriptorPool(
+			context.GetDevice(),
+			vk::DescriptorPoolCreateInfo{
+				.flags = vk::DescriptorPoolCreateFlagBits::eFreeDescriptorSet,
+				.maxSets = info.framesInFlight,
+				.poolSizeCount = 1,
+				.pPoolSizes = &viewPoolSize
+			});
+		const std::vector<vk::DescriptorSetLayout> viewLayouts(info.framesInFlight, *m_viewSetLayout);
+		m_viewSets = vk::raii::DescriptorSets(context.GetDevice(), vk::DescriptorSetAllocateInfo{
+			.descriptorPool = *m_viewPool,
+			.descriptorSetCount = info.framesInFlight,
+			.pSetLayouts = viewLayouts.data()
+		});
+		m_viewBuffers.resize(info.framesInFlight);
+        		
+        const vk::DescriptorPoolSize lightPoolSize{
+            .type = vk::DescriptorType::eStorageBuffer,
             .descriptorCount = info.framesInFlight
         };
-        m_viewPool = vk::raii::DescriptorPool(
+		
+        m_lightPool = vk::raii::DescriptorPool(
             context.GetDevice(),
             vk::DescriptorPoolCreateInfo{
-                .flags = vk::DescriptorPoolCreateFlagBits::eFreeDescriptorSet,
-                .maxSets = info.framesInFlight,
-                .poolSizeCount = 1,
-                .pPoolSizes = &viewPoolSize
-            });
-        const std::vector<vk::DescriptorSetLayout> viewLayouts(info.framesInFlight, *m_viewSetLayout);
-        m_viewSets = vk::raii::DescriptorSets(context.GetDevice(), vk::DescriptorSetAllocateInfo{
-                                                  .descriptorPool = *m_viewPool,
-                                                  .descriptorSetCount = info.framesInFlight,
-                                                  .pSetLayouts = viewLayouts.data()
-                                              });
-        m_viewBuffers.resize(info.framesInFlight);
-        m_dynamicVertexBuffers.resize(info.framesInFlight);
-        m_dynamicIndexBuffers.resize(info.framesInFlight);
-    }
+            .flags = vk::DescriptorPoolCreateFlagBits::eFreeDescriptorSet,
+            .maxSets = info.framesInFlight,
+            .poolSizeCount = 1,
+            .pPoolSizes = &lightPoolSize
+            }
+        );
+		
+        const std::vector<vk::DescriptorSetLayout> lightLayouts(
+            info.framesInFlight,
+            *m_lightSetLayout
+        );
+		
+        m_lightSets = vk::raii::DescriptorSets(
+            context.GetDevice(),
+            vk::DescriptorSetAllocateInfo{
+            .descriptorPool = *m_lightPool,
+            .descriptorSetCount = info.framesInFlight,
+            .pSetLayouts = lightLayouts.data()
+            }
+        );
+		
+        m_lightBuffers.resize(info.framesInFlight);
+		
+		m_dynamicVertexBuffers.resize(info.framesInFlight);
+		m_dynamicIndexBuffers.resize(info.framesInFlight);
+	}
 
     Common::ShaderDesc DrawPass::VertexColorShaderAsset()
     {
@@ -148,41 +198,66 @@ namespace Droplet::Graphics::Vulkan
             buffer = Buffer::Create(m_context->GetAllocator(),
                                     BufferCreateOptions::Uniform(std::max(needed * 2, 8 * m_viewUniformStride)));
 
-            const vk::DescriptorBufferInfo bufferInfo{
-                .buffer = buffer.Get(),
+			const vk::DescriptorBufferInfo bufferInfo{
+				.buffer = buffer.Get(),
+				.offset = 0,
+				.range = sizeof(Common::ViewProjectionBuffer)
+			};
+			m_context->GetDevice().updateDescriptorSets(vk::WriteDescriptorSet{
+				.dstSet = *m_viewSets[frameSlot],
+				.dstBinding = 0,
+				.dstArrayElement = 0,
+				.descriptorCount = 1,
+				.descriptorType = vk::DescriptorType::eUniformBufferDynamic,
+				.pBufferInfo = &bufferInfo
+			}, {});
+		}
+#ifdef 0
+        Buffer& lightBuffer = m_lightBuffers[frameSlot];
+		
+        m_lightCount = static_cast<uint32_t>(frame.lights.size());
+        const vk::DeviceSize lightNeeded = m_lightCount * sizeof(Common::LightData);
+        if (!lightBuffer || lightBuffer.GetSize() < lightNeeded)
+        {
+            const vk::DeviceSize capacity = std::max<vk::DeviceSize>(lightNeeded * 2, 128 * sizeof(Common::LightData));
+			
+            lightBuffer = Buffer::Create(m_context->GetAllocator(),
+                                         BufferCreateOptions::Storage(capacity));
+		
+            const vk::DescriptorBufferInfo lightBufferInfo{
+                .buffer = lightBuffer.Get(),
                 .offset = 0,
-                .range = sizeof(Common::ViewProjectionBuffer)
+                .range = lightBuffer.GetSize()
             };
             m_context->GetDevice().updateDescriptorSets(vk::WriteDescriptorSet{
-                                                            .dstSet = *m_viewSets[frameSlot],
-                                                            .dstBinding = 0,
-                                                            .dstArrayElement = 0,
-                                                            .descriptorCount = 1,
-                                                            .descriptorType = vk::DescriptorType::eUniformBufferDynamic,
-                                                            .pBufferInfo = &bufferInfo
-                                                        }, {});
+                .dstSet = *m_lightSets[frameSlot],
+                .dstBinding = 0,
+                .dstArrayElement = 0,
+                .descriptorCount = 1,
+                .descriptorType = vk::DescriptorType::eStorageBuffer,
+                .pBufferInfo = &lightBufferInfo
+            },{});
+			
         }
-
-        // the frame's dynamic geometry; the slot's buffers are not in use any more, so a small one is replaced
-        const auto writeStream = [this](Buffer& stream, const void* data, vk::DeviceSize byteSize, bool isIndex)
-        {
-            if (byteSize == 0)
-                return;
-            if (!stream || stream.GetSize() < byteSize)
-            {
-                const vk::DeviceSize capacity = std::max<vk::DeviceSize>(byteSize * 2, 64 * 1024);
-                stream = Buffer::Create(m_context->GetAllocator(), isIndex
-                                                                       ? BufferCreateOptions::Index(
-                                                                           capacity, MemoryAccess::Dynamic)
-                                                                       : BufferCreateOptions::Vertex(
-                                                                           capacity, MemoryAccess::Dynamic));
-            }
-            stream.Write(data, byteSize);
-        };
-        writeStream(m_dynamicVertexBuffers[frameSlot], frame.dynamicVertexData.data(), frame.dynamicVertexData.size(),
-                    false);
-        writeStream(m_dynamicIndexBuffers[frameSlot], frame.dynamicIndices.data(),
-                    frame.dynamicIndices.size() * sizeof(std::uint32_t), true);
+        lightBuffer.Write(frame.lights.data(), lightNeeded);
+#endif 
+		// the frame's dynamic geometry; the slot's buffers are not in use any more, so a small one is replaced
+		const auto writeStream = [this](Buffer& stream, const void* data, vk::DeviceSize byteSize, bool isIndex)
+		{
+			if (byteSize == 0)
+				return;
+			if (!stream || stream.GetSize() < byteSize)
+			{
+				const vk::DeviceSize capacity = std::max<vk::DeviceSize>(byteSize * 2, 64 * 1024);
+				stream = Buffer::Create(m_context->GetAllocator(), isIndex
+					? BufferCreateOptions::Index(capacity, MemoryAccess::Dynamic)
+					: BufferCreateOptions::Vertex(capacity, MemoryAccess::Dynamic));
+			}
+			stream.Write(data, byteSize);
+		};
+		writeStream(m_dynamicVertexBuffers[frameSlot], frame.dynamicVertexData.data(), frame.dynamicVertexData.size(), false);
+		writeStream(m_dynamicIndexBuffers[frameSlot], frame.dynamicIndices.data(),
+					frame.dynamicIndices.size() * sizeof(std::uint32_t), true);
 
         for (std::size_t viewIndex = 0; viewIndex < frame.views.size(); ++viewIndex)
         {
@@ -377,7 +452,8 @@ namespace Droplet::Graphics::Vulkan
         Common::PushConstantData pushConstants{
             .cameraDir = {list.cameraForward.x, list.cameraForward.y, list.cameraForward.z, 0.0f},
             .cameraPos = {list.cameraPosition.x, list.cameraPosition.y, list.cameraPosition.z, 1.0f},
-            .time = m_time
+            .time = m_time,
+            .lightCount = m_lightCount
         };
         const auto push = [&](const glm::mat4& world, const Render::ImageBinding& material)
         {

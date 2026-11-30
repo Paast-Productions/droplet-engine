@@ -12,6 +12,8 @@
 
 namespace
 {
+    constexpr bool REPORT_RELEASED_RESOURCES = false; ///< turn on to get  live update on resources
+
     using namespace Droplet::Graphics::Vulkan;
     /// @brief The device queue of every logical render-graph queue; empty where the device has none of its own.
     std::array<FrameSubmitter::QueueSlot, RenderGraph::QUEUE_COUNT> MakeQueueSlots(
@@ -21,7 +23,7 @@ namespace
         // graphics queue, still with its own timeline.
         const QueueInfo& queueInfo = context.GetQueueInfo();
         std::array<FrameSubmitter::QueueSlot, RenderGraph::QUEUE_COUNT> queueSlots{};
-      
+
         using Q = RenderGraph::Queue;
         for (const Q queue : {Q::Graphics, Q::Compute, Q::Transfer})
         {
@@ -64,13 +66,16 @@ void RenderDevice::EndFrame()
     const QueueTimelineValues frameRetireValues = m_frameSubmitter.FrameRetireValues();
 
     const EvictedResources released = m_resources.EndFrame(frameRetireValues);
-    if (released.Any())
+    if constexpr (REPORT_RELEASED_RESOURCES)
     {
-        std::println("RenderDevice: released {} mesh(es), {} texture(s), {} render target(s); replaced {}",
-                     released.meshes, released.textures, released.targets, released.replaced);
-        for (const ReleaseListener& listener : m_releaseListeners)
+        if (released.Any())
         {
-            listener(frameRetireValues);
+            std::println("RenderDevice: released {} mesh(es), {} texture(s), {} render target(s); replaced {}",
+                         released.meshes, released.textures, released.targets, released.replaced);
+            for (const ReleaseListener& listener : m_releaseListeners)
+            {
+                listener(frameRetireValues);
+            }
         }
     }
 
@@ -102,4 +107,3 @@ Droplet::Bridge::ResidentResources RenderDevice::Residents() const
     m_shaders.AppendResident(resident);
     return resident;
 }
-

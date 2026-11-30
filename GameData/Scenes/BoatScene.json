@@ -12,8 +12,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Boat",
@@ -1934,7 +1934,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 56,
+            "id": 55,
             "name": "Empty Node",
             "transform": {
                 "position": [
