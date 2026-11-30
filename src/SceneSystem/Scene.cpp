@@ -47,11 +47,10 @@ void Scene::Load()
 
     if (m_loaded)
     {
-        throw std::runtime_error(
-            "Cannot load Scene '" + m_name + "': Scene is already loaded.");
+        //throw std::runtime_error("Cannot load Scene '" + m_name + "': Scene is already loaded.");
+        return;
     }
 
-    // TODO: (SCENE) Implement scene loading
     m_octree.Initialize(glm::vec3(0.0f), glm::vec3(100.0f));
 
     m_loaded = true;
@@ -64,8 +63,8 @@ void Scene::Unload()
 
     if (!m_loaded)
     {
-        throw std::runtime_error(
-            "Cannot unload Scene '" + m_name + "': Scene is not loaded.");
+        //throw std::runtime_error("Cannot unload Scene '" + m_name + "': Scene is not loaded.");
+        return;
     }
 
     m_active = false;
@@ -280,17 +279,14 @@ void Scene::SetRoot(const std::shared_ptr<Node> &p_node, bool p_makeRoot, bool p
     // Ensure node is not already a root node
     if (std::find(m_roots.begin(), m_roots.end(), p_node) != m_roots.end())
     {
-		throw std::runtime_error(
-			"Cannot add Node '" + p_node->GetName() + "' as a root: Node is already a root of this Scene."
-		);
+		//throw std::runtime_error("Cannot add Node '" + p_node->GetName() + "' as a root: Node is already a root of this Scene.");
+        return;
     }
 
     // Ensure node has no parent
     if (!p_node->GetParent().expired())
 	{
-		throw std::runtime_error(
-			"Cannot add Node '" + p_node->GetName() + "' as a root: Node has a parent."
-		);
+		throw std::runtime_error("Cannot add Node '" + p_node->GetName() + "' as a root: Node has a parent.");
     }
 
     m_roots.push_back(p_node);
@@ -303,14 +299,16 @@ void Scene::RemoveRoot(const std::shared_ptr<Node> &p_node, bool p_skipActiveCha
 
     if (!p_node)
     {
-        throw std::invalid_argument("Cannot remove null Node from Scene.");
+        //throw std::invalid_argument("Cannot remove null Node from Scene.");
+        return;
     }
 
     auto it = std::find(m_roots.begin(), m_roots.end(), p_node);
 
     if (it == m_roots.end())
     {
-        throw std::runtime_error( "Cannot remove Node '" + p_node->GetName() + "': Node is not a root of this Scene.");
+        //throw std::runtime_error( "Cannot remove Node '" + p_node->GetName() + "': Node is not a root of this Scene.");
+        return;
     }
 
 	if (!p_skipActiveChange)
@@ -379,8 +377,7 @@ void Scene::SetActive(bool p_active)
 
     if (p_active && !m_loaded)
     {
-        throw std::runtime_error(
-            "Cannot activate Scene '" + m_name + "': Scene is not loaded.");
+        throw std::runtime_error("Cannot activate Scene '" + m_name + "': Scene is not loaded.");
     }
 
     m_active = p_active;
@@ -457,14 +454,14 @@ void Scene::PrintOctreeTree()
     std::cout << m_octree.ToGraphvizTree();
 }
 
-std::weak_ptr<Node> Scene::RaycastNode(const Math::Ray &p_ray, Math::RayHit *p_hit, std::vector<std::weak_ptr<Node>> *p_ignoreNodes, CollisionLayer p_layerMask)
+std::weak_ptr<Node> Scene::RaycastNode(const Math::Ray &p_ray, Math::RayHit *p_hit, std::vector<std::weak_ptr<Node>> *p_ignoreNodes, CollisionLayer p_layerMask, float p_maxLength)
 {
-	return m_octree.GetNodeFromRaycast(p_ray, p_hit, p_ignoreNodes, p_layerMask);
+	return m_octree.GetNodeFromRaycast(p_ray, p_hit, p_ignoreNodes, p_layerMask, p_maxLength);
 }
 
-std::vector<std::weak_ptr<Node>> Scene::RaycastNodes(const Math::Ray &p_ray, CollisionLayer p_layerMask)
+std::vector<std::weak_ptr<Node>> Scene::RaycastNodes(const Math::Ray &p_ray, CollisionLayer p_layerMask, float p_maxLength)
 {
-    return m_octree.GetNodesFromRaycast(p_ray, p_layerMask);
+    return m_octree.GetNodesFromRaycast(p_ray, p_layerMask, p_maxLength);
 }
 
 std::vector<std::weak_ptr<Node>> Scene::GetNodesIntersectingFrustum(const Math::Frustum &p_frustum, CollisionLayer p_layerMask)
@@ -515,7 +512,7 @@ std::weak_ptr<Droplet::Physics> Scene::GetPhysics()
 std::shared_ptr<Node> Scene::LoadNodeFromFile(const std::string& p_filepath, std::optional<glm::vec3> p_overridePosition)
 {
     SceneSerializer serializer;
-    nlohmann::json json = Droplet::Core::JsonIO::Read(p_filepath);
+    nlohmann::json json = Droplet::Core::JsonIO::ReadRecursive(std::filesystem::path(ROOT_PATH), p_filepath);
 
 	auto node = serializer.DeserializeLonsesomeNode(json, *this, p_overridePosition);
 
