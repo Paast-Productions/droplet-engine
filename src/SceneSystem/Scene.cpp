@@ -122,6 +122,9 @@ void Scene::Update()
 
     if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
     {
+        if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipHotReloadScripts))
+            Script::ScriptSystem::Get().ReloadChangedScripts();
+        
         for (const auto &root : m_roots)
         {
             if (root == nullptr || !this->IsActive())
