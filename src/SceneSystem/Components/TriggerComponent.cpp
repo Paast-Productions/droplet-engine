@@ -342,7 +342,7 @@ void TriggerComponent::AddShape(int& p_currentShape)
     static bool fitNodeBounds = false;
     if (p_currentShape == 1)
     {
-        ImGui::Checkbox("Fit to node bounds", &fitNodeBounds);
+                                                                                             ("Fit to node bounds", &fitNodeBounds);
     }
     if (!fitNodeBounds)
     {
