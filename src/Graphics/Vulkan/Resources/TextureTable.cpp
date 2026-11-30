@@ -69,8 +69,6 @@ namespace Droplet::Graphics::Vulkan
             m_sets.push_back(AllocateSet(m_capacity));
     }
 
-    TextureTable::~TextureTable() = default;
-
     TextureSlot TextureTable::Add(vk::ImageView view, vk::Sampler sampler)
     {
         std::uint32_t index = 0;
