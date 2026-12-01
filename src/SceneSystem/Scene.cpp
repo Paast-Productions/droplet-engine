@@ -522,15 +522,9 @@ std::shared_ptr<Node> Scene::LoadNodeFromFile(const std::string& p_filepath, std
 	std::string relativePath = p_filepath;
 
 	// If path is not relative to the Prefabs directory, remove everything before the Prefabs directory
-	if (relativePath.find("Prefabs") != std::string::npos)
+	if (relativePath.find("Prefabs/") != std::string::npos || relativePath.find("Prefabs\\") != std::string::npos)
 	{
-		relativePath = relativePath.substr(relativePath.find("Prefabs") + 7);
-
-		if (relativePath[0] == '/' || relativePath[0] == '\\')
-		{
-		    // Remove the separator at the beginning of the path if it exists
-			relativePath = relativePath.substr(1);
-		}
+		relativePath = relativePath.substr(relativePath.find("Prefabs") + 8);
 	}
 
 	node->SetPrefabPath(relativePath);
