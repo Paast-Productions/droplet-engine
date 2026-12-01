@@ -13,6 +13,12 @@
 #include <SceneSystem/Components/TestDynamicMeshComponent.hpp>
 #include <SceneSystem/Components/TextComponent.hpp>
 #include <SceneSystem/Components/LightComponent.hpp>
+#include <SceneSystem/Components/CanvasComponent.hpp>
+#include <SceneSystem/Components/UIPanelComponent.hpp>
+#include <SceneSystem/Components/UIButtonComponent.hpp>
+#include <SceneSystem/Components/UIText.hpp>
+#include <SceneSystem/Components/UIScriptButton.hpp>
+#include <SceneSystem/Components/CanvasMouseInputComponent.hpp>
 
 #include <SceneSystem/BehaviourRegistry.hpp>
 #include <SceneSystem/Behaviours/ScriptBehaviour.hpp>
@@ -34,6 +40,12 @@ namespace Droplet
 		Droplet::Scene::ComponentRegistry::RegisterComponent("TestDynamicMeshComponent", []() { return std::make_unique<Droplet::Scene::TestDynamicMeshComponent>(); }); // test only: remove with the component
 		Droplet::Scene::ComponentRegistry::RegisterComponent("LightComponent", []() { return std::make_unique<Droplet::Scene::LightComponent>(); });
 		Droplet::Scene::ComponentRegistry::RegisterComponent("TextComponent", []() { return std::make_unique<Droplet::Scene::TextComponent>(); });
+		Droplet::Scene::ComponentRegistry::RegisterComponent("CanvasComponent", []() { return std::make_unique<Droplet::Scene::CanvasComponent>(); });
+		Droplet::Scene::ComponentRegistry::RegisterComponent("UIPanelComponent", []() { return std::make_unique<Droplet::Scene::UIPanelComponent>(); });
+		Droplet::Scene::ComponentRegistry::RegisterComponent("UIButtonComponent", []() { return std::make_unique<Droplet::Scene::UIButtonComponent>(); });
+		Droplet::Scene::ComponentRegistry::RegisterComponent("UIText", []() { return std::make_unique<Droplet::Scene::UIText>(); });
+		Droplet::Scene::ComponentRegistry::RegisterComponent("UIScriptButton", []() { return std::make_unique<Droplet::Scene::UIScriptButton>(); });
+		Droplet::Scene::ComponentRegistry::RegisterComponent("CanvasMouseInputComponent", []() { return std::make_unique<Droplet::Scene::CanvasMouseInputComponent>(); });
 	}
 
 	void RegisterEngineBehaviours()

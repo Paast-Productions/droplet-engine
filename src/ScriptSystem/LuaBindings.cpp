@@ -15,6 +15,7 @@
 #include <SceneBindings.hpp>
 #include <ComponentsBindings.hpp>
 #include <OctreeBindings.hpp>
+#include <UIBindings.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <tracy/public/tracy/TracyLua.hpp>
 #include <Component.hpp>
@@ -25,6 +26,11 @@
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
 #include <SceneSystem/Behaviour.hpp>
+#include <SceneSystem/Components/CanvasComponent.hpp>
+#include <SceneSystem/Components/UIPanelComponent.hpp>
+#include <SceneSystem/Components/UIButtonComponent.hpp>
+#include <SceneSystem/Components/UIScriptButton.hpp>
+#include <SceneSystem/Components/UIText.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
@@ -62,6 +68,7 @@ void LuaBindings::RegisterBindings(sol::state_view p_luaState, Droplet::Scene::S
 	RegisterScenes(p_luaState, p_sceneManager);
 	RegisterComponents(p_luaState);
 	RegisterOctree(p_luaState);
+	RegisterUI(p_luaState);
 
 	std::filesystem::path scriptDirectory = std::filesystem::current_path() / ROOT_PATH "/src/Scripts";
 
@@ -186,6 +193,31 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::TextComponent>();
+		},
+		"GetCanvasComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::CanvasComponent>();
+		},
+		"GetUIPanelComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::UIPanelComponent>();
+		},
+		"GetUIButtonComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::UIButtonComponent>();
+		},
+		"GetUIScriptButton",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::UIScriptButton>();
+		},
+		"GetUIText",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::UIText>();
 		}
 	);
 
@@ -206,7 +238,12 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetPlayerComponent", "PlayerComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
 		{"GetAudioBehaviour", "AudioBehaviour", {}},
-		{"GetTextComponent", "TextComponent", {}}
+		{"GetTextComponent", "TextComponent", {}},
+		{"GetCanvasComponent", "CanvasComponent", {}},
+		{"GetUIPanelComponent", "UIPanelComponent", {}},
+		{"GetUIButtonComponent", "UIButtonComponent", {}},
+		{"GetUIScriptButton", "UIScriptButton", {}},
+		{"GetUIText", "UIText", {}}
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);

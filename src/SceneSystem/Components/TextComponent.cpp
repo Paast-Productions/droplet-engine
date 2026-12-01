@@ -8,6 +8,7 @@
 #include <glm/gtc/type_ptr.hpp>
 
 #include "Text/TextLayout.hpp"
+#include <algorithm>
 
 #ifdef _EDITOR
 #include <ImGui/imgui_stdlib.h>
@@ -248,7 +249,7 @@ void Droplet::Scene::TextComponent::DeserializeImpl(const nlohmann::json p_compJ
 	m_textIsDirty = true;
 }
 
-void Droplet::Scene::TextComponent::UpdateBounds(bool p_hasGlyphs, const glm::vec2& p_min, const glm::vec2& p_max)
+void Droplet::Scene::TextComponent::UpdateBounds(bool p_hasGlyphs, const glm::vec2& p_min, const glm::vec2& p_max, int p_rows)
 {
 	if (p_hasGlyphs)
 	{
@@ -264,6 +265,8 @@ void Droplet::Scene::TextComponent::UpdateBounds(bool p_hasGlyphs, const glm::ve
 			glm::vec3(center, 0.0f),
 			glm::vec3(extents, thickness)
 		};
+		m_layoutMin = p_min;
+		m_layoutMax = p_max;
 	}
 	else
 	{
@@ -272,10 +275,12 @@ void Droplet::Scene::TextComponent::UpdateBounds(bool p_hasGlyphs, const glm::ve
 			glm::vec3(0.0f),
 			glm::vec3(0.001f)
 		};
+		m_layoutMin = glm::vec2(0.0f);
+		m_layoutMax = glm::vec2(0.0f);
 	}
 	
 	if (GetOwner())
-		GetOwner()->GetTransform().MakeDirty();
+		GetOwner()->GetTransform().MakePhysicsDirty();
 }
 
 void Droplet::Scene::TextComponent::RebuildText()
@@ -291,9 +296,15 @@ void Droplet::Scene::TextComponent::RebuildText()
 		return;
 	
 	auto layout = Graphics::Text::BuildTextLayout(*font, m_text, m_emSize);
+
+	const auto &fontHeader = font->GetFontHeader();
+	const float fontScale = m_emSize / static_cast<float>(fontHeader.unitsPerEm);
+	const float lineHeight = static_cast<float>(fontHeader.ascent - fontHeader.descent + fontHeader.lineGap) * fontScale;
+	float textHeight = layout.maxBounds.y - layout.minBounds.y;
+	int rows = static_cast<int>(std::ceil(textHeight / lineHeight));
 	
 	bool hasGlyphs = !layout.instances.empty();
-	UpdateBounds(hasGlyphs, layout.minBounds, layout.maxBounds);
+	UpdateBounds(hasGlyphs, layout.minBounds, layout.maxBounds, rows);
 	
 	m_glyphInstances = std::make_shared<const std::vector<Common::GlyphInstance>>(std::move(layout.instances));
 	
