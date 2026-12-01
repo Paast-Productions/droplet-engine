@@ -26,8 +26,16 @@ std::optional<std::vector<nlohmann::json>> Droplet::Editor::EditorClipboard::Pas
 	{
 		return std::nullopt;
 	}
-
-	const nlohmann::json clipboardData = nlohmann::json::parse(clipboardText);
+	
+	nlohmann::json clipboardData;
+	try
+	{
+		clipboardData = nlohmann::json::parse(clipboardText);
+	}
+	catch (...)
+	{
+		return std::nullopt;
+	}
 
 	if (!clipboardData.contains("format") || !clipboardData["format"].is_string() || clipboardData["format"] != "DropletNodes")
 	{

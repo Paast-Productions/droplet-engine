@@ -1,8 +1,16 @@
 #include "Node.hpp"
+
+#include <HazardComponent.hpp>
+
 #include "Scene.hpp"
 #include "Component.hpp"
 #include "ComponentFactory.hpp"
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
+#include <SceneSystem/Components/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/AudioEmitterComponent.hpp>
+#include <SceneSystem/Components/HazardComponent.hpp>
+#include <SceneSystem/Components/HealthComponent.hpp>
+#include <SceneSystem/Components/PlayerComponent.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <stdexcept>
 #include <glm/gtc/matrix_transform.hpp>
@@ -803,4 +811,22 @@ bool Node::IsDescendantOf(const std::shared_ptr<Node> &p_node) const // TODO: (S
 	}
 
 	return false;
+}
+
+std::shared_ptr<HealthComponent> Node::GetHealthComponent()
+{
+	const auto components = GetComponents<HealthComponent>();
+	return components.empty() ? nullptr : components.front();
+}
+
+std::shared_ptr<PlayerComponent> Node::GetPlayerComponent()
+{
+	const auto components = GetComponents<PlayerComponent>();
+	return components.empty() ? nullptr : components.front();
+}
+
+std::shared_ptr<HazardComponent> Node::GetHazardComponent()
+{
+	const auto components = GetComponents<HazardComponent>();
+	return components.empty() ? nullptr : components.front();
 }
