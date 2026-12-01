@@ -9,6 +9,7 @@ local suctionSpeed = 8.0
 local suctionDistance = 0.3
 
 local activeTargets = {}
+local playerPoint = nil
 
 local playerBehaviour
 local audioplayerMusic
@@ -31,10 +32,29 @@ function FindNewTargets()
     end
 end
 
+function UpdateTargetPoint()
+
+    local transform = self:GetTransform()
+    local playerPosition = transform:GetPosition(TransformSpace.World)
+
+    local forward = transform:GetForward(TransformSpace.World)
+    local right = transform:GetRight(TransformSpace.World)
+    local up = transform:GetUp(TransformSpace.World)
+
+    local offset = Vec3.new(-1.5, -1, 2.5)
+
+    playerPoint = Vec3.new(
+        playerPosition.x + right.x * offset.x + up.x * offset.y + forward.x * offset.z,
+        playerPosition.y + right.y * offset.x + up.y * offset.y + forward.y * offset.z,
+        playerPosition.z + right.z * offset.x + up.z * offset.y + forward.z * offset.z
+    )
+
+end
+
 function InteractWith(target)
+
     local playerPosition = self:GetTransform():GetPosition(TransformSpace.World)
     local targetPosition = target.node:GetTransform():GetPosition(TransformSpace.World)
-
 
     local forward = self:GetTransform():GetForward(TransformSpace.World)
 
@@ -115,14 +135,13 @@ end
 
 function SuctionUpdateTarget(target, dt)
 
-    local playerPosition = self:GetTransform():GetPosition(TransformSpace.World)
-    local targetTransform = target.node:GetTransform(TransformSpace.World)
+    local targetTransform = target.node:GetTransform()
     local targetPosition = targetTransform:GetPosition(TransformSpace.World)
 
     local direction = Vec3.new(
-        playerPosition.x - targetPosition.x,
-        playerPosition.y - targetPosition.y,
-        playerPosition.z - targetPosition.z
+        playerPoint.x - targetPosition.x,
+        playerPoint.y - targetPosition.y,
+        playerPoint.z - targetPosition.z
     )
 
     local distance = math.sqrt(
@@ -132,9 +151,6 @@ function SuctionUpdateTarget(target, dt)
     )
 
     if distance <= suctionDistance then
-        return true
-    end
-        if distance < 0.0001 then
         return true
     end
 
@@ -157,13 +173,13 @@ function SuctionUpdateTarget(target, dt)
     return false
 end
 
-function SuctionUpdateAll(dt)
+function SuctionUpdateAll(dt, suctionTarget)
 
     for i = #activeTargets, 1, -1 do
         
         local target = activeTargets[i]
 
-        if SuctionUpdateTarget(target, dt) then
+        if SuctionUpdateTarget(target, dt, suctionTarget) then
 
             SuctionEnd(target)
             table.remove(activeTargets, i)
@@ -286,8 +302,8 @@ function OnUpdate(dt)
         return
     else
         suctionParticles.StartSuction()
-        --suctionParticles.Update(dt, self)
         FindNewTargets()
+        UpdateTargetPoint()
         SuctionUpdateAll(dt)
     end
 

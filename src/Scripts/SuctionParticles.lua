@@ -9,6 +9,7 @@ local spawnPosition = nil
 local spawnOffset = 0.0
 local followSpeed = 5.0
 
+local targetPoint = nil
 local emitterNode = nil
 --local playerNode = nil
 
@@ -37,7 +38,7 @@ function SuctionParticles.Initialize(node, child, range)
         currentPosition.z + forward.z * spawnOffset
     )
 
-    local targetPoint = Vec3.new(1 , -1, (spawnOffset-2))
+    targetPoint = Vec3.new(1 , -1, (spawnOffset-2))
 
     particleEmitter:SetTargetPoint(targetPoint)
     particleEmitter:SetLifetimeRange(0.1, spawnOffset/10 - 0.4)
@@ -99,6 +100,23 @@ function SuctionParticles.StopSuction()
 
     particleEmitter:Stop(false)
     suction = false;
+end
+
+function SuctionParticles.GetTargetPoint(node)
+    local playerTransform = node:GetTransform()
+
+    local playerPosition = playerTransform:GetPosition(TransformSpace.World)
+    local forward = playerTransform:GetForward(TransformSpace.World)
+
+    local targetDistance = spawnOffset - 2.0
+
+    local worldTarget = Vec3.new(
+        playerPosition.x + forward.x * targetDistance,
+        playerPosition.y + forward.y * targetDistance,
+        playerPosition.z + forward.z * targetDistance
+    )
+
+    return worldTarget
 end
 
 return SuctionParticles
