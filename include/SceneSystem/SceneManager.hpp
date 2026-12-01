@@ -146,7 +146,7 @@ namespace Droplet::Scene
 
         /// @brief Loads a scene from a file
         /// @param p_filePath The name of the file the scene is serialized in
-        void LoadFromFile(const std::string &p_filePath);
+        std::weak_ptr<Scene> LoadFromFile(const std::string &p_filePath);
 
         /// @brief Loads a scene from a file asynchronously.
         ///

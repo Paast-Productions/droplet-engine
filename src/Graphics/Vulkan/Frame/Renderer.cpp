@@ -15,6 +15,7 @@
 #include <print>
 #include <stdexcept>
 
+#include "Time.hpp"
 #include "Common/RenderData.hpp"
 #include "Graphics/Render/ViewPlan.hpp"
 #include "Graphics/Vulkan/Core/VulkanUtils.hpp"
@@ -339,7 +340,7 @@ void Renderer::RecordFrameGraph(const Frame& frame, [[maybe_unused]] ImDrawData*
                 ctx.resources->View(destination),
                 target->target.Format(),
                 ctx.resources->Extent(destination),
-                {.effect = step.effect, .amount = step.amount});
+                {.effect = step.effect, .amount = step.amount, .time = Time::Get().GetRuntime()});
         },
         .computeEffect = [this](PassContext& ctx, const Render::DrawList&, const EffectStep& step,
                                 RenderGraph::ResourceId source, RenderGraph::ResourceId destination,
@@ -352,7 +353,7 @@ void Renderer::RecordFrameGraph(const Frame& frame, [[maybe_unused]] ImDrawData*
                 destination.IsValid() ? ctx.resources->View(destination) : vk::ImageView{},
                 stepBuffer.IsValid() ? ctx.resources->Buffer(stepBuffer).buffer : vk::Buffer{},
                 destination.IsValid() ? ctx.resources->Extent(destination) : vk::Extent2D{},
-                {.effect = step.effect, .amount = step.amount});
+                {.effect = step.effect, .amount = step.amount, .time = Time::Get().GetRuntime() });
         },
         .resolveEffects = [this](PassContext& ctx, const Render::DrawList& view,
                                  RenderGraph::ResourceId source, RenderGraph::ResourceId destination)
@@ -368,7 +369,7 @@ void Renderer::RecordFrameGraph(const Frame& frame, [[maybe_unused]] ImDrawData*
                 ctx.resources->View(destination),
                 target->target.Format(),
                 ctx.resources->Extent(destination),
-                {.effect = PostProcess::Effect::Passthrough, .amount = 1.0f});
+                {.effect = PostProcess::Effect::Passthrough, .amount = 1.0f, .time = Time::Get().GetRuntime()});
         },
         .presentation = Vulkan::PresentationInputs{.enabled = true, .compositeScene = m_compositeScene},
         .composite = [this, &frame](PassContext& ctx, RenderGraph::ResourceId source,
@@ -382,7 +383,7 @@ void Renderer::RecordFrameGraph(const Frame& frame, [[maybe_unused]] ImDrawData*
                 ctx.resources->View(destination),
                 frame.swapchainImage.format,
                 ctx.resources->Extent(destination),
-                {.effect = PostProcess::Effect::Passthrough, .amount = 1.0f});
+                {.effect = PostProcess::Effect::Passthrough, .amount = 1.0f, .time = Time::Get().GetRuntime()});
         }
     };
 
