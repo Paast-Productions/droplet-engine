@@ -825,8 +825,9 @@ void Bindings::RegisterUIComponent(sol::state_view p_luaState)
 		"UIComponent",
         "IsPointInsideTriangle", &UIComponent::IsPointInsideTriangle,
         "IsPointInsideRectangle", &UIComponent::IsPointInsideRectangle,
-        "IsPointInsideCircle", &UIComponent::IsPointInsideCircle
-
+        "IsPointInsideCircle", &UIComponent::IsPointInsideCircle,
+		"GetGameViewRect", &UIComponent::GetGameViewRect,
+		"WorldScreenForUI", &UIComponent::WorldScreenForUI
     );
 
     LuaClassDefinition classDef;
@@ -835,8 +836,10 @@ void Bindings::RegisterUIComponent(sol::state_view p_luaState)
     classDef.functions =
     {
         {"IsPointInsideTriangle", "bool", {{ "cornerA", "ImVec2"},{ "cornerB", "ImVec2"},{ "cornerC", "ImVec2"}} },
-        {"IsPointInsideRectangle", "bool", {{ "position", "ImVec2"},{ "p_size", "ImVec2"}} },
+        {"IsPointInsideRectangle", "bool", {{ "position", "ImVec2" },{ "p_size", "ImVec2"}} },
         {"IsPointInsideCircle", "bool", {{ "position", "ImVec2"},{ "radius", "float"}} },
+        {"GetGameViewRect", "glm::vec4 ", {} },
+        {"WorldScreenForUI", "ImVec2", {{ "worldPos", "ImVec2" }} }
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

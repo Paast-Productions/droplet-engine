@@ -1,6 +1,9 @@
 #pragma once
 #include <SceneSystem/Component.hpp>
 
+#include "GameInput.hpp"
+#include "Camera.hpp"
+
 namespace Droplet::Scene
 {
 	class UIComponent : public Component
@@ -13,17 +16,18 @@ namespace Droplet::Scene
 		const std::string GetName() { return m_soundName; }
 
 		bool IsPointInsideTriangle(glm::vec2 p_corner_a, glm::vec2 p_corner_b, glm::vec2 p_corner_c);
-		bool IsPointInsideRectangle(glm::vec2 p_position, glm::vec2 p_size);
+		bool IsPointInsideRectangle(/*glm::vec2 p_curser,*/ glm::vec2 p_position, glm::vec2 p_size);
 		bool IsPointInsideCircle(glm::vec2 p_position, float p_radius);
 		
 		//Get
 		glm::vec2 GetCursorNormalize();
 
-		//glm::vec2 GetOrthoCursorPos();
+		glm::vec4 GetGameViewRect() { return GameInput::Get().GetGameViewRect(); };
 
+		glm::vec2 WorldScreenForUI();
 
 		//set
-		//void UIComponent::SetCurser(glm::vec2 p_curser) { curser = p_curser; };
+		void UIComponent::SetCurser(glm::vec2 p_curser) { m_cursor = p_curser; };
 
 		//DOTO more relevent functions 
 	protected:
@@ -38,5 +42,10 @@ namespace Droplet::Scene
 		glm::vec2 m_cursor={0,0};
 		
 		bool m_pressed = false;
+
+		Common::Camera m_camera;
 	};
 }
+
+
+

@@ -12,7 +12,7 @@
                 {
                     "active": true,
                     "data": {
-                        "mode": 0,
+                        "mode": 1,
                         "textureGUID": 0
                     },
                     "id": 1,
@@ -30,26 +30,26 @@
                     "active": true,
                     "data": {
                         "data": "",
-                        "filepath": ""
+                        "filepath": "TestingUISystem.lua"
                     },
                     "id": 2,
                     "type": "ScriptComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 1,
+            "id": 3,
             "name": "Empty Node",
             "transform": {
                 "position": [
                     0.0,
                     0.0,
-                    -7.5
+                    -7.0
                 ],
                 "rotation": [
+                    -4.371138828673793e-08,
+                    -0.0,
                     1.0,
-                    0.0,
-                    0.0,
-                    0.0
+                    -0.0
                 ],
                 "scale": [
                     0.25,
@@ -94,7 +94,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2,
+            "id": 4,
             "name": "Camera Node",
             "transform": {
                 "position": [
