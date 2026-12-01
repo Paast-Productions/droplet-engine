@@ -23,19 +23,18 @@ namespace Droplet::Scene
 		glm::vec2 GetCursorNormalize();
 
 		//glm::vec2 GetOrthoCursorPos();
-
+		void SetTextureGUID(GUID p_guid);
 
 		//set
-		//void UIComponent::SetCurser(glm::vec2 p_curser) { curser = p_curser; };
-		//TODO more relevent functions 
+		//void UIComponent::SetCurser(glm::vec2 p_curser) { curser = p_curser; }; 
 
 		glm::vec2 GetSize() { return m_size; }
-		glm::vec3 GetLocalOffSet() { return m_localoffset; }
+		void SetSize(float p_width, float p_height);
 
 		[[nodiscard]] bool HasBoundsOverride() const override { return true; }
 		[[nodiscard]] const NodeBounds *GetBounds() const override { return &m_bounds; }
 		
-
+		void AdjustScaleToTextureSize(StaticResourceHandle<Texture2DResource> p_texture);
 	protected:
 		void StartImpl() override;
 		void UpdateImpl() override;
@@ -44,7 +43,7 @@ namespace Droplet::Scene
 
 		[[nodiscard]] Droplet::Common::RenderData GetRenderDataImpl() override;
 
-		void SetTextureGUID(GUID p_guid);
+	
 
 		nlohmann::json SerializeImpl() override;
 		void DeserializeImpl(const nlohmann::json p_compJson) override;
@@ -63,7 +62,6 @@ namespace Droplet::Scene
 		//Texture related
 		bool m_transparent = false;
 		glm::vec2 m_size{1.0f,1.0f};
-		glm::vec3 m_localoffset{0.0f};
 		glm::vec2 m_scale{1.0f,1.0f};
 		glm::vec2 m_pivot{ 0.5f,0.5f };
 		std::shared_ptr<const Common::DynamicMeshData> m_UIMesh{};

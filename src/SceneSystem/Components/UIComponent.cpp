@@ -127,6 +127,26 @@ bool UIComponent::IsPointInsideCircle(glm::vec2 p_position, float p_radius)
 	return result;
 }
 
+void Droplet::Scene::UIComponent::SetSize(float p_width, float p_height)
+{
+	m_size = glm::vec2(p_width, p_height);
+}
+
+void Droplet::Scene::UIComponent::AdjustScaleToTextureSize(StaticResourceHandle<Texture2DResource> p_texture)
+{
+	float width = p_texture.Get()->GetWidth();
+	float height = p_texture.Get()->GetHeight();
+
+	if (width <= height)
+	{
+		m_scale = glm::vec2(width/height, 1.0f);
+	}
+	else
+	{
+		m_scale = glm::vec2(1.0f, height / width);
+	}
+}
+
 void Droplet::Scene::UIComponent::StartImpl()
 {
 	BuildUIQuad();
@@ -209,19 +229,13 @@ void Droplet::Scene::UIComponent::SetTextureGUID(GUID p_guid)
 		return;
 	}
 	ResourceManager &resMan = ResourceManager::GetInstance();
-	m_texture = resMan.LoadResource<Texture2DResource>(p_guid);
-	
-	float height = m_texture.Get()->GetHeight();
-	float width = m_texture.Get()->GetWidth();
+	m_texture = resMan.LoadResource<Texture2DResource>(p_guid,
+		[this](StaticResourceHandle<Texture2DResource> texture)
+		{
+			AdjustScaleToTextureSize(texture);
+		}
+	);
 
-	if (height <= width)
-	{
-		m_scale = glm::vec2(1.0f, height / width);
-	}
-	else
-	{
-		m_scale = glm::vec2(width / height, 1.0f);
-	}
 
 	if (MetaEntry entry; resMan.GetResourceMetaEntry(p_guid, entry))
 	{
@@ -238,7 +252,6 @@ nlohmann::json UIComponent::SerializeImpl()
 
 	json["size"] = { m_size.x, m_size.y };
 	json["scale"] = { m_scale.x, m_scale.y };
-	json["localoffset"] = { m_localoffset.x,m_localoffset.y,m_localoffset.z };
 	json["pivot"] = { m_pivot.x,m_pivot.y };
 
 	json["transparency"] = m_transparent;
@@ -254,7 +267,6 @@ void UIComponent::DeserializeImpl(const nlohmann::json p_compJson)
 
 	if (p_compJson.contains("size")) m_size = glm::vec2(p_compJson["size"][0], p_compJson["size"][1]);
 	if (p_compJson.contains("scale")) m_scale = glm::vec2(p_compJson["scale"][0], p_compJson["scale"][1]);
-	if (p_compJson.contains("localoffset")) m_localoffset = glm::vec3(p_compJson["localoffset"][0], p_compJson["localoffset"][1], p_compJson["localoffset"][2]);
 	if (p_compJson.contains("pivot")) m_pivot = glm::vec2(p_compJson["pivot"][0], p_compJson["pivot"][1]);
 
 	if (p_compJson.contains("transparency")) m_transparent = p_compJson["transparency"];
@@ -262,7 +274,6 @@ void UIComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	if (p_compJson.contains("textureDisplayName")) m_textureDisplayName = p_compJson["textureDisplayName"];
 
 	BuildUIQuad();
-
 }
 
 void UIComponent::BuildUIQuad()
