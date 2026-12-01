@@ -183,6 +183,7 @@ namespace Droplet::Scene
 		void SetDirectionSpread(float angleDegrees) { m_directionSpread = std::clamp(angleDegrees, 0.0f, 180.0f); }
 		[[nodiscard]] float GetDirectionSpread() const { return m_directionSpread; }
 		void SetTargetPoint(const glm::vec3 &point) { m_targetPoint = point; }
+		void SetTargetWorldMatrix(const glm::mat4 &matrix) { m_targetWorldMatrix = matrix; }
 		[[nodiscard]] const glm::vec3 &GetTargetPoint() const { return m_targetPoint; }
 
 		void SetAcceleration(const glm::vec3 &acceleration) { m_acceleration = acceleration; }
@@ -324,6 +325,7 @@ namespace Droplet::Scene
 		glm::vec3 m_shapeBoxSize = glm::vec3(1.0f);
 		glm::vec3 m_direction = glm::vec3(0.0f, 1.0f, 0.0f);
 		glm::vec3 m_targetPoint = glm::vec3(0.0f, 5.0f, 0.0f);
+		glm::mat4 m_targetWorldMatrix{ 1.0f };
 		glm::vec3 m_acceleration = glm::vec3(0.0f);
 		glm::vec3 m_emitterVelocity = glm::vec3(0.0f);
 		glm::vec3 m_lastOwnerPosition = glm::vec3(0.0f);

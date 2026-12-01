@@ -35,7 +35,9 @@ namespace Droplet::Common
         Contrast,    ///< amount: contrast factor (1 = unchanged)
         Invert,
         Blur,        ///< amount: radius in pixels
-        AutoExposure ///< amount: brightness the average is brought to, relative to mid grey (1 = 0.18)
+        AutoExposure,///< amount: brightness the average is brought to, relative to mid grey (1 = 0.18)
+        Noise,
+        Unknown
     };
 
     inline const char* ToString(PostEffect effect)
@@ -47,8 +49,20 @@ namespace Droplet::Common
         case PostEffect::Invert: return "Invert";
         case PostEffect::Blur: return "Blur";
         case PostEffect::AutoExposure: return "AutoExposure";
+        case PostEffect::Noise: return "Noise";
         }
         return "UNKNOWN";
+    }
+    
+    inline const PostEffect ToEnum(const std::string& p_effect)
+    {
+        if (p_effect == "Grayscale") return PostEffect::Grayscale;
+        if (p_effect == "Contrast") return PostEffect::Contrast;
+        if (p_effect == "Invert") return PostEffect::Invert;
+        if (p_effect == "Blur") return PostEffect::Blur;
+        if (p_effect == "AutoExposure") return PostEffect::AutoExposure;
+        if (p_effect == "Noise") return PostEffect::Noise;
+        return PostEffect::Unknown;
     }
 
     /// @brief One effect of a camera's chain, as the renderer receives it.

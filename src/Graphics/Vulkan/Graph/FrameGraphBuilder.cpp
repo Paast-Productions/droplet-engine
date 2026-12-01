@@ -26,6 +26,7 @@ namespace Droplet::Graphics::Vulkan
         case Common::PostEffect::AutoExposure:
             return {{Effect::MeasureLuminance, effect.amount, EffectTechnique::Compute, false, StepBufferUse::Writes},
                     {Effect::ApplyExposure, effect.amount, EffectTechnique::Compute, true, StepBufferUse::Reads}};
+        case Common::PostEffect::Noise: return {{Effect::Noise, effect.amount, EffectTechnique::Fragment}}; 
         }
         return {};
     }
