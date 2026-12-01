@@ -2,7 +2,7 @@
 #include "Scene.hpp"
 #include "Component.hpp"
 #include "ComponentFactory.hpp"
-#include <SceneSystem/DefaultNodeBounds.hpp>
+#include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <stdexcept>
 #include <glm/gtc/matrix_transform.hpp>
@@ -307,7 +307,7 @@ std::shared_ptr<Node> Node::AddChild(std::shared_ptr<Node> p_child, bool p_keepW
 	else
 	{
 		// Child was a root. Remove it from the scene's root nodes.
-		m_scene.lock()->SetRoot(p_child, false);
+		m_scene.lock()->SetRoot(p_child, false, true);
 	}
 
 	p_child->m_parent = shared_from_this();
@@ -546,6 +546,25 @@ std::weak_ptr<AudioPlayerComponent> Droplet::Scene::Node::GetAudioPlayer(const s
 std::vector<std::shared_ptr<Component>> Node::GetAllComponents() const // TODO: (COMPONENT) Make weak pointer
 {
 	return m_components;
+}
+
+bool Node::CanApplyResource(const Droplet::MetaEntry &p_entry) const
+{
+	return std::any_of(m_components.begin(), m_components.end(),
+		[&p_entry](const auto &p_component) { return p_component->CanApplyResource(p_entry); });
+}
+
+bool Node::OnResourceDropped(const Droplet::MetaEntry &p_entry)
+{
+	bool applied = false;
+	for (const auto &component : m_components)
+	{
+		if (component->TryApplyResource(p_entry))
+		{
+			applied = true;
+		}
+	}
+	return applied;
 }
 
 void Node::RemoveComponent(const Component *p_component) // TODO: (COMPONENT) Make weak pointer

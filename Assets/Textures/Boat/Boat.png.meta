@@ -5,7 +5,7 @@
             "guid": 11383334654866500563,
             "loadFlags": 3,
             "loadSettings": {
-                "generate_mipmaps": false
+                "generate_mipmaps": true
             },
             "sourceName": "Boat",
             "type": 1

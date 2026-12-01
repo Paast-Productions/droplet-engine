@@ -8,6 +8,8 @@
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Components/InteractableComponent.hpp>
 #include <SceneSystem/Components/CollectibleTypeComponent.hpp>
+#include <SceneSystem/Components/TextComponent.hpp>
+#include <SceneSystem/Behaviours/AudioBehaviour.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
@@ -32,7 +34,9 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	RegisterPlayerBehaviour(p_luaState);
 	RegisterHazardComponent(p_luaState);
     RegisterPhysicsComponent(p_luaState);
+    RegisterTextComponent(p_luaState);
     RegisterAudioPlayerComponent(p_luaState);
+    RegisterAudioBehaviour(p_luaState);
     RegisterAudioEmitterComponent(p_luaState);
 	RegisterMeshComponent(p_luaState);
     RegisterInteractableComponent(p_luaState);
@@ -43,27 +47,27 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 {
-	p_luaState.new_usertype<Graphics::Camera>(
+	p_luaState.new_usertype<Common::Camera>(
 		"Camera",
-		"Move", &Graphics::Camera::Move,
-		"Rotate", &Graphics::Camera::Rotate,
-		"GetPosition", &Graphics::Camera::GetPosition,
-		"GetForward", &Graphics::Camera::GetForward,
-		"GetRight", &Graphics::Camera::GetRight,
-		"GetUp", &Graphics::Camera::GetUp,
-		"GetViewMatrix", &Graphics::Camera::GetViewMatrix,
-		"GetProjectionMatrix", &Graphics::Camera::GetProjectionMatrix,
-		"GetFOV", &Graphics::Camera::GetFOV,
-		"GetAspect", &Graphics::Camera::GetAspect,
-		"GetPlanes", &Graphics::Camera::GetPlanes,
-		"SetPosition", &Graphics::Camera::SetPosition,
-		"SetFOV", &Graphics::Camera::SetFOV
+		"Move", &Common::Camera::Move,
+		"Rotate", &Common::Camera::Rotate,
+		"GetPosition", &Common::Camera::GetPosition,
+		"GetForward", &Common::Camera::GetForward,
+		"GetRight", &Common::Camera::GetRight,
+		"GetUp", &Common::Camera::GetUp,
+		"GetViewMatrix", &Common::Camera::GetViewMatrix,
+		"GetProjectionMatrix", &Common::Camera::GetProjectionMatrix,
+		"GetFOV", &Common::Camera::GetFOV,
+		"GetAspect", &Common::Camera::GetAspect,
+		"GetPlanes", &Common::Camera::GetPlanes,
+		"SetPosition", &Common::Camera::SetPosition,
+		"SetFOV", &Common::Camera::SetFOV
 	);
 
 	p_luaState.new_usertype<Scene::CameraComponent>(
 		"CameraComponent",
 		"GetCamera",
-        [](Scene::CameraComponent &p_component) -> Graphics::Camera &
+        [](Scene::CameraComponent &p_component) -> Common::Camera &
         {
             return p_component.GetCamera();
         },
@@ -87,10 +91,9 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 		"TriggerRender", &Scene::CameraComponent::TriggerRender,
 
 		"GetTarget", &Scene::CameraComponent::GetTarget,
-		"SetTarget", &Scene::CameraComponent::SetTarget,
+		"SetTarget", &Scene::CameraComponent::SetTarget
 
-		"GetTexture", &Scene::CameraComponent::GetTexture,
-		"SetTexture", &Scene::CameraComponent::SetTexture
+
 	);
 
     LuaClassDefinition classDef;
@@ -715,7 +718,7 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
         { "GetFreezeLevel", "float", {} },
         { "IncreaseFreezeLevel", "void", { { "amount", "number" } } },
         { "SetFreezeLevel", "FreezeResistance", { { "amount", "number" } } },
-        { "SetFreezeTimer", "Freezetimer", {{"amount", "number" } } },
+        { "SetFreezeTimer", "FreezeTimer", {{"amount", "number" } } },
         { "GetFreezeTimer", "float", {} },
 		{ "GetItemRegistry", "ItemRegistry", {} },
         { "AddItem", "number", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" },{ "count", "number" }} },
@@ -839,6 +842,55 @@ void Droplet::Script::Bindings::RegisterCollectibleTypeComponent(sol::state_view
 	LuaBindings::PushLuaClassDefinition(classDef);
 }
 
+void Bindings::RegisterTextComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::TextComponent>(
+        "TextComponent",
+        "SetText", &Scene::TextComponent::SetText,
+        "SetFontGUID", &Scene::TextComponent::SetFontGUID,
+        "SetColorVec", &Scene::TextComponent::SetColorVec,
+        "SetColor", &Scene::TextComponent::SetColor,
+        "SetSize", &Scene::TextComponent::SetSize
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "TextComponent";
+
+    classDef.functions = {
+            {"GetTypeName", "string", {}},
+
+            {"SetText", "void", {{"text", "string"}}},
+            {"SetFontGUID", "void", {{"guid", "GUID"}}},
+            {"SetColorVec", "void", {{"color", "Vec4"}}},
+            {"SetColor", "void", {{"r", "float"},{"g", "float"},{"b", "float"},{"a", "float"}}},
+            {"SetSize", "void", {{"emSize", "float"}}}
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterAudioBehaviour(sol::state_view p_luaState)
+{
+	p_luaState.new_usertype<AudioBehaviour>(
+		"AudioBehaviour",
+		"PlayTrack", &AudioBehaviour::PlayTrack,
+		"StopTracks", &AudioBehaviour::StopTracks,
+		"SetTargetVolumeDb", &AudioBehaviour::SetTargetVolumeDb
+	);
+
+    // AudioBehaviour API metadata.
+    LuaClassDefinition classDef;
+    classDef.name = "AudioBehaviour";
+    classDef.functions =
+    {
+        // { "PlayTrack", "void", {} },
+        // { "StopTracks", "void", {} },
+        // { "SetTargetVolumeDb", "void", {"volumeDb", "number"} }
+	};
+
+	LuaBindings::PushLuaClassDefinition(classDef);
+}
+
 void Bindings::RegisterAudioEmitterComponent(sol::state_view p_luaState)
 {
     p_luaState.new_enum<dalia::AttenuationCurve>(
@@ -889,14 +941,14 @@ void Bindings::RegisterAudioEmitterComponent(sol::state_view p_luaState)
         {"SetPitch", "void", {{"pitch", "float"}} },
         {"SetLooping", "void", {{"isLooping", "bool"}}},
         {"SetMinMaxDistance", "void",{} },
-        {"SetAttenuationCurve", "void", {{"daliaAttenuationcurve", "daliaattenuationCurve"}} },
+        {"SetAttenuationCurve", "void", {{"daliaAttenuationCurve", "daliaAttenuationCurve"}} },
         {"GetStartTimeSeconds", "double", {}},
         {"GetVolumeDb", "float", {}},
         {"GetPitch", "float", {}},
         {"IsLooping", "bool", {}},
         {"GetMinDistance", "float", {}},
         {"GetMaxDistance", "float", {}},
-        {"GetAttenuationCurve", "daliaattenuationCurve",{}},
+        {"GetAttenuationCurve", "daliaAttenuationCurve",{}},
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
@@ -937,7 +989,7 @@ void Bindings::RegisterAudioPlayerComponent(sol::state_view p_luaState)
         {"SetVolumeDb", "void", {{"volume", "float"}}},
         {"SetPitch", "void", {{"pitch", "float"}}},
         {"SetLooping", "void", {{"islooping", "bool"}}},
-        {"GetStartTimeseconds", "float", {}},
+        {"GetStartTimeSeconds", "float", {}},
         {"GetVolumeDb", "float", {}},
         {"GetPitch", "float",{}},
         {"IsLooping", "bool", {}},

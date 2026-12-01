@@ -5,7 +5,10 @@
 #include <memory>
 #include <vector>
 #include <array>
+#include <limits>
 #include <string>
+#include <unordered_map>
+#include <unordered_set>
 #include <Math/Bounds/AABB.hpp>
 #include <Math/Bounds/Frustum.hpp>
 #include <SceneSystem/Node.hpp>
@@ -56,13 +59,15 @@ namespace Droplet::Scene
 		/// @param p_ray The ray to check for intersections
 		/// @param[out] p_hit Optional pointer to a RayHit struct to store hit information
 		/// @param p_ignoreNodes Optional pointer to a vector of weak pointers to Nodes to ignore during the raycast
+		/// @param p_maxLength Maximum hit distance from the ray origin, in the same units as RayHit::distance. Hits beyond it are ignored
 		/// @return A weak pointer to the first Node instance intersecting with the ray, or an empty weak pointer if no intersection is found
-		std::weak_ptr<Node> GetNodeFromRaycast(const Math::Ray &p_ray, Math::RayHit *p_hit = nullptr, std::vector<std::weak_ptr<Node>> *p_ignoreNodes = nullptr, CollisionLayer p_layerMask = CollisionLayer::All);
+		std::weak_ptr<Node> GetNodeFromRaycast(const Math::Ray &p_ray, Math::RayHit *p_hit = nullptr, std::vector<std::weak_ptr<Node>> *p_ignoreNodes = nullptr, CollisionLayer p_layerMask = CollisionLayer::All, float p_maxLength = std::numeric_limits<float>::infinity());
 
 		/// @brief Finds all Node instances intersecting with a ray
 		/// @param p_ray The ray to check for intersections
+		/// @param p_maxLength Maximum hit distance from the ray origin, in the same units as RayHit::distance. Hits beyond it are ignored
 		/// @return A vector of weak pointers to all Node instances intersecting with the ray
-		std::vector<std::weak_ptr<Node>> GetNodesFromRaycast(const Math::Ray &p_ray, CollisionLayer p_layerMask = CollisionLayer::All);
+		std::vector<std::weak_ptr<Node>> GetNodesFromRaycast(const Math::Ray &p_ray, CollisionLayer p_layerMask = CollisionLayer::All, float p_maxLength = std::numeric_limits<float>::infinity());
 		
 		/// @brief Finds all Node instances intersecting with an AABB
 		/// @param p_aabb The AABB to check for intersections
@@ -78,6 +83,24 @@ namespace Droplet::Scene
 		/// @param p_sphere The sphere to check for intersections
     	/// @param[out] p_nodes The out vector containing nodes inside the shape
 		void GetNodesFromSphere(const Math::Sphere &p_sphere, std::vector<std::weak_ptr<Node>> &p_nodes, CollisionLayer p_layerMask = CollisionLayer::All);
+		
+		float GetExtentLength() const;
+		
+		/// @brief Get max nodes in an octant
+		/// @return The max number of nodes in an octant
+		std::uint8_t GetMaxNodes() const;
+		
+		/// @brief Get max depth in the octree
+		/// @return The max depth of the octree
+		std::uint8_t GetMaxDepth() const;
+		
+		/// @brief Set max nodes in an octant
+		/// @param p_maxNodes Number of max nodes
+		void SetMaxNodes(const std::uint8_t p_maxNodes);
+		
+		/// @brief Set max depth in the octree
+		/// @param p_maxDepth Number of max depth
+		void SetMaxDepth(const std::uint8_t p_maxDepth);
 		
 		/// @brief Generates graphviz code for visualizing the octree from top down (xz-projected)
 		/// @note It is recommended to use nop/nop2 graphviz engine for this
@@ -117,10 +140,9 @@ namespace Droplet::Scene
 
 		/// @brief Helper function for removing elements from the octree
 		/// @param p_node The Node to be removed
+		/// @param p_placementBounds The fat bounds the Node was inserted with, used to skip non-intersecting children. nullptr searches the whole subtree.
 		/// @param p_treeNode The TreeNode where to check for the Node element
-		void RemoveFromTreeNode(const std::weak_ptr<Node> &p_node, const std::unique_ptr<TreeNode> &p_treeNode);
-		/// @copydoc RemoveFromTreeNode()
-		void RemoveFromTreeNode(const Node *p_node, const std::unique_ptr<TreeNode> &p_treeNode);
+		void RemoveFromTreeNode(const Node *p_node, const Math::AABB *p_placementBounds, const std::unique_ptr<TreeNode> &p_treeNode);
 
 		/// @brief Subdivides octants into eights
 		/// @param p_parentOctant The octant to be subdivided
@@ -168,15 +190,17 @@ namespace Droplet::Scene
 		/// @param p_ray The ray to check for intersections
 		/// @param p_treeNode The TreeNode instance to be checked for intersection
 		/// @param p_ignoreNodes Optional pointer to a vector of weak pointers to Nodes to ignore during the raycast
+		/// @param p_maxLength Maximum hit distance from the ray origin. Octants and hits beyond it are skipped
 		void RaycastNode(std::weak_ptr<Node> &p_node, Math::RayHit &p_hit, const Math::Ray &p_ray,
-			const std::unique_ptr<TreeNode> &p_treeNode, CollisionLayer p_layerMask, std::vector<std::weak_ptr<Node>> *p_ignoreNodes = nullptr);
+			const std::unique_ptr<TreeNode> &p_treeNode, CollisionLayer p_layerMask, std::vector<std::weak_ptr<Node>> *p_ignoreNodes = nullptr, float p_maxLength = std::numeric_limits<float>::infinity());
 
 		/// @brief Helper function for raycasting all Node instances intersecting with a ray
 		/// @param[out] p_nodes The vector that contains all Node instances intersecting the ray
 		/// @param p_ray The ray to check for intersections
 		/// @param p_treeNode The TreeNode instance to be checked for intersection
+		/// @param p_maxLength Maximum hit distance from the ray origin. Octants and hits beyond it are skipped
 		void RaycastNodes(std::vector<std::weak_ptr<Node>> &p_nodes, const Math::Ray &p_ray, 
-			const std::unique_ptr<TreeNode> &p_treeNode, CollisionLayer p_layerMask);
+			const std::unique_ptr<TreeNode> &p_treeNode, CollisionLayer p_layerMask, float p_maxLength = std::numeric_limits<float>::infinity());
 
 		/// @brief Helper function for checking frustum culling
 		/// @param[out] p_nodes The vector that contains all Node instances intersecting the frustum 
@@ -215,10 +239,10 @@ namespace Droplet::Scene
 		/// @param p_renderNodes True to render nodes
 		void RenderOctant(const std::unique_ptr<TreeNode> &p_treeNode, const bool p_renderOctants, const bool p_renderNodes);
 
-		static constexpr std::uint8_t C_MAX_NODES = 32;
-		static constexpr std::uint8_t C_MAX_DEPTH = 6;
-		static constexpr std::uint8_t C_MERGE_THRESHOLD = 16;
-		static constexpr float C_FAT_AABB_MARGIN = 0.5f;
+		std::uint8_t m_maxNodes = 32;
+		std::uint8_t m_maxDepth = 6;
+		std::uint8_t m_mergeThreshold = 16;
+		float m_fatAabbMargin = 0.5f;
 
 		struct TreeNode
 		{
@@ -239,7 +263,14 @@ namespace Droplet::Scene
 
 		std::unique_ptr<TreeNode> m_root;
 		
-		std::vector<std::weak_ptr<Node>> m_containedNodes;
+		struct ContainedNode
+		{
+			std::weak_ptr<Node> node;
+			const Node *raw = nullptr; // Kept so the set entry can be erased after the Node expires
+		};
+
+		std::vector<ContainedNode> m_containedNodes;
+		std::unordered_set<const Node *> m_containedSet; // Mirrors m_containedNodes for O(1) containment checks
 		std::unordered_map<Node *, FatBounds> m_placements; // Contains fat bounds
 	};
 }

@@ -42,6 +42,9 @@ namespace Droplet::Editor
 		/// @brief The node that is currently displayed.
 		std::weak_ptr<Droplet::Scene::Node> m_currentNode;
 
+		/// @brief When true, the inspector keeps showing m_currentNode instead of following the selection.
+		bool m_isLocked = false;
+
 		/// @brief A variable to remember if the scale should be locked
 		bool m_lockScale = false;
 
