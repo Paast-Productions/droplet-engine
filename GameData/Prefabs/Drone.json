@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 6397,
+            "id": 41,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -91,7 +91,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6398,
+            "id": 42,
             "name": "currenthealth",
             "transform": {
                 "position": [
@@ -142,7 +142,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6399,
+            "id": 43,
             "name": "Healthbar",
             "transform": {
                 "position": [
@@ -216,7 +216,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6400,
+            "id": 44,
             "name": "Freeze UI Level 1",
             "transform": {
                 "position": [
@@ -290,7 +290,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6401,
+            "id": 45,
             "name": "Freeze UI Level 2",
             "transform": {
                 "position": [
@@ -364,7 +364,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6402,
+            "id": 46,
             "name": "Freeze UI Level 3",
             "transform": {
                 "position": [
@@ -438,7 +438,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6403,
+            "id": 47,
             "name": "Freeze UI Level 4",
             "transform": {
                 "position": [
@@ -512,7 +512,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6404,
+            "id": 48,
             "name": "Freeze UI Level 5",
             "transform": {
                 "position": [
@@ -547,8 +547,8 @@
                             0.7195248007774353
                         ],
                         "innerAngle": 30.0,
-                        "intensity": 5.699999809265137,
-                        "outerAngle": 40.0,
+                        "intensity": 0.800000011920929,
+                        "outerAngle": 50.0,
                         "range": 30.100000381469727,
                         "type": 1
                     },
@@ -557,7 +557,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6405,
+            "id": 49,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -592,8 +592,8 @@
                             0.7176470756530762
                         ],
                         "innerAngle": 30.0,
-                        "intensity": 5.699999809265137,
-                        "outerAngle": 40.0,
+                        "intensity": 0.800000011920929,
+                        "outerAngle": 50.0,
                         "range": 30.0,
                         "type": 1
                     },
@@ -602,7 +602,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6406,
+            "id": 50,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -784,7 +784,7 @@
         {
             "active": true,
             "data": {
-                "data": "{\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50}",
+                "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
                 "filepath": "TempControl.lua"
             },
             "id": 18,
@@ -834,13 +834,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 6396,
+    "id": 40,
     "name": "Drone",
     "transform": {
         "position": [
-            0.09102007746696472,
-            0.9579991698265076,
-            1.5783157348632813
+            -3.3058485984802246,
+            -0.09330970048904419,
+            13.865967750549316
         ],
         "rotation": [
             1.0,
