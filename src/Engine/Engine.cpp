@@ -29,7 +29,6 @@
 #include <SceneSystem/Components/HealthComponent.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
-#include <Common/DisplayedTargets.hpp>
 
 #include "FontTexturePacking.hpp"
 #include "ResourceBridge/ResourceTransfer.hpp"
@@ -504,19 +503,9 @@ DROPLET_RETURNTYPE Engine::Render(std::span<const Common::CameraRenderData> p_ca
 #else
     // In game mode we don't render to imgui, so we pick the camera in the world with the highest priority.
     const auto presented = std::ranges::max_element(world.cameras, {}, &Common::CameraRenderData::priority);
-    Common::DisplayedTargets::Clear();
     if(presented != world.cameras.end())
     {
         world.presentedId = presented->target.id;
-
-        // the presented view fills the window, so it is shown over the whole window
-        int windowWidth = 0;
-        int windowHeight = 0;
-        SDL_GetWindowSize(m_window.GetSDLWindow(), &windowWidth, &windowHeight);
-        Common::DisplayedTargets::Show(presented->target.id, {
-            .min = { 0.0f, 0.0f },
-            .max = { static_cast<float>(windowWidth), static_cast<float>(windowHeight) }
-        });
     }
     const Bridge::RequiredResources required = Bridge::RequiredResourcesOf(world);
 #endif

@@ -75,9 +75,6 @@ namespace Droplet::Script
 
 		/// @brief Properties exposed by the class.
 		std::vector<LuaParameterDefinition> properties;
-
-		/// @brief Name of the class this one derives from; empty if it has no base in the Lua API.
-		std::string parent;
 	};
 
 	/// @brief Describes an enum exposed through the Lua API.
