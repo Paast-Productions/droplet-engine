@@ -254,7 +254,6 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::TextComponent>();
-        }	
         },	
 		"GetParticleEmitterComponent",
 		[](Scene::Node &node)

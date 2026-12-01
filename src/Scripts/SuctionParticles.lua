@@ -3,8 +3,6 @@ SuctionParticles = SuctionParticles or {}
 local particleEmitter = nil
 local suction = false
 
-local emitCount = 0
-
 local spawnPosition = nil
 local spawnOffset = 0.0
 local followSpeed = 5.0
@@ -86,7 +84,6 @@ function SuctionParticles.StartSuction()
     end
 
     particleEmitter:Play()
-    particleEmitter:Emit(emitCount)
     suction = true;
 end
  
