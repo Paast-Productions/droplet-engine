@@ -32,20 +32,12 @@ namespace Droplet::Scene
 		
 		[[nodiscard]] GUID GetFontGUID() const { return m_font.GetGUID(); }
 
-		/// @brief Sets the text to draw. Rebuilt on the next update
-		void SetText(std::string_view p_text);
-		[[nodiscard]] const std::string &GetText() const { return m_text; }
-
-		/// @brief Sets the colour, linear RGBA
-		void SetColor(glm::vec4 p_color) { m_textColor = p_color; }
-		[[nodiscard]] glm::vec4 GetColor() const { return m_textColor; }
-
-		/// @brief Sets the em size: 1 em is this many units. Rebuilt on the next update
-		void SetEmSize(float p_emSize);
-		[[nodiscard]] float GetEmSize() const { return m_emSize; }
-
 		void MarkDirty() { m_textIsDirty = true; }
 		[[nodiscard]] bool IsDirty() const { return m_textIsDirty; }
+
+		[[nodiscard]] const std::string &GetText() const { return m_text; }
+		[[nodiscard]] glm::vec4 GetColor() const { return m_textColor; }
+		[[nodiscard]] float GetSize() const { return m_emSize; }
 		
 		/// @brief Determines whether the component provides custom bounds.
 		/// @return True if the component provides custom bounds, otherwise false.

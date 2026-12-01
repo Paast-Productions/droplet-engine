@@ -161,6 +161,10 @@ namespace Droplet
 		/// @returns The cursor y position.
 		[[nodiscard]] float GetCursorY() const;
 
+		/// @brief Whether the cursor is locked to a window. While it is, the cursor position is the locked point, not where the mouse is.
+		/// @returns True if the cursor is locked, otherwise false.
+		[[nodiscard]] bool IsCursorLocked() const { return m_cursorLockWindow != nullptr; }
+
 		/// @brief Get the delta mouse x.
 		/// @returns The cursor x delta.
 		[[nodiscard]] float GetDeltaMouseX() const;

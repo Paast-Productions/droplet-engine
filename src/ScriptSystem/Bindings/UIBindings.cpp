@@ -193,8 +193,8 @@ namespace
 			"GetText", &UIText::GetText,
 			"SetColor", &UIText::SetColor,
 			"GetColor", &UIText::GetColor,
-			"SetEmSize", &UIText::SetEmSize,
-			"GetEmSize", &UIText::GetEmSize,
+			"SetSize", &UIText::SetSize,
+			"GetSize", &UIText::GetSize,
 			"SetAlignment", &UIText::SetAlignment,
 			"GetHorizontalAlign", &UIText::GetHorizontalAlign,
 			"GetVerticalAlign", &UIText::GetVerticalAlign
