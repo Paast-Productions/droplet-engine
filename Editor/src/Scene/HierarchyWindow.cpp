@@ -153,6 +153,12 @@ void HierarchyWindow::RenderToolbar()
             newNode.lock()->AttachComponent("ParticleEmitterComponent");
         }
 
+        if (ImGui::Button(ICON_LC_APP_WINDOW " Add UI Node"))
+        {
+            newNode = scene->AddNode("UI node");
+            newNode.lock()->AttachComponent("UIComponent");
+        }
+
 		if (!newNode.expired())
 		{
             m_editorContext->GetInteractionState().SelectNode(newNode, true);

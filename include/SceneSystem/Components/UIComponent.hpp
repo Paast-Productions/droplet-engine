@@ -7,7 +7,7 @@ namespace Droplet::Scene
 	class UIComponent : public Component
 	{
 	public:
-		UIComponent() = default;
+		UIComponent();
 		~UIComponent() = default;
 
 		[[nodiscard]] std::string_view GetTypeName() const override { return "UIComponent"; }
@@ -26,21 +26,26 @@ namespace Droplet::Scene
 		//set
 		//void UIComponent::SetCurser(glm::vec2 p_curser) { curser = p_curser; };
 
-		//DOTO more relevent functions 
+		//TODO more relevent functions 
+
+
+
 	protected:
 		void UpdateImpl() override;
-
+		void QueueRenderImpl() override;
 		void RenderUIImpl() override;
 
 		[[nodiscard]] Droplet::Common::RenderData GetRenderDataImpl() override;
 
+
+		void SetTextureGUID(GUID p_guid);
 
 		nlohmann::json SerializeImpl() override;
 		void DeserializeImpl(nlohmann::json p_compJson) override;
 
 	private:
 
-		void BuildQuad();
+		void BuildUIQuad();
 
 		std::string m_soundName = "None";
 		glm::vec2 m_cursor={0,0};

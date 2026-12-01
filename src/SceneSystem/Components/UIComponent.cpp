@@ -1,15 +1,28 @@
 #include <UIComponent.hpp>
-#include "ImGui/imgui.h"
 #include "GameInput.hpp"
-
+#include <Resource/StaticResourceHandle.hpp>
+#include <Resource/Types/Texture2DResource.hpp>
 #include "RenderData.hpp"
+#include <SceneSystem/Node.hpp>
+#include <SceneSystem/Scene.hpp>
+#include <SceneSystem/SceneResourceLoad.hpp>
 
 #include <vector>
 #include <span>
 #include <array>
 #include <cmath>
 
+#ifdef _EDITOR
+#include <Editor/ResourceSlot.hpp>
+#include "ImGui/imgui.h"
+#endif
+
 using namespace Droplet::Scene;
+using namespace Droplet;
+Droplet::Scene::UIComponent::UIComponent()
+{
+	BuildUIQuad();
+}
 
 bool UIComponent::IsPointInsideTriangle(glm::vec2 p_corner_a, glm::vec2 p_corner_b, glm::vec2 p_corner_c)
 {
@@ -122,6 +135,14 @@ void UIComponent::UpdateImpl()
 		//I am not using it
 }
 
+void UIComponent::QueueRenderImpl()
+{
+	if (GetOwner() && GetOwner()->GetScene())
+	{
+		GetOwner()->GetScene()->QueueRenderable(shared_from_this());
+	}
+}
+
 void UIComponent::RenderUIImpl()
 {
 #ifdef _EDITOR
@@ -134,6 +155,33 @@ void UIComponent::RenderUIImpl()
 				//Need do to something. But currently i do not know
 		}
 	}
+
+	if (!m_UIMesh)
+	{
+		BuildUIQuad();
+	}
+
+	if (ImGui::Button("New revision"))
+	{
+		BuildUIQuad();
+	}
+
+	ImGui::PushID(this);
+	if (ImGui::BeginTable("UI component settings " ICON_LC_SETTINGS, 2, ImGuiTableFlags_SizingStretchProp))
+	{
+		ImGui::TableSetupColumn("label", ImGuiTableColumnFlags_WidthFixed, 80.0f);
+		ImGui::TableSetupColumn("value", ImGuiTableColumnFlags_WidthStretch);
+		GUID newGUID = C_INVALID_GUID;
+		std::string newName;
+
+		if (ResourceSlot("Texture", m_texture.GetGUID(), m_textureDisplayName, newGUID, newName, StaticResourceType::Texture2D))
+		{
+			SetTextureGUID(newGUID);
+		}
+		ImGui::EndTable();
+	}
+	ImGui::PopID();
+
 #endif
 }
 
@@ -147,6 +195,25 @@ Droplet::Common::RenderData Droplet::Scene::UIComponent::GetRenderDataImpl()
 	renderData.fsData.guid = C_INVALID_GUID;
 	renderData.transparent = m_transparent;
 	return renderData;
+}
+
+void Droplet::Scene::UIComponent::SetTextureGUID(GUID p_guid)
+{
+	m_texture = {};
+	m_textureDisplayName.clear();
+
+	if (p_guid == C_INVALID_GUID)
+	{
+		return;
+	}
+	ResourceManager &resMan = ResourceManager::GetInstance();
+	m_texture = resMan.LoadResource<Texture2DResource>(p_guid);
+
+	if (MetaEntry entry; resMan.GetResourceMetaEntry(p_guid, entry))
+	{
+		m_textureDisplayName = entry.displayName;
+	}
+
 }
 
 nlohmann::json UIComponent::SerializeImpl()
