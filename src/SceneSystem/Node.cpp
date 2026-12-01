@@ -1,11 +1,14 @@
 #include "Node.hpp"
+
+#include <HazardComponent.hpp>
+
 #include "Scene.hpp"
 #include "Component.hpp"
 #include "ComponentFactory.hpp"
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
-#include <SceneSystem/Components/DamageComponent.hpp>
+#include <SceneSystem/Components/HazardComponent.hpp>
 #include <SceneSystem/Components/HealthComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
@@ -822,8 +825,8 @@ std::shared_ptr<PlayerComponent> Node::GetPlayerComponent()
 	return components.empty() ? nullptr : components.front();
 }
 
-std::shared_ptr<DamageComponent> Node::GetDamageComponent()
+std::shared_ptr<HazardComponent> Node::GetHazardComponent()
 {
-	const auto components = GetComponents<DamageComponent>();
+	const auto components = GetComponents<HazardComponent>();
 	return components.empty() ? nullptr : components.front();
 }

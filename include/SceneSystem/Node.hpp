@@ -40,7 +40,7 @@ namespace Droplet::Scene
 	class Scene;
 	class HealthComponent;
 	class PlayerComponent;
-	class DamageComponent;
+	class HazardComponent;
 	class AudioEmitterComponent;
 	class AudioPlayerComponent;
 
