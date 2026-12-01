@@ -1,13 +1,4 @@
-struct PushConstants
-{
-    float4x4 world;
-    float4 cameraDir;
-    float4 cameraPos;
-    float32_t time;
-    uint32_t sampler;
-};
-
-[[vk::push_constant]] PushConstants pc;
+import "Modules/PushConstants.md.slang"; // Push Constants
 
 struct FSInput 
 {
@@ -50,7 +41,7 @@ float3 dither(float2 uv, float lum) {
 [shader("fragment")]
 float4 main(FSInput vertIn) : SV_TARGET
 {
-    float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, -vertIn.fragTexCoord.y));
+    float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y));
     
     clip(color.w - 0.5);
 
