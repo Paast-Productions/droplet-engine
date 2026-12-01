@@ -17,8 +17,10 @@ namespace Droplet::Common
         glm::mat4 world{};
         float cameraDir[4]{};
         float cameraPos[4]{};
+        float clearCol[4]{};
         glm::float32_t time{0};
         std::uint32_t textureID{0};
+        std::uint32_t lightCount{0};
     };
 
     /// @brief The view's matrices at set 0, binding 0 of the scene shaders
@@ -95,6 +97,31 @@ namespace Droplet::Common
         MeshTopology topology{ MeshTopology::Triangles };
         bool depthTest{ true };             ///< false -> drawn over everything
     };
+    
+    /// @brief Contains the per-glyph data required for instanced text rendering.
+    /// @details Stores the glyph's transformation, dimensions, color, and
+    /// band metadata used by the Slug rendering shader.
+    struct GlyphInstance
+    {
+        /// @brief Glyph quad scale (xy) and position (zw).
+        glm::vec4 scaleBias;
+
+        /// @brief Glyph dimensions (xy) and band scaling factors (zw).
+        glm::vec4 glyphBandScale;
+
+        /// @brief Maximum horizontal and vertical band indices (xy),
+        /// and starting coordinates in the band texture (zw).
+        glm::uvec4 bandMaxTexCoords;
+    };
+    
+    /// @brief Needed information to render a text component
+    struct TextData
+    {
+        GUID fontGUID{C_INVALID_GUID};
+        glm::vec4 color{1.0f};
+        
+        std::shared_ptr<const std::vector<GlyphInstance>> glyphInstances;
+    };
 
     struct RenderData
     {
@@ -114,6 +141,9 @@ namespace Droplet::Common
 
         /// drawn instead of meshData when set
         std::shared_ptr<const DynamicMeshData> dynamicMesh{};
+        
+        /// drawn instead of meshData and dynamicmeshdata when set
+        std::optional<TextData> textData{};
 
         // HACK: Sort based on transparency
         bool operator<(const RenderData& p_other) const
@@ -129,10 +159,24 @@ namespace Droplet::Common
         std::int32_t priority{};
         std::vector<RenderData> renderData{};
         glm::vec4 clearColor{glm::vec4(0.0f, 0.0f, 0.0f, 1.0f)};
+        std::vector<PostEffectDesc> postEffects{}; ///< the renderer's built-in effects, applied to the image in order
 
         // DEBUG
         bool debug = false;
     };
+    
+    struct alignas(16) LightData
+    {
+        glm::vec4 positionAndRange{};
+        glm::vec4 colorAndIntensity{};
+        glm::vec4 directionAndInnerCos{};
+        
+        float outerCos{};
+        uint32_t type{};
+        uint32_t padding[2]{};
+    };
+    
+    static_assert(sizeof(LightData) == 64);
 
 #ifdef _EDITOR
     // == ImGui ==

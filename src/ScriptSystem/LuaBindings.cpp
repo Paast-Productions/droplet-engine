@@ -6,8 +6,10 @@
 #include <GameInput.hpp>
 #include <SDL3/SDL_scancode.h>
 #include <SDL3/SDL_video.h>
+#ifdef _EDITOR
 #include <ImGui/imgui.h>
 #include <ImGui/imgui_stdlib.h>
+#endif
 #include <DebugDrawBindings.hpp>
 #include <BoundsBindings.hpp>
 #include <SceneBindings.hpp>
@@ -25,6 +27,8 @@
 #include <CollectibleTypeComponent.hpp>
 #include <Behaviour.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
+#include <SceneSystem/Behaviours/AudioBehaviour.hpp>
+#include <TextComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 #include <SceneSystem/Components/InteractableComponent.hpp>
@@ -39,6 +43,8 @@
 #include <tuple>
 #include <algorithm>
 #include <vector>
+
+#include "AudioBehaviour.hpp"
 
 using namespace Droplet::Script;
 using namespace Droplet::Script::Bindings;
@@ -162,14 +168,49 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			return node.GetComponent<Scene::PlayerComponent>();
 		},
 		"GetPlayerBehaviour",
-		[](Scene::Node &node)
+		[](Scene::Node &node) -> Scene::PlayerBehaviour*
 		{
 			auto playerComponent = node.GetComponent<Scene::PlayerComponent>();
 			if (playerComponent)
 			{
-				return playerComponent->GetPlayerBehaviourLua();
+				return playerComponent->GetPlayerBehaviourLua().get();
 			}
-			return std::shared_ptr<Scene::PlayerBehaviour>(nullptr);
+			return nullptr;
+		},
+		"GetAudioBehaviour",
+		[](Scene::Node &node, const std::string &p_name) -> Scene::AudioBehaviour*
+		{
+			// Retrieve an audio behaviour by name
+			
+			auto scene = node.GetScene();
+			if (!scene) return nullptr;
+			
+		    const auto& behaviours = scene->GetBehaviours();
+		    for (const auto& behaviour : behaviours)
+		    {
+		    	if (behaviour && behaviour->GetTypeName() == "AudioBehaviour")
+		    	{
+		    		auto* audioBehaviour = static_cast<Scene::AudioBehaviour*>(behaviour.get());
+		    		if (audioBehaviour->GetName() == p_name) return audioBehaviour;
+		    	}
+		    }
+			
+			return nullptr;
+		},
+		"GetInteractableComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::InteractableComponent>();
+		},
+		"GetLadderComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::LadderComponent>();
+		},
+		"GetCollectibleTypeComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::CollectibleTypeComponent>();
 		},
 		"GetInteractableComponent",
 		[](Scene::Node &node)
@@ -208,6 +249,12 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 					return script;
 				}
 			}
+		},
+		"GetTextComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::TextComponent>();
+        }	
         },	
 		"GetParticleEmitterComponent",
 		[](Scene::Node &node)
@@ -235,11 +282,9 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetPhysicsComponent", "PhysicsComponent", {} },
 		{"GetHealthComponent", "HealthComponent", {} },
 		{"GetPlayerComponent", "PlayerComponent", {} },
-		{"GetPlayerBehaviour", "PlayerBehaviour", {} },
-		{"GetInteractableComponent", "InteractableComponent", {} },
-		{"GetLadderComponent", "LadderComponent", {} },
-		{"GetScriptComponent", "ScriptComponent", {{"path", "string"} }}
-	};  
+		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
+		{"GetAudioBehaviour", "AudioBehaviour", {}}
+	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);
 }

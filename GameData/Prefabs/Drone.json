@@ -881,6 +881,7 @@
                 ],
                 "debugDraw": false,
                 "drawLayerMask": 65471,
+                "postEffects": [],
                 "priority": 0,
                 "resolution": [
                     1920,
@@ -1017,8 +1018,8 @@
         {
             "active": true,
             "data": {
-                "data": "",
-                "filepath": "FreezeControl.lua"
+                "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
+                "filepath": "TempControl.lua"
             },
             "id": 18,
             "type": "ScriptComponent"
@@ -1071,9 +1072,9 @@
     "name": "Drone",
     "transform": {
         "position": [
-            43.0,
-            12.0,
-            -20.0
+            -3.3058485984802246,
+            -0.09330970048904419,
+            13.865967750549316
         ],
         "rotation": [
             1.0,
