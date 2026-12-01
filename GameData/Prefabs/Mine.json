@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 9007,
+            "id": 564,
             "name": "MineMesh",
             "transform": {
                 "position": [
@@ -102,7 +102,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 9008,
+            "id": 565,
             "name": "MineTrigger",
             "transform": {
                 "position": [
@@ -122,18 +122,69 @@
                     1.0
                 ]
             }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 5327152176202975995,
+                        "fsName": "Chain.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "chain.001",
+                        "meshGUID": 7700901020418319947,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "chain",
+                        "textureGUID": 1145391030251767110,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 566,
+            "name": "Mesh Node",
+            "transform": {
+                "position": [
+                    -0.0175323486328125,
+                    -3.185023784637451,
+                    0.0
+                ],
+                "rotation": [
+                    0.9002252817153931,
+                    0.0,
+                    0.43542447686195374,
+                    0.0
+                ],
+                "scale": [
+                    0.9999998807907104,
+                    3.0891330242156982,
+                    0.9999998807907104
+                ]
+            }
         }
     ],
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 9006,
+    "id": 563,
     "name": "Mine",
     "transform": {
         "position": [
-            45.88706588745117,
-            7.4342241287231445,
-            -5.825369834899902
+            54.11556625366211,
+            8.879311561584473,
+            -7.619503021240234
         ],
         "rotation": [
             1.0,
