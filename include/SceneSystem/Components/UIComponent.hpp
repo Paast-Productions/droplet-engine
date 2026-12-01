@@ -22,6 +22,8 @@ namespace Droplet::Scene
 		//Get
 		glm::vec2 GetCursorNormalize();
 
+		glm::vec2 WorldToScreen01(const glm::vec3& p_worldPos, const glm::mat4& p_view, const glm::mat4& p_projection);
+
 		glm::vec4 GetGameViewRect() { return GameInput::Get().GetGameViewRect(); };
 
 		glm::vec2 WorldScreenForUI();
@@ -38,6 +40,7 @@ namespace Droplet::Scene
 		void DeserializeImpl(nlohmann::json p_compJson) override;
 
 	private:
+
 		std::string m_soundName = "None";
 		glm::vec2 m_cursor={0,0};
 		

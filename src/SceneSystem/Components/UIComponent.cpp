@@ -9,26 +9,6 @@
 #include <cmath>
 #include <iostream>
 
-namespace
-{
-    glm::vec2 WorldToScreen01(
-        const glm::vec3& p_worldPos,
-        const glm::mat4& p_view,
-        const glm::mat4& p_projection)
-    {
-        const glm::vec4 clip = p_projection * p_view * glm::vec4(p_worldPos, 1.0f);
-        if (std::abs(clip.w) < 1e-6f)
-        {
-            return glm::vec2(-1.0f, -1.0f);
-        }
-
-        const glm::vec3 ndc = glm::vec3(clip) / clip.w;
-        const float u = ndc.x * 0.5f + 0.5f;
-        const float v = 0.5f - ndc.y * 0.5f;
-        return glm::vec2(u, v);
-    }
-}
-
 namespace Droplet::Scene
 {
     bool UIComponent::IsPointInsideTriangle(glm::vec2 p_corner_a, glm::vec2 p_corner_b, glm::vec2 p_corner_c)
@@ -124,6 +104,23 @@ namespace Droplet::Scene
             const float normY = (height > 0) ? (GameInput::Get().GetCursorY() / static_cast<float>(height)) : 0.0f;
             return m_cursor = { normX, normY };
         }
+    }
+
+    glm::vec2 UIComponent::WorldToScreen01(
+        const glm::vec3& p_worldPos,
+        const glm::mat4& p_view,
+        const glm::mat4& p_projection)
+    {
+        const glm::vec4 clip = p_projection * p_view * glm::vec4(p_worldPos, 1.0f);
+        if (std::abs(clip.w) < 1e-6f)
+        {
+            return glm::vec2(-1.0f, -1.0f);
+        }
+
+        const glm::vec3 ndc = glm::vec3(clip) / clip.w;
+        const float u = ndc.x * 0.5f + 0.5f;
+        const float v = 0.5f - ndc.y * 0.5f;
+        return glm::vec2(u, v);
     }
 
     glm::vec2 UIComponent::WorldScreenForUI()
