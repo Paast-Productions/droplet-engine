@@ -36,12 +36,12 @@ namespace Droplet::Graphics::Vulkan
     public:
         /**
          * @brief Creates the instance, surface, device and allocator, in that order.
-         * @param surface window system providing a surface; must outlive the Context
-         * @param createInfo instance and device configuration
+         * @param p_surface window system providing a surface; must outlive the Context
+         * @param p_createInfo instance and device configuration
          * @throws std::runtime_error if Vulkan 1.3, a required layer or extension, or a suitable GPU is missing, or the
          *         surface cannot be created
          */
-        explicit Context(const ISurfaceProvider &surface, const ContextCreateInfo& createInfo);
+        explicit Context(const ISurfaceProvider &p_surface, const ContextCreateInfo& p_createInfo);
 
         /// @brief Waits for the device to go idle, so nothing it owns is destroyed while in use.
         ~Context() noexcept;
@@ -62,10 +62,7 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] const ISurfaceProvider& GetSurfaceProvider() const noexcept { return *m_surfaceProvider; }
 
         /// @brief The selected GPU.
-        [[nodiscard]] const vk::raii::PhysicalDevice& GetPhysicalDevice() const noexcept
-        {
-            return m_device.GetPhysicalDevice();
-        }
+        [[nodiscard]] const vk::raii::PhysicalDevice& GetPhysicalDevice() const noexcept { return m_device.GetPhysicalDevice(); }
 
         /// @brief The logical device.
         [[nodiscard]] const vk::raii::Device& GetDevice() const noexcept { return m_device.Get(); }
@@ -74,19 +71,13 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] const vk::raii::Queue& GetGraphicsQueue() const noexcept { return m_device.GetGraphicsQueue(); }
 
         /// @brief The device's own queue for `queueIndex`, or nullptr if it has none.
-        [[nodiscard]] const vk::raii::Queue* FindQueue(QueueKind queueIndex) const noexcept
-        {
-            return m_device.FindQueue(queueIndex);
-        }
+        [[nodiscard]] const vk::raii::Queue* FindQueue(QueueKind queueIndex) const noexcept { return m_device.FindQueue(queueIndex); }
 
         /// @brief Handle, family and count of every queue; a missing queue's family is vk::QueueFamilyIgnored.
         [[nodiscard]] const QueueInfo& GetQueueInfo() const noexcept { return m_device.GetQueueInfo(); }
 
         /// @brief Family index of GetGraphicsQueue().
-        [[nodiscard]] std::uint32_t GetGraphicsPresentQueueFamily() const noexcept
-        {
-            return m_device.GetGraphicsPresentQueueFamily();
-        }
+        [[nodiscard]] std::uint32_t GetGraphicsPresentQueueFamily() const noexcept { return m_device.GetGraphicsPresentQueueFamily(); }
 
         /// @brief Highest sampler anisotropy the device supports; 1 if none.
         [[nodiscard]] float GetMaxSamplerAnisotropy() const noexcept { return m_device.GetMaxSamplerAnisotropy(); }
@@ -106,21 +97,13 @@ namespace Droplet::Graphics::Vulkan
         void WaitIdle() const;
         
         /// @brief Convenience operator to get surface render capabilities
-        auto GetSurfaceCapabilities() const
-        {
-            return GetPhysicalDevice().getSurfaceCapabilitiesKHR(*GetSurface());
-        }
-        /// @brief Convenience operator to get surface format capabilities
-        auto GetSurfaceFormats()const
-        {
-            return GetPhysicalDevice().getSurfaceFormatsKHR(*GetSurface());
-        }
+        auto GetSurfaceCapabilities() const{ return GetPhysicalDevice().getSurfaceCapabilitiesKHR(*GetSurface()); }
         
         /// @brief Convenience operator to get surface format capabilities
-        auto GetSurfacePresentModes()const
-        {
-            return GetPhysicalDevice().getSurfacePresentModesKHR(*GetSurface());
-        }
+        auto GetSurfaceFormats() const{ return GetPhysicalDevice().getSurfaceFormatsKHR(*GetSurface()); }
+        
+        /// @brief Convenience operator to get surface format capabilities
+        auto GetSurfacePresentModes() const { return GetPhysicalDevice().getSurfacePresentModesKHR(*GetSurface()); }
 
 
     private:
@@ -128,12 +111,12 @@ namespace Droplet::Graphics::Vulkan
         void CreateAllocator();
 
     private:
-        const ISurfaceProvider* m_surfaceProvider; ///< Not owned. outlives the Context
+        const ISurfaceProvider* m_surfaceProvider {nullptr}; ///< Not owned. outlives the Context
 
         // dependency order top to bottom
-        Instance m_instance;                        ///< Instance and debug messenger.
-        Surface m_surface;                          ///< Window surface.
-        Device m_device;                            ///< GPU, logical device and queues.
+        Instance m_instance {nullptr};                        ///< Instance and debug messenger.
+        Surface m_surface {nullptr};                          ///< Window surface.
+        Device m_device {nullptr};                            ///< GPU, logical device and queues.
         GpuProfiler m_gpuProfiler;                  ///< Tracy GPU contexts; destroyed before m_device.
         vma::raii::Allocator m_allocator{nullptr};  ///< Device memory allocator.
     };

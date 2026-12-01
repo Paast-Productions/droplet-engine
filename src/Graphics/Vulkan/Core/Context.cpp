@@ -10,32 +10,36 @@
 
 namespace
 {
+    using namespace Droplet::Graphics::Vulkan;
+    
     /**
      * @brief `instanceConfig` with the window system's instance extensions added.
-     * @param surfaceProvider the window system
-     * @param instanceConfig  configuration from ContextCreateInfo
+     * @param p_surfaceProvider the window system
+     * @param p_instanceConfig  configuration from ContextCreateInfo
      */
-    Droplet::Graphics::Vulkan::InstanceConfig WithPlatformExtensions(
-        const Droplet::Graphics::Vulkan::ISurfaceProvider& surfaceProvider,
-        Droplet::Graphics::Vulkan::InstanceConfig instanceConfig)
+    InstanceConfig WithPlatformExtensions(
+        const ISurfaceProvider& p_surfaceProvider,
+        InstanceConfig p_instanceConfig)
     {
-        const std::vector<const char*> platformExtensions = surfaceProvider.GetRequiredInstanceExtensions();
-        instanceConfig.platformExtensions.insert(
-            instanceConfig.platformExtensions.end(),
+        const std::vector<const char*> platformExtensions { p_surfaceProvider.GetRequiredInstanceExtensions() };
+        
+        p_instanceConfig.platformExtensions.insert(
+            p_instanceConfig.platformExtensions.end(),
             platformExtensions.begin(),
             platformExtensions.end());
-        return instanceConfig;
+        
+        return p_instanceConfig;
     }
 }
 
 namespace Droplet::Graphics::Vulkan
 {
-    Context::Context(const ISurfaceProvider& surfaceProvider, const ContextCreateInfo& createInfo)
-        : m_surfaceProvider{&surfaceProvider},
-          m_instance{WithPlatformExtensions(surfaceProvider, createInfo.instance)},
-          m_surface{surfaceProvider, m_instance},
-          m_device{m_instance, m_surface, createInfo.device},
-          m_gpuProfiler{m_device}
+    Context::Context(const ISurfaceProvider& p_surfaceProvider, const ContextCreateInfo& p_createInfo) : 
+        m_surfaceProvider{&p_surfaceProvider},
+        m_instance{WithPlatformExtensions(p_surfaceProvider, p_createInfo.instance)},
+        m_surface{p_surfaceProvider, m_instance},
+        m_device{m_instance, m_surface, p_createInfo.device},
+        m_gpuProfiler{m_device}
     {
         CreateAllocator();
     }
@@ -63,12 +67,14 @@ namespace Droplet::Graphics::Vulkan
 
     void Context::CreateAllocator()
     {
-        const vma::AllocatorCreateInfo createInfo{
+        const vma::AllocatorCreateInfo createInfo
+        {
             .flags = {},
             .physicalDevice = *m_device.GetPhysicalDevice()
         };
 
-        m_allocator = vma::raii::Allocator{
+        m_allocator = vma::raii::Allocator
+        {
             m_instance.Get(),
             m_device.Get(),
             createInfo
