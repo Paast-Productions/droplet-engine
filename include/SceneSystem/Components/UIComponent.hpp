@@ -1,5 +1,6 @@
 #pragma once
 #include <SceneSystem/Component.hpp>
+#include <Resource/ResourceManager.hpp>
 
 #include "GameInput.hpp"
 #include "Camera.hpp"
@@ -9,7 +10,7 @@ namespace Droplet::Scene
 	class UIComponent : public Component
 	{
 	public:
-		UIComponent() = default;
+		UIComponent();
 		~UIComponent() = default;
 
 		[[nodiscard]] std::string_view GetTypeName() const override { return "UIComponent"; }
@@ -31,21 +32,38 @@ namespace Droplet::Scene
 		//set
 		void UIComponent::SetCurser(glm::vec2 p_curser) { m_cursor = p_curser; };
 
-		//DOTO more relevent functions 
+		//TODO more relevent functions 
+
+
+
 	protected:
 		void UpdateImpl() override;
-
+		void QueueRenderImpl() override;
 		void RenderUIImpl() override;
+
+		[[nodiscard]] Droplet::Common::RenderData GetRenderDataImpl() override;
+
+
+		void SetTextureGUID(GUID p_guid);
+
 		nlohmann::json SerializeImpl() override;
 		void DeserializeImpl(nlohmann::json p_compJson) override;
 
 	private:
+
+		void BuildUIQuad();
 
 		std::string m_soundName = "None";
 		glm::vec2 m_cursor={0,0};
 		
 		bool m_pressed = false;
 
+		//Texture related
+		bool m_transparent = false;
+		glm::vec2 m_size{};
+		std::shared_ptr<const Common::DynamicMeshData> m_UIMesh{};
+		StaticResourceHandle<Texture2DResource> m_texture{};
+		std::string m_textureDisplayName;
 		Common::Camera m_camera;
 	};
 }

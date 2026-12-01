@@ -27,6 +27,11 @@
 #include <SceneSystem/Components/UIComponent.hpp>
 
 
+namespace Droplet
+{
+	struct MetaEntry;
+}
+
 namespace Droplet::Scene
 {
 	// TODO: (SCENE) Refactor after Material implementation
@@ -207,6 +212,11 @@ namespace Droplet::Scene
 		/// @return A vector containing this Node's children.
 		[[nodiscard]] const std::vector<std::shared_ptr<Node>> GetChildren(bool p_recursive = false) const; // TODO: (SCENE) Make weak pointer
 
+		/// @brief Gets the direct child Nodes by reference, without copying.
+		///
+		/// @return A const reference to this Node's direct children.
+		[[nodiscard]] const std::vector<std::shared_ptr<Node>> &GetDirectChildren() const noexcept { return m_children; }
+
 		/// @brief Gets the Scene that owns this Node.
 		///
 		/// @return A shared pointer to the Scene, or nullptr if the Node
@@ -296,6 +306,16 @@ namespace Droplet::Scene
         /// @return A vector of shared pointers to the components, the member variable of this class
         [[nodiscard]] std::vector<std::shared_ptr<Component>> GetAllComponents() const; // TODO: (COMPONENTS) Make weak pointer
 
+		/// @brief Checks whether any Component of this Node would accept the resource.
+		/// @param p_entry The metadata of the dragged resource.
+		/// @return True if at least one Component can apply the resource.
+		[[nodiscard]] bool CanApplyResource(const Droplet::MetaEntry &p_entry) const;
+
+		/// @brief Offers a dropped resource to every Component of this Node.
+		/// @param p_entry The metadata of the dropped resource.
+		/// @return True if at least one Component applied the resource.
+		bool OnResourceDropped(const Droplet::MetaEntry &p_entry);
+
 		/// @brief Removes a specific Component from the Node.
 		///
 		/// Removes the specified Component from the Node's list of Components.
@@ -365,8 +385,17 @@ namespace Droplet::Scene
 		template<typename T>
 		[[nodiscard]] std::shared_ptr<T> GetComponent()
 		{
-			const auto components = GetComponents<T>();
-			return components.empty() ? nullptr : components.front();
+			static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component.");
+
+			for (const auto &component : m_components)
+			{
+				if (auto result = std::dynamic_pointer_cast<T>(component))
+				{
+					return result;
+				}
+			}
+
+			return nullptr;
 		}
 
 		template<typename T>
@@ -398,6 +427,8 @@ namespace Droplet::Scene
 					}
 				}
 			}
+
+			return nullptr;
 		}
 
 		/// @brief Gets the HealthComponent attached to this Node.

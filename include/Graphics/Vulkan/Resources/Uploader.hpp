@@ -40,10 +40,12 @@ namespace Droplet::Graphics::Vulkan
          * @return created staging buffer
          */
         Buffer CreateStaging(const void* data, vk::DeviceSize size) const;
+        
+        [[nodiscard]] vk::DeviceSize BytesPerTexel(vk::Format format);
 
-        /// Blocking submit
+        /// Blocking submit; `name` labels the GPU zone the recording is timed in
         template <class Record>
-        void SubmitAndWait(Record&& record);
+        void SubmitAndWait(const char* name, Record&& record);
 
         const Context* m_context; ///< Not owned; outlives this.
         vk::raii::CommandPool m_pool;

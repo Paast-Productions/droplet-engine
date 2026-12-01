@@ -30,6 +30,7 @@
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
 
+#include "FontTexturePacking.hpp"
 #include "ResourceBridge/ResourceTransfer.hpp"
 
 using namespace Droplet;
@@ -122,10 +123,44 @@ namespace
             .format = ::Common::PixelFormat::RGBA8_UNORM, // as production's targets
             .pixels = pixels.first(topLevelBytes),
             .sampling = ::Common::TextureSampling{
-                .generateMips = true, // the renderer builds the chain from the top level
+                .generateMips = texture->GetGenerateMipmaps(), // the renderer builds the chain from the top level
                 .filter = ::Common::TextureFilter::Linear,
+                .maxAnisotropy = 8.0f,
+                .repeat = false
+            }
+        });
+    }
+    
+    void AddFont(ResourceManager& p_resMan, Bridge::ResourceUploads& p_uploads, GUID p_id)
+    {
+        ZoneScopedN("Text / Prepare font upload")
+        
+        if (p_resMan.GetState(p_id) != ResourceState::Ready)
+            return;
+        
+        const FontResource* font = p_resMan.GetResource<FontResource>(p_id);
+        if (!font)
+            return;
+        
+        auto packed = Graphics::Text::PackFontTexture(*font);
+        size_t byteCount = packed.texels.size() * sizeof(glm::vec4);
+        
+        auto& owned = p_uploads.ownedPixelData.emplace_back(byteCount);
+        
+        std::memcpy(owned.data(), packed.texels.data(), byteCount);
+        
+        p_uploads.textures.push_back(Bridge::TextureUpload{
+            .id = p_id,
+            .revision = 0,
+            .width = packed.width,
+            .height = packed.height,
+            .format = Common::PixelFormat::RGBA32_FLOAT,
+            .pixels = std::span<const std::byte>(owned),
+            .sampling = Common::TextureSampling{
+                .generateMips = false,
+                .filter = Common::TextureFilter::Nearest,
                 .maxAnisotropy = 1.0f,
-                .repeat = true
+                .repeat = false
             }
         });
     }
@@ -144,11 +179,17 @@ namespace
             return;
         }
 
-        // the renderer reports other stages once (tessellation and geometry are not supported)
+        // compute, mesh and task stages have no graphics pipeline slot: skipped
         const ShaderResource::ShaderType type = shader->GetType();
-        if (type != ShaderResource::ShaderType::Vertex && type != ShaderResource::ShaderType::Fragment)
+        Bridge::ShaderStage stage{};
+        switch (type)
         {
-            return;
+        case ShaderResource::ShaderType::Vertex: stage = Bridge::ShaderStage::Vertex; break;
+        case ShaderResource::ShaderType::TessellationControl: stage = Bridge::ShaderStage::TessControl; break;
+        case ShaderResource::ShaderType::TessellationEvaluation: stage = Bridge::ShaderStage::TessEvaluation; break;
+        case ShaderResource::ShaderType::Geometry: stage = Bridge::ShaderStage::Geometry; break;
+        case ShaderResource::ShaderType::Fragment: stage = Bridge::ShaderStage::Fragment; break;
+        default: return;
         }
 
         // no byte code (released from RAM): uploaded empty, the renderer reports it and draws with the defaults
@@ -160,7 +201,7 @@ namespace
         uploads.shaders.push_back({
             .id = id,
             .revision = 0, // no revisions yet
-            .stage = type == ShaderResource::ShaderType::Vertex ? Bridge::ShaderStage::Vertex : Bridge::ShaderStage::Fragment,
+            .stage = stage,
             .spirv = spirv,
             .entryPoint = "main"
         });
@@ -208,7 +249,12 @@ namespace
             {
                 RequestShader(requestedShaders, id);
                 AddShader(resMan, uploads, id);
+            }
         }
+        for (const GUID id : required.fonts)
+        {
+            if (!Find(resident.textures, id))
+                AddFont(resMan, uploads, id);
         }
         return uploads;
     }
@@ -275,13 +321,15 @@ Engine::Engine(EngineConfig p_config)
     resManInstance.RegisterAssetScanner({".png", ".jpg", ".jpeg", ".ktx", ".dds"}, IO::GliFormat::ScanAssetResources);
     resManInstance.RegisterAssetScanner({".slang"}, IO::SlangFormat::ScanAssetResources);
     resManInstance.RegisterAssetScanner({".ogg"}, IO::AudioFormat::ScanAssetResources);
-
+	resManInstance.RegisterAssetScanner({".slug"}, IO::FontFormat::ScanAssetResources);
+	
     // Register resources
     resManInstance.RegisterResourceType<Texture2DResource>();
     resManInstance.RegisterResourceType<MeshResource>();
     resManInstance.RegisterResourceType<SkinnedMeshResource>();
     resManInstance.RegisterResourceType<AnimationResource>();
     resManInstance.RegisterResourceType<ShaderResource>();
+    resManInstance.RegisterResourceType<FontResource>();
     // Don't register SoundResource for now /Arvid
 
     // Register base items and set the item registry for the scene manager
@@ -307,6 +355,8 @@ Engine::Engine(EngineConfig p_config)
     Audio::AudioSystem::GetInstance().Initialize();
 
     GameInput::Get().SetMainWindow(m_window.GetSDLWindow());
+	
+	m_sceneManager.DeserializeBehaviours(); // Placing this here for now
 }
 
 Engine::~Engine()
@@ -423,7 +473,8 @@ DROPLET_RETURNTYPE Engine::Render(std::span<const Common::CameraRenderData> p_ca
         .cameras = m_sceneManager.GetRenderData(),
         .defaultVertexShader = m_defaultVertexShader.GetGUID(),
         .defaultFragmentShader = m_defaultFragmentShader.GetGUID(),
-        .time = Time::Get().GetRuntime() // seconds since start, for shaders
+        .time = Time::Get().GetRuntime(), // seconds since start, for shaders
+        .lights = m_sceneManager.GetLightData()
     };
     world.cameras.insert(world.cameras.end(), p_cameras.begin(), p_cameras.end());
 
@@ -450,15 +501,19 @@ DROPLET_RETURNTYPE Engine::Render(std::span<const Common::CameraRenderData> p_ca
         world, Vulkan::Renderer::ImGuiImages(*overlay));
     m_renderer.SetCompositeScene(false); // the editor's windows show the cameras
 #else
-    const BridgeRequiredAssets required = Bridge::RequiredResourcesOf(world);
+    // In game mode we don't render to imgui, so we pick the camera in the world with the highest priority.
+    const auto presented = std::ranges::max_element(world.cameras, {}, &Common::CameraRenderData::priority);
+    if(presented != world.cameras.end())
+    {
+        world.presentedId = presented->target.id;
+    }
+    const Bridge::RequiredResources required = Bridge::RequiredResourcesOf(world);
 #endif
     m_renderer.Upload(ProvideAssets(required, m_renderer.Residents(), m_requestedShaders));
 
     m_renderer.Render(world, overlay);
 
     m_sceneManager.PostRender(); // clears the cameras' render data
-    
-    // ResourceManager::GetInstance().Update();
 
     return DROPLET_RETURNTYPE::OK;
 }

@@ -2,6 +2,7 @@
 
 #include <SceneSystem/Scene.hpp>
 #include <Resource/ResourceManager.hpp>
+#include <SceneSystem/SceneResourceLoad.hpp>
 #include <Common/RenderData.hpp>
 #include <Engine/Engine.hpp>
 #include <Engine/EngineFlags.hpp>
@@ -59,7 +60,7 @@ namespace
 
 MeshComponent::MeshComponent() : m_bounds(this)
 {
-	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::EditorFlags))
+	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor) && !EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode))
 	{
 		// Set default resources
 
@@ -119,9 +120,15 @@ Droplet::Common::RenderData MeshComponent::GetRenderDataImpl()
 	
 #ifdef _EDITOR
 
+	ResourceManager &rsMan = ResourceManager::GetInstance();
+	MetaEntry entry;
+
 	if (Droplet::Editor::Graphics::ShaderOverride::GetVertexFlag() == Droplet::Editor::Graphics::VertexFlag::Basic)
 	{
-		renderData.vsData.guid = 7809030845991192100;
+		if (rsMan.GetResourceMetaEntry("Base.VS", entry))
+		{
+			renderData.vsData.guid = entry.guid;
+		}
 	}
 
 	switch (Droplet::Editor::Graphics::ShaderOverride::GetFragmentFlag())
@@ -129,16 +136,28 @@ Droplet::Common::RenderData MeshComponent::GetRenderDataImpl()
 	default:
 		break;
 	case Droplet::Editor::Graphics::FragmentFlag::Basic:
-		renderData.fsData.guid = 13680123319807966343;
+		if (rsMan.GetResourceMetaEntry("Base.FS", entry))
+		{
+			renderData.fsData.guid = entry.guid;
+		}
 		break;
 	case Droplet::Editor::Graphics::FragmentFlag::Color:
-		renderData.fsData.guid = 1781302864085332600;
+		if (rsMan.GetResourceMetaEntry("Color.FS", entry))
+		{
+			renderData.fsData.guid = entry.guid;
+		}
 		break;
 	case Droplet::Editor::Graphics::FragmentFlag::Normal:
-		renderData.fsData.guid = 6544072074583339891;
+		if (rsMan.GetResourceMetaEntry("Normal.FS", entry))
+		{
+			renderData.fsData.guid = entry.guid;
+		}
 		break;
 	case Droplet::Editor::Graphics::FragmentFlag::UV:
-		renderData.fsData.guid = 12244945915070321057;
+		if (rsMan.GetResourceMetaEntry("UV.FS", entry))
+		{
+			renderData.fsData.guid = entry.guid;
+		}
 		break;
 	}
 #endif
@@ -435,9 +454,71 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	}
 }
 
+namespace
+{
+	/// @brief The MeshComponent slot that a dropped resource can be applied to.
+	enum class MeshSlotTarget
+	{
+		None,
+		Mesh,
+		Texture,
+		VS,
+		TCS,
+		TES,
+		GS,
+		FS
+	};
+
+	MeshSlotTarget GetMeshSlotTarget(const MetaEntry &p_entry)
+	{
+		switch (p_entry.type)
+		{
+		case StaticResourceType::Mesh:
+			return MeshSlotTarget::Mesh;
+		case StaticResourceType::Texture2D:
+			return MeshSlotTarget::Texture;
+		case StaticResourceType::Shader:
+		{
+			const auto shaderType = p_entry.loadSettings.value(MetaLoadSettings::C_SHADER_TYPE.key, MetaLoadSettings::C_SHADER_TYPE.defaultValue);
+			switch (shaderType)
+			{
+			case ShaderResource::ShaderType::Vertex:                 return MeshSlotTarget::VS;
+			case ShaderResource::ShaderType::TessellationControl:    return MeshSlotTarget::TCS;
+			case ShaderResource::ShaderType::TessellationEvaluation: return MeshSlotTarget::TES;
+			case ShaderResource::ShaderType::Geometry:               return MeshSlotTarget::GS;
+			case ShaderResource::ShaderType::Fragment:               return MeshSlotTarget::FS;
+			default:                                                 return MeshSlotTarget::None;
+			}
+		}
+		default:
+			return MeshSlotTarget::None;
+		}
+	}
+}
+
+bool MeshComponent::CanApplyResource(const MetaEntry &p_entry) const
+{
+	return GetMeshSlotTarget(p_entry) != MeshSlotTarget::None;
+}
+
+bool MeshComponent::TryApplyResource(const MetaEntry &p_entry)
+{
+	switch (GetMeshSlotTarget(p_entry))
+	{
+	case MeshSlotTarget::Mesh:    SetMeshGUID(p_entry.guid); return true;
+	case MeshSlotTarget::Texture: SetTextureGUID(p_entry.guid); return true;
+	case MeshSlotTarget::VS:      SetVSGUID(p_entry.guid); return true;
+	case MeshSlotTarget::TCS:     SetTCSGUID(p_entry.guid); return true;
+	case MeshSlotTarget::TES:     SetTESGUID(p_entry.guid); return true;
+	case MeshSlotTarget::GS:      SetGSGUID(p_entry.guid); return true;
+	case MeshSlotTarget::FS:      SetFSGUID(p_entry.guid); return true;
+	default:                      return false;
+	}
+}
+
 void MeshComponent::SetMeshGUID(GUID p_guid)
 {
-	m_mesh = ResourceManager::GetInstance().LoadResource<MeshResource>(p_guid);
+	m_mesh = LoadTrackedResource<MeshResource>(TryGetScene(), p_guid);
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{
 		m_meshDisplayName = entry.displayName;
@@ -457,7 +538,7 @@ void MeshComponent::SetTextureGUID(GUID p_guid)
 {
 	m_textureIsTarget = false;
 	m_textureTarget = C_INVALID_GUID;
-	m_2dTexture = ResourceManager::GetInstance().LoadResource<Texture2DResource>(p_guid);
+	m_2dTexture = LoadTrackedResource<Texture2DResource>(TryGetScene(), p_guid);
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{
 		m_textureDisplayName = entry.displayName;
@@ -466,7 +547,7 @@ void MeshComponent::SetTextureGUID(GUID p_guid)
 
 void MeshComponent::SetVSGUID(GUID p_guid)
 { 
-	m_shaderData.vs = ResourceManager::GetInstance().LoadResource<ShaderResource>(p_guid); 
+	m_shaderData.vs = LoadTrackedResource<ShaderResource>(TryGetScene(), p_guid); 
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{
 		m_vsDisplayName = entry.displayName;
@@ -475,7 +556,7 @@ void MeshComponent::SetVSGUID(GUID p_guid)
 
 void MeshComponent::SetTCSGUID(GUID p_guid)
 {
-	m_shaderData.tcs = ResourceManager::GetInstance().LoadResource<ShaderResource>(p_guid);
+	m_shaderData.tcs = LoadTrackedResource<ShaderResource>(TryGetScene(), p_guid);
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{
 		m_tcsDisplayName = entry.displayName;
@@ -484,7 +565,7 @@ void MeshComponent::SetTCSGUID(GUID p_guid)
 
 void MeshComponent::SetTESGUID(GUID p_guid)
 {
-	m_shaderData.tes = ResourceManager::GetInstance().LoadResource<ShaderResource>(p_guid);
+	m_shaderData.tes = LoadTrackedResource<ShaderResource>(TryGetScene(), p_guid);
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{
 		m_tesDisplayName = entry.displayName;
@@ -493,7 +574,7 @@ void MeshComponent::SetTESGUID(GUID p_guid)
 
 void MeshComponent::SetGSGUID(GUID p_guid)
 {
-	m_shaderData.gs = ResourceManager::GetInstance().LoadResource<ShaderResource>(p_guid);
+	m_shaderData.gs = LoadTrackedResource<ShaderResource>(TryGetScene(), p_guid);
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{
 		m_gsDisplayName = entry.displayName;
@@ -502,7 +583,7 @@ void MeshComponent::SetGSGUID(GUID p_guid)
 
 void MeshComponent::SetFSGUID(GUID p_guid)
 { 
-	m_shaderData.fs = ResourceManager::GetInstance().LoadResource<ShaderResource>(p_guid); 
+	m_shaderData.fs = LoadTrackedResource<ShaderResource>(TryGetScene(), p_guid); 
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{
 		m_fsDisplayName = entry.displayName;

@@ -11,6 +11,8 @@
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
 #include <SceneSystem/Components/TestDynamicMeshComponent.hpp>
+#include <SceneSystem/Components/TextComponent.hpp>
+#include <SceneSystem/Components/LightComponent.hpp>
 #include <SceneSystem/Components/UIComponent.hpp>
 
 
@@ -33,6 +35,8 @@ namespace Droplet
 		Droplet::Scene::ComponentRegistry::RegisterComponent("ParticleEmitterComponent", []() { return std::make_unique<Droplet::Scene::ParticleEmitterComponent>(); });
 		Droplet::Scene::ComponentRegistry::RegisterComponent("UIComponent", []() {return std::make_unique<Droplet::Scene::UIComponent>(); });
 		Droplet::Scene::ComponentRegistry::RegisterComponent("TestDynamicMeshComponent", []() { return std::make_unique<Droplet::Scene::TestDynamicMeshComponent>(); }); // test only: remove with the component
+		Droplet::Scene::ComponentRegistry::RegisterComponent("LightComponent", []() { return std::make_unique<Droplet::Scene::LightComponent>(); });
+		Droplet::Scene::ComponentRegistry::RegisterComponent("TextComponent", []() { return std::make_unique<Droplet::Scene::TextComponent>(); });
 	}
 
 	void RegisterEngineBehaviours()
