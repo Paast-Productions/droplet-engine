@@ -1,0 +1,253 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "displayText": "0/x\n",
+                                "emSize": 0.5,
+                                "fontGUID": 4747963063066069149,
+                                "textColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 15,
+                    "name": "Fish1 Text",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            -0.20416390895843506,
+                            -0.02433428354561329
+                        ],
+                        "rotation": [
+                            0.70710688829422,
+                            -6.182578715652198e-08,
+                            0.7071066498756409,
+                            3.1351601002815865e-12
+                        ],
+                        "scale": [
+                            0.19996269047260284,
+                            0.19997189939022064,
+                            0.1999700963497162
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "metal_fish",
+                        "meshGUID": 5755047849884764840,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "metal_fish_base",
+                        "textureGUID": 10717291864087825473,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 14,
+            "name": "Metal",
+            "transform": {
+                "position": [
+                    0.30282309651374817,
+                    0.5851672887802124,
+                    -2.0199506282806396
+                ],
+                "rotation": [
+                    0.7071067094802856,
+                    0.0,
+                    0.7071068286895752,
+                    0.0
+                ],
+                "scale": [
+                    1.466954231262207,
+                    0.9729999899864197,
+                    0.5000179409980774
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "displayText": "0/x\n",
+                                "emSize": 1.4000002145767212,
+                                "fontGUID": 4747963063066069149,
+                                "textColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 17,
+                    "name": "Fish1 Text",
+                    "transform": {
+                        "position": [
+                            -0.0833592414855957,
+                            -0.6091049909591675,
+                            -0.020000457763671875
+                        ],
+                        "rotation": [
+                            1.0,
+                            -4.371138828673793e-08,
+                            1.0941612199610873e-11,
+                            -4.3674855731978823e-08
+                        ],
+                        "scale": [
+                            0.20012973248958588,
+                            0.19997189939022064,
+                            0.20015016198158264
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Fish",
+                        "meshGUID": 13422515732780036519,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WoodTexture",
+                        "textureGUID": 1466059150086384494,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 16,
+            "name": "Wood",
+            "transform": {
+                "position": [
+                    -0.3190954625606537,
+                    0.5701504945755005,
+                    -1.1541948318481445
+                ],
+                "rotation": [
+                    -4.371138473402425e-08,
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "scale": [
+                    0.21300001442432404,
+                    0.3659999966621399,
+                    0.21299999952316284
+                ]
+            }
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "fs": 13680123319807966343,
+                "fsName": "Base.FS",
+                "gs": 0,
+                "gsName": "",
+                "meshDisplayName": "Cube",
+                "meshGUID": 15104664662864096133,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "White",
+                "textureGUID": 13855953862202670664,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "UpgradeUI.lua"
+            },
+            "id": 2,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 13,
+    "name": "Plane",
+    "transform": {
+        "position": [
+            -2.7254066467285156,
+            1.3760902881622314,
+            -1.7432773113250732
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            9.0,
+            5.0,
+            1.0
+        ]
+    }
+}
