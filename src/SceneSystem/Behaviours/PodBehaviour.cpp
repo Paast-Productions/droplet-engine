@@ -4,6 +4,7 @@
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Components/PodComponent.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/PlayerComponent.hpp>
 #include <Time.hpp>
 
 using namespace Droplet::Scene;
