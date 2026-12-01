@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "redForeground",
+            "guid": 8350195270384357353,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "redForeground",
+            "type": 1
+        }
+    ]
+}

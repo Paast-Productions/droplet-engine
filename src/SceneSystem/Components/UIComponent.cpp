@@ -219,12 +219,35 @@ void Droplet::Scene::UIComponent::SetTextureGUID(GUID p_guid)
 nlohmann::json UIComponent::SerializeImpl()
 {
 	nlohmann::json json;
+
 	json["pressed"] = m_pressed;
+
+	json["size"] = { m_size.x, m_size.y };
+	json["scale"] = { m_scale.x, m_scale.y };
+	json["localoffset"] = { m_localoffset.x,m_localoffset.y,m_localoffset.z };
+	json["pivot"] = { m_pivot.x,m_pivot.y };
+
+	json["transparency"] = m_transparent;
+	json["textureGUID"] = m_texture.GetGUID();
+	json["textureDisplatyName"] = m_textureDisplayName;
+
 	return json;
 }
 
-void UIComponent::DeserializeImpl(nlohmann::json p_compJson)
+void UIComponent::DeserializeImpl(const nlohmann::json p_compJson)
 {
+	if (p_compJson.contains("pressed")) m_pressed = p_compJson["pressed"];
+
+	if (p_compJson.contains("size")) m_size = glm::vec2(p_compJson["size"][0], p_compJson["size"][1]);
+	if (p_compJson.contains("scale")) m_scale = glm::vec2(p_compJson["scale"][0], p_compJson["scale"][1]);
+	if (p_compJson.contains("localoffset")) m_localoffset = glm::vec3(p_compJson["localoffset"][0], p_compJson["localoffset"][1], p_compJson["localoffset"][2]);
+	if (p_compJson.contains("pivot")) m_pivot = glm::vec2(p_compJson["pivot"][0], p_compJson["pivot"][1]);
+
+	if (p_compJson.contains("transparency")) m_transparent = p_compJson["transparency"];
+	if (p_compJson.contains("textureGUID")) SetTextureGUID(p_compJson["textureGUID"].get<GUID>());
+	if (p_compJson.contains("textureDisplayName")) m_textureDisplayName = p_compJson["textureDisplayName"];
+
+	BuildUIQuad();
 
 }
 
@@ -239,13 +262,15 @@ void UIComponent::BuildUIQuad()
 		glm::vec2 uv;
 	};
 	
-	const float halfWidth = 0.5f;
+	const float halfWidth = m_size.x/2;
+	const float halfHeight = m_size.y / 2;
+
 
 	const std::array<QuadVertex, 6> vertices{
 		{
-			{{-halfWidth, -0.5f, 0.0f}, {0, 0, 1}, {0, 0}}, {{halfWidth, -0.5f, 0.0f}, {0, 0, 1}, {1, 0}},
-			{{halfWidth, 0.5f, 0.0f}, {0, 0, 1}, {1, 1}}, {{-halfWidth, -0.5f, 0.0f}, {0, 0, 1}, {0, 0}},
-			{{halfWidth, 0.5f, 0.0f}, {0, 0, 1}, {1, 1}}, {{-halfWidth, 0.5f, 0.0f}, {0, 0, 1}, {0, 1}}
+			{{-halfWidth, -halfHeight, 0.0f}, {0, 0, 1}, {0, 0}}, {{halfWidth, -halfHeight, 0.0f}, {0, 0, 1}, {1, 0}},
+			{{halfWidth, halfHeight, 0.0f}, {0, 0, 1}, {1, 1}}, {{-halfWidth, -halfHeight, 0.0f}, {0, 0, 1}, {0, 0}},
+			{{halfWidth, halfHeight, 0.0f}, {0, 0, 1}, {1, 1}}, {{-halfWidth, halfHeight, 0.0f}, {0, 0, 1}, {0, 1}}
 		}
 	};
 

@@ -41,7 +41,7 @@ namespace Droplet::Scene
 		void SetTextureGUID(GUID p_guid);
 
 		nlohmann::json SerializeImpl() override;
-		void DeserializeImpl(nlohmann::json p_compJson) override;
+		void DeserializeImpl(const nlohmann::json p_compJson) override;
 
 	private:
 
@@ -54,7 +54,11 @@ namespace Droplet::Scene
 
 		//Texture related
 		bool m_transparent = false;
-		glm::vec2 m_size{};
+		glm::vec2 m_size{1.0f,1.0f};
+		glm::vec3 m_localoffset{0.0f};
+		glm::vec2 m_scale{1.0f,1.0f};
+		glm::vec2 m_pivot{ 0.5f,0.5f };
+
 		std::shared_ptr<const Common::DynamicMeshData> m_UIMesh{};
 		StaticResourceHandle<Texture2DResource> m_texture{};
 		std::string m_textureDisplayName;

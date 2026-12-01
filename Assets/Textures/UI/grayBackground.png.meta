@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "grayBackground",
+            "guid": 5809163133674178637,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "grayBackground",
+            "type": 1
+        }
+    ]
+}
