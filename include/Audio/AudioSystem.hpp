@@ -2,11 +2,12 @@
 #include "Audio/AudioMixer.hpp"
 #include "Resource/Types/SoundResource.hpp"
 #include "Audio/Constants.hpp"
-#include <dalia/dalia.h> // Ideally we don't include this here
+#include <dalia/dalia.hpp> // Ideally we don't include this here
 #include <glm/glm.hpp>
 
 #include <unordered_map>
 #include <functional>
+#include <mutex>
 #include <vector>
 #include <filesystem>
 
@@ -102,12 +103,16 @@ namespace Droplet::Audio
 	        const glm::vec3& p_vel);
 	    
 	    // --- Effects ---
-	    bool CreateEffect(dalia::EffectHandle &p_handle, dalia::BiquadParams& p_params);
+	    bool CreateEffect(dalia::EffectHandle &p_handle, const dalia::BiquadParams &p_params);
+		bool CreateEffect(dalia::EffectHandle &p_handle, const dalia::FdnReverbParams &p_params);
+		
 	    bool AttachEffect(dalia::EffectHandle &p_effect, const std::string& p_busname, uint32_t p_slot);
 	    bool DetachEffect(dalia::EffectHandle &p_effect);
 		bool DestroyEffect(dalia::EffectHandle &p_effect);
+		
 		bool ChangeEffectSetting(dalia::EffectHandle &p_effect, dalia::BiquadParams &p_params);
-
+		bool ChangeEffectSetting(dalia::EffectHandle &p_effect, dalia::FdnReverbParams &p_params);
+	
 	private:
 	    struct PlaybackData
 	    {
@@ -148,5 +153,10 @@ namespace Droplet::Audio
 	    
 	    // Scene Specific
 	    std::unordered_map<Scene::Scene*, dalia::ListenerMask> m_sceneListenerMasks;
+	    
+	    // Guards all state above. Public methods may be called from worker threads during async scene loading.
+	    mutable std::recursive_mutex m_mutex;
+	    // Guards m_finishedPlaybacks, which dalia exit callbacks push to from its own thread.
+	    std::mutex m_finishedMutex;
 	};
 }

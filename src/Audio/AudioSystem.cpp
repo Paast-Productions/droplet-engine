@@ -10,7 +10,7 @@
 #include "SceneSystem/Components/AudioEmitterComponent.hpp"
 #include "SceneSystem/Components/AudioListenerComponent.hpp"
 
-#include <dalia/dalia.h>
+#include <dalia/dalia.hpp>
 
 #include "Node.hpp"
 
@@ -57,6 +57,7 @@ void Droplet::Audio::AudioSystem::Shutdown()
 
 void AudioSystem::Update()
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     ProcessFinishedPlaybacks(); // Clean up finished handles
     
     // Sync emitters
@@ -184,6 +185,7 @@ double AudioSystem::GetSoundLenghtInSeconds(SoundResource *sound) const
 
 PlaybackID AudioSystem::Play2D(SoundResource *p_sound, const PlaybackConfig &p_config)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     if (!p_sound || m_isGamePaused) return C_INVALID_PLAYBACK_ID;
 
     PlaybackID newId = m_nextPlaybackId++;
@@ -191,6 +193,7 @@ PlaybackID AudioSystem::Play2D(SoundResource *p_sound, const PlaybackConfig &p_c
 
     auto exitCallback = [this, newId](dalia::PlaybackHandle, dalia::PlaybackExitCondition)
     {
+        std::lock_guard<std::mutex> finishedLock(m_finishedMutex);
         m_finishedPlaybacks.push_back(newId);
     };
 
@@ -220,6 +223,7 @@ PlaybackID AudioSystem::Play2D(SoundResource *p_sound, const PlaybackConfig &p_c
 
 void AudioSystem::SetPlaybackVolumeDb(PlaybackID p_id, float p_volumeDb)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = m_playbacks.find(p_id);
     if (it != m_playbacks.end())
     {
@@ -230,6 +234,7 @@ void AudioSystem::SetPlaybackVolumeDb(PlaybackID p_id, float p_volumeDb)
 
 void AudioSystem::SetPlaybackPitch(PlaybackID p_id, float p_pitch)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = m_playbacks.find(p_id);
     if (it != m_playbacks.end())
     {
@@ -240,6 +245,7 @@ void AudioSystem::SetPlaybackPitch(PlaybackID p_id, float p_pitch)
 
 void AudioSystem::SetPlaybackStereoPan(PlaybackID p_id, float p_pan)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = m_playbacks.find(p_id);
     if (it != m_playbacks.end())
     {
@@ -250,6 +256,7 @@ void AudioSystem::SetPlaybackStereoPan(PlaybackID p_id, float p_pan)
 
 void AudioSystem::SetPlaybackLooping(PlaybackID p_id, bool p_looping)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = m_playbacks.find(p_id);
     if (it != m_playbacks.end())
     {
@@ -259,6 +266,7 @@ void AudioSystem::SetPlaybackLooping(PlaybackID p_id, bool p_looping)
 
 bool AudioSystem::RoutePlayback(PlaybackID p_id, const std::string& p_busName)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = m_playbacks.find(p_id);
     if (it == m_playbacks.end()) return false;
 
@@ -274,12 +282,14 @@ bool AudioSystem::RoutePlayback(PlaybackID p_id, const std::string& p_busName)
 
 void AudioSystem::RegisterPlayerComponent(Scene::AudioPlayerComponent *player)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = std::find(m_playerComponents.begin(), m_playerComponents.end(), player);
     if (it == m_playerComponents.end()) m_playerComponents.push_back(player);
 }
 
 void AudioSystem::UnregisterPlayerComponent(Scene::AudioPlayerComponent *player)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = std::find(m_playerComponents.begin(), m_playerComponents.end(), player);
     if (it != m_playerComponents.end())
     {
@@ -296,12 +306,14 @@ void AudioSystem::UnregisterPlayerComponent(Scene::AudioPlayerComponent *player)
 
 void AudioSystem::RegisterEmitterComponent(Scene::AudioEmitterComponent *emitter)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = std::find(m_emitterComponents.begin(), m_emitterComponents.end(), emitter);
     if (it == m_emitterComponents.end()) m_emitterComponents.push_back(emitter);
 }
 
 void AudioSystem::UnregisterEmitterComponent(Scene::AudioEmitterComponent *emitter)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = std::find(m_emitterComponents.begin(), m_emitterComponents.end(), emitter);
     if (it != m_emitterComponents.end())
     {
@@ -318,6 +330,7 @@ void AudioSystem::UnregisterEmitterComponent(Scene::AudioEmitterComponent *emitt
 
 void AudioSystem::RegisterListenerComponent(Scene::AudioListenerComponent *listener)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     if (listener->GetListenerId() != C_INVALID_LISTENER_ID) return;
     
     for (uint32_t i = 1; i < 4; i++)
@@ -342,6 +355,7 @@ void AudioSystem::RegisterListenerComponent(Scene::AudioListenerComponent *liste
 
 void AudioSystem::UnregisterListenerComponent(Scene::AudioListenerComponent *listener)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     ListenerID id = listener->GetListenerId();
     if (id == C_INVALID_LISTENER_ID) return;
     
@@ -369,6 +383,7 @@ void AudioSystem::UnregisterListenerComponent(Scene::AudioListenerComponent *lis
 
 void AudioSystem::SetListenerActive(ListenerID p_id, bool p_active)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     if (p_id < C_LISTENERS_MAX && m_listeners[p_id].taken)
     {
         m_listeners[p_id].active = p_active;
@@ -378,6 +393,7 @@ void AudioSystem::SetListenerActive(ListenerID p_id, bool p_active)
 
 PlaybackID AudioSystem::Play(Scene::AudioPlayerComponent *player, SoundResource *sound)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     if (m_isGamePaused) return C_INVALID_PLAYBACK_ID; // Game is paused -> do not allow new play calls
     
     PlaybackID newId = m_nextPlaybackId++;
@@ -386,6 +402,7 @@ PlaybackID AudioSystem::Play(Scene::AudioPlayerComponent *player, SoundResource 
     // Callback that fires once the playback has finished
     auto exitCallback = [this, newId] (dalia::PlaybackHandle handle, dalia::PlaybackExitCondition condition)
     {
+        std::lock_guard<std::mutex> finishedLock(m_finishedMutex);
         m_finishedPlaybacks.push_back(newId);
     };
     
@@ -419,6 +436,7 @@ PlaybackID AudioSystem::Play(Scene::AudioPlayerComponent *player, SoundResource 
 
 PlaybackID AudioSystem::PlaySpatial(Scene::AudioEmitterComponent *emitter, SoundResource *sound)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     if (m_isGamePaused) return C_INVALID_PLAYBACK_ID; // Game is paused -> do not allow new play calls
     
     PlaybackID newId = m_nextPlaybackId++;
@@ -427,6 +445,7 @@ PlaybackID AudioSystem::PlaySpatial(Scene::AudioEmitterComponent *emitter, Sound
     // Callback that fires once the playback has finished
     auto exitCallback = [this, newId] (dalia::PlaybackHandle handle, dalia::PlaybackExitCondition condition)
     {
+        std::lock_guard<std::mutex> finishedLock(m_finishedMutex);
         m_finishedPlaybacks.push_back(newId);
     };
     
@@ -468,6 +487,7 @@ PlaybackID AudioSystem::PlaySpatial(Scene::AudioEmitterComponent *emitter, Sound
 
 void AudioSystem::Pause(PlaybackID id)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = m_playbacks.find(id);
     if (it != m_playbacks.end()) 
     {
@@ -478,6 +498,7 @@ void AudioSystem::Pause(PlaybackID id)
 
 void AudioSystem::Resume(PlaybackID id)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = m_playbacks.find(id);
     if (it != m_playbacks.end()) 
     {
@@ -491,6 +512,7 @@ void AudioSystem::Resume(PlaybackID id)
 
 void AudioSystem::Stop(PlaybackID id)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = m_playbacks.find(id);
     if (it != m_playbacks.end()) 
     {
@@ -501,6 +523,7 @@ void AudioSystem::Stop(PlaybackID id)
 
 PlaybackState AudioSystem::GetPlaybackState(PlaybackID id) const
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     auto it = m_playbacks.find(id); 
     if (it != m_playbacks.end()) return it->second.state;
     return PlaybackState::Inactive;
@@ -508,6 +531,7 @@ PlaybackState AudioSystem::GetPlaybackState(PlaybackID id) const
 
 void AudioSystem::SetMode(bool p_isGameMode)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     m_isGameMode = p_isGameMode;
     
     // Stop all active playbacks in dalia
@@ -533,6 +557,7 @@ void AudioSystem::SetMode(bool p_isGameMode)
 
 void AudioSystem::SetGamePaused(bool p_paused)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     m_isGamePaused = p_paused;
     
     for (auto& [id, data] : m_playbacks)
@@ -548,6 +573,7 @@ void AudioSystem::SetGamePaused(bool p_paused)
 void AudioSystem::UpdateEditorListener3DAttributes(const glm::vec3 &p_pos, const glm::vec3 &p_fwd,
                                                    const glm::vec3 &p_up, const glm::vec3 &p_vel)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
     m_daliaEngine->SetListener3DAttributes(C_EDITOR_LISTENER_ID, { 
         .position = { p_pos.x, p_pos.y, p_pos.z },
         .forward = { p_fwd.x, p_fwd.y, p_fwd.z },
@@ -556,36 +582,44 @@ void AudioSystem::UpdateEditorListener3DAttributes(const glm::vec3 &p_pos, const
     });
 }
 
-bool Droplet::Audio::AudioSystem::CreateEffect(dalia::EffectHandle &p_handle, dalia::BiquadParams& p_params)
+bool Droplet::Audio::AudioSystem::CreateEffect(dalia::EffectHandle &p_handle, const dalia::BiquadParams& p_params)
 {
     dalia::Result res;
     res = m_daliaEngine->CreateEffect(p_handle, p_params);
+
+
     if (res != dalia::Result::Ok)
     {
-        std::cout << "failed to creaate handle" << std::endl;
+        std::string messageStr = std::string(dalia::GetResultString(res));
+        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
+       
         return false;
     }
 
     return true;
 }
 
+bool AudioSystem::CreateEffect(dalia::EffectHandle &p_handle, const dalia::FdnReverbParams &p_params)
+{
+	dalia::Result res = m_daliaEngine->CreateEffect(p_handle, p_params);
+	if (res != dalia::Result::Ok)
+	{
+		Debug::Log(Debug::LogType::Error, "AudioSystem: Failed to create reverb effect (" +
+			std::string(dalia::GetResultString(res)) + ").");
+		return false;
+	}
+	
+	return true;
+}
+
 bool Droplet::Audio::AudioSystem::AttachEffect(dalia::EffectHandle &p_effect, const std::string& p_busname, uint32_t p_slot)
 {
     dalia::Result res;
     res = m_daliaEngine->AttachEffect(p_effect, p_busname.c_str(), p_slot);
-
-    if (res == dalia::Result::ExpiredHandle)
-    {
-        std::cout << "Expired" << std::endl;
-    }
-
-    if (res == dalia::Result::InvalidHandle)
-    {
-        std::cout << "Invalid" << std::endl;
-    }
-
     if (res != dalia::Result::Ok)
     {
+        std::string messageStr = std::string(dalia::GetResultString(res));
+        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
         return false;
     }
 
@@ -594,7 +628,14 @@ bool Droplet::Audio::AudioSystem::AttachEffect(dalia::EffectHandle &p_effect, co
 
 void AudioSystem::ProcessFinishedPlaybacks()
 {
-    for (PlaybackID id : m_finishedPlaybacks)
+    // Swap out the queue so component callbacks run without holding the dalia callback lock
+    std::vector<PlaybackID> finished;
+    {
+        std::lock_guard<std::mutex> finishedLock(m_finishedMutex);
+        finished.swap(m_finishedPlaybacks);
+    }
+
+    for (PlaybackID id : finished)
     {
         m_playbacks.erase(id);
         
@@ -617,8 +658,12 @@ bool Droplet::Audio::AudioSystem::DetachEffect(dalia::EffectHandle &p_effect)
 {
     dalia::Result res;
     res = m_daliaEngine->DetachEffect(p_effect);
+
+   
     if (res != dalia::Result::Ok)
     {
+        std::string messageStr = std::string(dalia::GetResultString(res));
+        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
         return false;
     }
     return true;
@@ -628,8 +673,11 @@ bool Droplet::Audio::AudioSystem::DestroyEffect(dalia::EffectHandle &p_effect)
 {
     dalia::Result res;
     res = m_daliaEngine->DestroyEffect(p_effect);
+
     if (res != dalia::Result::Ok)
     {
+        std::string messageStr = std::string(dalia::GetResultString(res));
+        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
         std::cout << "Could not destroy effect" << std::endl;
         return false;
     }
@@ -642,16 +690,30 @@ bool Droplet::Audio::AudioSystem::ChangeEffectSetting(dalia::EffectHandle &p_eff
     res = m_daliaEngine->SetEffectParams(p_effect, p_params);
     if (res != dalia::Result::Ok)
     {
+        std::string messageStr = std::string(dalia::GetResultString(res));
+        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
         return false;
     }
     return true;
 }
 
+bool AudioSystem::ChangeEffectSetting(dalia::EffectHandle &p_effect, dalia::FdnReverbParams &p_params)
+{
+	dalia::Result res = m_daliaEngine->SetEffectParams(p_effect, p_params);
+	if (res != dalia::Result::Ok)
+	{
+		Debug::Log(Debug::LogType::Error, "AudioSystem: Failed to modify reverb effect parameters (" +
+			std::string(dalia::GetResultString(res)) + ").");
+		return false;
+	}
+	return true;
+}
+
 void Droplet::Audio::AudioSystem::RegisterEffects()
 {
-    //TODO: (AUDIO) Every effect type that we create in droplet gets registered here to be used later
-    //EffectRegistry::RegisterEffect("ReverbEffect", []() {return std::make_unique<ReverbEffect>();});
+    // (Every effect type that we create in droplet must be registered here to be used later
     EffectRegistry::RegisterEffect("LowPassEffect", []() {return std::make_unique<LowPassEffect>();});
     EffectRegistry::RegisterEffect("HighPassEffect", []() {return std::make_unique<HighPassEffect>();});
     EffectRegistry::RegisterEffect("BandPassEffect", []() {return std::make_unique<BandPassEffect>();});
+    EffectRegistry::RegisterEffect("ReverbEffect", []() {return std::make_unique<ReverbEffect>();});
 }

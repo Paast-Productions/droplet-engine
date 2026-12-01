@@ -9,7 +9,7 @@
 #include <EditorCameraController.hpp>
 #include <InteractionState.hpp>
 #include <EditorContext.hpp>
-#include <Graphics/Vulkan/RenderTarget.hpp>
+#include <Common/RenderDesc.hpp>
 #include <Engine.hpp>
 
 namespace Droplet::Editor::Scene
@@ -80,6 +80,11 @@ namespace Droplet::Editor::Scene
 		void RenderPlayControls(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewSize);
 
 		void RemovePrefabPreview();
+
+		/// @brief Handles resource drags over the scene view. Hovering a node that accepts the resources highlights it, while meshes over
+		/// empty space or non-accepting nodes spawn a preview node that is committed on release.
+		/// @return True if the preview node should be kept this frame.
+		bool HandleResourceDrop(const ImVec2 &p_imageMin, const ImVec2 &p_imageMax);
 
 		void FocusCameraOnSelection();
 

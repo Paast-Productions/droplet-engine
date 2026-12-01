@@ -43,15 +43,9 @@ void Effect::RenderUI()
 	ImGuiChildFlags childFlags = ImGuiChildFlags_Borders | ImGuiChildFlags_AutoResizeY;
 	if (ImGui::BeginChild("EffectUI", ImVec2(0, 0), childFlags))
 	{
-		bool active = IsActive();
-		if (ImGui::Checkbox("Active ", &active))
-		{
-			SetActive(active);
-		}
-
 		ImGui::SameLine();
 		ImGui::Text(" Effect slot: %u" , GetSlot()+1);
-
+		//ImGui::Text(" Effect rawID: %llu", GetEffectHandle().GetRawId());
 		ImGui::Dummy(ImVec2(0, 8.0f));
 		ImGui::Separator();
 		RenderUIImpl();
@@ -60,10 +54,6 @@ void Effect::RenderUI()
 #endif
 }
 
-void Droplet::Audio::Effect::SetActive(bool p_active)
-{
-	m_active = p_active;
-}
 
 void Droplet::Audio::Effect::SetSlot(uint32_t p_slot)
 {
@@ -78,7 +68,6 @@ nlohmann::json Droplet::Audio::Effect::Serialize()
 	nlohmann::json effectJson;
 
 	effectJson["type"] = GetEffectTypeName();
-	effectJson["active"] = IsActive();
 	effectJson["slot"] = GetSlot();
 	effectJson["data"] = SerializeImpl();
 
@@ -90,10 +79,6 @@ void Droplet::Audio::Effect::Deserialize(nlohmann::json p_json)
 	ZoneScoped;
 	ZoneText(GetEffectTypeName().data(), GetEffectTypeName().size());
 
-	if (p_json.contains("active"))
-	{
-		SetActive(p_json["active"]);
-	}
 	if (p_json.contains("slot"))
 	{
 		SetSlot(p_json["slot"]);

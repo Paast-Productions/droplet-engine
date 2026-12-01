@@ -2,28 +2,79 @@
 
 #include <SceneSystem/Scene.hpp>
 #include <SceneSystem/Node.hpp>
-#include <Graphics/DebugDraw.hpp>
+#include <Graphics/Debug/DebugDraw.hpp>
 #include <ImGui/imgui.h>
-#include <Graphics/Vulkan/IntermediaryStorage.hpp>
 
 using namespace Droplet::Scene;
+using namespace Droplet::Common;
 using namespace Droplet::Graphics;
 using namespace Droplet::Graphics::Debug;
 
+namespace
+{
+	/// The renderer's built-in effects, in the order the inspector lists them
+	constexpr PostEffect C_POST_EFFECTS[] = {
+		PostEffect::Grayscale, PostEffect::Contrast, PostEffect::Invert, PostEffect::Blur, PostEffect::AutoExposure, PostEffect::Noise
+	};
+
+	/// What an effect's amount means; nullptr if the effect has no amount
+	const char *AmountLabel(PostEffect p_effect)
+	{
+		switch (p_effect)
+		{
+		case PostEffect::Contrast: return "Contrast";      // 1 = unchanged
+		case PostEffect::Blur: return "Radius (px)";
+		case PostEffect::AutoExposure: return "Brightness"; // 1 = mid grey
+		case PostEffect::Noise: return "Noise";
+		default: return nullptr;
+		}
+	}
+}
+
+void CameraComponent::AddEffect(const std::string &p_effect)
+{
+	PostEffect effect = ToEnum(p_effect);
+	if (effect == PostEffect::Unknown)
+		return;
+	
+	m_postEffects.push_back({.effect = effect, .amount = 1.0f});
+}
+
+void CameraComponent::RemoveEffect(const std::string &p_effect)
+{
+	PostEffect effect = ToEnum(p_effect);
+	int i = 0;
+	for (auto effectDesc : m_postEffects)
+	{
+		if (effectDesc.effect == effect)
+		{
+			m_postEffects.erase(m_postEffects.begin() + i);
+			break;
+		}
+		++i;
+	}
+}
+
+void CameraComponent::SetEffectAmount(const std::string &p_effect, float p_amount)
+{
+	PostEffect effect = ToEnum(p_effect);
+	
+	for (auto& effectDesc : m_postEffects)
+	{
+		if (effectDesc.effect == effect)
+		{
+			effectDesc.amount = p_amount;
+			break;
+		}
+	}
+}
+
 void CameraComponent::StartImpl()
 {
-	using namespace Graphics::Vulkan;
-	IntermediaryStorage &instance = IntermediaryStorage::GetInstance();
-	m_target = instance.CreateRenderTarget(m_resolution.x, m_resolution.y);
-
-#ifdef _EDITOR
-	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
-	{
-		m_texture = instance.CreateImGuiTexture(
-			m_target
-		);
-	}
-#endif
+	// store target id case meshes refer to it
+	if (m_target.id == C_INVALID_GUID)
+		m_target.id = GuidUtils::Generate();
+	m_target.extent = { static_cast<std::uint32_t>(m_resolution.x), static_cast<std::uint32_t>(m_resolution.y) };
 }
 
 void CameraComponent::LateUpdateImpl()
@@ -40,15 +91,8 @@ void CameraComponent::QueueRenderImpl()
 {
 	if (m_dirty)
 	{
-		// TODO: (RENDERING)
-
-#ifdef _EDITOR
-		Graphics::Vulkan::IntermediaryStorage::GetInstance().UpdateImGuiRenderTarget(
-			m_target, m_texture,
-			m_resolution.x, m_resolution.y
-		);
-#endif
-
+		// same id, new size: the renderer replaces the image
+		m_target.extent = { static_cast<std::uint32_t>(m_resolution.x), static_cast<std::uint32_t>(m_resolution.y) };
 		m_dirty = false;
 	}
 
@@ -100,16 +144,33 @@ void CameraComponent::RenderUIImpl()
 
 	m_uiSelected = true;
 
-	DrawLayerUtility::SetLayerMaskUI("Draw Layers", m_drawLayerMask);
+	Common::DrawLayerUtility::SetLayerMaskUI("Draw Layers", m_drawLayerMask);
 
 	InputInt("Priority", &m_priority);
 
 	Checkbox("Auto Render", &m_autoRender);
 
-	float fov = m_camera.GetFOV();
-	if (SliderFloat("FOV", &fov, 1.0f, 179.0f))
+	bool orthographic = m_camera.GetProjection() == Projection::Orthographic;
+	if (Checkbox("Orthographic", &orthographic))
 	{
-		m_camera.SetFOV(fov);
+		m_camera.SetProjection(orthographic ? Projection::Orthographic : Projection::Perspective);
+	}
+
+	if (orthographic)
+	{
+		float height = m_camera.GetOrthographicHeight();
+		if (DragFloat("Ortho Height", &height, 0.1f, 0.01f, 100000.0f))
+		{
+			m_camera.SetOrthographicHeight(std::max(0.01f, height));
+		}
+	}
+	else
+	{
+		float fov = m_camera.GetFOV();
+		if (SliderFloat("FOV", &fov, 1.0f, 179.0f))
+		{
+			m_camera.SetFOV(fov);
+		}
 	}
 
 	glm::ivec2 res = m_resolution;
@@ -132,6 +193,69 @@ void CameraComponent::RenderUIImpl()
 
 	ColorEdit4("Clear Color", &m_clearColor.x);
 
+	if (TreeNode("Post Effects"))
+	{
+		// applied top to bottom; changes are collected and applied after the loop
+		int removeIndex = -1;
+		int swapIndex = -1; // swaps with the next effect
+		for (int i = 0; i < static_cast<int>(m_postEffects.size()); ++i)
+		{
+			PostEffectDesc &effect = m_postEffects[i];
+			PushID(i);
+
+			SetNextItemWidth(120.0f);
+			if (BeginCombo("##effect", ToString(effect.effect)))
+			{
+				for (const PostEffect candidate : C_POST_EFFECTS)
+				{
+					if (Selectable(ToString(candidate), candidate == effect.effect))
+					{
+						effect.effect = candidate;
+					}
+				}
+				EndCombo();
+			}
+
+			if (const char *label = AmountLabel(effect.effect))
+			{
+				SameLine();
+				SetNextItemWidth(80.0f);
+				DragFloat(label, &effect.amount, 0.01f, 0.0f, 100.0f);
+			}
+
+			SameLine();
+			if (ArrowButton("##up", ImGuiDir_Up) && i > 0)
+			{
+				swapIndex = i - 1;
+			}
+			SameLine();
+			if (ArrowButton("##down", ImGuiDir_Down) && i + 1 < static_cast<int>(m_postEffects.size()))
+			{
+				swapIndex = i;
+			}
+			SameLine();
+			if (SmallButton("X"))
+			{
+				removeIndex = i;
+			}
+			PopID();
+		}
+
+		if (swapIndex >= 0)
+		{
+			std::swap(m_postEffects[swapIndex], m_postEffects[swapIndex + 1]);
+		}
+		if (removeIndex >= 0)
+		{
+			m_postEffects.erase(m_postEffects.begin() + removeIndex);
+		}
+		if (Button("Add Effect"))
+		{
+			m_postEffects.push_back({});
+		}
+		TreePop();
+	}
+
 	if (Button("Trigger Render"))
 	{
 		TriggerRender();
@@ -139,7 +263,7 @@ void CameraComponent::RenderUIImpl()
 
 	if (TreeNode("Preview"))
 	{
-		ImTextureRef camViewTexture = m_texture.Get();
+		ImTextureRef camViewTexture = ImTextureRef(Common::ImGuiTextureId(m_target.id));
 		SliderFloat("Zoom", &m_uiScale, 0.0f, 2.0f);
 
 		float availWidth = GetContentRegionAvail().x;
@@ -151,6 +275,7 @@ void CameraComponent::RenderUIImpl()
 
 		TreePop();
 	}
+
 #endif
 }
 
@@ -202,10 +327,11 @@ CameraRenderData CameraComponent::GetRenderData() const
 	CameraRenderData renderData{ };
 	renderData.camera = m_camera;
 	renderData.priority = m_priority;
-	renderData.renderTarget = m_target;
+	renderData.target = m_target;
 	renderData.renderData = m_renderData;
 	renderData.debug = m_debugDraw;
 	renderData.clearColor = m_clearColor;
+	renderData.postEffects = m_postEffects;
 
 	return renderData;
 }
@@ -220,6 +346,8 @@ nlohmann::json CameraComponent::SerializeImpl()
 	{
 		cameraJson["fov"] = m_camera.GetFOV();
 		cameraJson["planes"] = { m_camera.GetPlanes().x, m_camera.GetPlanes().y };
+		cameraJson["orthographic"] = m_camera.GetProjection() == Projection::Orthographic;
+		cameraJson["orthographicHeight"] = m_camera.GetOrthographicHeight();
 	}
 	compJson["camera"] = cameraJson;
 
@@ -229,6 +357,14 @@ nlohmann::json CameraComponent::SerializeImpl()
 	compJson["resolution"] = { m_resolution.x, m_resolution.y };
 	compJson["clearColor"] = { m_clearColor.r, m_clearColor.g, m_clearColor.b, m_clearColor.a };
 	compJson["debugDraw"] = m_debugDraw;
+
+	json effectsJson = json::array();
+	for (const PostEffectDesc &effect : m_postEffects)
+	{
+		effectsJson.push_back({ { "effect", ToString(effect.effect) }, { "amount", effect.amount } });
+	}
+	compJson["postEffects"] = effectsJson;
+	compJson["targetId"] = m_target.id; // if a mesh uses the output as a texture
 
 	return compJson;
 }
@@ -255,11 +391,21 @@ void CameraComponent::DeserializeImpl(nlohmann::json p_compJson)
 				m_camera.SetPlanes(nearPlane, farPlane);
 			}
 		}
+
+		if (cameraJson.contains("orthographic"))
+		{
+			m_camera.SetProjection(cameraJson["orthographic"].get<bool>() ? Projection::Orthographic : Projection::Perspective);
+		}
+
+		if (cameraJson.contains("orthographicHeight"))
+		{
+			m_camera.SetOrthographicHeight(cameraJson["orthographicHeight"].get<float>());
+		}
 	}
 
 	if (p_compJson.contains("drawLayerMask"))
 	{
-		m_drawLayerMask = static_cast<Graphics::DrawLayer>(p_compJson["drawLayerMask"].get<std::uint32_t>());
+		m_drawLayerMask = static_cast<DrawLayer>(p_compJson["drawLayerMask"].get<std::uint32_t>());
 	}
 
 	if (p_compJson.contains("priority"))
@@ -295,9 +441,30 @@ void CameraComponent::DeserializeImpl(nlohmann::json p_compJson)
 		}
 	}
 
+	if (p_compJson.contains("postEffects") && p_compJson["postEffects"].is_array())
+	{
+		// by name, so reordering the enum does not change saved scenes; unknown names are skipped
+		m_postEffects.clear();
+		for (const json &effectJson : p_compJson["postEffects"])
+		{
+			const std::string name = effectJson.value("effect", std::string{});
+			const auto known = std::ranges::find_if(C_POST_EFFECTS,
+				[&name](PostEffect p_effect) { return name == ToString(p_effect); });
+			if (known != std::end(C_POST_EFFECTS))
+			{
+				m_postEffects.push_back({ .effect = *known, .amount = effectJson.value("amount", 1.0f) });
+			}
+		}
+	}
+
 	if (p_compJson.contains("debugDraw"))
 	{
 		m_debugDraw = p_compJson["debugDraw"].get<bool>();
+	}
+
+	if (p_compJson.contains("targetId"))
+	{
+		m_target.id = p_compJson["targetId"].get<GUID>();
 	}
 
 	m_dirty = true;

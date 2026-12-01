@@ -1,8 +1,16 @@
 #include "Node.hpp"
+
+#include <HazardComponent.hpp>
+
 #include "Scene.hpp"
 #include "Component.hpp"
 #include "ComponentFactory.hpp"
-#include <SceneSystem/DefaultNodeBounds.hpp>
+#include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
+#include <SceneSystem/Components/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/AudioEmitterComponent.hpp>
+#include <SceneSystem/Components/HazardComponent.hpp>
+#include <SceneSystem/Components/HealthComponent.hpp>
+#include <SceneSystem/Components/PlayerComponent.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <stdexcept>
 #include <glm/gtc/matrix_transform.hpp>
@@ -307,7 +315,7 @@ std::shared_ptr<Node> Node::AddChild(std::shared_ptr<Node> p_child, bool p_keepW
 	else
 	{
 		// Child was a root. Remove it from the scene's root nodes.
-		m_scene.lock()->SetRoot(p_child, false);
+		m_scene.lock()->SetRoot(p_child, false, true);
 	}
 
 	p_child->m_parent = shared_from_this();
@@ -548,6 +556,25 @@ std::vector<std::shared_ptr<Component>> Node::GetAllComponents() const // TODO: 
 	return m_components;
 }
 
+bool Node::CanApplyResource(const Droplet::MetaEntry &p_entry) const
+{
+	return std::any_of(m_components.begin(), m_components.end(),
+		[&p_entry](const auto &p_component) { return p_component->CanApplyResource(p_entry); });
+}
+
+bool Node::OnResourceDropped(const Droplet::MetaEntry &p_entry)
+{
+	bool applied = false;
+	for (const auto &component : m_components)
+	{
+		if (component->TryApplyResource(p_entry))
+		{
+			applied = true;
+		}
+	}
+	return applied;
+}
+
 void Node::RemoveComponent(const Component *p_component) // TODO: (COMPONENT) Make weak pointer
 {
 	if (!p_component)
@@ -784,4 +811,22 @@ bool Node::IsDescendantOf(const std::shared_ptr<Node> &p_node) const // TODO: (S
 	}
 
 	return false;
+}
+
+std::shared_ptr<HealthComponent> Node::GetHealthComponent()
+{
+	const auto components = GetComponents<HealthComponent>();
+	return components.empty() ? nullptr : components.front();
+}
+
+std::shared_ptr<PlayerComponent> Node::GetPlayerComponent()
+{
+	const auto components = GetComponents<PlayerComponent>();
+	return components.empty() ? nullptr : components.front();
+}
+
+std::shared_ptr<HazardComponent> Node::GetHazardComponent()
+{
+	const auto components = GetComponents<HazardComponent>();
+	return components.empty() ? nullptr : components.front();
 }

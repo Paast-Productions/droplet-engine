@@ -1,5 +1,6 @@
 #pragma once
 #include <SceneSystem/Node.hpp>
+
 namespace Droplet::Editor
 {
 
@@ -19,16 +20,18 @@ namespace Droplet::Editor
 
 		/// @brief Processes key shortcuts for the scene view window.
 		void ProcessSceneViewKeyShortcuts(EditorContext &p_editorContext);
-	private:
-		EditorShortcuts() = default;
 
-		EditorShortcuts(const EditorShortcuts &) = delete;
-		EditorShortcuts &operator=(const EditorShortcuts &) = delete;
 		/// @brief Copies all the selected nodes
 		/// @param p_editorContext 
 		void CopySelectedNodes(EditorContext &p_editorContext);
 		/// @brief Pastes all the nodes that is in the clipboard
 		/// @param p_editorContext 
-		void PasteNodes(EditorContext &p_editorContext);
+		void PasteNodes(EditorContext &p_editorContext, std::weak_ptr<Droplet::Scene::Node> p_parent = {});
+
+	private:
+		EditorShortcuts() = default;
+
+		EditorShortcuts(const EditorShortcuts &) = delete;
+		EditorShortcuts &operator=(const EditorShortcuts &) = delete;
 	};
 }

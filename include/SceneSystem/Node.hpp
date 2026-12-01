@@ -13,21 +13,19 @@
 #include <glm/mat4x4.hpp>
 #include <glm/gtc/quaternion.hpp>
 
-#include <Transform.hpp>
+#include <Core/Transform.hpp>
 #include <SceneSystem/Bounds/NodeBounds.hpp>
-#include <Graphics/RenderData.hpp>
-#include <Graphics/DrawLayer.hpp>
+#include <Common/RenderData.hpp>
+#include <Common/DrawLayer.hpp>
 #include <SceneSystem/Physics/CollisionLayer.hpp>
 
-#include <SceneSystem/Components/HealthComponent.hpp>
-#include <SceneSystem/Components/PlayerComponent.hpp>
-#include <SceneSystem/Components/HazardComponent.hpp>
-#include <SceneSystem/Components/AudioEmitterComponent.hpp>
-#include <SceneSystem/Components/AudioPlayerComponent.hpp>
+namespace Droplet
+{
+	struct MetaEntry;
+}
 
 namespace Droplet::Scene
 {
-
 	// TODO: (SCENE) Refactor after Material implementation
 	struct NodeData
 	{
@@ -40,6 +38,11 @@ namespace Droplet::Scene
 	/// Forward declarations to avoid circular dependencies
 	class Component;
 	class Scene;
+	class HealthComponent;
+	class PlayerComponent;
+	class HazardComponent;
+	class AudioEmitterComponent;
+	class AudioPlayerComponent;
 
 	/// @brief Represents a game object in a scene hierarchy.
 	///
@@ -108,13 +111,13 @@ namespace Droplet::Scene
 		/// Components will be rendered in.
 		///
 		/// @return The draw layer the Node belongs to.
-		[[nodiscard]] Graphics::DrawLayer GetDrawLayer() const
+		[[nodiscard]] Common::DrawLayer GetDrawLayer() const
 		{
 			return m_drawLayer;
 		}
 
 		/// @brief Sets the Node's draw layer.
-		void SetDrawLayer(Graphics::DrawLayer p_drawLayer)
+		void SetDrawLayer(Common::DrawLayer p_drawLayer)
 		{
 			assert(
 				Core::LayerUtility::IsSingleLayer(p_drawLayer) &&
@@ -206,6 +209,11 @@ namespace Droplet::Scene
 		/// @return A vector containing this Node's children.
 		[[nodiscard]] const std::vector<std::shared_ptr<Node>> GetChildren(bool p_recursive = false) const; // TODO: (SCENE) Make weak pointer
 
+		/// @brief Gets the direct child Nodes by reference, without copying.
+		///
+		/// @return A const reference to this Node's direct children.
+		[[nodiscard]] const std::vector<std::shared_ptr<Node>> &GetDirectChildren() const noexcept { return m_children; }
+
 		/// @brief Gets the Scene that owns this Node.
 		///
 		/// @return A shared pointer to the Scene, or nullptr if the Node
@@ -295,6 +303,16 @@ namespace Droplet::Scene
         /// @return A vector of shared pointers to the components, the member variable of this class
         [[nodiscard]] std::vector<std::shared_ptr<Component>> GetAllComponents() const; // TODO: (COMPONENTS) Make weak pointer
 
+		/// @brief Checks whether any Component of this Node would accept the resource.
+		/// @param p_entry The metadata of the dragged resource.
+		/// @return True if at least one Component can apply the resource.
+		[[nodiscard]] bool CanApplyResource(const Droplet::MetaEntry &p_entry) const;
+
+		/// @brief Offers a dropped resource to every Component of this Node.
+		/// @param p_entry The metadata of the dropped resource.
+		/// @return True if at least one Component applied the resource.
+		bool OnResourceDropped(const Droplet::MetaEntry &p_entry);
+
 		/// @brief Removes a specific Component from the Node.
 		///
 		/// Removes the specified Component from the Node's list of Components.
@@ -364,8 +382,17 @@ namespace Droplet::Scene
 		template<typename T>
 		[[nodiscard]] std::shared_ptr<T> GetComponent()
 		{
-			const auto components = GetComponents<T>();
-			return components.empty() ? nullptr : components.front();
+			static_assert(std::is_base_of<Component, T>::value, "T must be derived from Component.");
+
+			for (const auto &component : m_components)
+			{
+				if (auto result = std::dynamic_pointer_cast<T>(component))
+				{
+					return result;
+				}
+			}
+
+			return nullptr;
 		}
 
 		template<typename T>
@@ -397,31 +424,22 @@ namespace Droplet::Scene
 					}
 				}
 			}
+
+			return nullptr;
 		}
 
 		/// @brief Gets the HealthComponent attached to this Node.
 		/// @return The HealthComponent, or nullptr if none is attached.
-		[[nodiscard]] std::shared_ptr<HealthComponent> GetHealthComponent()
-		{
-			const auto components = GetComponents<HealthComponent>();
-			return components.empty() ? nullptr : components.front();
-		}
+		[[nodiscard]] std::shared_ptr<HealthComponent> GetHealthComponent();
+
 
 		/// @brief Gets the PlayerComponent attached to this Node.
 		/// @return The PlayerComponent, or nullptr if none is attached.
-		[[nodiscard]] std::shared_ptr<PlayerComponent> GetPlayerComponent()
-		{
-			const auto components = GetComponents<PlayerComponent>();
-			return components.empty() ? nullptr : components.front();
-		}
+		[[nodiscard]] std::shared_ptr<PlayerComponent> GetPlayerComponent();
 		
 		/// @brief Gets the HazardComponent attached to this Node.
 		/// @return The HazardComponent, or nullptr if none is attached.
-		[[nodiscard]] std::shared_ptr<HazardComponent> GetHazardComponent()
-		{
-			const auto components = GetComponents<HazardComponent>();
-			return components.empty() ? nullptr : components.front();
-		}
+		[[nodiscard]] std::shared_ptr<HazardComponent> GetHazardComponent();
 
 		[[nodiscard]] bool IsPrefab() const
 		{
@@ -454,7 +472,7 @@ namespace Droplet::Scene
 		///
 		/// The draw layer mask determines which draw layers the Node and its
 		/// Components will be rendered in.
-		Graphics::DrawLayer m_drawLayer = Graphics::DrawLayer::Layer1;
+		Common::DrawLayer m_drawLayer = Common::DrawLayer::Layer1;
 
 		/// @brief Collision layer mask for the Node.
 		///
@@ -466,14 +484,10 @@ namespace Droplet::Scene
 		bool m_started = false;
 
 		// Transform
-
 		Transform m_transform;
 
-		//player data
-		PlayerBehaviour m_playerBehaviour;
-
 		// Hierarchy
-
+		
 		std::weak_ptr<Node> m_parent;
 		std::vector<std::shared_ptr<Node>> m_children;
 

@@ -21,6 +21,7 @@
                         "tesName": "",
                         "textureDisplayName": "Drone",
                         "textureGUID": 1365390299680718017,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -30,7 +31,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 684,
+            "id": 41,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -71,6 +72,7 @@
                         "tesName": "",
                         "textureDisplayName": "FreezeColor",
                         "textureGUID": 4599309985099221335,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -89,7 +91,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 685,
+            "id": 42,
             "name": "currenthealth",
             "transform": {
                 "position": [
@@ -130,6 +132,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -139,7 +142,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 686,
+            "id": 43,
             "name": "Healthbar",
             "transform": {
                 "position": [
@@ -180,6 +183,7 @@
                         "tesName": "",
                         "textureDisplayName": "FreezeEffect_ver3_1",
                         "textureGUID": 13378112930153838476,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -212,7 +216,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 687,
+            "id": 44,
             "name": "Freeze UI Level 1",
             "transform": {
                 "position": [
@@ -253,6 +257,7 @@
                         "tesName": "",
                         "textureDisplayName": "FreezeEffect_ver3_2",
                         "textureGUID": 16967291178797757359,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -285,7 +290,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 688,
+            "id": 45,
             "name": "Freeze UI Level 2",
             "transform": {
                 "position": [
@@ -326,6 +331,7 @@
                         "tesName": "",
                         "textureDisplayName": "FreezeEffect_ver3_3",
                         "textureGUID": 7860564897902025064,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -358,7 +364,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 689,
+            "id": 46,
             "name": "Freeze UI Level 3",
             "transform": {
                 "position": [
@@ -399,6 +405,7 @@
                         "tesName": "",
                         "textureDisplayName": "FreezeEffect_ver3_4",
                         "textureGUID": 7653706612453229096,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -431,7 +438,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 690,
+            "id": 47,
             "name": "Freeze UI Level 4",
             "transform": {
                 "position": [
@@ -472,6 +479,7 @@
                         "tesName": "",
                         "textureDisplayName": "FreezeEffect_ver3_5",
                         "textureGUID": 4120819183314893811,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -504,7 +512,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 691,
+            "id": 48,
             "name": "Freeze UI Level 5",
             "transform": {
                 "position": [
@@ -524,6 +532,96 @@
                     5.578000068664551
                 ]
             }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.9545454382896423,
+                            0.9011316299438477,
+                            0.7195248007774353
+                        ],
+                        "innerAngle": 30.0,
+                        "intensity": 0.800000011920929,
+                        "outerAngle": 50.0,
+                        "range": 30.100000381469727,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 49,
+            "name": "Headlight",
+            "transform": {
+                "position": [
+                    -0.6009548306465149,
+                    0.284354567527771,
+                    1.095564842224121
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.9529411792755127,
+                            0.9019607901573181,
+                            0.7176470756530762
+                        ],
+                        "innerAngle": 30.0,
+                        "intensity": 0.800000011920929,
+                        "outerAngle": 50.0,
+                        "range": 30.0,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 50,
+            "name": "Headlight",
+            "transform": {
+                "position": [
+                    0.6339596509933472,
+                    0.2840930223464966,
+                    1.0889320373535156
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
         }
     ],
     "collisionLayerMask": 33,
@@ -534,6 +632,8 @@
                 "autoRender": true,
                 "camera": {
                     "fov": 75.0,
+                    "orthographic": false,
+                    "orthographicHeight": 10.0,
                     "planes": [
                         0.10000000149011612,
                         500.0
@@ -547,11 +647,13 @@
                 ],
                 "debugDraw": false,
                 "drawLayerMask": 65471,
+                "postEffects": [],
                 "priority": 0,
                 "resolution": [
                     1920,
                     1080
-                ]
+                ],
+                "targetId": 875232968622374453
             },
             "id": 9,
             "type": "CameraComponent"
@@ -682,8 +784,8 @@
         {
             "active": true,
             "data": {
-                "data": "",
-                "filepath": "FreezeControl.lua"
+                "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
+                "filepath": "TempControl.lua"
             },
             "id": 18,
             "type": "ScriptComponent"
@@ -732,13 +834,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 683,
+    "id": 40,
     "name": "Drone",
     "transform": {
         "position": [
-            43.0,
-            12.0,
-            -20.0
+            -3.3058485984802246,
+            -0.09330970048904419,
+            13.865967750549316
         ],
         "rotation": [
             1.0,
