@@ -18,9 +18,14 @@ ImGuiFrame::ImGuiFrame(SDL_Window* window)
 {
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
+
     ImGuiIO& io = ImGui::GetIO();
-    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable | ImGuiConfigFlags_NavEnableKeyboard;
+    io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    io.ConfigFlags &= ~ImGuiConfigFlags_NavEnableKeyboard;
+    io.ConfigFlags &= ~ImGuiConfigFlags_NavEnableGamepad;
+
     ImGui::StyleColorsDark();
+
     if (!ImGui_ImplSDL3_InitForVulkan(window))
         throw std::runtime_error("ImGuiFrame: ImGui_ImplSDL3_InitForVulkan failed");
 }
