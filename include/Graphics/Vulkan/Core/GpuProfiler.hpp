@@ -36,8 +36,8 @@ namespace Droplet::Graphics::Vulkan
     {
     public:
         /// @brief Creates one Tracy context per dedicated queue.
-        /// @param device the device whose queues are profiled; must outlive the profiler
-        explicit GpuProfiler(const Device& device);
+        /// @param p_device the device whose queues are profiled; must outlive the profiler
+        explicit GpuProfiler(const Device& p_device);
         ~GpuProfiler() noexcept;
 
         // no move no copy: Tracy contexts are referenced by pointer
@@ -47,7 +47,7 @@ namespace Droplet::Graphics::Vulkan
         GpuProfiler& operator=(GpuProfiler&&) = delete;
 
         /// @brief Tracy context for queue kind, or null when Tracy is disabled.
-        [[nodiscard]] GpuContext ForQueue(QueueKind kind) const noexcept;
+        [[nodiscard]] GpuContext ForQueue(QueueKind p_kind) const noexcept;
 
         /// @brief Starts a frame: every context may be collected once again.
         void BeginFrame() const noexcept;
@@ -55,10 +55,10 @@ namespace Droplet::Graphics::Vulkan
         /**
          * @brief Reads back finished GPU timestamps into Tracy and records the reset of their queries, once per frame
          *        per context
-         * @param kind the queue `cmd` is recorded for
-         * @param cmd a command buffer in recording state, outside any render pass, before its first zone
+         * @param p_kind the queue `cmd` is recorded for
+         * @param p_cmd a command buffer in recording state, outside any render pass, before its first zone
          */
-        void Collect(QueueKind kind, vk::CommandBuffer cmd) const noexcept;
+        void Collect(QueueKind p_kind, vk::CommandBuffer p_cmd) const noexcept;
 
     private:
         /// A Tracy context this profiler created, with the pool its setup command buffer came from.
@@ -69,8 +69,8 @@ namespace Droplet::Graphics::Vulkan
         };
 
         std::array<GpuContext, QUEUE_INDEX_COUNT> m_contexts{};  ///< Context per queue kind; shared when not dedicated.
-        std::vector<OwnedContext> m_owned;                       ///< Contexts created by this profiler.
-        mutable std::vector<GpuContext> m_collected;             ///< Contexts collected this frame (BeginFrame clears).
+        std::vector<OwnedContext> m_owned{};                       ///< Contexts created by this profiler.
+        mutable std::vector<GpuContext> m_collected{};             ///< Contexts collected this frame (BeginFrame clears).
     };
 
     /**
@@ -83,17 +83,19 @@ namespace Droplet::Graphics::Vulkan
     {
     public:
         /**
-         * @param profiler the profiler owning the queue's context
-         * @param kind queue the command buffer is recorded for
-         * @param cmd recording command buffer
-         * @param name zone name shown in Tracy
-         * @param location call site, shown as source location in Tracy
+         * @param p_profiler the profiler owning the queue's context
+         * @param p_kind queue the command buffer is recorded for
+         * @param p_cmd recording command buffer
+         * @param p_name zone name shown in Tracy
+         * @param p_location call site, shown as source location in Tracy
          */
-        GpuZone(const GpuProfiler& profiler,
-                QueueKind kind,
-                vk::CommandBuffer cmd,
-                const char* name,
-                std::source_location location = std::source_location::current());
+        GpuZone(
+            const GpuProfiler& p_profiler,
+            QueueKind p_kind,
+            vk::CommandBuffer p_cmd,
+            const char* p_name,
+            const std::source_location &p_location = std::source_location::current());
+        
         ~GpuZone() noexcept = default;
 
         GpuZone(const GpuZone&) = delete;
@@ -103,7 +105,7 @@ namespace Droplet::Graphics::Vulkan
 
     private:
 #if defined TRACY_ENABLE
-        std::optional<tracy::VkCtxScope> m_scope; ///< Empty when the queue has no Tracy context.
+        std::optional<tracy::VkCtxScope> m_scope{}; ///< Empty when the queue has no Tracy context.
 #endif
     };
 }
