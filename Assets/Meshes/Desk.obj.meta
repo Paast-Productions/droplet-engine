@@ -1,15 +1,15 @@
 {
     "resources": [
         {
-            "displayName": "Cube.007",
-            "guid": 18195477296200930384,
+            "displayName": "Desk",
+            "guid": 2129345334786731083,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_normals": true,
                 "join_identical_vertices": true,
                 "triangulate": true
             },
-            "sourceName": "Cube.007",
+            "sourceName": "Desk",
             "type": 3
         }
     ]
