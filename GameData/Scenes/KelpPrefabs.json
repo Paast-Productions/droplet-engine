@@ -6,115 +6,11 @@
     "roots": [
         {
             "active": true,
-            "children": [
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 108,
-                    "name": "BottomMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 109,
-                    "name": "TopMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            2.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            1.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                }
-            ],
             "collisionLayerMask": 1,
-            "components": [],
             "drawLayer": 1,
-            "id": 107,
+            "id": 1,
             "name": "SmallKelp",
+            "prefab": "Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\GameData\\Prefabs\\SmallKelp.json",
             "transform": {
                 "position": [
                     0.0,
@@ -138,9 +34,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 103,
+            "id": 2,
             "name": "Kelp",
-            "prefab": "GameData\\Prefabs\\Kelp.json",
+            "prefab": "Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\GameData\\Prefabs\\Kelp.json",
             "transform": {
                 "position": [
                     5.0,
@@ -162,217 +58,11 @@
         },
         {
             "active": true,
-            "children": [
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 111,
-                    "name": "BottomMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 112,
-                    "name": "MiddleBottomMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            2.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            1.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 113,
-                    "name": "MiddleTopMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            4.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 114,
-                    "name": "TopMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            6.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                }
-            ],
             "collisionLayerMask": 1,
-            "components": [],
             "drawLayer": 1,
-            "id": 110,
+            "id": 3,
             "name": "LargeKelp",
+            "prefab": "Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\GameData\\Prefabs\\LargeKelp.json",
             "transform": {
                 "position": [
                     10.0,
@@ -394,268 +84,11 @@
         },
         {
             "active": true,
-            "children": [
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 116,
-                    "name": "BottomMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 117,
-                    "name": "MiddleBottomMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            2.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            1.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 118,
-                    "name": "MiddleMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            4.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 119,
-                    "name": "MiddleTopMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            6.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 121,
-                    "name": "TopMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            8.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                }
-            ],
             "collisionLayerMask": 1,
-            "components": [],
             "drawLayer": 1,
-            "id": 115,
+            "id": 4,
             "name": "TallKelp",
+            "prefab": "Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\GameData\\Prefabs\\TallKelp.json",
             "transform": {
                 "position": [
                     15.0,
@@ -677,319 +110,11 @@
         },
         {
             "active": true,
-            "children": [
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 123,
-                    "name": "BottomMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 124,
-                    "name": "SecondBottomMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            2.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            0.0,
-                            0.0,
-                            1.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 125,
-                    "name": "MiddleBottomMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            4.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 126,
-                    "name": "MiddleTopMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            6.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 127,
-                    "name": "SecondTopMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            8.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "kelp",
-                                "meshGUID": 10162919735263167665,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "kelp_base",
-                                "textureGUID": 14395557324987730134,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 128,
-                    "name": "TopMesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            10.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                }
-            ],
             "collisionLayerMask": 1,
-            "components": [],
             "drawLayer": 1,
-            "id": 122,
+            "id": 5,
             "name": "VeryTallKelp",
+            "prefab": "Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\GameData\\Prefabs\\VeryTallKelp.json",
             "transform": {
                 "position": [
                     20.0,
@@ -1006,6 +131,58 @@
                     1.5,
                     1.5,
                     1.5
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 6,
+            "name": "KelpBundle_1",
+            "prefab": "GameData\\Prefabs\\KelpBundle_1.json",
+            "transform": {
+                "position": [
+                    35.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    7.0,
+                    1.0,
+                    3.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 36,
+            "name": "KelpBundle_2",
+            "prefab": "GameData\\Prefabs\\KelpBundle_2.json",
+            "transform": {
+                "position": [
+                    55.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    7.0,
+                    1.0,
+                    3.0
                 ]
             }
         }
