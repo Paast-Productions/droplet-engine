@@ -19,10 +19,7 @@
 
 using namespace Droplet::Scene;
 using namespace Droplet;
-Droplet::Scene::UIComponent::UIComponent()
-{
-	BuildUIQuad();
-}
+
 
 bool UIComponent::IsPointInsideTriangle(glm::vec2 p_corner_a, glm::vec2 p_corner_b, glm::vec2 p_corner_c)
 {
@@ -130,6 +127,11 @@ bool UIComponent::IsPointInsideCircle(glm::vec2 p_position, float p_radius)
 	return result;
 }
 
+void Droplet::Scene::UIComponent::StartImpl()
+{
+	BuildUIQuad();
+}
+
 void UIComponent::UpdateImpl()
 {
 		//I am not using it
@@ -208,6 +210,18 @@ void Droplet::Scene::UIComponent::SetTextureGUID(GUID p_guid)
 	}
 	ResourceManager &resMan = ResourceManager::GetInstance();
 	m_texture = resMan.LoadResource<Texture2DResource>(p_guid);
+	
+	float height = m_texture.Get()->GetHeight();
+	float width = m_texture.Get()->GetWidth();
+
+	if (height <= width)
+	{
+		m_scale = glm::vec2(1.0f, height / width);
+	}
+	else
+	{
+		m_scale = glm::vec2(width / height, 1.0f);
+	}
 
 	if (MetaEntry entry; resMan.GetResourceMetaEntry(p_guid, entry))
 	{
@@ -262,8 +276,8 @@ void UIComponent::BuildUIQuad()
 		glm::vec2 uv;
 	};
 	
-	const float halfWidth = m_size.x/2;
-	const float halfHeight = m_size.y / 2;
+	const float halfWidth = m_size.x * m_scale.x / 2;
+	const float halfHeight = m_size.y * m_scale.y / 2;
 
 
 	const std::array<QuadVertex, 6> vertices{
@@ -287,6 +301,7 @@ void UIComponent::BuildUIQuad()
 		.indices = {}
 	});
 		
-		
-		
+	m_bounds.SetExtents(glm::vec3{ halfWidth,halfHeight, 0.01f });
+	
+	GetTransform().MakePhysicsDirty();
 }

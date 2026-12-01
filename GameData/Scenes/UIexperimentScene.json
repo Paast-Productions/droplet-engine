@@ -24,50 +24,22 @@
                         "pressed": false,
                         "scale": [
                             1.0,
-                            1.0
-                        ],
-                        "size": [
-                            1.0,
-                            1.0
-                        ],
-                        "textureDisplatyName": "redForeground",
-                        "textureGUID": 8350195270384357353,
-                        "transparency": false
-                    },
-                    "id": 1,
-                    "type": "UIComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "localoffset": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "pivot": [
-                            0.5,
-                            0.5
-                        ],
-                        "pressed": false,
-                        "scale": [
-                            1.0,
-                            1.0
+                            0.19148936867713928
                         ],
                         "size": [
                             1.0,
                             1.0
                         ],
                         "textureDisplatyName": "grayBackground",
-                        "textureGUID": 5809163133674178637,
+                        "textureGUID": 6029056280914400153,
                         "transparency": false
                     },
-                    "id": 2,
+                    "id": 1,
                     "type": "UIComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 23,
+            "id": 9,
             "name": "UI node",
             "transform": {
                 "position": [
@@ -130,7 +102,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 25,
+                    "id": 11,
                     "name": "Ortografisk Camera",
                     "transform": {
                         "position": [
@@ -179,7 +151,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 24,
+            "id": 10,
             "name": "Camera",
             "transform": {
                 "position": [
@@ -230,7 +202,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 26,
+            "id": 12,
             "name": "Mesh Node",
             "transform": {
                 "position": [

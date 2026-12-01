@@ -1,13 +1,15 @@
 #pragma once
 #include <SceneSystem/Component.hpp>
 #include <Resource/ResourceManager.hpp>
+#include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
+
 
 namespace Droplet::Scene
 {
 	class UIComponent : public Component
 	{
 	public:
-		UIComponent();
+		UIComponent() = default;
 		~UIComponent() = default;
 
 		[[nodiscard]] std::string_view GetTypeName() const override { return "UIComponent"; }
@@ -25,18 +27,22 @@ namespace Droplet::Scene
 
 		//set
 		//void UIComponent::SetCurser(glm::vec2 p_curser) { curser = p_curser; };
-
 		//TODO more relevent functions 
 
+		glm::vec2 GetSize() { return m_size; }
+		glm::vec3 GetLocalOffSet() { return m_localoffset; }
 
+		[[nodiscard]] bool HasBoundsOverride() const override { return true; }
+		[[nodiscard]] const NodeBounds *GetBounds() const override { return &m_bounds; }
+		
 
 	protected:
+		void StartImpl() override;
 		void UpdateImpl() override;
 		void QueueRenderImpl() override;
 		void RenderUIImpl() override;
 
 		[[nodiscard]] Droplet::Common::RenderData GetRenderDataImpl() override;
-
 
 		void SetTextureGUID(GUID p_guid);
 
@@ -52,14 +58,16 @@ namespace Droplet::Scene
 		
 		bool m_pressed = false;
 
+		DefaultNodeBounds m_bounds{ glm::vec3(0.0f), glm::vec3(1.0f) };
+
 		//Texture related
 		bool m_transparent = false;
 		glm::vec2 m_size{1.0f,1.0f};
 		glm::vec3 m_localoffset{0.0f};
 		glm::vec2 m_scale{1.0f,1.0f};
 		glm::vec2 m_pivot{ 0.5f,0.5f };
-
 		std::shared_ptr<const Common::DynamicMeshData> m_UIMesh{};
+
 		StaticResourceHandle<Texture2DResource> m_texture{};
 		std::string m_textureDisplayName;
 	};
