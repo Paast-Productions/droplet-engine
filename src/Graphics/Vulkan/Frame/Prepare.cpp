@@ -223,25 +223,7 @@ Render::PreparedFrame Vulkan::Prepare(
 
     Render::PreparedFrame frame;
     frame.time = world.time;
-    
-    // Hardcoded light
-    
     frame.lights = world.lights;
-    /*{
-        {
-            .positionAndRange = glm::vec4(-5, 5, 0, 20),
-            .colorAndIntensity = glm::vec4(1, 0, 0, 5)
-        },
-        {
-            .positionAndRange = glm::vec4(5, 5, 0, 20),
-            .colorAndIntensity = glm::vec4(0, 0, 1, 5)
-        },
-        {
-            .positionAndRange = glm::vec4(0, 5, 10, 20),
-            .colorAndIntensity = glm::vec4(0, 1, 0, 5)
-        }
-    };
-    */
     
     // 2. streamed dynamic meshes, packed once
     const auto packedStreamed = PackStreamedMeshes(world, plans, frame);
@@ -434,7 +416,8 @@ Render::PreparedFrame Vulkan::Prepare(
                     const Render::MeshHandle handle = gpu.FindDynamicMesh(mesh.id);
                     if (!handle.IsValid())
                         continue;
-                    Render::DrawItem item{
+                    Render::DrawItem item
+                    {
                         .model = source.transform, .pipeline = pipeline, .mesh = handle, .material = material
                     };
                     if (!mesh.depthTest)
