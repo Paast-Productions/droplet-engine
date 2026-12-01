@@ -13,6 +13,7 @@
 
 #include <ScriptSystem/ScriptSystem.hpp>
 #include <Common/Camera.hpp>
+#include <Common/DisplayedTargets.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <GameInput.hpp>
@@ -233,6 +234,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 
 			// ImGui
 			engine.BeginFrame(); // the renderer's and SDL's ImGui backends, then ImGui::NewFrame
+			// views report where they are shown while the windows draw, and the next frame's Update reads them
+			Droplet::Common::DisplayedTargets::Clear();
 			ImGui::DockSpaceOverViewport();
 			ImGuizmo::BeginFrame();
 

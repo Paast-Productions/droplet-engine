@@ -1,0 +1,218 @@
+{
+    "name": "UI",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
+    "roots": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "displayText": "Texteeeeeeeee\n.\n.\n\n\n\n\n\n.",
+                                        "emSize": 0.30000001192092896,
+                                        "fontGUID": 4747963063066069149,
+                                        "horizontalAlign": 1,
+                                        "textColor": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ],
+                                        "verticalAlign": 2
+                                    },
+                                    "id": 1,
+                                    "type": "UIText"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 3,
+                            "name": "Empty Node",
+                            "transform": {
+                                "position": [
+                                    1.8921992778778076,
+                                    0.9252111315727234,
+                                    -7.593874215672258e-06
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "disabledColor": [
+                                    0.30000001192092896,
+                                    0.30000001192092896,
+                                    0.30000001192092896,
+                                    1.0
+                                ],
+                                "interactable": true,
+                                "normalColor": [
+                                    0.9264705777168274,
+                                    0.9264705777168274,
+                                    0.9264705777168274,
+                                    1.0
+                                ],
+                                "pressedColor": [
+                                    0.699999988079071,
+                                    0.699999988079071,
+                                    0.699999988079071,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "UIButtonComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 2,
+                    "name": "New Node",
+                    "transform": {
+                        "position": [
+                            2.5899910926818848,
+                            -24.310497283935547,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            38.01329803466797,
+                            38.01329803466797,
+                            1.0
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "size": [
+                            100.0,
+                            100.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "CanvasComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1,
+            "name": "Canvas",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 45.0,
+                            "orthographic": true,
+                            "orthographicHeight": 100.0,
+                            "planes": [
+                                99.0,
+                                101.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.0,
+                            0.0,
+                            0.30000001192092896,
+                            1.0
+                        ],
+                        "debugDraw": false,
+                        "drawLayerMask": 65535,
+                        "postEffects": [],
+                        "priority": 0,
+                        "resolution": [
+                            1024,
+                            1024
+                        ],
+                        "targetId": 7297280273963777578
+                    },
+                    "id": 1,
+                    "type": "CameraComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "canvasNodeID": 1
+                    },
+                    "id": 2,
+                    "type": "CanvasMouseInputComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 4,
+            "name": "Camera Node",
+            "transform": {
+                "position": [
+                    8.763770892983302e-06,
+                    0.0,
+                    100.0
+                ],
+                "rotation": [
+                    -4.371138828673793e-08,
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0000003576278687,
+                    1.0,
+                    1.0000003576278687
+                ]
+            }
+        }
+    ],
+    "version": 1
+}
