@@ -625,6 +625,9 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
 	
 	p_luaState.new_usertype<Scene::PlayerBehaviour>(
 		"PlayerBehaviour",
+		
+		"GetPlayerNode", &Scene::PlayerBehaviour::GetPlayer,
+		
 		"GetMaxHealth", &Scene::PlayerBehaviour::GetMaxHealth,
 		
         "GetHeatResistance", &Scene::PlayerBehaviour::GetHeatResistance,
@@ -668,6 +671,7 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
     classDef.name = "PlayerBehaviour";
     classDef.functions =
     {
+    	{ "GetPlayerNode", "Node", {} },
         { "GetMaxHealth", "float", {} },
         { "GetHeatResistance", "float", {} },
         { "GetHeatLevel", "float", {} },
