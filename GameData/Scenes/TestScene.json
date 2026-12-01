@@ -12,15 +12,6 @@
                 {
                     "active": true,
                     "data": {
-                        "mode": 1,
-                        "textureGUID": 0
-                    },
-                    "id": 1,
-                    "type": "TestDynamicMeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
                         "pressed": false
                     },
                     "id": 3,
@@ -37,7 +28,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 3,
+            "id": 1,
             "name": "Empty Node",
             "transform": {
                 "position": [
@@ -69,6 +60,8 @@
                         "autoRender": true,
                         "camera": {
                             "fov": 45.0,
+                            "orthographic": false,
+                            "orthographicHeight": 10.0,
                             "planes": [
                                 0.10000000149011612,
                                 100.0
@@ -82,6 +75,7 @@
                         ],
                         "debugDraw": false,
                         "drawLayerMask": 65535,
+                        "postEffects": [],
                         "priority": 0,
                         "resolution": [
                             256,
@@ -94,7 +88,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 4,
+            "id": 2,
             "name": "Camera Node",
             "transform": {
                 "position": [
