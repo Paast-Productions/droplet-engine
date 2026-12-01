@@ -29,7 +29,8 @@ namespace Droplet::Graphics::Vulkan
             Timeline ///< a 64-bit counter the GPU raises; the CPU and GPU wait for values
         };
         
-        Semaphore() = delete;
+        // HACK: Default constructor should be deleted
+        Semaphore() = default;
         Semaphore(std::nullptr_t) {}
         
         /// @param p_device MUST outlive the semaphore

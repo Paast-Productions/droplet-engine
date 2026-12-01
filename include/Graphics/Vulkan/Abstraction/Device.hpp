@@ -123,7 +123,8 @@ namespace Droplet::Graphics::Vulkan
     class Device
     {
     public:
-        Device() = delete;
+        // HACK: Default constructor should be deleted
+        Device() = default;
         Device(std::nullptr_t) {}
         
         Device(const Instance& p_instance, const Surface& p_surface, const DeviceConfig& p_config);

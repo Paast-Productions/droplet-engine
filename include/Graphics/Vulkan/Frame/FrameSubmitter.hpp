@@ -144,8 +144,8 @@ namespace Droplet::Graphics::Vulkan
         const vk::raii::Device* m_device { nullptr };
         const GpuProfiler* m_gpuProfiler { nullptr };
         std::optional<GpuZone> m_submissionZone {}; ///< Open from Begin to End
-        std::array<QueueSlot, RenderGraph::QUEUE_COUNT> m_queues { nullptr };
-        std::array<Semaphore, RenderGraph::QUEUE_COUNT> m_timelines { {nullptr, nullptr, nullptr} }; ///< Type::Timeline
+        std::array<QueueSlot, RenderGraph::QUEUE_COUNT> m_queues {};
+        std::array<Semaphore, RenderGraph::QUEUE_COUNT> m_timelines {}; ///< Type::Timeline
         std::vector<FrameSlot> m_slots {};                              ///< one per frame in flight
 
 

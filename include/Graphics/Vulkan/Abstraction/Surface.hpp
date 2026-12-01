@@ -10,7 +10,8 @@ namespace Droplet::Graphics::Vulkan
     class Surface
     {
     public:
-        Surface() = delete;
+        // HACK: Default constructor should be deleted
+        Surface() = default;
         Surface(std::nullptr_t) {}
         
         /**

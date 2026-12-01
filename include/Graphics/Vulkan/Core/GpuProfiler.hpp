@@ -35,6 +35,10 @@ namespace Droplet::Graphics::Vulkan
     class GpuProfiler
     {
     public:
+        // HACK: Default constructor should be deleted
+        GpuProfiler() = default;
+        GpuProfiler(std::nullptr_t) {} 
+        
         /// @brief Creates one Tracy context per dedicated queue.
         /// @param p_device the device whose queues are profiled; must outlive the profiler
         explicit GpuProfiler(const Device& p_device);

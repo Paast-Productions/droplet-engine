@@ -34,6 +34,10 @@ namespace Droplet::Graphics::Vulkan
     class Context
     {
     public:
+        // HACK: Default constructor should be deleted
+        Context() = default;
+        Context(std::nullptr_t) {}
+        
         /**
          * @brief Creates the instance, surface, device and allocator, in that order.
          * @param p_surface window system providing a surface; must outlive the Context
@@ -117,7 +121,7 @@ namespace Droplet::Graphics::Vulkan
         Instance m_instance {nullptr};                        ///< Instance and debug messenger.
         Surface m_surface {nullptr};                          ///< Window surface.
         Device m_device {nullptr};                            ///< GPU, logical device and queues.
-        GpuProfiler m_gpuProfiler;                  ///< Tracy GPU contexts; destroyed before m_device.
+        GpuProfiler m_gpuProfiler{nullptr};                  ///< Tracy GPU contexts; destroyed before m_device.
         vma::raii::Allocator m_allocator{nullptr};  ///< Device memory allocator.
     };
 }

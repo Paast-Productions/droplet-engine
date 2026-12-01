@@ -33,7 +33,8 @@ namespace Droplet::Graphics::Vulkan
     class Instance
     {
     public:
-        Instance() = delete;
+        // HACK: Default constructor should be deleted
+        Instance() = default;
         Instance(std::nullptr_t) {}
         
         explicit Instance(const InstanceConfig& p_config);

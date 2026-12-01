@@ -17,7 +17,8 @@ namespace Droplet::Graphics::Vulkan
     class Shader
     {
     public:
-        Shader() = delete;
+        // HACK: Default constructor should be deleted
+        Shader() = default;
         Shader(std::nullptr_t) {}
         
         Shader(const vk::raii::Device& p_device, const ShaderCreateInfo& p_info);
