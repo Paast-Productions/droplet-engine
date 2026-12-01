@@ -61,6 +61,7 @@ local fovKick = 0.0
 
 -- Pulse sound
 local AudioPlayer = nil
+local pulseFailSound = nil
 
 -- Camera settings
 local mouseSensitivity = 0.0015   -- radians per pixel
@@ -205,17 +206,21 @@ end
 
 -- Fires the pulse. Called on the frame the key is released while charging.
 function ReleasePulse()
+    local pulseFail = not MovementModifiers.GetAllowPulse()
+    local pulseFailSpeedModifier = pulseFail and 0.05 or 1.0
+    local pulseFailRechargeModifier = pulseFail and 0.5 or 1.0
+
     local chargeT = SmoothStep(pulseChargeTime / maxPulseChargeTime)
 
     -- Kill most of the old momentum so the pulse goes where you aimed,
     -- then launch the boost as its own velocity.
-    local impulse = Lerp(minPulseImpulse, maxPulseImpulse, chargeT)
+    local impulse = Lerp(minPulseImpulse, maxPulseImpulse, chargeT) * pulseFailSpeedModifier
     velocity = GLM.V3MulF(velocity, pulseRedirect)
     boostVelocity = GLM.V3MulF(pulseDirection, impulse)
 
     -- Bigger charge = longer cooldown
     pulseCooldownTotal = Lerp(minPulseCooldown, maxPulseCooldown, chargeT)
-    currentPulseCooldown = pulseCooldownTotal
+    currentPulseCooldown = pulseCooldownTotal * pulseFailRechargeModifier
 
     -- FOV punch on release
     fovKick = Lerp(minFovKick, maxFovKick, chargeT)
@@ -223,9 +228,15 @@ function ReleasePulse()
     pulseCharging = false
     pulseChargeTime = 0.0
     hasLatchedDirection = false
-
-    if AudioPlayer ~= nil and not AudioPlayer:IsPlaying() then
-        AudioPlayer:Play()
+    
+    if pulseFail then
+        if AudioPlayer ~= nil and not AudioPlayer:IsPlaying() then
+            AudioPlayer:Play()
+        end
+    else
+        if pulseFailSound ~= nil and not pulseFailSound:IsPlaying() then
+            pulseFailSound:Play()
+        end
     end
 end
 

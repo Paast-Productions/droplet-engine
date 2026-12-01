@@ -4,6 +4,7 @@ local MovementModifiers = {}
 MovementModifiers.speedMultiplier = 1.0
 MovementModifiers.handlingMultiplier = 1.0
 MovementModifiers.gravityMultiplier = 1.0
+MovementModifiers.allowPulse = true
 
 function MovementModifiers.SetSlow(multiplier)
     MovementModifiers.speedMultiplier =
@@ -37,6 +38,14 @@ end
 
 function MovementModifiers.GetGravityPull()
     return MovementModifiers.gravityMultiplier
+end
+
+function MovementModifiers.SetAllowPulse(allow)
+    MovementModifiers.allowPulse = allow
+end
+
+function MovementModifiers.GetAllowPulse()
+    return MovementModifiers.allowPulse
 end
 
 return MovementModifiers
