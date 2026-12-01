@@ -10,13 +10,16 @@ namespace Droplet::Graphics::Vulkan
     class Surface
     {
     public:
+        Surface() = delete;
+        Surface(std::nullptr_t) {}
+        
         /**
          * @brief Creates the surface through `surfaceProvider` and takes ownership of it.
-         * @param surfaceProvider the window system; must outlive the surface
-         * @param instance        the instance to create it with; must outlive the surface
+         * @param p_surfaceProvider the window system; must outlive the surface
+         * @param p_instance        the instance to create it with; must outlive the surface
          * @throws std::runtime_error if the window system cannot create the surface
          */
-        Surface(const ISurfaceProvider& surfaceProvider, const Instance& instance);
+        Surface(const ISurfaceProvider& p_surfaceProvider, const Instance& p_instance);
         ~Surface() = default;
 
         Surface(const Surface&) = delete;
