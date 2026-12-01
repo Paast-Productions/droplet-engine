@@ -4,24 +4,25 @@
 
 using namespace Droplet::Graphics::Vulkan;
 
-Shader::Shader(const vk::raii::Device& device, const ShaderCreateInfo& info)
-    :
-    m_stage(info.stage),
-    m_entryPoint(info.entrypoint)
+Shader::Shader(const vk::raii::Device& p_device, const ShaderCreateInfo& p_info) :
+    m_stage(p_info.stage),
+    m_entryPoint(p_info.entrypoint)
 {
-    if (info.spirv.empty())
+    if (p_info.spirv.empty())
     {
-        throw std::invalid_argument("SPIRV was empty");
+        throw std::invalid_argument("SPIR-V was empty");
     }
+    
     if (m_entryPoint.empty())
     {
         throw std::invalid_argument("Entry point name cannot be empty");
     }
     
-    const vk::ShaderModuleCreateInfo createInfo {
-      .codeSize = info.spirv.size() * sizeof(std::uint32_t), // bytes, not words
-      .pCode = info.spirv.data()  
+    const vk::ShaderModuleCreateInfo createInfo 
+    {
+      .codeSize = p_info.spirv.size() * sizeof(std::uint32_t), // bytes, not words
+      .pCode = p_info.spirv.data()  
     };
     
-    m_module = vk::raii::ShaderModule(device, createInfo);
+    m_module = { vk::raii::ShaderModule {p_device, createInfo} };
 }

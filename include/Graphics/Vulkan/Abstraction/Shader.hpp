@@ -17,7 +17,10 @@ namespace Droplet::Graphics::Vulkan
     class Shader
     {
     public:
-        Shader(const vk::raii::Device& device, const ShaderCreateInfo& info);
+        Shader() = delete;
+        Shader(std::nullptr_t) {}
+        
+        Shader(const vk::raii::Device& p_device, const ShaderCreateInfo& p_info);
 
         Shader(const Shader&) = delete;
         Shader& operator=(const Shader&) = delete;
@@ -41,6 +44,6 @@ namespace Droplet::Graphics::Vulkan
     private:
         vk::raii::ShaderModule m_module{nullptr};
         vk::ShaderStageFlagBits m_stage{};
-        std::string m_entryPoint;
+        std::string m_entryPoint{};
     };
 }
