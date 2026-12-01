@@ -514,15 +514,24 @@ std::weak_ptr<Droplet::Physics> Scene::GetPhysics()
 
 std::shared_ptr<Node> Scene::LoadNodeFromFile(const std::string& p_filepath, std::optional<glm::vec3> p_overridePosition)
 {
-    SceneSerializer serializer;
     nlohmann::json json = Droplet::Core::JsonIO::ReadRecursive(std::filesystem::path(ROOT_PATH "/GameData/Prefabs"), p_filepath);
 
+    SceneSerializer serializer;
 	auto node = serializer.DeserializeLonsesomeNode(json, *this, p_overridePosition);
 
-	std::string relativePath = std::filesystem::relative(
-        std::filesystem::absolute(p_filepath), 
-        std::filesystem::path(ROOT_PATH)
-    ).string();
+	std::string relativePath = p_filepath;
+
+	// If path is not relative to the Prefabs directory, remove everything before the Prefabs directory
+	if (relativePath.find("Prefabs") != std::string::npos)
+	{
+		relativePath = relativePath.substr(relativePath.find("Prefabs") + 7);
+
+		if (relativePath[0] == '/' || relativePath[0] == '\\')
+		{
+		    // Remove the separator at the beginning of the path if it exists
+			relativePath = relativePath.substr(1);
+		}
+	}
 
 	node->SetPrefabPath(relativePath);
 
