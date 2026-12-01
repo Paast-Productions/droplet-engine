@@ -9,9 +9,7 @@ local spawnPosition = nil
 local spawnOffset = 0.0
 local followSpeed = 5.0
 
-local targetPoint = nil
 local emitterNode = nil
---local playerNode = nil
 
 function SuctionParticles.Initialize(node, child, range)
     
@@ -38,7 +36,7 @@ function SuctionParticles.Initialize(node, child, range)
         currentPosition.z + forward.z * spawnOffset
     )
 
-    targetPoint = Vec3.new(1 , -1, (spawnOffset-2))
+    local targetPoint = Vec3.new(1 , -1, (spawnOffset-2))
 
     particleEmitter:SetTargetPoint(targetPoint)
     particleEmitter:SetLifetimeRange(0.1, spawnOffset/10 - 0.4)
