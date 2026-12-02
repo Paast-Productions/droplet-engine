@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Heater",
+            "guid": 1706045104886721786,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Heater",
+            "type": 3
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Antenna",
+            "guid": 1505710023821816982,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Antenna.001",
+            "type": 3
+        }
+    ]
+}
