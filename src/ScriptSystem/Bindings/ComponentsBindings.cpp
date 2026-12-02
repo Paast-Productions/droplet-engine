@@ -11,7 +11,7 @@
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
-#include <SceneSystem/Components/UIComponent.hpp>
+#include <SceneSystem/Components/UIElementComponent.hpp>
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
@@ -876,12 +876,15 @@ void Bindings::RegisterAudioPlayerComponent(sol::state_view p_luaState)
 
 void Bindings::RegisterUIComponent(sol::state_view p_luaState)
 {
-    p_luaState.new_usertype<UIComponent>(
+    p_luaState.new_usertype<UIElementComponent>(
 		"UIComponent",
-        "IsPointInsideTriangle", &UIComponent::IsPointInsideTriangle,
-        "IsPointInsideRectangle", &UIComponent::IsPointInsideRectangle,
-        "IsPointInsideCircle", &UIComponent::IsPointInsideCircle
-
+        "IsPointInsideTriangle", &UIElementComponent::IsPointInsideTriangle,
+        "IsPointInsideRectangle", &UIElementComponent::IsPointInsideRectangle,
+        "IsPointInsideCircle", &UIElementComponent::IsPointInsideCircle,
+        "GetSize", &UIElementComponent::GetSize,
+        "SetSize", &UIElementComponent::SetSize,
+        "GetScale", &UIElementComponent::GetScale,
+        "SetScale", &UIElementComponent::SetScale
     );
 
     LuaClassDefinition classDef;
@@ -892,6 +895,10 @@ void Bindings::RegisterUIComponent(sol::state_view p_luaState)
         {"IsPointInsideTriangle", "bool", {{ "cornerA", "ImVec2"},{ "cornerB", "ImVec2"},{ "cornerC", "ImVec2"}} },
         {"IsPointInsideRectangle", "bool", {{ "position", "ImVec2"},{ "p_size", "ImVec2"}} },
         {"IsPointInsideCircle", "bool", {{ "position", "ImVec2"},{ "radius", "float"}} },
+        {"GetSize", "vec2", {}},
+        {"SetSize", "void", {{"size","ImVec2"}}},
+        {"GetScale", "vec2", {}},
+        {"SetScale", "void", {{"scale","ImVec2"}}},
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

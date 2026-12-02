@@ -1,5 +1,5 @@
 {
-    "name": "UIexperimentScene",
+    "name": "UIExperimentScene",
     "octreeExt": 100.0,
     "octreeMaxDepth": 6,
     "octreeMaxNodes": 32,
@@ -12,51 +12,106 @@
                 {
                     "active": true,
                     "data": {
-                        "localoffset": [
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 45.0,
+                            "orthographic": true,
+                            "orthographicHeight": 1.0,
+                            "planes": [
+                                0.10000000149011612,
+                                100.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.0,
                             0.0,
                             0.0,
                             0.0
                         ],
-                        "pivot": [
-                            0.5,
-                            0.5
+                        "debugDraw": false,
+                        "drawLayerMask": 65535,
+                        "postEffects": [],
+                        "priority": 0,
+                        "resolution": [
+                            1920,
+                            1080
                         ],
-                        "pressed": false,
-                        "scale": [
-                            1.0,
-                            0.19148936867713928
-                        ],
-                        "size": [
-                            1.0,
-                            1.0
-                        ],
-                        "textureDisplatyName": "grayBackground",
-                        "textureGUID": 6029056280914400153,
-                        "transparency": false
+                        "targetId": 8062735710794078506
                     },
                     "id": 1,
-                    "type": "UIComponent"
+                    "type": "CameraComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 229,
-            "name": "UI node",
+            "id": 37,
+            "name": "Camera Node",
             "transform": {
                 "position": [
-                    0.4256574809551239,
-                    -0.7635851502418518,
-                    1.8263264894485474
+                    -2.5571794509887695,
+                    -4.575708866119385,
+                    5.422600269317627
                 ],
                 "rotation": [
-                    -4.371138828673793e-08,
-                    0.0,
                     1.0,
+                    0.0,
+                    0.0,
                     0.0
                 ],
                 "scale": [
                     1.0,
                     1.0,
                     1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Cube",
+                        "meshGUID": 15104664662864096133,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "White",
+                        "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 38,
+            "name": "cameraMesh",
+            "transform": {
+                "position": [
+                    -2.5571794509887695,
+                    -4.575708866119385,
+                    5.422600269317627
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.08000004291534424,
+                    0.08000004291534424,
+                    0.08000004291534424
                 ]
             }
         },
@@ -71,55 +126,46 @@
                         {
                             "active": true,
                             "data": {
-                                "autoRender": true,
-                                "camera": {
-                                    "fov": 45.0,
-                                    "orthographic": true,
-                                    "orthographicHeight": 2.0,
-                                    "planes": [
-                                        0.10000000149011612,
-                                        100.0
-                                    ]
-                                },
-                                "clearColor": [
-                                    0.0,
-                                    0.0,
-                                    0.0,
-                                    0.0
+                                "pivot": [
+                                    0.5,
+                                    0.5
                                 ],
-                                "debugDraw": false,
-                                "drawLayerMask": 65535,
-                                "postEffects": [],
-                                "priority": 0,
-                                "resolution": [
-                                    512,
-                                    512
+                                "pressed": false,
+                                "scale": [
+                                    1.0,
+                                    0.19148936867713928
                                 ],
-                                "targetId": 6699730284172769235
+                                "size": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "textureDisplatyName": "redForeground",
+                                "textureGUID": 5682963597927597424,
+                                "transparency": false
                             },
                             "id": 1,
-                            "type": "CameraComponent"
+                            "type": "UIElementComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 231,
-                    "name": "Ortografisk Camera",
+                    "id": 40,
+                    "name": "UI node",
                     "transform": {
                         "position": [
-                            0.0,
-                            0.0,
-                            0.0
+                            -0.06787705421447754,
+                            0.06782269477844238,
+                            -1.7049205303192139
                         ],
                         "rotation": [
+                            -4.371138828673793e-08,
                             1.0,
-                            0.0,
                             0.0,
                             0.0
                         ],
                         "scale": [
-                            1.0,
-                            1.0,
-                            1.0
+                            0.5154638886451721,
+                            0.5154638886451721,
+                            0.5154638886451721
                         ]
                     }
                 }
@@ -151,13 +197,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 230,
-            "name": "Camera",
+            "id": 39,
+            "name": "UI prop canvas",
             "transform": {
                 "position": [
-                    0.0,
-                    0.0,
-                    0.0
+                    -2.4254980087280273,
+                    -5.061703681945801,
+                    9.9793062210083
                 ],
                 "rotation": [
                     1.0,
@@ -166,9 +212,9 @@
                     0.0
                 ],
                 "scale": [
-                    1.0,
-                    1.0,
-                    1.0
+                    1.940000057220459,
+                    1.940000057220459,
+                    1.940000057220459
                 ]
             }
         },
@@ -190,8 +236,8 @@
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
-                        "textureDisplayName": "Camera: Ortografisk Camera",
-                        "textureGUID": 6699730284172769235,
+                        "textureDisplayName": "Camera: Camera Node",
+                        "textureGUID": 8062735710794078506,
                         "textureIsRenderTarget": true,
                         "transparent": false,
                         "vs": 7809030845991192100,
@@ -202,24 +248,24 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 232,
-            "name": "Mesh Node",
+            "id": 41,
+            "name": "Output",
             "transform": {
                 "position": [
-                    -4.061253547668457,
-                    3.995229959487915,
-                    4.739656925201416
+                    -8.264219284057617,
+                    -3.112837314605713,
+                    9.555292129516602
                 ],
                 "rotation": [
-                    -3.074398691182978e-08,
-                    3.107325952100837e-08,
-                    -0.7071068286895752,
+                    -3.0908438475307776e-08,
+                    3.0908616110991716e-08,
+                    -0.7071067094802856,
                     0.7071068286895752
                 ],
                 "scale": [
-                    4.340044021606445,
-                    4.340023040771484,
-                    4.3400349617004395
+                    5.340001106262207,
+                    5.339968681335449,
+                    5.339968681335449
                 ]
             }
         }

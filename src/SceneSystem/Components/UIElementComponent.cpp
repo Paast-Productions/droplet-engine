@@ -1,4 +1,4 @@
-#include <UIComponent.hpp>
+#include <UIElementComponent.hpp>
 #include "GameInput.hpp"
 #include <Resource/StaticResourceHandle.hpp>
 #include <Resource/Types/Texture2DResource.hpp>
@@ -21,7 +21,7 @@ using namespace Droplet::Scene;
 using namespace Droplet;
 
 
-bool UIComponent::IsPointInsideTriangle(glm::vec2 p_corner_a, glm::vec2 p_corner_b, glm::vec2 p_corner_c)
+bool UIElementComponent::IsPointInsideTriangle(glm::vec2 p_corner_a, glm::vec2 p_corner_b, glm::vec2 p_corner_c)
 {
 	const glm::vec2 normCurser = GetCursorNormalize();
 
@@ -49,7 +49,7 @@ bool UIComponent::IsPointInsideTriangle(glm::vec2 p_corner_a, glm::vec2 p_corner
 	return result;
 }
 
-bool UIComponent::IsPointInsideRectangle(glm::vec2 p_position, glm::vec2 p_size)
+bool UIElementComponent::IsPointInsideRectangle(glm::vec2 p_position, glm::vec2 p_size)
 {
 	const glm::vec2 normCurser = GetCursorNormalize();
 
@@ -67,7 +67,7 @@ bool UIComponent::IsPointInsideRectangle(glm::vec2 p_position, glm::vec2 p_size)
 }
 
 	//This one good be wrong/
-glm::vec2 UIComponent::GetCursorNormalize()
+glm::vec2 UIElementComponent::GetCursorNormalize()
 {
 		//vi kan kolla om är i editorn eller inte
 	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
@@ -116,7 +116,7 @@ glm::vec2 UIComponent::GetCursorNormalize()
 }
 
 
-bool UIComponent::IsPointInsideCircle(glm::vec2 p_position, float p_radius)
+bool UIElementComponent::IsPointInsideCircle(glm::vec2 p_position, float p_radius)
 {
 	const glm::vec2 normCurser = GetCursorNormalize();
 
@@ -127,12 +127,7 @@ bool UIComponent::IsPointInsideCircle(glm::vec2 p_position, float p_radius)
 	return result;
 }
 
-void Droplet::Scene::UIComponent::SetSize(float p_width, float p_height)
-{
-	m_size = glm::vec2(p_width, p_height);
-}
-
-void Droplet::Scene::UIComponent::AdjustScaleToTextureSize(StaticResourceHandle<Texture2DResource> p_texture)
+void Droplet::Scene::UIElementComponent::AdjustScaleToTextureSize(StaticResourceHandle<Texture2DResource> p_texture)
 {
 	float width = p_texture.Get()->GetWidth();
 	float height = p_texture.Get()->GetHeight();
@@ -147,17 +142,20 @@ void Droplet::Scene::UIComponent::AdjustScaleToTextureSize(StaticResourceHandle<
 	}
 }
 
-void Droplet::Scene::UIComponent::StartImpl()
+void Droplet::Scene::UIElementComponent::StartImpl()
 {
 	BuildUIQuad();
 }
 
-void UIComponent::UpdateImpl()
+void UIElementComponent::UpdateImpl()
 {
-		//I am not using it
+	if (m_quadDirty)
+	{
+		BuildUIQuad();
+	}
 }
 
-void UIComponent::QueueRenderImpl()
+void UIElementComponent::QueueRenderImpl()
 {
 	if (GetOwner() && GetOwner()->GetScene())
 	{
@@ -165,7 +163,7 @@ void UIComponent::QueueRenderImpl()
 	}
 }
 
-void UIComponent::RenderUIImpl()
+void UIElementComponent::RenderUIImpl()
 {
 #ifdef _EDITOR
 	ImGui::TableNextColumn(); ImGui::Checkbox("Click", &m_pressed);
@@ -207,7 +205,7 @@ void UIComponent::RenderUIImpl()
 #endif
 }
 
-Droplet::Common::RenderData Droplet::Scene::UIComponent::GetRenderDataImpl()
+Droplet::Common::RenderData Droplet::Scene::UIElementComponent::GetRenderDataImpl()
 {
 	Common::RenderData renderData{};
 	renderData.dynamicMesh = m_UIMesh;
@@ -219,7 +217,7 @@ Droplet::Common::RenderData Droplet::Scene::UIComponent::GetRenderDataImpl()
 	return renderData;
 }
 
-void Droplet::Scene::UIComponent::SetTextureGUID(GUID p_guid)
+void Droplet::Scene::UIElementComponent::SetTextureGUID(GUID p_guid)
 {
 	m_texture = {};
 	m_textureDisplayName.clear();
@@ -244,7 +242,27 @@ void Droplet::Scene::UIComponent::SetTextureGUID(GUID p_guid)
 
 }
 
-nlohmann::json UIComponent::SerializeImpl()
+void Droplet::Scene::UIElementComponent::SetSize(glm::vec2 p_size)
+{
+	if (p_size == m_size)
+	{
+		return;
+	}
+	m_size = p_size;
+	m_quadDirty = true;
+}
+
+void Droplet::Scene::UIElementComponent::SetScale(glm::vec2 p_scale)
+{
+	if (p_scale == m_scale)
+	{
+		return;
+	}
+	m_scale = p_scale;
+	m_quadDirty = true;
+}
+
+nlohmann::json UIElementComponent::SerializeImpl()
 {
 	nlohmann::json json;
 
@@ -261,7 +279,7 @@ nlohmann::json UIComponent::SerializeImpl()
 	return json;
 }
 
-void UIComponent::DeserializeImpl(const nlohmann::json p_compJson)
+void UIElementComponent::DeserializeImpl(const nlohmann::json p_compJson)
 {
 	if (p_compJson.contains("pressed")) m_pressed = p_compJson["pressed"];
 
@@ -276,7 +294,7 @@ void UIComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	BuildUIQuad();
 }
 
-void UIComponent::BuildUIQuad()
+void UIElementComponent::BuildUIQuad()
 {
 	ZoneScoped;
 
@@ -315,4 +333,5 @@ void UIComponent::BuildUIQuad()
 	m_bounds.SetExtents(glm::vec3{ halfWidth,halfHeight, 0.01f });
 	
 	GetTransform().MakePhysicsDirty();
+	m_quadDirty = false;
 }

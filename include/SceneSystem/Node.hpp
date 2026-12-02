@@ -24,7 +24,7 @@
 #include <SceneSystem/Components/DamageComponent.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
-#include <SceneSystem/Components/UIComponent.hpp>
+#include <SceneSystem/Components/UIElementComponent.hpp>
 
 
 namespace Droplet
@@ -457,9 +457,9 @@ namespace Droplet::Scene
 
 		/// @brief Gets the UIComponent attached to this Node.
 		/// @return The UIComponent, or nullptr if none is attached.
-		[[nodiscard]] std::shared_ptr<UIComponent> GetUIComponent()
+		[[nodiscard]] std::shared_ptr<UIElementComponent> GetUIElementComponent()
 		{
-			const auto components = GetComponents<UIComponent>();
+			const auto components = GetComponents<UIElementComponent>();
 			return components.empty() ? nullptr : components.front();
 		}
 

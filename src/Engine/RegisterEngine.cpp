@@ -13,7 +13,7 @@
 #include <SceneSystem/Components/TestDynamicMeshComponent.hpp>
 #include <SceneSystem/Components/TextComponent.hpp>
 #include <SceneSystem/Components/LightComponent.hpp>
-#include <SceneSystem/Components/UIComponent.hpp>
+#include <SceneSystem/Components/UIElementComponent.hpp>
 
 
 #include <SceneSystem/BehaviourRegistry.hpp>
@@ -33,7 +33,9 @@ namespace Droplet
 		Droplet::Scene::ComponentRegistry::RegisterComponent("CameraComponent", []() { return std::make_unique<Droplet::Scene::CameraComponent>(); });
 		Droplet::Scene::ComponentRegistry::RegisterComponent("SkeletonComponent", []() { return std::make_unique<Droplet::Scene::SkeletonComponent>(); });
 		Droplet::Scene::ComponentRegistry::RegisterComponent("ParticleEmitterComponent", []() { return std::make_unique<Droplet::Scene::ParticleEmitterComponent>(); });
-		Droplet::Scene::ComponentRegistry::RegisterComponent("UIComponent", []() {return std::make_unique<Droplet::Scene::UIComponent>(); });
+		Droplet::Scene::ComponentRegistry::RegisterComponent("UIElementComponent", []() {return std::make_unique<Droplet::Scene::UIElementComponent>(); });
+		Droplet::Scene::ComponentRegistry::RegisterComponent("UIButtonComponent", []() {return std::make_unique<Droplet::Scene::UIElementComponent>(); });
+		Droplet::Scene::ComponentRegistry::RegisterComponent("UIPanelComponent", []() {return std::make_unique<Droplet::Scene::UIElementComponent>(); });
 		Droplet::Scene::ComponentRegistry::RegisterComponent("TestDynamicMeshComponent", []() { return std::make_unique<Droplet::Scene::TestDynamicMeshComponent>(); }); // test only: remove with the component
 		Droplet::Scene::ComponentRegistry::RegisterComponent("LightComponent", []() { return std::make_unique<Droplet::Scene::LightComponent>(); });
 		Droplet::Scene::ComponentRegistry::RegisterComponent("TextComponent", []() { return std::make_unique<Droplet::Scene::TextComponent>(); });

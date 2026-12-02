@@ -7,7 +7,7 @@
 #include <stdexcept>
 #include <glm/gtc/matrix_transform.hpp>
 
-#include "UIComponent.hpp"
+#include "UIElementComponent.hpp"
 
 
 using namespace Droplet::Scene;

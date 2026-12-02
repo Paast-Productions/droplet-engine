@@ -156,7 +156,7 @@ void HierarchyWindow::RenderToolbar()
         if (ImGui::Button(ICON_LC_APP_WINDOW " Add UI Node"))
         {
             newNode = scene->AddNode("UI node");
-            newNode.lock()->AttachComponent("UIComponent");
+            newNode.lock()->AttachComponent("UIElementComponent");
         }
 
 		if (!newNode.expired())

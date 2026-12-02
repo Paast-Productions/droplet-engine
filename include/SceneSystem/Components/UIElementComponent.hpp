@@ -6,30 +6,30 @@
 
 namespace Droplet::Scene
 {
-	class UIComponent : public Component
+	class UIElementComponent : public Component
 	{
 	public:
-		UIComponent() = default;
-		~UIComponent() = default;
+		UIElementComponent() = default;
+		~UIElementComponent() = default;
 
-		[[nodiscard]] std::string_view GetTypeName() const override { return "UIComponent"; }
+		[[nodiscard]] std::string_view GetTypeName() const override { return "UIElementComponent"; }
 		const std::string GetName() { return m_soundName; }
 
 		bool IsPointInsideTriangle(glm::vec2 p_corner_a, glm::vec2 p_corner_b, glm::vec2 p_corner_c);
 		bool IsPointInsideRectangle(glm::vec2 p_position, glm::vec2 p_size);
 		bool IsPointInsideCircle(glm::vec2 p_position, float p_radius);
 		
-		//Get
 		glm::vec2 GetCursorNormalize();
 
 		//glm::vec2 GetOrthoCursorPos();
 		void SetTextureGUID(GUID p_guid);
 
-		//set
-		//void UIComponent::SetCurser(glm::vec2 p_curser) { curser = p_curser; }; 
 
 		glm::vec2 GetSize() { return m_size; }
-		void SetSize(float p_width, float p_height);
+		void SetSize(glm::vec2 p_size);
+
+		glm::vec2 GetScale() { return m_scale; }
+		void SetScale(glm::vec2 p_scale);
 
 		[[nodiscard]] bool HasBoundsOverride() const override { return true; }
 		[[nodiscard]] const NodeBounds *GetBounds() const override { return &m_bounds; }
@@ -51,6 +51,8 @@ namespace Droplet::Scene
 	private:
 
 		void BuildUIQuad();
+
+		bool m_quadDirty = true;
 
 		std::string m_soundName = "None";
 		glm::vec2 m_cursor={0,0};
