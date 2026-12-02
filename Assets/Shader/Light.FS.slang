@@ -1,4 +1,21 @@
+<<<<<<< Updated upstream
 import "Modules/PushConstants.md.slang"; // Push Constants
+=======
+struct PushConstants
+{
+    float4x4 world;
+    float4 cameraDir;
+    float4 cameraPos;
+    float32_t time;
+    uint32_t sampler;
+    uint32_t lightCount;
+    uint32_t lightBuffer;   // NEW: table index of this frame's lights (set 1)
+};
+
+
+
+[[vk::push_constant]] PushConstants pc;
+>>>>>>> Stashed changes
 
 struct FSInput 
 {
