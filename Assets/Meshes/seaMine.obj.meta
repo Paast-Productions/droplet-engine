@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "seamine.001",
+            "guid": 8095405391756856163,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Icosphere.001",
+            "type": 3
+        }
+    ]
+}
