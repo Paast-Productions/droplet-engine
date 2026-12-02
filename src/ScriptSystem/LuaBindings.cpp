@@ -44,6 +44,7 @@
 #include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
+#include <SceneSystem/Components/ParticleEmitterComponent.hpp>
 
 #include <print>
 #include <filesystem>
@@ -258,7 +259,12 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::TextComponent>();
-        }	
+        },	
+		"GetParticleEmitterComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::ParticleEmitterComponent>();
+		}
 	);
 
 	LuaClassDefinition classDef;
