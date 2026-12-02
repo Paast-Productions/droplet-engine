@@ -3,12 +3,17 @@
 #include <Resource/ResourceManager.hpp>
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
 
-
 namespace Droplet::Scene
 {
 	class UIElementComponent : public Component
 	{
 	public:
+		struct Bounds
+		{
+			glm::vec2 min = { 0.0f, 0.0f };
+			glm::vec2 max = { 0.0f, 0.0f };
+		};
+
 		UIElementComponent() = default;
 		~UIElementComponent() = default;
 
@@ -24,7 +29,7 @@ namespace Droplet::Scene
 		//glm::vec2 GetOrthoCursorPos();
 		void SetTextureGUID(GUID p_guid);
 
-
+		Bounds GetScreenToMesh(glm::vec2 min, glm::vec2 max);
 		glm::vec2 GetSize() { return m_size; }
 		void SetSize(glm::vec2 p_size);
 
@@ -35,6 +40,9 @@ namespace Droplet::Scene
 		[[nodiscard]] const NodeBounds *GetBounds() const override { return &m_bounds; }
 		
 		void AdjustScaleToTextureSize(StaticResourceHandle<Texture2DResource> p_texture);
+
+		glm::vec2 FindCentralMesh(const glm::vec3 &p_worldPos, const glm::vec4 &p_view, const glm::vec4 &p_projection);
+
 	protected:
 		void StartImpl() override;
 		void UpdateImpl() override;
@@ -42,8 +50,6 @@ namespace Droplet::Scene
 		void RenderUIImpl() override;
 
 		[[nodiscard]] Droplet::Common::RenderData GetRenderDataImpl() override;
-
-	
 
 		nlohmann::json SerializeImpl() override;
 		void DeserializeImpl(const nlohmann::json p_compJson) override;
@@ -70,5 +76,7 @@ namespace Droplet::Scene
 
 		StaticResourceHandle<Texture2DResource> m_texture{};
 		std::string m_textureDisplayName;
+
+		Common::Camera m_camera;
 	};
 }

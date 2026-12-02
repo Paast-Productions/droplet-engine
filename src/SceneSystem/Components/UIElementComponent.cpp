@@ -6,6 +6,8 @@
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Scene.hpp>
 #include <SceneSystem/SceneResourceLoad.hpp>
+#include <Core/Transform.hpp>
+
 
 #include <vector>
 #include <span>
@@ -21,7 +23,8 @@ using namespace Droplet::Scene;
 using namespace Droplet;
 
 
-bool UIElementComponent::IsPointInsideTriangle(glm::vec2 p_corner_a, glm::vec2 p_corner_b, glm::vec2 p_corner_c)
+bool UIElementComponent::IsPointInsideTriangle(glm::vec2 p_corner_a,
+	glm::vec2 p_corner_b, glm::vec2 p_corner_c)
 {
 	const glm::vec2 normCurser = GetCursorNormalize();
 
@@ -49,21 +52,61 @@ bool UIElementComponent::IsPointInsideTriangle(glm::vec2 p_corner_a, glm::vec2 p
 	return result;
 }
 
-bool UIElementComponent::IsPointInsideRectangle(glm::vec2 p_position, glm::vec2 p_size)
+bool UIElementComponent::IsPointInsideRectangle(glm::vec2 min, glm::vec2 max)
 {
 	const glm::vec2 normCurser = GetCursorNormalize();
+	Bounds bounds = GetScreenToMesh(min, max);
 
-	bool result = (normCurser.x >= p_position.x &&
-			normCurser.x <= p_position.x + p_size.x) &&
-			(normCurser.y >= p_position.y &&
-				normCurser.y <= p_position.y + p_size.y);
+	bool result = (normCurser.x >= bounds.min.x &&
+			normCurser.x <= bounds.max.x) &&
+			(normCurser.y >= bounds.min.y &&
+				normCurser.y <= bounds.max.y);
 		
-		//std::cout << "cursor: (" << normCurser.x << ", " << normCurser.y << ")"
-		//    << " | rect pos: (" << p_position.x << ", " << p_position.y << ")"
-		//    << " | rect size: (" << p_size.x << ", " << p_size.y << ")"
-		//    << " | inside: " << std::boolalpha << result << '\n';
+
+	if (GameInput::Get().KeyPressed(Key::KeySpace))
+	{
+		std::cout << "cursor: (" << normCurser.x << ", " << normCurser.y << ")"
+		    << " | rect pos: (" << bounds.min.x << ", " << bounds.min.y << ")"
+		    << " | rect size: (" << bounds.max.x << ", " << bounds.max.y << ")"
+		    << " | inside: " << std::boolalpha << result << '\n';
+	}
 
 	return result;
+}
+
+UIElementComponent::Bounds UIElementComponent::GetScreenToMesh(glm::vec2 min, glm::vec2 max)
+{
+	const glm::vec3 worldPos = GetOwner()->GetTransform().GetPosition(Transform::Space::World);
+	const glm::mat4 view = m_camera.GetViewMatrix();
+	const glm::mat4 proj = m_camera.GetProjectionMatrix();
+	const glm::vec2 halfSize = GetOwner()->GetTransform().GetScale() * 0.5f;
+
+	const glm::vec2 corners[4] =
+	{
+		{ -halfSize.x, -halfSize.y },
+		{ halfSize.x, -halfSize.y },
+		{ halfSize.x,  halfSize.y },
+		{ -halfSize.x,  halfSize.y }
+	};
+
+	glm::vec2 scrrenMin = { std::numeric_limits<float>::max(), std::numeric_limits<float>::max() };
+	glm::vec2 screenMax = { std::numeric_limits<float>::lowest(), std::numeric_limits<float>::lowest() };
+
+	for(int x = 0; x < 4; ++x)
+	{
+		const glm::vec2 corner = corners[x];
+		const glm::vec4 clipSpacePos = proj * view * glm::vec4(worldPos + glm::vec3(corner, 0.0f), 1.0f);
+		if (clipSpacePos.w != 0.0f)
+		{
+			const glm::vec3 ndcSpacePos = glm::vec3(clipSpacePos) / clipSpacePos.w;
+			scrrenMin.x = std::min(scrrenMin.x, ndcSpacePos.x);
+			scrrenMin.y = std::min(scrrenMin.y, ndcSpacePos.y);
+			screenMax.x = std::max(screenMax.x, ndcSpacePos.x);
+			screenMax.y = std::max(screenMax.y, ndcSpacePos.y);
+		}
+	}
+
+	return Bounds{ scrrenMin, screenMax };
 }
 
 	//This one good be wrong/
@@ -72,32 +115,17 @@ glm::vec2 UIElementComponent::GetCursorNormalize()
 		//vi kan kolla om är i editorn eller inte
 	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
 	{
-			//TODO
-		   //få storlek och pos funnktionen heter renderimpl som finns i sceneviewwindow
-			//Engine::GetGameViewRect();
 		const glm::vec4 gameViewRect = GameInput::Get().GetGameViewRect();
 		const glm::vec2 mousePos = { GameInput::Get().GetCursorX(), GameInput::Get().GetCursorY() };
-		const float localX = mousePos.x - gameViewRect.x;
-		const float localY = mousePos.y - gameViewRect.y;
 
-			//std::cout << "--------------------------        " << localX << " " << localY << "             --------------------------\n";
-
-		const bool insideX = (localX >= 0.0f) && (localX <= gameViewRect.z);
-		const bool insideY = (localY >= 0.0f) && (localY <= gameViewRect.w);
-		const bool insideView = insideX && insideY;
-
-			//std::cout << "--------------------------        " << insideView << "             --------------------------\n";
-
-		const float normX = (gameViewRect.z > 0.0f) ? (localX / gameViewRect.z) : 0.0f;
-		const float normY = (gameViewRect.w > 0.0f) ? (localY / gameViewRect.w) : 0.0f;
+		const float normX = (gameViewRect.z > 0.0f) ? ((mousePos.x - gameViewRect.x) / gameViewRect.z) : 0.0f;
+		const float normY = (gameViewRect.w > 0.0f) ? ((mousePos.y - gameViewRect.y) / gameViewRect.w) : 0.0f;
 
 		if (GameInput::Get().KeyPressed(Key::KeySpace))
 		{
 			std::cout << "x: (" << gameViewRect.x << " < " << mousePos.x << " < " << gameViewRect.z << ")" << std::endl;
 			std::cout << "y: (" << gameViewRect.y << " < " << mousePos.y << " < " << gameViewRect.w << ")" << std::endl;
 			std::cout << std::endl;
-
-				//std::cout << (insideView ? "Inside" : "Outside") << "\t(" << localX << ", " << localY << ") (" <<  << std::endl;
 		}
 
 		return m_cursor = { normX, normY };
@@ -114,7 +142,6 @@ glm::vec2 UIElementComponent::GetCursorNormalize()
 			
 	}
 }
-
 
 bool UIElementComponent::IsPointInsideCircle(glm::vec2 p_position, float p_radius)
 {
@@ -140,6 +167,18 @@ void Droplet::Scene::UIElementComponent::AdjustScaleToTextureSize(StaticResource
 	{
 		m_scale = glm::vec2(1.0f, height / width);
 	}
+}
+
+glm::vec2 Droplet::Scene::UIElementComponent::FindCentralMesh(const glm::vec3 &p_worldPos,
+	const glm::vec4 &p_view, const glm::vec4 &p_projection)
+{
+	const glm::vec4 clipSpacePos = p_projection * p_view * glm::vec4(p_worldPos, 1.0f);
+	if (clipSpacePos.w < 1e-6f)
+	{
+		return glm::vec2(0.0f, 0.0f);
+	}
+	const glm::vec3 ndcSpacePos = glm::vec3(clipSpacePos) / clipSpacePos.w;
+	return glm::vec2(ndcSpacePos.x, ndcSpacePos.y);
 }
 
 void Droplet::Scene::UIElementComponent::StartImpl()
