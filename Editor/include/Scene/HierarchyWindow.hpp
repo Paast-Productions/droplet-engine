@@ -138,6 +138,7 @@ namespace Droplet
 
             /// @brief Whether the clipboard should be pasted after hierarchy traversal.
             bool m_pasteRequested = false;
+			std::weak_ptr<Droplet::Scene::Node> m_pasteParent;
 
             /// @brief Node that is being renamed in the rename popup.
             std::weak_ptr<Droplet::Scene::Node> m_renameTarget;

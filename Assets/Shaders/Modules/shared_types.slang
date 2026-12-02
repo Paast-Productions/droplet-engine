@@ -40,7 +40,8 @@ public enum Effect {
     Grayscale,
     Contrast,
     Invert,
-    Passthrough
+    Passthrough,
+    Noise
 }
 
 // parameters for the post-processing
