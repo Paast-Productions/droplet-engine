@@ -36,6 +36,7 @@ function OnUpdate(dt)
     
     local physComp = self:GetPhysicsComponent()
     if physComp == nil then
+        tracy.ZoneEnd()
         return
     end
     
@@ -74,13 +75,13 @@ function OnUpdate(dt)
 
     -- Handle walking sound
     if IsWalking == false then
-        if StoppedMovingTime > WalkSoundStopDelay then
+        if AudioPlayer ~= nil and StoppedMovingTime > WalkSoundStopDelay then
             if AudioPlayer:IsPlaying() then
                 AudioPlayer:Stop()
             end
         end
     elseif IsWalking == true then
-        if not AudioPlayer:IsPlaying() then
+        if AudioPlayer ~= nil and not AudioPlayer:IsPlaying() then
             AudioPlayer:Play()
         end
     end
