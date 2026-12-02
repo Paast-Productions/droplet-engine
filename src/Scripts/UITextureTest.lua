@@ -14,7 +14,7 @@ end
 
 -- Called when script starts
 function OnStart()
-    uiComponent = self:GetUIComponent()
+    uiComponent = self:GetUIElementComponent()
 
     if not uiComponent then
         print("not found ui component")
@@ -28,19 +28,19 @@ end
 -- Called every frame
 function OnUpdate(dt)
 
-    shrink = Vec2.new(-0.1*dt,0.01*dt)
-    scaleMod = Vec2.new(0.1,0.1)
+    sizeMod = Vec2.new(-0.1,0.0)
+    scaleMod = Vec2.new(-0.1,0.1)
     if dirtyflag then 
         rebuildQuad()
     end
 
-    if Input:KeyHeld(Key.E) then
-        scale = GLM.V2Add(scale,shrink)
+    if Input:KeyPressed(Key.E) then
+        scale = GLM.V2Add(scale,scaleMod)
         dirtyflag = true
     end
 
     if Input:KeyPressed(Key.Q) then
-        size = GLM.V2Add(size,scaleMod)
+        size = GLM.V2Add(size,sizeMod)
         dirtyflag = true
     end
     

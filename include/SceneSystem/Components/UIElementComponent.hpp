@@ -6,6 +6,22 @@
 
 namespace Droplet::Scene
 {
+	enum class PivotPoint : uint8_t
+	{
+		BottomLeft,
+		BottomCenter,
+		BottomRight,
+
+		CenterLeft,
+		Center,
+		CenterRight,
+
+		TopLeft,
+		TopCenter,
+		TopRight
+	};
+
+
 	class UIElementComponent : public Component
 	{
 	public:
@@ -30,6 +46,10 @@ namespace Droplet::Scene
 
 		glm::vec2 GetScale() { return m_scale; }
 		void SetScale(glm::vec2 p_scale);
+
+		PivotPoint GetPivotPoint() { return m_pivotPoint; }
+		glm::vec2 GetPivotCoordinates(PivotPoint p_point);
+		void SetPivotPoint(PivotPoint p_pivot);
 
 		[[nodiscard]] bool HasBoundsOverride() const override { return true; }
 		[[nodiscard]] const NodeBounds *GetBounds() const override { return &m_bounds; }
@@ -65,7 +85,7 @@ namespace Droplet::Scene
 		bool m_transparent = false;
 		glm::vec2 m_size{1.0f,1.0f};
 		glm::vec2 m_scale{1.0f,1.0f};
-		glm::vec2 m_pivot{ 0.5f,0.5f };
+		PivotPoint m_pivotPoint = PivotPoint::CenterLeft;
 		std::shared_ptr<const Common::DynamicMeshData> m_UIMesh{};
 
 		StaticResourceHandle<Texture2DResource> m_texture{};

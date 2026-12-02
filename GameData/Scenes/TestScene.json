@@ -24,7 +24,7 @@
                         "pressed": false
                     },
                     "id": 3,
-                    "type": "UIComponent"
+                    "type": "UIElementComponent"
                 },
                 {
                     "active": true,

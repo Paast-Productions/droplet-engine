@@ -202,6 +202,44 @@ void UIElementComponent::RenderUIImpl()
 	}
 	ImGui::PopID();
 
+	if (ImGui::TreeNode("Pivot Point"))
+	{
+		const float cellSize = 30.0f;
+
+		const char *pivotNames[3][3] =
+		{
+			{"BL","BC","BR"},
+			{"CL","C","CR"},
+			{"TL","TC","TR"}
+		};
+
+		PivotPoint currentPoint = GetPivotPoint();
+
+		for (int y = 0; y < 3; y++)
+		{
+			for (int x = 0; x < 3; x++)
+			{
+				if (x > 0)
+				{
+					ImGui::SameLine();
+				}
+				const int index = y * 3 + x;
+				const PivotPoint pivot = static_cast<PivotPoint>(index);
+
+				const bool isSelected = currentPoint == pivot;
+				ImGui::PushID(index);
+				if (ImGui::Selectable(pivotNames[y][x], isSelected, 0, ImVec2(cellSize, cellSize)))
+				{
+					SetPivotPoint(pivot);
+				}
+				ImGui::PopID();
+			}
+		}
+
+
+		ImGui::TreePop();
+	}
+
 #endif
 }
 
@@ -262,6 +300,37 @@ void Droplet::Scene::UIElementComponent::SetScale(glm::vec2 p_scale)
 	m_quadDirty = true;
 }
 
+glm::vec2 Droplet::Scene::UIElementComponent::GetPivotCoordinates(PivotPoint p_point)
+{
+	switch (p_point)
+	{
+	case PivotPoint::BottomLeft: return { 0.0f,0.0f };
+	case PivotPoint::BottomCenter: return { 0.5f,0.0f };
+	case PivotPoint::BottomRight: return { 1.0f,0.0f };
+
+	case PivotPoint::CenterLeft: return { 0.0f,0.5f };
+	case PivotPoint::Center: return { 0.5f,0.5f };
+	case PivotPoint::CenterRight: return { 1.0f,0.5f };
+
+
+	case PivotPoint::TopLeft: return { 0.0f,1.0f };
+	case PivotPoint::TopCenter: return { 0.5f,1.0f };
+	case PivotPoint::TopRight: return { 1.0f,1.0f };
+
+	}
+	return { 0.5f,0.5f };
+}
+
+void Droplet::Scene::UIElementComponent::SetPivotPoint(PivotPoint p_pivot)
+{
+	if (p_pivot == m_pivotPoint)
+	{
+		return;
+	}
+	m_pivotPoint = p_pivot;
+	m_quadDirty = true;
+}
+
 nlohmann::json UIElementComponent::SerializeImpl()
 {
 	nlohmann::json json;
@@ -270,7 +339,7 @@ nlohmann::json UIElementComponent::SerializeImpl()
 
 	json["size"] = { m_size.x, m_size.y };
 	json["scale"] = { m_scale.x, m_scale.y };
-	json["pivot"] = { m_pivot.x,m_pivot.y };
+	json["pivotpoint"] = static_cast<int>(m_pivotPoint);
 
 	json["transparency"] = m_transparent;
 	json["textureGUID"] = m_texture.GetGUID();
@@ -285,7 +354,7 @@ void UIElementComponent::DeserializeImpl(const nlohmann::json p_compJson)
 
 	if (p_compJson.contains("size")) m_size = glm::vec2(p_compJson["size"][0], p_compJson["size"][1]);
 	if (p_compJson.contains("scale")) m_scale = glm::vec2(p_compJson["scale"][0], p_compJson["scale"][1]);
-	if (p_compJson.contains("pivot")) m_pivot = glm::vec2(p_compJson["pivot"][0], p_compJson["pivot"][1]);
+	if (p_compJson.contains("pivotpoint")) SetPivotPoint(static_cast<PivotPoint>(p_compJson["pivotpoint"]));
 
 	if (p_compJson.contains("transparency")) m_transparent = p_compJson["transparency"];
 	if (p_compJson.contains("textureGUID")) SetTextureGUID(p_compJson["textureGUID"].get<GUID>());
@@ -305,15 +374,25 @@ void UIElementComponent::BuildUIQuad()
 		glm::vec2 uv;
 	};
 	
-	const float halfWidth = m_size.x * m_scale.x / 2;
-	const float halfHeight = m_size.y * m_scale.y / 2;
+
+
+	const float width = m_size.x * m_scale.x;
+	const float height = m_size.y * m_scale.y;
+
+	glm::vec2 pivotCoord = GetPivotCoordinates(m_pivotPoint);
+
+	const float left = -pivotCoord.x * width;
+	const float right = (1.0f - pivotCoord.x) * width;
+
+	const float bottom = -pivotCoord.y * height;
+	const float top = (1.0f - pivotCoord.y) * height;
 
 
 	const std::array<QuadVertex, 6> vertices{
 		{
-			{{-halfWidth, -halfHeight, 0.0f}, {0, 0, 1}, {0, 0}}, {{halfWidth, -halfHeight, 0.0f}, {0, 0, 1}, {1, 0}},
-			{{halfWidth, halfHeight, 0.0f}, {0, 0, 1}, {1, 1}}, {{-halfWidth, -halfHeight, 0.0f}, {0, 0, 1}, {0, 0}},
-			{{halfWidth, halfHeight, 0.0f}, {0, 0, 1}, {1, 1}}, {{-halfWidth, halfHeight, 0.0f}, {0, 0, 1}, {0, 1}}
+			{{left, bottom, 0.0f}, {0, 0, 1}, {0, 0}}, {{right, bottom, 0.0f}, {0, 0, 1}, {1, 0}},
+			{{right, top, 0.0f}, {0, 0, 1}, {1, 1}}, {{left, bottom, 0.0f}, {0, 0, 1}, {0, 0}},
+			{{right, top, 0.0f}, {0, 0, 1}, {1, 1}}, {{left, top, 0.0f}, {0, 0, 1}, {0, 1}}
 		}
 	};
 
@@ -329,9 +408,12 @@ void UIElementComponent::BuildUIQuad()
 		.vertexData ={bytes.begin(), bytes.end()},
 		.indices = {}
 	});
-		
-	m_bounds.SetExtents(glm::vec3{ halfWidth,halfHeight, 0.01f });
 	
+	const float halfWidth = m_size.x * m_scale.x / 2;
+	const float halfHeight = m_size.y * m_scale.y / 2;
+	m_bounds.SetExtents(glm::vec3{ halfWidth,halfHeight, 0.01f });
+	glm::vec3 center = { (right + left) * 0.5f, (top + bottom) * 0.5f, 0.0f };
+	m_bounds.SetCenter(center);
 	GetTransform().MakePhysicsDirty();
 	m_quadDirty = false;
 }

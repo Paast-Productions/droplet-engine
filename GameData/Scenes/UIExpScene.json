@@ -43,7 +43,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2,
+            "id": 73,
             "name": "Camera Node",
             "transform": {
                 "position": [
@@ -89,12 +89,12 @@
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
                     },
-                    "id": 1,
+                    "id": 150,
                     "type": "MeshComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 3,
+            "id": 74,
             "name": "cameraMesh",
             "transform": {
                 "position": [
@@ -120,52 +120,132 @@
             "children": [
                 {
                     "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
+                    "children": [
                         {
                             "active": true,
-                            "data": {
-                                "pivot": [
-                                    0.5,
-                                    0.5
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "pressed": false,
+                                        "scale": [
+                                            1.0,
+                                            0.19148936867713928
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "grayBackground",
+                                        "textureGUID": 6029056280914400153,
+                                        "transparency": false
+                                    },
+                                    "id": 1,
+                                    "type": "UIElementComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 564,
+                            "name": "Background",
+                            "transform": {
+                                "position": [
+                                    0.47706079483032227,
+                                    0.2895379066467285,
+                                    -1.6102294921875
                                 ],
-                                "pressed": false,
+                                "rotation": [
+                                    -4.371138473402425e-08,
+                                    0.0,
+                                    1.0,
+                                    0.0
+                                ],
                                 "scale": [
                                     1.0,
-                                    0.19148936867713928
-                                ],
-                                "size": [
                                     1.0,
                                     1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "pressed": false,
+                                        "scale": [
+                                            1.0,
+                                            0.19148936867713928
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "redForeground",
+                                        "textureGUID": 5682963597927597424,
+                                        "transparency": false
+                                    },
+                                    "id": 1,
+                                    "type": "UIElementComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": "UITextureTest.lua"
+                                    },
+                                    "id": 2,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 800,
+                            "name": "UI node",
+                            "transform": {
+                                "position": [
+                                    0.47706079483032227,
+                                    0.2895379066467285,
+                                    -1.7049202919006348
                                 ],
-                                "textureDisplatyName": "redForeground",
-                                "textureGUID": 5682963597927597424,
-                                "transparency": false
-                            },
-                            "id": 1,
-                            "type": "UIElementComponent"
+                                "rotation": [
+                                    -4.3711374075883214e-08,
+                                    0.0,
+                                    1.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.000000238418579,
+                                    1.0,
+                                    0.9999990463256836
+                                ]
+                            }
                         }
                     ],
+                    "collisionLayerMask": 1,
+                    "components": [],
                     "drawLayer": 1,
-                    "id": 5,
-                    "name": "UI node",
+                    "id": 79,
+                    "name": "HPbar",
                     "transform": {
                         "position": [
-                            -0.06787705421447754,
-                            0.06782269477844238,
-                            -1.7049205303192139
+                            0.0,
+                            0.0,
+                            0.0
                         ],
                         "rotation": [
-                            -4.371138828673793e-08,
                             1.0,
+                            0.0,
                             0.0,
                             0.0
                         ],
                         "scale": [
-                            0.5154638886451721,
-                            0.5154638886451721,
-                            0.5154638886451721
+                            1.0,
+                            1.0,
+                            1.0
                         ]
                     }
                 }
@@ -197,11 +277,11 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 4,
+            "id": 75,
             "name": "UI prop canvas",
             "transform": {
                 "position": [
-                    -2.4254980087280273,
+                    -2.481613874435425,
                     -5.061703681945801,
                     9.9793062210083
                 ],
@@ -212,9 +292,9 @@
                     0.0
                 ],
                 "scale": [
-                    1.940000057220459,
-                    1.940000057220459,
-                    1.940000057220459
+                    1.6449999809265137,
+                    1.6449999809265137,
+                    1.6449999809265137
                 ]
             }
         },
@@ -248,7 +328,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6,
+            "id": 78,
             "name": "Output",
             "transform": {
                 "position": [
@@ -266,6 +346,109 @@
                     5.340001106262207,
                     5.339968681335449,
                     5.339968681335449
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "pressed": false,
+                        "scale": [
+                            1.0,
+                            0.19148936867713928
+                        ],
+                        "size": [
+                            1.0,
+                            1.0
+                        ],
+                        "textureDisplatyName": "grayBackground",
+                        "textureGUID": 6029056280914400153,
+                        "transparency": false
+                    },
+                    "id": 1,
+                    "type": "UIElementComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 77,
+            "name": "Background",
+            "transform": {
+                "position": [
+                    0.47706079483032227,
+                    0.2895379066467285,
+                    -1.6102294921875
+                ],
+                "rotation": [
+                    -4.371138473402425e-08,
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "pressed": false,
+                        "scale": [
+                            1.0,
+                            0.19148936867713928
+                        ],
+                        "size": [
+                            1.0,
+                            1.0
+                        ],
+                        "textureDisplatyName": "redForeground",
+                        "textureGUID": 5682963597927597424,
+                        "transparency": false
+                    },
+                    "id": 1,
+                    "type": "UIElementComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "UITextureTest.lua"
+                    },
+                    "id": 2,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 76,
+            "name": "UI node",
+            "transform": {
+                "position": [
+                    0.47706079483032227,
+                    0.2895379066467285,
+                    -1.7049202919006348
+                ],
+                "rotation": [
+                    -4.3711374075883214e-08,
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "scale": [
+                    1.000000238418579,
+                    1.0,
+                    0.9999990463256836
                 ]
             }
         }

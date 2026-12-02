@@ -187,7 +187,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetComponent<Scene::TextComponent>();
 		},
-		"GetUIComponent",
+		"GetUIElementComponent",
 		[](Scene::Node& node, const std::string& p_name)
 		{
 			return node.GetComponent<Scene::UIElementComponent>();
