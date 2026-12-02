@@ -32,9 +32,13 @@ local currentPulseCooldown = 0.0
 local pulseCooldownTotal = 1.0       -- for UI
 
 local pulseCharging = false
+local pulseChargeFailed = false
 local pulseChargeTime = 0.0
 local maxPulseChargeTime = 1.0
 local pulseChargeMovementMultiplier = 0.2
+local pulseChargeSoundPitchMin = 0.8
+local pulseChargeSoundPitchMax = 1.2
+local disableChargeSoundTimer = 0.0
 
 local minPulseImpulse = 20.0         -- tap
 local maxPulseImpulse = 80.0         -- full charge
@@ -60,7 +64,8 @@ local chargeFovOffset = 0.0
 local fovKick = 0.0
 
 -- Pulse sound
-local AudioPlayer = nil
+local pulseJetSound = nil
+local pulseChargeSound = nil
 local pulseFailSound = nil
 
 -- Camera settings
@@ -153,7 +158,22 @@ function GetInputDirection()
         direction = GLM.V3Sub(direction, WORLD_UP)
     end
 
+    if not MovementModifiers.GetHasControl() then
+        direction = Vec3.new(0.0, 0.0, 0.0)
+    end
+
     return direction
+end
+
+function GetMouseDelta()
+    local dx = Input:GetDeltaMouseX()
+    local dy = Input:GetDeltaMouseY()
+
+    if not MovementModifiers.GetHasControl() then
+        dx, dy = 0.0, 0.0
+    end
+
+    return dx, dy
 end
 
 function ApplyMouseLook(dt)
@@ -169,8 +189,7 @@ function ApplyMouseLook(dt)
     end
     sensMultiplier = sensMultiplier + (targetSens - sensMultiplier) * (1.0 - math.exp(-sensBlendSpeed * dt))
 
-    local dx = Input:GetDeltaMouseX()
-    local dy = Input:GetDeltaMouseY()
+    local dx, dy = GetMouseDelta()
 
     -- Frame-rate independent one-pole filter. Total rotation is preserved,
     -- it's just spread over a few frames.
@@ -206,9 +225,13 @@ end
 
 -- Fires the pulse. Called on the frame the key is released while charging.
 function ReleasePulse()
-    local pulseFail = not MovementModifiers.GetAllowPulse()
-    local pulseFailSpeedModifier = pulseFail and 0.05 or 1.0
-    local pulseFailRechargeModifier = pulseFail and 0.5 or 1.0
+    if not MovementModifiers.GetAllowPulse() then
+        return
+    end
+
+    pulseChargeFailed = MovementModifiers.GetPulseClogged()
+    local pulseFailSpeedModifier = pulseChargeFailed and 0.1 or 1.0
+    local pulseFailRechargeModifier = pulseChargeFailed and 0.5 or 1.0
 
     local chargeT = SmoothStep(pulseChargeTime / maxPulseChargeTime)
 
@@ -219,8 +242,8 @@ function ReleasePulse()
     boostVelocity = GLM.V3MulF(pulseDirection, impulse)
 
     -- Bigger charge = longer cooldown
-    pulseCooldownTotal = Lerp(minPulseCooldown, maxPulseCooldown, chargeT)
-    currentPulseCooldown = pulseCooldownTotal * pulseFailRechargeModifier
+    pulseCooldownTotal = Lerp(minPulseCooldown, maxPulseCooldown, chargeT) * pulseFailRechargeModifier
+    currentPulseCooldown = pulseCooldownTotal
 
     -- FOV punch on release
     fovKick = Lerp(minFovKick, maxFovKick, chargeT)
@@ -229,27 +252,33 @@ function ReleasePulse()
     pulseChargeTime = 0.0
     hasLatchedDirection = false
     
-    if pulseFail then
-        if AudioPlayer ~= nil and not AudioPlayer:IsPlaying() then
-            AudioPlayer:Play()
-        end
-    else
+    if pulseChargeFailed then
         if pulseFailSound ~= nil and not pulseFailSound:IsPlaying() then
             pulseFailSound:Play()
+        end
+    else
+        if pulseJetSound ~= nil and not pulseJetSound:IsPlaying() then
+            pulseJetSound:Play()
         end
     end
 end
 
 function UpdatePulseJet(dt)
-    local pulseHeld = Input:KeyHeld(pulseKey)
+    if not MovementModifiers.GetAllowPulse() then
+        return
+    end
+
+    local pulseHeld = Input:KeyHeld(pulseKey) and MovementModifiers.GetHasControl()
 
     -- Cooldown
     if currentPulseCooldown > 0.0 then
         currentPulseCooldown = math.max(0.0, currentPulseCooldown - dt)
     end
 
+    local pulseFailDecayModifier = pulseChargeFailed and 1.5 or 1.0
+
     -- Decay the boost on its own curve (frame-rate independent)
-    boostVelocity = GLM.V3MulF(boostVelocity, math.exp(-boostDrag * dt))
+    boostVelocity = GLM.V3MulF(boostVelocity, math.exp(-(boostDrag * pulseFailDecayModifier) * dt))
     if GLM.V3Length(boostVelocity) < 0.05 then
         boostVelocity = Vec3.new(0.0, 0.0, 0.0)
     end
@@ -260,10 +289,18 @@ function UpdatePulseJet(dt)
         pulseChargeTime = 0.0
         hasLatchedDirection = false
         pulseDirection = trans:GetForward(TransformSpace.World)
+
+        if pulseChargeSound ~= nil and not pulseChargeSound:IsPlaying() then
+            pulseChargeSound:Play()
+        end
     end
 
     if pulseCharging then
         pulseChargeTime = math.min(pulseChargeTime + dt, maxPulseChargeTime)
+
+        if pulseChargeSound ~= nil and pulseChargeSound:IsPlaying() then
+            pulseChargeSound:SetPitch(Lerp(pulseChargeSoundPitchMin, pulseChargeSoundPitchMax, pulseChargeTime / maxPulseChargeTime))
+        end
 
         -- Latch the most recent non-zero input direction so letting go of a key
         -- a few ms early doesn't change where the pulse goes. With no input at all,
@@ -277,7 +314,15 @@ function UpdatePulseJet(dt)
         end
 
         if not pulseHeld then
+            disableChargeSoundTimer = 0.1
             ReleasePulse()
+        end
+    end
+
+    if disableChargeSoundTimer > 0.0 then
+        disableChargeSoundTimer = math.max(0.0, disableChargeSoundTimer - dt)
+        if disableChargeSoundTimer == 0.0 and pulseChargeSound ~= nil and pulseChargeSound:IsPlaying() then
+            pulseChargeSound:Stop()
         end
     end
 end
@@ -381,6 +426,7 @@ function UpdateMovement(dt)
 
     tracy.ZoneEnd()
 end
+
 --
 -- Auto Functions
 --
@@ -404,9 +450,19 @@ function OnStart()
         print("No PhysicsComponent found in DroneControl.lua")
     end
 
-    AudioPlayer = self:GetAudioPlayer("pulse-jet")
-    if AudioPlayer == nil then
+    pulseChargeSound = self:GetAudioPlayer("DronePulseCharge")
+    if pulseChargeSound == nil then
+        print("Unable to find DronePulseCharge sound (DroneControl.lua)")
+    end
+
+    pulseJetSound = self:GetAudioPlayer("pulse-jet")
+    if pulseJetSound == nil then
         print("Unable to find pulse-jet sound (DroneControl.lua)")
+    end
+
+    pulseFailSound = self:GetAudioPlayer("DronePulseFail")
+    if pulseFailSound == nil then
+        print("Unable to find DronePulseFail sound (DroneControl.lua)")
     end
 
     tracy.ZoneEnd()
@@ -473,6 +529,7 @@ function RenderUI()
     local chargePercent = pulseChargeTime / maxPulseChargeTime
 
     ImGui.Text("Charging: " .. tostring(pulseCharging))
+    ImGui.Text("Charge Failed: " .. tostring(pulseChargeFailed))
     ImGui.Text("Charge: " .. string.format("%.0f%%", chargePercent * 100.0))
     ImGui.Text("Boost Speed: " .. string.format("%.2f", GLM.V3Length(boostVelocity)))
     ImGui.Text("Cooldown: " .. string.format("%.2f / %.2f s", currentPulseCooldown, pulseCooldownTotal))

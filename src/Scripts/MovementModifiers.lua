@@ -1,10 +1,20 @@
 
 local MovementModifiers = {}
 
+MovementModifiers.hasControl = true
+MovementModifiers.allowPulse = true
+MovementModifiers.pulseClogged = false
 MovementModifiers.speedMultiplier = 1.0
 MovementModifiers.handlingMultiplier = 1.0
 MovementModifiers.gravityMultiplier = 1.0
-MovementModifiers.allowPulse = true
+
+function MovementModifiers.SetHasControl(hasControl)
+    MovementModifiers.hasControl = hasControl
+end
+
+function MovementModifiers.GetHasControl()
+    return MovementModifiers.hasControl
+end
 
 function MovementModifiers.SetSlow(multiplier)
     MovementModifiers.speedMultiplier =
@@ -46,6 +56,14 @@ end
 
 function MovementModifiers.GetAllowPulse()
     return MovementModifiers.allowPulse
+end
+
+function MovementModifiers.SetPulseClogged(clogged)
+    MovementModifiers.pulseClogged = clogged
+end
+
+function MovementModifiers.GetPulseClogged()
+    return MovementModifiers.pulseClogged
 end
 
 return MovementModifiers

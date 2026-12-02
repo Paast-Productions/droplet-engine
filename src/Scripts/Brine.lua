@@ -5,7 +5,8 @@ local damageComp = nil
 
 -- Freeze configuration
 local brineConfig = {}
-brineConfig.minSpeedMultiplier = 0.8
+brineConfig.speedMultiplier = 0.8
+brineConfig.handlingMultiplier = 0.8
 
 local damagePerSecond = 5
 
@@ -32,92 +33,10 @@ function OnTrigger(dt, node)
         return
     end
 
-    local droneTemp = pb:GetDroneTemp()
-    local outsideTemp = -100 * damageComp:GetDamage()
+    MovementModifiers.SetSlow(brineConfig.speedMultiplier)
+    MovementModifiers.SetHandling(brineConfig.handlingMultiplier)
 
-    pb:SetOutsideTemp(outsideTemp)
-
-    local freezeResistance = pb:GetFreezeResistance()
-    local freezeThreshold = -freezeResistance
-
-    -- Calculate how far outside temperature is below resistance.
-    local outsideFreezeDifference = math.max(
-        0.0,
-        freezeThreshold - outsideTemp
-    )
-
-    -- Scale temperature decrease based on resistance difference.
-    local temperatureMultiplier = 1.0 +
-        outsideFreezeDifference * temperatureScaling
-
-    local currentTemperatureRate =
-        temperatureChangeRate * temperatureMultiplier
-
-    -- Gradually move drone temperature towards outside temperature.
-    local temperatureDifference = outsideTemp - droneTemp
-
-    local temperatureChange = math.min(
-        math.abs(temperatureDifference),
-        currentTemperatureRate * dt
-    )
-
-    if temperatureDifference < 0.0 then
-        droneTemp = droneTemp - temperatureChange
-    else
-        droneTemp = droneTemp + temperatureChange
-    end
-
-    pb:SetDroneTemp(droneTemp)
-
-    -- Calculate how far below freeze resistance the drone is.
-    local freezeDifference = math.max(
-        0.0,
-        freezeThreshold - droneTemp
-    )
-
-    if freezeDifference > 0.0 then
-
-        -- Normalize temperature difference.
-        local freezeSeverity = math.min(freezeDifference / 50.0, 1.0)
-
-        -- Increase freeze level, but never exceed maximum.
-        local currentFreeze = pb:GetFreezeLevel()
-
-        local freezeIncrease = freezeRate * freezeSeverity * dt
-
-        currentFreeze = math.min(
-            currentFreeze + freezeIncrease,
-            freezeConfig.maxFreeze
-        )
-
-        pb:SetFreezeLevel(currentFreeze)
-
-        local currentFreeze = math.min(
-            pb:GetFreezeLevel(),
-            freezeConfig.maxFreeze
-        )
-
-       -- Apply progressive movement slowdown and handling changes.
-        local freezePercent = math.min(
-            currentFreeze / freezeConfig.maxFreeze,
-            1.0
-        )
-
-        local speedMultiplier = 1.0 -
-            freezePercent * (1.0 - freezeConfig.minSpeedMultiplier)
-
-        -- Freeze makes the drone harder to accelerate and control.
-        local handlingMultiplier = 1.0 - freezePercent * 0.8
-
-        MovementModifiers.SetSlow(speedMultiplier)
-        MovementModifiers.SetHandling(handlingMultiplier)
-
-        -- Apply progressively increasing damage.
-        local damagePerSecond = 1.0 +
-            damageScaling * freezeSeverity * freezeSeverity
-
-        health:TakeDamage(damagePerSecond * dt)
-    end
+    health:TakeDamage(damagePerSecond * dt)
 
     -- Prevent immediate recovery after leaving the hazard.
     pb:SetFreezeTimer(recoveryDelay)

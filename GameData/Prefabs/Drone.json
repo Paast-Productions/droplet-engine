@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 41,
+            "id": 210,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -91,7 +91,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 42,
+            "id": 211,
             "name": "currenthealth",
             "transform": {
                 "position": [
@@ -142,7 +142,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 43,
+            "id": 212,
             "name": "Healthbar",
             "transform": {
                 "position": [
@@ -216,7 +216,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 44,
+            "id": 213,
             "name": "Freeze UI Level 1",
             "transform": {
                 "position": [
@@ -290,7 +290,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 45,
+            "id": 214,
             "name": "Freeze UI Level 2",
             "transform": {
                 "position": [
@@ -364,7 +364,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 46,
+            "id": 215,
             "name": "Freeze UI Level 3",
             "transform": {
                 "position": [
@@ -438,7 +438,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 47,
+            "id": 216,
             "name": "Freeze UI Level 4",
             "transform": {
                 "position": [
@@ -512,7 +512,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 48,
+            "id": 217,
             "name": "Freeze UI Level 5",
             "transform": {
                 "position": [
@@ -557,7 +557,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 49,
+            "id": 218,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -602,7 +602,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 50,
+            "id": 219,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -784,7 +784,7 @@
         {
             "active": true,
             "data": {
-                "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
+                "data": "{\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50}",
                 "filepath": "TempControl.lua"
             },
             "id": 18,
@@ -831,16 +831,44 @@
             },
             "id": 21,
             "type": "AudioPlayerComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "busName": "Master",
+                "looping": true,
+                "pitch": 0.75,
+                "soundGuid": 7945008565781159975,
+                "startTimeSeconds": 2.7755575615628914e-17,
+                "stereoPan": 0.0,
+                "volumeDb": -6.03000020980835
+            },
+            "id": 22,
+            "type": "AudioPlayerComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "busName": "Master",
+                "looping": false,
+                "pitch": 0.17499999701976776,
+                "soundGuid": 1286428123693757038,
+                "startTimeSeconds": 0.05,
+                "stereoPan": 0.0,
+                "volumeDb": 9.59000015258789
+            },
+            "id": 23,
+            "type": "AudioPlayerComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 40,
+    "id": 209,
     "name": "Drone",
     "transform": {
         "position": [
-            -3.3058485984802246,
-            -0.09330970048904419,
-            13.865967750549316
+            0.0,
+            17.699125289916992,
+            0.0
         ],
         "rotation": [
             1.0,
@@ -850,8 +878,8 @@
         ],
         "scale": [
             1.0,
-            1.0000039339065552,
-            1.0000039339065552
+            1.0,
+            1.0
         ]
     }
 }
