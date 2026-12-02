@@ -230,8 +230,9 @@ function ReleasePulse()
     end
 
     pulseChargeFailed = MovementModifiers.GetPulseClogged()
-    local pulseFailSpeedModifier = pulseChargeFailed and 0.1 or 1.0
-    local pulseFailRechargeModifier = pulseChargeFailed and 0.5 or 1.0
+    local pulseFailSpeedModifier = pulseChargeFailed and 0.05 or 1.0
+    local pulseFailRechargeModifier = pulseChargeFailed and 0.3 or 1.0
+    local pulseFailFovKickModifier = pulseChargeFailed and 0.25 or 1.0
 
     local chargeT = SmoothStep(pulseChargeTime / maxPulseChargeTime)
 
@@ -246,7 +247,7 @@ function ReleasePulse()
     currentPulseCooldown = pulseCooldownTotal
 
     -- FOV punch on release
-    fovKick = Lerp(minFovKick, maxFovKick, chargeT)
+    fovKick = Lerp(minFovKick, maxFovKick, chargeT) * pulseFailFovKickModifier
 
     pulseCharging = false
     pulseChargeTime = 0.0
@@ -339,7 +340,9 @@ function UpdateCamera(dt)
     end
     chargeFovOffset = chargeFovOffset + (targetOffset - chargeFovOffset) * (1.0 - math.exp(-chargeFovSmoothing * dt))
 
-    fovKick = fovKick * math.exp(-fovKickDecay * dt)
+    local pulseFailKickDecayModifier = pulseChargeFailed and 0.1 or 1.0
+
+    fovKick = fovKick * math.exp(-(fovKickDecay * pulseFailKickDecayModifier) * dt)
     if math.abs(fovKick) < 0.01 then
         fovKick = 0.0
     end
@@ -465,6 +468,8 @@ function OnStart()
         print("Unable to find DronePulseFail sound (DroneControl.lua)")
     end
 
+    MovementModifiers.SetPulseClogged(false)
+
     tracy.ZoneEnd()
 end
 
@@ -530,6 +535,7 @@ function RenderUI()
 
     ImGui.Text("Charging: " .. tostring(pulseCharging))
     ImGui.Text("Charge Failed: " .. tostring(pulseChargeFailed))
+    ImGui.Text("Pulse Jet Clogged: " .. tostring(MovementModifiers.GetPulseClogged()))
     ImGui.Text("Charge: " .. string.format("%.0f%%", chargePercent * 100.0))
     ImGui.Text("Boost Speed: " .. string.format("%.2f", GLM.V3Length(boostVelocity)))
     ImGui.Text("Cooldown: " .. string.format("%.2f / %.2f s", currentPulseCooldown, pulseCooldownTotal))

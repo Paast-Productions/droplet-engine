@@ -7,6 +7,7 @@ MovementModifiers.pulseClogged = false
 MovementModifiers.speedMultiplier = 1.0
 MovementModifiers.handlingMultiplier = 1.0
 MovementModifiers.gravityMultiplier = 1.0
+MovementModifiers.isBrined = false
 
 function MovementModifiers.SetHasControl(hasControl)
     MovementModifiers.hasControl = hasControl
@@ -64,6 +65,14 @@ end
 
 function MovementModifiers.GetPulseClogged()
     return MovementModifiers.pulseClogged
+end
+
+function MovementModifiers.SetBrined(brined)
+    MovementModifiers.isBrined = brined
+end
+
+function MovementModifiers.GetBrined()
+    return MovementModifiers.isBrined
 end
 
 return MovementModifiers

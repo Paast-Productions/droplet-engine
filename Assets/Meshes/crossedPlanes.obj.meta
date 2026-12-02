@@ -1,15 +1,15 @@
 {
     "resources": [
         {
-            "displayName": "Cube.007",
-            "guid": 18195477296200930384,
+            "displayName": "Plane.001",
+            "guid": 9096499973419299207,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_normals": true,
                 "join_identical_vertices": true,
                 "triangulate": true
             },
-            "sourceName": "Cube.007",
+            "sourceName": "Plane.001",
             "type": 3
         }
     ]

@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "BoatSpotlight",
+            "guid": 338232984364283369,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "BoatSpotlight",
+            "type": 1
+        }
+    ]
+}

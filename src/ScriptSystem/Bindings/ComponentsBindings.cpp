@@ -14,14 +14,13 @@
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
+#include <SceneSystem/Components/ParticleEmitterComponent.hpp>
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
 #include <Component.hpp>
-#include "ItemRegistry.hpp"
 #include <SceneSystem/Components/LadderComponent.hpp>
 #include <SceneSystem/Node.hpp>
-#include <SceneSystem/Components/InteractableComponent.hpp>
 
 using namespace Droplet::Scene;
 using namespace Droplet::Script;
@@ -43,6 +42,7 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	RegisterLadderComponent(p_luaState);
 	RegisterCollectibleTypeComponent(p_luaState);
     RegisterScriptComponent(p_luaState);
+	RegisterParticleEmitterComponent(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
@@ -1043,4 +1043,34 @@ void Bindings::RegisterScriptComponent(sol::state_view p_luaState)
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Droplet::Script::Bindings::RegisterParticleEmitterComponent(sol::state_view p_luaState)
+{
+	p_luaState.new_usertype<Scene::ParticleEmitterComponent>(
+		"ParticleEmitterComponent",
+		"Play", &Scene::ParticleEmitterComponent::Play,
+		"Pause", &Scene::ParticleEmitterComponent::Pause,
+        "Stop", [](ParticleEmitterComponent &emitter, bool clearParticles)
+        {
+            emitter.Stop(clearParticles);
+        },
+		"Emit", &Scene::ParticleEmitterComponent::Emit,
+		"SetPlaying", &Scene::ParticleEmitterComponent::SetPlaying,
+		"IsPlaying", &Scene::ParticleEmitterComponent::IsPlaying,
+		"IsPaused", &Scene::ParticleEmitterComponent::IsPaused,
+        "GetDirectionMode", &Scene::ParticleEmitterComponent::GetDirectionMode,
+        "SetTargetPoint", &Scene::ParticleEmitterComponent::SetTargetPoint,
+        "SetLifetimeRange", [](ParticleEmitterComponent &emitter, float min, float max)
+        {
+            emitter.SetLifetimeRange(Scene::ParticleEmitterComponent::FloatRange{ min, max });
+        },
+        "SetTargetWorldMatrix",
+        [](ParticleEmitterComponent &emitter, const glm::mat4 &matrix)
+        {
+            emitter.SetTargetWorldMatrix(matrix);
+        }
+
+	); 
+
 }

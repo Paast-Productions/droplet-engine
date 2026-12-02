@@ -21,26 +21,49 @@ void TriggerComponent::FixedUpdateImpl()
     m_updatedThisFrame = true;
 
     m_isColliding = false;
-    m_collidingNodes.clear();
     
     std::shared_ptr<Node> node = GetOwner();
     std::shared_ptr<Scene> scene = node->GetScene();
     std::vector<std::weak_ptr<Node>> insideNodes;
+	glm::mat4 worldMatrix = node->GetTransform().GetMatrix(Transform::Space::World);
 
     for (const TriggerAABB &aabb : m_AABBs)
     {
-        scene->GetNodesInShape(aabb.aabb, insideNodes, m_collisionLayerMask);
+		Math::AABB transformedAABB = aabb.aabb;
+		if (m_scaleTriggersWithNode)
+		{
+			transformedAABB = Math::AABB::Transform(transformedAABB, worldMatrix);
+		}
+
+        std::vector<std::weak_ptr<Node>> nodesInShape;
+        scene->GetNodesInShape(transformedAABB, nodesInShape, m_collisionLayerMask);
+        insideNodes.insert(insideNodes.end(), nodesInShape.begin(), nodesInShape.end());
     }
     
     for (const TriggerOBB &obb : m_OBBs)
     {
-        scene->GetNodesInShape(obb.obb, insideNodes, m_collisionLayerMask);
+        Math::OBB transformedOBB = obb.obb;
+        if (m_scaleTriggersWithNode)
+        {
+            transformedOBB = Math::OBB::Transform(transformedOBB, worldMatrix);
+        }
+
+        std::vector<std::weak_ptr<Node>> nodesInShape;
+        scene->GetNodesInShape(transformedOBB, nodesInShape, m_collisionLayerMask);
+        insideNodes.insert(insideNodes.end(), nodesInShape.begin(), nodesInShape.end());
     }
-    //1.460
-    //0.848
+    
     for (const TriggerSphere &sphere : m_spheres)
     {
-        scene->GetNodesInShape(sphere.sphere, insideNodes, m_collisionLayerMask);
+        Math::Sphere transformedSphere = sphere.sphere;
+        if (m_scaleTriggersWithNode)
+        {
+            transformedSphere = Math::Sphere::Transform(transformedSphere, worldMatrix);
+        }
+
+        std::vector<std::weak_ptr<Node>> nodesInShape;
+        scene->GetNodesInShape(transformedSphere, nodesInShape, m_collisionLayerMask);
+        insideNodes.insert(insideNodes.end(), nodesInShape.begin(), nodesInShape.end());
     }
     
     // Remove duplicated nodes
@@ -64,8 +87,33 @@ void TriggerComponent::FixedUpdateImpl()
             uniqueNodes.push_back(node);
         }
     }
-    
-    // Run scripts attached to nodes triggering TriggerComponent
+
+	// Run OnTriggerExit for nodes that were colliding in the previous frame but are no longer colliding
+	for (int i = m_collidingNodes.size() - 1; i >= 0; i--)
+	{
+		auto &weakNode = m_collidingNodes[i];
+
+		auto otherNode = weakNode.lock();
+		if (!otherNode)
+		{
+			m_collidingNodes.erase(m_collidingNodes.begin() + i);
+			continue;
+		}
+
+		bool isStillColliding = std::ranges::any_of(uniqueNodes,
+			[&otherNode](const std::weak_ptr<Node> &current)
+			{
+				return current.lock() == otherNode;
+			});
+
+        if (!isStillColliding)
+        {
+			m_collidingNodes.erase(m_collidingNodes.begin() + i);
+			OnTriggerExit(otherNode);
+        }
+	}
+
+	// Run OnTriggerEnter and OnTriggerStay for nodes that are currently colliding with the trigger
     for (const auto &weakNode : uniqueNodes)
     {
         auto otherNode = weakNode.lock();
@@ -76,14 +124,22 @@ void TriggerComponent::FixedUpdateImpl()
         }
         
         m_isColliding = true;
-        m_collidingNodes.push_back(otherNode);
         
-        std::vector<std::shared_ptr<ScriptComponent>> scripts = node->GetComponents<ScriptComponent>(); 
-        
-        for (const auto &script : scripts)
-        {
-            Script::ScriptSystem::Get().TriggerComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), otherNode);
-        }
+		bool isNewCollision = std::ranges::none_of(m_collidingNodes,
+			[&otherNode](const std::weak_ptr<Node> &existing)
+			{
+				return existing.lock() == otherNode;
+			});
+
+		if (isNewCollision)
+		{
+			m_collidingNodes.push_back(otherNode);
+			OnTriggerEnter(otherNode);
+		}
+		else
+		{
+            OnTriggerStay(otherNode);
+		}
     }
 }
 
@@ -107,21 +163,26 @@ void TriggerComponent::RenderUIImpl()
 
     AddShape(currentShape);
     int selectedIdx = ListShapes(currentShape);
+
+	ImGui::Checkbox("Scale triggers with node", &m_scaleTriggersWithNode);
     
     // Draw wireframes of all shapes
     static bool drawShapes = true;
     ImGui::Checkbox("Draw trigger shapes", &drawShapes);
     if (drawShapes)
     {
+        glm::mat4 worldMatrix = GetOwner()->GetTransform().GetMatrix(Transform::Space::World);
+		glm::mat4 *matPtr = m_scaleTriggersWithNode ? &worldMatrix : nullptr;
+
         for (int i = 0; i < m_AABBs.size(); i++)
         {
             if (currentShape == 0 && i == selectedIdx)
             {
-                m_AABBs[i].Draw(glm::vec4(0.0, 1.0, 0.0f, 1.0f));
+                m_AABBs[i].Draw(glm::vec4(0.0, 1.0, 0.0f, 1.0f), true, true, matPtr);
             }
             else
             {
-                m_AABBs[i].Draw(glm::vec4(1.0, 0.0, 0.0f, 1.0f));
+                m_AABBs[i].Draw(glm::vec4(1.0, 0.0, 0.0f, 1.0f), true, true, matPtr);
             }
         }
     
@@ -129,11 +190,11 @@ void TriggerComponent::RenderUIImpl()
         {
             if (currentShape == 1 && i == selectedIdx)
             {
-                m_OBBs[i].Draw(glm::vec4(0.0, 1.0, 0.0f, 1.0f));
+                m_OBBs[i].Draw(glm::vec4(0.0, 1.0, 0.0f, 1.0f), true, true, matPtr);
             }
             else
             {
-                m_OBBs[i].Draw(glm::vec4(1.0, 0.0, 0.0f, 1.0f));
+                m_OBBs[i].Draw(glm::vec4(1.0, 0.0, 0.0f, 1.0f), true, true, matPtr);
             }
         }
     
@@ -141,11 +202,11 @@ void TriggerComponent::RenderUIImpl()
         {
             if (currentShape == 2 && i == selectedIdx)
             {
-                m_spheres[i].Draw(glm::vec4(0.0, 1.0, 0.0f, 1.0f));
+                m_spheres[i].Draw(glm::vec4(0.0, 1.0, 0.0f, 1.0f), true, true, matPtr);
             }
             else
             {
-                m_spheres[i].Draw(glm::vec4(1.0, 0.0, 0.0f, 1.0f));
+                m_spheres[i].Draw(glm::vec4(1.0, 0.0, 0.0f, 1.0f), true, true, matPtr);
             }
         }
     }
@@ -155,19 +216,22 @@ void TriggerComponent::RenderUIImpl()
     ImGui::Checkbox("Draw colliding shapes", &drawCollidingShapes);
     if (m_isColliding && drawCollidingShapes)
     {
+        glm::mat4 worldMatrix = GetOwner()->GetTransform().GetMatrix(Transform::Space::World);
+        glm::mat4 *matPtr = m_scaleTriggersWithNode ? &worldMatrix : nullptr;
+
         for (const TriggerAABB &aabb : m_AABBs)
         {
-            aabb.Draw(glm::vec4(1.0, 0.0, 0.0f, 0.25f), true, false);
+            aabb.Draw(glm::vec4(1.0, 0.0, 0.0f, 0.25f), true, false, matPtr);
         }
     
         for (const TriggerOBB &obb : m_OBBs)
         {
-            obb.Draw(glm::vec4(1.0, 0.0, 0.0f, 0.25f), true, false);
+            obb.Draw(glm::vec4(1.0, 0.0, 0.0f, 0.25f), true, false, matPtr);
         }
     
         for (const TriggerSphere &sphere : m_spheres)
         {
-            sphere.Draw(glm::vec4(1.0, 0.0, 0.0f, 0.25f), true, false);
+            sphere.Draw(glm::vec4(1.0, 0.0, 0.0f, 0.25f), true, false, matPtr);
         }
         
         for (const auto &weakNode : m_collidingNodes)
@@ -215,6 +279,7 @@ nlohmann::json TriggerComponent::SerializeImpl()
     json["numAabb"] = m_AABBs.size();
     json["numObb"] = m_OBBs.size();
     json["numSphere"] = m_spheres.size();
+	json["scaleTriggersWithNode"] = m_scaleTriggersWithNode;
     
     for (int i = 0; i < m_AABBs.size(); i++)
     {
@@ -270,6 +335,11 @@ void TriggerComponent::DeserializeImpl(const nlohmann::json p_compJson)
     {
         m_collisionLayerMask = p_compJson["collisionLayerMask"];
 	}
+
+	if (p_compJson.contains("scaleTriggersWithNode"))
+	{
+		m_scaleTriggersWithNode = p_compJson["scaleTriggersWithNode"];
+	}
     
     m_AABBs.resize(p_compJson["numAabb"]);
     m_OBBs.resize(p_compJson["numObb"]);
@@ -319,6 +389,36 @@ void TriggerComponent::DeserializeImpl(const nlohmann::json p_compJson)
         m_spheres[i].sphere.radius = p_compJson[std::string("sphereRadZ" + idx)];
         
         m_spheres[i].sphere.center = pos + m_spheres[i].offset;
+    }
+}
+
+void TriggerComponent::OnTriggerEnter(std::shared_ptr<Node> p_otherNode)
+{
+    std::vector<std::shared_ptr<ScriptComponent>> scripts = GetOwner()->GetComponents<ScriptComponent>();
+
+    for (const auto &script : scripts)
+    {
+        Script::ScriptSystem::Get().TriggerEnterComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), p_otherNode);
+    }
+}
+
+void TriggerComponent::OnTriggerStay(std::shared_ptr<Node> p_otherNode)
+{
+    std::vector<std::shared_ptr<ScriptComponent>> scripts = GetOwner()->GetComponents<ScriptComponent>();
+
+    for (const auto &script : scripts)
+    {
+        Script::ScriptSystem::Get().TriggerStayComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), p_otherNode);
+    }
+}
+
+void TriggerComponent::OnTriggerExit(std::shared_ptr<Node> p_otherNode)
+{
+    std::vector<std::shared_ptr<ScriptComponent>> scripts = GetOwner()->GetComponents<ScriptComponent>();
+
+    for (const auto &script : scripts)
+    {
+        Script::ScriptSystem::Get().TriggerExitComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), p_otherNode);
     }
 }
 

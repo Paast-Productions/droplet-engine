@@ -7,12 +7,13 @@
                 {
                     "active": true,
                     "children": [],
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Dive_Button_Panel_Up_Button",
@@ -23,6 +24,8 @@
                                 "tesName": "",
                                 "textureDisplayName": "PodControls",
                                 "textureGUID": 1704392341138977716,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
                             },
@@ -31,7 +34,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8,
+                    "id": 297,
                     "name": "Button Up",
                     "transform": {
                         "position": [
@@ -55,12 +58,13 @@
                 {
                     "active": true,
                     "children": [],
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Dive_Button_Panel_Down_Button",
@@ -71,6 +75,8 @@
                                 "tesName": "",
                                 "textureDisplayName": "PodControls",
                                 "textureGUID": 1704392341138977716,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
                             },
@@ -79,7 +85,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 9,
+                    "id": 298,
                     "name": "Button Down",
                     "transform": {
                         "position": [
@@ -101,12 +107,13 @@
                     }
                 }
             ],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
                     "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Dive_Button_Panel",
@@ -117,6 +124,8 @@
                         "tesName": "",
                         "textureDisplayName": "PodControls",
                         "textureGUID": 1704392341138977716,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
                     },
@@ -125,7 +134,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7,
+            "id": 296,
             "name": "Dive Panel",
             "transform": {
                 "position": [
@@ -155,12 +164,13 @@
                         {
                             "active": true,
                             "children": [],
+                            "collisionLayerMask": 1,
                             "components": [
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "Drone_Camera_Monitor_Screen",
@@ -171,6 +181,8 @@
                                         "tesName": "",
                                         "textureDisplayName": "screenshot",
                                         "textureGUID": 15328768961354679266,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
                                         "vs": 7809030845991192100,
                                         "vsName": "Base.VS"
                                     },
@@ -179,7 +191,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 12,
+                            "id": 301,
                             "name": "Drone Monitor Screen",
                             "transform": {
                                 "position": [
@@ -201,12 +213,13 @@
                             }
                         }
                     ],
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Drone_Camera_Monitor",
@@ -217,6 +230,8 @@
                                 "tesName": "",
                                 "textureDisplayName": "PodControls",
                                 "textureGUID": 1704392341138977716,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
                             },
@@ -225,7 +240,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 11,
+                    "id": 300,
                     "name": "Drone Monitor",
                     "transform": {
                         "position": [
@@ -249,12 +264,13 @@
                 {
                     "active": true,
                     "children": [],
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Drone_Control_Keyboard",
@@ -265,6 +281,8 @@
                                 "tesName": "",
                                 "textureDisplayName": "PodControls",
                                 "textureGUID": 1704392341138977716,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
                             },
@@ -273,7 +291,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 13,
+                    "id": 302,
                     "name": "Keyboard",
                     "transform": {
                         "position": [
@@ -297,12 +315,13 @@
                 {
                     "active": true,
                     "children": [],
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Drone_Control_Joystick",
@@ -313,6 +332,8 @@
                                 "tesName": "",
                                 "textureDisplayName": "PodControls",
                                 "textureGUID": 1704392341138977716,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
                             },
@@ -321,7 +342,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 14,
+                    "id": 303,
                     "name": "Joystick",
                     "transform": {
                         "position": [
@@ -343,9 +364,10 @@
                     }
                 }
             ],
+            "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 10,
+            "id": 299,
             "name": "Drone Control",
             "transform": {
                 "position": [
@@ -365,14 +387,112 @@
                     1.0
                 ]
             }
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    0.8933102488517761,
+                                    0.6372548937797546
+                                ],
+                                "innerAngle": 20.0,
+                                "intensity": 0.5,
+                                "outerAngle": 30.0,
+                                "range": 20.0,
+                                "type": 0
+                            },
+                            "id": 2,
+                            "type": "LightComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 307,
+                    "name": "PointLight",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            1.9871333837509155,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "PodLamp",
+                        "meshGUID": 12631460672734736476,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "PodLamp",
+                        "textureGUID": 18386250871942055630,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 306,
+            "name": "Pod Lamp",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.00016689300537109375
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
         }
     ],
+    "collisionLayerMask": 1,
     "components": [
         {
             "active": true,
             "data": {
-                "fs": 13680123319807966343,
-                "fsName": "Base.FS",
+                "fs": 5121821445021654134,
+                "fsName": "Light.FS",
                 "gs": 0,
                 "gsName": "",
                 "meshDisplayName": "Pod_Interior",
@@ -383,6 +503,8 @@
                 "tesName": "",
                 "textureDisplayName": "PodInterior",
                 "textureGUID": 5956185883982929326,
+                "textureIsRenderTarget": false,
+                "transparent": false,
                 "vs": 7809030845991192100,
                 "vsName": "Base.VS"
             },
@@ -392,17 +514,20 @@
         {
             "active": true,
             "data": {
+                "friction": 0.20000000298023224,
                 "h": 0.0,
                 "halfExtentsX": 0.0,
                 "halfExtentsY": 0.0,
                 "halfExtentsZ": 0.0,
                 "layer": 0,
+                "mass": 1.0,
                 "meshGUID": 1464719813823980015,
                 "motionType": 0,
                 "offsetX": 0.0,
                 "offsetY": 0.0,
                 "offsetZ": 0.0,
                 "r": 0.0,
+                "restitution": 0.0,
                 "shapeType": 4
             },
             "id": 2,
@@ -410,7 +535,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 6,
+    "id": 295,
     "name": "Pod Interior",
     "transform": {
         "position": [

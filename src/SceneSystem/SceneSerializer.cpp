@@ -19,6 +19,16 @@ nlohmann::json SceneSerializer::SerializeScene( const std::shared_ptr<Scene> p_s
     json["octreeExt"] = p_scene->GetOctree().GetExtentLength();
     json["octreeMaxNodes"] = p_scene->GetOctree().GetMaxNodes();
     json["octreeMaxDepth"] = p_scene->GetOctree().GetMaxDepth();
+    
+    std::shared_ptr<Physics> physics = p_scene->GetPhysics().lock();
+    if (physics != nullptr)
+    {
+        JPH::Vec3 gravityVec = physics->GetPhysicsSystem()->GetGravity();
+        json["gravity"][0] = gravityVec.GetX();
+        json["gravity"][1] = gravityVec.GetY();
+        json["gravity"][2] = gravityVec.GetZ();
+    }
+    
     json["roots"] = nlohmann::json::array();
 
     for (const auto& root : p_scene->GetRoots())
@@ -58,6 +68,15 @@ void SceneSerializer::DeserializeScene(const nlohmann::json &p_json,std::shared_
     {
         Octree &octree = p_scene->GetOctree();
         octree.SetMaxDepth(p_json["octreeMaxDepth"]);
+    }
+    if (p_json.contains("gravity"))
+    {
+        p_scene->InitializePhysics();
+        JPH::Vec3 gravityVec = JPH::Vec3(0.0f, 0.0f, 0.0f);
+        gravityVec.SetX(p_json["gravity"][0]);
+        gravityVec.SetY(p_json["gravity"][1]);
+        gravityVec.SetZ(p_json["gravity"][2]);
+        p_scene->GetPhysics().lock()->GetPhysicsSystem()->SetGravity(gravityVec);
     }
 
     for (const auto &rootJson : p_json["roots"])
