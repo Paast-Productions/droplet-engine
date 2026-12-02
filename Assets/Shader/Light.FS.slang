@@ -24,7 +24,7 @@ layout(set = 1, binding = 0) StructuredBuffer<LightData> lights;
 [shader("fragment")]
 float4 main(FSInput vertIn) : SV_TARGET
 {
-    float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, -vertIn.fragTexCoord.y));
+    float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y));
     
     clip(color.w - 0.5);
 
@@ -61,12 +61,14 @@ float4 main(FSInput vertIn) : SV_TARGET
         }
         
         float diffuse = saturate(dot(N,L));
+    
+        float attenuation = saturate(
+            1.0 - distanceToLight / max(range, 0.0001)
+        );
+
+        attenuation *= attenuation;
         
-        float attenuation = 1.0 / max(distanceToLight * distanceToLight, 0.01);
-        
-        float rangeFade = saturate(1.0 - distanceToLight / max(range, 0.0001));
-        
-        float3 lighting = diffuse * lightColor * intensity * attenuation * rangeFade; 
+        float3 lighting = diffuse * lightColor * intensity * attenuation; 
         
         totalLighting += lighting * coneAttenuation;
     }

@@ -40,7 +40,7 @@ namespace Droplet::Scene
 	class Scene;
 	class HealthComponent;
 	class PlayerComponent;
-	class DamageComponent;
+	class HazardComponent;
 	class AudioEmitterComponent;
 	class AudioPlayerComponent;
 
@@ -437,9 +437,9 @@ namespace Droplet::Scene
 		/// @return The PlayerComponent, or nullptr if none is attached.
 		[[nodiscard]] std::shared_ptr<PlayerComponent> GetPlayerComponent();
 		
-		/// @brief Gets the DamageComponent attached to this Node.
-		/// @return The DamageComponent, or nullptr if none is attached.
-		[[nodiscard]] std::shared_ptr<DamageComponent> GetDamageComponent();
+		/// @brief Gets the HazardComponent attached to this Node.
+		/// @return The HazardComponent, or nullptr if none is attached.
+		[[nodiscard]] std::shared_ptr<HazardComponent> GetHazardComponent();
 
 		[[nodiscard]] bool IsPrefab() const
 		{
@@ -487,7 +487,7 @@ namespace Droplet::Scene
 		Transform m_transform;
 
 		// Hierarchy
-
+		
 		std::weak_ptr<Node> m_parent;
 		std::vector<std::shared_ptr<Node>> m_children;
 

@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Plane.001",
+            "guid": 9096499973419299207,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Plane.001",
+            "type": 3
+        }
+    ]
+}
