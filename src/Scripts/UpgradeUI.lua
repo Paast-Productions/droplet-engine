@@ -9,19 +9,32 @@ local fishNames = {
     "Wood"
 }
 
+function SetAmountText(node, count)
+    for _, child in ipairs(node:GetChildren()) do
+        if child:GetName() == "Text" then
+            child:GetTextComponent():SetText(string.format("%d/x", count))
+        end
+    end
+end
+
 function UpdateActiveFish()
     for fish, node in pairs(fishNodes) do
-        local item = nil
+        local resourceName = nil
         if fish == "Wood" then
-            item = itemRegistry:Find("resouce:wood")
+            resourceName = "resource:wood"
         elseif fish == "Metal" then
-            item = itemRegistry:Find("resource:metal")
+            resourceName = "resource:metal"
         else
             break
         end
+        
+        local item = itemRegistry:Find(resourceName)
 
-        if pb:CountItem(InventoryType.Player, item) > 0 then
+        local count = pb:CountItem(InventoryType.Player, item)
+
+        if count > 0 then
             node:SetActiveSelf(true)
+            SetAmountText(node, count)
         else
             node:SetActiveSelf(false)
         end
