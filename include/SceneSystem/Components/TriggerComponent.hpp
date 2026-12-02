@@ -5,6 +5,7 @@
 #include <Math/Bounds/OBB.hpp>
 #include <Math/Bounds/Sphere.hpp>
 #include <SceneSystem/Physics/CollisionLayer.hpp>
+#include <Graphics/Debug/DebugDraw.hpp>
 
 namespace Droplet::Scene
 {
@@ -56,35 +57,52 @@ namespace Droplet::Scene
         struct TriggerAABB : Trigger
         {
             Math::AABB aabb;
-            void Draw(const glm::vec4 p_color, const bool p_depth = true, const bool p_wire = true) const
+            void Draw(const glm::vec4 p_color, const bool p_depth = true, const bool p_wire = true, glm::mat4 *worldMatrix = nullptr) const
             {
-                Graphics::Debug::DebugDraw::DrawBox(aabb, p_color, p_depth, p_wire);
+                Math::AABB transformedAABB = aabb;
+                if (worldMatrix)
+                {
+                    transformedAABB = Math::AABB::Transform(transformedAABB, *worldMatrix);
+                }
+                Graphics::Debug::DebugDraw::DrawBox(transformedAABB, p_color, p_depth, p_wire);
             }
         };
         struct TriggerOBB : Trigger
         {
             Math::OBB obb;
-            void Draw(const glm::vec4 p_color, const bool p_depth = true, const bool p_wire = true) const
+            void Draw(const glm::vec4 p_color, const bool p_depth = true, const bool p_wire = true, glm::mat4 *worldMatrix = nullptr) const
             {
-                Graphics::Debug::DebugDraw::DrawBox(obb, p_color, p_depth, p_wire);
+                Math::OBB transformedOBB = obb;
+                if (worldMatrix)
+                {
+                    transformedOBB = Math::OBB::Transform(transformedOBB, *worldMatrix);
+                }
+
+                Graphics::Debug::DebugDraw::DrawBox(transformedOBB, p_color, p_depth, p_wire);
             }
         };
         struct TriggerSphere : Trigger
         {
             Math::Sphere sphere;
-            void Draw(const glm::vec4 p_color, const bool p_depth = true, const bool p_wire = true) const
+            void Draw(const glm::vec4 p_color, const bool p_depth = true, const bool p_wire = true, glm::mat4 *worldMatrix = nullptr) const
             {
+                Math::Sphere transformedSphere = sphere;
+                if (worldMatrix)
+                {
+                    transformedSphere = Math::Sphere::Transform(transformedSphere, *worldMatrix);
+                }
+
                 if (p_wire)
                 {
-                    Graphics::Debug::DebugDraw::DrawCircle(sphere.center, glm::vec3(1.0f, 0.0f, 0.0f), sphere.radius, p_color, 16, p_depth, true);
-                    Graphics::Debug::DebugDraw::DrawCircle(sphere.center, glm::vec3(0.0f, 1.0f, 0.0f), sphere.radius, p_color, 16, p_depth, true);
-                    Graphics::Debug::DebugDraw::DrawCircle(sphere.center, glm::vec3(0.0f, 0.0f, 1.0f), sphere.radius, p_color, 16, p_depth, true);
-                    Graphics::Debug::DebugDraw::DrawCircle(sphere.center, glm::vec3(1.0f, 0.0f, 1.0f), sphere.radius, p_color, 16, p_depth, true);
-                    Graphics::Debug::DebugDraw::DrawCircle(sphere.center, glm::vec3(1.0f, 0.0f, -1.0f), sphere.radius, p_color, 16, p_depth, true);
+                    Graphics::Debug::DebugDraw::DrawCircle(transformedSphere.center, glm::vec3(1.0f, 0.0f, 0.0f), transformedSphere.radius, p_color, 16, p_depth, true);
+                    Graphics::Debug::DebugDraw::DrawCircle(transformedSphere.center, glm::vec3(0.0f, 1.0f, 0.0f), transformedSphere.radius, p_color, 16, p_depth, true);
+                    Graphics::Debug::DebugDraw::DrawCircle(transformedSphere.center, glm::vec3(0.0f, 0.0f, 1.0f), transformedSphere.radius, p_color, 16, p_depth, true);
+                    Graphics::Debug::DebugDraw::DrawCircle(transformedSphere.center, glm::vec3(1.0f, 0.0f, 1.0f), transformedSphere.radius, p_color, 16, p_depth, true);
+                    Graphics::Debug::DebugDraw::DrawCircle(transformedSphere.center, glm::vec3(1.0f, 0.0f, -1.0f), transformedSphere.radius, p_color, 16, p_depth, true);
                 }
                 else
                 {
-                    Graphics::Debug::DebugDraw::DrawSphere(sphere,p_color, 1, p_depth);
+                    Graphics::Debug::DebugDraw::DrawSphere(transformedSphere,p_color, 1, p_depth);
                 }
             }
         };
@@ -102,6 +120,7 @@ namespace Droplet::Scene
         
 		bool m_updatedThisFrame = false;
         bool m_isColliding = false;
+		bool m_scaleTriggersWithNode = true;
         std::vector<std::weak_ptr<Node>> m_collidingNodes;
 
 		CollisionLayer m_collisionLayerMask = CollisionLayer::All;
