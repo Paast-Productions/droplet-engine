@@ -10,7 +10,7 @@
 #include <ImGui/imgui.h>
 #include <ImGui/imgui_impl_vulkan.h>
 
-#include "Graphics/Vulkan/Core/Context.hpp"
+#include "Graphics/Vulkan/Context/Context.hpp"
 
 namespace
 {

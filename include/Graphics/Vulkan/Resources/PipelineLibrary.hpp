@@ -17,7 +17,7 @@
 #include "Core/Handle.hpp"
 #include "ResourceBridge/ResourceTransfer.hpp"
 #include "Common/RenderDesc.hpp"
-#include "Graphics/Vulkan/Resources/GraphicsPipeline.hpp"
+#include "Graphics/Vulkan/Abstraction/GraphicsPipeline.hpp"
 #include "Graphics/Vulkan/Abstraction/Shader.hpp"
 #include "Graphics/Render/Handles.hpp"
 

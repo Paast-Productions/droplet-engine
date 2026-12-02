@@ -8,7 +8,7 @@
 #include <utility>
 #include <vector>
 
-#include "Graphics/Vulkan/Core/QueueTimelineValues.hpp"
+#include "Graphics/RenderGraph/QueueTimelineValues.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {

@@ -10,7 +10,7 @@
 #include <vector>
 
 #include "ResourceBridge/ResourceTransfer.hpp"
-#include "Graphics/Vulkan/Core/QueueTimelineValues.hpp"
+#include "Graphics/RenderGraph/QueueTimelineValues.hpp"
 #include "Graphics/Vulkan/Frame/FrameSubmitter.hpp"
 #include "Graphics/Vulkan/Resources/TextureTable.hpp"
 #include "Graphics/Vulkan/Resources/StorageBufferTable.hpp"
