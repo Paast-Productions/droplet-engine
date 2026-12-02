@@ -2,14 +2,14 @@
     "resources": [
         {
             "displayName": "Eye",
-            "guid": 12818557001851059204,
+            "guid": 7961923086477388643,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_normals": true,
                 "join_identical_vertices": true,
                 "triangulate": true
             },
-            "sourceName": "Cube",
+            "sourceName": "Icosphere",
             "type": 3
         }
     ]

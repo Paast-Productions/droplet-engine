@@ -9,341 +9,19 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 14077269834390845499,
-                        "fsName": "textureScroll.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "BaseFish",
-                        "meshGUID": 6487672309164947188,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "Seagrass_3",
-                        "textureGUID": 15167935096566136744,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "angularVelocityRange": [
-                            0.0,
-                            0.0
-                        ],
-                        "bursts": [
-                            {
-                                "count": 30,
-                                "time": 0.0
-                            }
-                        ],
-                        "coneAngle": 25.0,
-                        "debugDraw": true,
-                        "duration": 5.0,
-                        "emissionRate": 12.0,
-                        "emissionShape": 0,
-                        "gravityModifier": 0.10000000149011612,
-                        "lifetimeRange": [
-                            1.0,
-                            3.200000047683716
-                        ],
-                        "looping": false,
-                        "maxParticles": 941,
-                        "playOnAwake": false,
-                        "rotationOverLifetime": {
-                            "points": [
-                                {
-                                    "controlPoint1": [
-                                        0.0,
-                                        1.313725471496582
-                                    ],
-                                    "controlPoint2": [
-                                        0.0,
-                                        1.313725471496582
-                                    ],
-                                    "position": [
-                                        0.0,
-                                        1.313725471496582
-                                    ]
-                                },
-                                {
-                                    "controlPoint1": [
-                                        1.0,
-                                        1.0392156839370728
-                                    ],
-                                    "controlPoint2": [
-                                        1.0,
-                                        1.0392156839370728
-                                    ],
-                                    "position": [
-                                        1.0,
-                                        1.0392156839370728
-                                    ]
-                                }
-                            ],
-                            "type": 0
-                        },
-                        "rotationRange": [
-                            0.0,
-                            360.0
-                        ],
-                        "shapeBoxSize": [
-                            0.44999998807907104,
-                            0.699999988079071,
-                            0.550000011920929
-                        ],
-                        "shapeRadius": 1.7000000476837158,
-                        "simulationSpace": 1,
-                        "sizeOverLifetime": {
-                            "points": [
-                                {
-                                    "controlPoint1": [
-                                        0.0,
-                                        1.5686274766921997
-                                    ],
-                                    "controlPoint2": [
-                                        0.0,
-                                        1.5686274766921997
-                                    ],
-                                    "position": [
-                                        0.0,
-                                        1.5686274766921997
-                                    ]
-                                },
-                                {
-                                    "controlPoint1": [
-                                        0.07982797920703888,
-                                        0.8235294222831726
-                                    ],
-                                    "controlPoint2": [
-                                        0.27982795238494873,
-                                        0.8235294222831726
-                                    ],
-                                    "position": [
-                                        0.1798279732465744,
-                                        0.8235294222831726
-                                    ]
-                                },
-                                {
-                                    "controlPoint1": [
-                                        0.33144181966781616,
-                                        0.29411765933036804
-                                    ],
-                                    "controlPoint2": [
-                                        0.5314418077468872,
-                                        0.29411765933036804
-                                    ],
-                                    "position": [
-                                        0.4314418137073517,
-                                        0.29411765933036804
-                                    ]
-                                },
-                                {
-                                    "controlPoint1": [
-                                        1.0,
-                                        0.27450981736183167
-                                    ],
-                                    "controlPoint2": [
-                                        1.0,
-                                        0.27450981736183167
-                                    ],
-                                    "position": [
-                                        1.0,
-                                        0.27450981736183167
-                                    ]
-                                }
-                            ],
-                            "type": 0
-                        },
-                        "sizeRange": [
-                            0.10000000149011612,
-                            0.5600000023841858
-                        ],
-                        "speedRange": [
-                            5.0,
-                            9.800000190734863
-                        ],
-                        "startColorMode": 1,
-                        "startColorRange": [
-                            [
-                                0.23529410362243652,
-                                0.23529410362243652,
-                                0.23529410362243652,
-                                1.0
-                            ],
-                            [
-                                0.36764705181121826,
-                                0.10813147574663162,
-                                0.10813147574663162,
-                                1.0
-                            ]
-                        ],
-                        "startDelay": 0.0,
-                        "textureDisplayName": "Seagrass_3",
-                        "textureGUID": 15167935096566136744,
-                        "transparent": false,
-                        "velocityOverLifetime": {
-                            "points": [
-                                {
-                                    "controlPoint1": [
-                                        0.0,
-                                        2.0
-                                    ],
-                                    "controlPoint2": [
-                                        0.0,
-                                        2.0
-                                    ],
-                                    "position": [
-                                        0.0,
-                                        2.0
-                                    ]
-                                },
-                                {
-                                    "controlPoint1": [
-                                        -0.06352487206459045,
-                                        0.9019608497619629
-                                    ],
-                                    "controlPoint2": [
-                                        0.1364751160144806,
-                                        0.9019608497619629
-                                    ],
-                                    "position": [
-                                        0.03647512197494507,
-                                        0.9019608497619629
-                                    ]
-                                },
-                                {
-                                    "controlPoint1": [
-                                        0.009677484631538391,
-                                        0.27450981736183167
-                                    ],
-                                    "controlPoint2": [
-                                        0.20967760682106018,
-                                        0.27450981736183167
-                                    ],
-                                    "position": [
-                                        0.10967747867107391,
-                                        0.27450981736183167
-                                    ]
-                                },
-                                {
-                                    "controlPoint1": [
-                                        1.0,
-                                        0.0
-                                    ],
-                                    "controlPoint2": [
-                                        1.0,
-                                        0.0
-                                    ],
-                                    "position": [
-                                        1.0,
-                                        0.0
-                                    ]
-                                }
-                            ],
-                            "type": 0
-                        }
-                    },
-                    "id": 2,
-                    "type": "ParticleEmitterComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 34,
-            "name": "Trigger",
-            "transform": {
-                "position": [
-                    1.4543533325195313e-05,
-                    -0.0008544921875,
-                    0.06112098693847656
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    5.6019292316022984e-08,
-                    0.0
-                ],
-                "scale": [
-                    1.3300026655197144,
-                    1.5065784454345703,
-                    0.7651641368865967
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "BaseFish",
-                        "meshGUID": 6487672309164947188,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "kelp_base",
-                        "textureGUID": 14395557324987730134,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 35,
-            "name": "Fih",
-            "transform": {
-                "position": [
-                    1.430511474609375e-06,
-                    0.0,
-                    0.1849822998046875
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    1.1920930376163597e-07,
-                    0.0
-                ],
-                "scale": [
-                    0.9999998807907104,
-                    1.0,
-                    0.9999998807907104
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Eye",
-                        "meshGUID": 12818557001851059204,
+                        "meshGUID": 7961923086477388643,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
                         "textureDisplayName": "Triggerfish_Eye",
-                        "textureGUID": 16875687949340982221,
+                        "textureGUID": 8294426000355613468,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -353,24 +31,24 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 36,
+            "id": 34,
             "name": "Eye",
             "transform": {
                 "position": [
-                    0.0059051513671875,
-                    0.04954242706298828,
-                    0.24955368041992188
+                    -0.006195068359375,
+                    0.14459609985351563,
+                    0.27718353271484375
                 ],
                 "rotation": [
-                    0.9979923963546753,
+                    1.0,
                     0.0,
-                    -0.06333368271589279,
+                    0.0,
                     0.0
                 ],
                 "scale": [
                     1.0,
                     1.0,
-                    1.0000001192092896
+                    1.0
                 ]
             }
         }
@@ -380,28 +58,34 @@
         {
             "active": true,
             "data": {
-                "data": "",
-                "filepath": "Game_Side/Divesite_3/triggerfish.lua"
+                "fs": 13680123319807966343,
+                "fsName": "Base.FS",
+                "gs": 0,
+                "gsName": "",
+                "meshDisplayName": "Body",
+                "meshGUID": 6981312471415030874,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "Triggerfish_Body",
+                "textureGUID": 3873217729032528248,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
             },
             "id": 1,
-            "type": "ScriptComponent"
+            "type": "MeshComponent"
         },
         {
             "active": true,
             "data": {
-                "attenuationCurve": 2,
-                "busName": "Fish",
-                "doppler": false,
-                "looping": false,
-                "maxDistance": 100.0,
-                "minDistance": 1.0,
-                "pitch": 0.699999988079071,
-                "soundGuid": 16400736593281290847,
-                "startTimeSeconds": 0.0,
-                "volumeDb": -5.929999828338623
+                "data": "",
+                "filepath": "Game_Side/Divesite_3/triggerfish.lua"
             },
             "id": 2,
-            "type": "AudioEmitterComponent"
+            "type": "ScriptComponent"
         }
     ],
     "drawLayer": 1,
@@ -409,14 +93,14 @@
     "name": "Triggerfish",
     "transform": {
         "position": [
-            -6.504751205444336,
-            15.57994556427002,
-            -23.489377975463867
+            -9.274553298950195,
+            16.349775314331055,
+            -24.607492446899414
         ],
         "rotation": [
-            -0.16738276183605194,
+            1.0,
             0.0,
-            0.9858919978141785,
+            0.0,
             0.0
         ],
         "scale": [

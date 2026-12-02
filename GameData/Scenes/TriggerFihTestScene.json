@@ -1,5 +1,8 @@
 {
     "name": "TriggerFihTestScene",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
     "roots": [
         {
             "active": true,
@@ -21,6 +24,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seaflorr_base",
                         "textureGUID": 6101051464888118377,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -71,6 +75,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seaflorr_base",
                         "textureGUID": 6101051464888118377,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -121,6 +126,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seaflorr_base",
                         "textureGUID": 6101051464888118377,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -139,10 +145,10 @@
                     -48.729644775390625
                 ],
                 "rotation": [
-                    0.5524958968162537,
-                    0.11899898201227188,
-                    -0.7051836252212524,
-                    -0.4281396269798279
+                    0.5524959564208984,
+                    0.11899899691343307,
+                    -0.7051836848258972,
+                    -0.42813968658447266
                 ],
                 "scale": [
                     0.19251741468906403,
@@ -171,6 +177,7 @@
                         "tesName": "",
                         "textureDisplayName": "underwater_lab2_base",
                         "textureGUID": 17525405162226008434,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -221,6 +228,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -271,6 +279,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seaflorr_base",
                         "textureGUID": 6101051464888118377,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -321,6 +330,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -339,9 +349,9 @@
                     -55.304168701171875
                 ],
                 "rotation": [
-                    0.8012517690658569,
+                    0.8012516498565674,
                     0.0,
-                    0.5983275175094604,
+                    0.5983274579048157,
                     0.0
                 ],
                 "scale": [
@@ -371,6 +381,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -421,6 +432,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -471,6 +483,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -521,6 +534,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -571,6 +585,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -621,6 +636,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -671,6 +687,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -721,6 +738,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -771,6 +789,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -821,6 +840,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -871,6 +891,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -921,6 +942,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -971,6 +993,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1021,6 +1044,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1071,6 +1095,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1121,6 +1146,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1171,6 +1197,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1221,6 +1248,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1271,6 +1299,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1321,6 +1350,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1371,6 +1401,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1421,6 +1452,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1471,6 +1503,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1521,6 +1554,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1574,6 +1608,8 @@
                         "autoRender": true,
                         "camera": {
                             "fov": 45.0,
+                            "orthographic": false,
+                            "orthographicHeight": 10.0,
                             "planes": [
                                 0.10000000149011612,
                                 100.0
@@ -1587,11 +1623,13 @@
                         ],
                         "debugDraw": false,
                         "drawLayerMask": 65535,
+                        "postEffects": [],
                         "priority": 0,
                         "resolution": [
                             1920,
                             1080
-                        ]
+                        ],
+                        "targetId": 8424761378195271997
                     },
                     "id": 3,
                     "type": "CameraComponent"
@@ -1617,6 +1655,7 @@
                         "tesName": "",
                         "textureDisplayName": "BaseFish",
                         "textureGUID": 7280437410301382172,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -1683,19 +1722,19 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 33,
+            "id": 37,
             "name": "Triggerfish",
             "prefab": "GameData\\Prefabs\\Triggerfish.json",
             "transform": {
                 "position": [
-                    -6.504751205444336,
-                    15.57994556427002,
-                    -23.489377975463867
+                    -9.274553298950195,
+                    16.349775314331055,
+                    -24.607492446899414
                 ],
                 "rotation": [
-                    -0.16738276183605194,
+                    1.0,
                     0.0,
-                    0.9858919978141785,
+                    0.0,
                     0.0
                 ],
                 "scale": [

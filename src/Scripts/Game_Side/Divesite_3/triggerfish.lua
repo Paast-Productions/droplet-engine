@@ -17,8 +17,22 @@ local isRegisteredCollectible = false
 -- Refs
 local scene = nil
 local trans = nil
+local eyeNode = nil
+local eyeTrans = nil
 local playerNode = nil
 local audioEmitterAmbient = nil
+
+-- Eye Settings
+local eyeTrackSpeed = 8.0      -- How fast the eye snaps onto the player
+local eyeIdleSpeed = 2.0       -- How slowly the eye drifts while patrolling
+local eyeMaxIdleAngle = 0.6    -- Max horizontal/vertical wander offset (~30 deg)
+local eyeIdleHoldMin = 1.2     -- Min seconds to hold a glance
+local eyeIdleHoldMax = 3.0     -- Max seconds to hold a glance
+
+local eyeIdleTimer = 0.0
+local eyeIdleOffsetX = 0.0
+local eyeIdleOffsetY = 0.0
+local eyeLookTarget = Vec3.new(0.0, 0.0, 0.0)
 
 -- Detection
 local detectRadius = 10.0
@@ -81,16 +95,94 @@ local function WrapAngle(angle)
     return angle
 end
 
+local function GetEyeNode()
+    if eyeNode ~= nil then
+        return eyeNode
+    end
+
+    local children = self:GetChildren()
+    if children ~= nil then
+        for _, child in ipairs(children) do
+            if child ~= nil and child:GetName() == "Eye" then
+                eyeNode = child
+                eyeTrans = child:GetTransform()
+                return eyeNode
+            end
+        end
+    end
+
+    return nil
+end
+
 local function GetPlayerNode()
     if playerNode ~= nil then
         return playerNode
     end
 
-    if scene ~= nil then
-        playerNode = scene:FindNodeByName("Player")
+    local pb = nil
+    pb = self:GetPlayerBehaviour()
+    if pb ~= nil then
+        playerNode = pb:GetPlayerNode()
     end
 
     return playerNode
+end
+
+local function PickNewIdleEyeOffset()
+    eyeIdleOffsetX = (math.random() * 2.0 - 1.0) * eyeMaxIdleAngle
+    eyeIdleOffsetY = (math.random() * 2.0 - 1.0) * (eyeMaxIdleAngle * 0.7)
+    eyeIdleTimer = eyeIdleHoldMin + math.random() * (eyeIdleHoldMax - eyeIdleHoldMin)
+end
+
+local function UpdateEye(dt, playerPos, distToPlayer)
+    tracy.ZoneBeginN("Triggerfish UpdateEye")
+
+    if eyeTrans == nil then
+        GetEyeNode()
+        if eyeTrans == nil then
+            tracy.ZoneEnd()
+            return
+        end
+    end
+
+    local eyePos = eyeTrans:GetPosition(TransformSpace.World)
+    local fishUp = trans:GetUp(TransformSpace.World)
+    local trackingPlayer = (playerPos ~= nil and distToPlayer <= detectRadius)
+    local turnSpeed = eyeIdleSpeed
+
+    if trackingPlayer then
+        eyeLookTarget = playerPos
+        turnSpeed = eyeTrackSpeed
+    else
+        eyeIdleTimer = eyeIdleTimer - dt
+        if eyeIdleTimer <= 0.0 then
+            PickNewIdleEyeOffset()
+        end
+
+        local fishForward = trans:GetForward(TransformSpace.World)
+        local fishRight   = trans:GetRight(TransformSpace.World)
+
+        local lookDir = GLM.V3Add(
+            fishForward,
+            GLM.V3Add(
+                GLM.V3MulF(fishRight, eyeIdleOffsetX),
+                GLM.V3MulF(fishUp, eyeIdleOffsetY)
+            )
+        )
+        eyeLookTarget = GLM.V3Add(eyePos, lookDir)
+    end
+
+    -- Compute desired orientation via LookAt, then smoothly slerp from current local rotation
+    local prevLocalRot = eyeTrans:GetRotation(TransformSpace.Local)
+    eyeTrans:LookAt(eyeLookTarget, fishUp, TransformSpace.World)
+    eyeTrans:RecalculateMatrices()
+    local targetLocalRot = eyeTrans:GetRotation(TransformSpace.Local)
+
+    eyeTrans:SetRotation(prevLocalRot, TransformSpace.Local)
+    local blend = 1.0 - math.exp(-turnSpeed * dt)
+    eyeTrans:SlerpRotation(targetLocalRot, blend, TransformSpace.Local)
+
+    tracy.ZoneEnd()
 end
 
 local function HasLineOfSight(origin, targetPos, targetNode)
@@ -118,8 +210,8 @@ local function HasLineOfSight(origin, targetPos, targetNode)
 
     if hits ~= nil then
         for _, hitNode in ipairs(hits) do
-            -- Ignore self and the player node
-            if hitNode ~= nil and hitNode ~= self and hitNode ~= targetNode then
+            -- Ignore self, eye, and player nodes
+            if hitNode ~= nil and hitNode ~= self and hitNode ~= eyeNode and hitNode ~= targetNode then
                 local hitTransform = hitNode:GetTransform()
                 if hitTransform ~= nil then
                     local hitPos = hitTransform:GetPosition(TransformSpace.World)
@@ -220,6 +312,8 @@ local function UpdateAI(dt)
             end
         end
     end
+
+    UpdateEye(dt, playerPos, distToPlayer)
 
     if currentState == State.Patrol then
         if hasLineOfSight and distToPlayer <= detectRadius then
@@ -343,7 +437,9 @@ local function ApplyVelocity(dt)
     local toMove = GLM.V3MulF(trans:GetForward(), moveSpeed * dt)
     trans:Move(toMove, TransformSpace.World)
 
-    local toRotateY = GLM.AngleAxis(trans:GetRight(), turnSpeedY * dt)
+    local worldUp = Vec3.new(0.0, 1.0, 0.0)
+    local fwd = trans:GetForward()
+    local toRotateY = GLM.AngleAxis(GLM.V3Cross(fwd, worldUp), turnSpeedY * dt)
     trans:Rotate(toRotateY)
 
     local toRotateX = GLM.AngleAxis(Vec3.new(0.0, 1.0, 0.0), turnSpeedX * dt)
@@ -365,6 +461,9 @@ function OnStart()
     scene = self:GetScene()
     trans = self:GetTransform()
     audioEmitterAmbient = self:GetAudioEmitter("Maxwell-song")
+
+    GetEyeNode()
+    PickNewIdleEyeOffset()
 
     orbitPoint = trans:GetPosition(TransformSpace.World)
     NewTargetPoint()
@@ -408,6 +507,11 @@ function RenderUI()
     ImGui.Text("Line of Sight: " .. tostring(hasLineOfSight))
     ImGui.Separator()
 
+    ImGui.Separator()
+    _, eyeTrackSpeed = ImGui.DragFloat("Eye Track Speed", eyeTrackSpeed, 0.2, 0.5, 30.0)
+    _, eyeIdleSpeed = ImGui.DragFloat("Eye Idle Speed", eyeIdleSpeed, 0.1, 0.1, 10.0)
+    _, eyeMaxIdleAngle = ImGui.DragFloat("Eye Idle Range", eyeMaxIdleAngle, 0.05, 0.1, 1.5)
+
     _, detectRadius = ImGui.DragFloat("Detect Radius", detectRadius, 0.2, 1.0, 100.0)
     _, chargeRadius = ImGui.DragFloat("Charge Radius", chargeRadius, 0.2, 0.5, 50.0)
     _, explodeRadius = ImGui.DragFloat("Explode Radius", explodeRadius, 0.05, 0.1, 5.0)
@@ -431,6 +535,10 @@ function RenderUI()
     _, maxChargeDuration = ImGui.DragFloat("Max Charge Duration", maxChargeDuration, 0.1)
 
     if trans ~= nil then
+        local eyePos = eyeTrans:GetPosition(TransformSpace.World)
+        local eyeDir = GLM.V3Normalize(GLM.V3Sub(eyeLookTarget, eyePos))
+        DebugDraw.DrawRay(Ray.new(eyePos, eyeDir), Vec4.new(0.0, 1.0, 1.0, 0.8), true)
+
         local fishPos = trans:GetPosition(TransformSpace.World)
         ImGui.Text("Current Move Speed: " .. string.format("%.2f", moveSpeed))
         ImGui.Text("Distance to Target: " .. string.format("%.2f", GLM.V3Length(GLM.V3Sub(fishPos, targetPoint))))
