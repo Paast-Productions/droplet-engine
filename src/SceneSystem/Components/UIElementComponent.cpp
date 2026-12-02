@@ -76,7 +76,7 @@ bool UIElementComponent::IsPointInsideRectangle(glm::vec2 min, glm::vec2 max)
 
 UIElementComponent::Bounds UIElementComponent::GetScreenToMesh(glm::vec2 min, glm::vec2 max)
 {
-	const glm::vec3 worldPos = GetOwner()->GetTransform().GetPosition(Transform::Space::World);
+	const glm::mat4 world = GetOwner()->GetTransform().GetMatrix(Transform::Space::World);
 	const glm::mat4 view = m_camera.GetViewMatrix();
 	const glm::mat4 proj = m_camera.GetProjectionMatrix();
 	const glm::vec2 halfSize = GetOwner()->GetTransform().GetScale() * 0.5f;
@@ -95,15 +95,10 @@ UIElementComponent::Bounds UIElementComponent::GetScreenToMesh(glm::vec2 min, gl
 	for(int x = 0; x < 4; ++x)
 	{
 		const glm::vec2 corner = corners[x];
-		const glm::vec4 clipSpacePos = proj * view * glm::vec4(worldPos + glm::vec3(corner, 0.0f), 1.0f);
-		if (clipSpacePos.w != 0.0f)
-		{
-			const glm::vec3 ndcSpacePos = glm::vec3(clipSpacePos) / clipSpacePos.w;
-			scrrenMin.x = std::min(scrrenMin.x, ndcSpacePos.x);
-			scrrenMin.y = std::min(scrrenMin.y, ndcSpacePos.y);
-			screenMax.x = std::max(screenMax.x, ndcSpacePos.x);
-			screenMax.y = std::max(screenMax.y, ndcSpacePos.y);
-		}
+
+		const glm::vec4 worldPos = world * glm::vec4(corner, 0.0f, 1.0f);
+		const glm::vec2 centralPos = FindCentralMesh(glm::vec3(worldPos), view, proj);
+
 	}
 
 	return Bounds{ scrrenMin, screenMax };

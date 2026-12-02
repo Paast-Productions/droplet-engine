@@ -556,7 +556,6 @@ void Bindings::RegisterHealthComponent(sol::state_view p_luaState)
 	};
 
 	LuaBindings::PushLuaClassDefinition(classDef);
-
 }
 
 void Bindings::RegisterDamageComponent(sol::state_view p_luaState)
@@ -884,9 +883,7 @@ void Bindings::RegisterUIComponent(sol::state_view p_luaState)
         "GetSize", &UIElementComponent::GetSize,
         "SetSize", &UIElementComponent::SetSize,
         "GetScale", &UIElementComponent::GetScale,
-        "SetScale", &UIElementComponent::SetScale,
-        "GetScreenToMesh", &UIElementComponent::GetScreenToMesh
-
+        "SetScale", &UIElementComponent::SetScale
     );
 
     LuaClassDefinition classDef;
@@ -901,8 +898,6 @@ void Bindings::RegisterUIComponent(sol::state_view p_luaState)
         {"SetSize", "void", {{"size","ImVec2"}}},
         {"GetScale", "vec2", {}},
         {"SetScale", "void", {{"scale","ImVec2"}}},
-        { "GetScreenToMesh", "Bounds",{ { "min", "ImVec2" },{ "max", "ImVec2" } } }
-
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

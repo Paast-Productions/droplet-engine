@@ -43,7 +43,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2,
+            "id": 6,
             "name": "Camera Node",
             "transform": {
                 "position": [
@@ -94,7 +94,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 3,
+            "id": 7,
             "name": "cameraMesh",
             "transform": {
                 "position": [
@@ -145,10 +145,19 @@
                             },
                             "id": 1,
                             "type": "UIElementComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": "TestingUICusorHovering.lua"
+                            },
+                            "id": 2,
+                            "type": "ScriptComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 5,
+                    "id": 9,
                     "name": "UI node",
                     "transform": {
                         "position": [
@@ -197,7 +206,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 4,
+            "id": 8,
             "name": "UI prop canvas",
             "transform": {
                 "position": [
@@ -248,7 +257,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6,
+            "id": 10,
             "name": "Output",
             "transform": {
                 "position": [
