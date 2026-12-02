@@ -86,9 +86,7 @@ namespace
      * @returns Where each packed mesh ended up
      */
     std::unordered_map<const Common::DynamicMeshData*, PackedDynamicDraw> PackStreamedMeshes(
-        const Render::RenderWorld& world,
-        std::span<const Render::ViewPlan> plans,
-        Render::PreparedFrame& frame)
+        const Render::RenderWorld& world, std::span<const Render::ViewPlan> plans, Render::PreparedFrame& frame)
     {
         std::vector<const Common::DynamicMeshData*> meshes;
         std::vector<std::uint32_t> strides;
@@ -128,22 +126,16 @@ namespace
                     continue;
                 }
                 const auto meshVertices = static_cast<std::uint32_t>(mesh->vertexData.size() / stride);
-                if (std::ranges::any_of(
-                    mesh->indices,
-                    [meshVertices](std::uint32_t index)
-                    {
-                        return index >= meshVertices;
-                    }
-                ))
+                if (std::ranges::any_of(mesh->indices, [meshVertices](std::uint32_t index)
+                {
+                    return index >= meshVertices;
+                }))
                 {
                     continue;
                 }
 
-                frame.dynamicVertexData.insert(
-                    frame.dynamicVertexData.end(),
-                    mesh->vertexData.begin(),
-                    mesh->vertexData.end()
-                );
+                frame.dynamicVertexData.insert(frame.dynamicVertexData.end(), mesh->vertexData.begin(),
+                                               mesh->vertexData.end());
                 PackedDynamicDraw& result = packed[mesh];
                 result.packed = true;
                 result.vertexByteOffset = groupStart;
@@ -186,9 +178,8 @@ namespace
 
     /// @brief Orders a view's dynamic items (opaque, blended, no depth test) and merges neighbours that share all state
     ///        and follow each other in the packed geometry: one draw call each
-    void BatchDynamicItems(
-        std::vector<std::pair<std::uint32_t, Render::DynamicDrawItem>>& rankedItems,
-        std::vector<Render::DynamicDrawItem>& items)
+    void BatchDynamicItems(std::vector<std::pair<std::uint32_t, Render::DynamicDrawItem>>& rankedItems,
+                           std::vector<Render::DynamicDrawItem>& items)
     {
         std::ranges::stable_sort(rankedItems, {}, &std::pair<std::uint32_t, Render::DynamicDrawItem>::first);
         for (auto& [rank, item] : rankedItems)
@@ -208,7 +199,7 @@ namespace
         }
     }
 
-    /// @brief Orders a list of items: texture > render targets > unresolved/invalid texture handle
+    /// @brief Orders a list of items: texture > render targets > unresolved/invalid texture handle > meshes
     /// @param items list of items to be sorted
     /// @warning order of items gets changed
     void SortForBinding(std::vector<Render::DrawItem>& items)
@@ -229,16 +220,14 @@ namespace
                 rank = 1u;
                 textureIndex = target->index;
             }
-            return std::tuple{item.pipeline.index, rank, textureIndex, item.mesh.index};
+            return std::tuple{item.pipeline.index, item.mesh.index, rank, textureIndex, item.mesh.index};
         };
 
-        std::ranges::stable_sort(
-            items,
-            [&](const Render::DrawItem& lhs, const Render::DrawItem& rhs)
-            {
-                return sortKey(lhs) < sortKey(rhs);
-            }
-        );
+        std::ranges::stable_sort(items,
+                                 [&](const Render::DrawItem& lhs, const Render::DrawItem& rhs)
+                                 {
+                                     return sortKey(lhs) < sortKey(rhs);
+                                 });
     }
 }
 
@@ -252,12 +241,10 @@ Render::PreparedFrame Vulkan::Prepare(
     GpuResourceManager& gpu = context.gpu;
 
     // default shaders for the frame: use the world's once they are available in the rscman, fallback to built-in ones
-    const ShaderGroup defaultShaders = context.shaders.ResolveDefault(
-        {
-            .vertex = world.defaultVertexShader,
-            .fragment = world.defaultFragmentShader
-        }
-    );
+    const ShaderGroup defaultShaders = context.shaders.ResolveDefault({
+        .vertex = world.defaultVertexShader,
+        .fragment = world.defaultFragmentShader
+    });
 
     // 1. render targets: one per drawn camera
     std::unordered_map<GUID, Render::TargetHandle> targetHandles;
@@ -276,20 +263,14 @@ Render::PreparedFrame Vulkan::Prepare(
 
     // 2. streamed dynamic meshes, packed once
     const auto packedStreamed = PackStreamedMeshes(world, plans, frame);
-    const bool usesVertexColor = std::ranges::any_of(
-        world.cameras,
-        [](const Common::CameraRenderData& camera)
+    const bool usesVertexColor = std::ranges::any_of(world.cameras, [](const Common::CameraRenderData& camera)
+    {
+        return std::ranges::any_of(camera.renderData, [](const Common::RenderData& object)
         {
-            return std::ranges::any_of(
-                camera.renderData,
-                [](const Common::RenderData& object)
-                {
-                    return object.dynamicMesh && DrawPass::InterfaceOf(*object.dynamicMesh) ==
-                        DrawPass::MeshInterface::VertexColor;
-                }
-            );
-        }
-    );
+            return object.dynamicMesh && DrawPass::InterfaceOf(*object.dynamicMesh) ==
+                DrawPass::MeshInterface::VertexColor;
+        });
+    });
     const bool vertexColorReady = usesVertexColor &&
         context.shaders.GetOrCreate(DrawPass::VERTEX_COLOR_SHADER, DrawPass::VertexColorShaderAsset());
 
@@ -425,11 +406,9 @@ Render::PreparedFrame Vulkan::Prepare(
                 frame.glyphInstances.insert(frame.glyphInstances.end(), instances.begin(), instances.end());
 
                 const auto pipeline = context.pipelines.GetOrCreate(
-                    context.textPass.MakePipelineDesc(colorFormat, context.depthFormat)
-                );
+                    context.textPass.MakePipelineDesc(colorFormat, context.depthFormat));
 
-                list.textItems.push_back(
-                    Render::TextDrawItem{
+                list.textItems.push_back(Render::TextDrawItem{
                         .model = source.transform,
                         .color = text.color,
                         .pipeline = pipeline,
@@ -461,8 +440,7 @@ Render::PreparedFrame Vulkan::Prepare(
                         std::println(
                             "Prepare: dynamic mesh {:016x} has a vertex layout no built-in shader reads (position "
                             "float3 at 0, then normal float3 and uv float2, or a float4 or unorm8x4 colour). Not drawn",
-                            mesh.id
-                        );
+                            mesh.id);
                     }
                     continue;
                 }
@@ -479,11 +457,9 @@ Render::PreparedFrame Vulkan::Prepare(
                                                     .fragment = DrawPass::VERTEX_COLOR_SHADER
                                                 }
                                                 : context.shaders.Resolve(
-                                                    objectShaders,
-                                                    particle
-                                                        ? ShaderGroup()
-                                                        : defaultShaders
-                                                );
+                                                    objectShaders, particle
+                                                                       ? ShaderGroup()
+                                                                       : defaultShaders);
                 if (!shaders.IsValid())
                 {
                     continue;
@@ -493,14 +469,8 @@ Render::PreparedFrame Vulkan::Prepare(
                                                           ? Render::ImageBinding{gpu.WhiteTexture()}
                                                           : materialOf(source.texData);
                 const Render::PipelineHandle pipeline = context.pipelines.GetOrCreate(
-                    context.scenePass.MakeMeshPipelineDesc(
-                        shaders,
-                        mesh,
-                        colorFormat,
-                        context.depthFormat,
-                        source.transparent
-                    )
-                );
+                    context.scenePass.MakeMeshPipelineDesc(shaders,
+                                                           mesh, colorFormat, context.depthFormat, source.transparent));
                 const bool blended = vertexColor || particle || source.transparent;
 
                 if (mesh.id != C_INVALID_GUID)
@@ -540,18 +510,15 @@ Render::PreparedFrame Vulkan::Prepare(
                     continue;
                 }
                 const std::uint32_t rank = !mesh.depthTest ? 2u : (blended ? 1u : 0u);
-                rankedDynamic.emplace_back(
-                    rank,
-                    Render::DynamicDrawItem{
-                        .model = source.transform,
-                        .pipeline = pipeline,
-                        .material = material,
-                        .vertexByteOffset = packed->second.vertexByteOffset,
-                        .indexed = packed->second.indexed,
-                        .first = packed->second.first,
-                        .count = packed->second.count
-                    }
-                );
+                rankedDynamic.emplace_back(rank, Render::DynamicDrawItem{
+                                               .model = source.transform,
+                                               .pipeline = pipeline,
+                                               .material = material,
+                                               .vertexByteOffset = packed->second.vertexByteOffset,
+                                               .indexed = packed->second.indexed,
+                                               .first = packed->second.first,
+                                               .count = packed->second.count
+                                           });
                 continue;
             }
 
@@ -575,14 +542,9 @@ Render::PreparedFrame Vulkan::Prepare(
             const Render::ImageBinding material = object.baseColor;
             Render::DrawItem item{
                 .model = source.transform,
-                .pipeline = context.pipelines.GetOrCreate(
-                    context.scenePass.MakePipelineDesc(
-                        object.shaders,
-                        colorFormat,
-                        context.depthFormat,
-                        source.transparent
-                    )
-                ),
+                .pipeline = context.pipelines.GetOrCreate(context.scenePass.MakePipelineDesc(
+                    object.shaders,
+                    colorFormat, context.depthFormat, source.transparent)),
                 .mesh = object.mesh,
                 .texture = material
             };

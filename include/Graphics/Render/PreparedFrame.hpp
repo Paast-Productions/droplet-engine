@@ -77,8 +77,8 @@ namespace Droplet::Graphics::Render
         std::vector<TargetHandle> previousReads; ///< other views' histories its draws sample (loop-breaking reads)
         std::vector<Common::PostEffectDesc> effects; ///< applied to the view's output, in order
 
-        /// opaque draws ordered by pipeline, then textures (image textures, render targets), then mesh, so consecutive 
-        /// draws share pipelines, descriptor sets and vertex buffers; then transparent draws, back to front
+        /// opaque draws ordered by pipeline, then mesh, then material (textures, render targets), so consecutive draws
+        /// share pipelines and vertex/index buffers (materials are bindless); then transparent draws, back to front
         std::vector<DrawItem> items;
         /// after `items`: opaque, then blended, then without depth test; neighbours that share all state are merged
         std::vector<DynamicDrawItem> dynamicItems;
