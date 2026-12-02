@@ -10,15 +10,15 @@ namespace Droplet::Graphics::Vulkan::PostProcess
     ///        (the Slang enum is numbered by declaration order).
     enum class Effect : std::uint32_t
     {
-        Grayscale = 0,
-        Contrast = 1,
-        Invert = 2,
-        Passthrough = 3,
-        BlurHorizontal = 4,   ///< compute shader only
-        BlurVertical = 5,     ///< compute shader only
+        Grayscale        = 0,
+        Contrast         = 1,
+        Invert           = 2,
+        Passthrough      = 3,
+        BlurHorizontal   = 4, ///< compute shader only
+        BlurVertical     = 5, ///< compute shader only
         MeasureLuminance = 6, ///< compute shader only: writes the average luminance into the step buffer
-        ApplyExposure = 7,    ///< compute shader only: reads the step buffer
-        Noise = 8
+        ApplyExposure    = 7, ///< compute shader only: reads the step buffer
+        Noise            = 8
     };
 
     constexpr const char* ToString(Effect effect)
@@ -42,8 +42,9 @@ namespace Droplet::Graphics::Vulkan::PostProcess
     struct PushConstants
     {
         Effect effect = Effect::Passthrough;
-        float amount = 1.0f;
-        float time = 0.0f;
+        float amount  = 1.0f;
+        float time    = 0.0f;
     };
+
     static_assert(sizeof(PushConstants) == 12);
 }

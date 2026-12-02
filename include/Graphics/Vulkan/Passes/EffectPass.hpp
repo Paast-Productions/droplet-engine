@@ -21,22 +21,22 @@ namespace Droplet::Graphics::Vulkan
     class EffectPass
     {
     public:
-        static constexpr std::uint32_t MAX_EFFECT_PASSES_PER_FRAME{32}; ///< sets per frame slot's pool
-        static constexpr std::uint32_t WORK_GROUP_SIZE{8}; ///< matches numthreads in Shaders/postprocess.cs.slang
+        static constexpr std::uint32_t MAX_EFFECT_PASSES_PER_FRAME{ 32 }; ///< sets per frame slot's pool
+        static constexpr std::uint32_t WORK_GROUP_SIZE{ 8 }; ///< matches numthreads in Shaders/postprocess.cs.slang
 
         /// Format of the images a compute effect writes; matches the shader's storage image. sRGB formats cannot
         /// be storage images, so a compute step writes RGBA16F and a later graphics pass writes the view's target.
-        static constexpr vk::Format IMAGE_FORMAT{vk::Format::eR16G16B16A16Sfloat};
+        static constexpr auto IMAGE_FORMAT{ vk::Format::eR16G16B16A16Sfloat };
 
         /// @brief Creates the sampler, layouts and one descriptor pool per frame slot.
         /// @param context must outlive the pass
         EffectPass(const Context& context, std::uint32_t framesInFlight);
         ~EffectPass() = default;
 
-        EffectPass(const EffectPass&) = delete;
+        EffectPass(const EffectPass&)            = delete;
         EffectPass& operator=(const EffectPass&) = delete;
-        EffectPass(EffectPass&&) = delete;
-        EffectPass& operator=(EffectPass&&) = delete;
+        EffectPass(EffectPass&&)                 = delete;
+        EffectPass& operator=(EffectPass&&)      = delete;
 
         /// @brief SPIR-V of the post-process compute shader's entry points.
         struct ShaderCode
@@ -76,22 +76,23 @@ namespace Droplet::Graphics::Vulkan
         /// @brief Allocates a set from the current slot's pool and points it at the step's images and buffer; a
         ///        null one is left unwritten (its entry point does not use it).
         [[nodiscard]] vk::DescriptorSet AllocateStepSet(
-            vk::ImageView source, vk::ImageView destination, vk::Buffer stepBuffer);
+            vk::ImageView source,
+            vk::ImageView destination,
+            vk::Buffer stepBuffer);
 
         const vk::raii::Device& Device() const noexcept;
 
-    private:
         const Context* m_context; ///< Not owned; outlives the pass.
         std::uint32_t m_framesInFlight;
-        std::uint32_t m_frameSlot{0}; ///< Slot of the frame being recorded (BeginFrame)
+        std::uint32_t m_frameSlot{ 0 }; ///< Slot of the frame being recorded (BeginFrame)
 
         // == Pipeline ==
-        vk::raii::DescriptorSetLayout m_descriptorSetLayout{nullptr};
-        vk::raii::Sampler m_sampler{nullptr};
-        vk::raii::PipelineLayout m_pipelineLayout{nullptr};
-        vk::raii::Pipeline m_imageEffectPipeline{nullptr};
-        vk::raii::Pipeline m_measureLuminancePipeline{nullptr};
-        vk::raii::Pipeline m_applyExposurePipeline{nullptr};
+        vk::raii::DescriptorSetLayout m_descriptorSetLayout{ nullptr };
+        vk::raii::Sampler m_sampler{ nullptr };
+        vk::raii::PipelineLayout m_pipelineLayout{ nullptr };
+        vk::raii::Pipeline m_imageEffectPipeline{ nullptr };
+        vk::raii::Pipeline m_measureLuminancePipeline{ nullptr };
+        vk::raii::Pipeline m_applyExposurePipeline{ nullptr };
 
         // == Descriptors ==
         std::vector<vk::raii::DescriptorPool> m_framePools; ///< one per frame slot; reset whole, never freed per set

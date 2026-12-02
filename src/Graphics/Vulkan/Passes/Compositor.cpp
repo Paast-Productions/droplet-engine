@@ -19,18 +19,18 @@ namespace
     {
         const vk::ShaderModuleCreateInfo createInfo{
             .codeSize = spirv.size() * sizeof(std::uint32_t),
-            .pCode = spirv.data()
+            .pCode    = spirv.data()
         };
 
-        return {device, createInfo};
+        return { device, createInfo };
     }
 }
 
 using namespace Droplet::Graphics::Vulkan;
 
 Compositor::Compositor(const Context& context, std::uint32_t framesInFlight)
-    : m_context{&context},
-      m_framesInFlight{framesInFlight}
+: m_context{ &context },
+  m_framesInFlight{ framesInFlight }
 {
     CreateDescriptorSetLayout();
     CreateSampler();
@@ -42,7 +42,7 @@ void Compositor::CreateShaderModules(
     const std::vector<std::uint32_t>& vertexSpirv,
     const std::vector<std::uint32_t>& fragmentSpirv)
 {
-    m_vertexShaderModule = CreateShaderModule(Device(), vertexSpirv);
+    m_vertexShaderModule   = CreateShaderModule(Device(), vertexSpirv);
     m_fragmentShaderModule = CreateShaderModule(Device(), fragmentSpirv);
     m_pipelines.clear(); // rebuilt with the new shaders on next use
 }
@@ -50,18 +50,20 @@ void Compositor::CreateShaderModules(
 vk::Pipeline Compositor::PipelineFor(vk::Format colorFormat)
 {
     if (const auto pipelineIt = m_pipelines.find(colorFormat); pipelineIt != m_pipelines.end())
+    {
         return *pipelineIt->second;
+    }
 
     const std::array shaderStages{
         vk::PipelineShaderStageCreateInfo{
-            .stage = vk::ShaderStageFlagBits::eVertex,
+            .stage  = vk::ShaderStageFlagBits::eVertex,
             .module = m_vertexShaderModule,
-            .pName = "vMain"
+            .pName  = "vMain"
         },
         vk::PipelineShaderStageCreateInfo{
-            .stage = vk::ShaderStageFlagBits::eFragment,
+            .stage  = vk::ShaderStageFlagBits::eFragment,
             .module = m_fragmentShaderModule,
-            .pName = "fMain"
+            .pName  = "fMain"
         }
     };
 
@@ -72,67 +74,67 @@ vk::Pipeline Compositor::PipelineFor(vk::Format colorFormat)
 
     const vk::PipelineDynamicStateCreateInfo dynamicStateInfo{
         .dynamicStateCount = static_cast<std::uint32_t>(dynamicStates.size()),
-        .pDynamicStates = dynamicStates.data()
+        .pDynamicStates    = dynamicStates.data()
     };
 
     // no vertex attribute or buffers
-    const vk::PipelineVertexInputStateCreateInfo vertexInputInfo{};
+    constexpr vk::PipelineVertexInputStateCreateInfo vertexInputInfo{};
 
-    const vk::PipelineInputAssemblyStateCreateInfo inputAssemblyInfo{
-        .topology = vk::PrimitiveTopology::eTriangleList,
+    constexpr vk::PipelineInputAssemblyStateCreateInfo inputAssemblyInfo{
+        .topology               = vk::PrimitiveTopology::eTriangleList,
         .primitiveRestartEnable = vk::False
     };
 
-    const vk::PipelineViewportStateCreateInfo viewportStateInfo{
+    constexpr vk::PipelineViewportStateCreateInfo viewportStateInfo{
         .viewportCount = 1,
-        .pViewports = nullptr,
-        .scissorCount = 1,
-        .pScissors = nullptr
+        .pViewports    = nullptr,
+        .scissorCount  = 1,
+        .pScissors     = nullptr
     };
 
-    const vk::PipelineRasterizationStateCreateInfo rasterStateInfo{
+    constexpr vk::PipelineRasterizationStateCreateInfo rasterStateInfo{
         .polygonMode = vk::PolygonMode::eFill,
-        .cullMode = vk::CullModeFlagBits::eNone,
-        .frontFace = vk::FrontFace::eCounterClockwise,
-        .lineWidth = 1.0f
+        .cullMode    = vk::CullModeFlagBits::eNone,
+        .frontFace   = vk::FrontFace::eCounterClockwise,
+        .lineWidth   = 1.0f
     };
 
-    const vk::PipelineMultisampleStateCreateInfo multisampleInfo{
+    constexpr vk::PipelineMultisampleStateCreateInfo multisampleInfo{
         .rasterizationSamples = vk::SampleCountFlagBits::e1
     };
 
-    const vk::PipelineColorBlendAttachmentState colorBlendAttachment{
-        .blendEnable = vk::False,
+    constexpr vk::PipelineColorBlendAttachmentState colorBlendAttachment{
+        .blendEnable    = vk::False,
         .colorWriteMask = vk::ColorComponentFlagBits::eR |
-        vk::ColorComponentFlagBits::eG |
-        vk::ColorComponentFlagBits::eB |
-        vk::ColorComponentFlagBits::eA
+                          vk::ColorComponentFlagBits::eG |
+                          vk::ColorComponentFlagBits::eB |
+                          vk::ColorComponentFlagBits::eA
     };
 
     const vk::PipelineColorBlendStateCreateInfo colorBlendInfo{
         .attachmentCount = 1,
-        .pAttachments = &colorBlendAttachment
+        .pAttachments    = &colorBlendAttachment
     };
 
     const vk::StructureChain<vk::GraphicsPipelineCreateInfo, vk::PipelineRenderingCreateInfo> pipelineCreateChain{
         {
-            .stageCount = static_cast<std::uint32_t>(shaderStages.size()),
-            .pStages = shaderStages.data(),
-            .pVertexInputState = &vertexInputInfo,
+            .stageCount          = static_cast<std::uint32_t>(shaderStages.size()),
+            .pStages             = shaderStages.data(),
+            .pVertexInputState   = &vertexInputInfo,
             .pInputAssemblyState = &inputAssemblyInfo,
-            .pViewportState = &viewportStateInfo,
+            .pViewportState      = &viewportStateInfo,
             .pRasterizationState = &rasterStateInfo,
-            .pMultisampleState = &multisampleInfo,
-            .pColorBlendState = &colorBlendInfo,
-            .pDynamicState = &dynamicStateInfo,
-            .layout = *m_pipelineLayout,
-            .renderPass = nullptr
+            .pMultisampleState   = &multisampleInfo,
+            .pColorBlendState    = &colorBlendInfo,
+            .pDynamicState       = &dynamicStateInfo,
+            .layout              = *m_pipelineLayout,
+            .renderPass          = nullptr
         },
         {
-            .viewMask = 0,
-            .colorAttachmentCount = 1,
+            .viewMask                = 0,
+            .colorAttachmentCount    = 1,
             .pColorAttachmentFormats = &colorFormat,
-            .depthAttachmentFormat = vk::Format::eUndefined,
+            .depthAttachmentFormat   = vk::Format::eUndefined,
             .stencilAttachmentFormat = vk::Format::eUndefined
         }
     };
@@ -140,7 +142,8 @@ vk::Pipeline Compositor::PipelineFor(vk::Format colorFormat)
     // dynamic rendering: the colour format is part of the pipeline, hence one per format
     const auto [pipelineIt, inserted] = m_pipelines.emplace(
         colorFormat,
-        vk::raii::Pipeline(Device(), nullptr, pipelineCreateChain.get<vk::GraphicsPipelineCreateInfo>()));
+        vk::raii::Pipeline(Device(), nullptr, pipelineCreateChain.get<vk::GraphicsPipelineCreateInfo>())
+    );
     return *pipelineIt->second;
 }
 
@@ -162,21 +165,21 @@ void Compositor::RecordFullscreen(
     const PostProcess::PushConstants& pushConstants)
 {
     const vk::RenderingAttachmentInfo colorAttachment{
-        .imageView = destination,
+        .imageView   = destination,
         .imageLayout = vk::ImageLayout::eColorAttachmentOptimal,
-        .loadOp = vk::AttachmentLoadOp::eClear,
-        .storeOp = vk::AttachmentStoreOp::eStore,
-        .clearValue = m_defaultClearColor
+        .loadOp      = vk::AttachmentLoadOp::eClear,
+        .storeOp     = vk::AttachmentStoreOp::eStore,
+        .clearValue  = m_defaultClearColor
     };
 
     const vk::RenderingInfo renderingInfo{
         .renderArea = {
-            .offset = {.x = 0, .y = 0},
+            .offset = { .x = 0, .y = 0 },
             .extent = extent
         },
-        .layerCount = 1,
+        .layerCount           = 1,
         .colorAttachmentCount = 1,
-        .pColorAttachments = &colorAttachment
+        .pColorAttachments    = &colorAttachment
     };
 
     // -- begin render pass --
@@ -198,7 +201,7 @@ void Compositor::RecordFullscreen(
         };
 
         const vk::Rect2D scissor{
-            .offset = {.x = 0, .y = 0},
+            .offset = { .x = 0, .y = 0 },
             .extent = extent
         };
 
@@ -210,14 +213,16 @@ void Compositor::RecordFullscreen(
             *m_pipelineLayout,
             0,
             AllocateSourceSet(source),
-            nullptr);
+            nullptr
+        );
 
         commandBuffer.pushConstants(
             *m_pipelineLayout,
             vk::ShaderStageFlagBits::eFragment,
             0,
             sizeof(PostProcess::PushConstants),
-            &pushConstants);
+            &pushConstants
+        );
 
         commandBuffer.draw(3, 1, 0, 0);
     }
@@ -228,15 +233,15 @@ void Compositor::RecordFullscreen(
 void Compositor::CreateDescriptorSetLayout()
 {
     constexpr vk::DescriptorSetLayoutBinding binding{
-        .binding = 0,
-        .descriptorType = vk::DescriptorType::eCombinedImageSampler,
+        .binding         = 0,
+        .descriptorType  = vk::DescriptorType::eCombinedImageSampler,
         .descriptorCount = 1,
-        .stageFlags = vk::ShaderStageFlagBits::eFragment
+        .stageFlags      = vk::ShaderStageFlagBits::eFragment
     };
 
     const vk::DescriptorSetLayoutCreateInfo createInfo{
         .bindingCount = 1,
-        .pBindings = &binding
+        .pBindings    = &binding
     };
 
     m_descriptorSetLayout = vk::raii::DescriptorSetLayout(Device(), createInfo);
@@ -245,58 +250,60 @@ void Compositor::CreateDescriptorSetLayout()
 void Compositor::CreateSampler()
 {
     constexpr vk::SamplerCreateInfo createInfo{
-        .magFilter = vk::Filter::eLinear,
-        .minFilter = vk::Filter::eLinear,
-        .mipmapMode = vk::SamplerMipmapMode::eNearest,
-        .addressModeU = vk::SamplerAddressMode::eClampToEdge,
-        .addressModeV = vk::SamplerAddressMode::eClampToEdge,
-        .addressModeW = vk::SamplerAddressMode::eClampToEdge,
-        .mipLodBias = 0.0f,
-        .anisotropyEnable = vk::False,
-        .maxAnisotropy = 1.0f,
-        .compareEnable = vk::False,
-        .compareOp = vk::CompareOp::eAlways,
-        .minLod = 0.0f,
-        .maxLod = 0.0f,
-        .borderColor = vk::BorderColor::eFloatOpaqueBlack,
+        .magFilter               = vk::Filter::eLinear,
+        .minFilter               = vk::Filter::eLinear,
+        .mipmapMode              = vk::SamplerMipmapMode::eNearest,
+        .addressModeU            = vk::SamplerAddressMode::eClampToEdge,
+        .addressModeV            = vk::SamplerAddressMode::eClampToEdge,
+        .addressModeW            = vk::SamplerAddressMode::eClampToEdge,
+        .mipLodBias              = 0.0f,
+        .anisotropyEnable        = vk::False,
+        .maxAnisotropy           = 1.0f,
+        .compareEnable           = vk::False,
+        .compareOp               = vk::CompareOp::eAlways,
+        .minLod                  = 0.0f,
+        .maxLod                  = 0.0f,
+        .borderColor             = vk::BorderColor::eFloatOpaqueBlack,
         .unnormalizedCoordinates = vk::False
     };
 
-    m_sampler = vk::raii::Sampler{Device(), createInfo};
+    m_sampler = vk::raii::Sampler{ Device(), createInfo };
 }
 
 void Compositor::CreateDescriptorPools()
 {
-    const vk::DescriptorPoolSize poolSize{
-        .type = vk::DescriptorType::eCombinedImageSampler,
+    constexpr vk::DescriptorPoolSize poolSize{
+        .type            = vk::DescriptorType::eCombinedImageSampler,
         .descriptorCount = MAX_FULLSCREEN_PASSES_PER_FRAME
     };
 
     // no eFreeDescriptorSet: sets are never freed one by one, the whole pool is reset (BeginFrame)
     const vk::DescriptorPoolCreateInfo poolCreateInfo{
-        .maxSets = MAX_FULLSCREEN_PASSES_PER_FRAME,
+        .maxSets       = MAX_FULLSCREEN_PASSES_PER_FRAME,
         .poolSizeCount = 1,
-        .pPoolSizes = &poolSize,
+        .pPoolSizes    = &poolSize,
     };
 
     m_framePools.reserve(m_framesInFlight);
     for (std::uint32_t frameSlot = 0; frameSlot < m_framesInFlight; ++frameSlot)
+    {
         m_framePools.emplace_back(Device(), poolCreateInfo);
+    }
 }
 
 void Compositor::CreatePipelineLayout()
 {
-    const vk::PushConstantRange pushConstantRange{
+    constexpr vk::PushConstantRange pushConstantRange{
         .stageFlags = vk::ShaderStageFlagBits::eFragment,
-        .offset = 0,
-        .size = sizeof(PostProcess::PushConstants)
+        .offset     = 0,
+        .size       = sizeof(PostProcess::PushConstants)
     };
 
     const vk::PipelineLayoutCreateInfo createInfo{
-        .setLayoutCount = 1,
-        .pSetLayouts = &*m_descriptorSetLayout,
+        .setLayoutCount         = 1,
+        .pSetLayouts            = &*m_descriptorSetLayout,
         .pushConstantRangeCount = 1,
-        .pPushConstantRanges = &pushConstantRange
+        .pPushConstantRanges    = &pushConstantRange
     };
 
     m_pipelineLayout = vk::raii::PipelineLayout(Device(), createInfo);
@@ -306,34 +313,36 @@ vk::DescriptorSet Compositor::AllocateSourceSet(vk::ImageView source)
 {
     const vk::DescriptorSetLayout layout = *m_descriptorSetLayout;
     const vk::DescriptorSetAllocateInfo allocateInfo{
-        .descriptorPool = *m_framePools[m_frameSlot],
+        .descriptorPool     = *m_framePools[m_frameSlot],
         .descriptorSetCount = 1,
-        .pSetLayouts = &layout
+        .pSetLayouts        = &layout
     };
 
     // A plain handle, not vk::raii::DescriptorSet: a RAII set frees itself on destruction, which needs
     // eFreeDescriptorSet on the pool. The pool owns it until the slot's next reset, so call through the device's
     // dispatcher (the same function table the RAII wrappers use).
     vk::DescriptorSet descriptorSet{};
-    Vulkan::Utils::CheckResult(
+    Utils::CheckResult(
         static_cast<vk::Result>(Device().getDispatcher()->vkAllocateDescriptorSets(
             *Device(),
             reinterpret_cast<const VkDescriptorSetAllocateInfo*>(&allocateInfo),
-            reinterpret_cast<VkDescriptorSet*>(&descriptorSet))),
-        "Compositor: descriptor pool of the frame slot is exhausted (too many fullscreen passes)");
+            reinterpret_cast<VkDescriptorSet*>(&descriptorSet)
+        )),
+        "Compositor: descriptor pool of the frame slot is exhausted (too many fullscreen passes)"
+    );
 
     const vk::DescriptorImageInfo imageInfo{
-        .sampler = *m_sampler,
-        .imageView = source,
+        .sampler     = *m_sampler,
+        .imageView   = source,
         .imageLayout = vk::ImageLayout::eShaderReadOnlyOptimal
     };
     const vk::WriteDescriptorSet write{
-        .dstSet = descriptorSet,
-        .dstBinding = 0,
+        .dstSet          = descriptorSet,
+        .dstBinding      = 0,
         .dstArrayElement = 0,
         .descriptorCount = 1,
-        .descriptorType = vk::DescriptorType::eCombinedImageSampler,
-        .pImageInfo = &imageInfo
+        .descriptorType  = vk::DescriptorType::eCombinedImageSampler,
+        .pImageInfo      = &imageInfo
     };
     Device().updateDescriptorSets(write, {});
 

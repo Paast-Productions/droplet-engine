@@ -44,10 +44,10 @@ namespace Droplet::Graphics::Vulkan
         RenderDevice(const Context& context, std::uint32_t framesInFlight);
 
         // no copy no move
-        RenderDevice(const RenderDevice&) = delete;
+        RenderDevice(const RenderDevice&)            = delete;
         RenderDevice& operator=(const RenderDevice&) = delete;
-        RenderDevice(RenderDevice&&) = delete;
-        RenderDevice& operator=(RenderDevice&&) = delete;
+        RenderDevice(RenderDevice&&)                 = delete;
+        RenderDevice& operator=(RenderDevice&&)      = delete;
 
         /// @brief Starts a frame: resources resolved from here on count as used.
         void BeginFrame();
@@ -94,11 +94,11 @@ namespace Droplet::Graphics::Vulkan
 
     private:
         // dependency order top to bottom
-        FrameSubmitter m_frameSubmitter;  ///< Command buffers and submits per graph submission, timeline per queue
-        TextureTable m_textureTable;      ///< Outlives the deletion queue, which frees retired slots into it
-        DeletionQueue m_deletionQueue;    ///< Destroyed after the resources that retire into it
-        GpuResourceManager m_resources;   ///< Retires evicted and replaced resources into m_deletionQueue
-        ShaderLibrary m_shaders;          ///< Scene shaders; owns the Slang compiler
+        FrameSubmitter m_frameSubmitter; ///< Command buffers and submits per graph submission, timeline per queue
+        TextureTable m_textureTable;     ///< Outlives the deletion queue, which frees retired slots into it
+        DeletionQueue m_deletionQueue;   ///< Destroyed after the resources that retire into it
+        GpuResourceManager m_resources;  ///< Retires evicted and replaced resources into m_deletionQueue
+        ShaderLibrary m_shaders;         ///< Scene shaders; owns the Slang compiler
         std::vector<ReleaseListener> m_releaseListeners;
     };
 }

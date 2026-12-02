@@ -46,25 +46,27 @@ namespace Droplet::Graphics::Vulkan
             {
                 glm::vec3 normal, right, up;
             };
-            static constexpr std::array<Face, 6> faces{ {
-                {.normal = {1.f, 0.f, 0.f},  .right = {0.f, 0.f, -1.f}, .up = {0.f, 1.f, 0.f}},
-                {.normal = {-1.f, 0.f, 0.f}, .right = {0.f, 0.f, 1.f},  .up = {0.f, 1.f, 0.f}},
-                {.normal = {0.f, 1.f, 0.f},  .right = {1.f, 0.f, 0.f},  .up = {0.f, 0.f, -1.f}},
-                {.normal = {0.f, -1.f, 0.f}, .right = {1.f, 0.f, 0.f},  .up = {0.f, 0.f, 1.f}},
-                {.normal = {0.f, 0.f, 1.f},  .right = {1.f, 0.f, 0.f},  .up = {0.f, 1.f, 0.f}},
-                {.normal = {0.f, 0.f, -1.f}, .right = {-1.f, 0.f, 0.f}, .up = {0.f, 1.f, 0.f}},
-            } };
+            static constexpr std::array<Face, 6> faces{
+                {
+                    { .normal = { 1.f, 0.f, 0.f }, .right = { 0.f, 0.f, -1.f }, .up = { 0.f, 1.f, 0.f } },
+                    { .normal = { -1.f, 0.f, 0.f }, .right = { 0.f, 0.f, 1.f }, .up = { 0.f, 1.f, 0.f } },
+                    { .normal = { 0.f, 1.f, 0.f }, .right = { 1.f, 0.f, 0.f }, .up = { 0.f, 0.f, -1.f } },
+                    { .normal = { 0.f, -1.f, 0.f }, .right = { 1.f, 0.f, 0.f }, .up = { 0.f, 0.f, 1.f } },
+                    { .normal = { 0.f, 0.f, 1.f }, .right = { 1.f, 0.f, 0.f }, .up = { 0.f, 1.f, 0.f } },
+                    { .normal = { 0.f, 0.f, -1.f }, .right = { -1.f, 0.f, 0.f }, .up = { 0.f, 1.f, 0.f } },
+                }
+            };
             for (const Face& face : faces)
             {
-                const auto base = static_cast<std::uint32_t>(vertices.size());
+                const auto base        = static_cast<std::uint32_t>(vertices.size());
                 const glm::vec3 center = face.normal * halfExtent;
-                const glm::vec3 right = face.right * halfExtent;
-                const glm::vec3 up = face.up * halfExtent;
-                vertices.push_back({ .position = center - right - up, .normal = face.normal, .uv = {0.0f, 1.0f} });
-                vertices.push_back({ .position = center + right - up, .normal = face.normal, .uv = {1.0f, 1.0f} });
-                vertices.push_back({ .position = center + right + up, .normal = face.normal, .uv = {1.0f, 0.0f} });
-                vertices.push_back({ .position = center - right + up, .normal = face.normal, .uv = {0.0f, 0.0f} });
-                for (const std::uint32_t corner : {0u, 1u, 2u, 0u, 2u, 3u})
+                const glm::vec3 right  = face.right * halfExtent;
+                const glm::vec3 up     = face.up * halfExtent;
+                vertices.push_back({ .position = center - right - up, .normal = face.normal, .uv = { 0.0f, 1.0f } });
+                vertices.push_back({ .position = center + right - up, .normal = face.normal, .uv = { 1.0f, 1.0f } });
+                vertices.push_back({ .position = center + right + up, .normal = face.normal, .uv = { 1.0f, 0.0f } });
+                vertices.push_back({ .position = center - right + up, .normal = face.normal, .uv = { 0.0f, 0.0f } });
+                for (const std::uint32_t corner : { 0u, 1u, 2u, 0u, 2u, 3u })
                 {
                     indices.push_back(base + corner);
                 }
@@ -72,8 +74,11 @@ namespace Droplet::Graphics::Vulkan
         }
 
         /// @brief Tightly packed RGBA8 pixels of a `size` x `size` checker with `cells` x `cells` squares.
-        std::vector<std::byte> MakeChecker(std::uint32_t size, std::uint32_t cells,
-                                           std::array<std::uint8_t, 4> first, std::array<std::uint8_t, 4> second)
+        std::vector<std::byte> MakeChecker(
+            std::uint32_t size,
+            std::uint32_t cells,
+            std::array<std::uint8_t, 4> first,
+            std::array<std::uint8_t, 4> second)
         {
             std::vector<std::byte> pixels;
             pixels.reserve(std::size_t{ size } * size * 4);
@@ -116,7 +121,9 @@ namespace Droplet::Graphics::Vulkan
 
                 Residency& residency = resource->residency;
                 if (residency.lastUsedFrame == frameIndex)
+                {
                     residency.lastUsedRetireValues = frameRetireValues;
+                }
 
                 if (!residency.pinned && frameIndex - residency.lastUsedFrame >= idleFrames)
                 {
@@ -133,12 +140,15 @@ namespace Droplet::Graphics::Vulkan
     }
 
     GpuResourceManager::GpuResourceManager(
-        const Context& context, DeletionQueue& deletionQueue, TextureTable& textureTable, std::uint32_t idleFramesBeforeEviction)
-        : m_context(&context),
-          m_deletionQueue(&deletionQueue),
-          m_textureTable(&textureTable),
-          m_uploader(context),
-          m_idleFramesBeforeEviction(idleFramesBeforeEviction)
+        const Context& context,
+        DeletionQueue& deletionQueue,
+        TextureTable& textureTable,
+        std::uint32_t idleFramesBeforeEviction)
+    : m_context(&context),
+      m_deletionQueue(&deletionQueue),
+      m_textureTable(&textureTable),
+      m_uploader(context),
+      m_idleFramesBeforeEviction(idleFramesBeforeEviction)
     {
         GetOrCreateSampler(Common::TextureSampling{}); // DefaultSampler()
         CreatePlaceholders();
@@ -155,14 +165,25 @@ namespace Droplet::Graphics::Vulkan
         constexpr std::array<std::uint8_t, 4> BLUE{ 30, 60, 255, 255 };
         constexpr std::array<std::uint8_t, 4> MAGENTA{ 255, 0, 255, 255 };
         const std::vector<std::byte> checker = MakeChecker(64, 8, BLUE, MAGENTA);
-        m_placeholderTexture = CreateTexture(64, 64, Common::PixelFormat::RGBA8_SRGB, checker,
-                                             Common::TextureSampling{ .filter = Common::TextureFilter::Nearest });
+        m_placeholderTexture                 = CreateTexture(
+            64,
+            64,
+            Common::PixelFormat::RGBA8_SRGB,
+            checker,
+            Common::TextureSampling{ .filter = Common::TextureFilter::Nearest }
+        );
 
         // objects that have no texture at all
         constexpr std::array<std::byte, 4> whitePixel{
-            std::byte{ 0xFF }, std::byte{ 0xFF }, std::byte{ 0xFF }, std::byte{ 0xFF } };
-        m_whiteTexture = CreateTexture(1, 1, Common::PixelFormat::RGBA8_UNORM, whitePixel,
-                                       Common::TextureSampling{ .generateMips = false });
+            std::byte{ 0xFF }, std::byte{ 0xFF }, std::byte{ 0xFF }, std::byte{ 0xFF }
+        };
+        m_whiteTexture = CreateTexture(
+            1,
+            1,
+            Common::PixelFormat::RGBA8_UNORM,
+            whitePixel,
+            Common::TextureSampling{ .generateMips = false }
+        );
     }
 
     void GpuResourceManager::BeginFrame()
@@ -176,32 +197,39 @@ namespace Droplet::Graphics::Vulkan
         const auto sameFilteringAs = [&sampling](const CachedSampler& cached)
         {
             return cached.sampling.filter == sampling.filter && cached.sampling.repeat == sampling.repeat
-                && cached.sampling.maxAnisotropy == sampling.maxAnisotropy;
+                   && cached.sampling.maxAnisotropy == sampling.maxAnisotropy;
         };
         if (const auto cachedIt = std::ranges::find_if(m_samplers, sameFilteringAs); cachedIt != m_samplers.end())
+        {
             return *cachedIt->sampler;
+        }
 
-        const bool nearest = sampling.filter == Common::TextureFilter::Nearest;
-        const vk::Filter filter = nearest ? vk::Filter::eNearest : vk::Filter::eLinear;
+        const bool nearest                       = sampling.filter == Common::TextureFilter::Nearest;
+        const vk::Filter filter                  = nearest ? vk::Filter::eNearest : vk::Filter::eLinear;
         const vk::SamplerAddressMode addressMode =
             sampling.repeat ? vk::SamplerAddressMode::eRepeat : vk::SamplerAddressMode::eClampToEdge;
         const float anisotropy = std::clamp(sampling.maxAnisotropy, 1.0f, m_context->GetMaxSamplerAnisotropy());
 
-        m_samplers.push_back({
-            .sampling = sampling,
-            .sampler = vk::raii::Sampler(m_context->GetDevice(), vk::SamplerCreateInfo{
-                .magFilter = filter,
-                .minFilter = filter,
-                .mipmapMode = nearest ? vk::SamplerMipmapMode::eNearest : vk::SamplerMipmapMode::eLinear,
-                .addressModeU = addressMode,
-                .addressModeV = addressMode,
-                .addressModeW = addressMode,
-                .anisotropyEnable = anisotropy > 1.0f ? vk::True : vk::False,
-                .maxAnisotropy = anisotropy,
-                .maxLod = vk::LodClampNone,
-                .borderColor = vk::BorderColor::eIntOpaqueBlack
-            })
-        });
+        m_samplers.push_back(
+            {
+                .sampling = sampling,
+                .sampler  = vk::raii::Sampler(
+                    m_context->GetDevice(),
+                    vk::SamplerCreateInfo{
+                        .magFilter        = filter,
+                        .minFilter        = filter,
+                        .mipmapMode       = nearest ? vk::SamplerMipmapMode::eNearest : vk::SamplerMipmapMode::eLinear,
+                        .addressModeU     = addressMode,
+                        .addressModeV     = addressMode,
+                        .addressModeW     = addressMode,
+                        .anisotropyEnable = anisotropy > 1.0f ? vk::True : vk::False,
+                        .maxAnisotropy    = anisotropy,
+                        .maxLod           = vk::LodClampNone,
+                        .borderColor      = vk::BorderColor::eIntOpaqueBlack
+                    }
+                )
+            }
+        );
         return *m_samplers.back().sampler;
     }
 
@@ -210,45 +238,83 @@ namespace Droplet::Graphics::Vulkan
         DeletionQueue& deletionQueue = *m_deletionQueue;
         EvictedResources evicted;
         evicted.replaced = std::exchange(m_replacedSinceEndFrame, 0u);
-        evicted.meshes = EvictIdle(m_meshLookup, m_meshes, m_frameIndex, m_idleFramesBeforeEviction,
-                                   frameRetireValues, deletionQueue)
-                       + EvictIdle(m_dynamicMeshLookup, m_meshes, m_frameIndex, m_idleFramesBeforeEviction,
-                                   frameRetireValues, deletionQueue);
-        evicted.textures = EvictIdle(m_textureLookup, m_textures, m_frameIndex, m_idleFramesBeforeEviction,
-                                     frameRetireValues, deletionQueue);
-        evicted.targets = EvictIdle(m_targetLookup, m_targets, m_frameIndex, m_idleFramesBeforeEviction,
-                                    frameRetireValues, deletionQueue)
-                        + EvictIdle(m_historyLookup, m_targets, m_frameIndex, m_idleFramesBeforeEviction,
-                                    frameRetireValues, deletionQueue);
+        evicted.meshes   = EvictIdle(
+                               m_meshLookup,
+                               m_meshes,
+                               m_frameIndex,
+                               m_idleFramesBeforeEviction,
+                               frameRetireValues,
+                               deletionQueue
+                           )
+                           + EvictIdle(
+                               m_dynamicMeshLookup,
+                               m_meshes,
+                               m_frameIndex,
+                               m_idleFramesBeforeEviction,
+                               frameRetireValues,
+                               deletionQueue
+                           );
+        evicted.textures = EvictIdle(
+            m_textureLookup,
+            m_textures,
+            m_frameIndex,
+            m_idleFramesBeforeEviction,
+            frameRetireValues,
+            deletionQueue
+        );
+        evicted.targets = EvictIdle(
+                              m_targetLookup,
+                              m_targets,
+                              m_frameIndex,
+                              m_idleFramesBeforeEviction,
+                              frameRetireValues,
+                              deletionQueue
+                          )
+                          + EvictIdle(
+                              m_historyLookup,
+                              m_targets,
+                              m_frameIndex,
+                              m_idleFramesBeforeEviction,
+                              frameRetireValues,
+                              deletionQueue
+                          );
         return evicted;
     }
 
     void GpuResourceManager::Pin(Render::TextureHandle handle)
     {
         if (GpuTexture* texture = m_textures.Get(handle))
+        {
             texture->residency.pinned = true;
+        }
     }
 
     Render::MeshHandle GpuResourceManager::CreateMesh(
-        std::span<const std::byte> vertexData, std::uint32_t vertexStride, std::span<const std::uint32_t> indices)
+        std::span<const std::byte> vertexData,
+        std::uint32_t vertexStride,
+        std::span<const std::uint32_t> indices)
     {
         if (vertexData.empty() || vertexStride == 0 || vertexData.size() % vertexStride != 0)
+        {
             throw std::invalid_argument("Mesh has no vertices, or its data is not whole vertices");
+        }
 
         GpuMesh gpu;
         gpu.vertexCount = static_cast<std::uint32_t>(vertexData.size() / vertexStride);
-        gpu.indexCount = static_cast<std::uint32_t>(indices.size());
+        gpu.indexCount  = static_cast<std::uint32_t>(indices.size());
         MarkUsed(gpu.residency);
         gpu.vertexBuffer = m_uploader.CreateDeviceBuffer(
             vertexData.data(),
             vertexData.size_bytes(),
-            vk::BufferUsageFlagBits::eVertexBuffer);
+            vk::BufferUsageFlagBits::eVertexBuffer
+        );
         if (!indices.empty()) // none: drawn in vertex order
         {
-        gpu.indexBuffer = m_uploader.CreateDeviceBuffer(
-            indices.data(),
-            indices.size_bytes(),
-            vk::BufferUsageFlagBits::eIndexBuffer);
+            gpu.indexBuffer = m_uploader.CreateDeviceBuffer(
+                indices.data(),
+                indices.size_bytes(),
+                vk::BufferUsageFlagBits::eIndexBuffer
+            );
         }
         return m_meshes.Add(std::move(gpu));
     }
@@ -259,20 +325,23 @@ namespace Droplet::Graphics::Vulkan
         gpu.desc = desc;
         MarkUsed(gpu.residency);
         gpu.target = RenderTarget::Create(
-            m_context->GetAllocator(), m_context->GetPhysicalDevice(), m_context->GetDevice(),
+            m_context->GetAllocator(),
+            m_context->GetPhysicalDevice(),
+            m_context->GetDevice(),
             RenderTargetCreateInfo{
                 .image = {
-                    .extent = {.width = desc.extent.width, .height = desc.extent.height},
+                    .extent = { .width = desc.extent.width, .height = desc.extent.height },
                     .format = ToVk(desc.format),
-                    .usage = vk::ImageUsageFlagBits::eColorAttachment |
-                    vk::ImageUsageFlagBits::eSampled |
-                    vk::ImageUsageFlagBits::eTransferSrc | // copied into its history
-                    vk::ImageUsageFlagBits::eTransferDst,  // is a history
+                    .usage  = vk::ImageUsageFlagBits::eColorAttachment |
+                              vk::ImageUsageFlagBits::eSampled |
+                              vk::ImageUsageFlagBits::eTransferSrc | // copied into its history
+                              vk::ImageUsageFlagBits::eTransferDst,  // is a history
                     // drawn on the graphics queue, copied on the transfer queue (the render graph does no
                     // queue-family ownership transfers)
                     .sharedQueueFamilies = m_context->GetQueueInfo().UniqueFamilies()
                 }
-            });
+            }
+        );
         // Stays Undefined: the render graph's first pass that touches it transitions it.
         // Sampling it before it has ever been rendered is invalid, so the graph must order producer first.
         gpu.slot = m_textureTable->Add(gpu.target.GetImageView(), DefaultSampler());
@@ -283,10 +352,14 @@ namespace Droplet::Graphics::Vulkan
     {
         const auto cachedMesh = m_meshLookup.find(id);
         if (cachedMesh == m_meshLookup.end())
+        {
             return {};
+        }
         GpuMesh* existing = m_meshes.Get(cachedMesh->second);
         if (!existing)
+        {
             return {};
+        }
         MarkUsed(existing->residency);
         return cachedMesh->second;
     }
@@ -295,10 +368,14 @@ namespace Droplet::Graphics::Vulkan
     {
         const auto cachedTexture = m_textureLookup.find(id);
         if (cachedTexture == m_textureLookup.end())
+        {
             return {};
+        }
         GpuTexture* existing = m_textures.Get(cachedTexture->second);
         if (!existing)
+        {
             return {};
+        }
         MarkUsed(existing->residency);
         return cachedTexture->second;
     }
@@ -312,9 +389,14 @@ namespace Droplet::Graphics::Vulkan
             if (const auto rejectedIt = m_rejectedMeshes.find(upload.id);
                 rejectedIt == m_rejectedMeshes.end() || rejectedIt->second < upload.revision)
             {
-                std::println("GpuResourceManager: mesh {:016x} has a vertex stride of {} bytes ({} bytes of data); the scene "
-                             "layout needs {}. Not uploaded", upload.id, upload.vertexStride,
-                             upload.vertexData.size(), sizeof(Vertex::P3N3UV2));
+                std::println(
+                    "GpuResourceManager: mesh {:016x} has a vertex stride of {} bytes ({} bytes of data); the scene "
+                    "layout needs {}. Not uploaded",
+                    upload.id,
+                    upload.vertexStride,
+                    upload.vertexData.size(),
+                    sizeof(Vertex::P3N3UV2)
+                );
                 m_rejectedMeshes.insert_or_assign(upload.id, upload.revision);
             }
             return {};
@@ -325,7 +407,9 @@ namespace Droplet::Graphics::Vulkan
             if (GpuMesh* resident = m_meshes.Get(residentIt->second))
             {
                 if (resident->residency.revision >= upload.revision)
+                {
                     return residentIt->second;
+                }
 
                 // an older revision: it leaves the pool now and is destroyed once the GPU is past its last use (uploads
                 // run before anything is resolved this frame, so this frame does not use it)
@@ -335,7 +419,7 @@ namespace Droplet::Graphics::Vulkan
             }
         }
 
-        const Render::MeshHandle handle = CreateMesh(upload.vertexData, upload.vertexStride, upload.indices);
+        const Render::MeshHandle handle          = CreateMesh(upload.vertexData, upload.vertexStride, upload.indices);
         m_meshes.Get(handle)->residency.revision = upload.revision;
         m_meshLookup.insert_or_assign(upload.id, handle);
         return handle;
@@ -348,7 +432,9 @@ namespace Droplet::Graphics::Vulkan
             if (GpuTexture* resident = m_textures.Get(residentIt->second))
             {
                 if (resident->residency.revision >= upload.revision)
+                {
                     return residentIt->second;
+                }
 
                 // as for meshes; DrawPass retires the old texture's material set when it hears of the release
                 const QueueTimelineValues retireValues = resident->residency.lastUsedRetireValues;
@@ -365,24 +451,31 @@ namespace Droplet::Graphics::Vulkan
     }
 
     Render::TextureHandle GpuResourceManager::CreateTexture(
-        std::uint32_t width, std::uint32_t height, Common::PixelFormat format,
-        std::span<const std::byte> pixels, const Common::TextureSampling& sampling)
+        std::uint32_t width,
+        std::uint32_t height,
+        Common::PixelFormat format,
+        std::span<const std::byte> pixels,
+        const Common::TextureSampling& sampling)
     {
         GpuTexture gpu;
         MarkUsed(gpu.residency);
         gpu.extent = vk::Extent2D{
-            .width = width,
+            .width  = width,
             .height = height
         };
         // a full chain: every halving down to 1 x 1
         const std::uint32_t mipLevels = sampling.generateMips ? std::bit_width(std::max(width, height)) : 1u;
         gpu.image = m_uploader.UploadImage2D(pixels.data(), pixels.size(), gpu.extent, ToVk(format), mipLevels);
-        gpu.view = ImageView::Create2D(m_context->GetDevice(), gpu.image,
-                                       ImageViewCreateOptions{
-                                           .aspectMask = vk::ImageAspectFlagBits::eColor,
-                                           .levelCount = gpu.image.MipLevels()});
+        gpu.view = ImageView::Create2D(
+            m_context->GetDevice(),
+            gpu.image,
+            ImageViewCreateOptions{
+                .aspectMask = vk::ImageAspectFlagBits::eColor,
+                .levelCount = gpu.image.MipLevels()
+            }
+        );
         gpu.sampler = GetOrCreateSampler(sampling);
-        gpu.slot = m_textureTable->Add(gpu.view.Get(), gpu.sampler);
+        gpu.slot    = m_textureTable->Add(gpu.view.Get(), gpu.sampler);
         return m_textures.Add(std::move(gpu));
     }
 
@@ -403,12 +496,16 @@ namespace Droplet::Graphics::Vulkan
         for (const auto& [id, handle] : m_meshLookup)
         {
             if (const GpuMesh* mesh = m_meshes.Get(handle))
+            {
                 resident.meshes.push_back({ .id = id, .revision = mesh->residency.revision });
+            }
         }
         for (const auto& [id, handle] : m_textureLookup)
         {
             if (const GpuTexture* texture = m_textures.Get(handle))
+            {
                 resident.textures.push_back({ .id = id, .revision = texture->residency.revision });
+            }
         }
     }
 
@@ -419,7 +516,9 @@ namespace Droplet::Graphics::Vulkan
             if (GpuMesh* resident = m_meshes.Get(residentIt->second))
             {
                 if (resident->residency.revision >= mesh.revision)
+                {
                     return residentIt->second;
+                }
 
                 // an older revision, not used yet this frame: destroyed once the GPU is past its last use
                 const QueueTimelineValues retireValues = resident->residency.lastUsedRetireValues;
@@ -429,23 +528,33 @@ namespace Droplet::Graphics::Vulkan
             }
         }
 
-        const std::uint32_t vertexCount = mesh.vertexStride ? static_cast<std::uint32_t>(mesh.vertexData.size() / mesh.vertexStride) : 0;
-        const bool wholeVertices = vertexCount != 0 && mesh.vertexData.size() % mesh.vertexStride == 0;
-        const bool indicesInRange = std::ranges::all_of(mesh.indices, [vertexCount](std::uint32_t index) { return index < vertexCount; });
+        const std::uint32_t vertexCount = mesh.vertexStride
+                                              ? static_cast<std::uint32_t>(mesh.vertexData.size() / mesh.vertexStride)
+                                              : 0;
+        const bool wholeVertices  = vertexCount != 0 && mesh.vertexData.size() % mesh.vertexStride == 0;
+        const bool indicesInRange = std::ranges::all_of(
+            mesh.indices,
+            [vertexCount](std::uint32_t index) { return index < vertexCount; }
+        );
         if (!wholeVertices || !indicesInRange)
         {
             if (const auto rejectedIt = m_rejectedMeshes.find(mesh.id);
                 rejectedIt == m_rejectedMeshes.end() || rejectedIt->second < mesh.revision)
             {
-                std::println("GpuResourceManager: dynamic mesh {:016x} revision {} has {} bytes of vertex data at a stride of {} "
-                             "or an index past its vertices. Not uploaded", mesh.id, mesh.revision, mesh.vertexData.size(),
-                             mesh.vertexStride);
+                std::println(
+                    "GpuResourceManager: dynamic mesh {:016x} revision {} has {} bytes of vertex data at a stride of {} "
+                    "or an index past its vertices. Not uploaded",
+                    mesh.id,
+                    mesh.revision,
+                    mesh.vertexData.size(),
+                    mesh.vertexStride
+                );
                 m_rejectedMeshes.insert_or_assign(mesh.id, mesh.revision);
             }
             return {};
         }
 
-        const Render::MeshHandle handle = CreateMesh(mesh.vertexData, mesh.vertexStride, mesh.indices);
+        const Render::MeshHandle handle          = CreateMesh(mesh.vertexData, mesh.vertexStride, mesh.indices);
         m_meshes.Get(handle)->residency.revision = mesh.revision;
         m_dynamicMeshLookup.insert_or_assign(mesh.id, handle);
         return handle;
@@ -455,10 +564,14 @@ namespace Droplet::Graphics::Vulkan
     {
         const auto residentIt = m_dynamicMeshLookup.find(id);
         if (residentIt == m_dynamicMeshLookup.end())
+        {
             return {};
+        }
         GpuMesh* resident = m_meshes.Get(residentIt->second);
         if (!resident)
+        {
             return {};
+        }
         MarkUsed(resident->residency);
         return residentIt->second;
     }
@@ -469,7 +582,8 @@ namespace Droplet::Graphics::Vulkan
         {
             if (GpuRenderTarget* existing = m_targets.Get(cachedTarget->second))
             {
-                if (existing->desc.extent.width == desc.extent.width && existing->desc.extent.height == desc.extent.height &&
+                if (existing->desc.extent.width == desc.extent.width && existing->desc.extent.height == desc.extent.
+                    height &&
                     existing->desc.format == desc.format)
                 {
                     MarkUsed(existing->residency);
@@ -490,10 +604,14 @@ namespace Droplet::Graphics::Vulkan
     {
         const auto cachedTarget = m_targetLookup.find(id);
         if (cachedTarget == m_targetLookup.end())
+        {
             return {};
+        }
         GpuRenderTarget* existing = m_targets.Get(cachedTarget->second);
         if (!existing)
+        {
             return {};
+        }
         MarkUsed(existing->residency);
         return cachedTarget->second;
     }
@@ -541,8 +659,10 @@ namespace Droplet::Graphics::Vulkan
 
         // a history is read (as last frame's image) before anything has written it: start it black, not undefined
         GpuRenderTarget* created = m_targets.Get(history);
-        m_uploader.ClearToSampled(created->target.GetImage(),
-                                  created->target.GetImageResource().GetSubresourceRange(vk::ImageAspectFlagBits::eColor));
+        m_uploader.ClearToSampled(
+            created->target.GetImage(),
+            created->target.GetImageResource().GetSubresourceRange(vk::ImageAspectFlagBits::eColor)
+        );
         created->clearedOnCreation = true;
         m_historyLookup.insert_or_assign(targetKey, history);
         return history;

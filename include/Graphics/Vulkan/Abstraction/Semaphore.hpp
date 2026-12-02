@@ -25,18 +25,18 @@ namespace Droplet::Graphics::Vulkan
     public:
         enum class Type
         {
-            Binary, ///< signalled and waited on once per use (swapchain acquire and present)
+            Binary,  ///< signalled and waited on once per use (swapchain acquire and present)
             Timeline ///< a 64-bit counter the GPU raises; the CPU and GPU wait for values
         };
-        
+
         /// @param device MUST outlive the semaphore
         /// @param initialValue timeline only
         Semaphore(const vk::raii::Device& device, Type type, TimelineValue initialValue = 0);
 
-        Semaphore(Semaphore&&) noexcept = default;
+        Semaphore(Semaphore&&) noexcept            = default;
         Semaphore& operator=(Semaphore&&) noexcept = default;
-        Semaphore(const Semaphore&) = delete;
-        Semaphore& operator=(const Semaphore&) = delete;
+        Semaphore(const Semaphore&)                = delete;
+        Semaphore& operator=(const Semaphore&)     = delete;
 
         ///@brief Get the vulkan handle of the stored semaphore, not the raii instance
         [[nodiscard]] vk::Semaphore Handle() const noexcept { return *m_semaphore; }
@@ -74,7 +74,7 @@ namespace Droplet::Graphics::Vulkan
 
         const vk::raii::Device* m_device;
         Type m_type;
-        vk::raii::Semaphore m_semaphore{nullptr};
-        TimelineValue m_issued{0}; ///< timeline only: the highest value handed out by Reserve
+        vk::raii::Semaphore m_semaphore{ nullptr };
+        TimelineValue m_issued{ 0 }; ///< timeline only: the highest value handed out by Reserve
     };
 }

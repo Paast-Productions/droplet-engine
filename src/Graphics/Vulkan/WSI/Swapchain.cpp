@@ -35,17 +35,20 @@ namespace
     vk::SurfaceFormatKHR ChooseSwapSurfaceFormat(const std::vector<vk::SurfaceFormatKHR>& availableFormats)
     {
         if (availableFormats.empty())
+        {
             throw std::runtime_error("The surface reports no formats");
+        }
 
         // TODO: put in a config
-        static constexpr auto SC_FORMAT = vk::Format::eR8G8B8A8Unorm;
+        static constexpr auto SC_FORMAT      = vk::Format::eR8G8B8A8Unorm;
         static constexpr auto SC_COLOR_SPACE = vk::ColorSpaceKHR::eSrgbNonlinear;
-        const auto preferredFormatIt = std::ranges::find_if(
+        const auto preferredFormatIt         = std::ranges::find_if(
             availableFormats,
             [](const vk::SurfaceFormatKHR& surfaceFormat)
             {
                 return surfaceFormat.format == SC_FORMAT && surfaceFormat.colorSpace == SC_COLOR_SPACE;
-            });
+            }
+        );
 
         return preferredFormatIt != availableFormats.end() ? *preferredFormatIt : availableFormats.front();
     }
@@ -72,23 +75,29 @@ namespace
     {
         // the surface specifies the size for us
         if (capabilities.currentExtent.width != std::numeric_limits<std::uint32_t>::max())
+        {
             return capabilities.currentExtent;
+        }
 
         // query the framebuffer size in pixels from the window system
         const vk::Extent2D framebufferExtent = surfaceProvider.GetFramebufferExtent();
         if (framebufferExtent.width == 0 || framebufferExtent.height == 0)
+        {
             throw std::runtime_error("Cannot create a swapchain for a zero-sized window.");
+        }
 
         // clamp framebuffer size to surface capabilities
         return vk::Extent2D{
             .width = std::clamp(
                 framebufferExtent.width,
                 capabilities.minImageExtent.width,
-                capabilities.maxImageExtent.width),
+                capabilities.maxImageExtent.width
+            ),
             .height = std::clamp(
                 framebufferExtent.height,
                 capabilities.minImageExtent.height,
-                capabilities.maxImageExtent.height)
+                capabilities.maxImageExtent.height
+            )
         };
     }
 }
@@ -96,7 +105,7 @@ namespace
 using namespace Droplet::Graphics::Vulkan;
 
 Swapchain::Swapchain(const Context& context)
-    : m_context{&context}
+: m_context{ &context }
 {
     Create();
 }
@@ -110,25 +119,25 @@ AcquiredImage Swapchain::AcquireNextImage(const Semaphore& imageAvailable) const
     switch (result)
     {
     case vk::Result::eSuccess:
-        return {.status = SwapchainStatus::Optimal, .image = GetSwapchainImage(imageIndex)};
+        return { .status = SwapchainStatus::Optimal, .image = GetSwapchainImage(imageIndex) };
     case vk::Result::eSuboptimalKHR:
-        return {.status = SwapchainStatus::Suboptimal, .image = GetSwapchainImage(imageIndex)};
+        return { .status = SwapchainStatus::Suboptimal, .image = GetSwapchainImage(imageIndex) };
     case vk::Result::eErrorOutOfDateKHR:
-        return {.status = SwapchainStatus::OutOfDate};
+        return { .status = SwapchainStatus::OutOfDate };
     default:
         // eTimeout or eNotReady: cannot happen with an infinite timeout
-        Vulkan::Utils::ThrowResult(result, "Failed to acquire a swapchain image");
+        Utils::ThrowResult(result, "Failed to acquire a swapchain image");
     }
 }
 
 SwapchainImage Swapchain::GetSwapchainImage(std::uint32_t imageIndex) const
 {
     return {
-        .index = imageIndex,
-        .image = GetImage(imageIndex),
-        .view = GetImageView(imageIndex),
-        .extent = m_extent,
-        .format = m_surfaceFormat.format,
+        .index          = imageIndex,
+        .image          = GetImage(imageIndex),
+        .view           = GetImageView(imageIndex),
+        .extent         = m_extent,
+        .format         = m_surfaceFormat.format,
         .renderFinished = &GetRenderFinishedSemaphore(imageIndex)
     };
 }
@@ -136,19 +145,24 @@ SwapchainImage Swapchain::GetSwapchainImage(std::uint32_t imageIndex) const
 SwapchainStatus Swapchain::Present(std::uint32_t imageIndex) const
 {
     const vk::Semaphore renderFinished = GetRenderFinishedSemaphore(imageIndex).Handle();
-    const vk::SwapchainKHR swapchain = *m_swapchain;
+    const vk::SwapchainKHR swapchain   = *m_swapchain;
 
     const vk::PresentInfoKHR presentInfo{
         .waitSemaphoreCount = 1,
-        .pWaitSemaphores = &renderFinished,
-        .swapchainCount = 1,
-        .pSwapchains = &swapchain,
-        .pImageIndices = &imageIndex,
+        .pWaitSemaphores    = &renderFinished,
+        .swapchainCount     = 1,
+        .pSwapchains        = &swapchain,
+        .pImageIndices      = &imageIndex,
     };
 
     const vk::Result result = m_context->GetGraphicsQueue().presentKHR(presentInfo);
-    Utils::CheckResult(result, "Presentation failed",
-                               vk::Result::eSuccess, vk::Result::eSuboptimalKHR, vk::Result::eErrorOutOfDateKHR);
+    Utils::CheckResult(
+        result,
+        "Presentation failed",
+        vk::Result::eSuccess,
+        vk::Result::eSuboptimalKHR,
+        vk::Result::eErrorOutOfDateKHR
+    );
 
     switch (result)
     {
@@ -167,24 +181,24 @@ void Swapchain::Recreate()
 void Swapchain::Create()
 {
     const vk::SurfaceCapabilitiesKHR capabilities = m_context->GetSurfaceCapabilities();
-    m_surfaceFormat = ChooseSwapSurfaceFormat(m_context->GetSurfaceFormats());
-    m_presentMode = ChooseSwapPresentMode(m_context->GetSurfacePresentModes());
-    m_extent = ChooseSwapExtent(capabilities, m_context->GetSurfaceProvider());
+    m_surfaceFormat                               = ChooseSwapSurfaceFormat(m_context->GetSurfaceFormats());
+    m_presentMode                                 = ChooseSwapPresentMode(m_context->GetSurfacePresentModes());
+    m_extent                                      = ChooseSwapExtent(capabilities, m_context->GetSurfaceProvider());
 
     const vk::SwapchainCreateInfoKHR createInfo{
-        .surface = *m_context->GetSurface(),
-        .minImageCount = ChooseSwapchainMinImageCount(capabilities),
-        .imageFormat = m_surfaceFormat.format,
-        .imageColorSpace = m_surfaceFormat.colorSpace,
-        .imageExtent = m_extent,
+        .surface          = *m_context->GetSurface(),
+        .minImageCount    = ChooseSwapchainMinImageCount(capabilities),
+        .imageFormat      = m_surfaceFormat.format,
+        .imageColorSpace  = m_surfaceFormat.colorSpace,
+        .imageExtent      = m_extent,
         .imageArrayLayers = 1,
-        .imageUsage = vk::ImageUsageFlagBits::eColorAttachment,
+        .imageUsage       = vk::ImageUsageFlagBits::eColorAttachment,
         .imageSharingMode = vk::SharingMode::eExclusive,
-        .preTransform = capabilities.currentTransform,
-        .compositeAlpha = vk::CompositeAlphaFlagBitsKHR::eOpaque,
-        .presentMode = m_presentMode,
-        .clipped = vk::True,
-        .oldSwapchain = *m_swapchain // null on the first creation
+        .preTransform     = capabilities.currentTransform,
+        .compositeAlpha   = vk::CompositeAlphaFlagBitsKHR::eOpaque,
+        .presentMode      = m_presentMode,
+        .clipped          = vk::True,
+        .oldSwapchain     = *m_swapchain // null on the first creation
     };
 
     // The new swapchain is created from the old one first. Then the old views (of the old images) go, and assigning
@@ -192,7 +206,7 @@ void Swapchain::Create()
     vk::raii::SwapchainKHR newSwapchain(Device(), createInfo);
     m_imageViews.clear();
     m_swapchain = std::move(newSwapchain);
-    m_images = m_swapchain.getImages();
+    m_images    = m_swapchain.getImages();
 
     std::println("Swapchain created: {} images, extents {}x{}", m_images.size(), m_extent.width, m_extent.height);
 
@@ -207,15 +221,15 @@ void Swapchain::CreateImageViews()
     m_imageViews.reserve(m_images.size());
 
     vk::ImageViewCreateInfo viewCreateInfo{
-        .image = VK_NULL_HANDLE, // assigned in the loop
-        .viewType = vk::ImageViewType::e2D,
-        .format = m_surfaceFormat.format,
+        .image            = VK_NULL_HANDLE, // assigned in the loop
+        .viewType         = vk::ImageViewType::e2D,
+        .format           = m_surfaceFormat.format,
         .subresourceRange = vk::ImageSubresourceRange{
-            .aspectMask = vk::ImageAspectFlagBits::eColor,
-            .baseMipLevel = 0,
-            .levelCount = 1,
+            .aspectMask     = vk::ImageAspectFlagBits::eColor,
+            .baseMipLevel   = 0,
+            .levelCount     = 1,
             .baseArrayLayer = 0,
-            .layerCount = 1
+            .layerCount     = 1
         }
     };
 
@@ -232,7 +246,9 @@ void Swapchain::CreateRenderFinishedSemaphores()
     m_renderFinishedSemaphores.reserve(GetImageCount());
 
     for (std::uint32_t imageIndex = 0; imageIndex < GetImageCount(); ++imageIndex)
+    {
         m_renderFinishedSemaphores.emplace_back(Device(), Semaphore::Type::Binary);
+    }
 }
 
 const vk::raii::Device& Swapchain::Device() const noexcept

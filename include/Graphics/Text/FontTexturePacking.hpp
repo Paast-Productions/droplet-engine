@@ -4,7 +4,10 @@
 #include <vector>
 #include <glm/vec4.hpp>
 
-namespace Droplet { class FontResource; }
+namespace Droplet
+{
+    class FontResource;
+}
 
 namespace Droplet::Graphics::Text
 {
@@ -14,6 +17,6 @@ namespace Droplet::Graphics::Text
         uint32_t height;
         std::vector<glm::vec4> texels;
     };
-    
+
     [[nodiscard]] PackedFontTexture PackFontTexture(const FontResource& p_font);
 }

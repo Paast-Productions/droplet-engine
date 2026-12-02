@@ -42,19 +42,20 @@ namespace Droplet::Graphics::Vulkan
     ///          recreated. The image's old contents are undefined after every acquire.
     struct SwapchainImage
     {
-        std::uint32_t index{0};                     ///< Index into the swapchain's images.
-        vk::Image image{};                          ///< The image.
-        vk::ImageView view{};                       ///< Colour attachment view of the image.
-        vk::Extent2D extent{};                      ///< Size in pixels.
-        vk::Format format{vk::Format::eUndefined}; ///< Pixel format.
-        const Semaphore* renderFinished{nullptr};  ///< Binary; signalled by the frame's last use, waited on by present.
+        std::uint32_t index{ 0 };                    ///< Index into the swapchain's images.
+        vk::Image image{};                           ///< The image.
+        vk::ImageView view{};                        ///< Colour attachment view of the image.
+        vk::Extent2D extent{};                       ///< Size in pixels.
+        vk::Format format{ vk::Format::eUndefined }; ///< Pixel format.
+        const Semaphore* renderFinished{ nullptr };
+        ///< Binary; signalled by the frame's last use, waited on by present.
     };
 
     /// @brief An acquired image, or the reason there is none.
     struct AcquiredImage
     {
-        SwapchainStatus status{SwapchainStatus::Optimal}; ///< OutOfDate: no image was acquired.
-        SwapchainImage image{};                           ///< Valid unless status is OutOfDate.
+        SwapchainStatus status{ SwapchainStatus::Optimal }; ///< OutOfDate: no image was acquired.
+        SwapchainImage image{};                             ///< Valid unless status is OutOfDate.
     };
 
     /// @brief The swapchain: chooses format (B8G8R8A8 sRGB), present mode (mailbox, else FIFO), image count (at
@@ -74,10 +75,10 @@ namespace Droplet::Graphics::Vulkan
         ~Swapchain() = default;
 
         // no copy, no move
-        Swapchain(const Swapchain&) = delete;
+        Swapchain(const Swapchain&)            = delete;
         Swapchain& operator=(const Swapchain&) = delete;
-        Swapchain(Swapchain&&) = delete;
-        Swapchain& operator=(Swapchain&&) = delete;
+        Swapchain(Swapchain&&)                 = delete;
+        Swapchain& operator=(Swapchain&&)      = delete;
 
         /**
          * @brief Acquires the next image to render into.
@@ -156,18 +157,17 @@ namespace Droplet::Graphics::Vulkan
         // helper functions
         const vk::raii::Device& Device() const noexcept;
 
-    private:
         const Context* m_context; ///< Not owned; outlives the swapchain.
 
         vk::SurfaceFormatKHR m_surfaceFormat{};
         vk::Extent2D m_extent{};
-        vk::PresentModeKHR m_presentMode{vk::PresentModeKHR::eFifo};
+        vk::PresentModeKHR m_presentMode{ vk::PresentModeKHR::eFifo };
 
         // dependency order top to bottom
-        vk::raii::SwapchainKHR m_swapchain{nullptr};       ///< Never null after construction.
+        vk::raii::SwapchainKHR m_swapchain{ nullptr };     ///< Never null after construction.
         std::vector<vk::Image> m_images;                   ///< Non-owning: the swapchain owns its images.
         std::vector<vk::raii::ImageView> m_imageViews;     ///< One per image, destroyed before the swapchain.
         std::vector<Semaphore> m_renderFinishedSemaphores; ///< Binary, one per swapchain image.
-        std::uint64_t m_generation{0};                     ///< See GetGeneration().
+        std::uint64_t m_generation{ 0 };                   ///< See GetGeneration().
     };
 }

@@ -27,11 +27,11 @@ namespace Droplet::Graphics::Render
     struct RenderWorld
     {
         std::vector<Common::CameraRenderData> cameras; ///< each with the objects it sees, culled
-        std::vector<ViewSettings> viewSettings; ///< optional; a view without one is named after its target
-        GUID presentedId{ C_INVALID_GUID }; ///< the target the window shows outside the editor
-        GUID defaultVertexShader{ C_INVALID_GUID };   ///< for objects without working shaders
-        GUID defaultFragmentShader{ C_INVALID_GUID }; ///< for objects without working shaders
-        float time = 0.0f; ///< seconds, for shaders
-        std::vector<Common::LightData> lights; ///< each lights in active scenes, not culled
+        std::vector<ViewSettings> viewSettings;        ///< optional; a view without one is named after its target
+        GUID presentedId{ C_INVALID_GUID };            ///< the target the window shows outside the editor
+        GUID defaultVertexShader{ C_INVALID_GUID };    ///< for objects without working shaders
+        GUID defaultFragmentShader{ C_INVALID_GUID };  ///< for objects without working shaders
+        float time = 0.0f;                             ///< seconds, for shaders
+        std::vector<Common::LightData> lights;         ///< each lights in active scenes, not culled
     };
 }

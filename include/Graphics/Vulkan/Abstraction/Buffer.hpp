@@ -11,15 +11,15 @@
 #include <vk_mem_alloc_raii.hpp>
 #include <vulkan/vulkan_raii.hpp>
 
-namespace Droplet::Graphics::Vulkan 
+namespace Droplet::Graphics::Vulkan
 {
     enum class MemoryAccess
     {
-        GpuOnly,   // written once via staging, read many times (static meshes)
-        Dynamic,   // CPU rewrites every frame, GPU reads ~once (UBOs, streamed vertices)
-        Upload,    // CPU writes occasionally. Device-local, mapped if possible, else staged
-        Staging,   // transfer source in system RAM
-        Readback,  // GPU writes, CPU reads
+        GpuOnly,  // written once via staging, read many times (static meshes)
+        Dynamic,  // CPU rewrites every frame, GPU reads ~once (UBOs, streamed vertices)
+        Upload,   // CPU writes occasionally. Device-local, mapped if possible, else staged
+        Staging,  // transfer source in system RAM
+        Readback, // GPU writes, CPU reads
     };
 
     inline vma::AllocationCreateInfo MakeAllocationInfo(MemoryAccess access)
@@ -29,24 +29,31 @@ namespace Droplet::Graphics::Vulkan
         {
         case MemoryAccess::GpuOnly:
             return { .usage = vma::MemoryUsage::eAutoPreferDevice };
-        case MemoryAccess::Dynamic:   // picks ReBAR if present, else host RAM
-            return { .flags = FlagBits::eHostAccessSequentialWrite | FlagBits::eMapped,
-                     .usage = vma::MemoryUsage::eAutoPreferDevice };
-        case MemoryAccess::Upload:    // device-local, mappable only if that's cheap
-            return { .flags = FlagBits::eHostAccessSequentialWrite | FlagBits::eHostAccessAllowTransferInstead | FlagBits::eMapped,
-                     .usage = vma::MemoryUsage::eAutoPreferDevice };
+        case MemoryAccess::Dynamic: // picks ReBAR if present, else host RAM
+            return {
+                .flags = FlagBits::eHostAccessSequentialWrite | FlagBits::eMapped,
+                .usage = vma::MemoryUsage::eAutoPreferDevice
+            };
+        case MemoryAccess::Upload: // device-local, mappable only if that's cheap
+            return {
+                .flags = FlagBits::eHostAccessSequentialWrite | FlagBits::eHostAccessAllowTransferInstead |
+                         FlagBits::eMapped,
+                .usage = vma::MemoryUsage::eAutoPreferDevice
+            };
         case MemoryAccess::Staging:
-            return { .flags = FlagBits::eHostAccessSequentialWrite | FlagBits::eMapped,
-                     .usage = vma::MemoryUsage::eAutoPreferHost };
+            return {
+                .flags = FlagBits::eHostAccessSequentialWrite | FlagBits::eMapped,
+                .usage = vma::MemoryUsage::eAutoPreferHost
+            };
         case MemoryAccess::Readback:
-            return { .flags = FlagBits::eHostAccessRandom | FlagBits::eMapped,
-                     .usage = vma::MemoryUsage::eAutoPreferHost };
+            return {
+                .flags = FlagBits::eHostAccessRandom | FlagBits::eMapped,
+                .usage = vma::MemoryUsage::eAutoPreferHost
+            };
         default:
             return {};
         }
     }
-
-
 
 
     /// Options struct for buffer creation
@@ -64,11 +71,12 @@ namespace Droplet::Graphics::Vulkan
                 usage |= vk::BufferUsageFlagBits::eTransferDst;
             }
             return {
-                .size = size,
-                .usage = usage,
+                .size           = size,
+                .usage          = usage,
                 .allocationInfo = MakeAllocationInfo(access)
             };
         }
+
         /**
          * @brief Returns a BufferCreateOptions struct to make a vertex buffer with Buffer::Create
          * @param size size of the buffer
@@ -77,7 +85,7 @@ namespace Droplet::Graphics::Vulkan
          */
         static BufferCreateOptions Vertex(
             vk::DeviceSize size,
-            MemoryAccess access = MemoryAccess::GpuOnly,
+            MemoryAccess access        = MemoryAccess::GpuOnly,
             vk::BufferUsageFlags extra = {})
         {
             return For(size, vk::BufferUsageFlagBits::eVertexBuffer | extra, access);
@@ -86,12 +94,12 @@ namespace Droplet::Graphics::Vulkan
         /**
          * @brief Returns a BufferCreateOptions struct to make an index buffer with Buffer::Create
          * @param size size of the buffer
-         * @param usage any additional flags.
+         * @param access How the buffer will be handled with memory
          * @return
          */
         static BufferCreateOptions Index(
             vk::DeviceSize size,
-            MemoryAccess access = MemoryAccess::GpuOnly,
+            MemoryAccess access        = MemoryAccess::GpuOnly,
             vk::BufferUsageFlags extra = {})
         {
             return For(size, vk::BufferUsageFlagBits::eIndexBuffer | extra, access);
@@ -100,12 +108,12 @@ namespace Droplet::Graphics::Vulkan
         /**
          * @brief Returns a BufferCreateOptions struct to make a uniform buffer with Buffer::Create
          * @param size size of the buffer
-         * @param usage any additional flags.
+         * @param access How the buffer will be handled with memory
          * @return
          */
         static BufferCreateOptions Uniform(
             vk::DeviceSize size,
-            MemoryAccess access = MemoryAccess::Dynamic,
+            MemoryAccess access        = MemoryAccess::Dynamic,
             vk::BufferUsageFlags extra = {})
         {
             return For(size, vk::BufferUsageFlagBits::eUniformBuffer | extra, access);
@@ -120,16 +128,17 @@ namespace Droplet::Graphics::Vulkan
         {
             return For(size, vk::BufferUsageFlagBits::eTransferSrc, MemoryAccess::Staging);
         }
-        
+
         static BufferCreateOptions Storage(
-            vk::DeviceSize size, 
-            MemoryAccess access = MemoryAccess::Dynamic,
+            vk::DeviceSize size,
+            MemoryAccess access        = MemoryAccess::Dynamic,
             vk::BufferUsageFlags extra = {})
         {
             return For(
                 size,
                 vk::BufferUsageFlagBits::eStorageBuffer | extra,
-                access);
+                access
+            );
         }
     };
 
@@ -138,28 +147,30 @@ namespace Droplet::Graphics::Vulkan
     class Buffer
     {
     public:
-        Buffer() = default;
-        Buffer(const Buffer&) = delete;
+        Buffer()                         = default;
+        Buffer(const Buffer&)            = delete;
         Buffer& operator=(const Buffer&) = delete;
 
         Buffer(Buffer&& other) noexcept
-            : m_buffer(std::move(other.m_buffer)),
-            m_size(std::exchange(other.m_size, 0)),
-            m_usage(std::exchange(other.m_usage, vk::BufferUsageFlags{})),
-            m_memoryPropertyFlags(std::exchange(other.m_memoryPropertyFlags, vk::MemoryPropertyFlags{}))
+        : m_buffer(std::move(other.m_buffer)),
+          m_size(std::exchange(other.m_size, 0)),
+          m_usage(std::exchange(other.m_usage, vk::BufferUsageFlags{})),
+          m_memoryPropertyFlags(std::exchange(other.m_memoryPropertyFlags, vk::MemoryPropertyFlags{}))
         {
         }
 
         Buffer& operator=(Buffer&& other) noexcept
         {
             if (this == &other)
+            {
                 return *this;
+            }
 
             m_buffer.clear();
             m_buffer = std::move(other.m_buffer);
 
-            m_size = std::exchange(other.m_size, 0);
-            m_usage = std::exchange(other.m_usage, vk::BufferUsageFlags{});
+            m_size                = std::exchange(other.m_size, 0);
+            m_usage               = std::exchange(other.m_usage, vk::BufferUsageFlags{});
             m_memoryPropertyFlags = std::exchange(other.m_memoryPropertyFlags, vk::MemoryPropertyFlags{});
 
             return *this;
@@ -180,7 +191,9 @@ namespace Droplet::Graphics::Vulkan
             })
         {
             if (createInfo.size == 0 || !createInfo.usage)
+            {
                 throw std::invalid_argument("Invalid buffer create info");
+            }
 
             vma::raii::Buffer buffer = allocator.createBuffer(createInfo, allocationInfo);
 
@@ -196,12 +209,14 @@ namespace Droplet::Graphics::Vulkan
             const BufferCreateOptions& options)
         {
             if (options.size == 0 || !options.usage)
+            {
                 throw std::invalid_argument("Invalid buffer create options");
+            }
 
             vk::BufferCreateInfo info{};
-            info.flags = options.flags;
-            info.size = options.size;
-            info.usage = options.usage;
+            info.flags       = options.flags;
+            info.size        = options.size;
+            info.usage       = options.usage;
             info.sharingMode = vk::SharingMode::eExclusive;
 
             return Create(allocator, info, options.allocationInfo);
@@ -227,22 +242,37 @@ namespace Droplet::Graphics::Vulkan
         void Write(const void* data, vk::DeviceSize size, vk::DeviceSize offset = 0) const
         {
             if (size == 0)
+            {
                 return;
+            }
 
             if (!data)
+            {
                 throw std::invalid_argument("Cannot write data from a nullptr");
+            }
 
             if (offset > m_size || size > m_size - offset)
+            {
                 throw std::out_of_range("Buffer write exceeds buffer size");
+            }
 
             if (!IsHostVisible())
+            {
                 throw std::runtime_error("Cannot write to buffer not visible to host");
+            }
 
             m_buffer.getAllocation().copyFromMemory(data, offset, size);
         }
 
-        bool IsHostVisible()const noexcept { return static_cast<bool>(m_memoryPropertyFlags & vk::MemoryPropertyFlagBits::eHostVisible); }
-        bool IsDeviceLocal() const noexcept { return static_cast<bool>(m_memoryPropertyFlags & vk::MemoryPropertyFlagBits::eDeviceLocal); }
+        bool IsHostVisible() const noexcept
+        {
+            return static_cast<bool>(m_memoryPropertyFlags & vk::MemoryPropertyFlagBits::eHostVisible);
+        }
+
+        bool IsDeviceLocal() const noexcept
+        {
+            return static_cast<bool>(m_memoryPropertyFlags & vk::MemoryPropertyFlagBits::eDeviceLocal);
+        }
 
         [[nodiscard]] Buffer Upload(
             const vma::raii::Allocator& allocator,
@@ -262,7 +292,9 @@ namespace Droplet::Graphics::Vulkan
                 throw std::logic_error("Buffer is not host-visible and lacks eTransferDst");
             }
             if (offset > m_size || size > m_size - offset)
+            {
                 throw std::out_of_range("Buffer upload exceeds buffer size");
+            }
 
             Buffer staging = Create(allocator, BufferCreateOptions::Staging(size));
             staging.Write(data, size);
@@ -279,11 +311,10 @@ namespace Droplet::Graphics::Vulkan
 
     private:
         Buffer(vma::raii::Buffer&& buffer, const vk::BufferCreateInfo& createInfo)
-            :
-            m_buffer(std::move(buffer)),
-            m_size(createInfo.size),
-            m_usage(createInfo.usage),
-            m_memoryPropertyFlags(m_buffer.getAllocation().getMemoryProperties())
+        : m_buffer(std::move(buffer)),
+          m_size(createInfo.size),
+          m_usage(createInfo.usage),
+          m_memoryPropertyFlags(m_buffer.getAllocation().getMemoryProperties())
         {
         }
 

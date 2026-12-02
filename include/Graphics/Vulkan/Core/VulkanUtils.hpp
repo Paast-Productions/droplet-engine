@@ -37,12 +37,14 @@ namespace Droplet::Graphics::Vulkan::Utils
         if constexpr (sizeof...(expectedResults) == 0)
         {
             if (result == vk::Result::eSuccess)
+            {
                 return;
+            }
         }
         else if (((result == expectedResults) || ...))
         {
             return;
-        };
+        }
 
         ThrowResult(result, reason);
     }
@@ -79,11 +81,13 @@ namespace Droplet::Graphics::Vulkan::Utils
     inline vk::Format ChooseDepthFormat(const vk::raii::PhysicalDevice& physicalDevice)
     {
         for (const vk::Format candidate :
-        {vk::Format::eD32Sfloat, vk::Format::eX8D24UnormPack32, vk::Format::eD16Unorm})
+             { vk::Format::eD32Sfloat, vk::Format::eX8D24UnormPack32, vk::Format::eD16Unorm })
         {
             const vk::FormatProperties props = physicalDevice.getFormatProperties(candidate);
             if (props.optimalTilingFeatures & vk::FormatFeatureFlagBits::eDepthStencilAttachment)
+            {
                 return candidate;
+            }
         }
         throw std::runtime_error("No supported depth format");
     }

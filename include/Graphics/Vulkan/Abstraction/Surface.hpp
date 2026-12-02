@@ -6,7 +6,7 @@ namespace Droplet::Graphics::Vulkan
 {
     class ISurfaceProvider;
     class Instance;
-    
+
     class Surface
     {
     public:
@@ -19,15 +19,15 @@ namespace Droplet::Graphics::Vulkan
         Surface(const ISurfaceProvider& surfaceProvider, const Instance& instance);
         ~Surface() = default;
 
-        Surface(const Surface&) = delete;
+        Surface(const Surface&)            = delete;
         Surface& operator=(const Surface&) = delete;
-        Surface(Surface&&) = delete;
-        Surface& operator=(Surface&&) = delete;
+        Surface(Surface&&)                 = delete;
+        Surface& operator=(Surface&&)      = delete;
 
         /// @brief The RAII surface used for rendering
         [[nodiscard]] const vk::raii::SurfaceKHR& Get() const noexcept { return m_surface; }
 
     private:
-        vk::raii::SurfaceKHR m_surface{nullptr}; ///< Owned, destroyed before the instance
+        vk::raii::SurfaceKHR m_surface{ nullptr }; ///< Owned, destroyed before the instance
     };
 }

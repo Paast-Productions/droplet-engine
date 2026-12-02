@@ -32,7 +32,7 @@ namespace Droplet::Graphics::Vulkan
     };
 
     /// @return name of QueueKind enum field as string
-    inline constexpr const char* ToString(QueueKind queueIndex)
+    constexpr const char* ToString(QueueKind queueIndex)
     {
         switch (queueIndex)
         {
@@ -45,11 +45,12 @@ namespace Droplet::Graphics::Vulkan
     }
 
     /// @returns value as std::size_t index
-    inline constexpr std::size_t ToIndex(QueueKind queueIndex) noexcept
+    constexpr std::size_t ToIndex(QueueKind queueIndex) noexcept
     {
         return static_cast<std::size_t>(std::to_underlying(queueIndex));
     };
-    inline constexpr std::size_t QUEUE_INDEX_COUNT = ToIndex(QueueKind::Count); ///< Total number of indices in the Queue array
+    inline constexpr std::size_t QUEUE_INDEX_COUNT = ToIndex(QueueKind::Count);
+    ///< Total number of indices in the Queue array
 
 
     /// @brief Device's queues by role.
@@ -57,7 +58,7 @@ namespace Droplet::Graphics::Vulkan
     /// family, otherwise all work goes through the graphics queue.
     struct QueueInfo
     {
-        std::array<vk::Queue, QUEUE_INDEX_COUNT> queues{nullptr};
+        std::array<vk::Queue, QUEUE_INDEX_COUNT> queues{ nullptr };
         std::array<uint32_t, QUEUE_INDEX_COUNT> familyIndices;
         std::array<uint32_t, QUEUE_INDEX_COUNT> counts{};
         uint32_t timestampValidBits = 0;
@@ -82,7 +83,7 @@ namespace Droplet::Graphics::Vulkan
                        ? familyIndices[ToIndex(kind)]
                        : familyIndices[ToIndex(QueueKind::Graphics)];
         }
-        
+
         /// @brief Distinct families in use, starting with graphics.
         /// @note An image used on several queues needs to be created VK_SHARING_MODE_CONCURRENT over them
         [[nodiscard]] std::vector<uint32_t> UniqueFamilies() const
@@ -92,7 +93,9 @@ namespace Droplet::Graphics::Vulkan
             {
                 const bool alreadyListed = std::ranges::find(uniqueFamilies, familyIndex) != uniqueFamilies.end();
                 if (familyIndex != vk::QueueFamilyIgnored && !alreadyListed)
+                {
                     uniqueFamilies.push_back(familyIndex);
+                }
             }
             return uniqueFamilies;
         }
@@ -106,7 +109,7 @@ namespace Droplet::Graphics::Vulkan
             vk::KHRSwapchainExtensionName,
             vk::KHRTimelineSemaphoreExtensionName
         }; ///< device extensions required by used, at least swapchain and timeline semaphores
-        std::uint32_t minimumApiVersion{vk::ApiVersion13}; ///< api needs to be at least 1.3 for timeline semaphores
+        std::uint32_t minimumApiVersion{ vk::ApiVersion13 }; ///< api needs to be at least 1.3 for timeline semaphores
     };
 
     /// Physical device, logical device, the graphics/present queue and, where the GPU has a family of its own for
@@ -118,10 +121,10 @@ namespace Droplet::Graphics::Vulkan
         ~Device() = default; // everything is raii so default destructor is fine
 
         // no move no copy
-        Device(const Device&) = delete;
+        Device(const Device&)            = delete;
         Device& operator=(const Device&) = delete;
-        Device(Device&&) = delete;
-        Device& operator=(Device&&) = delete;
+        Device(Device&&)                 = delete;
+        Device& operator=(Device&&)      = delete;
 
         /// @brief Physical Device for GPU selected on creation
         [[nodiscard]] const vk::raii::PhysicalDevice& GetPhysicalDevice() const noexcept { return m_physicalDevice; }
@@ -131,7 +134,7 @@ namespace Droplet::Graphics::Vulkan
 
         /// @brief The queue used for drawing, uploads and presenting
         [[nodiscard]] const vk::raii::Queue& GetGraphicsQueue() const noexcept { return m_graphicsQueue; }
-        
+
         /// @brief Get pointer to queue of kind
         /// @returns Pointer to the queue kind or nullptr if not exists
         [[nodiscard]] const vk::raii::Queue* FindQueue(QueueKind kind) const noexcept;
@@ -152,8 +155,8 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] bool HasTessellationShader() const noexcept { return m_hasTessellationShader; }
 
         /// @brief 
-        [[nodiscard]] bool HasCalibratedTimestamps()const { return m_calibratedTimestamps; }
-        
+        [[nodiscard]] bool HasCalibratedTimestamps() const { return m_calibratedTimestamps; }
+
         /// @brief Family index of GetGraphicsQueue()
         [[nodiscard]] std::uint32_t GetGraphicsPresentQueueFamily() const noexcept
         {
@@ -173,19 +176,19 @@ namespace Droplet::Graphics::Vulkan
         /// @brief Creates the logical device and its queues on the chosen physical device, and fills m_queueInfo
         void CreateLogicalDevice(const vk::raii::SurfaceKHR& surface, const DeviceConfig& config);
 
-    private:
-        vk::raii::PhysicalDevice m_physicalDevice{nullptr}; ///< Interface to the GPU, selected by SelectPhysicalDevice
-        std::uint32_t m_graphicsPresentQueueFamily{vk::QueueFamilyIgnored}; ///< Set by CreateLogicalDevice
+        vk::raii::PhysicalDevice m_physicalDevice{ nullptr };
+        ///< Interface to the GPU, selected by SelectPhysicalDevice
+        std::uint32_t m_graphicsPresentQueueFamily{ vk::QueueFamilyIgnored }; ///< Set by CreateLogicalDevice
 
-        vk::raii::Device m_device{nullptr}; ///< Logical device
-        vk::raii::Queue m_graphicsQueue{nullptr}; ///< main graphics queue
-        vk::raii::Queue m_computeQueue{nullptr}; ///< null without a compute family that cannot draw
-        vk::raii::Queue m_transferQueue{nullptr}; ///< null without a transfer-only family
-        QueueInfo m_queueInfo{};            ///< Set by CreateLogicalDevice
-        float m_maxSamplerAnisotropy{1.0f}; ///< Set by CreateLogicalDevice
-        float m_maxLineWidth{1.0f};         ///< Set by CreateLogicalDevice
-        bool m_calibratedTimestamps{false}; ///< Set by CreateLogicalDevice
-        bool m_hasGeometryShader{false}; ///< Set by CreateLogicalDevice
-        bool m_hasTessellationShader{false}; ///< Set by CreateLogicalDevice
+        vk::raii::Device m_device{ nullptr };       ///< Logical device
+        vk::raii::Queue m_graphicsQueue{ nullptr }; ///< main graphics queue
+        vk::raii::Queue m_computeQueue{ nullptr };  ///< null without a compute family that cannot draw
+        vk::raii::Queue m_transferQueue{ nullptr }; ///< null without a transfer-only family
+        QueueInfo m_queueInfo{};                    ///< Set by CreateLogicalDevice
+        float m_maxSamplerAnisotropy{ 1.0f };       ///< Set by CreateLogicalDevice
+        float m_maxLineWidth{ 1.0f };               ///< Set by CreateLogicalDevice
+        bool m_calibratedTimestamps{ false };       ///< Set by CreateLogicalDevice
+        bool m_hasGeometryShader{ false };          ///< Set by CreateLogicalDevice
+        bool m_hasTessellationShader{ false };      ///< Set by CreateLogicalDevice
     };
 }

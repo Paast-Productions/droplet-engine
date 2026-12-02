@@ -27,31 +27,31 @@ namespace Droplet::Graphics::Vulkan
 {
     class Context;
 
-    
+
     struct TransientImageDesc
     {
-        vk::Format format{vk::Format::eUndefined};
+        vk::Format format{ vk::Format::eUndefined };
         vk::Extent2D extent{};
-        std::uint32_t mipLevels{1};
-        std::uint32_t arrayLayers{1};
+        std::uint32_t mipLevels{ 1 };
+        std::uint32_t arrayLayers{ 1 };
         vk::SampleCountFlagBits samples = vk::SampleCountFlagBits::e1;
         vk::ImageUsageFlags usage{};
-        bool sharedAcrossQueues{false}; ///< used on more than one queue: created with concurrent sharing
+        bool sharedAcrossQueues{ false }; ///< used on more than one queue: created with concurrent sharing
 
         friend bool operator==(const TransientImageDesc& lhs, const TransientImageDesc& rhs)
         {
             return lhs.format == rhs.format && lhs.extent.width == rhs.extent.width
-                && lhs.extent.height == rhs.extent.height && lhs.mipLevels == rhs.mipLevels
-                && lhs.arrayLayers == rhs.arrayLayers && lhs.samples == rhs.samples && lhs.usage == rhs.usage
-                && lhs.sharedAcrossQueues == rhs.sharedAcrossQueues;
+                   && lhs.extent.height == rhs.extent.height && lhs.mipLevels == rhs.mipLevels
+                   && lhs.arrayLayers == rhs.arrayLayers && lhs.samples == rhs.samples && lhs.usage == rhs.usage
+                   && lhs.sharedAcrossQueues == rhs.sharedAcrossQueues;
         }
     };
 
     struct TransientBufferDesc
     {
-        vk::DeviceSize size{0};
+        vk::DeviceSize size{ 0 };
         vk::BufferUsageFlags usage{};
-        bool sharedAcrossQueues{false}; ///< used on more than one queue: created with concurrent sharing
+        bool sharedAcrossQueues{ false }; ///< used on more than one queue: created with concurrent sharing
 
         friend bool operator==(const TransientBufferDesc&, const TransientBufferDesc&) = default;
     };
@@ -61,8 +61,8 @@ namespace Droplet::Graphics::Vulkan
     {
         vk::PipelineStageFlags2 stageMask{};
         vk::AccessFlags2 accessMask{};
-        RenderGraph::Queue queue{RenderGraph::Queue::Graphics};
-        TimelineValue value{0}; ///< absolute value that use signalled on `queue`; 0: never used
+        RenderGraph::Queue queue{ RenderGraph::Queue::Graphics };
+        TimelineValue value{ 0 }; ///< absolute value that use signalled on `queue`; 0: never used
     };
 
     /// A single buffer in the pool
@@ -71,9 +71,9 @@ namespace Droplet::Graphics::Vulkan
         TransientBufferDesc desc;
         Buffer buffer;
         PooledLastUse lastUse{};
-        std::uint64_t lastUsedFrame{0};             ///< Pool frame (BeginFrame count) of its last Acquire.
+        std::uint64_t lastUsedFrame{ 0 };           ///< Pool frame (BeginFrame count) of its last Acquire.
         QueueTimelineValues lastUsedRetireValues{}; ///< Retire values of the frame of its last Acquire.
-        bool acquiredThisFrame{false};
+        bool acquiredThisFrame{ false };
     };
 
     /// A single image in the pool and what information the pool stores about it
@@ -84,11 +84,11 @@ namespace Droplet::Graphics::Vulkan
         ImageView view;
         // how last frame used this image left it
         ImageState lastUse = ImageState::Undefined();
-        RenderGraph::Queue lastUseQueue{RenderGraph::Queue::Graphics}; ///< Queue of that use.
-        TimelineValue lastUseValue{0}; ///< Absolute value that use signalled on lastUseQueue; 0: never used.
-        std::uint64_t lastUsedFrame{0}; ///< Pool frame (BeginFrame count) of its last Acquire.
+        RenderGraph::Queue lastUseQueue{ RenderGraph::Queue::Graphics }; ///< Queue of that use.
+        TimelineValue lastUseValue{ 0 }; ///< Absolute value that use signalled on lastUseQueue; 0: never used.
+        std::uint64_t lastUsedFrame{ 0 }; ///< Pool frame (BeginFrame count) of its last Acquire.
         QueueTimelineValues lastUsedRetireValues{}; ///< Retire values of the frame of its last Acquire.
-        bool acquiredThisFrame{false};
+        bool acquiredThisFrame{ false };
     };
 
     /**
@@ -98,7 +98,7 @@ namespace Droplet::Graphics::Vulkan
     class TransientPool
     {
     public:
-        using ImageCreator = std::function<void(PooledImage& pooled)>;
+        using ImageCreator  = std::function<void(PooledImage& pooled)>;
         using BufferCreator = std::function<void(PooledBuffer& pooled)>;
 
         /**
@@ -109,7 +109,10 @@ namespace Droplet::Graphics::Vulkan
         explicit TransientPool(const Context& context, std::uint32_t idleFramesBeforeRelease = 3);
 
         /// @brief A pool with custom creators (for tests).
-        TransientPool(ImageCreator imageCreator, BufferCreator bufferCreator, std::uint32_t idleFramesBeforeRelease = 3);
+        TransientPool(
+            ImageCreator imageCreator,
+            BufferCreator bufferCreator,
+            std::uint32_t idleFramesBeforeRelease = 3);
 
         /**
          * @brief Starts a frame: every image becomes available again, and idle images the GPU is done with are destroyed.
@@ -135,8 +138,8 @@ namespace Droplet::Graphics::Vulkan
         ImageCreator m_creator;
         BufferCreator m_bufferCreator;
         std::uint32_t m_idleFramesBeforeRelease;
-        std::uint64_t m_frameIndex{0};              ///< BeginFrame count
-        QueueTimelineValues m_frameRetireValues{};  ///< of the frame being recorded
+        std::uint64_t m_frameIndex{ 0 };           ///< BeginFrame count
+        QueueTimelineValues m_frameRetireValues{}; ///< of the frame being recorded
         std::vector<std::unique_ptr<PooledImage>> m_images;
         std::vector<std::unique_ptr<PooledBuffer>> m_buffers;
     };

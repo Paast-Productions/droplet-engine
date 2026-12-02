@@ -25,14 +25,14 @@ namespace
         std::array<FrameSubmitter::QueueSlot, RenderGraph::QUEUE_COUNT> queueSlots{};
 
         using Q = RenderGraph::Queue;
-        for (const Q queue : {Q::Graphics, Q::Compute, Q::Transfer})
+        for (const Q queue : { Q::Graphics, Q::Compute, Q::Transfer })
         {
             const QueueKind queueIndex = ToQueueIndex(queue);
             if (const vk::raii::Queue* deviceQueue = context.FindQueue(queueIndex))
             {
                 queueSlots[RenderGraph::ToIndex(queue)] = {
-                    .queue = deviceQueue,
-                    .family = queueInfo.familyIndices[ToIndex(queueIndex)],
+                    .queue   = deviceQueue,
+                    .family  = queueInfo.familyIndices[ToIndex(queueIndex)],
                     // the dedicated compute and transfer families are chosen without graphics (Device)
                     .canDraw = queue == Q::Graphics
                 };
@@ -45,10 +45,10 @@ namespace
 using namespace Droplet::Graphics::Vulkan;
 
 RenderDevice::RenderDevice(const Context& context, std::uint32_t framesInFlight)
-    : m_frameSubmitter(context.GetDevice(), MakeQueueSlots(context), framesInFlight, context.GetGpuProfiler()),
-      m_textureTable(context, framesInFlight),
-      m_resources(context, m_deletionQueue, m_textureTable),
-      m_shaders(context.GetDevice(), context.HasGeometryShader(), context.HasTessellationShader())
+: m_frameSubmitter(context.GetDevice(), MakeQueueSlots(context), framesInFlight, context.GetGpuProfiler()),
+  m_textureTable(context, framesInFlight),
+  m_resources(context, m_deletionQueue, m_textureTable),
+  m_shaders(context.GetDevice(), context.HasGeometryShader(), context.HasTessellationShader())
 {
 }
 
@@ -69,8 +69,13 @@ void RenderDevice::EndFrame()
     {
         if (released.Any())
         {
-            std::println("RenderDevice: released {} mesh(es), {} texture(s), {} render target(s); replaced {}",
-                         released.meshes, released.textures, released.targets, released.replaced);
+            std::println(
+                "RenderDevice: released {} mesh(es), {} texture(s), {} render target(s); replaced {}",
+                released.meshes,
+                released.textures,
+                released.targets,
+                released.replaced
+            );
             for (const ReleaseListener& listener : m_releaseListeners)
             {
                 listener(frameRetireValues);

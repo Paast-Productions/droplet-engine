@@ -12,22 +12,22 @@
 namespace Droplet::Graphics::Vulkan
 {
     Semaphore::Semaphore(const vk::raii::Device& device, Type type, TimelineValue initialValue)
-        : m_device(&device),
-          m_type(type),
-          m_issued(initialValue)
+    : m_device(&device),
+      m_type(type),
+      m_issued(initialValue)
     {
         const vk::SemaphoreTypeCreateInfo typeInfo{
             .semaphoreType = type == Type::Timeline ? vk::SemaphoreType::eTimeline : vk::SemaphoreType::eBinary,
-            .initialValue = type == Type::Timeline ? initialValue : 0
+            .initialValue  = type == Type::Timeline ? initialValue : 0
         };
-        m_semaphore = vk::raii::Semaphore{device, vk::SemaphoreCreateInfo{.pNext = &typeInfo}};
+        m_semaphore = vk::raii::Semaphore{ device, vk::SemaphoreCreateInfo{ .pNext = &typeInfo } };
     }
 
     vk::SemaphoreSubmitInfo Semaphore::SubmitInfo(vk::PipelineStageFlags2 stages, TimelineValue value) const
     {
         return {
             .semaphore = *m_semaphore,
-            .value = IsTimeline() ? value : 0,
+            .value     = IsTimeline() ? value : 0,
             .stageMask = stages
         };
     }
@@ -42,9 +42,11 @@ namespace Droplet::Graphics::Vulkan
     {
         RequireTimeline("Wait");
         if (value == 0)
+        {
             return;
+        }
         const vk::Semaphore handle = *m_semaphore;
-        const vk::SemaphoreWaitInfo waitInfo{.semaphoreCount = 1, .pSemaphores = &handle, .pValues = &value};
+        const vk::SemaphoreWaitInfo waitInfo{ .semaphoreCount = 1, .pSemaphores = &handle, .pValues = &value };
         Utils::CheckResult(m_device->waitSemaphores(waitInfo, timeoutNs), "Timeline semaphore wait failed");
     }
 
@@ -58,13 +60,15 @@ namespace Droplet::Graphics::Vulkan
     {
         RequireTimeline("Reserve");
         const TimelineValue base = m_issued;
-        m_issued += count;
+        m_issued                 += count;
         return base;
     }
 
     void Semaphore::RequireTimeline(const char* operation) const
     {
         if (!IsTimeline())
+        {
             throw std::logic_error(std::string("Semaphore::") + operation + " called on a binary semaphore");
+        }
     }
 }

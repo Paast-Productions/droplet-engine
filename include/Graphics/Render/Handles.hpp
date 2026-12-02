@@ -13,9 +13,9 @@ namespace Droplet::Graphics::Render
     struct ShaderTag;
     struct PipelineTag;
 
-    using MeshHandle = Handle<MeshTag>;
-    using TextureHandle = Handle<TextureTag>;
-    using TargetHandle = Handle<TargetTag>;
-    using ShaderHandle = Handle<ShaderTag>;
+    using MeshHandle     = Handle<MeshTag>;
+    using TextureHandle  = Handle<TextureTag>;
+    using TargetHandle   = Handle<TargetTag>;
+    using ShaderHandle   = Handle<ShaderTag>;
     using PipelineHandle = Handle<PipelineTag>;
 }

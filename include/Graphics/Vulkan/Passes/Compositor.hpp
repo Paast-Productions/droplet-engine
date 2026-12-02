@@ -18,26 +18,26 @@
 namespace Droplet::Graphics::Vulkan
 {
     class Context;
-    
+
     /**
      * @brief Composite effects onto a fullscreen render target.
      *  @details Renders a fullscreen triangle, samples one images and applies a post-process effect.
-    */ 
+    */
     class Compositor
     {
     public:
-        static constexpr std::uint32_t MAX_FULLSCREEN_PASSES_PER_FRAME{32}; ///< sets per frame slot's pool
+        static constexpr std::uint32_t MAX_FULLSCREEN_PASSES_PER_FRAME{ 32 }; ///< sets per frame slot's pool
 
         /// @brief Creates the sampler, layouts and one descriptor pool per frame slot.
         /// @param context must outlive the compositor
         Compositor(const Context& context, std::uint32_t framesInFlight);
         ~Compositor() = default;
 
-        Compositor(const Compositor&) = delete;
+        Compositor(const Compositor&)            = delete;
         Compositor& operator=(const Compositor&) = delete;
-        Compositor(Compositor&&) = delete;
-        Compositor& operator=(Compositor&&) = delete;
-        
+        Compositor(Compositor&&)                 = delete;
+        Compositor& operator=(Compositor&&)      = delete;
+
         /// @brief Sets the fullscreen vertex shader ("vMain") and the post-process fragment shader ("fMain").
         /// @pre the GPU is not using the pipelines (they are rebuilt on next use)
         void CreateShaderModules(
@@ -84,19 +84,20 @@ namespace Droplet::Graphics::Vulkan
         /// @brief Convenience helper. Gets const reference to Device.
         const vk::raii::Device& Device() const noexcept;
 
-    private:
         const Context* m_context; ///< Not owned; outlives the compositor.
         std::uint32_t m_framesInFlight;
-        std::uint32_t m_frameSlot{0}; ///< Slot of the frame being recorded (BeginFrame)
+        std::uint32_t m_frameSlot{ 0 }; ///< Slot of the frame being recorded (BeginFrame)
 
-        vk::ClearValue m_defaultClearColor = vk::ClearValue{}.setColor(vk::ClearColorValue{}.setFloat32({0.01f, 0.01f, 0.1f, 1.0f}));
+        vk::ClearValue m_defaultClearColor = vk::ClearValue{}.setColor(
+            vk::ClearColorValue{}.setFloat32({ 0.01f, 0.01f, 0.1f, 1.0f })
+        );
 
         // == Pipelines ==
-        vk::raii::ShaderModule m_vertexShaderModule{nullptr};           
-        vk::raii::ShaderModule m_fragmentShaderModule{nullptr};
-        vk::raii::DescriptorSetLayout m_descriptorSetLayout{nullptr};
-        vk::raii::Sampler m_sampler{nullptr};
-        vk::raii::PipelineLayout m_pipelineLayout{nullptr};
+        vk::raii::ShaderModule m_vertexShaderModule{ nullptr };
+        vk::raii::ShaderModule m_fragmentShaderModule{ nullptr };
+        vk::raii::DescriptorSetLayout m_descriptorSetLayout{ nullptr };
+        vk::raii::Sampler m_sampler{ nullptr };
+        vk::raii::PipelineLayout m_pipelineLayout{ nullptr };
         std::unordered_map<vk::Format, vk::raii::Pipeline> m_pipelines; ///< by colour attachment format
 
         // == Descriptors ==

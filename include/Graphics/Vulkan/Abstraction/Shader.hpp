@@ -10,18 +10,18 @@ namespace Droplet::Graphics::Vulkan
     struct ShaderCreateInfo
     {
         std::vector<std::uint32_t> spirv;
-        vk::ShaderStageFlagBits stage{vk::ShaderStageFlagBits::eVertex};
+        vk::ShaderStageFlagBits stage{ vk::ShaderStageFlagBits::eVertex };
         std::string entrypoint;
     };
-    
+
     class Shader
     {
     public:
         Shader(const vk::raii::Device& device, const ShaderCreateInfo& info);
 
-        Shader(const Shader&) = delete;
-        Shader& operator=(const Shader&) = delete;
-        Shader(Shader&&) noexcept = default;
+        Shader(const Shader&)                = delete;
+        Shader& operator=(const Shader&)     = delete;
+        Shader(Shader&&) noexcept            = default;
         Shader& operator=(Shader&&) noexcept = default;
 
         [[nodiscard]] vk::ShaderModule Module() const { return *m_module; }
@@ -32,14 +32,14 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] vk::PipelineShaderStageCreateInfo StageInfo() const
         {
             return {
-                .stage = m_stage,
+                .stage  = m_stage,
                 .module = *m_module,
-                .pName = m_entryPoint.c_str()
+                .pName  = m_entryPoint.c_str()
             };
         }
 
     private:
-        vk::raii::ShaderModule m_module{nullptr};
+        vk::raii::ShaderModule m_module{ nullptr };
         vk::ShaderStageFlagBits m_stage{};
         std::string m_entryPoint;
     };

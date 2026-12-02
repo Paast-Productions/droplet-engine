@@ -23,14 +23,25 @@ namespace Droplet::Graphics::Vulkan
     {
     public:
         TextureSlot() = default;
-        TextureSlot(TextureTable& table, std::uint32_t index) : m_table(&table), m_index(index) {}
+
+        TextureSlot(TextureTable& table, std::uint32_t index)
+        : m_table(&table),
+          m_index(index)
+        {
+        }
+
         ~TextureSlot();
 
         // no copy
-        TextureSlot(const TextureSlot&) = delete;
+        TextureSlot(const TextureSlot&)            = delete;
         TextureSlot& operator=(const TextureSlot&) = delete;
+
         TextureSlot(TextureSlot&& other) noexcept
-            : m_table(std::exchange(other.m_table, nullptr)), m_index(other.m_index) {}
+        : m_table(std::exchange(other.m_table, nullptr)),
+          m_index(other.m_index)
+        {
+        }
+
         TextureSlot& operator=(TextureSlot&& other) noexcept;
 
         /// @brief The index shaders sample with; 0 for an empty slot
@@ -59,10 +70,10 @@ namespace Droplet::Graphics::Vulkan
         ~TextureTable();
 
         // no copy no move
-        TextureTable(const TextureTable&) = delete;
+        TextureTable(const TextureTable&)            = delete;
         TextureTable& operator=(const TextureTable&) = delete;
-        TextureTable(TextureTable&&) = delete;
-        TextureTable& operator=(TextureTable&&) = delete;
+        TextureTable(TextureTable&&)                 = delete;
+        TextureTable& operator=(TextureTable&&)      = delete;
 
         /**
          * @brief Gives an image an index
@@ -111,12 +122,12 @@ namespace Droplet::Graphics::Vulkan
         void Write(FrameSet& frameSet);
 
         const Context& m_context;
-        std::uint32_t m_maxCapacity = 0;   ///< the layout's descriptor count: the device limit, at most 65536
-        std::uint32_t m_capacity = 0;      ///< the count the sets are allocated with; doubles when full
+        std::uint32_t m_maxCapacity = 0; ///< the layout's descriptor count: the device limit, at most 65536
+        std::uint32_t m_capacity    = 0; ///< the count the sets are allocated with; doubles when full
         vk::raii::DescriptorSetLayout m_layout{ nullptr };
         std::vector<Entry> m_entries;      ///< index 0 is never handed out
         std::vector<std::uint32_t> m_free; ///< freed indices, reused first
         std::uint64_t m_nextVersion = 1;
-        std::vector<FrameSet> m_sets;      ///< one with USE_BINDLESS, else one per frame slot
+        std::vector<FrameSet> m_sets; ///< one with USE_BINDLESS, else one per frame slot
     };
 }

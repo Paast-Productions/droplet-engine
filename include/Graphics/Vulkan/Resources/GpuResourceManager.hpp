@@ -29,10 +29,10 @@ namespace Droplet::Graphics::Vulkan
     /// @brief When a resource was last used, for eviction.
     struct Residency
     {
-        std::uint64_t lastUsedFrame{0};
+        std::uint64_t lastUsedFrame{ 0 };
         QueueTimelineValues lastUsedRetireValues{}; ///< retire values of the last frame that used it
-        bool pinned{false};                   ///< never evicted
-        std::uint64_t revision{0};            ///< the asset storage's revision it was uploaded from; 0: not an asset
+        bool pinned{ false }; ///< never evicted
+        std::uint64_t revision{ 0 }; ///< the asset storage's revision it was uploaded from; 0: not an asset
     };
 
     /// @brief A mesh on the GPU.
@@ -41,8 +41,8 @@ namespace Droplet::Graphics::Vulkan
         Buffer vertexBuffer;
         Buffer indexBuffer;
         std::uint32_t vertexCount = 0;
-        std::uint32_t indexCount = 0;
-        vk::IndexType indexType = vk::IndexType::eUint32;
+        std::uint32_t indexCount  = 0;
+        vk::IndexType indexType   = vk::IndexType::eUint32;
         Residency residency;
     };
 
@@ -62,7 +62,7 @@ namespace Droplet::Graphics::Vulkan
     {
         RenderTarget target;
         /// Cleared to black when created and left ShaderReadOnly (a history: read before it is first written)
-        bool clearedOnCreation{false};
+        bool clearedOnCreation{ false };
         Common::RenderTargetDesc desc;
         Residency residency;
         TextureSlot slot; ///< its index in the texture table, sampled with the default sampler
@@ -71,10 +71,10 @@ namespace Droplet::Graphics::Vulkan
     /// @brief How many resources one frame released: evicted by EndFrame, or replaced by a newer revision.
     struct EvictedResources
     {
-        std::uint32_t meshes{0};
-        std::uint32_t textures{0};
-        std::uint32_t targets{0};  ///< including histories
-        std::uint32_t replaced{0}; ///< meshes and textures replaced by a newer revision, targets by a new description
+        std::uint32_t meshes{ 0 };
+        std::uint32_t textures{ 0 };
+        std::uint32_t targets{ 0 };  ///< including histories
+        std::uint32_t replaced{ 0 }; ///< meshes and textures replaced by a newer revision, targets by a new description
 
         [[nodiscard]] bool Any() const noexcept { return meshes + textures + targets + replaced > 0; }
     };
@@ -95,8 +95,11 @@ namespace Droplet::Graphics::Vulkan
         /// @brief Creates the default sampler and the placeholder cube, placeholder texture and white texture.
         /// @param deletionQueue receives evicted and replaced resources; must outlive the manager
         /// @param textureTable gives textures, targets and histories their index; must outlive the deletion queue
-        GpuResourceManager(const Context& context, DeletionQueue& deletionQueue, TextureTable& textureTable,
-                                    std::uint32_t idleFramesBeforeEviction = DEFAULT_IDLE_FRAMES_BEFORE_EVICTION);
+        GpuResourceManager(
+            const Context& context,
+            DeletionQueue& deletionQueue,
+            TextureTable& textureTable,
+            std::uint32_t idleFramesBeforeEviction = DEFAULT_IDLE_FRAMES_BEFORE_EVICTION);
 
         /// @brief Starts a frame: Resolve*, Find* and GetOrCreate* calls from here on count as used in this frame.
         void BeginFrame();
@@ -167,11 +170,17 @@ namespace Droplet::Graphics::Vulkan
 
     private:
         /// @brief A mesh from vertex bytes in the scene layout (Vertex::P3N3UV2); not in the GUID lookup.
-        Render::MeshHandle CreateMesh(std::span<const std::byte> vertexData, std::uint32_t vertexStride,
-                                      std::span<const std::uint32_t> indices);
+        Render::MeshHandle CreateMesh(
+            std::span<const std::byte> vertexData,
+            std::uint32_t vertexStride,
+            std::span<const std::uint32_t> indices);
         /// @brief A texture (with its mip chain) from tightly packed RGBA8 pixels; not in the GUID lookup.
-        Render::TextureHandle CreateTexture(std::uint32_t width, std::uint32_t height, Common::PixelFormat format,
-                                            std::span<const std::byte> pixels, const Common::TextureSampling& sampling);
+        Render::TextureHandle CreateTexture(
+            std::uint32_t width,
+            std::uint32_t height,
+            Common::PixelFormat format,
+            std::span<const std::byte> pixels,
+            const Common::TextureSampling& sampling);
         Render::TargetHandle CreateTarget(const Common::RenderTargetDesc& desc);
         /// @brief Takes `target` and its history out of the pools, into the deletion queue, and reports them released
         void RetireTarget(Render::TargetHandle target);
@@ -184,16 +193,18 @@ namespace Droplet::Graphics::Vulkan
         DeletionQueue* m_deletionQueue; ///< Not owned; outlives this.
         TextureTable* m_textureTable;   ///< Not owned; outlives this.
         Uploader m_uploader;
+
         /// One per distinct sampling setting; the first is DefaultSampler().
         struct CachedSampler
         {
             Common::TextureSampling sampling;
             vk::raii::Sampler sampler;
         };
+
         std::vector<CachedSampler> m_samplers;
         std::uint32_t m_idleFramesBeforeEviction;
-        std::uint64_t m_frameIndex{0};
-        std::uint32_t m_replacedSinceEndFrame{0};
+        std::uint64_t m_frameIndex{ 0 };
+        std::uint32_t m_replacedSinceEndFrame{ 0 };
 
         HandlePool<Render::MeshTag, GpuMesh> m_meshes;
         HandlePool<Render::TextureTag, GpuTexture> m_textures;
@@ -202,7 +213,7 @@ namespace Droplet::Graphics::Vulkan
         // only resources in a lookup are evicted (dynamic meshes are not in one)
         std::unordered_map<GUID, Render::MeshHandle> m_meshLookup;
         std::unordered_map<GUID, Render::MeshHandle> m_dynamicMeshLookup; ///< kept dynamic meshes, by their id
-        std::unordered_map<GUID, std::uint64_t> m_rejectedMeshes; ///< revision last reported as unusable
+        std::unordered_map<GUID, std::uint64_t> m_rejectedMeshes;         ///< revision last reported as unusable
         std::unordered_map<GUID, Render::TextureHandle> m_textureLookup;
         std::unordered_map<GUID, Render::TargetHandle> m_targetLookup;
         std::unordered_map<std::uint64_t, Render::TargetHandle> m_historyLookup; ///< by the source target's Key()

@@ -22,7 +22,7 @@
 #include "Graphics/Vulkan/Graph/RenderGraphVk.hpp"
 
 namespace Droplet::Graphics::Vulkan
-{   
+{
     /**
      * @brief Submits render graphs with one timeline per logical queue
      * @details A logical queue without a device queue submits to the graphics queue and keeps its
@@ -41,8 +41,8 @@ namespace Droplet::Graphics::Vulkan
         struct QueueSlot
         {
             const vk::raii::Queue* queue = nullptr; ///< null: use the graphics queue
-            std::uint32_t family = 0;               ///< family index of queue
-            bool canDraw = false;                   ///< the family supports graphics (barriers may name any access)
+            std::uint32_t family         = 0;       ///< family index of queue
+            bool canDraw                 = false;   ///< the family supports graphics (barriers may name any access)
         };
 
         /// @brief Binary semaphores of imports synchronised outside the graph (ImportOptions::waitExternal/signalExternal)
@@ -62,15 +62,18 @@ namespace Droplet::Graphics::Vulkan
          * @param gpuProfiler    Tracy GPU zones for each submission; must outlive the submitter
          * @throws std::invalid_argument if there is no graphics queue
          */
-        FrameSubmitter(const vk::raii::Device& device, std::array<QueueSlot, RenderGraph::QUEUE_COUNT> queues,
-                       std::uint32_t framesInFlight, const GpuProfiler& gpuProfiler);
+        FrameSubmitter(
+            const vk::raii::Device& device,
+            std::array<QueueSlot, RenderGraph::QUEUE_COUNT> queues,
+            std::uint32_t framesInFlight,
+            const GpuProfiler& gpuProfiler);
         ~FrameSubmitter() = default;
 
         // no copy, no move
-        FrameSubmitter(const FrameSubmitter&) = delete;
+        FrameSubmitter(const FrameSubmitter&)            = delete;
         FrameSubmitter& operator=(const FrameSubmitter&) = delete;
-        FrameSubmitter(FrameSubmitter&&) = delete;
-        FrameSubmitter& operator=(FrameSubmitter&&) = delete;
+        FrameSubmitter(FrameSubmitter&&)                 = delete;
+        FrameSubmitter& operator=(FrameSubmitter&&)      = delete;
 
         /**
          * @brief Waits for the GPU to finish the slot's previous frame on every queue, then resets its command pools
@@ -147,11 +150,11 @@ namespace Droplet::Graphics::Vulkan
 
 
         std::uint32_t m_frameSlot = 0;
-        std::array<TimelineValue, RenderGraph::QUEUE_COUNT> m_frameBase{};   ///< Prepare's reservation, per queue
-        QueueTimelineValues m_frameRetire{};                                 ///< base + signals, per queue
-        std::vector<std::vector<RenderGraph::CarryWait>> m_extraCarryWaits;  ///< AddCarryWait, per submission
-        const RenderGraph::Compiled* m_compiled = nullptr;                   ///< Between Prepare and EndFrame
-        const ResourceTable* m_resources = nullptr;                          ///< Between Prepare and EndFrame
+        std::array<TimelineValue, RenderGraph::QUEUE_COUNT> m_frameBase{};  ///< Prepare's reservation, per queue
+        QueueTimelineValues m_frameRetire{};                                ///< base + signals, per queue
+        std::vector<std::vector<RenderGraph::CarryWait>> m_extraCarryWaits; ///< AddCarryWait, per submission
+        const RenderGraph::Compiled* m_compiled = nullptr;                  ///< Between Prepare and EndFrame
+        const ResourceTable* m_resources        = nullptr;                  ///< Between Prepare and EndFrame
         External m_external;
         PassContext m_passContext;
     };

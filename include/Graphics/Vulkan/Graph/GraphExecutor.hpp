@@ -25,9 +25,9 @@ namespace Droplet::Graphics::Vulkan
     /// @brief The frame a graph is executed in.
     struct GraphExecutionInfo
     {
-        FrameSubmitter* submitter{nullptr};    ///< Records and submits; BeginFrame was called for this frame slot.
-        FrameSubmitter::External external{};   ///< Semaphores of the graph's external waits and signals (swapchain).
-        vk::Extent2D swapchainExtent{};        ///< What SwapchainRelative transients scale.
+        FrameSubmitter* submitter{ nullptr }; ///< Records and submits; BeginFrame was called for this frame slot.
+        FrameSubmitter::External external{};  ///< Semaphores of the graph's external waits and signals (swapchain).
+        vk::Extent2D swapchainExtent{};       ///< What SwapchainRelative transients scale.
     };
 
     /// @brief Executes compiled render graphs: physical images and buffers for every live resource, recording and
@@ -48,10 +48,10 @@ namespace Droplet::Graphics::Vulkan
         ~GraphExecutor() = default;
 
         // no copy, no move
-        GraphExecutor(const GraphExecutor&) = delete;
+        GraphExecutor(const GraphExecutor&)            = delete;
         GraphExecutor& operator=(const GraphExecutor&) = delete;
-        GraphExecutor(GraphExecutor&&) = delete;
-        GraphExecutor& operator=(GraphExecutor&&) = delete;
+        GraphExecutor(GraphExecutor&&)                 = delete;
+        GraphExecutor& operator=(GraphExecutor&&)      = delete;
 
         /**
          * @brief Where the import with `externalKey` was left by the last graph that used it (imports with

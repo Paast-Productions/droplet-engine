@@ -25,9 +25,9 @@ namespace Droplet::Graphics::Vulkan
         vk::Format format = vk::Format::eUndefined;
         vk::ImageUsageFlags usage{};
         vk::SampleCountFlagBits samples = vk::SampleCountFlagBits::e1;
-        std::uint32_t mipLevels = 1;
-        std::uint32_t arrayLayers = 1;
-        vk::ImageTiling tiling = vk::ImageTiling::eOptimal;
+        std::uint32_t mipLevels         = 1;
+        std::uint32_t arrayLayers       = 1;
+        vk::ImageTiling tiling          = vk::ImageTiling::eOptimal;
         vk::ImageCreateFlags flags{};
         std::vector<std::uint32_t> sharedQueueFamilies{};
         // queue families that use the image without ownership transfers 
@@ -41,21 +41,21 @@ namespace Droplet::Graphics::Vulkan
     class Image
     {
     public:
-        Image() = default;
+        Image()  = default;
         ~Image() = default;
-        
-        Image(const Image&) = delete;
+
+        Image(const Image&)            = delete;
         Image& operator=(const Image&) = delete;
 
         Image(Image&& other) noexcept
-            : m_image(std::move(other.m_image)),
-              m_imageState(std::exchange(other.m_imageState, ImageState::Undefined())),
-              m_extent(std::exchange(other.m_extent, vk::Extent3D{})),
-              m_format(std::exchange(other.m_format, vk::Format::eUndefined)),
-              m_usage(std::exchange(other.m_usage, vk::ImageUsageFlags{})),
-              m_imageType(std::exchange(other.m_imageType, vk::ImageType::e1D)),
-              m_mipLevels(std::exchange(other.m_mipLevels, 0)),
-              m_arrayLayers(std::exchange(other.m_arrayLayers, 0))
+        : m_image(std::move(other.m_image)),
+          m_imageState(std::exchange(other.m_imageState, ImageState::Undefined())),
+          m_extent(std::exchange(other.m_extent, vk::Extent3D{})),
+          m_format(std::exchange(other.m_format, vk::Format::eUndefined)),
+          m_usage(std::exchange(other.m_usage, vk::ImageUsageFlags{})),
+          m_imageType(std::exchange(other.m_imageType, vk::ImageType::e1D)),
+          m_mipLevels(std::exchange(other.m_mipLevels, 0)),
+          m_arrayLayers(std::exchange(other.m_arrayLayers, 0))
         {
         }
 
@@ -63,18 +63,20 @@ namespace Droplet::Graphics::Vulkan
         Image& operator=(Image&& other) noexcept
         {
             if (this == &other)
+            {
                 return *this;
+            }
 
             // destroy currently owned image and allocation
             m_image.clear();
             m_image = std::move(other.m_image);
 
-            m_imageState = std::exchange(other.m_imageState, ImageState::Undefined());
-            m_extent = std::exchange(other.m_extent, vk::Extent3D{});
-            m_format = std::exchange(other.m_format, vk::Format::eUndefined);
-            m_usage = std::exchange(other.m_usage, vk::ImageUsageFlags{});
-            m_imageType = std::exchange(other.m_imageType, vk::ImageType::e1D);
-            m_mipLevels = std::exchange(other.m_mipLevels, 0);
+            m_imageState  = std::exchange(other.m_imageState, ImageState::Undefined());
+            m_extent      = std::exchange(other.m_extent, vk::Extent3D{});
+            m_format      = std::exchange(other.m_format, vk::Format::eUndefined);
+            m_usage       = std::exchange(other.m_usage, vk::ImageUsageFlags{});
+            m_imageType   = std::exchange(other.m_imageType, vk::ImageType::e1D);
+            m_mipLevels   = std::exchange(other.m_mipLevels, 0);
             m_arrayLayers = std::exchange(other.m_arrayLayers, 0);
 
             return *this;
@@ -113,23 +115,23 @@ namespace Droplet::Graphics::Vulkan
 
             vk::ImageCreateInfo info{};
 
-            info.flags = createInfo.flags;
+            info.flags     = createInfo.flags;
             info.imageType = vk::ImageType::e2D;
-            info.extent = vk::Extent3D{
-                .width = createInfo.extent.width,
+            info.extent    = vk::Extent3D{
+                .width  = createInfo.extent.width,
                 .height = createInfo.extent.height,
-                .depth = 1
+                .depth  = 1
             };
-            info.mipLevels = createInfo.mipLevels;
-            info.arrayLayers = createInfo.arrayLayers;
-            info.format = createInfo.format;
-            info.tiling = createInfo.tiling;
-            info.initialLayout = vk::ImageLayout::eUndefined;
-            info.usage = createInfo.usage;
-            info.samples = createInfo.samples;
-            info.sharingMode = shared ? vk::SharingMode::eConcurrent : vk::SharingMode::eExclusive;
+            info.mipLevels             = createInfo.mipLevels;
+            info.arrayLayers           = createInfo.arrayLayers;
+            info.format                = createInfo.format;
+            info.tiling                = createInfo.tiling;
+            info.initialLayout         = vk::ImageLayout::eUndefined;
+            info.usage                 = createInfo.usage;
+            info.samples               = createInfo.samples;
+            info.sharingMode           = shared ? vk::SharingMode::eConcurrent : vk::SharingMode::eExclusive;
             info.queueFamilyIndexCount = shared ? static_cast<uint32_t>(createInfo.sharedQueueFamilies.size()) : 0;
-            info.pQueueFamilyIndices = shared ? createInfo.sharedQueueFamilies.data() : nullptr;
+            info.pQueueFamilyIndices   = shared ? createInfo.sharedQueueFamilies.data() : nullptr;
 
             return Create(
                 allocator,
@@ -185,11 +187,11 @@ namespace Droplet::Graphics::Vulkan
             vk::ImageAspectFlags aspectMask) const noexcept
         {
             return {
-                .aspectMask = aspectMask,
-                .baseMipLevel = 0,
-                .levelCount = m_mipLevels,
+                .aspectMask     = aspectMask,
+                .baseMipLevel   = 0,
+                .levelCount     = m_mipLevels,
                 .baseArrayLayer = 0,
-                .layerCount = m_arrayLayers
+                .layerCount     = m_arrayLayers
             };
         }
 
@@ -216,26 +218,26 @@ namespace Droplet::Graphics::Vulkan
         Image(
             vma::raii::Image&& image,
             const vk::ImageCreateInfo& info)
-            : m_image(std::move(image)),
-              m_extent(info.extent),
-              m_format(info.format),
-              m_usage(info.usage),
-              m_imageType(info.imageType),
-              m_mipLevels(info.mipLevels),
-              m_arrayLayers(info.arrayLayers)
+        : m_image(std::move(image)),
+          m_extent(info.extent),
+          m_format(info.format),
+          m_usage(info.usage),
+          m_imageType(info.imageType),
+          m_mipLevels(info.mipLevels),
+          m_arrayLayers(info.arrayLayers)
         {
         }
 
         // ImageResource m_imageResource;
-        vma::raii::Image m_image{nullptr};
-        Vulkan::ImageState m_imageState{Vulkan::ImageState::Undefined()};
+        vma::raii::Image m_image{ nullptr };
+        ImageState m_imageState{ ImageState::Undefined() };
 
         vk::Extent3D m_extent{};
         vk::Format m_format = vk::Format::eUndefined;
         vk::ImageUsageFlags m_usage{};
         vk::ImageType m_imageType = vk::ImageType::e1D;
 
-        std::uint32_t m_mipLevels = 0;
+        std::uint32_t m_mipLevels   = 0;
         std::uint32_t m_arrayLayers = 0;
     };
 
@@ -249,10 +251,10 @@ namespace Droplet::Graphics::Vulkan
         vk::ImageAspectFlags aspectMask{};
 
         std::uint32_t baseMipLevel = 0;
-        std::uint32_t levelCount = 1;
+        std::uint32_t levelCount   = 1;
 
         std::uint32_t baseArrayLayer = 0;
-        std::uint32_t layerCount = 1;
+        std::uint32_t layerCount     = 1;
 
         vk::Format format = vk::Format::eUndefined;
     };
@@ -261,13 +263,13 @@ namespace Droplet::Graphics::Vulkan
     class ImageView
     {
     public:
-        ImageView() = default;
+        ImageView()  = default;
         ~ImageView() = default;
 
-        ImageView(const ImageView&) = delete;
+        ImageView(const ImageView&)            = delete;
         ImageView& operator=(const ImageView&) = delete;
-        ImageView(ImageView&&) = default;
-        ImageView& operator=(ImageView&&) = default;
+        ImageView(ImageView&&)                 = default;
+        ImageView& operator=(ImageView&&)      = default;
 
         // factory function for flexibility
         static ImageView Create(
@@ -278,7 +280,8 @@ namespace Droplet::Graphics::Vulkan
             if (!image)
             {
                 throw std::invalid_argument(
-                    "Cannot create a view of an invalid image.");
+                    "Cannot create a view of an invalid image."
+                );
             }
 
 
@@ -287,11 +290,13 @@ namespace Droplet::Graphics::Vulkan
 
             // image's format unless explicitly overridden
             if (info.format == vk::Format::eUndefined)
+            {
                 info.format = image.Format();
+            }
 
-            vk::raii::ImageView view{device, info};
+            vk::raii::ImageView view{ device, info };
 
-            return ImageView{std::move(view)};
+            return ImageView{ std::move(view) };
         }
 
         static ImageView Create2D(
@@ -301,7 +306,7 @@ namespace Droplet::Graphics::Vulkan
         {
             vk::ImageViewCreateInfo createInfo{};
             createInfo.viewType = vk::ImageViewType::e2D;
-            createInfo.format = createOptions.format;
+            createInfo.format   = createOptions.format;
 
             createInfo.components = vk::ComponentMapping{
                 .r = vk::ComponentSwizzle::eIdentity,
@@ -311,11 +316,11 @@ namespace Droplet::Graphics::Vulkan
             };
 
             createInfo.subresourceRange = vk::ImageSubresourceRange{
-                .aspectMask = createOptions.aspectMask,
-                .baseMipLevel = createOptions.baseMipLevel,
-                .levelCount = createOptions.levelCount,
+                .aspectMask     = createOptions.aspectMask,
+                .baseMipLevel   = createOptions.baseMipLevel,
+                .levelCount     = createOptions.levelCount,
                 .baseArrayLayer = createOptions.baseArrayLayer,
-                .layerCount = 1 // TODO: handle more layer counts later
+                .layerCount     = 1 // TODO: handle more layer counts later
             };
 
             return Create(device, image, createInfo);
@@ -333,11 +338,11 @@ namespace Droplet::Graphics::Vulkan
 
     private:
         explicit ImageView(vk::raii::ImageView&& view)
-            : m_view(std::move(view))
+        : m_view(std::move(view))
         {
         }
 
-        vk::raii::ImageView m_view{nullptr};
+        vk::raii::ImageView m_view{ nullptr };
     };
 
     /// @brief Records one image barrier from `state` to `next` and updates `state`. For work outside the render
@@ -350,21 +355,21 @@ namespace Droplet::Graphics::Vulkan
         const vk::ImageSubresourceRange& range)
     {
         const vk::ImageMemoryBarrier2 barrier = {
-            .srcStageMask = state.stageMask,
-            .srcAccessMask = state.accessMask,
-            .dstStageMask = next.stageMask,
-            .dstAccessMask = next.accessMask,
-            .oldLayout = state.layout,
-            .newLayout = next.layout,
+            .srcStageMask        = state.stageMask,
+            .srcAccessMask       = state.accessMask,
+            .dstStageMask        = next.stageMask,
+            .dstAccessMask       = next.accessMask,
+            .oldLayout           = state.layout,
+            .newLayout           = next.layout,
             .srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
             .dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED,
-            .image = image,
-            .subresourceRange = range
+            .image               = image,
+            .subresourceRange    = range
         };
 
         const vk::DependencyInfo dependency{
             .imageMemoryBarrierCount = 1,
-            .pImageMemoryBarriers = &barrier
+            .pImageMemoryBarriers    = &barrier
         };
 
         cmd.pipelineBarrier2(dependency);
@@ -383,6 +388,7 @@ namespace Droplet::Graphics::Vulkan
             image.Get(),
             image.State(),
             newState,
-            image.GetSubresourceRange(aspectMask));
+            image.GetSubresourceRange(aspectMask)
+        );
     }
 }

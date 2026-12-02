@@ -45,8 +45,8 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] virtual vk::Extent2D GetFramebufferExtent() const = 0;
 
     protected:
-        ISurfaceProvider() = default;
-        ISurfaceProvider(const ISurfaceProvider&) = default;
+        ISurfaceProvider()                                   = default;
+        ISurfaceProvider(const ISurfaceProvider&)            = default;
         ISurfaceProvider& operator=(const ISurfaceProvider&) = default;
     };
 }

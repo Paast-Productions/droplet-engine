@@ -26,8 +26,9 @@ namespace Droplet::Graphics::Vulkan
         PipelineLibrary& pipelines;
         const DrawPass& scenePass; ///< scene material interface (MakePipelineDesc)
         const TextPass& textPass;
-        vk::Format depthFormat;    ///< of the views' depth transients
-        std::unordered_set<std::uint64_t>& reportedMeshes; ///< dynamic meshes and shaders already reported as not drawable
+        vk::Format depthFormat; ///< of the views' depth transients
+        std::unordered_set<std::uint64_t>& reportedMeshes;
+        ///< dynamic meshes and shaders already reported as not drawable
     };
 
     /**
@@ -40,5 +41,7 @@ namespace Droplet::Graphics::Vulkan
      * @returns The draw lists, in the world's camera order
      */
     [[nodiscard]] Render::PreparedFrame Prepare(
-        const Render::RenderWorld& world, std::span<const Render::ViewPlan> plans, const PrepareContext& context);
+        const Render::RenderWorld& world,
+        std::span<const Render::ViewPlan> plans,
+        const PrepareContext& context);
 }

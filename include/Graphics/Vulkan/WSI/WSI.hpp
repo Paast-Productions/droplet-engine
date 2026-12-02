@@ -28,10 +28,11 @@ namespace Droplet::Graphics::Vulkan
      */
     struct Frame
     {
-        std::uint32_t frameSlot{0};               ///< Frame slot, in [0, WSI::FramesInFlight()).
-        SwapchainImage swapchainImage{};          ///< The acquired image; its old contents are undefined.
-        const Semaphore* imageAvailable{nullptr}; ///< Binary; signalled by the acquire, waited on by the graph's first use.
-        bool acquiredSuboptimal{false};           ///< The swapchain is recreated after this frame's present.
+        std::uint32_t frameSlot{ 0 };    ///< Frame slot, in [0, WSI::FramesInFlight()).
+        SwapchainImage swapchainImage{}; ///< The acquired image; its old contents are undefined.
+        const Semaphore* imageAvailable{ nullptr };
+        ///< Binary; signalled by the acquire, waited on by the graph's first use.
+        bool acquiredSuboptimal{ false }; ///< The swapchain is recreated after this frame's present.
     };
 
     /**
@@ -55,10 +56,10 @@ namespace Droplet::Graphics::Vulkan
         ~WSI() noexcept;
 
         // no copy no move
-        WSI(const WSI&) = delete;
+        WSI(const WSI&)            = delete;
         WSI& operator=(const WSI&) = delete;
-        WSI(WSI&&) = delete;
-        WSI& operator=(WSI&&) = delete;
+        WSI(WSI&&)                 = delete;
+        WSI& operator=(WSI&&)      = delete;
 
         /// @brief Blocks until GPU has finished its work
         void WaitIdle();
@@ -111,8 +112,7 @@ namespace Droplet::Graphics::Vulkan
         /// Waits for the GPU and recreates the swapchain
         void RecreateSwapchain();
 
-    private:
-        static constexpr std::uint32_t MAX_FRAMES_IN_FLIGHT{2};
+        static constexpr std::uint32_t MAX_FRAMES_IN_FLIGHT{ 2 };
 
         const Context* m_context; ///< Not owned; outlives the WSI (owned by Renderer)
 
@@ -120,11 +120,11 @@ namespace Droplet::Graphics::Vulkan
         Swapchain m_swapchain; ///< Images, views and render-finished semaphores
 
         // == Frame synchronisation ==
-        std::vector<Semaphore> m_imageAvailableSemaphores;           ///< Binary acquire semaphores, 1 per frame slot
-        std::uint32_t m_frameSlot{0};                                ///< Current frame slot
+        std::vector<Semaphore> m_imageAvailableSemaphores; ///< Binary acquire semaphores, 1 per frame slot
+        std::uint32_t m_frameSlot{ 0 };                    ///< Current frame slot
 
         /// flags
-        bool m_frameBufferResized{false};
-        bool m_frameBufferMinimized{false};
+        bool m_frameBufferResized{ false };
+        bool m_frameBufferMinimized{ false };
     };
 }

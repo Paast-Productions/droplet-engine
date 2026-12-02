@@ -15,9 +15,9 @@ namespace Droplet::Graphics::Vulkan
         static constexpr ImageState Undefined()
         {
             return {
-                .layout = vk::ImageLayout::eUndefined,
+                .layout     = vk::ImageLayout::eUndefined,
                 .accessMask = {},
-                .stageMask = {}
+                .stageMask  = {}
             };
         }
 
@@ -31,9 +31,9 @@ namespace Droplet::Graphics::Vulkan
         static constexpr ImageState Present()
         {
             return {
-                .layout = vk::ImageLayout::ePresentSrcKHR,
+                .layout     = vk::ImageLayout::ePresentSrcKHR,
                 .accessMask = {},
-                .stageMask = vk::PipelineStageFlagBits2::eAllCommands
+                .stageMask  = vk::PipelineStageFlagBits2::eAllCommands
             };
         }
 
@@ -41,9 +41,9 @@ namespace Droplet::Graphics::Vulkan
         static constexpr ImageState TransferDst()
         {
             return {
-                .layout = vk::ImageLayout::eTransferDstOptimal,
+                .layout     = vk::ImageLayout::eTransferDstOptimal,
                 .accessMask = vk::AccessFlagBits2::eTransferWrite,
-                .stageMask = vk::PipelineStageFlagBits2::eTransfer
+                .stageMask  = vk::PipelineStageFlagBits2::eTransfer
             };
         }
 
@@ -51,9 +51,9 @@ namespace Droplet::Graphics::Vulkan
         static constexpr ImageState TransferSrc()
         {
             return {
-                .layout = vk::ImageLayout::eTransferSrcOptimal,
+                .layout     = vk::ImageLayout::eTransferSrcOptimal,
                 .accessMask = vk::AccessFlagBits2::eTransferRead,
-                .stageMask = vk::PipelineStageFlagBits2::eTransfer
+                .stageMask  = vk::PipelineStageFlagBits2::eTransfer
             };
         }
 
@@ -61,10 +61,10 @@ namespace Droplet::Graphics::Vulkan
         static constexpr ImageState ColorAttachment()
         {
             return {
-                .layout = vk::ImageLayout::eColorAttachmentOptimal,
+                .layout     = vk::ImageLayout::eColorAttachmentOptimal,
                 .accessMask =
-                    vk::AccessFlagBits2::eColorAttachmentRead |
-                    vk::AccessFlagBits2::eColorAttachmentWrite,
+                vk::AccessFlagBits2::eColorAttachmentRead |
+                vk::AccessFlagBits2::eColorAttachmentWrite,
                 .stageMask =
                 vk::PipelineStageFlagBits2::eColorAttachmentOutput
             };
@@ -74,13 +74,13 @@ namespace Droplet::Graphics::Vulkan
         static constexpr ImageState DepthAttachment()
         {
             return {
-                .layout = vk::ImageLayout::eDepthStencilAttachmentOptimal,
+                .layout     = vk::ImageLayout::eDepthStencilAttachmentOptimal,
                 .accessMask =
-                    vk::AccessFlagBits2::eDepthStencilAttachmentRead |
-                    vk::AccessFlagBits2::eDepthStencilAttachmentWrite,
+                vk::AccessFlagBits2::eDepthStencilAttachmentRead |
+                vk::AccessFlagBits2::eDepthStencilAttachmentWrite,
                 .stageMask =
-                    vk::PipelineStageFlagBits2::eEarlyFragmentTests |
-                    vk::PipelineStageFlagBits2::eLateFragmentTests
+                vk::PipelineStageFlagBits2::eEarlyFragmentTests |
+                vk::PipelineStageFlagBits2::eLateFragmentTests
             };
         }
 
@@ -89,9 +89,9 @@ namespace Droplet::Graphics::Vulkan
             vk::PipelineStageFlags2 shaderStages = vk::PipelineStageFlagBits2::eFragmentShader)
         {
             return {
-                .layout = vk::ImageLayout::eShaderReadOnlyOptimal,
+                .layout     = vk::ImageLayout::eShaderReadOnlyOptimal,
                 .accessMask = vk::AccessFlagBits2::eShaderSampledRead,
-                .stageMask = shaderStages
+                .stageMask  = shaderStages
             };
         }
     };

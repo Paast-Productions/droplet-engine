@@ -61,10 +61,10 @@ namespace Droplet::Graphics::Vulkan
         ~Renderer() noexcept;
 
         // no copy, no move
-        Renderer(const Renderer&) = delete;
+        Renderer(const Renderer&)            = delete;
         Renderer& operator=(const Renderer&) = delete;
-        Renderer(Renderer&&) = delete;
-        Renderer& operator=(Renderer&&) = delete;
+        Renderer(Renderer&&)                 = delete;
+        Renderer& operator=(Renderer&&)      = delete;
 
         /** 
          * @brief Renders and presents a render world
@@ -110,7 +110,7 @@ namespace Droplet::Graphics::Vulkan
         void SetCompositeScene(bool compositeScene) noexcept { m_compositeScene = compositeScene; }
 
         /// @brief Blocks until the GPU has finished all submitted work
-        void WaitIdle() const{ m_vulkanContext.WaitIdle(); }
+        void WaitIdle() const { m_vulkanContext.WaitIdle(); }
 
         /// @brief The last prepared frame: a draw list per view (for debugging and tools).
         [[nodiscard]] const Render::PreparedFrame& Prepared() const noexcept { return m_preparedFrame; }
@@ -129,13 +129,14 @@ namespace Droplet::Graphics::Vulkan
 #endif
 
         /// @brief Physical image of an import: the frame's swapchain image or a render target.
-        [[nodiscard]] PhysicalResource ResolveImport(const RenderGraph::ResourceInfo& resource, const Frame& frame) const;
+        [[nodiscard]] PhysicalResource ResolveImport(
+            const RenderGraph::ResourceInfo& resource,
+            const Frame& frame) const;
 
-    private:
         // dependency order top to bottom: the context is created first and destroyed last
         Context m_vulkanContext;
-        vk::Format m_depthFormat{vk::Format::eUndefined};
-        WSI m_wsi;               ///< Swapchain, acquire and present, frame slots
+        vk::Format m_depthFormat{ vk::Format::eUndefined };
+        WSI m_wsi; ///< Swapchain, acquire and present, frame slots
         /// Frame submitter, GPU resources, scene shaders and the deletion queue; flushed in ~Renderer, because the
         /// deletion queue can hold DrawPass's material sets, whose pool goes before the device
         RenderDevice m_device;
@@ -144,16 +145,17 @@ namespace Droplet::Graphics::Vulkan
         GraphExecutor m_graphExecutor;
 
         // == Scene pass and pipelines ==
-        DrawPass m_drawPass;               ///< Scene material interface and draw loop, shared by every view
+        DrawPass m_drawPass; ///< Scene material interface and draw loop, shared by every view
         TextPass m_textPass;
         PipelineLibrary m_pipelineLibrary; ///< Pipelines by description; requested in Prepare
-        std::unordered_set<std::uint64_t> m_reportedMeshes; ///< dynamic meshes and shaders reported as not drawable (once each)
+        std::unordered_set<std::uint64_t> m_reportedMeshes;
+        ///< dynamic meshes and shaders reported as not drawable (once each)
 
         Render::PreparedFrame m_preparedFrame; ///< This frame, prepared; the graph's pass callbacks read it
         bool m_compositeScene{ true };         ///< SetCompositeScene
 
 #ifdef _EDITOR
-        std::optional<ImGuiPass> m_imguiPass;            ///< after InitImGui
+        std::optional<ImGuiPass> m_imguiPass;             ///< after InitImGui
         std::vector<Render::TargetHandle> m_overlayReads; ///< this frame's targets the overlay shows
 #endif
     };

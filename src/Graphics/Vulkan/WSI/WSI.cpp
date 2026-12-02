@@ -18,13 +18,15 @@ using namespace Droplet::Graphics::Vulkan;
 // WSI
 // =====================================================================
 WSI::WSI(const Context& context)
-    : m_context(&context),
-      // 1. swapchain, its views and the per-image semaphores
-      m_swapchain(context)
+: m_context(&context),
+  // 1. swapchain, its views and the per-image semaphores
+  m_swapchain(context)
 {
     // 2. one acquire semaphore per frame slot
     for (std::uint32_t frameSlot = 0; frameSlot < MAX_FRAMES_IN_FLIGHT; ++frameSlot)
+    {
         m_imageAvailableSemaphores.emplace_back(context.GetDevice(), Semaphore::Type::Binary);
+    }
 }
 
 WSI::~WSI() noexcept
@@ -37,12 +39,14 @@ WSI::~WSI() noexcept
     {
         std::println(
             "Vulkan device wait during shutdown failed: {}",
-            e.what());
+            e.what()
+        );
     }
     catch (...)
     {
         std::println(
-            "Vulkan device wait during shutdown failed.");
+            "Vulkan device wait during shutdown failed."
+        );
     }
 }
 
@@ -55,7 +59,9 @@ std::optional<Frame> WSI::BeginFrame()
 {
     // 0. nothing to draw into while minimized. SandboxApp waits for window events meanwhile.
     if (m_frameBufferMinimized)
+    {
         return std::nullopt;
+    }
 
     // 1. the caller has waited until the GPU finished the frame that last used this slot (FrameSubmitter::BeginFrame),
     //    so the slot's acquire semaphore is free.
@@ -67,7 +73,7 @@ std::optional<Frame> WSI::BeginFrame()
     //    (unsignals) it. Recreating here instead left it signalled, and the next acquire on it failed validation
     //    (VUID-...-01286).
     const Semaphore& imageAvailable = m_imageAvailableSemaphores[m_frameSlot];
-    const AcquiredImage acquired = m_swapchain.AcquireNextImage(imageAvailable);
+    const AcquiredImage acquired    = m_swapchain.AcquireNextImage(imageAvailable);
     if (acquired.status == SwapchainStatus::OutOfDate)
     {
         m_frameBufferResized = false;
@@ -76,9 +82,9 @@ std::optional<Frame> WSI::BeginFrame()
         return std::nullopt;
     }
     return Frame{
-        .frameSlot = m_frameSlot,
-        .swapchainImage = acquired.image,
-        .imageAvailable = &imageAvailable,
+        .frameSlot          = m_frameSlot,
+        .swapchainImage     = acquired.image,
+        .imageAvailable     = &imageAvailable,
         .acquiredSuboptimal = acquired.status == SwapchainStatus::Suboptimal
     };
 }

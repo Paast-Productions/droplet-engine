@@ -51,7 +51,7 @@ namespace Droplet::Graphics::Vulkan
         std::optional<ImageState> previousUse{};
         /// previousUse was on another queue than the first access: the submission waits on that queue's timeline,
         /// and the barrier may not name previousUse's stages (see MakeImageBarrier).
-        bool previousUseOnOtherQueue{false};
+        bool previousUseOnOtherQueue{ false };
     };
 
     /// @brief Stages and accesses of one use of a buffer (a buffer has no layout).
@@ -65,12 +65,12 @@ namespace Droplet::Graphics::Vulkan
     struct ResolvedBuffer
     {
         vk::Buffer buffer{};
-        vk::DeviceSize offset{0};
-        vk::DeviceSize size{vk::WholeSize};
+        vk::DeviceSize offset{ 0 };
+        vk::DeviceSize size{ vk::WholeSize };
         /// How the buffer was last used, for a buffer whose contents this frame discards (a transient's first
         /// access): the first barrier waits on it. Empty when there was none.
         std::optional<BufferState> previousUse{};
-        bool previousUseOnOtherQueue{false}; ///< see ResolvedImage::previousUseOnOtherQueue
+        bool previousUseOnOtherQueue{ false }; ///< see ResolvedImage::previousUseOnOtherQueue
     };
 
     /// @brief Either a graph resource's buffer or image with view and size for a single frame. 
@@ -98,7 +98,9 @@ namespace Droplet::Graphics::Vulkan
         void Set(RenderGraph::ResourceId resource, const PhysicalResource& physical)
         {
             if (resource.index >= m_entries.size())
+            {
                 m_entries.resize(resource.index + 1);
+            }
             m_entries[resource.index] = physical;
         }
 
@@ -115,13 +117,20 @@ namespace Droplet::Graphics::Vulkan
         {
             if (!Contains(resource))
             {
-                throw std::out_of_range("ResourceTable: no physical image for resource " + std::to_string(resource.index));
+                throw std::out_of_range(
+                    "ResourceTable: no physical image for resource " + std::to_string(resource.index)
+                );
             }
             return *m_entries[resource.index];
         }
 
         [[nodiscard]] ResolvedImage Resolve(RenderGraph::ResourceId resource) const { return Get(resource).image; }
-        [[nodiscard]] const ResolvedBuffer& Buffer(RenderGraph::ResourceId resource) const { return Get(resource).buffer; }
+
+        [[nodiscard]] const ResolvedBuffer& Buffer(RenderGraph::ResourceId resource) const
+        {
+            return Get(resource).buffer;
+        }
+
         [[nodiscard]] vk::ImageView View(RenderGraph::ResourceId resource) const { return Get(resource).view; }
         [[nodiscard]] vk::Extent2D Extent(RenderGraph::ResourceId resource) const { return Get(resource).extent; }
 
@@ -133,7 +142,7 @@ namespace Droplet::Graphics::Vulkan
     struct PassContext
     {
         vk::CommandBuffer cmd; ///< Handle to the pass's command buffer
-        RenderGraph::Queue queue = RenderGraph::Queue::Graphics; ///< Queue this pass is running on
+        RenderGraph::Queue queue       = RenderGraph::Queue::Graphics; ///< Queue this pass is running on
         const ResourceTable* resources = nullptr; ///< This frame's physical images; set by the frame recorder.
     };
 
@@ -149,22 +158,25 @@ namespace Droplet::Graphics::Vulkan
         case U::ColorWrite: return ImageState::ColorAttachment();
         case U::DepthWrite: return ImageState::DepthAttachment();
         case U::SampledRead:
-            return ImageState::Sampled(queue == RenderGraph::Queue::Compute
-                                           ? vk::PipelineStageFlagBits2::eComputeShader
-                                           : vk::PipelineStageFlagBits2::eFragmentShader);
+            return ImageState::Sampled(
+                queue == RenderGraph::Queue::Compute
+                    ? vk::PipelineStageFlagBits2::eComputeShader
+                    : vk::PipelineStageFlagBits2::eFragmentShader
+            );
         case U::StorageWrite:
             return ImageState{
-                .layout = vk::ImageLayout::eGeneral,
+                .layout     = vk::ImageLayout::eGeneral,
                 .accessMask = vk::AccessFlagBits2::eShaderStorageRead | vk::AccessFlagBits2::eShaderStorageWrite,
-                .stageMask = vk::PipelineStageFlagBits2::eComputeShader
+                .stageMask  = vk::PipelineStageFlagBits2::eComputeShader
             };
         case U::StorageRead:
             return ImageState{
-                .layout = vk::ImageLayout::eGeneral,
+                .layout     = vk::ImageLayout::eGeneral,
                 .accessMask = vk::AccessFlagBits2::eShaderStorageRead,
-                .stageMask = queue == RenderGraph::Queue::Compute
-                                 ? vk::PipelineStageFlags2{vk::PipelineStageFlagBits2::eComputeShader}
-                                 : vk::PipelineStageFlagBits2::eFragmentShader | vk::PipelineStageFlagBits2::eComputeShader
+                .stageMask  = queue == RenderGraph::Queue::Compute
+                                  ? vk::PipelineStageFlags2{ vk::PipelineStageFlagBits2::eComputeShader }
+                                  : vk::PipelineStageFlagBits2::eFragmentShader |
+                                    vk::PipelineStageFlagBits2::eComputeShader
             };
         case U::TransferSrc: return ImageState::TransferSrc();
         case U::TransferDst: return ImageState::TransferDst();
@@ -179,25 +191,27 @@ namespace Droplet::Graphics::Vulkan
     ///          access on the compute queue, and a vertex, fragment or compute-shader access on the graphics queue.
     inline BufferState ToBufferState(RenderGraph::Usage usage, RenderGraph::Queue queue)
     {
-        using U = RenderGraph::Usage;
+        using U                                    = RenderGraph::Usage;
         const vk::PipelineStageFlags2 shaderStages = queue == RenderGraph::Queue::Compute
-                                                         ? vk::PipelineStageFlags2{vk::PipelineStageFlagBits2::eComputeShader}
+                                                         ? vk::PipelineStageFlags2{
+                                                             vk::PipelineStageFlagBits2::eComputeShader
+                                                         }
                                                          : vk::PipelineStageFlagBits2::eVertexShader
-                                                         | vk::PipelineStageFlagBits2::eFragmentShader
-                                                         | vk::PipelineStageFlagBits2::eComputeShader;
+                                                           | vk::PipelineStageFlagBits2::eFragmentShader
+                                                           | vk::PipelineStageFlagBits2::eComputeShader;
         switch (usage)
         {
-        case U::StorageRead: return {vk::AccessFlagBits2::eShaderStorageRead, shaderStages};
+        case U::StorageRead: return { vk::AccessFlagBits2::eShaderStorageRead, shaderStages };
         case U::StorageWrite:
-            return {vk::AccessFlagBits2::eShaderStorageRead | vk::AccessFlagBits2::eShaderStorageWrite, shaderStages};
-        case U::UniformRead: return {vk::AccessFlagBits2::eUniformRead, shaderStages};
+            return { vk::AccessFlagBits2::eShaderStorageRead | vk::AccessFlagBits2::eShaderStorageWrite, shaderStages };
+        case U::UniformRead: return { vk::AccessFlagBits2::eUniformRead, shaderStages };
         case U::IndirectRead:
-            return {vk::AccessFlagBits2::eIndirectCommandRead, vk::PipelineStageFlagBits2::eDrawIndirect};
+            return { vk::AccessFlagBits2::eIndirectCommandRead, vk::PipelineStageFlagBits2::eDrawIndirect };
         case U::VertexRead:
-            return {vk::AccessFlagBits2::eVertexAttributeRead, vk::PipelineStageFlagBits2::eVertexAttributeInput};
-        case U::IndexRead: return {vk::AccessFlagBits2::eIndexRead, vk::PipelineStageFlagBits2::eIndexInput};
-        case U::TransferSrc: return {vk::AccessFlagBits2::eTransferRead, vk::PipelineStageFlagBits2::eTransfer};
-        case U::TransferDst: return {vk::AccessFlagBits2::eTransferWrite, vk::PipelineStageFlagBits2::eTransfer};
+            return { vk::AccessFlagBits2::eVertexAttributeRead, vk::PipelineStageFlagBits2::eVertexAttributeInput };
+        case U::IndexRead: return { vk::AccessFlagBits2::eIndexRead, vk::PipelineStageFlagBits2::eIndexInput };
+        case U::TransferSrc: return { vk::AccessFlagBits2::eTransferRead, vk::PipelineStageFlagBits2::eTransfer };
+        case U::TransferDst: return { vk::AccessFlagBits2::eTransferWrite, vk::PipelineStageFlagBits2::eTransfer };
         default: return {};
         }
     }
@@ -209,13 +223,33 @@ namespace Droplet::Graphics::Vulkan
         using RenderGraph::UsageBit;
         vk::BufferUsageFlags usage{};
         if (usageMask & (UsageBit(Usage::StorageRead) | UsageBit(Usage::StorageWrite)))
+        {
             usage |= vk::BufferUsageFlagBits::eStorageBuffer;
-        if (usageMask & UsageBit(Usage::UniformRead))  usage |= vk::BufferUsageFlagBits::eUniformBuffer;
-        if (usageMask & UsageBit(Usage::IndirectRead)) usage |= vk::BufferUsageFlagBits::eIndirectBuffer;
-        if (usageMask & UsageBit(Usage::VertexRead))   usage |= vk::BufferUsageFlagBits::eVertexBuffer;
-        if (usageMask & UsageBit(Usage::IndexRead))    usage |= vk::BufferUsageFlagBits::eIndexBuffer;
-        if (usageMask & UsageBit(Usage::TransferSrc))  usage |= vk::BufferUsageFlagBits::eTransferSrc;
-        if (usageMask & UsageBit(Usage::TransferDst))  usage |= vk::BufferUsageFlagBits::eTransferDst;
+        }
+        if (usageMask & UsageBit(Usage::UniformRead))
+        {
+            usage |= vk::BufferUsageFlagBits::eUniformBuffer;
+        }
+        if (usageMask & UsageBit(Usage::IndirectRead))
+        {
+            usage |= vk::BufferUsageFlagBits::eIndirectBuffer;
+        }
+        if (usageMask & UsageBit(Usage::VertexRead))
+        {
+            usage |= vk::BufferUsageFlagBits::eVertexBuffer;
+        }
+        if (usageMask & UsageBit(Usage::IndexRead))
+        {
+            usage |= vk::BufferUsageFlagBits::eIndexBuffer;
+        }
+        if (usageMask & UsageBit(Usage::TransferSrc))
+        {
+            usage |= vk::BufferUsageFlagBits::eTransferSrc;
+        }
+        if (usageMask & UsageBit(Usage::TransferDst))
+        {
+            usage |= vk::BufferUsageFlagBits::eTransferDst;
+        }
         return usage;
     }
 
@@ -228,13 +262,30 @@ namespace Droplet::Graphics::Vulkan
         using RenderGraph::Usage;
         using RenderGraph::UsageBit;
         vk::ImageUsageFlags usage{};
-        if (usageMask & UsageBit(Usage::ColorWrite))   usage |= vk::ImageUsageFlagBits::eColorAttachment;
-        if (usageMask & UsageBit(Usage::DepthWrite))   usage |= vk::ImageUsageFlagBits::eDepthStencilAttachment;
-        if (usageMask & UsageBit(Usage::SampledRead))  usage |= vk::ImageUsageFlagBits::eSampled;
+        if (usageMask & UsageBit(Usage::ColorWrite))
+        {
+            usage |= vk::ImageUsageFlagBits::eColorAttachment;
+        }
+        if (usageMask & UsageBit(Usage::DepthWrite))
+        {
+            usage |= vk::ImageUsageFlagBits::eDepthStencilAttachment;
+        }
+        if (usageMask & UsageBit(Usage::SampledRead))
+        {
+            usage |= vk::ImageUsageFlagBits::eSampled;
+        }
         if (usageMask & (UsageBit(Usage::StorageRead) | UsageBit(Usage::StorageWrite)))
+        {
             usage |= vk::ImageUsageFlagBits::eStorage;
-        if (usageMask & UsageBit(Usage::TransferSrc))  usage |= vk::ImageUsageFlagBits::eTransferSrc;
-        if (usageMask & UsageBit(Usage::TransferDst))  usage |= vk::ImageUsageFlagBits::eTransferDst;
+        }
+        if (usageMask & UsageBit(Usage::TransferSrc))
+        {
+            usage |= vk::ImageUsageFlagBits::eTransferSrc;
+        }
+        if (usageMask & UsageBit(Usage::TransferDst))
+        {
+            usage |= vk::ImageUsageFlagBits::eTransferDst;
+        }
         return usage;
     }
 
@@ -248,21 +299,22 @@ namespace Droplet::Graphics::Vulkan
         const ResolvedImage& resolved,
         bool recordingFamilyCanDraw)
     {
-        bool fromOtherQueue = barrier.fromQueue != queue;
-        ImageState fromState = ToImageState(barrier.from, barrier.fromQueue);
+        bool fromOtherQueue      = barrier.fromQueue != queue;
+        ImageState fromState     = ToImageState(barrier.from, barrier.fromQueue);
         const ImageState toState = ToImageState(barrier.to, queue);
 
         if (barrier.from == RenderGraph::Usage::None && resolved.previousUse)
         {
-            fromState.stageMask = resolved.previousUse->stageMask;
+            fromState.stageMask  = resolved.previousUse->stageMask;
             fromState.accessMask = resolved.previousUse->accessMask;
-            fromOtherQueue = resolved.previousUseOnOtherQueue;
+            fromOtherQueue       = resolved.previousUseOnOtherQueue;
             // fromState.layout stays UNDEFINED: this frame does not need the old contents.
         }
 
         return {
-            .srcStageMask = fromOtherQueue ? vk::PipelineStageFlags2{vk::PipelineStageFlagBits2::eAllCommands}
-                                           : fromState.stageMask,
+            .srcStageMask = fromOtherQueue
+                                ? vk::PipelineStageFlags2{ vk::PipelineStageFlagBits2::eAllCommands }
+                                : fromState.stageMask,
             // after another queue, the semaphore wait already made that queue's writes available and visible; the
             // access is only named where it is valid: on a family that can draw, ALL_COMMANDS covers every access,
             // on a compute-only or transfer-only family it does not (VUID-VkImageMemoryBarrier2-srcAccessMask-03910)
@@ -285,19 +337,20 @@ namespace Droplet::Graphics::Vulkan
         const ResolvedBuffer& resolved,
         bool recordingFamilyCanDraw)
     {
-        bool fromOtherQueue = barrier.fromQueue != queue;
-        BufferState fromState = ToBufferState(barrier.from, barrier.fromQueue);
+        bool fromOtherQueue       = barrier.fromQueue != queue;
+        BufferState fromState     = ToBufferState(barrier.from, barrier.fromQueue);
         const BufferState toState = ToBufferState(barrier.to, queue);
 
         if (barrier.from == RenderGraph::Usage::None && resolved.previousUse)
         {
-            fromState = *resolved.previousUse;
+            fromState      = *resolved.previousUse;
             fromOtherQueue = resolved.previousUseOnOtherQueue;
         }
 
         return {
-            .srcStageMask = fromOtherQueue ? vk::PipelineStageFlags2{vk::PipelineStageFlagBits2::eAllCommands}
-                                           : fromState.stageMask,
+            .srcStageMask = fromOtherQueue
+                                ? vk::PipelineStageFlags2{ vk::PipelineStageFlagBits2::eAllCommands }
+                                : fromState.stageMask,
             // after another queue, the semaphore wait already made that queue's writes available and visible; the
             // access is only named where it is valid: on a family that can draw, ALL_COMMANDS covers every access,
             // on a compute-only or transfer-only family it does not (VUID-VkImageMemoryBarrier2-srcAccessMask-03910)
@@ -327,16 +380,22 @@ namespace Droplet::Graphics::Vulkan
         {
             const PhysicalResource& physical = resources.Get(barrier.resourceId);
             if (physical.IsBuffer())
+            {
                 bufferBarriers.push_back(MakeBufferBarrier(barrier, queue, physical.buffer, recordingFamilyCanDraw));
+            }
             else
+            {
                 imageBarriers.push_back(MakeImageBarrier(barrier, queue, physical.image, recordingFamilyCanDraw));
+            }
         }
 
-        cmd.pipelineBarrier2(vk::DependencyInfo{
-            .bufferMemoryBarrierCount = static_cast<std::uint32_t>(bufferBarriers.size()),
-            .pBufferMemoryBarriers = bufferBarriers.data(),
-            .imageMemoryBarrierCount = static_cast<std::uint32_t>(imageBarriers.size()),
-            .pImageMemoryBarriers = imageBarriers.data()
-        });
+        cmd.pipelineBarrier2(
+            vk::DependencyInfo{
+                .bufferMemoryBarrierCount = static_cast<std::uint32_t>(bufferBarriers.size()),
+                .pBufferMemoryBarriers    = bufferBarriers.data(),
+                .imageMemoryBarrierCount  = static_cast<std::uint32_t>(imageBarriers.size()),
+                .pImageMemoryBarriers     = imageBarriers.data()
+            }
+        );
     }
 }

@@ -19,12 +19,13 @@
 namespace Droplet::Graphics::Vulkan
 {
     using FrameGraph = RenderGraph::Graph<PassContext>;
-    
+
     /// turn a render target handle into a key
     inline std::uint64_t TargetKey(Render::TargetHandle handle)
     {
         return handle.Key();
     }
+
     /// get a render target handle from a key
     inline Render::TargetHandle TargetFromKey(std::uint64_t key)
     {
@@ -32,7 +33,7 @@ namespace Droplet::Graphics::Vulkan
     }
 
     /// External key of the swapchain image import. Its index half is Handle's invalid index, so no target key can be it
-    inline constexpr std::uint64_t SWAPCHAIN_KEY = ~std::uint64_t{0};
+    inline constexpr std::uint64_t SWAPCHAIN_KEY = ~std::uint64_t{ 0 };
 
     /// ids for graph resources one view pass renders into
     struct ViewTargets
@@ -44,10 +45,10 @@ namespace Droplet::Graphics::Vulkan
     /// @brief How the frame ends: the composite of the presented view into the swapchain image.
     struct PresentationInputs
     {
-        bool enabled{false}; ///< false: no swapchain import, no composite
+        bool enabled{ false }; ///< false: no swapchain import, no composite
         /// false: the composite only clears, so nothing reads the presented view for it (the editor shows views in
         /// its windows instead)
-        bool compositeScene{true};
+        bool compositeScene{ true };
     };
 
     /// @brief Which kind of pass renders an effect step.
@@ -67,16 +68,16 @@ namespace Droplet::Graphics::Vulkan
     };
 
     /// @brief Size of an effect's step buffer in bytes.
-    inline constexpr std::uint64_t STEP_BUFFER_SIZE{16};
+    inline constexpr std::uint64_t STEP_BUFFER_SIZE{ 16 };
 
     /// @brief One pass of an effect.
     struct EffectStep
     {
-        PostProcess::Effect effect{PostProcess::Effect::Passthrough}; ///< the shader code it runs
-        float amount{1.0f};
-        EffectTechnique technique{EffectTechnique::Fragment};
-        bool writesImage{true}; ///< false: the step only writes its buffer; the next step reads the same image
-        StepBufferUse buffer{StepBufferUse::None};
+        PostProcess::Effect effect{ PostProcess::Effect::Passthrough }; ///< the shader code it runs
+        float amount{ 1.0f };
+        EffectTechnique technique{ EffectTechnique::Fragment };
+        bool writesImage{ true }; ///< false: the step only writes its buffer; the next step reads the same image
+        StepBufferUse buffer{ StepBufferUse::None };
     };
 
     /// @brief The passes a scene-side effect (Common::PostEffect) is rendered with, in order. The technique is a fixed
@@ -87,11 +88,15 @@ namespace Droplet::Graphics::Vulkan
     /// What goes into a frame graph
     struct FrameGraphInputs
     {
-        std::function<RenderGraph::ResourceState(Render::TargetHandle)> currentState; ///< State of each target after last frame (default first time)  GraphExecutor stores FinalState(...) of every import after executing (GraphExecutor::ImportState).
-        std::function<bool(Render::TargetHandle)> isDisplayed; ///< true is something out side the graph consumes the target and keeps it alive (i.e. imgui viewport): Present view does not need it.
-        std::uint32_t depthFormat{0}; ///< format for a view's depth transient vk::Format. 0 means no depth
-        std::function<std::uint32_t(Render::TargetHandle)> targetFormat; ///< vk::Format of a target. Effects draws onto a transient with target format
-        std::uint32_t effectFormat{0}; ///< storage image vk::Format of the images a compute effect writes. 0 means they are skipped
+        std::function<RenderGraph::ResourceState(Render::TargetHandle)> currentState;
+        ///< State of each target after last frame (default first time)  GraphExecutor stores FinalState(...) of every import after executing (GraphExecutor::ImportState).
+        std::function<bool(Render::TargetHandle)> isDisplayed;
+        ///< true is something out side the graph consumes the target and keeps it alive (i.e. imgui viewport): Present view does not need it.
+        std::uint32_t depthFormat{ 0 }; ///< format for a view's depth transient vk::Format. 0 means no depth
+        std::function<std::uint32_t(Render::TargetHandle)> targetFormat;
+        ///< vk::Format of a target. Effects draws onto a transient with target format
+        std::uint32_t effectFormat{ 0 };
+        ///< storage image vk::Format of the images a compute effect writes. 0 means they are skipped
 
         /// Records the draws for one view (begin/end rendering, bind, draw). Called in graph order.
         std::function<void(PassContext&, const Render::DrawList&, const ViewTargets&)> drawView;
@@ -109,8 +114,12 @@ namespace Droplet::Graphics::Vulkan
          *        (the view's target, or a transient of its format).
          * @note the graph has `source` in SampledRead and `destination` in ColorWrite; recorded on the graphics queue
          */
-        std::function<void(PassContext&, const Render::DrawList& view, const EffectStep& step,
-                           RenderGraph::ResourceId source, RenderGraph::ResourceId destination)> fragmentEffect;
+        std::function<void(
+            PassContext&,
+            const Render::DrawList& view,
+            const EffectStep& step,
+            RenderGraph::ResourceId source,
+            RenderGraph::ResourceId destination)> fragmentEffect;
 
         /**
          * @brief Applies one compute step of `view`'s effect chain: samples `source`, writes all of `destination`
@@ -121,17 +130,24 @@ namespace Droplet::Graphics::Vulkan
          * @note the graph has `source` in SampledRead, `destination` in StorageWrite and `stepBuffer` in StorageWrite
          *       (EffectStep::buffer Writes) or StorageRead (Reads); recorded on the compute queue
          */
-        std::function<void(PassContext&, const Render::DrawList& view, const EffectStep& step,
-                           RenderGraph::ResourceId source, RenderGraph::ResourceId destination,
-                           RenderGraph::ResourceId stepBuffer)> computeEffect;
+        std::function<void(
+            PassContext&,
+            const Render::DrawList& view,
+            const EffectStep& step,
+            RenderGraph::ResourceId source,
+            RenderGraph::ResourceId destination,
+            RenderGraph::ResourceId stepBuffer)> computeEffect;
 
         /**
          * @brief Writes the end of `view`'s effect chain into the view's target, when the chain ends in a compute
          *        step: samples `source`, writes all of `destination`.
          * @note the graph has `source` in SampledRead and `destination` in ColorWrite; recorded on the graphics queue
          */
-        std::function<void(PassContext&, const Render::DrawList& view,
-                           RenderGraph::ResourceId source, RenderGraph::ResourceId destination)> resolveEffects;
+        std::function<void(
+            PassContext&,
+            const Render::DrawList& view,
+            RenderGraph::ResourceId source,
+            RenderGraph::ResourceId destination)> resolveEffects;
 
         /// Composite; see PresentationInputs.
         PresentationInputs presentation{};
@@ -141,8 +157,10 @@ namespace Droplet::Graphics::Vulkan
          *               composite only clears
          * @note the graph moves `destination` to Present afterwards (its required final usage)
          */
-        std::function<void(PassContext&, RenderGraph::ResourceId source,
-                           RenderGraph::ResourceId destination)> composite;
+        std::function<void(
+            PassContext&,
+            RenderGraph::ResourceId source,
+            RenderGraph::ResourceId destination)> composite;
 
         /**
          * @brief Draws on top of the composite into the swapchain image `destination` (the editor's ImGui). Unset: no
@@ -161,7 +179,7 @@ namespace Droplet::Graphics::Vulkan
         /// The swapchain image import (SWAPCHAIN_KEY); invalid when presentation is disabled.
         RenderGraph::ResourceId swapchain{};
     };
-    
+
     /**
      * @brief Build a frame graph containing one graph pass per view (draw list)
      * @details Each view's read become Read() edges to make camera-as-texture ordering and barriers come out of the graph.

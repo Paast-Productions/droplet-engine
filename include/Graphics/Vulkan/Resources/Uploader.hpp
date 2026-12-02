@@ -22,7 +22,8 @@ namespace Droplet::Graphics::Vulkan
         ///        returned in ShaderReadOnly layout (fragment shader), the upload finished.
         /// @param mipLevels levels wanted; 1 if the format cannot be blitted with linear filtering (Image::MipLevels
         ///                  says how many were made)
-        Image UploadImage2D(const void* pixels,
+        Image UploadImage2D(
+            const void* pixels,
             vk::DeviceSize byteSize,
             vk::Extent2D extent,
             vk::Format format,
@@ -40,7 +41,7 @@ namespace Droplet::Graphics::Vulkan
          * @return created staging buffer
          */
         Buffer CreateStaging(const void* data, vk::DeviceSize size) const;
-        
+
         [[nodiscard]] vk::DeviceSize BytesPerTexel(vk::Format format);
 
         /// Blocking submit; `name` labels the GPU zone the recording is timed in

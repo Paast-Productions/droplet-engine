@@ -18,26 +18,29 @@ namespace Droplet::Graphics::Vulkan
     class DeletionQueue
     {
     public:
-        DeletionQueue() = default;
+        DeletionQueue()  = default;
         ~DeletionQueue() = default;
 
-        DeletionQueue(const DeletionQueue&) = delete;
+        DeletionQueue(const DeletionQueue&)            = delete;
         DeletionQueue& operator=(const DeletionQueue&) = delete;
 
         /// @brief Takes `object` and destroys it once Collect sees every queue at or past `retireValues`.
         template <class T>
         void Retire(T&& object, const QueueTimelineValues& retireValues)
         {
-            m_entries.push_back({retireValues, std::make_shared<std::decay_t<T>>(std::forward<T>(object))});
+            m_entries.push_back({ retireValues, std::make_shared<std::decay_t<T>>(std::forward<T>(object)) });
         }
 
         /// @brief Destroys every object the GPU is done with on every queue.
         void Collect(const QueueTimelineValues& completedValues)
         {
-            std::erase_if(m_entries, [&completedValues](const Entry& entry)
-            {
-                return entry.retireValues.ReachedBy(completedValues);
-            });
+            std::erase_if(
+                m_entries,
+                [&completedValues](const Entry& entry)
+                {
+                    return entry.retireValues.ReachedBy(completedValues);
+                }
+            );
         }
 
         /// @brief Destroys everything. @pre the GPU is idle

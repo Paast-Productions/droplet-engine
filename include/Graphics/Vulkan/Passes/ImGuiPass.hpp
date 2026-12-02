@@ -27,10 +27,10 @@ namespace Droplet::Graphics::Vulkan
         ~ImGuiPass();
 
         // no copy no move
-        ImGuiPass(const ImGuiPass&) = delete;
+        ImGuiPass(const ImGuiPass&)            = delete;
         ImGuiPass& operator=(const ImGuiPass&) = delete;
-        ImGuiPass(ImGuiPass&&) = delete;
-        ImGuiPass& operator=(ImGuiPass&&) = delete;
+        ImGuiPass(ImGuiPass&&)                 = delete;
+        ImGuiPass& operator=(ImGuiPass&&)      = delete;
 
         /// @brief The backend's per-frame start; called before ImGui::NewFrame
         void NewFrame();
@@ -58,7 +58,7 @@ namespace Droplet::Graphics::Vulkan
         vk::Format m_colorFormat;
         VkFormat m_attachmentFormat; ///< what the backend's pipeline info points at; lives as long as the backend
         std::uint32_t m_frameSlot{ 0 };
-        std::vector<std::vector<vk::DescriptorSet>> m_frameSets;          ///< per frame slot: sets of SetFor
+        std::vector<std::vector<vk::DescriptorSet>> m_frameSets;            ///< per frame slot: sets of SetFor
         std::unordered_map<VkImageView, vk::DescriptorSet> m_setsThisFrame; ///< this frame's, by view
     };
 }

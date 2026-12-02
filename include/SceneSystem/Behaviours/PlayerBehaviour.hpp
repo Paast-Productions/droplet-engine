@@ -21,7 +21,7 @@ namespace Droplet::Scene
     enum class InventoryType
     {
         Player, ///< The inventory belonging to the player.
-        Drone   ///< The inventory belonging to the player's drone.
+        Drone ///< The inventory belonging to the player's drone.
     };
 
     /// @brief Behaviour responsible for managing persistent player data.
@@ -53,7 +53,7 @@ namespace Droplet::Scene
         /// Stores a weak reference to the supplied Node.
         ///
         /// @param p_player Shared pointer to the player's Node.
-        void SetPlayer(const std::shared_ptr<Node> &p_player) { m_player = p_player; }
+        void SetPlayer(const std::shared_ptr<Node>& p_player) { m_player = p_player; }
 
         /// @brief Gets the Node representing the player.
         /// @return Shared pointer to the player's Node, or nullptr if it no longer exists.
@@ -61,7 +61,7 @@ namespace Droplet::Scene
 
         /// @brief Gets the player's persistent data.
         /// @return Constant reference to the stored PlayerData.
-        [[nodiscard]] const Droplet::Game::PlayerData &GetData() const { return m_data; }
+        [[nodiscard]] const Droplet::Game::PlayerData& GetData() const { return m_data; }
 
         // HEALTH
 
@@ -95,9 +95,9 @@ namespace Droplet::Scene
         /// @return Current heat level value.
         [[nodiscard]] float GetHeatLevel() const { return m_data.heatLevel; }
 
-                
+
         /// FREEZE
-        
+
         /// @brief Sets the player's resistance to environmental heat.
         /// @param p_heatResistance New heat resistance value.
         void SetFreezeResistance(float p_freezeResistance) { m_data.freezeResistance = p_freezeResistance; }
@@ -117,15 +117,15 @@ namespace Droplet::Scene
         /// @brief Gets the player's current heat level.
         /// @return Current heat level value.
         [[nodiscard]] float GetFreezeLevel() const { return m_data.freezeLevel; }
-        
+
         /// @brief Start a timer of when the player cannot warm up from freeze
         /// @param p_time The amount of time that the player cannot get warm
         void SetFreezeTimer(float p_time) { m_data.timeSinceFreeze = p_time; }
-        
+
         /// @brief Get the time of when freeze was applied on the player
         /// @returns Time since last time player was affected by freeze
         [[nodiscard]] float GetFreezeTimer() const { return m_data.timeSinceFreeze; }
-        
+
 
         /// PRESSURE 
 
@@ -150,7 +150,7 @@ namespace Droplet::Scene
         [[nodiscard]] float GetPressureLevel() const { return m_data.pressureLevel; }
 
 
-		///DroneInventory
+        ///DroneInventory
         /// @brief The maximum inventory capacity of the drone.
         void SetDroneInventorySize(float p_droneinventorySize) { m_data.maxDroneInventorySlots = p_droneinventorySize; }
 
@@ -165,7 +165,7 @@ namespace Droplet::Scene
 
         /// @brief The maximum speed of the drone.
 		/// @return The maximum speed of the drone.
-		[[nodiscard]] float GetDroneMaxSpeed() const { return m_data.DroneMaxSpeed; }
+        [[nodiscard]] float GetDroneMaxSpeed() const { return m_data.DroneMaxSpeed; }
 
 
         /// @brief The maximum range of the drone.
@@ -184,9 +184,9 @@ namespace Droplet::Scene
         ///
         /// @return Pointer to the item registry, or nullptr if no SceneManager
         ///         exists or no registry has been assigned.
-        [[nodiscard]] const Droplet::Game::ItemRegistry *GetItemRegistry() const
+        [[nodiscard]] const Droplet::Game::ItemRegistry* GetItemRegistry() const
         {
-            const SceneManager *sceneManager = GetSceneManager();
+            const SceneManager* sceneManager = GetSceneManager();
             return sceneManager ? sceneManager->GetItemRegistry() : nullptr;
         }
 
@@ -238,8 +238,6 @@ namespace Droplet::Scene
 
         [[nodiscard]] std::vector<Droplet::Game::ItemId> GetUniqueID() const;
 
-        
-
     protected:
         /// @brief Renders the behaviour's properties in the editor.
         ///
@@ -261,7 +259,7 @@ namespace Droplet::Scene
         /// @brief Gets the inventory selected by the specified inventory type.
         /// @param p_type Inventory to retrieve.
         /// @return Mutable reference to the selected inventory.
-        std::vector<Droplet::Game::ItemStack> &Inv(InventoryType p_type)
+        std::vector<Droplet::Game::ItemStack>& Inv(InventoryType p_type)
         {
             return p_type == InventoryType::Player ? m_data.playerInventory : m_data.droneInventory;
         }
@@ -269,12 +267,12 @@ namespace Droplet::Scene
         /// @brief Gets the inventory selected by the specified inventory type.
         /// @param p_type Inventory to retrieve.
         /// @return Constant reference to the selected inventory.
-        const std::vector<Droplet::Game::ItemStack> &Inv(InventoryType p_type) const
+        const std::vector<Droplet::Game::ItemStack>& Inv(InventoryType p_type) const
         {
             return p_type == InventoryType::Player ? m_data.playerInventory : m_data.droneInventory;
         }
 
-        std::weak_ptr<Node> m_player;     ///< Weak reference to the Node representing the player.
+        std::weak_ptr<Node> m_player; ///< Weak reference to the Node representing the player.
         Droplet::Game::PlayerData m_data; ///< Persistent data associated with the player.
     };
 }
