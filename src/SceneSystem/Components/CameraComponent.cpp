@@ -40,16 +40,32 @@ void CameraComponent::StartImpl()
 
 void CameraComponent::LateUpdateImpl()
 {
-	Transform &t = GetOwner()->GetTransform();
+	if (m_camPosDirty)
+	{
+		Transform &t = GetOwner()->GetTransform();
 
-	m_camera.SetPosition(t.GetPosition(Transform::Space::World));
-	m_camera.SetOrientation(t.GetRotation(Transform::Space::World));
+		m_camera.SetPosition(t.GetPosition(Transform::Space::World));
+		m_camera.SetOrientation(t.GetRotation(Transform::Space::World));
 
-	m_frustum = m_camera.GetFrustum();
+		m_frustum = m_camera.GetFrustum();
+	}
+
+	m_camPosDirty = true;
 }
 
 void CameraComponent::QueueRenderImpl()
 {
+	if (m_camPosDirty)
+	{
+		Transform &t = GetOwner()->GetTransform();
+
+		m_camera.SetPosition(t.GetPosition(Transform::Space::World));
+		m_camera.SetOrientation(t.GetRotation(Transform::Space::World));
+
+		m_frustum = m_camera.GetFrustum();
+		m_camPosDirty = false;
+	}
+
 	if (m_dirty)
 	{
 		// same id, new size: the renderer replaces the image
