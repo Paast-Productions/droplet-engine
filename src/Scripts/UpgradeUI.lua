@@ -10,6 +10,55 @@ local fishNames = {
     "Wood"
 }
 
+function ApplyUpgrade(selectedUpgrade)
+end
+
+function TryApplyUpgrade(selectedUpgrade)
+    if selectedUpgrade == nil then
+        return false
+    end
+    
+    local recipe = upgradeRecipes.GetRecipes(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
+
+    if recipe == nil then
+        print("No recipe found", selectedUpgrade)
+        return false
+    end
+
+    local requireItems = {}
+
+    for material, requiredAmount in pairs(recipe) do
+        local resourceName = "resource:" .. string.lower(material)
+        local item = itemRegistry:Find(resourceName)
+
+        if item == nil then
+            print("Item not found:", resourceName)
+            return false
+        end
+
+        local inventoryAmount = pb:CountItem(InventoryType.Player, item)
+
+        if inventoryAmount < requiredAmount then
+            print("Not enough", material)
+            return false
+        end
+
+        table.insert(requireItems, {
+            item = item,
+            amount = requiredAmount
+        })
+    end
+
+    for _, required in ipairs(requireItems) do
+        pb:RemoveItem(InventoryType.Player, required.item, required.amount)
+    end
+
+    UpdateActiveFish(selectedUpgrade, level)
+    print("Upgrade can be applired!")
+    return true
+
+end
+
 function SetRecipeText()
     for _, child in ipairs(self:GetChildren()) do 
         if child:GetName() == "Recipes" then
@@ -85,9 +134,12 @@ function OnStart()
 
     itemRegistry = pb:GetItemRegistry()
     
-    local wood = itemRegistry:Find("resource:wood")
-    local freeze = itemRegistry:Find("upgrade:freeze")
-    pb:AddItem(InventoryType.Player, wood, 1)
+    local wood = itemRegistry:Find("resource:metal")
+    local wood2 = itemRegistry:Find("resource:wood")
+    local freeze = itemRegistry:Find("upgrade:heat")
+
+    pb:AddItem(InventoryType.Player, wood, 2)
+    pb:AddItem(InventoryType.Player, wood2, 2)
     pb:AddItem(InventoryType.Player, freeze, 1)
 
     if itemRegistry == nil then
@@ -106,9 +158,9 @@ function OnStart()
         end
     end
 
-    upgradeRecipes.RegisterRecipes(pb, itemRegistry)
     selectedUpgrade = "HeatUpgrade"
-    print("selectedLevel", upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
+    upgradeRecipes.RegisterRecipes(pb, itemRegistry)
+    print(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
     UpdateActiveFish(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
     SetRecipeText()
 end
@@ -116,7 +168,7 @@ end
 function OnUpdate(dt)
     if Input:KeyPressed(Key.E) then
 
-        selectedUpgrade = "FreezeUpgrade"
+        selectedUpgrade = "HeatUpgrade"
         upgradeRecipes.UpdateRecipeLevel(selectedUpgrade)
         print("selectedLevel", upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
         UpdateActiveFish(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
@@ -134,6 +186,12 @@ function OnUpdate(dt)
 
         ladder:BeginTransition()
         Input:HideCursor(true)
+    end
+
+    if Input:KeyPressed(Key.Space) then
+        if TryApplyUpgrade(selectedUpgrade) then
+            ApplyUpgrade(selectedUpgrade)
+        end
     end
 end
 

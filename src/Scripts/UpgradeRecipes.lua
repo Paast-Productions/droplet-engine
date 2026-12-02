@@ -27,16 +27,16 @@ UpgradeRecipes.recipes["FreezeUpgrade"] =
 UpgradeRecipes.recipes["HeatUpgrade"] =
 {
     [1] = {
-        Wood = 10,
-        Metal = 20
+        Wood = 1,
+        Metal = 2
     },
     [2] = {
-        Wood = 50,
-        Metal = 70
+        Wood = 5,
+        Metal = 7
     },
     [3] = {
-        Wood = 90,
-        Metal = 88
+        Wood = 9,
+        Metal = 8
     }
 }
 
@@ -45,14 +45,14 @@ function UpgradeRecipes.GetRecipes(upgrade, level)
     local upgradeRecipes = UpgradeRecipes.recipes[upgrade]
 
     if upgradeRecipes == nil then
-        print("Upgrade recipe not found:" .. upgrade)
+        print("Upgrade recipe not found")
         return nil
     end
 
     local recipe = upgradeRecipes[level]
 
     if recipe == nil then
-        print("Recipe level not found: ".. tostring(level))
+        print("Recipe level not found: ".. tostring(level)) --This gives nil not sure why
         return nil
     end
 
@@ -69,7 +69,6 @@ function UpgradeRecipes.RegisterRecipes(pb, itemRegistry)
 
     local heatUpgrade = itemRegistry:Find("upgrade:heat")
     if heatUpgrade ~= nil then
-        print("Heat", pb:CountItem(InventoryType.Player, heatUpgrade))
         if pb:CountItem(InventoryType.Player, heatUpgrade) > 0 then
             UpgradeRecipes.upgrades.HeatUpgrade = 1
         end
@@ -78,11 +77,17 @@ end
 
 function UpgradeRecipes.UpdateRecipeLevel(upgrade)
     if upgrade == "FreezeUpgrade" then
+        if UpgradeRecipes.upgrades.FreezeUpgrade == 0 then
+            return
+        end
         UpgradeRecipes.upgrades.FreezeUpgrade = UpgradeRecipes.upgrades.FreezeUpgrade + 1
         if UpgradeRecipes.upgrades.FreezeUpgrade > 3 then
             UpgradeRecipes.upgrades.FreezeUpgrade = 3
         end
     elseif upgrade == "HeatUpgrade" then
+        if UpgradeRecipes.upgrades.HeatUpgrade == 0 then
+            return
+        end
         UpgradeRecipes.upgrades.HeatUpgrade = UpgradeRecipes.upgrades.HeatUpgrade + 1
         if UpgradeRecipes.upgrades.HeatUpgrade > 3 then
             UpgradeRecipes.upgrades.HeatUpgrade = 3
