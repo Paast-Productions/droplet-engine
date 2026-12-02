@@ -1,67 +1,13 @@
 {
     "name": "TestScene",
-    "octreeExt": 100.0,
-    "octreeMaxDepth": 6,
-    "octreeMaxNodes": 32,
     "roots": [
         {
             "active": true,
-            "children": [],
             "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "Engine_Side/TestTrigger.lua"
-                    },
-                    "id": 1,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "aabbExtX0": 1.000100016593933,
-                        "aabbExtY0": 1.000100016593933,
-                        "aabbExtZ0": 1.000100016593933,
-                        "aabbOffX0": 0.0,
-                        "aabbOffY0": 0.0,
-                        "aabbOffZ0": 0.0,
-                        "collisionLayerMask": 65535,
-                        "numAabb": 1,
-                        "numObb": 0,
-                        "numSphere": 0
-                    },
-                    "id": 2,
-                    "type": "TriggerComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Cube",
-                        "meshGUID": 15104664662864096133,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "White",
-                        "textureGUID": 13855953862202670664,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 3,
-                    "type": "MeshComponent"
-                }
-            ],
             "drawLayer": 1,
-            "id": 5,
-            "name": "Trigger",
+            "id": 78,
+            "name": "RonnyCutout",
+            "prefab": "GameData\\Prefabs\\RonnyCutout.json",
             "transform": {
                 "position": [
                     0.0,
@@ -75,45 +21,8 @@
                     0.0
                 ],
                 "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "Engine_Side/TestTrigger.lua"
-                    },
-                    "id": 1,
-                    "type": "ScriptComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 6,
-            "name": "Collider",
-            "transform": {
-                "position": [
-                    -0.47719526290893555,
-                    -0.04906487464904785,
-                    -2.221524715423584
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
+                    0.9999999403953552,
+                    0.9999999403953552,
                     1.0
                 ]
             }
