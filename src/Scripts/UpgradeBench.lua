@@ -10,6 +10,7 @@ function OnDestroy()
 end
 
 function OnTrigger(dt, node)
+    print("Interact with table")
     tracy.ZoneBeginN("RepairBench OnTrigger")
 
     local player = node:GetPlayerComponent()
@@ -79,44 +80,6 @@ end
 
 function OnDestroy()
     InteractableSystem.UnregisterInteractable(self)
-end
-
-function OnTrigger(dt, node)
-    tracy.ZoneBeginN("RepairBench OnTrigger")
-
-    local player = node:GetPlayerComponent()
-
-    if player == nil then
-        tracy.ZoneEnd()
-        return
-    end
-
-    local pb = player:GetPlayerBehaviour()
-
-    if pb == nil then
-        tracy.ZoneEnd()
-        return
-    end
-
-    local registry = pb:GetItemRegistry()
-
-    if registry == nil then
-        print("Item registry is unavailable!")
-        tracy.ZoneEnd()
-        return
-    end
-
-    local metalId = registry:Find("resource:metal")
-
-    if (pb:CountItem(InventoryType.Player, metalId) >= 5) and (pb:GetHeatResistance() < 100) then
-
-        print("Heat Resistance upgarded")
-
-        pb:RemoveItem(InventoryType.Player, metalId, 5)
-        pb:SetHeatResistance(100)
-    end
-    
-    tracy.ZoneEnd()
 end
 
 function RenderUI()

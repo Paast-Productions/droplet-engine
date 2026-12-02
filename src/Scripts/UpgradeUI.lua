@@ -1,4 +1,4 @@
-
+local upgradeRecipes = require("UpgradeRecipes")
 local pb = nil
 
 local itemRegistry = nil
@@ -9,15 +9,21 @@ local fishNames = {
     "Wood"
 }
 
-function SetAmountText(node, count)
+function SetAmountText(node, countInventory, countRecipe)
     for _, child in ipairs(node:GetChildren()) do
         if child:GetName() == "Text" then
-            child:GetTextComponent():SetText(string.format("%d/x", count))
+            child:GetTextComponent():SetText(string.format("%d/%d", countInventory, countRecipe))
         end
     end
 end
 
-function UpdateActiveFish()
+function UpdateActiveFish(upgradeName, upgradeLevel)
+    local recipe = upgradeRecipes.GetRecipes(upgradeName, upgradeLevel)
+
+    if recipe == nil then
+        return
+    end
+
     for fish, node in pairs(fishNodes) do
         local resourceName = nil
         if fish == "Wood" then
@@ -27,16 +33,21 @@ function UpdateActiveFish()
         else
             break
         end
-        
-        local item = itemRegistry:Find(resourceName)
 
-        local count = pb:CountItem(InventoryType.Player, item)
+        if resourceName ~= nil then
+            local item = itemRegistry:Find(resourceName)
 
-        if count > 0 then
-            node:SetActiveSelf(true)
-            SetAmountText(node, count)
-        else
-            node:SetActiveSelf(false)
+            if item ~= nil then
+                local countInventory = pb:CountItem(InventoryType.Player, item)
+                local countRecipe = recipe[fish] or 0
+
+                if countInventory > 0 and countRecipe > 0 then
+                    node:SetActiveSelf(true)
+                    SetAmountText(node, countInventory, countRecipe)
+                else
+                    node:SetActiveSelf(false)
+                end
+            end
         end
     end
 end
@@ -63,8 +74,6 @@ function OnStart()
         local nodeName = child:GetName()
 
         for _, fishName in ipairs(fishNames) do
-            print("nodeName", nodeName)
-            print("fishName", fishName)
             if nodeName == fishName then
                 fishNodes[fishName] = child
                 break
@@ -77,7 +86,7 @@ end
 
 function OnUpdate(dt)
     if Input:KeyHeld(Key.E) then
-        UpdateActiveFish()
+        UpdateActiveFish("SuctionRange", 1)
     end
 end
 
