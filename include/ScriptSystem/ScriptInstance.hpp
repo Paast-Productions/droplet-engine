@@ -68,9 +68,9 @@ namespace Droplet::Script
 		/// @param p_otherNode Other node that the script will affect
 		void OnTriggerStay(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
 
-		void OnTriggerEnter(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+		void OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
 
-		void OnTriggerExit(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+		void OnTriggerExit(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
 
 		/// @brief Serializes the script instance's state to a string.
 		/// @return Serialized string representation of the script instance's state.
