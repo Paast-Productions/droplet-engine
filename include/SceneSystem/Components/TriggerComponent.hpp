@@ -5,6 +5,7 @@
 #include <Math/Bounds/OBB.hpp>
 #include <Math/Bounds/Sphere.hpp>
 #include <SceneSystem/Physics/CollisionLayer.hpp>
+#include <Graphics/Debug/DebugDraw.hpp>
 
 namespace Droplet::Scene
 {
@@ -119,7 +120,7 @@ namespace Droplet::Scene
         
 		bool m_updatedThisFrame = false;
         bool m_isColliding = false;
-		bool m_scaleTriggersWithNode = false;
+		bool m_scaleTriggersWithNode = true;
         std::vector<std::weak_ptr<Node>> m_collidingNodes;
 
 		CollisionLayer m_collisionLayerMask = CollisionLayer::All;
