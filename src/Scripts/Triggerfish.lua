@@ -6,6 +6,7 @@ local suctionSystem = require("SuctionSystem")
 local State = {
     Patrol = "Patrol",
     Chase  = "Chase",
+    Windup = "Windup",
     Charge = "Charge",
     Goo    = "Goo"
 }
@@ -21,13 +22,14 @@ local eyeNode = nil
 local eyeTrans = nil
 local playerNode = nil
 local audioEmitterAmbient = nil
+local audioEmitterCharge = nil
 
 -- Eye Settings
 local eyeTrackSpeed = 8.0      -- How fast the eye snaps onto the player
-local eyeIdleSpeed = 2.0       -- How slowly the eye drifts while patrolling
+local eyeIdleSpeed = 2.0       -- How fast the eye drifts when idle
 local eyeMaxIdleAngle = 0.6    -- Max horizontal/vertical wander offset (~30 deg)
-local eyeIdleHoldMin = 1.2     -- Min seconds to hold a glance
-local eyeIdleHoldMax = 3.0     -- Max seconds to hold a glance
+local eyeIdleHoldMin = 1.2
+local eyeIdleHoldMax = 3.0
 
 local eyeIdleTimer = 0.0
 local eyeIdleOffsetX = 0.0
@@ -35,10 +37,11 @@ local eyeIdleOffsetY = 0.0
 local eyeLookTarget = Vec3.new(0.0, 0.0, 0.0)
 
 -- Detection
-local detectRadius = 10.0
-local chargeRadius = 5.0
-local explodeRadius = 0.8
+local detectRadius = 20.0
+local chargeRadius = 11.0      -- Starts windup when player enters this range
+local playerHitRadius = 2.0    -- Explodes mid-charge if it rams within this distance of the player
 local hasLineOfSight = false
+local losBlockerName = "None"
 
 -- Movement
 local orbitPoint = Vec3.new(0.0, 0.0, 0.0)
@@ -53,13 +56,28 @@ local maxTurnSpeed = 1.0
 local moveSpeedRateOfChange = 0.3
 local turnSpeedRateOfChange = 0.8
 
--- Charge Settings
-local chargeTargetPoint = Vec3.new(0.0, 0.0, 0.0)
-local chargeMoveSpeed = 12.0
-local chargeTurnSpeed = 6.0
-local chargeAcceleration = 25.0
+-- Windup
+local windupDuration = 1.2
+local windupLockFraction = 0.75
+local windupTurnSpeed = 6.0
+local windupPuffScale = 3
+
+local windupTimer = 0.0
+local windupAimLocked = false
+local baseScale = Vec3.new(1.0, 1.0, 1.0)
+local currentScaleMult = 1.0
+
+-- Charge
+local chargeDir = Vec3.new(0.0, 0.0, 1.0)
+local chargeDistance = 18.0
+local chargeMoveSpeed = 15.0
+local chargeTurnSpeed = 8.0
+local chargeAcceleration = 45.0
+local chargeDeflateScale = 0.85
 local maxChargeDuration = 2.0
+
 local chargeTimer = 0.0
+local chargeDistanceTraveled = 0.0
 
 -- Velocity
 local moveSpeed = 0.0
@@ -95,6 +113,38 @@ local function WrapAngle(angle)
     return angle
 end
 
+local function ApplyScale(mult)
+    currentScaleMult = mult
+    if trans == nil then
+        return
+    end
+
+    trans:SetScale(Vec3.new(
+        baseScale.x * mult,
+        baseScale.y * mult,
+        baseScale.z
+    ))
+    trans:MakeDirty()
+    trans:RecalculateMatrices()
+
+    -- Ensure child transforms (e.g., body mesh / eye) rebuild with updated parent scale
+    local children = self:GetChildren()
+    if children ~= nil then
+        for _, child in ipairs(children) do
+            if child ~= nil then
+                local childTrans = child:GetTransform()
+                if childTrans ~= nil then
+                    childTrans:MakeDirty()
+                end
+            end
+        end
+    end
+end
+
+local function ResetScale()
+    ApplyScale(1.0)
+end
+
 local function GetEyeNode()
     if eyeNode ~= nil then
         return eyeNode
@@ -119,8 +169,7 @@ local function GetPlayerNode()
         return playerNode
     end
 
-    local pb = nil
-    pb = self:GetPlayerBehaviour()
+    local pb = self:GetPlayerBehaviour()
     if pb ~= nil then
         playerNode = pb:GetPlayerNode()
     end
@@ -148,11 +197,15 @@ local function UpdateEye(dt, playerPos, distToPlayer)
     local eyePos = eyeTrans:GetPosition(TransformSpace.World)
     local fishUp = trans:GetUp(TransformSpace.World)
     local trackingPlayer = (playerPos ~= nil and distToPlayer <= detectRadius)
+        or currentState == State.Windup
     local turnSpeed = eyeIdleSpeed
 
-    if trackingPlayer then
+    if currentState == State.Charge then
+        eyeLookTarget = GLM.V3Add(eyePos, GLM.V3MulF(chargeDir, 10.0))
+        turnSpeed = eyeTrackSpeed * 2.0
+    elseif trackingPlayer and playerPos ~= nil then
         eyeLookTarget = playerPos
-        turnSpeed = eyeTrackSpeed
+        turnSpeed = (currentState == State.Windup) and (eyeTrackSpeed * 2.0) or eyeTrackSpeed
     else
         eyeIdleTimer = eyeIdleTimer - dt
         if eyeIdleTimer <= 0.0 then
@@ -172,7 +225,6 @@ local function UpdateEye(dt, playerPos, distToPlayer)
         eyeLookTarget = GLM.V3Add(eyePos, lookDir)
     end
 
-    -- Compute desired orientation via LookAt, then smoothly slerp from current local rotation
     local prevLocalRot = eyeTrans:GetRotation(TransformSpace.Local)
     eyeTrans:LookAt(eyeLookTarget, fishUp, TransformSpace.World)
     eyeTrans:RecalculateMatrices()
@@ -185,8 +237,43 @@ local function UpdateEye(dt, playerPos, distToPlayer)
     tracy.ZoneEnd()
 end
 
+local function IsNodeOrChild(candidate, root)
+    if candidate == nil or root == nil then
+        return false
+    end
+
+    if candidate == root then
+        return true
+    end
+
+    if candidate:GetName() == root:GetName() then
+        local cTrans = candidate:GetTransform()
+        local rTrans = root:GetTransform()
+        if cTrans ~= nil and rTrans ~= nil then
+            local cPos = cTrans:GetPosition(TransformSpace.World)
+            local rPos = rTrans:GetPosition(TransformSpace.World)
+            if GLM.V3Distance(cPos, rPos) < 0.001 then
+                return true
+            end
+        end
+    end
+
+    local children = root:GetChildren()
+    if children ~= nil then
+        for _, child in ipairs(children) do
+            if IsNodeOrChild(candidate, child) then
+                return true
+            end
+        end
+    end
+
+    return false
+end
+
 local function HasLineOfSight(origin, targetPos, targetNode)
     tracy.ZoneBeginN("Triggerfish HasLineOfSight")
+
+    losBlockerName = "None"
 
     if scene == nil then
         tracy.ZoneEnd()
@@ -210,18 +297,18 @@ local function HasLineOfSight(origin, targetPos, targetNode)
 
     if hits ~= nil then
         for _, hitNode in ipairs(hits) do
-            -- Ignore self, eye, and player nodes
-            if hitNode ~= nil and hitNode ~= self and hitNode ~= eyeNode and hitNode ~= targetNode then
+            if hitNode ~= nil
+                and not IsNodeOrChild(hitNode, self)
+                and not IsNodeOrChild(hitNode, targetNode)
+            then
                 local hitTransform = hitNode:GetTransform()
                 if hitTransform ~= nil then
                     local hitPos = hitTransform:GetPosition(TransformSpace.World)
-                    local hdx = hitPos.x - origin.x
-                    local hdy = hitPos.y - origin.y
-                    local hdz = hitPos.z - origin.z
-                    local hitDist = math.sqrt(hdx * hdx + hdy * hdy + hdz * hdz)
+                    local toHit = GLM.V3Sub(hitPos, origin)
 
-                    -- Something is between the fish and the player
-                    if hitDist < (distToTarget - 0.5) then
+                    local alongRay = GLM.V3Dot(toHit, dir)
+                    if alongRay > 0.2 and alongRay < (distToTarget - 0.5) then
+                        losBlockerName = hitNode:GetName()
                         tracy.ZoneEnd()
                         return false
                     end
@@ -262,17 +349,53 @@ local function IsWithinTarget(acceptance)
     return dist <= acceptance
 end
 
-local function StartCharge(lockedPlayerPos)
+local function LockChargeDirection(origin, aimPoint)
+    local toTarget = GLM.V3Sub(aimPoint, origin)
+    local len = GLM.V3Length(toTarget)
+    if len > 0.001 then
+        chargeDir = GLM.V3DivF(toTarget, len)
+    else
+        chargeDir = trans:GetForward(TransformSpace.World)
+    end
+    windupAimLocked = true
+end
+
+local function StartWindup(playerPos)
+    local s = trans:GetScale()
+    baseScale = Vec3.new(s.x, s.y, s.z)
+
+    currentState = State.Windup
+    windupTimer = 0.0
+    windupAimLocked = false
+    targetPoint = Vec3.new(playerPos.x, playerPos.y, playerPos.z)
+
+    if audioEmitterCharge == nil then
+        audioEmitterCharge = self:GetAudioEmitter("Triggerfish_Charge")
+    end
+    if audioEmitterCharge ~= nil then
+        audioEmitterCharge:Play()
+    end
+end
+
+local function LaunchCharge()
+    local pos = trans:GetPosition(TransformSpace.World)
+    if not windupAimLocked then
+        LockChargeDirection(pos, targetPoint)
+    end
+
     currentState = State.Charge
-    chargeTargetPoint = Vec3.new(lockedPlayerPos.x, lockedPlayerPos.y, lockedPlayerPos.z)
-    targetPoint = chargeTargetPoint
     chargeTimer = 0.0
+    chargeDistanceTraveled = 0.0
+    moveSpeed = math.max(moveSpeed, chargeMoveSpeed * 0.4)
+    targetPoint = GLM.V3Add(pos, GLM.V3MulF(chargeDir, chargeDistance))
 end
 
 local function Explode()
     if not alive then
         return
     end
+
+    ResetScale()
 
     alive = false
     currentState = State.Goo
@@ -289,6 +412,16 @@ local function Explode()
         suctionSystem.RegisterCollectible(self)
         isRegisteredCollectible = true
     end
+end
+
+local function UpdateWindupVisuals(progress)
+    local eased = 1.0 - (1.0 - progress) * (1.0 - progress)
+    ApplyScale(1.0 + (windupPuffScale - 1.0) * eased)
+end
+
+local function UpdateChargeVisuals(progress)
+    local eased = 1.0 - (1.0 - progress) * (1.0 - progress)
+    ApplyScale(windupPuffScale + (chargeDeflateScale - windupPuffScale) * eased)
 end
 
 local function UpdateAI(dt)
@@ -318,7 +451,7 @@ local function UpdateAI(dt)
     if currentState == State.Patrol then
         if hasLineOfSight and distToPlayer <= detectRadius then
             if distToPlayer <= chargeRadius then
-                StartCharge(playerPos)
+                StartWindup(playerPos)
             else
                 currentState = State.Chase
                 targetPoint = playerPos
@@ -333,16 +466,42 @@ local function UpdateAI(dt)
             orbitPoint = pos
             NewTargetPoint()
         elseif distToPlayer <= chargeRadius then
-            StartCharge(playerPos)
+            StartWindup(playerPos)
         else
-            -- Track player until close enough to lock on and charge
             targetPoint = playerPos
+        end
+
+    elseif currentState == State.Windup then
+        windupTimer = windupTimer + dt
+        local progress = Clamp(windupTimer / math.max(windupDuration, 0.05), 0.0, 1.0)
+
+        if not windupAimLocked then
+            if playerPos ~= nil then
+                targetPoint = Vec3.new(playerPos.x, playerPos.y, playerPos.z)
+            end
+
+            if progress >= windupLockFraction then
+                LockChargeDirection(pos, targetPoint)
+                targetPoint = GLM.V3Add(pos, GLM.V3MulF(chargeDir, chargeDistance))
+            end
+        end
+
+        UpdateWindupVisuals(progress)
+
+        if windupTimer >= windupDuration then
+            LaunchCharge()
         end
 
     elseif currentState == State.Charge then
         chargeTimer = chargeTimer + dt
 
-        if IsWithinTarget(explodeRadius) or chargeTimer >= maxChargeDuration then
+        local chargeProgress = Clamp(chargeDistanceTraveled / math.max(chargeDistance, 0.01), 0.0, 1.0)
+        UpdateChargeVisuals(chargeProgress)
+
+        if (playerPos ~= nil and distToPlayer <= playerHitRadius)
+            or chargeDistanceTraveled >= chargeDistance
+            or chargeTimer >= maxChargeDuration
+        then
             Explode()
         end
     end
@@ -372,7 +531,7 @@ local function UpdateVelocity(dt)
     dy = dy * invDistance
     dz = dz * invDistance
 
-    local forward = trans:GetForward()
+    local forward = trans:GetForward(TransformSpace.World)
 
     local currentYaw = math.atan2(forward.x, forward.z)
     local targetYaw = math.atan2(dx, dz)
@@ -388,10 +547,22 @@ local function UpdateVelocity(dt)
     )
     local pitchError = targetPitch - currentPitch
 
+    local isWindup = (currentState == State.Windup)
     local isCharging = (currentState == State.Charge)
-    local activeMaxTurn = isCharging and chargeTurnSpeed or maxTurnSpeed
-    local activeTurnRate = isCharging and (chargeTurnSpeed * 4.0) or turnSpeedRateOfChange
-    local turnGain = isCharging and 6.0 or 2.0
+
+    local activeMaxTurn = maxTurnSpeed
+    local activeTurnRate = turnSpeedRateOfChange
+    local turnGain = 2.0
+
+    if isWindup then
+        activeMaxTurn = windupTurnSpeed
+        activeTurnRate = windupTurnSpeed * 4.0
+        turnGain = 5.0
+    elseif isCharging then
+        activeMaxTurn = chargeTurnSpeed
+        activeTurnRate = chargeTurnSpeed * 4.0
+        turnGain = 6.0
+    end
 
     local desiredTurnX = Clamp(yawError * turnGain, -activeMaxTurn, activeMaxTurn)
     local desiredTurnY = Clamp(pitchError * turnGain, -activeMaxTurn, activeMaxTurn)
@@ -406,8 +577,12 @@ local function UpdateVelocity(dt)
     local desiredMoveSpeed = 0.0
     local activeAccel = moveSpeedRateOfChange
 
-    if isCharging then
-        desiredMoveSpeed = chargeMoveSpeed * math.max(0.25, alignment)
+    if isWindup then
+        -- Brake cleanly to a hover while inflating and aiming
+        desiredMoveSpeed = 0.0
+        activeAccel = 12.0
+    elseif isCharging then
+        desiredMoveSpeed = chargeMoveSpeed
         activeAccel = chargeAcceleration
     else
         local topSpeed = (currentState == State.Chase) and chaseMoveSpeed or maxMoveSpeed
@@ -434,15 +609,21 @@ end
 local function ApplyVelocity(dt)
     tracy.ZoneBeginN("ApplyVelocity")
 
-    local toMove = GLM.V3MulF(trans:GetForward(), moveSpeed * dt)
-    trans:Move(toMove, TransformSpace.World)
+    if currentState == State.Charge then
+        local step = moveSpeed * dt
+        trans:Move(GLM.V3MulF(chargeDir, step), TransformSpace.World)
+        chargeDistanceTraveled = chargeDistanceTraveled + math.abs(step)
+    else
+        local toMove = GLM.V3MulF(trans:GetForward(), moveSpeed * dt)
+        trans:Move(toMove, TransformSpace.World)
+    end
 
     local worldUp = Vec3.new(0.0, 1.0, 0.0)
     local fwd = trans:GetForward()
     local toRotateY = GLM.AngleAxis(GLM.V3Cross(fwd, worldUp), turnSpeedY * dt)
     trans:Rotate(toRotateY)
 
-    local toRotateX = GLM.AngleAxis(Vec3.new(0.0, 1.0, 0.0), turnSpeedX * dt)
+    local toRotateX = GLM.AngleAxis(worldUp, turnSpeedX * dt)
     trans:Rotate(toRotateX, TransformSpace.World)
 
     tracy.ZoneEnd()
@@ -461,6 +642,10 @@ function OnStart()
     scene = self:GetScene()
     trans = self:GetTransform()
     audioEmitterAmbient = self:GetAudioEmitter("Maxwell-song")
+    audioEmitterCharge = self:GetAudioEmitter("Triggerfish_Charge")
+
+    local s = trans:GetScale()
+    baseScale = Vec3.new(s.x, s.y, s.z)
 
     GetEyeNode()
     PickNewIdleEyeOffset()
@@ -475,23 +660,21 @@ function OnUpdate(dt)
     tracy.ZoneBeginN("Triggerfish OnUpdate")
 
     if not alive then
-        -- Fish is now a collectible goo object -> stop swimming AI
         tracy.ZoneEnd()
         return
     end
 
-    -- Audio
+    -- Ambient Audio
     if audioEmitterAmbient ~= nil and audioEmitterAmbient:IsPlaying() == false then
         audioEmitterAmbient:Play()
     end
 
-
-    -- AI
+    -- AI & Movement
     UpdateAI(dt)
-
-    -- Movement
-    UpdateVelocity(dt)
-    ApplyVelocity(dt)
+    if alive then
+        UpdateVelocity(dt)
+        ApplyVelocity(dt)
+    end
 
     tracy.ZoneEnd()
 end
@@ -504,56 +687,74 @@ function RenderUI()
     end
 
     ImGui.Text("State: " .. currentState .. " | Alive: " .. tostring(alive))
-    ImGui.Text("Line of Sight: " .. tostring(hasLineOfSight))
+    ImGui.Text("Line of Sight: " .. tostring(hasLineOfSight) .. " (Blocker: " .. losBlockerName .. ")")
+
+    if trans ~= nil then
+        local s = trans:GetScale()
+        ImGui.Text(string.format("Scale: (%.2f, %.2f, %.2f) | Mult: %.2f", s.x, s.y, s.z, currentScaleMult))
+    end
     ImGui.Separator()
 
-    ImGui.Separator()
     _, eyeTrackSpeed = ImGui.DragFloat("Eye Track Speed", eyeTrackSpeed, 0.2, 0.5, 30.0)
     _, eyeIdleSpeed = ImGui.DragFloat("Eye Idle Speed", eyeIdleSpeed, 0.1, 0.1, 10.0)
     _, eyeMaxIdleAngle = ImGui.DragFloat("Eye Idle Range", eyeMaxIdleAngle, 0.05, 0.1, 1.5)
+    ImGui.Separator()
 
     _, detectRadius = ImGui.DragFloat("Detect Radius", detectRadius, 0.2, 1.0, 100.0)
-    _, chargeRadius = ImGui.DragFloat("Charge Radius", chargeRadius, 0.2, 0.5, 50.0)
-    _, explodeRadius = ImGui.DragFloat("Explode Radius", explodeRadius, 0.05, 0.1, 5.0)
+    _, chargeRadius = ImGui.DragFloat("Charge Trigger Radius", chargeRadius, 0.2, 1.0, 50.0)
+    _, playerHitRadius = ImGui.DragFloat("Player Hit Radius", playerHitRadius, 0.1, 0.5, 10.0)
+    ImGui.Separator()
+
+    _, windupDuration = ImGui.DragFloat("Windup Duration", windupDuration, 0.05, 0.2, 3.0)
+    _, windupLockFraction = ImGui.DragFloat("Windup Aim Lock %", windupLockFraction, 0.05, 0.0, 1.0)
+    _, windupPuffScale = ImGui.DragFloat("Windup Puff Scale", windupPuffScale, 0.05, 1.0, 3.0)
+    ImGui.Separator()
+
+    _, chargeDistance = ImGui.DragFloat("Charge Distance", chargeDistance, 0.5, 2.0, 50.0)
+    _, chargeMoveSpeed = ImGui.DragFloat("Charge Speed", chargeMoveSpeed, 0.2, 1.0, 40.0)
+    _, chargeTurnSpeed = ImGui.DragFloat("Charge Turn Speed", chargeTurnSpeed, 0.1)
+    _, chargeAcceleration = ImGui.DragFloat("Charge Acceleration", chargeAcceleration, 0.5)
+    _, chargeDeflateScale = ImGui.DragFloat("Charge Deflate Scale", chargeDeflateScale, 0.05, 0.3, 1.5)
+    _, maxChargeDuration = ImGui.DragFloat("Max Charge Duration", maxChargeDuration, 0.1)
     ImGui.Separator()
 
     _, orbitPoint = ImGui.DragFloat3("Orbit Point", orbitPoint, 0.2)
     _, targetRadius = ImGui.DragFloat("Target Radius", targetRadius, 0.1)
     _, targetAcceptanceRadius = ImGui.DragFloat("Target Acceptance Radius", targetAcceptanceRadius, 0.1)
-
     _, maxMoveSpeed = ImGui.DragFloat("Patrol Speed", maxMoveSpeed, 0.1)
     _, chaseMoveSpeed = ImGui.DragFloat("Chase Speed", chaseMoveSpeed, 0.1)
     _, moveSpeedRateOfChange = ImGui.DragFloat("Move Rate of Change", moveSpeedRateOfChange, 0.01)
-
     _, maxTurnSpeed = ImGui.DragFloat("Turn Speed", maxTurnSpeed, 0.01)
     _, turnSpeedRateOfChange = ImGui.DragFloat("Turn Rate of Change", turnSpeedRateOfChange, 0.01)
-    ImGui.Separator()
-
-    _, chargeMoveSpeed = ImGui.DragFloat("Charge Speed", chargeMoveSpeed, 0.2)
-    _, chargeTurnSpeed = ImGui.DragFloat("Charge Turn Speed", chargeTurnSpeed, 0.1)
-    _, chargeAcceleration = ImGui.DragFloat("Charge Acceleration", chargeAcceleration, 0.5)
-    _, maxChargeDuration = ImGui.DragFloat("Max Charge Duration", maxChargeDuration, 0.1)
 
     if trans ~= nil then
-        local eyePos = eyeTrans:GetPosition(TransformSpace.World)
-        local eyeDir = GLM.V3Normalize(GLM.V3Sub(eyeLookTarget, eyePos))
-        DebugDraw.DrawRay(Ray.new(eyePos, eyeDir), Vec4.new(0.0, 1.0, 1.0, 0.8), true)
-
         local fishPos = trans:GetPosition(TransformSpace.World)
-        ImGui.Text("Current Move Speed: " .. string.format("%.2f", moveSpeed))
-        ImGui.Text("Distance to Target: " .. string.format("%.2f", GLM.V3Length(GLM.V3Sub(fishPos, targetPoint))))
 
-        -- Detect radius (yellow), Charge radius (red)
+        if eyeTrans ~= nil then
+            local eyePos = eyeTrans:GetPosition(TransformSpace.World)
+            local eyeDir = GLM.V3Normalize(GLM.V3Sub(eyeLookTarget, eyePos))
+            DebugDraw.DrawRay(Ray.new(eyePos, eyeDir), Vec4.new(0.0, 1.0, 1.0, 0.8), true)
+        end
+
+        ImGui.Text("Current Move Speed: " .. string.format("%.2f", moveSpeed))
+        ImGui.Text("Charge Traveled: " .. string.format("%.2f / %.2f", chargeDistanceTraveled, chargeDistance))
+
         DebugDraw.DrawCircle(fishPos, Vec3.new(0.0, 1.0, 0.0), detectRadius, Vec4.new(1.0, 1.0, 0.0, 0.35), 32, true, true)
         DebugDraw.DrawCircle(fishPos, Vec3.new(0.0, 1.0, 0.0), chargeRadius, Vec4.new(1.0, 0.2, 0.2, 0.5), 32, true, true)
 
-        -- Current target sphere (orange when charging, otherwise green)
-        local targetColor = (currentState == State.Charge)
+        if currentState == State.Charge or (currentState == State.Windup and windupAimLocked) then
+            DebugDraw.DrawRay(
+                Ray.new(fishPos, GLM.V3MulF(chargeDir, chargeDistance)),
+                Vec4.new(1.0, 0.1, 0.1, 0.9),
+                true
+            )
+        end
+
+        local targetColor = (currentState == State.Charge or currentState == State.Windup)
             and Vec4.new(1.0, 0.4, 0.0, 0.5)
             or Vec4.new(0.0, 1.0, 0.0, 0.2)
         DebugDraw.DrawSphere(Sphere.new(targetPoint, targetAcceptanceRadius), targetColor, 1, true)
 
-        -- Patrol sphere
         DebugDraw.DrawCircle(orbitPoint, Vec3.new(1.0, 0.0, 0.0), targetRadius, Vec4.new(1.0, 1.0, 1.0, 0.2), 32, true, true)
         DebugDraw.DrawCircle(orbitPoint, Vec3.new(0.0, 1.0, 0.0), targetRadius, Vec4.new(1.0, 1.0, 1.0, 0.2), 32, true, true)
         DebugDraw.DrawCircle(orbitPoint, Vec3.new(0.0, 0.0, 1.0), targetRadius, Vec4.new(1.0, 1.0, 1.0, 0.2), 32, true, true)
@@ -563,6 +764,7 @@ function RenderUI()
 end
 
 function OnDestroy()
+    ResetScale()
     if isRegisteredCollectible then
         suctionSystem.UnregisterCollectible(self)
         isRegisteredCollectible = false

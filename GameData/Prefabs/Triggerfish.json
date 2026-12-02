@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 34,
+            "id": 49,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -82,14 +82,48 @@
             "active": true,
             "data": {
                 "data": "",
-                "filepath": "Game_Side/Divesite_3/triggerfish.lua"
+                "filepath": "Triggerfish.lua"
             },
             "id": 2,
             "type": "ScriptComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "attenuationCurve": 2,
+                "busName": "Master",
+                "doppler": false,
+                "looping": false,
+                "maxDistance": 100.0,
+                "minDistance": 1.0,
+                "pitch": 1.0800000429153442,
+                "soundGuid": 5871264833221545264,
+                "startTimeSeconds": 0.7,
+                "volumeDb": -7.360000133514404
+            },
+            "id": 3,
+            "type": "AudioEmitterComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "attenuationCurve": 0,
+                "busName": "Master",
+                "doppler": false,
+                "looping": false,
+                "maxDistance": 100.0,
+                "minDistance": 1.0,
+                "pitch": 1.0,
+                "soundGuid": 0,
+                "startTimeSeconds": 0.0,
+                "volumeDb": 0.0
+            },
+            "id": 4,
+            "type": "AudioEmitterComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 33,
+    "id": 48,
     "name": "Triggerfish",
     "transform": {
         "position": [

@@ -34,7 +34,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1,
+            "id": 37,
             "name": "SeafloorMain",
             "transform": {
                 "position": [
@@ -85,7 +85,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2,
+            "id": 38,
             "name": "Seafloor",
             "transform": {
                 "position": [
@@ -136,7 +136,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 3,
+            "id": 39,
             "name": "Seafloor",
             "transform": {
                 "position": [
@@ -145,10 +145,10 @@
                     -48.729644775390625
                 ],
                 "rotation": [
-                    0.5524959564208984,
-                    0.11899899691343307,
-                    -0.7051836848258972,
-                    -0.42813968658447266
+                    0.5524958968162537,
+                    0.11899898201227188,
+                    -0.7051836252212524,
+                    -0.4281396269798279
                 ],
                 "scale": [
                     0.19251741468906403,
@@ -187,7 +187,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 4,
+            "id": 40,
             "name": "UnderWaterLab",
             "transform": {
                 "position": [
@@ -238,7 +238,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5,
+            "id": 41,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -289,7 +289,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6,
+            "id": 42,
             "name": "Seafloor",
             "transform": {
                 "position": [
@@ -340,7 +340,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7,
+            "id": 43,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -349,9 +349,9 @@
                     -55.304168701171875
                 ],
                 "rotation": [
-                    0.8012516498565674,
+                    0.8012517690658569,
                     0.0,
-                    0.5983274579048157,
+                    0.5983275175094604,
                     0.0
                 ],
                 "scale": [
@@ -391,7 +391,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8,
+            "id": 44,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -442,7 +442,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 9,
+            "id": 45,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -493,7 +493,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 10,
+            "id": 46,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -544,7 +544,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 11,
+            "id": 47,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -595,7 +595,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 12,
+            "id": 48,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -646,7 +646,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 13,
+            "id": 49,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -697,7 +697,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 14,
+            "id": 50,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -748,7 +748,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 15,
+            "id": 51,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -799,7 +799,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 16,
+            "id": 52,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -850,7 +850,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 17,
+            "id": 53,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -901,7 +901,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 18,
+            "id": 54,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -952,7 +952,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 19,
+            "id": 55,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -1003,7 +1003,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 20,
+            "id": 56,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -1054,7 +1054,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 21,
+            "id": 57,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -1105,7 +1105,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 22,
+            "id": 58,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -1156,7 +1156,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 23,
+            "id": 59,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1207,7 +1207,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 24,
+            "id": 60,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1258,7 +1258,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 25,
+            "id": 61,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1309,7 +1309,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 26,
+            "id": 62,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1360,7 +1360,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 27,
+            "id": 63,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1411,7 +1411,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 28,
+            "id": 64,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1462,7 +1462,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 29,
+            "id": 65,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1513,7 +1513,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 30,
+            "id": 66,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -1564,7 +1564,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 31,
+            "id": 67,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1697,24 +1697,24 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 32,
+            "id": 68,
             "name": "Player Node",
             "transform": {
                 "position": [
-                    -8.057658195495605,
+                    0.9293192625045776,
                     16.47736930847168,
-                    -30.441204071044922
+                    -32.61312484741211
                 ],
                 "rotation": [
                     0.9929795265197754,
                     0.0,
-                    0.11828629672527313,
+                    0.11828631907701492,
                     0.0
                 ],
                 "scale": [
-                    0.9999998807907104,
+                    0.999998927116394,
                     1.0,
-                    0.9999998807907104
+                    0.999998927116394
                 ]
             }
         },
@@ -1722,9 +1722,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 37,
+            "id": 69,
             "name": "Triggerfish",
-            "prefab": "GameData\\Prefabs\\Triggerfish.json",
+            "prefab": "Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\GameData\\Prefabs\\Triggerfish.json",
             "transform": {
                 "position": [
                     -9.274553298950195,
@@ -1741,6 +1741,108 @@
                     1.0,
                     1.0,
                     1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Cube",
+                        "meshGUID": 17470227938033865898,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "White",
+                        "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 71,
+            "name": "Obstacle",
+            "transform": {
+                "position": [
+                    -4.053899765014648,
+                    16.912927627563477,
+                    -29.929033279418945
+                ],
+                "rotation": [
+                    0.9711931347846985,
+                    0.0,
+                    0.23829370737075806,
+                    0.0
+                ],
+                "scale": [
+                    0.9999998807907104,
+                    2.3552944660186768,
+                    2.1110000610351563
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Cube",
+                        "meshGUID": 17470227938033865898,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "White",
+                        "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 72,
+            "name": "Obstacle",
+            "transform": {
+                "position": [
+                    -2.628185510635376,
+                    16.912927627563477,
+                    -19.156198501586914
+                ],
+                "rotation": [
+                    0.9412808418273926,
+                    0.053110066801309586,
+                    -0.17687340080738068,
+                    -0.2826403081417084
+                ],
+                "scale": [
+                    0.9999998211860657,
+                    2.3552942276000977,
+                    2.1110000610351563
                 ]
             }
         }
