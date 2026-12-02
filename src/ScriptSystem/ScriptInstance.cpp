@@ -37,7 +37,9 @@ ScriptInstance::ScriptInstance(Scene::Node *p_owner, GameInput &p_input, LuaStat
 	m_onStart = m_environment["OnStart"];
 	m_onUpdate = m_environment["OnUpdate"];
 	m_onDestroy = m_environment["OnDestroy"];
-	m_onTrigger = m_environment["OnTrigger"];
+	m_onTriggerStay = m_environment["OnTrigger"];
+	m_onTriggerEnter = m_environment["OnTriggerEnter"];
+	m_onTriggerExit = m_environment["OnTriggerExit"];
 }
 
 ScriptInstance::~ScriptInstance()
@@ -92,20 +94,50 @@ void Droplet::Script::ScriptInstance::OnDestroy()
 	m_environment = sol::nil;
 	m_onStart = sol::nil;
 	m_onUpdate = sol::nil;
-	m_onTrigger = sol::nil;
+	m_onTriggerStay = sol::nil;
+	m_onTriggerEnter = sol::nil;
+	m_onTriggerExit = sol::nil;
 	m_onDestroy = sol::nil;
 }
 
-void ScriptInstance::OnTrigger(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+void ScriptInstance::OnTriggerStay(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
 {
 	ZoneScoped;
-	if (m_onTrigger.valid())
+	if (m_onTriggerStay.valid())
 	{
-		sol::protected_function_result result = m_onTrigger(deltatime, p_otherNode);
+		sol::protected_function_result result = m_onTriggerStay(deltatime, p_otherNode);
 		if (!result.valid())
 		{
 			sol::error err = result;
 			std::print("ScriptInstance: Error in OnTrigger for script {}\n", m_scriptPath, err.what());
+		}
+	}
+}
+
+void ScriptInstance::OnTriggerEnter(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+{
+	ZoneScoped;
+	if (m_onTriggerEnter.valid())
+	{
+		sol::protected_function_result result = m_onTriggerEnter(deltatime, p_otherNode);
+		if (!result.valid())
+		{
+			sol::error err = result;
+			std::print("ScriptInstance: Error in OnTriggerEnter for script {}\n", m_scriptPath, err.what());
+		}
+	}
+}
+
+void ScriptInstance::OnTriggerExit(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+{
+	ZoneScoped;
+	if (m_onTriggerExit.valid())
+	{
+		sol::protected_function_result result = m_onTriggerExit(deltatime, p_otherNode);
+		if (!result.valid())
+		{
+			sol::error err = result;
+			std::print("ScriptInstance: Error in OnTriggerExit for script {}\n", m_scriptPath, err.what());
 		}
 	}
 }
@@ -171,7 +203,9 @@ bool ScriptInstance::Reload(sol::load_result &p_script)
 	m_onStart = m_environment["OnStart"];
 	m_onUpdate = m_environment["OnUpdate"];
 	m_onDestroy = m_environment["OnDestroy"];
-	m_onTrigger = m_environment["OnTrigger"];
+	m_onTriggerStay = m_environment["OnTrigger"];
+	m_onTriggerEnter = m_environment["OnTriggerEnter"];
+	m_onTriggerExit = m_environment["OnTriggerExit"];
 
 	return true;
 }
