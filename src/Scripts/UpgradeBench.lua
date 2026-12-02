@@ -20,8 +20,9 @@ function OnTrigger(dt, node)
         return
     end
 
-    ladder:BeginTransition()
     print("Work Work Bench Bench")
+    ladder:BeginTransition()
+    Input:HideCursor(false)
 
 end
 

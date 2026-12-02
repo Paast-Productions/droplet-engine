@@ -17,6 +17,9 @@ namespace Droplet::Game
         Items::BrokenEnginePart = p_registry.Register({ "upgrade:broken_engine_part", "Broken Engine Part", 1 });
 		Items::RepairedEnginePart = p_registry.Register({ "upgrade:repaired_engine_part", "Repaired Engine Part", 1 });
 
+		Items::FreezeUpgrade = p_registry.Register({ "upgrade:freeze", "Freeze Upgrade", 1 });
+		Items::HeatUpgrade = p_registry.Register({ "upgrade:heat", "Heat Upgrade", 1 });
+
         assert(Items::Wood);
         assert(Items::Stone);
         assert(Items::Iron);
@@ -27,5 +30,8 @@ namespace Droplet::Game
         assert(Items::Bronze);
 		assert(Items::BrokenEnginePart);
 		assert(Items::RepairedEnginePart);
+
+		assert(Items::FreezeUpgrade);
+        assert(Items::HeatUpgrade);
     }
 }

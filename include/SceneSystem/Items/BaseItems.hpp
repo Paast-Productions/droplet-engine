@@ -19,6 +19,9 @@ namespace Droplet::Game
         static inline ItemId Lead = InvalidItemId;
         static inline ItemId BrokenEnginePart = InvalidItemId;
 		static inline ItemId RepairedEnginePart = InvalidItemId;
+
+		static inline ItemId FreezeUpgrade = InvalidItemId;
+        static inline ItemId HeatUpgrade = InvalidItemId;
     };
 
     /// Registers the built-in items and fills the Items:: cache. Call once at startup.

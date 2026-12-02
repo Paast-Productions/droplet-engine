@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 103,
+            "id": 690,
             "name": "ToolBox",
             "transform": {
                 "position": [
@@ -82,7 +82,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 110,
+            "id": 691,
             "name": "InteractableNode",
             "transform": {
                 "position": [
@@ -100,6 +100,50 @@
                     1.5850000381469727,
                     1.5849992036819458,
                     1.5849992036819458
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "displayText": "Upgrade Here!",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "textColor": [
+                            0.47058820724487305,
+                            0.47058820724487305,
+                            0.47058820724487305,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 692,
+            "name": "UpgradeText",
+            "transform": {
+                "position": [
+                    -0.5688480734825134,
+                    0.7854950428009033,
+                    0.5890759825706482
+                ],
+                "rotation": [
+                    0.7071067094802856,
+                    -0.7071068286895752,
+                    -3.0908619663705394e-08,
+                    -3.0908619663705394e-08
+                ],
+                "scale": [
+                    0.3020244240760803,
+                    0.3019729554653168,
+                    0.30197301506996155
                 ]
             }
         }
@@ -153,7 +197,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 102,
+    "id": 689,
     "name": "UpgradeTable",
     "transform": {
         "position": [

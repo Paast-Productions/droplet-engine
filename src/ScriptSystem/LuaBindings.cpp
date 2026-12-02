@@ -2185,7 +2185,8 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 		"GetCursorX", &GameInput::GetCursorX,
 		"GetCursorY", &GameInput::GetCursorY,
 		"GetDeltaMouseX", &GameInput::GetDeltaMouseX,
-		"GetDeltaMouseY", &GameInput::GetDeltaMouseY
+		"GetDeltaMouseY", &GameInput::GetDeltaMouseY,
+		"HideCursor", &GameInput::HideCursor
 	);
 
 	LuaClassDefinition keyDef;

@@ -27,7 +27,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 106,
+                    "id": 1076,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -76,7 +76,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 105,
+            "id": 1075,
             "name": "Metal",
             "transform": {
                 "position": [
@@ -123,7 +123,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 108,
+                    "id": 1078,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -172,7 +172,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 107,
+            "id": 1077,
             "name": "Wood",
             "transform": {
                 "position": [
@@ -192,6 +192,166 @@
                     0.21299999952316284
                 ]
             }
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "displayText": "Upgrade\nRecepies",
+                                "emSize": 0.5,
+                                "fontGUID": 4747963063066069149,
+                                "textColor": [
+                                    0.16176468133926392,
+                                    0.13349784910678864,
+                                    0.0015859330305829644,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1080,
+                    "name": "UpgradeText",
+                    "transform": {
+                        "position": [
+                            0.2872886657714844,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "displayText": "Heat",
+                                "emSize": 0.5,
+                                "fontGUID": 4747963063066069149,
+                                "textColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1081,
+                    "name": "HeatUpgrade",
+                    "transform": {
+                        "position": [
+                            0.3493366241455078,
+                            -1.961874008178711,
+                            0.0
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "displayText": "Freeze\n",
+                                "emSize": 0.5,
+                                "fontGUID": 4747963063066069149,
+                                "textColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1082,
+                    "name": "FreezeUpgrade",
+                    "transform": {
+                        "position": [
+                            0.3682670593261719,
+                            -3.1772027015686035,
+                            0.0
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 1079,
+            "name": "Recipes",
+            "transform": {
+                "position": [
+                    0.9172325134277344,
+                    0.8487642407417297,
+                    -2.803140640258789
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.1111111119389534,
+                    0.20000000298023224,
+                    1.0
+                ]
+            }
         }
     ],
     "collisionLayerMask": 1,
@@ -209,8 +369,8 @@
                 "tcsName": "",
                 "tes": 0,
                 "tesName": "",
-                "textureDisplayName": "White",
-                "textureGUID": 13855953862202670664,
+                "textureDisplayName": "UpgradeTable",
+                "textureGUID": 772515943135333057,
                 "textureIsRenderTarget": false,
                 "transparent": false,
                 "vs": 7809030845991192100,
@@ -238,13 +398,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 104,
+    "id": 1074,
     "name": "Plane",
     "transform": {
         "position": [
-            -2.7254066467285156,
-            1.3760902881622314,
-            -1.7432773113250732
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,
