@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 602,
+            "id": 151,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -40,10 +40,10 @@
                     0.27718353271484375
                 ],
                 "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
+                    -0.9999998807907104,
+                    8.564130985178053e-05,
+                    0.0006355223013088107,
+                    5.121580315403662e-08
                 ],
                 "scale": [
                     1.0,
@@ -82,7 +82,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 603,
+            "id": 152,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -91,10 +91,10 @@
                     0.2763824462890625
                 ],
                 "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
+                    -0.9999998807907104,
+                    8.564130985178053e-05,
+                    0.0006355223013088107,
+                    5.121580315403662e-08
                 ],
                 "scale": [
                     1.0,
@@ -133,7 +133,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 604,
+            "id": 153,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -184,7 +184,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 605,
+            "id": 154,
             "name": "Body",
             "transform": {
                 "position": [
@@ -221,7 +221,7 @@
             "active": true,
             "data": {
                 "attenuationCurve": 2,
-                "busName": "Master",
+                "busName": "WaterSFX",
                 "doppler": false,
                 "looping": false,
                 "maxDistance": 100.0,
@@ -237,14 +237,14 @@
         {
             "active": true,
             "data": {
-                "attenuationCurve": 0,
-                "busName": "Master",
+                "attenuationCurve": 2,
+                "busName": "WaterSFX",
                 "doppler": false,
                 "looping": false,
                 "maxDistance": 100.0,
                 "minDistance": 1.0,
                 "pitch": 1.0,
-                "soundGuid": 0,
+                "soundGuid": 8362240538652570999,
                 "startTimeSeconds": 0.0,
                 "volumeDb": 0.0
             },
@@ -253,7 +253,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 601,
+    "id": 150,
     "name": "Triggerfish",
     "transform": {
         "position": [

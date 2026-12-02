@@ -404,8 +404,9 @@ local function Explode()
     turnSpeedX = 0.0
     turnSpeedY = 0.0
 
-    -- TODO: Trigger explosion VFX, explosion sound, and player area damage here
-    -- self:GetAudioEmitterExplosion():Play()
+    -- TODO: Trigger explosion VFX
+
+    self:GetAudioEmitter("Triggerfish_Explosion"):Play()
 
     -- Swap mesh component to goo form here
     bodyNode:SetActiveSelf(false)
