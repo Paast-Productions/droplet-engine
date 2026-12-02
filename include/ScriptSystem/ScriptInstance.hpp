@@ -66,7 +66,7 @@ namespace Droplet::Script
 		/// nodes inside its bounds.
 		/// @param deltatime Time elapsed since previous update, in seconds.
 		/// @param p_otherNode Other node that the script will affect
-		void OnTriggerStay(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+		void OnTriggerStay(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
 
 		void OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
 
