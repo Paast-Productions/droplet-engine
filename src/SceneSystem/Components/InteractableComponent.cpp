@@ -39,7 +39,7 @@ void InteractableComponent::Interact(const std::shared_ptr<Node> &p_interactingN
             continue;
         }
 
-        Script::ScriptSystem::Get().TriggerComponentScript(
+        Script::ScriptSystem::Get().TriggerStayComponentScript(
             script.get(),
             Droplet::Time::Get().GetDeltaTime(),
             p_interactingNode

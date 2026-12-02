@@ -21,7 +21,6 @@ void TriggerComponent::FixedUpdateImpl()
     m_updatedThisFrame = true;
 
     m_isColliding = false;
-    m_collidingNodes.clear();
     
     std::shared_ptr<Node> node = GetOwner();
     std::shared_ptr<Scene> scene = node->GetScene();
@@ -29,18 +28,23 @@ void TriggerComponent::FixedUpdateImpl()
 
     for (const TriggerAABB &aabb : m_AABBs)
     {
-        scene->GetNodesInShape(aabb.aabb, insideNodes, m_collisionLayerMask);
+        std::vector<std::weak_ptr<Node>> nodesInShape;
+        scene->GetNodesInShape(aabb.aabb, nodesInShape, m_collisionLayerMask);
+        insideNodes.insert(insideNodes.end(), nodesInShape.begin(), nodesInShape.end());
     }
     
     for (const TriggerOBB &obb : m_OBBs)
     {
-        scene->GetNodesInShape(obb.obb, insideNodes, m_collisionLayerMask);
+        std::vector<std::weak_ptr<Node>> nodesInShape;
+        scene->GetNodesInShape(obb.obb, nodesInShape, m_collisionLayerMask);
+        insideNodes.insert(insideNodes.end(), nodesInShape.begin(), nodesInShape.end());
     }
-    //1.460
-    //0.848
+    
     for (const TriggerSphere &sphere : m_spheres)
     {
-        scene->GetNodesInShape(sphere.sphere, insideNodes, m_collisionLayerMask);
+        std::vector<std::weak_ptr<Node>> nodesInShape;
+        scene->GetNodesInShape(sphere.sphere, nodesInShape, m_collisionLayerMask);
+        insideNodes.insert(insideNodes.end(), nodesInShape.begin(), nodesInShape.end());
     }
     
     // Remove duplicated nodes
@@ -64,8 +68,34 @@ void TriggerComponent::FixedUpdateImpl()
             uniqueNodes.push_back(node);
         }
     }
+
     
-    // Run scripts attached to nodes triggering TriggerComponent
+	// Run OnTriggerExit for nodes that were colliding in the previous frame but are no longer colliding
+	for (int i = m_collidingNodes.size() - 1; i >= 0; i--)
+	{
+		auto &weakNode = m_collidingNodes[i];
+
+		auto otherNode = weakNode.lock();
+		if (!otherNode)
+		{
+			m_collidingNodes.erase(m_collidingNodes.begin() + i);
+			continue;
+		}
+
+		bool isStillColliding = std::ranges::any_of(uniqueNodes,
+			[&otherNode](const std::weak_ptr<Node> &current)
+			{
+				return current.lock() == otherNode;
+			});
+
+        if (!isStillColliding)
+        {
+			m_collidingNodes.erase(m_collidingNodes.begin() + i);
+			OnTriggerExit(otherNode);
+        }
+	}
+
+	// Run OnTriggerEnter and OnTriggerStay for nodes that are currently colliding with the trigger
     for (const auto &weakNode : uniqueNodes)
     {
         auto otherNode = weakNode.lock();
@@ -76,14 +106,22 @@ void TriggerComponent::FixedUpdateImpl()
         }
         
         m_isColliding = true;
-        m_collidingNodes.push_back(otherNode);
         
-        std::vector<std::shared_ptr<ScriptComponent>> scripts = node->GetComponents<ScriptComponent>(); 
-        
-        for (const auto &script : scripts)
-        {
-            Script::ScriptSystem::Get().TriggerComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), otherNode);
-        }
+		bool isNewCollision = std::ranges::none_of(m_collidingNodes,
+			[&otherNode](const std::weak_ptr<Node> &existing)
+			{
+				return existing.lock() == otherNode;
+			});
+
+		if (isNewCollision)
+		{
+			m_collidingNodes.push_back(otherNode);
+			OnTriggerEnter(otherNode);
+		}
+		else
+		{
+            OnTriggerStay(otherNode);
+		}
     }
 }
 
@@ -319,6 +357,36 @@ void TriggerComponent::DeserializeImpl(const nlohmann::json p_compJson)
         m_spheres[i].sphere.radius = p_compJson[std::string("sphereRadZ" + idx)];
         
         m_spheres[i].sphere.center = pos + m_spheres[i].offset;
+    }
+}
+
+void TriggerComponent::OnTriggerEnter(std::shared_ptr<Node> p_otherNode)
+{
+    std::vector<std::shared_ptr<ScriptComponent>> scripts = GetOwner()->GetComponents<ScriptComponent>();
+
+    for (const auto &script : scripts)
+    {
+        Script::ScriptSystem::Get().TriggerEnterComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), p_otherNode);
+    }
+}
+
+void TriggerComponent::OnTriggerStay(std::shared_ptr<Node> p_otherNode)
+{
+    std::vector<std::shared_ptr<ScriptComponent>> scripts = GetOwner()->GetComponents<ScriptComponent>();
+
+    for (const auto &script : scripts)
+    {
+        Script::ScriptSystem::Get().TriggerStayComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), p_otherNode);
+    }
+}
+
+void TriggerComponent::OnTriggerExit(std::shared_ptr<Node> p_otherNode)
+{
+    std::vector<std::shared_ptr<ScriptComponent>> scripts = GetOwner()->GetComponents<ScriptComponent>();
+
+    for (const auto &script : scripts)
+    {
+        Script::ScriptSystem::Get().TriggerExitComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), p_otherNode);
     }
 }
 
