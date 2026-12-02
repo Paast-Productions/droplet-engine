@@ -1,0 +1,567 @@
+{
+    "name": "Poster",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
+    "roots": [
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Seafloor_internlevel",
+                        "meshGUID": 4598941969821183147,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "White",
+                        "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1,
+            "name": "Seafloor_internlevel",
+            "transform": {
+                "position": [
+                    0.0,
+                    -113.17393493652344,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 8998436382233213136,
+                        "fsName": "Ground.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Divesite2",
+                        "meshGUID": 3907574364783263975,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "BaseGround1",
+                        "textureGUID": 8349562346066881245,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 2,
+            "name": "Divesite2",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 8998436382233213136,
+                        "fsName": "Ground.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Divesite2",
+                        "meshGUID": 14885139381323770206,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "BaseGround1",
+                        "textureGUID": 8349562346066881245,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 3,
+            "name": "Divesite2",
+            "transform": {
+                "position": [
+                    0.0,
+                    -605.9951782226563,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 8998436382233213136,
+                        "fsName": "Ground.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "SeafloorCave",
+                        "meshGUID": 17257712500903422606,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "BaseGround1",
+                        "textureGUID": 8349562346066881245,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 4,
+            "name": "SeafloorCave",
+            "transform": {
+                "position": [
+                    0.0,
+                    -265.4949035644531,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.7450979948043823,
+                            0.7525951862335205,
+                            1.0
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 0.30000001192092896,
+                        "outerAngle": 30.0,
+                        "range": 166.8000030517578,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 5,
+            "name": "Light",
+            "transform": {
+                "position": [
+                    7.377555847167969,
+                    76.60870361328125,
+                    26.663602828979492
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "acceleration": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "angularVelocityRange": [
+                            0.0,
+                            0.0
+                        ],
+                        "billboardOffset": [
+                            0.0,
+                            0.0
+                        ],
+                        "bursts": [],
+                        "colorOverLifetime": [
+                            {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "time": 0.0
+                            },
+                            {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "time": 1.0
+                            }
+                        ],
+                        "coneAngle": 25.0,
+                        "debugDraw": false,
+                        "direction": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "directionMode": 0,
+                        "directionSpread": 0.0,
+                        "duration": 5.0,
+                        "emissionRate": 10.0,
+                        "emissionRateOverDistance": 0.0,
+                        "emissionRateRange": [
+                            5.0,
+                            15.0
+                        ],
+                        "emissionShape": 0,
+                        "fsDisplayName": "ParticleLit.FS",
+                        "fsGUID": 6408395271657508191,
+                        "gravityModifier": 0.0,
+                        "gsDisplayName": "ParticleLit.GS",
+                        "gsGUID": 834325056240172494,
+                        "heightRange": [
+                            0.5,
+                            0.5
+                        ],
+                        "inheritVelocity": 0.0,
+                        "lifetimeRange": [
+                            1.0,
+                            2.0
+                        ],
+                        "looping": true,
+                        "maxParticles": 1000,
+                        "orbitPoints": [],
+                        "particleSheet": false,
+                        "playOnAwake": true,
+                        "randomSeed": 220246503,
+                        "randomSeedEachPlay": false,
+                        "randomizeEmissionRate": false,
+                        "rotationOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        0.0
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        0.0
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "rotationRange": [
+                            0.0,
+                            360.0
+                        ],
+                        "shapeBoxSize": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "shapeRadius": 1.0,
+                        "sheetColumns": 1,
+                        "sheetRows": 1,
+                        "simulationSpace": 1,
+                        "sizeOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        1.0
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        1.0
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "speedRange": [
+                            5.0,
+                            5.0
+                        ],
+                        "startColorMode": 1,
+                        "startColorRange": [
+                            [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ],
+                            [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        ],
+                        "startDelay": 0.0,
+                        "targetPoint": [
+                            0.0,
+                            5.0,
+                            0.0
+                        ],
+                        "textureDisplayName": "White",
+                        "textureGUID": 13855953862202670664,
+                        "tileIndex": 0,
+                        "tileRange": [
+                            0,
+                            0
+                        ],
+                        "tileSelection": 0,
+                        "timeScale": 0.0,
+                        "transparent": true,
+                        "turbulenceFrequency": 1.0,
+                        "turbulenceStrength": 0.0,
+                        "updateRate": 0.0,
+                        "velocityOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        1.0
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        1.0
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "vsDisplayName": "Particle.VS",
+                        "vsGUID": 697027261207849031,
+                        "widthRange": [
+                            0.5,
+                            0.5
+                        ]
+                    },
+                    "id": 1,
+                    "type": "ParticleEmitterComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 6,
+            "name": "Particle Emitter Node",
+            "transform": {
+                "position": [
+                    4.7390031814575195,
+                    56.177513122558594,
+                    25.95659828186035
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.7450979948043823,
+                            0.7525951862335205,
+                            1.0
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 9.199999809265137,
+                        "outerAngle": 30.0,
+                        "range": 12.699999809265137,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 7,
+            "name": "Light",
+            "transform": {
+                "position": [
+                    -0.7743290662765503,
+                    56.76911163330078,
+                    25.539936065673828
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        }
+    ],
+    "version": 1
+}
