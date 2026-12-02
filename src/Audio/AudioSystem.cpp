@@ -10,7 +10,7 @@
 #include "SceneSystem/Components/AudioEmitterComponent.hpp"
 #include "SceneSystem/Components/AudioListenerComponent.hpp"
 
-#include <dalia/dalia.hpp>
+#include <dalia/dalia.h>
 
 #include "Node.hpp"
 
@@ -581,44 +581,36 @@ void AudioSystem::UpdateEditorListener3DAttributes(const glm::vec3 &p_pos, const
     });
 }
 
-bool Droplet::Audio::AudioSystem::CreateEffect(dalia::EffectHandle &p_handle, const dalia::BiquadParams& p_params)
+bool Droplet::Audio::AudioSystem::CreateEffect(dalia::EffectHandle &p_handle, dalia::BiquadParams& p_params)
 {
     dalia::Result res;
     res = m_daliaEngine->CreateEffect(p_handle, p_params);
-
-
     if (res != dalia::Result::Ok)
     {
-        std::string messageStr = std::string(dalia::GetResultString(res));
-        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
-       
+        std::cout << "failed to creaate handle" << std::endl;
         return false;
     }
 
     return true;
 }
 
-bool AudioSystem::CreateEffect(dalia::EffectHandle &p_handle, const dalia::FdnReverbParams &p_params)
-{
-	dalia::Result res = m_daliaEngine->CreateEffect(p_handle, p_params);
-	if (res != dalia::Result::Ok)
-	{
-		Debug::Log(Debug::LogType::Error, "AudioSystem: Failed to create reverb effect (" +
-			std::string(dalia::GetResultString(res)) + ").");
-		return false;
-	}
-	
-	return true;
-}
-
 bool Droplet::Audio::AudioSystem::AttachEffect(dalia::EffectHandle &p_effect, const std::string& p_busname, uint32_t p_slot)
 {
     dalia::Result res;
     res = m_daliaEngine->AttachEffect(p_effect, p_busname.c_str(), p_slot);
+
+    if (res == dalia::Result::ExpiredHandle)
+    {
+        std::cout << "Expired" << std::endl;
+    }
+
+    if (res == dalia::Result::InvalidHandle)
+    {
+        std::cout << "Invalid" << std::endl;
+    }
+
     if (res != dalia::Result::Ok)
     {
-        std::string messageStr = std::string(dalia::GetResultString(res));
-        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
         return false;
     }
 
@@ -657,12 +649,8 @@ bool Droplet::Audio::AudioSystem::DetachEffect(dalia::EffectHandle &p_effect)
 {
     dalia::Result res;
     res = m_daliaEngine->DetachEffect(p_effect);
-
-   
     if (res != dalia::Result::Ok)
     {
-        std::string messageStr = std::string(dalia::GetResultString(res));
-        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
         return false;
     }
     return true;
@@ -672,11 +660,8 @@ bool Droplet::Audio::AudioSystem::DestroyEffect(dalia::EffectHandle &p_effect)
 {
     dalia::Result res;
     res = m_daliaEngine->DestroyEffect(p_effect);
-
     if (res != dalia::Result::Ok)
     {
-        std::string messageStr = std::string(dalia::GetResultString(res));
-        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
         std::cout << "Could not destroy effect" << std::endl;
         return false;
     }
@@ -689,30 +674,16 @@ bool Droplet::Audio::AudioSystem::ChangeEffectSetting(dalia::EffectHandle &p_eff
     res = m_daliaEngine->SetEffectParams(p_effect, p_params);
     if (res != dalia::Result::Ok)
     {
-        std::string messageStr = std::string(dalia::GetResultString(res));
-        Droplet::Debug::Log(Droplet::Debug::LogType::Error, messageStr);
         return false;
     }
     return true;
 }
 
-bool AudioSystem::ChangeEffectSetting(dalia::EffectHandle &p_effect, dalia::FdnReverbParams &p_params)
-{
-	dalia::Result res = m_daliaEngine->SetEffectParams(p_effect, p_params);
-	if (res != dalia::Result::Ok)
-	{
-		Debug::Log(Debug::LogType::Error, "AudioSystem: Failed to modify reverb effect parameters (" +
-			std::string(dalia::GetResultString(res)) + ").");
-		return false;
-	}
-	return true;
-}
-
 void Droplet::Audio::AudioSystem::RegisterEffects()
 {
-    // (Every effect type that we create in droplet must be registered here to be used later
+    //TODO: (AUDIO) Every effect type that we create in droplet gets registered here to be used later
+    //EffectRegistry::RegisterEffect("ReverbEffect", []() {return std::make_unique<ReverbEffect>();});
     EffectRegistry::RegisterEffect("LowPassEffect", []() {return std::make_unique<LowPassEffect>();});
     EffectRegistry::RegisterEffect("HighPassEffect", []() {return std::make_unique<HighPassEffect>();});
     EffectRegistry::RegisterEffect("BandPassEffect", []() {return std::make_unique<BandPassEffect>();});
-    EffectRegistry::RegisterEffect("ReverbEffect", []() {return std::make_unique<ReverbEffect>();});
 }

@@ -437,7 +437,6 @@ namespace Droplet::Graphics::Vulkan
 		Common::PushConstantData pushConstants{
 			.cameraDir = { list.cameraForward.x, list.cameraForward.y, list.cameraForward.z, 0.0f },
 			.cameraPos = { list.cameraPosition.x, list.cameraPosition.y, list.cameraPosition.z, 1.0f },
-			.clearCol = { list.clearColor.x, list.clearColor.y, list.clearColor.y, 1.0 },
 			.time = m_time,
 			.lightCount = m_lightCount
 		};

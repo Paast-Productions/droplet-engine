@@ -2,7 +2,6 @@
 
 #include <SceneSystem/Behaviour.hpp>
 #include "PlayerData.hpp"
-#include <SceneSystem/Node.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <cstdint>
 #include <memory>

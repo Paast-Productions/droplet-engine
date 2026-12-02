@@ -1,7 +1,7 @@
 #pragma once
 #include "resource/IStaticResource.hpp"
 
-#include <dalia/Sound.hpp>
+#include <dalia/Sound.h>
 
 namespace Droplet
 {

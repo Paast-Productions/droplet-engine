@@ -19,6 +19,14 @@
 #include <Common/DrawLayer.hpp>
 #include <SceneSystem/Physics/CollisionLayer.hpp>
 
+#include <SceneSystem/Components/HealthComponent.hpp>
+#include <SceneSystem/Components/PlayerComponent.hpp>
+#include <SceneSystem/Components/DamageComponent.hpp>
+#include <SceneSystem/Components/AudioEmitterComponent.hpp>
+#include <SceneSystem/Components/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/UIComponent.hpp>
+
+
 namespace Droplet
 {
 	struct MetaEntry;
@@ -38,11 +46,6 @@ namespace Droplet::Scene
 	/// Forward declarations to avoid circular dependencies
 	class Component;
 	class Scene;
-	class HealthComponent;
-	class PlayerComponent;
-	class DamageComponent;
-	class AudioEmitterComponent;
-	class AudioPlayerComponent;
 
 	/// @brief Represents a game object in a scene hierarchy.
 	///
@@ -430,16 +433,27 @@ namespace Droplet::Scene
 
 		/// @brief Gets the HealthComponent attached to this Node.
 		/// @return The HealthComponent, or nullptr if none is attached.
-		[[nodiscard]] std::shared_ptr<HealthComponent> GetHealthComponent();
-
+		[[nodiscard]] std::shared_ptr<HealthComponent> GetHealthComponent()
+		{
+			const auto components = GetComponents<HealthComponent>();
+			return components.empty() ? nullptr : components.front();
+		}
 
 		/// @brief Gets the PlayerComponent attached to this Node.
 		/// @return The PlayerComponent, or nullptr if none is attached.
-		[[nodiscard]] std::shared_ptr<PlayerComponent> GetPlayerComponent();
+		[[nodiscard]] std::shared_ptr<PlayerComponent> GetPlayerComponent()
+		{
+			const auto components = GetComponents<PlayerComponent>();
+			return components.empty() ? nullptr : components.front();
+		}
 		
 		/// @brief Gets the DamageComponent attached to this Node.
 		/// @return The DamageComponent, or nullptr if none is attached.
-		[[nodiscard]] std::shared_ptr<DamageComponent> GetDamageComponent();
+		[[nodiscard]] std::shared_ptr<DamageComponent> GetDamageComponent()
+		{
+			const auto components = GetComponents<DamageComponent>();
+			return components.empty() ? nullptr : components.front();
+		}
 
 		/// @brief Gets the UIComponent attached to this Node.
 		/// @return The UIComponent, or nullptr if none is attached.
@@ -492,7 +506,11 @@ namespace Droplet::Scene
 		bool m_started = false;
 
 		// Transform
+
 		Transform m_transform;
+
+		//player data
+		PlayerBehaviour m_playerBehaviour;
 
 		// Hierarchy
 

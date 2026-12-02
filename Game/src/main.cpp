@@ -1,5 +1,4 @@
 #include <Engine/Engine.hpp>
-#include <SceneSystem/Scene.hpp>
 #include <cstdio>
 #include <ScriptSystem/ScriptSystem.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
@@ -36,20 +35,14 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
     // Set the script path for where the engine will look for scripts.
     Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/src/Scripts");
 
-    auto boatScene = engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/BoatScene.json");
-    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/InsideBoatScene.json");
-    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/PodScene.json");
+    engine.GetSceneManager().LoadFromFileAsync(ROOT_PATH "/GameData/Scenes/BoatScene.json");
+    engine.GetSceneManager().LoadFromFileAsync(ROOT_PATH "/GameData/Scenes/InsideBoatScene.json");
+    engine.GetSceneManager().LoadFromFileAsync(ROOT_PATH "/GameData/Scenes/PodScene.json");
 
-	int timeAccumulator = 0;
-    while (!boatScene.lock()->AreResourcesLoaded())
+    while (!engine.GetSceneManager().IsLoadingComplete())
     {
-        timeAccumulator++;
+        engine.Update();
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
-
-        if (timeAccumulator > 1000)
-        {
-			break; // Timeout after 1 second to prevent infinite loop if resources fail to load
-        }
     }
 
     engine.GetSceneManager().ActivateScene("BoatScene");

@@ -1,7 +1,7 @@
 #pragma once
 #include "Audio/AudioBus.hpp"
 #include <json/json.hpp>
-#include <dalia/dalia.hpp>
+#include <dalia/dalia.h>
 
 #include <cstdint>
 #include <memory>

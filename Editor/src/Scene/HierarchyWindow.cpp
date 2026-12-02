@@ -512,9 +512,8 @@ void HierarchyWindow::RenderImpl()
 
     if (m_pasteRequested)
     {
-        EditorShortcuts::GetInstance().PasteNodes(*m_editorContext, m_pasteParent);
         m_pasteRequested = false;
-		m_pasteParent.reset();
+        EditorShortcuts::GetInstance().PasteNodes(*m_editorContext);
     }
 
     DrawRenamePopup();
@@ -625,51 +624,22 @@ void HierarchyWindow::DrawSceneWindow()
 
     if (ImGui::BeginMenu("Loaded Scenes"))
     {
-        auto &loadedScenes = m_editorContext->GetEngine().GetSceneManager().GetScenes();
+		auto &loadedScenes = m_editorContext->GetEngine().GetSceneManager().GetScenes();
 
-        for (const auto &[sceneName, scene] : loadedScenes)
-        {
-            if (ImGui::BeginMenu(sceneName.c_str()))
-            {
-                bool isActiveScene = (m_editorContext->GetActiveScene().lock() == scene);
-                bool isSceneActive = scene->IsActive();
+		for (const auto &[sceneName, scene] : loadedScenes)
+		{
+			if (ImGui::MenuItem(sceneName.c_str()))
+			{
+                auto &sceneManager = m_editorContext->GetEngine().GetSceneManager();
+                sceneManager.DeactivateScene(m_editorContext->GetActiveScene().lock()->GetName());
 
-                if (isActiveScene)
-                {
-                    ImGui::Text("Focused Scene");
-				}
-                else
-                {
-                    ImGui::BeginDisabled(!isSceneActive);
-                    if (ImGui::Button("Focus Scene"))
-                    {
-                        m_editorContext->SetActiveScene(sceneName);
+				m_editorContext->SetActiveScene(sceneName);
 
-                        std::strncpy(fileName, sceneName.c_str(), sceneName.size() - 1);
-                        fileName[sceneName.size() - 1] = '\0';
-                    }
-                    ImGui::EndDisabled();
-                }
-
-				ImGui::BeginDisabled(isActiveScene);
-                if (ImGui::Checkbox("Active", &isSceneActive))
-                {
-                    if (isSceneActive)
-                    {
-                        m_editorContext->GetEngine().GetSceneManager().ActivateScene(sceneName);
-                    }
-                    else
-                    {
-                        m_editorContext->GetEngine().GetSceneManager().DeactivateScene(sceneName);
-					}
-                }
-				ImGui::EndDisabled();
-
-                ImGui::EndMenu();
-            }
-        }
-
-        ImGui::EndMenu();
+                std::strncpy(fileName, sceneName.c_str(), sceneName.size() - 1);
+                fileName[sceneName.size() - 1] = '\0';
+			}
+		}
+		ImGui::EndMenu();
     }
 }
 
@@ -862,7 +832,6 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
             if (ImGui::MenuItem("Paste", "Ctrl+V"))
             {
                 m_pasteRequested = true;
-				m_pasteParent = p_node;
             }
 
             ImGui::Separator();

@@ -1,10 +1,6 @@
 #pragma once
 #include <SceneSystem/Component.hpp>
 #include <Resource/ResourceManager.hpp>
-#include "Transform.hpp"
-
-#include "GameInput.hpp"
-#include "Camera.hpp"
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
 
 
@@ -20,26 +16,17 @@ namespace Droplet::Scene
 		const std::string GetName() { return m_soundName; }
 
 		bool IsPointInsideTriangle(glm::vec2 p_corner_a, glm::vec2 p_corner_b, glm::vec2 p_corner_c);
-		bool IsPointInsideRectangle(/*glm::vec2 p_curser,*/ glm::vec2 p_position, glm::vec2 p_size);
+		bool IsPointInsideRectangle(glm::vec2 p_position, glm::vec2 p_size);
 		bool IsPointInsideCircle(glm::vec2 p_position, float p_radius);
 		
 		//Get
 		glm::vec2 GetCursorNormalize();
 
-		glm::vec2 WorldToScreen01(const glm::vec3& p_worldPos, const glm::mat4& p_view, const glm::mat4& p_projection);
-		glm::vec2 WorldScreenForUI();
-
-		void DynamicWorldToScreen(glm::vec2 &outMin, glm::vec2 &outMax);
-		glm::vec2 DynamicWorldScreenForUI();
-
-		glm::vec4 GetGameViewRect() { return GameInput::Get().GetGameViewRect(); };
-
+		//glm::vec2 GetOrthoCursorPos();
+		void SetTextureGUID(GUID p_guid);
 
 		//set
-		void UIComponent::SetCurser(glm::vec2 p_curser) { m_cursor = p_curser; };
-
-		//TODO more relevent functions 
-
+		//void UIComponent::SetCurser(glm::vec2 p_curser) { curser = p_curser; }; 
 
 		glm::vec2 GetSize() { return m_size; }
 		void SetSize(float p_width, float p_height);
@@ -81,9 +68,5 @@ namespace Droplet::Scene
 
 		StaticResourceHandle<Texture2DResource> m_texture{};
 		std::string m_textureDisplayName;
-		Common::Camera m_camera;
 	};
 }
-
-
-

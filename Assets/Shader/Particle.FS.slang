@@ -1,5 +1,14 @@
 // Particle emitter fragment stage: the emitter's texture tinted by the particle colour
-import "Modules/PushConstants.md.slang"; // Push Constants
+
+struct PushConstants
+{
+    float4x4 world;
+    float4 cameraDir;
+    float4 cameraPos;
+    float time;
+    uint textureID;
+};
+[[vk::push_constant]] PushConstants pc;
 
 layout(set = 2, binding = 0) Sampler2D textureArr[];
 
@@ -12,5 +21,5 @@ struct FSInput
 [shader("fragment")]
 float4 main(FSInput input) : SV_TARGET
 {
-    return textureArr[pc.sampler].Sample(input.uv) * input.color;
+    return textureArr[pc.textureID].Sample(input.uv) * input.color;
 }

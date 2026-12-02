@@ -6,10 +6,8 @@
 #include <GameInput.hpp>
 #include <SDL3/SDL_scancode.h>
 #include <SDL3/SDL_video.h>
-#ifdef _EDITOR
 #include <ImGui/imgui.h>
 #include <ImGui/imgui_stdlib.h>
-#endif
 #include <DebugDrawBindings.hpp>
 #include <BoundsBindings.hpp>
 #include <SceneBindings.hpp>
@@ -17,19 +15,18 @@
 #include <OctreeBindings.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <tracy/public/tracy/TracyLua.hpp>
+#include <Scene.hpp>
 #include <Component.hpp>
-#include <SceneSystem/Components/HealthComponent.hpp>
-#include <SceneSystem/Components/DamageComponent.hpp>
-#include <SceneSystem/Components/PlayerComponent.hpp>
-#include <SceneSystem/Components/CameraComponent.hpp>
-#include <SceneSystem/Components/MeshComponent.hpp>
-#include <SceneSystem/Components/PhysicsComponent.hpp>
-#include <SceneSystem/Behaviour.hpp>
+#include <HealthComponent.hpp>
+#include <DamageComponent.hpp>
+#include <PlayerComponent.hpp>
+#include <CameraComponent.hpp>
+#include <MeshComponent.hpp>
+#include <PhysicsComponent.hpp>
+#include <Behaviour.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
-#include <SceneSystem/Components/AudioPlayerComponent.hpp>
-#include <SceneSystem/Components/AudioEmitterComponent.hpp>
-#include <SceneSystem/Components/TextComponent.hpp>
+#include <TextComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 
@@ -38,6 +35,8 @@
 #include <tuple>
 #include <algorithm>
 #include <vector>
+
+#include "AudioBehaviour.hpp"
 
 using namespace Droplet::Script;
 using namespace Droplet::Script::Bindings;
@@ -144,13 +143,14 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			return node.GetComponent<Scene::PlayerComponent>();
 		},
 		"GetPlayerBehaviour",
-		[](Scene::Node& node) -> std::shared_ptr<Scene::PlayerBehaviour>
+		[](Scene::Node &node) -> Scene::PlayerBehaviour*
 		{
-			auto scene = node.GetScene();
-			if (!scene)
-				return nullptr;
-
-			return scene->GetBehaviour<Scene::PlayerBehaviour>();
+			auto playerComponent = node.GetComponent<Scene::PlayerComponent>();
+			if (playerComponent)
+			{
+				return playerComponent->GetPlayerBehaviourLua().get();
+			}
+			return nullptr;
 		},
 		"GetAudioBehaviour",
 		[](Scene::Node &node, const std::string &p_name) -> Scene::AudioBehaviour*

@@ -1,6 +1,5 @@
 #pragma once
 #include <SceneSystem/Node.hpp>
-
 namespace Droplet::Editor
 {
 
@@ -26,8 +25,7 @@ namespace Droplet::Editor
 		void CopySelectedNodes(EditorContext &p_editorContext);
 		/// @brief Pastes all the nodes that is in the clipboard
 		/// @param p_editorContext 
-		void PasteNodes(EditorContext &p_editorContext, std::weak_ptr<Droplet::Scene::Node> p_parent = {});
-
+		void PasteNodes(EditorContext &p_editorContext);
 	private:
 		EditorShortcuts() = default;
 

@@ -122,9 +122,6 @@ void Scene::Update()
 
     if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
     {
-        if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipHotReloadScripts))
-            Script::ScriptSystem::Get().ReloadChangedScripts();
-        
         for (const auto &root : m_roots)
         {
             if (root == nullptr || !this->IsActive())
@@ -248,7 +245,7 @@ void Scene::PostRender()
     m_lights.clear();
 }
 
-std::shared_ptr<Node> Scene::AddNode(const std::string &p_name, bool p_skipActiveChange) // TODO: (SCENE) Make weak pointer
+std::shared_ptr<Node> Scene::AddNode(const std::string &p_name) // TODO: (SCENE) Make weak pointer
 {
     ZoneScoped;
     ZoneText(m_name.c_str(), m_name.size());
@@ -260,7 +257,7 @@ std::shared_ptr<Node> Scene::AddNode(const std::string &p_name, bool p_skipActiv
 
     node->Construct();
 
-    if (m_active && !p_skipActiveChange)
+    if (m_active)
     {
         node->Start();
     }
@@ -514,18 +511,15 @@ std::weak_ptr<Droplet::Physics> Scene::GetPhysics()
 
 std::shared_ptr<Node> Scene::LoadNodeFromFile(const std::string& p_filepath, std::optional<glm::vec3> p_overridePosition)
 {
-    nlohmann::json json = Droplet::Core::JsonIO::ReadRecursive(std::filesystem::path(ROOT_PATH "/GameData/Prefabs"), p_filepath);
-
     SceneSerializer serializer;
+    nlohmann::json json = Droplet::Core::JsonIO::ReadRecursive(std::filesystem::path(ROOT_PATH), p_filepath);
+
 	auto node = serializer.DeserializeLonsesomeNode(json, *this, p_overridePosition);
 
-	std::string relativePath = p_filepath;
-
-	// If path is not relative to the Prefabs directory, remove everything before the Prefabs directory
-	if (relativePath.find("Prefabs/") != std::string::npos || relativePath.find("Prefabs\\") != std::string::npos)
-	{
-		relativePath = relativePath.substr(relativePath.find("Prefabs") + 8);
-	}
+	std::string relativePath = std::filesystem::relative(
+        std::filesystem::absolute(p_filepath), 
+        std::filesystem::path(ROOT_PATH)
+    ).string();
 
 	node->SetPrefabPath(relativePath);
 

@@ -8,8 +8,6 @@
 #include <TransformSnapping.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
-#include <SceneSystem/Components/AudioPlayerComponent.hpp>
-#include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <Editor/DragDropFields.hpp>
 #include <cmath>
 

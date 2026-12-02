@@ -168,8 +168,6 @@ namespace Droplet::Script
 		template<typename... Args>
 		sol::protected_function_result Call(
 			Droplet::Scene::Behaviour *p_scriptBehavior, const std::string& p_functionName, Args&&... p_args);
-		
-		void ReloadChangedScripts();
 
 	private:
 		/// @brief Guards the Lua state and all script manager bookkeeping.

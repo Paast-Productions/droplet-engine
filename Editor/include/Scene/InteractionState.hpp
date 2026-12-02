@@ -33,10 +33,6 @@ namespace Droplet::Editor
         /// @return The currently selected nodes.
         [[nodiscard]] std::vector<std::weak_ptr<Droplet::Scene::Node>> GetSelectedNodes() const;
 
-		/// @brief Gets the main selected node (the first selected node).
-		/// @return The main selected node, or an empty weak_ptr if no nodes are selected.
-        [[nodiscard]] std::weak_ptr<Droplet::Scene::Node> GetMainSelectedNode() const;
-
 		/// @brief Gets the currently selected root nodes (nodes that do not have a selected ancestor).
 		/// @return The currently selected root nodes.
         [[nodiscard]] std::vector<std::weak_ptr<Droplet::Scene::Node>> GetSelectedRootNodes() const;

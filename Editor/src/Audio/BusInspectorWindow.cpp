@@ -110,7 +110,7 @@ void Droplet::Editor::BusInspectorWindow::RenderImpl()
 
 		std::string headerLabel = "";
 
-		headerLabel = effect->GetEffectTypeName();
+		headerLabel = effect->GetEffectTypeName().data();
 
 		// removes "Effect" suffix from name if it exists
 		if (headerLabel.size() >= 6 && headerLabel.compare(headerLabel.size() - 6, 6, "Effect") == 0)
@@ -151,9 +151,7 @@ void Droplet::Editor::BusInspectorWindow::RenderImpl()
 			if (ImGui::MenuItem("Remove Effect"))
 			{
 				m_currentBus->RemoveEffect(effect.get());
-				ImGui::EndPopup();
-				ImGui::PopID();
-				continue;
+				isOpen = false;
 			}
 			ImGui::EndPopup();
 		}

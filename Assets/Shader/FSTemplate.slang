@@ -1,6 +1,15 @@
-// Values that are quick to receive in the shader but have limited space, 128-256 bytes
-// pc.sampler is used for finding the texture in the Sampler2D array
-import "Modules/PushConstants.md.slang"; // Push Constants
+//Values that are quick to receive in the shader but have limited space, 128-256 bytes
+//pc.sampler is used for finding the texture in the Sampler2D array
+struct PushConstants
+{
+    float4x4 world;
+    float4 cameraDir;
+    float4 cameraPos;
+    float32_t time;
+    uint32_t sampler;
+};
+
+[[vk::push_constant]] PushConstants pc;
 
 //Definition of shader input values, must match vertex shader otherwise incorrect data will be read
 struct FSInput 

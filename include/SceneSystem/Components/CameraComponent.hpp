@@ -59,10 +59,6 @@ namespace Droplet::Scene
 		/// @brief The built-in post effects applied to the camera's image, in order
 		[[nodiscard]] const std::vector<Common::PostEffectDesc> &GetPostEffects() const { return m_postEffects; }
 		void SetPostEffects(const std::vector<Common::PostEffectDesc> &p_effects) { m_postEffects = p_effects; }
-		
-		void AddEffect(const std::string& p_effect);
-		void RemoveEffect(const std::string& p_effect);
-		void SetEffectAmount(const std::string &p_effect, float p_amount);
 
     protected:
         void StartImpl() override;

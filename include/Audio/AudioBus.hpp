@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-#include <dalia/dalia.hpp>
+#include <dalia/dalia.h>
 
 
 namespace Droplet::Audio

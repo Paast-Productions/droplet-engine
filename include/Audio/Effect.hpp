@@ -3,7 +3,7 @@
 #include <json/json.hpp>
 #include <memory>
 #include <string_view>
-#include <dalia/dalia.hpp>
+#include <dalia/dalia.h>
 
 namespace Droplet::Audio
 {
@@ -32,10 +32,11 @@ namespace Droplet::Audio
 
 		void RenderUI();
 
+		bool IsActive() { return m_active; }
+		void SetActive(bool p_active);
+
 		[[nodiscard]] uint32_t &GetSlot() { return m_effectSlot; }
 		void SetSlot(uint32_t p_slot);
-
-		[[nodiscard]] bool IsStarted() { return m_started; }
 
 		nlohmann::json Serialize();
 		void Deserialize(nlohmann::json p_json);
@@ -61,6 +62,7 @@ namespace Droplet::Audio
 
 		dalia::EffectHandle m_effectHandle;
 		uint32_t m_effectSlot = 4; 
+		bool m_active = false;
 		bool m_started = false;
 
 	};

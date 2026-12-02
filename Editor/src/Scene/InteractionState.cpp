@@ -79,15 +79,6 @@ std::vector<std::weak_ptr<Node>> InteractionState::GetSelectedNodes() const
     return selectedNodes;
 }
 
-std::weak_ptr<Droplet::Scene::Node> Droplet::Editor::InteractionState::GetMainSelectedNode() const
-{
-    if (m_selectedNodes.empty())
-    {
-        return {};
-    }
-	return m_selectedNodes.front();
-}
-
 std::vector<std::weak_ptr<Node>> InteractionState::GetSelectedRootNodes() const
 {
     std::vector<std::weak_ptr<Node>> result;
