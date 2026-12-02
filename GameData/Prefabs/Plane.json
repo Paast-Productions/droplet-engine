@@ -27,7 +27,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 684,
+                    "id": 106,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -76,7 +76,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 683,
+            "id": 105,
             "name": "Metal",
             "transform": {
                 "position": [
@@ -123,7 +123,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 686,
+                    "id": 108,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -172,7 +172,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 685,
+            "id": 107,
             "name": "Wood",
             "transform": {
                 "position": [
@@ -227,10 +227,18 @@
             },
             "id": 2,
             "type": "ScriptComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "targetSceneName": "InsideBoatScene"
+            },
+            "id": 3,
+            "type": "LadderComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 682,
+    "id": 104,
     "name": "Plane",
     "transform": {
         "position": [

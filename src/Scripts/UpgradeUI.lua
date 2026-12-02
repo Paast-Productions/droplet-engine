@@ -88,6 +88,18 @@ function OnUpdate(dt)
     if Input:KeyHeld(Key.E) then
         UpdateActiveFish("SuctionRange", 1)
     end
+
+    if Input:KeyHeld(Key.Escape) then
+        local ladder = self:GetLadderComponent()
+
+        if ladder == nil then
+            print("ajsing")
+            tracy.ZoneEnd()
+            return
+        end
+
+        ladder:BeginTransition()
+    end
 end
 
 function RenderUI()
