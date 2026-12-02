@@ -64,12 +64,12 @@ namespace Droplet::Script
 		/// @brief Calls the script's OnTrigger function
 		/// The OnTrigger fumction is intented to be called when a triggercomponent detects 
 		/// nodes inside its bounds.
-		/// @param deltatime Time elapsed since previous update, in seconds.
+		/// @param p_deltaTime Time elapsed since previous update, in seconds.
 		/// @param p_otherNode Other node that the script will affect
 		void OnTriggerStay(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
-
+		/// @copydoc OnTriggerStay()
 		void OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
-
+		/// @copydoc OnTriggerStay()
 		void OnTriggerExit(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
 
 		/// @brief Serializes the script instance's state to a string.
