@@ -342,6 +342,7 @@ namespace Droplet::Graphics::Vulkan
             if (const GpuRenderTarget* target = m_gpu->Find(*targetHandle))
                 return target->slot.Index();
         }
+        
         // stale handle (see Record): the placeholder texture, so the missing image is obvious
         return m_gpu->Find(m_gpu->PlaceholderTexture())->slot.Index();
     }
@@ -392,10 +393,10 @@ namespace Droplet::Graphics::Vulkan
             .lightCount = m_lightCount,
             .lightBuffer = m_lightBuffer
         };
-        const auto push = [&](const glm::mat4& world, const Render::ImageBinding& material)
+        const auto push = [&](const glm::mat4& world, const Render::ImageBinding& texture)
         {
             pushConstants.world = world;
-            pushConstants.textureID = TextureIndexOf(material);
+            pushConstants.textureID = TextureIndexOf(texture);
             cmd.pushConstants<Common::PushConstantData>(
                 *m_pipelineLayout, ALL_SHADER_STAGES, 0, pushConstants);
         };
@@ -419,7 +420,7 @@ namespace Droplet::Graphics::Vulkan
             for (const Render::DrawItem& item : items)
             {
                 if (filter == DrawFilter::SkipRenderTargetTextures
-                    && std::holds_alternative<Render::TargetHandle>(item.material))
+                    && std::holds_alternative<Render::TargetHandle>(item.texture))
                     continue;
 
                 // Prepare resolved every handle this frame, so these lookups only fail for a list kept past its frame
@@ -427,7 +428,7 @@ namespace Droplet::Graphics::Vulkan
                 const GpuMesh* mesh = m_gpu->Find(item.mesh);
                 if (!mesh || !bindPipeline(item.pipeline))
                     continue;
-                push(item.model, item.material);
+                push(item.model, item.texture);
 
                 cmd.bindVertexBuffers(0, mesh->vertexBuffer.Get(), vk::DeviceSize{0});
                 if (mesh->indexCount == 0)

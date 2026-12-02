@@ -175,18 +175,30 @@ namespace
         }
     }
 
-    /// @brief Orders `items` as Render::DrawList::items documents; equal items keep their order.
+    /// @brief Orders a list of items: texture > render targets > unresolved/invalid texture handle
+    /// @param items list of items to be sorted
+    /// @warning order of items gets changed
     void SortForBinding(std::vector<Render::DrawItem>& items)
     {
         const auto sortKey = [](const Render::DrawItem& item)
         {
-            // textures, then render targets, then unresolved (an invalid texture handle)
-            const Render::TextureHandle* texture = std::get_if<Render::TextureHandle>(&item.material);
-            const Render::TargetHandle* target = std::get_if<Render::TargetHandle>(&item.material);
-            const std::uint32_t rank = texture ? (texture->IsValid() ? 0u : 2u) : 1u;
-            const std::uint32_t material = rank == 0 ? texture->index : (rank == 1 ? target->index : 0u);
-            return std::tuple{item.pipeline.index, rank, material, item.mesh.index};
+            std::uint32_t rank = 2u;
+            std::uint32_t textureIndex = 0u;
+            // item.texture can be either a texture or a render target, never both
+            if (const Render::TextureHandle* texture = std::get_if<Render::TextureHandle>(&item.texture); 
+                texture && texture->IsValid())
+            {
+                rank = 0u;
+                textureIndex = texture->index;
+            }
+            else if (const Render::TargetHandle* target = std::get_if<Render::TargetHandle>(&item.texture))
+            {
+                rank = 1u;
+                textureIndex = target->index;
+            }
+            return std::tuple{item.pipeline.index, rank, textureIndex, item.mesh.index};
         };
+         
         std::ranges::stable_sort(items,
                                  [&](const Render::DrawItem& lhs, const Render::DrawItem& rhs)
                                  {
@@ -201,10 +213,10 @@ Render::PreparedFrame Vulkan::Prepare(
     const Vulkan::PrepareContext& context)
 {
     ZoneScoped
-
+    
     GpuResourceManager& gpu = context.gpu;
 
-    // the default shaders: the world's once they have arrived, else the built-in ones
+    // default shaders for the frame: use the world's once they are available in the rscman, fallback to built-in ones
     const ShaderGroup defaultShaders = context.shaders.ResolveDefault({
         .vertex = world.defaultVertexShader,
         .fragment = world.defaultFragmentShader
@@ -224,7 +236,7 @@ Render::PreparedFrame Vulkan::Prepare(
     Render::PreparedFrame frame;
     frame.time = world.time;
     frame.lights = world.lights;
-    
+
     // 2. streamed dynamic meshes, packed once
     const auto packedStreamed = PackStreamedMeshes(world, plans, frame);
     const bool usesVertexColor = std::ranges::any_of(world.cameras, [](const Common::CameraRenderData& camera)
@@ -425,7 +437,7 @@ Render::PreparedFrame Vulkan::Prepare(
                         .model = source.transform,
                         .pipeline = pipeline,
                         .mesh = handle,
-                        .material = material
+                        .texture = material
                     };
                     if (!mesh.depthTest)
                         list.lateItems.push_back(std::move(item));
@@ -478,7 +490,7 @@ Render::PreparedFrame Vulkan::Prepare(
                     object.shaders,
                     colorFormat, context.depthFormat, source.transparent)),
                 .mesh = object.mesh,
-                .material = material
+                .texture = material
             };
             if (source.transparent)
             {
