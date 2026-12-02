@@ -1,13 +1,13 @@
 {
     "resources": [
         {
-            "displayName": "Triggerfish_Charge",
-            "guid": 5871264833221545264,
+            "displayName": "Triggerfish_Windup",
+            "guid": 6940461806380101442,
             "loadFlags": 1,
             "loadSettings": {
                 "sound_type": 0
             },
-            "sourceName": "Triggerfish_Charge",
+            "sourceName": "Triggerfish_Windup",
             "type": 8
         }
     ]
