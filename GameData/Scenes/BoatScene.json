@@ -1,16 +1,259 @@
 {
     "name": "BoatScene",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
     "roots": [
         {
             "active": true,
-            "children": [],
+            "children": [
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "innerAngle": 30.0,
+                                        "intensity": 1.0,
+                                        "outerAngle": 45.0,
+                                        "range": 20.0,
+                                        "type": 1
+                                    },
+                                    "id": 1,
+                                    "type": "LightComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 206,
+                            "name": "Spotlight",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    0.9622179865837097,
+                                    0.2722802758216858,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "innerAngle": 20.0,
+                                        "intensity": 12.0,
+                                        "outerAngle": 30.0,
+                                        "range": 0.10000000149011612,
+                                        "type": 0
+                                    },
+                                    "id": 1,
+                                    "type": "LightComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 207,
+                            "name": "PointLight",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    -0.10032176971435547,
+                                    0.1793803870677948
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "BoatSpotlight",
+                                "meshGUID": 6104928602608542779,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BoatSpotlight",
+                                "textureGUID": 338232984364283369,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 205,
+                    "name": "BoatSpotlight",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            2.690004587173462,
+                            -0.4899205267429352
+                        ],
+                        "rotation": [
+                            0.9878134727478027,
+                            0.15564249455928802,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            0.8941176533699036,
+                                            0.6392157077789307
+                                        ],
+                                        "innerAngle": 60.0,
+                                        "intensity": 2.0,
+                                        "outerAngle": 89.0,
+                                        "range": 5.0,
+                                        "type": 1
+                                    },
+                                    "id": 1,
+                                    "type": "LightComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 209,
+                            "name": "Pointlight",
+                            "transform": {
+                                "position": [
+                                    4.106937012693379e-12,
+                                    0.0,
+                                    0.052816152572631836
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    2.9802322387695313e-08,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0000001192092896,
+                                    1.0000001192092896
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Wall_Lamp",
+                                "meshGUID": 16838197134552661534,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "WallLamp",
+                                "textureGUID": 5818360496612006174,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 208,
+                    "name": "BoatBridgeLight",
+                    "transform": {
+                        "position": [
+                            -1.300802243697774e-09,
+                            1.822829008102417,
+                            -1.2294425964355469
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            1.0,
+                            5.960464477539063e-08
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                }
+            ],
             "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
                     "data": {
-                        "fs": 10241900047444207644,
-                        "fsName": "PlayerView.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Boat",
@@ -21,6 +264,7 @@
                         "tesName": "",
                         "textureDisplayName": "Boat",
                         "textureGUID": 11383334654866500563,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -52,7 +296,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1703,
+            "id": 204,
             "name": "Boat",
             "transform": {
                 "position": [
@@ -87,6 +331,8 @@
                                 "autoRender": true,
                                 "camera": {
                                     "fov": 90.0,
+                                    "orthographic": false,
+                                    "orthographicHeight": 10.0,
                                     "planes": [
                                         0.10000000149011612,
                                         100.0
@@ -100,11 +346,13 @@
                                 ],
                                 "debugDraw": false,
                                 "drawLayerMask": 65535,
+                                "postEffects": [],
                                 "priority": 0,
                                 "resolution": [
                                     1280,
                                     720
-                                ]
+                                ],
+                                "targetId": 1178668579479283908
                             },
                             "id": 1,
                             "type": "CameraComponent"
@@ -120,7 +368,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1705,
+                    "id": 211,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -161,16 +409,34 @@
                                 "tesName": "",
                                 "textureDisplayName": "lantern",
                                 "textureGUID": 4394588527649625137,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
                             },
                             "id": 1,
                             "type": "MeshComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    0.8941176533699036,
+                                    0.6392157077789307
+                                ],
+                                "innerAngle": 20.0,
+                                "intensity": 1.0,
+                                "outerAngle": 30.0,
+                                "range": 5.0,
+                                "type": 0
+                            },
+                            "id": 2,
+                            "type": "LightComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1706,
+                    "id": 212,
                     "name": "Lantern",
                     "transform": {
                         "position": [
@@ -262,7 +528,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1704,
+            "id": 210,
             "name": "Player",
             "transform": {
                 "position": [
@@ -294,8 +560,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 10241900047444207644,
-                                "fsName": "PlayerView.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Pod_Exterior",
@@ -306,6 +572,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "PodExterior",
                                 "textureGUID": 7599848563937726273,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -337,7 +604,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1708,
+                    "id": 214,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -362,9 +629,9 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1709,
+                    "id": 215,
                     "name": "Pod Interior",
-                    "prefab": "GameData\\Prefabs\\Pod Interior.json",
+                    "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Pod Interior.json",
                     "transform": {
                         "position": [
                             0.0,
@@ -390,7 +657,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 8,
-                    "id": 1718,
+                    "id": 226,
                     "name": "Interaction Button",
                     "transform": {
                         "position": [
@@ -419,8 +686,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 10241900047444207644,
-                                "fsName": "PlayerView.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Pod_Door",
@@ -431,6 +698,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "PodDoor",
                                 "textureGUID": 4743341834037859640,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -463,7 +731,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"curvePower\":0.75,\"openAngle\":140.72099304199,\"state\":true,\"closedAngle\":0}",
+                                "data": "{\"curvePower\":0.75,\"state\":true,\"openAngle\":140.72099304199,\"closedAngle\":0}",
                                 "filepath": "PodDoor.lua"
                             },
                             "id": 3,
@@ -471,7 +739,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1719,
+                    "id": 227,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -480,9 +748,9 @@
                             -1.25
                         ],
                         "rotation": [
-                            0.3361010253429413,
+                            0.3361009955406189,
                             0.0,
-                            0.9418260455131531,
+                            0.9418259263038635,
                             0.0
                         ],
                         "scale": [
@@ -499,10 +767,10 @@
                     "active": true,
                     "data": {
                         "bufferTime": 0.5,
-                        "button": 1718,
-                        "door": 1719,
+                        "button": 226,
+                        "door": 227,
                         "hasTransitionPeriod": true,
-                        "player": 1704,
+                        "player": 210,
                         "reach": 1.0,
                         "targetSceneName": "Internlevel",
                         "timeToCloseDoor": 0.5,
@@ -513,7 +781,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1707,
+            "id": 213,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -557,6 +825,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -566,7 +835,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1721,
+                    "id": 229,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -607,6 +876,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -616,7 +886,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1722,
+                    "id": 230,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -657,6 +927,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -666,7 +937,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1723,
+                    "id": 231,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -707,6 +978,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -716,7 +988,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1724,
+                    "id": 232,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -757,6 +1029,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -766,7 +1039,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1725,
+                    "id": 233,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -807,6 +1080,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -816,7 +1090,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1726,
+                    "id": 234,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -857,6 +1131,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -866,7 +1141,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1727,
+                    "id": 235,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -907,6 +1182,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -916,7 +1192,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1728,
+                    "id": 236,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -957,6 +1233,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -966,7 +1243,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1729,
+                    "id": 237,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1007,6 +1284,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1016,7 +1294,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1730,
+                    "id": 238,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1057,6 +1335,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1066,7 +1345,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1731,
+                    "id": 239,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1107,6 +1386,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1116,7 +1396,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1732,
+                    "id": 240,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1157,6 +1437,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1166,7 +1447,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1733,
+                    "id": 241,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1207,6 +1488,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1216,7 +1498,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1734,
+                    "id": 242,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1257,6 +1539,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1266,7 +1549,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1735,
+                    "id": 243,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1307,6 +1590,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1316,7 +1600,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1736,
+                    "id": 244,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1357,6 +1641,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1366,7 +1651,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1737,
+                    "id": 245,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1407,6 +1692,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1416,7 +1702,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1738,
+                    "id": 246,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1457,6 +1743,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1466,7 +1753,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1739,
+                    "id": 247,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1507,6 +1794,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1516,7 +1804,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1740,
+                    "id": 248,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1557,6 +1845,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1566,7 +1855,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1741,
+                    "id": 249,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1607,6 +1896,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1616,7 +1906,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1742,
+                    "id": 250,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1657,6 +1947,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1666,7 +1957,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1743,
+                    "id": 251,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1707,6 +1998,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1716,7 +2008,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1744,
+                    "id": 252,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1757,6 +2049,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "WaterColor",
                                 "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 14984259795497788457,
                                 "vsName": "ocean.VS"
@@ -1766,7 +2059,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1745,
+                    "id": 253,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1817,7 +2110,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1746,
+                    "id": 254,
                     "name": "SeaAmbiance",
                     "transform": {
                         "position": [
@@ -1842,7 +2135,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1720,
+            "id": 228,
             "name": "Sea",
             "transform": {
                 "position": [
@@ -1874,8 +2167,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 10241900047444207644,
-                                "fsName": "PlayerView.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "BaseFish",
@@ -1886,6 +2179,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "BaseFish",
                                 "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -1895,7 +2189,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1748,
+                    "id": 256,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -1920,7 +2214,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1747,
+            "id": 255,
             "name": "Fish",
             "transform": {
                 "position": [
@@ -1949,8 +2243,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 10241900047444207644,
-                        "fsName": "PlayerView.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Portrait",
@@ -1961,6 +2255,7 @@
                         "tesName": "",
                         "textureDisplayName": "Portrait",
                         "textureGUID": 10240792835275847271,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -2002,7 +2297,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1749,
+            "id": 257,
             "name": "Portrait",
             "transform": {
                 "position": [
@@ -2031,8 +2326,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 10241900047444207644,
-                        "fsName": "PlayerView.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Crane",
@@ -2043,6 +2338,7 @@
                         "tesName": "",
                         "textureDisplayName": "Crane",
                         "textureGUID": 12409680937219033218,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -2052,7 +2348,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1750,
+            "id": 258,
             "name": "Crane",
             "transform": {
                 "position": [
@@ -2117,7 +2413,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1751,
+            "id": 259,
             "name": "HatchInteractable",
             "transform": {
                 "position": [
@@ -2135,172 +2431,6 @@
                     1.0,
                     1.0,
                     1.0
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 10241900047444207644,
-                                "fsName": "PlayerView.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Postit-CurveBottomAndOneTop",
-                                "meshGUID": 9885575008883634193,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "postit_heatshield",
-                                "textureGUID": 16495453954712892499,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 1753,
-                    "name": "Postit",
-                    "transform": {
-                        "position": [
-                            2.8831186294555664,
-                            3.8713009357452393,
-                            2.8904080390930176
-                        ],
-                        "rotation": [
-                            0.7234962582588196,
-                            0.00903584249317646,
-                            0.6902152895927429,
-                            -0.008621319197118282
-                        ],
-                        "scale": [
-                            0.949958860874176,
-                            0.9499421715736389,
-                            0.9499813914299011
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": null,
-                            "id": 1,
-                            "type": "InteractableComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "UpgradeBench.lua"
-                            },
-                            "id": 2,
-                            "type": "ScriptComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 1754,
-                    "name": "New Node",
-                    "transform": {
-                        "position": [
-                            -0.019255638122558594,
-                            1.9371044635772705,
-                            -0.0166778564453125
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            -4.646601842444448e-14,
-                            0.0
-                        ],
-                        "scale": [
-                            7.95166540145874,
-                            7.951988220214844,
-                            7.951988220214844
-                        ]
-                    }
-                }
-            ],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 10241900047444207644,
-                        "fsName": "PlayerView.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Table",
-                        "meshGUID": 6417566881658024141,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "WoodTexture",
-                        "textureGUID": 1466059150086384494,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "friction": 0.20000000298023224,
-                        "h": 0.0,
-                        "halfExtentsX": 0.8000001907348633,
-                        "halfExtentsY": 0.8000001907348633,
-                        "halfExtentsZ": 0.8000001907348633,
-                        "layer": 0,
-                        "mass": 1.0,
-                        "meshGUID": 0,
-                        "motionType": 0,
-                        "offsetX": 0.0,
-                        "offsetY": 1.6842014789581299,
-                        "offsetZ": 0.0,
-                        "r": 0.0,
-                        "restitution": 0.0,
-                        "shapeType": 1
-                    },
-                    "id": 2,
-                    "type": "PhysicsComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1752,
-            "name": "repair bench",
-            "transform": {
-                "position": [
-                    1.8794360160827637,
-                    0.08097857236862183,
-                    2.7996675968170166
-                ],
-                "rotation": [
-                    -4.371138828673793e-08,
-                    0.0,
-                    1.0,
-                    0.0
-                ],
-                "scale": [
-                    0.20000000298023224,
-                    0.19999998807907104,
-                    0.19999998807907104
                 ]
             }
         },
@@ -2333,7 +2463,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1755,
+            "id": 260,
             "name": "Invisible Wall",
             "transform": {
                 "position": [
@@ -2383,7 +2513,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1756,
+            "id": 261,
             "name": "Invisible Wall",
             "transform": {
                 "position": [
@@ -2408,9 +2538,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1757,
+            "id": 262,
             "name": "RonnyCutoutWide",
-            "prefab": "GameData\\Prefabs\\RonnyCutoutWide.json",
+            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\RonnyCutoutWide.json",
             "transform": {
                 "position": [
                     -0.5531712174415588,
@@ -2432,79 +2562,74 @@
         },
         {
             "active": true,
-            "children": [
+            "children": [],
+            "collisionLayerMask": 33,
+            "components": [
                 {
                     "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 10241900047444207644,
-                                "fsName": "PlayerView.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Drone",
-                                "meshGUID": 11502053657790986835,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "Drone",
-                                "textureGUID": 1365390299680718017,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 64,
-                    "id": 1766,
-                    "name": "Mesh",
-                    "transform": {
-                        "position": [
-                            -6.680657863616943,
-                            0.6881875991821289,
-                            -0.09802079200744629
-                        ],
-                        "rotation": [
-                            0.7047358751296997,
-                            0.709394097328186,
-                            -0.007350272964686155,
-                            0.0073020621202886105
-                        ],
-                        "scale": [
-                            0.49999910593032837,
-                            0.4999977946281433,
-                            0.5000002384185791
-                        ]
-                    }
+                    "data": {
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Drone",
+                        "meshGUID": 11502053657790986835,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Drone",
+                        "textureGUID": 1365390299680718017,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "h": 0.0,
+                        "halfExtentsX": 2.0,
+                        "halfExtentsY": 1.8250000476837158,
+                        "halfExtentsZ": 2.34100341796875,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 0,
+                        "motionType": 0,
+                        "offsetX": 0.0,
+                        "offsetY": 0.17500001192092896,
+                        "offsetZ": 0.34100353717803955,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 1
+                    },
+                    "id": 2,
+                    "type": "PhysicsComponent"
                 }
             ],
-            "collisionLayerMask": 33,
-            "components": [],
             "drawLayer": 1,
-            "id": 1765,
+            "id": 270,
             "name": "Drone",
             "transform": {
                 "position": [
-                    1.7784526348114014,
-                    1.213303804397583,
-                    6.69279146194458
+                    2.1045727729797363,
+                    0.4780691862106323,
+                    3.490811586380005
                 ],
                 "rotation": [
-                    0.5158658623695374,
-                    -0.49233734607696533,
-                    -0.48831531405448914,
-                    -0.5030252933502197
+                    0.7071067094802856,
+                    0.0,
+                    -0.7071068286895752,
+                    0.0
                 ],
                 "scale": [
-                    0.5779991745948792,
-                    0.5780001878738403,
-                    0.5780001878738403
+                    0.2999703586101532,
+                    0.30000001192092896,
+                    0.2999703586101532
                 ]
             }
         },
@@ -2528,6 +2653,7 @@
                         "tesName": "",
                         "textureDisplayName": "Skybox",
                         "textureGUID": 6240586937985701558,
+                        "textureIsRenderTarget": false,
                         "transparent": true,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -2538,7 +2664,6 @@
                 {
                     "active": true,
                     "data": {
-                        "target": 1704,
                         "trackPosX": true,
                         "trackPosY": true,
                         "trackPosZ": true,
@@ -2551,7 +2676,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 1767,
+            "id": 271,
             "name": "Skybox",
             "transform": {
                 "position": [
@@ -2569,6 +2694,108 @@
                     100.0,
                     100.0,
                     100.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Steering_Wheel",
+                        "meshGUID": 11865638226406090295,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "SteeringWheel",
+                        "textureGUID": 7217199187176539837,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 272,
+            "name": "Steering Wheel",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Radio",
+                        "meshGUID": 1656595006999794300,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Radio",
+                        "textureGUID": 8021637765294523989,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 273,
+            "name": "Radio",
+            "transform": {
+                "position": [
+                    -1.1738247871398926,
+                    0.9299850463867188,
+                    -3.171912908554077
+                ],
+                "rotation": [
+                    0.8357639312744141,
+                    0.0,
+                    0.5490889549255371,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             }
         }

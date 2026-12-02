@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "BoatSpotlight",
+            "guid": 6104928602608542779,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "BoatSpotlight",
+            "type": 3
+        }
+    ]
+}

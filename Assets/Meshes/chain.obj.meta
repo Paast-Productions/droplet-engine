@@ -1,15 +1,15 @@
 {
     "resources": [
         {
-            "displayName": "Bookshelf",
-            "guid": 1447338291679625972,
+            "displayName": "chain.001",
+            "guid": 7700901020418319947,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_normals": true,
                 "join_identical_vertices": true,
                 "triangulate": true
             },
-            "sourceName": "Bookshelf",
+            "sourceName": "Plane.001",
             "type": 3
         }
     ]
