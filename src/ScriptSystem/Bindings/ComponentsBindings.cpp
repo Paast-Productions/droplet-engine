@@ -15,6 +15,7 @@
 #include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
+#include <SceneSystem/Components/PodComponent.hpp>
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
@@ -43,6 +44,7 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	RegisterCollectibleTypeComponent(p_luaState);
     RegisterScriptComponent(p_luaState);
 	RegisterParticleEmitterComponent(p_luaState);
+    RegisterPodComponent(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
@@ -647,7 +649,6 @@ void Bindings::RegisterPlayerComponent(sol::state_view p_luaState)
 	LuaBindings::PushLuaClassDefinition(classDef);
 }
 
-
 void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
 {
     // Item identifier.
@@ -835,6 +836,7 @@ void Bindings::RegisterLadderComponent(sol::state_view p_luaState)
 
     LuaBindings::PushLuaClassDefinition(classDef);
 }
+
 void Droplet::Script::Bindings::RegisterCollectibleTypeComponent(sol::state_view p_luaState)
 {
 	p_luaState.new_enum<Scene::CollectibleType>(
@@ -1073,4 +1075,22 @@ void Droplet::Script::Bindings::RegisterParticleEmitterComponent(sol::state_view
 
 	); 
 
+}
+
+void Bindings::RegisterPodComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::PodComponent>(
+        "PodComponent",
+        "GetTargetSceneName", &Scene::PodComponent::GetTargetSceneName
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "PodComponent";
+
+    classDef.functions =
+    {
+        { "GetTargetSceneName", "string",{} }
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
 }
