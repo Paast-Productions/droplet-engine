@@ -18,11 +18,20 @@ local isRegisteredCollectible = false
 -- Refs
 local scene = nil
 local trans = nil
+
 local eyeNode = nil
 local eyeTrans = nil
+local eyeRedNode = nil
+local eyeRedTrans = nil
+local isRedEyeActive = false -- Keeps track of which eye is active
+
+local bodyNode = nil
+local GooNode = nil
+
 local playerNode = nil
-local audioEmitterAmbient = nil
-local audioEmitterCharge = nil
+
+local audioEmitterIdle = nil
+local audioEmitterWindup = nil
 
 -- Eye Settings
 local eyeTrackSpeed = 8.0      -- How fast the eye snaps onto the player
@@ -60,20 +69,16 @@ local turnSpeedRateOfChange = 0.8
 local windupDuration = 1.2
 local windupLockFraction = 0.75
 local windupTurnSpeed = 6.0
-local windupPuffScale = 3
 
 local windupTimer = 0.0
 local windupAimLocked = false
-local baseScale = Vec3.new(1.0, 1.0, 1.0)
-local currentScaleMult = 1.0
 
 -- Charge
 local chargeDir = Vec3.new(0.0, 0.0, 1.0)
 local chargeDistance = 18.0
-local chargeMoveSpeed = 15.0
+local chargeMoveSpeed = 20.0
 local chargeTurnSpeed = 8.0
 local chargeAcceleration = 45.0
-local chargeDeflateScale = 0.85
 local maxChargeDuration = 2.0
 
 local chargeTimer = 0.0
@@ -113,55 +118,57 @@ local function WrapAngle(angle)
     return angle
 end
 
-local function ApplyScale(mult)
-    currentScaleMult = mult
-    if trans == nil then
+local function GetChildNodes()
+    if eyeNode ~= nil and eyeRedNode ~= nil then
         return
     end
 
-    trans:SetScale(Vec3.new(
-        baseScale.x * mult,
-        baseScale.y * mult,
-        baseScale.z
-    ))
-    trans:MakeDirty()
-    trans:RecalculateMatrices()
-
-    -- Ensure child transforms (e.g., body mesh / eye) rebuild with updated parent scale
     local children = self:GetChildren()
     if children ~= nil then
         for _, child in ipairs(children) do
             if child ~= nil then
-                local childTrans = child:GetTransform()
-                if childTrans ~= nil then
-                    childTrans:MakeDirty()
+                local name = child:GetName()
+                if name == "Eye" and eyeNode == nil then
+                    eyeNode = child
+                    eyeTrans = child:GetTransform()
+                elseif name == "EyeRed" and eyeRedNode == nil then
+                    eyeRedNode = child
+                    eyeRedTrans = child:GetTransform()
+                elseif name == "Body" and bodyNode == nil then
+                    bodyNode = child
+                elseif name == "Goo" and gooNode == nil then
+                    gooNode = child
                 end
             end
         end
     end
 end
 
-local function ResetScale()
-    ApplyScale(1.0)
+local function GetActiveEyeTransform()
+    if isRedEyeActive and eyeRedTrans ~= nil then
+        return eyeRedTrans
+    end
+    return eyeTrans
 end
 
-local function GetEyeNode()
-    if eyeNode ~= nil then
-        return eyeNode
-    end
-
-    local children = self:GetChildren()
-    if children ~= nil then
-        for _, child in ipairs(children) do
-            if child ~= nil and child:GetName() == "Eye" then
-                eyeNode = child
-                eyeTrans = child:GetTransform()
-                return eyeNode
-            end
+local function SetRedEyeActive(enabled)
+    -- Copy rotation onto the incoming eye so there is no visual snap on swap
+    if eyeTrans ~= nil and eyeRedTrans ~= nil then
+        if enabled then
+            eyeRedTrans:SetRotation(eyeTrans:GetRotation(TransformSpace.Local), TransformSpace.Local)
+        else
+            eyeTrans:SetRotation(eyeRedTrans:GetRotation(TransformSpace.Local), TransformSpace.Local)
         end
     end
 
-    return nil
+    isRedEyeActive = enabled
+
+    if eyeNode ~= nil then
+        eyeNode:SetActiveSelf(not enabled)
+    end
+    if eyeRedNode ~= nil then
+        eyeRedNode:SetActiveSelf(enabled)
+    end
 end
 
 local function GetPlayerNode()
@@ -186,15 +193,13 @@ end
 local function UpdateEye(dt, playerPos, distToPlayer)
     tracy.ZoneBeginN("Triggerfish UpdateEye")
 
-    if eyeTrans == nil then
-        GetEyeNode()
-        if eyeTrans == nil then
-            tracy.ZoneEnd()
-            return
-        end
+    local activeEyeTrans = GetActiveEyeTransform()
+    if activeEyeTrans == nil then
+        tracy.ZoneEnd()
+        return
     end
 
-    local eyePos = eyeTrans:GetPosition(TransformSpace.World)
+    local eyePos = activeEyeTrans:GetPosition(TransformSpace.World)
     local fishUp = trans:GetUp(TransformSpace.World)
     local trackingPlayer = (playerPos ~= nil and distToPlayer <= detectRadius)
         or currentState == State.Windup
@@ -225,14 +230,13 @@ local function UpdateEye(dt, playerPos, distToPlayer)
         eyeLookTarget = GLM.V3Add(eyePos, lookDir)
     end
 
-    local prevLocalRot = eyeTrans:GetRotation(TransformSpace.Local)
-    eyeTrans:LookAt(eyeLookTarget, fishUp, TransformSpace.World)
-    eyeTrans:RecalculateMatrices()
-    local targetLocalRot = eyeTrans:GetRotation(TransformSpace.Local)
+    local prevLocalRot = activeEyeTrans:GetRotation(TransformSpace.Local)
+    activeEyeTrans:LookAt(eyeLookTarget, fishUp, TransformSpace.World)
+    local targetLocalRot = activeEyeTrans:GetRotation(TransformSpace.Local)
 
-    eyeTrans:SetRotation(prevLocalRot, TransformSpace.Local)
+    activeEyeTrans:SetRotation(prevLocalRot, TransformSpace.Local)
     local blend = 1.0 - math.exp(-turnSpeed * dt)
-    eyeTrans:SlerpRotation(targetLocalRot, blend, TransformSpace.Local)
+    activeEyeTrans:SlerpRotation(targetLocalRot, blend, TransformSpace.Local)
 
     tracy.ZoneEnd()
 end
@@ -361,24 +365,23 @@ local function LockChargeDirection(origin, aimPoint)
 end
 
 local function StartWindup(playerPos)
-    local s = trans:GetScale()
-    baseScale = Vec3.new(s.x, s.y, s.z)
-
     currentState = State.Windup
     windupTimer = 0.0
     windupAimLocked = false
     targetPoint = Vec3.new(playerPos.x, playerPos.y, playerPos.z)
 
-    if audioEmitterCharge == nil then
-        audioEmitterCharge = self:GetAudioEmitter("Triggerfish_Charge")
+    SetRedEyeActive(true)
+
+    if audioEmitterWindup == nil then
+        audioEmitterWindup = self:GetAudioEmitter("Triggerfish_Windup")
     end
-    if audioEmitterCharge ~= nil then
-        audioEmitterCharge:Play()
+    if audioEmitterWindup ~= nil then
+        audioEmitterWindup:Play()
     end
 end
 
 local function LaunchCharge()
-    local pos = trans:GetPosition(TransformSpace.World)
+local pos = trans:GetPosition(TransformSpace.World)
     if not windupAimLocked then
         LockChargeDirection(pos, targetPoint)
     end
@@ -395,8 +398,6 @@ local function Explode()
         return
     end
 
-    ResetScale()
-
     alive = false
     currentState = State.Goo
     moveSpeed = 0.0
@@ -404,24 +405,17 @@ local function Explode()
     turnSpeedY = 0.0
 
     -- TODO: Trigger explosion VFX, explosion sound, and player area damage here
-    -- self:GetAudioEmitter("Explosion"):Play()
+    -- self:GetAudioEmitterExplosion():Play()
 
-    -- TODO: Swap mesh component to goo form here
+    -- Swap mesh component to goo form here
+    bodyNode:SetActiveSelf(false)
+    eyeRedNode:SetActiveSelf(false)
+    gooNode:SetActiveSelf(true)
 
     if not isRegisteredCollectible then
         suctionSystem.RegisterCollectible(self)
         isRegisteredCollectible = true
     end
-end
-
-local function UpdateWindupVisuals(progress)
-    local eased = 1.0 - (1.0 - progress) * (1.0 - progress)
-    ApplyScale(1.0 + (windupPuffScale - 1.0) * eased)
-end
-
-local function UpdateChargeVisuals(progress)
-    local eased = 1.0 - (1.0 - progress) * (1.0 - progress)
-    ApplyScale(windupPuffScale + (chargeDeflateScale - windupPuffScale) * eased)
 end
 
 local function UpdateAI(dt)
@@ -486,17 +480,12 @@ local function UpdateAI(dt)
             end
         end
 
-        UpdateWindupVisuals(progress)
-
         if windupTimer >= windupDuration then
             LaunchCharge()
         end
 
     elseif currentState == State.Charge then
         chargeTimer = chargeTimer + dt
-
-        local chargeProgress = Clamp(chargeDistanceTraveled / math.max(chargeDistance, 0.01), 0.0, 1.0)
-        UpdateChargeVisuals(chargeProgress)
 
         if (playerPos ~= nil and distToPlayer <= playerHitRadius)
             or chargeDistanceTraveled >= chargeDistance
@@ -641,13 +630,14 @@ function OnStart()
 
     scene = self:GetScene()
     trans = self:GetTransform()
-    audioEmitterAmbient = self:GetAudioEmitter("Maxwell-song")
-    audioEmitterCharge = self:GetAudioEmitter("Triggerfish_Charge")
+    -- audioEmitterIdle = self:GetAudioEmitter("Triggerfish_Idle")
+    audioEmitterWindup = self:GetAudioEmitter("Triggerfish_Windup")
 
-    local s = trans:GetScale()
-    baseScale = Vec3.new(s.x, s.y, s.z)
+    GetChildNodes() -- Acquire all necessary child nodes
 
-    GetEyeNode()
+    gooNode:SetActiveSelf(false)
+
+    SetRedEyeActive(false)
     PickNewIdleEyeOffset()
 
     orbitPoint = trans:GetPosition(TransformSpace.World)
@@ -665,8 +655,8 @@ function OnUpdate(dt)
     end
 
     -- Ambient Audio
-    if audioEmitterAmbient ~= nil and audioEmitterAmbient:IsPlaying() == false then
-        audioEmitterAmbient:Play()
+    if audioEmitterIdle ~= nil and audioEmitterIdle:IsPlaying() == false then
+        audioEmitterIdle:Play()
     end
 
     -- AI & Movement
@@ -689,10 +679,6 @@ function RenderUI()
     ImGui.Text("State: " .. currentState .. " | Alive: " .. tostring(alive))
     ImGui.Text("Line of Sight: " .. tostring(hasLineOfSight) .. " (Blocker: " .. losBlockerName .. ")")
 
-    if trans ~= nil then
-        local s = trans:GetScale()
-        ImGui.Text(string.format("Scale: (%.2f, %.2f, %.2f) | Mult: %.2f", s.x, s.y, s.z, currentScaleMult))
-    end
     ImGui.Separator()
 
     _, eyeTrackSpeed = ImGui.DragFloat("Eye Track Speed", eyeTrackSpeed, 0.2, 0.5, 30.0)
@@ -707,14 +693,12 @@ function RenderUI()
 
     _, windupDuration = ImGui.DragFloat("Windup Duration", windupDuration, 0.05, 0.2, 3.0)
     _, windupLockFraction = ImGui.DragFloat("Windup Aim Lock %", windupLockFraction, 0.05, 0.0, 1.0)
-    _, windupPuffScale = ImGui.DragFloat("Windup Puff Scale", windupPuffScale, 0.05, 1.0, 3.0)
     ImGui.Separator()
 
     _, chargeDistance = ImGui.DragFloat("Charge Distance", chargeDistance, 0.5, 2.0, 50.0)
     _, chargeMoveSpeed = ImGui.DragFloat("Charge Speed", chargeMoveSpeed, 0.2, 1.0, 40.0)
     _, chargeTurnSpeed = ImGui.DragFloat("Charge Turn Speed", chargeTurnSpeed, 0.1)
     _, chargeAcceleration = ImGui.DragFloat("Charge Acceleration", chargeAcceleration, 0.5)
-    _, chargeDeflateScale = ImGui.DragFloat("Charge Deflate Scale", chargeDeflateScale, 0.05, 0.3, 1.5)
     _, maxChargeDuration = ImGui.DragFloat("Max Charge Duration", maxChargeDuration, 0.1)
     ImGui.Separator()
 
@@ -764,7 +748,6 @@ function RenderUI()
 end
 
 function OnDestroy()
-    ResetScale()
     if isRegisteredCollectible then
         suctionSystem.UnregisterCollectible(self)
         isRegisteredCollectible = false

@@ -23,6 +23,57 @@
                         "textureGUID": 8294426000355613468,
                         "textureIsRenderTarget": false,
                         "transparent": false,
+                        "vs": 6846475175127286139,
+                        "vsName": "wavy.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 602,
+            "name": "Eye",
+            "transform": {
+                "position": [
+                    -0.006195068359375,
+                    0.14459609985351563,
+                    0.27718353271484375
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Eye",
+                        "meshGUID": 7961923086477388643,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Triggerfish_Eye_Red",
+                        "textureGUID": 4689320745080630303,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
                     },
@@ -31,13 +82,115 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 49,
-            "name": "Eye",
+            "id": 603,
+            "name": "EyeRed",
             "transform": {
                 "position": [
-                    -0.006195068359375,
-                    0.14459609985351563,
-                    0.27718353271484375
+                    -0.006791114807128906,
+                    0.14452362060546875,
+                    0.2763824462890625
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 7015514721383411364,
+                        "fsName": "BrineLayer2.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Eye",
+                        "meshGUID": 7961923086477388643,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Seagrass_2",
+                        "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 14984259795497788457,
+                        "vsName": "ocean.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 604,
+            "name": "Goo",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.10728073120117188,
+                    -0.03331184387207031
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    2.016335964202881,
+                    2.016335964202881,
+                    2.016335964202881
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Body",
+                        "meshGUID": 6981312471415030874,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Triggerfish_Body",
+                        "textureGUID": 3873217729032528248,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 6846475175127286139,
+                        "vsName": "wavy.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 605,
+            "name": "Body",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
                 ],
                 "rotation": [
                     1.0,
@@ -58,29 +211,6 @@
         {
             "active": true,
             "data": {
-                "fs": 13680123319807966343,
-                "fsName": "Base.FS",
-                "gs": 0,
-                "gsName": "",
-                "meshDisplayName": "Body",
-                "meshGUID": 6981312471415030874,
-                "tcs": 0,
-                "tcsName": "",
-                "tes": 0,
-                "tesName": "",
-                "textureDisplayName": "Triggerfish_Body",
-                "textureGUID": 3873217729032528248,
-                "textureIsRenderTarget": false,
-                "transparent": false,
-                "vs": 7809030845991192100,
-                "vsName": "Base.VS"
-            },
-            "id": 1,
-            "type": "MeshComponent"
-        },
-        {
-            "active": true,
-            "data": {
                 "data": "",
                 "filepath": "Triggerfish.lua"
             },
@@ -97,7 +227,7 @@
                 "maxDistance": 100.0,
                 "minDistance": 1.0,
                 "pitch": 1.0800000429153442,
-                "soundGuid": 5871264833221545264,
+                "soundGuid": 6940461806380101442,
                 "startTimeSeconds": 0.7,
                 "volumeDb": -7.360000133514404
             },
@@ -123,7 +253,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 48,
+    "id": 601,
     "name": "Triggerfish",
     "transform": {
         "position": [
