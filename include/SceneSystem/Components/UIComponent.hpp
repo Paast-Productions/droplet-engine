@@ -1,6 +1,7 @@
 #pragma once
 #include <SceneSystem/Component.hpp>
 #include <Resource/ResourceManager.hpp>
+#include "Transform.hpp"
 
 #include "GameInput.hpp"
 #include "Camera.hpp"
@@ -24,10 +25,13 @@ namespace Droplet::Scene
 		glm::vec2 GetCursorNormalize();
 
 		glm::vec2 WorldToScreen01(const glm::vec3& p_worldPos, const glm::mat4& p_view, const glm::mat4& p_projection);
+		glm::vec2 WorldScreenForUI();
+
+		void DynamicWorldToScreen(glm::vec2 &outMin, glm::vec2 &outMax);
+		glm::vec2 DynamicWorldScreenForUI();
 
 		glm::vec4 GetGameViewRect() { return GameInput::Get().GetGameViewRect(); };
 
-		glm::vec2 WorldScreenForUI();
 
 		//set
 		void UIComponent::SetCurser(glm::vec2 p_curser) { m_cursor = p_curser; };
