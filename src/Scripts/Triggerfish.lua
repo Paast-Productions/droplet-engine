@@ -31,7 +31,6 @@ local GooNode = nil
 local playerNode = nil
 
 local audioEmitterIdle = nil
-local audioEmitterWindup = nil
 
 -- Eye Settings
 local eyeTrackSpeed = 8.0      -- How fast the eye snaps onto the player
@@ -372,12 +371,7 @@ local function StartWindup(playerPos)
 
     SetRedEyeActive(true)
 
-    if audioEmitterWindup == nil then
-        audioEmitterWindup = self:GetAudioEmitter("Triggerfish_Windup")
-    end
-    if audioEmitterWindup ~= nil then
-        audioEmitterWindup:Play()
-    end
+    self:GetAudioEmitter("Triggerfish_Windup"):Play()
 end
 
 local function LaunchCharge()
@@ -404,9 +398,8 @@ local function Explode()
     turnSpeedX = 0.0
     turnSpeedY = 0.0
 
-    -- TODO: Trigger explosion VFX
-
     self:GetAudioEmitter("Triggerfish_Explosion"):Play()
+    self:GetParticleEmitterComponent():Emit(1000)
 
     -- Swap mesh component to goo form here
     bodyNode:SetActiveSelf(false)
@@ -632,11 +625,8 @@ function OnStart()
     scene = self:GetScene()
     trans = self:GetTransform()
     -- audioEmitterIdle = self:GetAudioEmitter("Triggerfish_Idle")
-    audioEmitterWindup = self:GetAudioEmitter("Triggerfish_Windup")
 
     GetChildNodes() -- Acquire all necessary child nodes
-
-    gooNode:SetActiveSelf(false)
 
     SetRedEyeActive(false)
     PickNewIdleEyeOffset()
