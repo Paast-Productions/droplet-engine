@@ -61,7 +61,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1,
+            "id": 175,
             "name": "Boat",
             "transform": {
                 "position": [
@@ -133,7 +133,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3,
+                    "id": 177,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -190,7 +190,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2,
+            "id": 176,
             "name": "Player",
             "transform": {
                 "position": [
@@ -269,7 +269,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 6,
+                            "id": 180,
                             "name": "Door",
                             "transform": {
                                 "position": [
@@ -294,7 +294,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 5,
+                    "id": 179,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -319,7 +319,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 7,
+                    "id": 181,
                     "name": "Pod Exterior",
                     "prefab": "Pod Exterior.json",
                     "transform": {
@@ -345,7 +345,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 8,
+                    "id": 182,
                     "name": "Pod Interior",
                     "prefab": "Pod Interior.json",
                     "transform": {
@@ -371,7 +371,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 4,
+            "id": 178,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -425,7 +425,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 18,
+                    "id": 192,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -450,7 +450,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 17,
+            "id": 191,
             "name": "Fish",
             "transform": {
                 "position": [
@@ -501,7 +501,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 19,
+            "id": 193,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -526,7 +526,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 20,
+            "id": 194,
             "name": "RonnyCutout",
             "prefab": "RonnyCutout.json",
             "transform": {
@@ -581,7 +581,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 29,
+                    "id": 203,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -632,7 +632,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 30,
+                    "id": 204,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -683,7 +683,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 31,
+                    "id": 205,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -734,7 +734,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 32,
+                    "id": 206,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -785,7 +785,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 33,
+                    "id": 207,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -836,7 +836,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 34,
+                    "id": 208,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -887,7 +887,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 35,
+                    "id": 209,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -938,7 +938,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 36,
+                    "id": 210,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -989,7 +989,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 37,
+                    "id": 211,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1040,7 +1040,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 38,
+                    "id": 212,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1091,7 +1091,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 39,
+                    "id": 213,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1142,7 +1142,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 40,
+                    "id": 214,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1193,7 +1193,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 41,
+                    "id": 215,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1244,7 +1244,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 42,
+                    "id": 216,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1295,7 +1295,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 43,
+                    "id": 217,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1346,7 +1346,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 44,
+                    "id": 218,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1397,7 +1397,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 45,
+                    "id": 219,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1448,7 +1448,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 46,
+                    "id": 220,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1499,7 +1499,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 47,
+                    "id": 221,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1550,7 +1550,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 48,
+                    "id": 222,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1601,7 +1601,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 49,
+                    "id": 223,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1652,7 +1652,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 50,
+                    "id": 224,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1703,7 +1703,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 51,
+                    "id": 225,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1754,7 +1754,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 52,
+                    "id": 226,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1805,7 +1805,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 53,
+                    "id": 227,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1830,7 +1830,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 28,
+            "id": 202,
             "name": "Sea",
             "transform": {
                 "position": [
@@ -1881,7 +1881,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 54,
+            "id": 228,
             "name": "Skybox",
             "transform": {
                 "position": [
@@ -1941,7 +1941,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 55,
+            "id": 229,
             "name": "Empty Node",
             "transform": {
                 "position": [
@@ -1950,10 +1950,10 @@
                     -29.541584014892578
                 ],
                 "rotation": [
-                    0.8738901615142822,
-                    0.10813363641500473,
-                    0.47022193670272827,
-                    -0.05928441137075424
+                    0.8738900423049927,
+                    0.10813362151384354,
+                    0.4702218770980835,
+                    -0.059284403920173645
                 ],
                 "scale": [
                     0.9999848008155823,
@@ -1986,7 +1986,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 56,
+            "id": 230,
             "name": "Empty Node",
             "transform": {
                 "position": [
@@ -2002,6 +2002,94 @@
                 ],
                 "scale": [
                     1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "displayText": "Home \nSweet\nHome",
+                        "emSize": 0.5,
+                        "fontGUID": 7383971057144588190,
+                        "textColor": [
+                            0.9325259327888489,
+                            0.0,
+                            0.9607843160629272,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 231,
+            "name": "Empty Node",
+            "transform": {
+                "position": [
+                    -0.9643943309783936,
+                    2.105633497238159,
+                    -1.023172378540039
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.4676000475883484,
+                    0.4676000475883484,
+                    0.4676000475883484
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "displayText": "Damn ye! Let Neptune strike ye dead Winslow! \nHAAARK! \nHark Triton, hark! \nBellow, bid our father the Sea King rise from the depths full foul in his fury! \nBlack waves teeming with salt foam to smother this young mouth with pungent slime,\nto choke ye, engorging your organs til' ye turn blue and bloated with bilge and brine \nand can scream no more - only when he, crowned in cockle shells with slitherin' tentacle tail \nand steaming beard take up his fell be-finned arm, his coral-tine trident screeches banshee-like in the tempest \nand plunges right through yer gullet, bursting ye a bulging bladder no more, but a blasted bloody film now and \nnothing for the harpies and the souls of dead sailors to peck and claw and feed upon only to be lapped up \nand swallowed by the infinite waters of the Dread Emperor himself forgotten to any man, to any time, \nforgotten to any god or devil, forgotten even to the sea, for any stuff for part of Winslow, even \nany scantling of your soul is Winslow no more, but is now itself the sea!",
+                        "emSize": 1.5,
+                        "fontGUID": 4747963063066069149,
+                        "textColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            0.5
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 232,
+            "name": "Empty Node",
+            "transform": {
+                "position": [
+                    41.6326789855957,
+                    48.77326965332031,
+                    -7.588801860809326
+                ],
+                "rotation": [
+                    -0.22747409343719482,
+                    -0.061117686331272125,
+                    0.8839043974876404,
+                    -0.40402132272720337
+                ],
+                "scale": [
+                    0.9999997615814209,
                     1.0,
                     1.0
                 ]

@@ -158,16 +158,18 @@ void Renderer::Render(const Render::RenderWorld& world, [[maybe_unused]] ImDrawD
     m_device.Textures().BeginFrame(frame->frameSlot, m_device.Deletions(), m_device.Submitter().FrameRetireValues());
     
     m_drawPass.BeginFrame(frame->frameSlot, m_preparedFrame);
+    m_textPass.BeginFrame(frame->frameSlot, m_preparedFrame);
     
     // the buffer array once every pass has written its per-frame buffers: the frame's set holds their indices
     m_device.StorageBuffers().BeginFrame(frame->frameSlot, m_device.Deletions(), m_device.Submitter().FrameRetireValues());
     
-    m_textPass.BeginFrame(frame->frameSlot, m_preparedFrame);
 
 #ifdef _EDITOR
     // the editor's ImGui: its textures uploaded before the graph, its render-target images resolved for this frame
     if (!m_imguiPass)
+    {
         overlay = nullptr;
+    }
     m_overlayReads.clear();
     if (overlay)
     {
