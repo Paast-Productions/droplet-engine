@@ -51,9 +51,12 @@ namespace Droplet::Scene
 		glm::vec2 GetPivotCoordinates(PivotPoint p_point);
 		void SetPivotPoint(PivotPoint p_pivot);
 
+		void SetUVRect(glm::vec2 p_uvMin, glm::vec2 p_uvMax);
+
 		[[nodiscard]] bool HasBoundsOverride() const override { return true; }
 		[[nodiscard]] const NodeBounds *GetBounds() const override { return &m_bounds; }
 		
+		void CropImage();
 		void AdjustScaleToTextureSize(StaticResourceHandle<Texture2DResource> p_texture);
 	protected:
 		void StartImpl() override;
@@ -85,6 +88,8 @@ namespace Droplet::Scene
 		bool m_transparent = false;
 		glm::vec2 m_size{1.0f,1.0f};
 		glm::vec2 m_scale{1.0f,1.0f};
+		glm::vec2 m_uvMin{ 0.0f,0.0f };
+		glm::vec2 m_uvMax{ 1.0f,1.0f };
 		PivotPoint m_pivotPoint = PivotPoint::CenterLeft;
 		std::shared_ptr<const Common::DynamicMeshData> m_UIMesh{};
 

@@ -29,7 +29,7 @@ end
 function OnUpdate(dt)
 
     sizeMod = Vec2.new(-0.1,0.0)
-    scaleMod = Vec2.new(-0.1,0.1)
+    scaleMod = Vec2.new(-0.1,0.0)
     if dirtyflag then 
         rebuildQuad()
     end

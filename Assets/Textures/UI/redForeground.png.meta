@@ -2,7 +2,7 @@
     "resources": [
         {
             "displayName": "redForeground",
-            "guid": 5682963597927597424,
+            "guid": 3572851173647265627,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_mipmaps": true

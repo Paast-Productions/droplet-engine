@@ -127,6 +127,11 @@ bool UIElementComponent::IsPointInsideCircle(glm::vec2 p_position, float p_radiu
 	return result;
 }
 
+void Droplet::Scene::UIElementComponent::CropImage()
+{
+
+}
+
 void Droplet::Scene::UIElementComponent::AdjustScaleToTextureSize(StaticResourceHandle<Texture2DResource> p_texture)
 {
 	float width = p_texture.Get()->GetWidth();
@@ -235,8 +240,6 @@ void UIElementComponent::RenderUIImpl()
 				ImGui::PopID();
 			}
 		}
-
-
 		ImGui::TreePop();
 	}
 
@@ -312,7 +315,6 @@ glm::vec2 Droplet::Scene::UIElementComponent::GetPivotCoordinates(PivotPoint p_p
 	case PivotPoint::Center: return { 0.5f,0.5f };
 	case PivotPoint::CenterRight: return { 1.0f,0.5f };
 
-
 	case PivotPoint::TopLeft: return { 0.0f,1.0f };
 	case PivotPoint::TopCenter: return { 0.5f,1.0f };
 	case PivotPoint::TopRight: return { 1.0f,1.0f };
@@ -328,6 +330,18 @@ void Droplet::Scene::UIElementComponent::SetPivotPoint(PivotPoint p_pivot)
 		return;
 	}
 	m_pivotPoint = p_pivot;
+	m_quadDirty = true;
+}
+
+void Droplet::Scene::UIElementComponent::SetUVRect(glm::vec2 p_uvMin, glm::vec2 p_uvMax)
+{
+	if (p_uvMin == m_uvMin && p_uvMax == m_uvMax)
+	{
+		return;
+	}
+	m_uvMin = p_uvMin;
+	m_uvMax = p_uvMax;
+
 	m_quadDirty = true;
 }
 
@@ -373,8 +387,6 @@ void UIElementComponent::BuildUIQuad()
 		glm::vec3 normal;
 		glm::vec2 uv;
 	};
-	
-
 
 	const float width = m_size.x * m_scale.x;
 	const float height = m_size.y * m_scale.y;
@@ -390,9 +402,9 @@ void UIElementComponent::BuildUIQuad()
 
 	const std::array<QuadVertex, 6> vertices{
 		{
-			{{left, bottom, 0.0f}, {0, 0, 1}, {0, 0}}, {{right, bottom, 0.0f}, {0, 0, 1}, {1, 0}},
-			{{right, top, 0.0f}, {0, 0, 1}, {1, 1}}, {{left, bottom, 0.0f}, {0, 0, 1}, {0, 0}},
-			{{right, top, 0.0f}, {0, 0, 1}, {1, 1}}, {{left, top, 0.0f}, {0, 0, 1}, {0, 1}}
+			{{left, bottom, 0.0f}, {0, 0, 1}, {m_uvMin.x, m_uvMin.y}}, {{right, bottom, 0.0f}, {0, 0, 1}, {m_uvMax.x, m_uvMin.y}},
+			{{right, top, 0.0f}, {0, 0, 1}, {m_uvMax.x, m_uvMax.y}}, {{left, bottom, 0.0f}, {0, 0, 1}, {m_uvMin.x, m_uvMin.y}},
+			{{right, top, 0.0f}, {0, 0, 1}, {m_uvMax.x, m_uvMax.y}}, {{left, top, 0.0f}, {0, 0, 1}, {m_uvMin.x, m_uvMax.y}}
 		}
 	};
 
