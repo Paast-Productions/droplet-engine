@@ -5,10 +5,13 @@
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Scene.hpp>
 #include <Editor/ResourceSlot.hpp>
-#include <ImGui/imgui_stdlib.h>
 #include <glm/gtc/type_ptr.hpp>
 
 #include "Text/TextLayout.hpp"
+
+#ifdef _EDITOR
+#include <ImGui/imgui_stdlib.h>
+#endif
 
 Droplet::Scene::TextComponent::TextComponent()
 {

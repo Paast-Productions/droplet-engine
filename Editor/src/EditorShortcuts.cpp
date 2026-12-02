@@ -106,7 +106,13 @@ void Editor::EditorShortcuts::ProcessSceneViewKeyShortcuts(EditorContext &p_edit
 
 		if (input.KeyPressed(Key::KeyV))
 		{
-			PasteNodes(p_editorContext);
+			std::weak_ptr<Droplet::Scene::Node> parentNode = p_editorContext.GetInteractionState().GetMainSelectedNode();
+			if (!parentNode.expired())
+			{
+				parentNode = parentNode.lock()->GetParent();
+			}
+
+			PasteNodes(p_editorContext, parentNode);
 		}
 
 		if (input.KeyPressed(Key::KeyS) && !EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode))
@@ -160,7 +166,7 @@ void Droplet::Editor::EditorShortcuts::CopySelectedNodes(EditorContext &p_editor
 	Editor::EditorClipboard::CopyNodes(serializedNodes);
 }
 
-void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext)
+void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext, std::weak_ptr<Droplet::Scene::Node> p_parent)
 {
 	Droplet::Scene::SceneSerializer serializer;
 	const std::optional<std::vector<nlohmann::json>> clipboardNodes = Editor::EditorClipboard::PasteNodes();
@@ -205,6 +211,10 @@ void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext
 		node->SetPrefabPath(prefabPath);
 
 		p_editorContext.GetInteractionState().SelectNode(node, false);
-	}
 
+		if (!p_parent.expired())
+		{
+			p_parent.lock()->AddChild(node, true);
+		}
+	}
 }

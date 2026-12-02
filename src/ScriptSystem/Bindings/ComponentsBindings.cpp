@@ -82,7 +82,11 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 		"TriggerRender", &Scene::CameraComponent::TriggerRender,
 
 		"GetTarget", &Scene::CameraComponent::GetTarget,
-		"SetTarget", &Scene::CameraComponent::SetTarget
+		"SetTarget", &Scene::CameraComponent::SetTarget,
+		
+		"AddEffect", &Scene::CameraComponent::AddEffect,
+        "RemoveEffect", &Scene::CameraComponent::RemoveEffect,
+        "SetEffectAmount", &Scene::CameraComponent::SetEffectAmount
 	);
 
     LuaClassDefinition classDef;
@@ -301,6 +305,28 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
             "Frustum",
             {
                 {"minMax", "Vec4"}
+            }
+        },
+        {
+            "AddEffect",
+            "void",
+            {
+                {"effect", "string"}
+            }
+        },
+        {
+            "RemoveEffect",
+            "void",
+            {
+                {"effect", "string"}
+            }
+        },
+        {
+            "SetEffectAmount",
+            "void",
+            {
+                {"effect", "string"},
+                {"amount", "number"}
             }
         }
     };
@@ -625,6 +651,9 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
 	
 	p_luaState.new_usertype<Scene::PlayerBehaviour>(
 		"PlayerBehaviour",
+		
+		"GetPlayerNode", &Scene::PlayerBehaviour::GetPlayer,
+		
 		"GetMaxHealth", &Scene::PlayerBehaviour::GetMaxHealth,
 		
         "GetHeatResistance", &Scene::PlayerBehaviour::GetHeatResistance,
@@ -668,6 +697,7 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
     classDef.name = "PlayerBehaviour";
     classDef.functions =
     {
+    	{ "GetPlayerNode", "Node", {} },
         { "GetMaxHealth", "float", {} },
         { "GetHeatResistance", "float", {} },
         { "GetHeatLevel", "float", {} },
@@ -880,8 +910,9 @@ void Bindings::RegisterUIComponent(sol::state_view p_luaState)
 		"UIComponent",
         "IsPointInsideTriangle", &UIComponent::IsPointInsideTriangle,
         "IsPointInsideRectangle", &UIComponent::IsPointInsideRectangle,
-        "IsPointInsideCircle", &UIComponent::IsPointInsideCircle
-
+        "IsPointInsideCircle", &UIComponent::IsPointInsideCircle,
+		"GetGameViewRect", &UIComponent::GetGameViewRect,
+		"WorldScreenForUI", &UIComponent::WorldScreenForUI
     );
 
     LuaClassDefinition classDef;
@@ -890,8 +921,10 @@ void Bindings::RegisterUIComponent(sol::state_view p_luaState)
     classDef.functions =
     {
         {"IsPointInsideTriangle", "bool", {{ "cornerA", "ImVec2"},{ "cornerB", "ImVec2"},{ "cornerC", "ImVec2"}} },
-        {"IsPointInsideRectangle", "bool", {{ "position", "ImVec2"},{ "p_size", "ImVec2"}} },
+        {"IsPointInsideRectangle", "bool", {{ "position", "ImVec2" },{ "p_size", "ImVec2"}} },
         {"IsPointInsideCircle", "bool", {{ "position", "ImVec2"},{ "radius", "float"}} },
+        {"GetGameViewRect", "glm::vec4 ", {} },
+        {"WorldScreenForUI", "ImVec2", {{ "worldPos", "ImVec2" }} }
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

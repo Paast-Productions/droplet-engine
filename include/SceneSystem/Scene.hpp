@@ -131,7 +131,7 @@ namespace Droplet::Scene
         /// @param p_name Name of the Node to create.
         ///
         /// @return A shared pointer to the created Node.
-        std::shared_ptr<Node> AddNode(const std::string &p_name); // TODO: (SCENE) Make weak pointer
+        std::shared_ptr<Node> AddNode(const std::string &p_name, bool p_skipActiveChange = false); // TODO: (SCENE) Make weak pointer
 
 		/// @brief Sets whether a Node is a root Node of the Scene.
 		/// @param p_node Node to set as a root Node.
