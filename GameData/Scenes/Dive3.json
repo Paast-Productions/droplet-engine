@@ -1,4 +1,9 @@
 {
+    "gravity": [
+        0.0,
+        -9.8100004196167,
+        0.0
+    ],
     "name": "Dive3",
     "octreeExt": 1000.0,
     "octreeMaxDepth": 6,
@@ -12,7 +17,7 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 4700928726894490275,
+                        "fs": 0,
                         "fsName": "Screen.FS",
                         "gs": 0,
                         "gsName": "",
@@ -34,7 +39,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 277,
+            "id": 1,
             "name": "ShipWreck",
             "transform": {
                 "position": [
@@ -59,9 +64,9 @@
             "active": true,
             "collisionLayerMask": 33,
             "drawLayer": 1,
-            "id": 278,
+            "id": 2,
             "name": "Drone",
-            "prefab": "GameData\\Prefabs\\Drone.json",
+            "prefab": "Drone.json",
             "transform": {
                 "position": [
                     162.47879028320313,
@@ -85,9 +90,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 287,
+            "id": 13,
             "name": "BrinePoolSurface",
-            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "prefab": "BrinePoolSurface.json",
             "transform": {
                 "position": [
                     -65.86024475097656,
@@ -102,7 +107,7 @@
                 ],
                 "scale": [
                     61.66145706176758,
-                    0.47999998927116394,
+                    0.8420000076293945,
                     62.26272201538086
                 ]
             }
@@ -111,9 +116,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 291,
+            "id": 17,
             "name": "BrinePoolSurface",
-            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "prefab": "BrinePoolSurface.json",
             "transform": {
                 "position": [
                     50.1909294128418,
@@ -128,7 +133,7 @@
                 ],
                 "scale": [
                     73.4417724609375,
-                    0.47999998927116394,
+                    3.005000114440918,
                     77.1112060546875
                 ]
             }
@@ -137,9 +142,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 295,
+            "id": 21,
             "name": "BrinePoolSurface",
-            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "prefab": "BrinePoolSurface.json",
             "transform": {
                 "position": [
                     -187.9718780517578,
@@ -147,14 +152,14 @@
                     -206.9277801513672
                 ],
                 "rotation": [
-                    0.9252286553382874,
+                    0.9252287745475769,
                     0.0,
-                    -0.37940993905067444,
+                    -0.3794099986553192,
                     0.0
                 ],
                 "scale": [
                     278.5660095214844,
-                    1.0,
+                    5.357999801635742,
                     107.44497680664063
                 ]
             }
@@ -163,9 +168,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 299,
+            "id": 25,
             "name": "Pod Exterior",
-            "prefab": "GameData\\Prefabs\\Pod Exterior.json",
+            "prefab": "Pod Exterior.json",
             "transform": {
                 "position": [
                     162.47842407226563,
@@ -189,14 +194,14 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 300,
+            "id": 26,
             "name": "BrinePoolSurface",
-            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "prefab": "BrinePoolSurface.json",
             "transform": {
                 "position": [
                     209.3087921142578,
                     -11.584599494934082,
-                    -52.92008590698242
+                    -52.920082092285156
                 ],
                 "rotation": [
                     1.0,
@@ -206,7 +211,7 @@
                 ],
                 "scale": [
                     52.0880012512207,
-                    0.47999998927116394,
+                    2.6419999599456787,
                     134.1540069580078
                 ]
             }
@@ -215,9 +220,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 304,
+            "id": 30,
             "name": "BrinePoolSurface",
-            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "prefab": "BrinePoolSurface.json",
             "transform": {
                 "position": [
                     69.41758728027344,
@@ -232,7 +237,7 @@
                 ],
                 "scale": [
                     73.88372802734375,
-                    0.47999998927116394,
+                    2.5250000953674316,
                     54.81371307373047
                 ]
             }
@@ -250,7 +255,7 @@
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "BrinePoolLayer3",
-                        "meshGUID": 9785540404026015327,
+                        "meshGUID": 0,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
@@ -267,7 +272,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 308,
+            "id": 34,
             "name": "Layer 3",
             "transform": {
                 "position": [
@@ -343,7 +348,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 310,
+                    "id": 36,
                     "name": "FloorQ1",
                     "transform": {
                         "position": [
@@ -416,7 +421,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 311,
+                    "id": 37,
                     "name": "FloorQ2",
                     "transform": {
                         "position": [
@@ -489,7 +494,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 312,
+                    "id": 38,
                     "name": "FloorQ3",
                     "transform": {
                         "position": [
@@ -562,11 +567,11 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 313,
+                    "id": 39,
                     "name": "FloorQ4",
                     "transform": {
                         "position": [
-                            0.0,
+                            -0.9432463645935059,
                             0.0,
                             0.0
                         ],
@@ -587,7 +592,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 309,
+            "id": 35,
             "name": "SeaFloor",
             "transform": {
                 "position": [
@@ -612,9 +617,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 314,
+            "id": 40,
             "name": "BrinePoolSurface",
-            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "prefab": "BrinePoolSurface.json",
             "transform": {
                 "position": [
                     176.1666717529297,
@@ -629,7 +634,7 @@
                 ],
                 "scale": [
                     28.123340606689453,
-                    0.47999998927116394,
+                    1.0820000171661377,
                     29.756515502929688
                 ]
             }
