@@ -12,17 +12,21 @@
 
 namespace Droplet::Common
 {
+    /// The standard data passed to each shared
     struct PushConstantData
     {
         glm::mat4 world{};
         float cameraDir[4]{};
         float cameraPos[4]{};
         float clearCol[4]{};
-        glm::float32_t time{0};
+        glm::float32_t time{0}; ///< Total time, not delta
         std::uint32_t textureID{0};
         std::uint32_t lightCount{0};
         std::uint32_t lightBuffer{0};
     };
+    // we do this assert to ensure the data is aligned properly. It needs to match the shaders.
+    static_assert(sizeof(PushConstantData) == 128, "the push constants game shaders declare");
+    
 
     /// @brief The view's matrices at set 0, binding 0 of the scene shaders
     struct ViewProjectionBuffer

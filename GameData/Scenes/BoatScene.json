@@ -1,4 +1,9 @@
 {
+    "gravity": [
+        0.0,
+        -9.8100004196167,
+        0.0
+    ],
     "name": "BoatScene",
     "octreeExt": 100.0,
     "octreeMaxDepth": 6,
@@ -106,6 +111,7 @@
                                 ],
                                 "debugDraw": true,
                                 "drawLayerMask": 65535,
+                                "postEffects": [],
                                 "priority": 0,
                                 "resolution": [
                                     1280,
@@ -315,7 +321,7 @@
                     "drawLayer": 1,
                     "id": 7,
                     "name": "Pod Exterior",
-                    "prefab": "GameData\\Prefabs\\Pod Exterior.json",
+                    "prefab": "Pod Exterior.json",
                     "transform": {
                         "position": [
                             0.0,
@@ -341,7 +347,7 @@
                     "drawLayer": 1,
                     "id": 8,
                     "name": "Pod Interior",
-                    "prefab": "GameData\\Prefabs\\Pod Interior.json",
+                    "prefab": "Pod Interior.json",
                     "transform": {
                         "position": [
                             0.0,
@@ -522,7 +528,7 @@
             "drawLayer": 1,
             "id": 20,
             "name": "RonnyCutout",
-            "prefab": "GameData\\Prefabs\\RonnyCutout.json",
+            "prefab": "RonnyCutout.json",
             "transform": {
                 "position": [
                     -0.007607358507812023,
@@ -1922,6 +1928,7 @@
                         ],
                         "debugDraw": false,
                         "drawLayerMask": 65535,
+                        "postEffects": [],
                         "priority": 0,
                         "resolution": [
                             1024,
@@ -1943,15 +1950,60 @@
                     -29.541584014892578
                 ],
                 "rotation": [
-                    0.8738900423049927,
-                    0.10813362151384354,
-                    0.4702218770980835,
-                    -0.059284403920173645
+                    0.8738901615142822,
+                    0.10813363641500473,
+                    0.47022193670272827,
+                    -0.05928441137075424
                 ],
                 "scale": [
                     0.9999848008155823,
                     0.9999997019767761,
                     0.999984860420227
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 1.0,
+                        "outerAngle": 30.0,
+                        "range": 100.0,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 56,
+            "name": "Empty Node",
+            "transform": {
+                "position": [
+                    -0.010641813278198242,
+                    2.716676712036133,
+                    1.194319725036621
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             }
         }

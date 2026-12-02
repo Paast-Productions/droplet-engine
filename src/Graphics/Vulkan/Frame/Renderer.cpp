@@ -33,10 +33,10 @@ using namespace Droplet;
 
 namespace
 {
-    constexpr auto FULLSCREEN_SHADER_PATH = ROOT_PATH "/Assets/Shaders/fullscreen.vs.slang"; ///< fullscreen-triangle vertex shader
-    constexpr auto POST_PROCESSING_SHADER_PATH = ROOT_PATH "/Assets/Shaders/postprocess.fs.slang"; ///< post-process fragment shader
-    constexpr auto EFFECT_SHADER_PATH = ROOT_PATH "/Assets/Shaders/postprocess.cs.slang"; ///< post-process compute shader
-    constexpr auto SCENE_SHADER_PATH = ROOT_PATH "/Assets/Shaders/scene.slang"; ///< scene vertex + fragment shader
+    constexpr auto FULLSCREEN_SHADER_PATH = ROOT_PATH "/Assets/Shader/fullscreen.VS.slang"; ///< fullscreen-triangle vertex shader
+    constexpr auto POST_PROCESSING_SHADER_PATH = ROOT_PATH "/Assets/Shader/postprocess.FS.slang"; ///< post-process fragment shader
+    constexpr auto EFFECT_SHADER_PATH = ROOT_PATH "/Assets/Shader/postprocess.CS.slang"; ///< post-process compute shader
+    constexpr auto SCENE_SHADER_PATH = ROOT_PATH "/Assets/Shader/scene.slang"; ///< scene vertex + fragment shader
 
     /// The renderer's own default scene shader, drawn with until the default pair production names is ready
     constexpr GUID BUILT_IN_SCENE_SHADER = GuidFromName("shader/built-in-scene");

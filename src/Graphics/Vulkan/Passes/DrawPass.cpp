@@ -137,7 +137,7 @@ namespace Droplet::Graphics::Vulkan
     {
         return Common::ShaderDesc{
             .moduleName = "vertex_color",
-            .sourcePath = ROOT_PATH "/Assets/Shaders/vertex_color.slang",
+            .sourcePath = ROOT_PATH "/Assets/Shader/vertex_color.slang",
             .vertexEntry = "vMain",
             .fragmentEntry = "fMain"
         };
