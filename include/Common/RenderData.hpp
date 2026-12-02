@@ -22,7 +22,7 @@ namespace Droplet::Common
         glm::float32_t time{0}; ///< Total time, not delta
         std::uint32_t textureID{0};
         std::uint32_t lightCount{0};
-        std::uint32_t lightBuffer{0};
+        std::uint32_t lightBuffer{0}; ///< index of lights storage buffer
     };
     // we do this assert to ensure the data is aligned properly. It needs to match the shaders.
     static_assert(sizeof(PushConstantData) == 128, "the push constants game shaders declare");
