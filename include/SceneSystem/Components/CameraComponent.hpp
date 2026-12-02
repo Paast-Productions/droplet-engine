@@ -84,6 +84,7 @@ namespace Droplet::Scene
         Common::RenderTargetDesc m_target { };
 		glm::ivec2 m_resolution{ 256, 256 };
 		bool m_dirty{ true };
+		bool m_camPosDirty{ true };
 
 		bool m_autoRender{ true };
 		bool m_manualRender{ false };
