@@ -67,17 +67,23 @@ namespace Droplet::Graphics::Vulkan
         }
         if (const auto failedIt = m_failed.find(upload.id); failedIt != m_failed.end() && failedIt->second >= upload.
             revision)
+        {
             return false;
+        }
 
         try
         {
             constexpr std::uint32_t SPIRV_MAGIC = 0x07230203;
             if (upload.spirv.empty() || upload.spirv.size() % sizeof(std::uint32_t) != 0)
+            {
                 throw std::invalid_argument("no SPIR-V, or not whole words");
+            }
             std::vector<std::uint32_t> words(upload.spirv.size() / sizeof(std::uint32_t));
             std::memcpy(words.data(), upload.spirv.data(), upload.spirv.size());
             if (words.front() != SPIRV_MAGIC)
+            {
                 throw std::invalid_argument("not SPIR-V");
+            }
             Set(upload.id, ShaderCreateInfo{
                     .spirv = std::move(words), .stage = stage, .entrypoint = upload.entryPoint
                 });
@@ -200,7 +206,9 @@ namespace Droplet::Graphics::Vulkan
     const Shader& ShaderLibrary::Get(GUID id, vk::ShaderStageFlagBits stage) const
     {
         if (const Shader* shader = Find(id, stage))
+        {
             return *shader;
+        }
         throw std::runtime_error("ShaderLibrary: unknown shader GUID");
     }
 
@@ -218,7 +226,9 @@ namespace Droplet::Graphics::Vulkan
         for (const Render::PipelineHandle candidate : candidates)
         {
             if (const Entry* entry = m_pipelines.Get(candidate); entry && entry->desc == desc)
+            {
                 return candidate;
+            }
         }
 
         // the created stage for each GUID the group uses; an unused stage stays null
@@ -251,8 +261,12 @@ namespace Droplet::Graphics::Vulkan
     void PipelineLibrary::Clear()
     {
         for (const auto& [key, handles] : m_lookup)
+        {
             for (const Render::PipelineHandle handle : handles)
+            {
                 m_pipelines.Remove(handle);
+            }
+        }
         m_lookup.clear();
     }
 }

@@ -36,13 +36,21 @@ namespace
         const std::unordered_map<GUID, Render::TargetHandle>& targetHandles)
     {
         if (texture.GUID == C_INVALID_GUID)
+        {
             return gpu.WhiteTexture(); // no texture on purpose: not a missing one
+        }
         if (!texture.isRenderTarget)
+        {
             return gpu.ResolveTexture(texture.GUID);
+        }
         if (const Render::TargetHandle target = ResolveTarget(texture.GUID, targetHandles); target.IsValid())
+        {
             return target;
+        }
         if (const Render::TargetHandle idle = gpu.FindTarget(texture.GUID); idle.IsValid())
+        {
             return idle; // its last image
+        }
         return gpu.PlaceholderTexture(); // never rendered
     }
 
@@ -78,22 +86,30 @@ namespace
      * @returns Where each packed mesh ended up
      */
     std::unordered_map<const Common::DynamicMeshData*, PackedDynamicDraw> PackStreamedMeshes(
-        const Render::RenderWorld& world, std::span<const Render::ViewPlan> plans, Render::PreparedFrame& frame)
+        const Render::RenderWorld& world,
+        std::span<const Render::ViewPlan> plans,
+        Render::PreparedFrame& frame)
     {
         std::vector<const Common::DynamicMeshData*> meshes;
         std::vector<std::uint32_t> strides;
         for (std::size_t cameraIndex = 0; cameraIndex < world.cameras.size(); ++cameraIndex)
         {
             if (!plans[cameraIndex].drawn)
+            {
                 continue;
+            }
             for (const Common::RenderData& object : world.cameras[cameraIndex].renderData)
             {
                 const Common::DynamicMeshData* mesh = object.dynamicMesh.get();
                 if (!mesh || mesh->id != Droplet::C_INVALID_GUID || std::ranges::find(meshes, mesh) != meshes.end())
+                {
                     continue;
+                }
                 meshes.push_back(mesh);
                 if (std::ranges::find(strides, mesh->vertexStride) == strides.end())
+                {
                     strides.push_back(mesh->vertexStride);
+                }
             }
         }
 
@@ -108,16 +124,26 @@ namespace
             {
                 if (mesh->vertexStride != stride || stride == 0 || mesh->vertexData.empty() ||
                     mesh->vertexData.size() % stride != 0)
-                    continue;
-                const auto meshVertices = static_cast<std::uint32_t>(mesh->vertexData.size() / stride);
-                if (std::ranges::any_of(mesh->indices, [meshVertices](std::uint32_t index)
                 {
-                    return index >= meshVertices;
-                }))
                     continue;
+                }
+                const auto meshVertices = static_cast<std::uint32_t>(mesh->vertexData.size() / stride);
+                if (std::ranges::any_of(
+                    mesh->indices,
+                    [meshVertices](std::uint32_t index)
+                    {
+                        return index >= meshVertices;
+                    }
+                ))
+                {
+                    continue;
+                }
 
-                frame.dynamicVertexData.insert(frame.dynamicVertexData.end(), mesh->vertexData.begin(),
-                                               mesh->vertexData.end());
+                frame.dynamicVertexData.insert(
+                    frame.dynamicVertexData.end(),
+                    mesh->vertexData.begin(),
+                    mesh->vertexData.end()
+                );
                 PackedDynamicDraw& result = packed[mesh];
                 result.packed = true;
                 result.vertexByteOffset = groupStart;
@@ -132,7 +158,9 @@ namespace
                     result.first = static_cast<std::uint32_t>(frame.dynamicIndices.size());
                     result.count = static_cast<std::uint32_t>(mesh->indices.size());
                     for (const std::uint32_t index : mesh->indices)
+                    {
                         frame.dynamicIndices.push_back(groupVertices + index);
+                    }
                 }
                 groupVertices += meshVertices;
             }
@@ -144,18 +172,23 @@ namespace
     std::uint64_t ReportKey(const Common::DynamicMeshData& mesh)
     {
         if (mesh.id != Droplet::C_INVALID_GUID)
+        {
             return mesh.id;
+        }
         std::uint64_t key = mesh.vertexStride;
         for (const Common::VertexAttribute& attribute : mesh.attributes)
+        {
             key = key * 1099511628211ull ^ (attribute.location << 16 | static_cast<std::uint32_t>(attribute.format) << 8
                 | attribute.offset);
+        }
         return key;
     }
 
     /// @brief Orders a view's dynamic items (opaque, blended, no depth test) and merges neighbours that share all state
     ///        and follow each other in the packed geometry: one draw call each
-    void BatchDynamicItems(std::vector<std::pair<std::uint32_t, Render::DynamicDrawItem>>& rankedItems,
-                           std::vector<Render::DynamicDrawItem>& items)
+    void BatchDynamicItems(
+        std::vector<std::pair<std::uint32_t, Render::DynamicDrawItem>>& rankedItems,
+        std::vector<Render::DynamicDrawItem>& items)
     {
         std::ranges::stable_sort(rankedItems, {}, &std::pair<std::uint32_t, Render::DynamicDrawItem>::first);
         for (auto& [rank, item] : rankedItems)
@@ -185,7 +218,7 @@ namespace
             std::uint32_t rank = 2u;
             std::uint32_t textureIndex = 0u;
             // item.texture can be either a texture or a render target, never both
-            if (const Render::TextureHandle* texture = std::get_if<Render::TextureHandle>(&item.texture); 
+            if (const Render::TextureHandle* texture = std::get_if<Render::TextureHandle>(&item.texture);
                 texture && texture->IsValid())
             {
                 rank = 0u;
@@ -198,12 +231,14 @@ namespace
             }
             return std::tuple{item.pipeline.index, rank, textureIndex, item.mesh.index};
         };
-         
-        std::ranges::stable_sort(items,
-                                 [&](const Render::DrawItem& lhs, const Render::DrawItem& rhs)
-                                 {
-                                     return sortKey(lhs) < sortKey(rhs);
-                                 });
+
+        std::ranges::stable_sort(
+            items,
+            [&](const Render::DrawItem& lhs, const Render::DrawItem& rhs)
+            {
+                return sortKey(lhs) < sortKey(rhs);
+            }
+        );
     }
 }
 
@@ -213,14 +248,16 @@ Render::PreparedFrame Vulkan::Prepare(
     const Vulkan::PrepareContext& context)
 {
     ZoneScoped
-    
+
     GpuResourceManager& gpu = context.gpu;
 
     // default shaders for the frame: use the world's once they are available in the rscman, fallback to built-in ones
-    const ShaderGroup defaultShaders = context.shaders.ResolveDefault({
-        .vertex = world.defaultVertexShader,
-        .fragment = world.defaultFragmentShader
-    });
+    const ShaderGroup defaultShaders = context.shaders.ResolveDefault(
+        {
+            .vertex = world.defaultVertexShader,
+            .fragment = world.defaultFragmentShader
+        }
+    );
 
     // 1. render targets: one per drawn camera
     std::unordered_map<GUID, Render::TargetHandle> targetHandles;
@@ -239,14 +276,20 @@ Render::PreparedFrame Vulkan::Prepare(
 
     // 2. streamed dynamic meshes, packed once
     const auto packedStreamed = PackStreamedMeshes(world, plans, frame);
-    const bool usesVertexColor = std::ranges::any_of(world.cameras, [](const Common::CameraRenderData& camera)
-    {
-        return std::ranges::any_of(camera.renderData, [](const Common::RenderData& object)
+    const bool usesVertexColor = std::ranges::any_of(
+        world.cameras,
+        [](const Common::CameraRenderData& camera)
         {
-            return object.dynamicMesh && DrawPass::InterfaceOf(*object.dynamicMesh) ==
-                DrawPass::MeshInterface::VertexColor;
-        });
-    });
+            return std::ranges::any_of(
+                camera.renderData,
+                [](const Common::RenderData& object)
+                {
+                    return object.dynamicMesh && DrawPass::InterfaceOf(*object.dynamicMesh) ==
+                        DrawPass::MeshInterface::VertexColor;
+                }
+            );
+        }
+    );
     const bool vertexColorReady = usesVertexColor &&
         context.shaders.GetOrCreate(DrawPass::VERTEX_COLOR_SHADER, DrawPass::VertexColorShaderAsset());
 
@@ -260,11 +303,15 @@ Render::PreparedFrame Vulkan::Prepare(
         const Common::CameraRenderData& camera = world.cameras[cameraIndex];
         const Render::ViewPlan& plan = plans[cameraIndex];
         if (!plan.drawn)
+        {
             continue;
+        }
         const Render::TargetHandle target = ResolveTarget(camera.target.id, targetHandles);
         const GpuRenderTarget* gpuTarget = gpu.Find(target);
         if (!gpuTarget)
+        {
             continue; // nothing to draw into
+        }
         // read now: creating a history below can grow the target pool and move gpuTarget
         const vk::Format colorFormat = gpuTarget->target.Format();
         const glm::mat4 view = camera.camera.GetViewMatrix();
@@ -294,7 +341,9 @@ Render::PreparedFrame Vulkan::Prepare(
         for (const GUID readId : plan.readIds)
         {
             if (const Render::TargetHandle read = ResolveTarget(readId, targetHandles); read.IsValid())
+            {
                 list.reads.push_back(read);
+            }
         }
 
         // targets sampled as last frame's copy: the view's own (a view cannot sample what it draws into), and reads
@@ -307,13 +356,17 @@ Render::PreparedFrame Vulkan::Prepare(
         {
             const Render::TargetHandle previous = ResolveTarget(previousId, targetHandles);
             if (!previous.IsValid())
+            {
                 continue;
+            }
             const Render::TargetHandle history = gpu.GetOrCreateHistory(previous);
 
             substitutes.push_back({.target = previous, .history = history});
 
             if (history.IsValid())
+            {
                 list.previousReads.push_back(history);
+            }
         }
 
         // an object's texture: a target the view draws into, or reads across a loop, is sampled as its history
@@ -351,24 +404,32 @@ Render::PreparedFrame Vulkan::Prepare(
                 const Common::TextData& text = *source.textData;
 
                 if (!text.glyphInstances || text.glyphInstances->empty())
+                {
                     continue;
+                }
 
                 const Render::TextureHandle fontTexture = gpu.FindTexture(text.fontGUID);
                 if (!fontTexture.IsValid())
+                {
                     continue;
+                }
 
                 const auto& instances = *text.glyphInstances;
                 if (instances.size() > std::numeric_limits<uint32_t>::max() - frame.glyphInstances.size())
+                {
                     throw std::runtime_error("Too many glyph instances in prepared frame.");
+                }
 
                 const auto firstInstance = static_cast<uint32_t>(frame.glyphInstances.size());
 
                 frame.glyphInstances.insert(frame.glyphInstances.end(), instances.begin(), instances.end());
 
                 const auto pipeline = context.pipelines.GetOrCreate(
-                    context.textPass.MakePipelineDesc(colorFormat, context.depthFormat));
+                    context.textPass.MakePipelineDesc(colorFormat, context.depthFormat)
+                );
 
-                list.textItems.push_back(Render::TextDrawItem{
+                list.textItems.push_back(
+                    Render::TextDrawItem{
                         .model = source.transform,
                         .color = text.color,
                         .pipeline = pipeline,
@@ -396,16 +457,21 @@ Render::PreparedFrame Vulkan::Prepare(
                 if (meshInterface == DrawPass::MeshInterface::None)
                 {
                     if (context.reportedMeshes.insert(ReportKey(mesh)).second)
+                    {
                         std::println(
                             "Prepare: dynamic mesh {:016x} has a vertex layout no built-in shader reads (position "
                             "float3 at 0, then normal float3 and uv float2, or a float4 or unorm8x4 colour). Not drawn",
-                            mesh.id);
+                            mesh.id
+                        );
+                    }
                     continue;
                 }
                 const bool vertexColor = meshInterface == DrawPass::MeshInterface::VertexColor;
                 const bool particle = meshInterface == DrawPass::MeshInterface::Particle;
                 if (vertexColor && !vertexColorReady)
+                {
                     continue;
+                }
                 // particles have their own vertex layout, so scene shaders cannot stand in for them
                 const ShaderGroup shaders = vertexColor
                                                 ? ShaderGroup{
@@ -413,18 +479,28 @@ Render::PreparedFrame Vulkan::Prepare(
                                                     .fragment = DrawPass::VERTEX_COLOR_SHADER
                                                 }
                                                 : context.shaders.Resolve(
-                                                    objectShaders, particle
-                                                                       ? ShaderGroup()
-                                                                       : defaultShaders);
+                                                    objectShaders,
+                                                    particle
+                                                        ? ShaderGroup()
+                                                        : defaultShaders
+                                                );
                 if (!shaders.IsValid())
+                {
                     continue;
+                }
 
                 const Render::ImageBinding material = vertexColor
                                                           ? Render::ImageBinding{gpu.WhiteTexture()}
                                                           : materialOf(source.texData);
                 const Render::PipelineHandle pipeline = context.pipelines.GetOrCreate(
-                    context.scenePass.MakeMeshPipelineDesc(shaders,
-                                                           mesh, colorFormat, context.depthFormat, source.transparent));
+                    context.scenePass.MakeMeshPipelineDesc(
+                        shaders,
+                        mesh,
+                        colorFormat,
+                        context.depthFormat,
+                        source.transparent
+                    )
+                );
                 const bool blended = vertexColor || particle || source.transparent;
 
                 if (mesh.id != C_INVALID_GUID)
@@ -432,7 +508,9 @@ Render::PreparedFrame Vulkan::Prepare(
                     // kept on the GPU: uploaded before Prepare
                     const Render::MeshHandle handle = gpu.FindDynamicMesh(mesh.id);
                     if (!handle.IsValid())
+                    {
                         continue;
+                    }
                     Render::DrawItem item{
                         .model = source.transform,
                         .pipeline = pipeline,
@@ -440,31 +518,40 @@ Render::PreparedFrame Vulkan::Prepare(
                         .texture = material
                     };
                     if (!mesh.depthTest)
+                    {
                         list.lateItems.push_back(std::move(item));
+                    }
                     else if (blended)
                     {
                         const glm::vec3 offset = glm::vec3(source.transform[3]) - list.cameraPosition;
                         transparentItems.emplace_back(glm::dot(offset, offset), std::move(item));
                     }
                     else
+                    {
                         list.items.push_back(std::move(item));
+                    }
                     continue;
                 }
 
                 // streamed: packed for this frame
                 const auto packed = packedStreamed.find(&mesh);
                 if (packed == packedStreamed.end())
+                {
                     continue;
+                }
                 const std::uint32_t rank = !mesh.depthTest ? 2u : (blended ? 1u : 0u);
-                rankedDynamic.emplace_back(rank, Render::DynamicDrawItem{
-                                               .model = source.transform,
-                                               .pipeline = pipeline,
-                                               .material = material,
-                                               .vertexByteOffset = packed->second.vertexByteOffset,
-                                               .indexed = packed->second.indexed,
-                                               .first = packed->second.first,
-                                               .count = packed->second.count
-                                           });
+                rankedDynamic.emplace_back(
+                    rank,
+                    Render::DynamicDrawItem{
+                        .model = source.transform,
+                        .pipeline = pipeline,
+                        .material = material,
+                        .vertexByteOffset = packed->second.vertexByteOffset,
+                        .indexed = packed->second.indexed,
+                        .first = packed->second.first,
+                        .count = packed->second.count
+                    }
+                );
                 continue;
             }
 
@@ -481,14 +568,21 @@ Render::PreparedFrame Vulkan::Prepare(
                 .shaders = context.shaders.Resolve(objectShaders, defaultShaders)
             };
             if (!object.shaders.IsValid())
+            {
                 continue; // no pipeline to draw it with
+            }
 
             const Render::ImageBinding material = object.baseColor;
             Render::DrawItem item{
                 .model = source.transform,
-                .pipeline = context.pipelines.GetOrCreate(context.scenePass.MakePipelineDesc(
-                    object.shaders,
-                    colorFormat, context.depthFormat, source.transparent)),
+                .pipeline = context.pipelines.GetOrCreate(
+                    context.scenePass.MakePipelineDesc(
+                        object.shaders,
+                        colorFormat,
+                        context.depthFormat,
+                        source.transparent
+                    )
+                ),
                 .mesh = object.mesh,
                 .texture = material
             };
@@ -498,7 +592,9 @@ Render::PreparedFrame Vulkan::Prepare(
                 transparentItems.emplace_back(glm::dot(offset, offset), std::move(item));
             }
             else
+            {
                 list.items.push_back(std::move(item));
+            }
         }
         SortForBinding(list.items);
 
@@ -507,7 +603,9 @@ Render::PreparedFrame Vulkan::Prepare(
         // transparent draws blend over what is behind them: farthest from the camera first
         std::ranges::stable_sort(transparentItems, std::ranges::greater{}, &std::pair<float, Render::DrawItem>::first);
         for (auto& [depth, item] : transparentItems)
+        {
             list.items.push_back(std::move(item));
+        }
 
         frame.views.push_back(std::move(list));
     }
