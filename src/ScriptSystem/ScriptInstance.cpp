@@ -62,11 +62,11 @@ void ScriptInstance::OnStart()
 	}
 }
 
-void ScriptInstance::OnUpdate(float deltatime)
+void ScriptInstance::OnUpdate(float p_deltaTime)
 {
 	if (m_onUpdate.valid())
 	{
-		sol::protected_function_result result = m_onUpdate(deltatime);
+		sol::protected_function_result result = m_onUpdate(p_deltaTime);
 
 		if (!result.valid())
 		{
@@ -99,11 +99,11 @@ void Droplet::Script::ScriptInstance::OnDestroy()
 	m_onDestroy = sol::nil;
 }
 
-void ScriptInstance::OnTriggerStay(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+void ScriptInstance::OnTriggerStay(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
 {
 	if (m_onTriggerStay.valid())
 	{
-		sol::protected_function_result result = m_onTriggerStay(deltatime, p_otherNode);
+		sol::protected_function_result result = m_onTriggerStay(p_deltaTime, p_otherNode);
 		if (!result.valid())
 		{
 			sol::error err = result;
@@ -112,12 +112,12 @@ void ScriptInstance::OnTriggerStay(float deltatime, const std::shared_ptr<Drople
 	}
 }
 
-void ScriptInstance::OnTriggerEnter(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+void ScriptInstance::OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
 {
 	ZoneScoped;
 	if (m_onTriggerEnter.valid())
 	{
-		sol::protected_function_result result = m_onTriggerEnter(deltatime, p_otherNode);
+		sol::protected_function_result result = m_onTriggerEnter(p_deltaTime, p_otherNode);
 		if (!result.valid())
 		{
 			sol::error err = result;
@@ -126,12 +126,12 @@ void ScriptInstance::OnTriggerEnter(float deltatime, const std::shared_ptr<Dropl
 	}
 }
 
-void ScriptInstance::OnTriggerExit(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+void ScriptInstance::OnTriggerExit(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
 {
 	ZoneScoped;
 	if (m_onTriggerExit.valid())
 	{
-		sol::protected_function_result result = m_onTriggerExit(deltatime, p_otherNode);
+		sol::protected_function_result result = m_onTriggerExit(p_deltaTime, p_otherNode);
 		if (!result.valid())
 		{
 			sol::error err = result;
