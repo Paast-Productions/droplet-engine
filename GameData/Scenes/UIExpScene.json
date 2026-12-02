@@ -1,5 +1,5 @@
 {
-    "name": "UIExperimentScene",
+    "name": "UIExpScene",
     "octreeExt": 100.0,
     "octreeMaxDepth": 6,
     "octreeMaxNodes": 32,
@@ -43,7 +43,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 37,
+            "id": 2,
             "name": "Camera Node",
             "transform": {
                 "position": [
@@ -94,7 +94,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 38,
+            "id": 3,
             "name": "cameraMesh",
             "transform": {
                 "position": [
@@ -148,7 +148,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 40,
+                    "id": 5,
                     "name": "UI node",
                     "transform": {
                         "position": [
@@ -197,7 +197,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 39,
+            "id": 4,
             "name": "UI prop canvas",
             "transform": {
                 "position": [
@@ -248,7 +248,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 41,
+            "id": 6,
             "name": "Output",
             "transform": {
                 "position": [
