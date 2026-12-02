@@ -161,8 +161,8 @@ namespace Droplet::Scene
 		void SetInheritVelocity(float inheritVelocity);
 		void SetLifetimeRange(const FloatRange &range);
 		void SetSpeedRange(const FloatRange &range);
-		void SetWidthRange(const FloatRange &range);
-		void SetHeightRange(const FloatRange &range);
+		void SetSizeRange(const FloatRange &range);
+		void SetAspectRange(const FloatRange &range);
 		void SetRotationRange(const FloatRange &range);
 		void SetBillboardOffset(const glm::vec2 &offset);
 		void SetAngularVelocityRange(const FloatRange &range);
@@ -206,8 +206,8 @@ namespace Droplet::Scene
 
 		[[nodiscard]] FloatRange GetLifetimeRange() const { return m_lifetimeRange; }
 		[[nodiscard]] FloatRange GetSpeedRange() const { return m_speedRange; }
-		[[nodiscard]] FloatRange GetWidthRange() const { return m_widthRange; }
-		[[nodiscard]] FloatRange GetHeightRange() const { return m_heightRange; }
+		[[nodiscard]] FloatRange GetSizeRange() const { return m_sizeRange; }
+		[[nodiscard]] FloatRange GetAspectRange() const { return m_aspectRange; }
 		[[nodiscard]] FloatRange GetRotationRange() const { return m_rotationRange; }
 		[[nodiscard]] glm::vec2 GetBillboardOffset() const { return m_billboardOffset; }
 		[[nodiscard]] FloatRange GetAngularVelocityRange() const { return m_angularVelocityRange; }
@@ -255,6 +255,11 @@ namespace Droplet::Scene
 
 		void GenerateParticleMesh();
 
+		/// @brief Sorts the particles along a given axis using bubble sort, for better transparency rendering.
+		/// @param p_vec The axis to sort along, in world space. Does not need to be normalized.
+		/// @param p_iterations The number of bubble sort iterations to perform. More iterations = better sorting, but slower.
+		void SortAlongVector(const glm::vec3 &p_vec, int p_iterations);
+
 	protected:
 		void StartImpl() override;
 		void UpdateImpl() override;
@@ -295,7 +300,7 @@ namespace Droplet::Scene
 
 		bool m_playing = false;
 		bool m_paused = false;
-		bool m_playOnAwake = true;
+		bool m_playOnAwake = false;
 		bool m_looping = true;
 		bool m_transparent = true;
 		glm::vec2 m_billboardOffset = glm::vec2(0.0f);
@@ -340,9 +345,9 @@ namespace Droplet::Scene
 		DirectionMode m_directionMode = DirectionMode::Shape;
 		FloatRange m_lifetimeRange{ 1.0f, 2.0f };
 		FloatRange m_speedRange{ 5.0f, 5.0f };
-		FloatRange m_widthRange{ 0.1f, 0.1f };
-		FloatRange m_heightRange{ 0.1f, 0.1f };
-		FloatRange m_rotationRange{ 0.0f, 360.0f };
+		FloatRange m_sizeRange{ 0.1f, 0.1f };
+		FloatRange m_aspectRange{ 1.0f, 1.0f };
+		FloatRange m_rotationRange{ 0.0f, 0.0f };
 		FloatRange m_angularVelocityRange{ 0.0f, 0.0f };
 		ColorRange m_startColorRange{};
 

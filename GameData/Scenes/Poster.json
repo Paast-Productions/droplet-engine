@@ -270,6 +270,10 @@
                             0.0,
                             0.0
                         ],
+                        "aspectRange": [
+                            1.0,
+                            1.0
+                        ],
                         "billboardOffset": [
                             0.0,
                             0.0
@@ -317,10 +321,6 @@
                         "gravityModifier": 0.0,
                         "gsDisplayName": "ParticleLit.GS",
                         "gsGUID": 834325056240172494,
-                        "heightRange": [
-                            0.5,
-                            0.5
-                        ],
                         "inheritVelocity": 0.0,
                         "lifetimeRange": [
                             1.0,
@@ -413,6 +413,10 @@
                             ],
                             "type": 0
                         },
+                        "sizeRange": [
+                            0.29499998688697815,
+                            1.0
+                        ],
                         "speedRange": [
                             5.0,
                             5.0
@@ -438,15 +442,15 @@
                             5.0,
                             0.0
                         ],
-                        "textureDisplayName": "White",
-                        "textureGUID": 13855953862202670664,
+                        "textureDisplayName": "Particle2",
+                        "textureGUID": 4458026237732665319,
                         "tileIndex": 0,
                         "tileRange": [
                             0,
                             0
                         ],
                         "tileSelection": 0,
-                        "timeScale": 0.0,
+                        "timeScale": 0.0949999988079071,
                         "transparent": true,
                         "turbulenceFrequency": 1.0,
                         "turbulenceStrength": 0.0,
@@ -485,11 +489,7 @@
                             "type": 0
                         },
                         "vsDisplayName": "Particle.VS",
-                        "vsGUID": 697027261207849031,
-                        "widthRange": [
-                            0.5,
-                            0.5
-                        ]
+                        "vsGUID": 697027261207849031
                     },
                     "id": 1,
                     "type": "ParticleEmitterComponent"
@@ -531,9 +531,9 @@
                             1.0
                         ],
                         "innerAngle": 20.0,
-                        "intensity": 9.199999809265137,
+                        "intensity": 2.700000047683716,
                         "outerAngle": 30.0,
-                        "range": 12.699999809265137,
+                        "range": 7.699999809265137,
                         "type": 0
                     },
                     "id": 1,
@@ -545,9 +545,9 @@
             "name": "Light",
             "transform": {
                 "position": [
-                    -0.7743290662765503,
-                    56.76911163330078,
-                    25.539936065673828
+                    7.900753021240234,
+                    58.32318115234375,
+                    25.99769401550293
                 ],
                 "rotation": [
                     1.0,

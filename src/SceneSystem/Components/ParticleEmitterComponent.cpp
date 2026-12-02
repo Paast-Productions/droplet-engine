@@ -69,6 +69,26 @@ ParticleEmitterComponent::ScalarCurve ParticleEmitterComponent::MakeDefaultCurve
 	return curve;
 }
 
+void ParticleEmitterComponent::SortAlongVector(const glm::vec3 &p_vec, int p_iterations)
+{
+	for (int iter = 0; iter < p_iterations; ++iter)
+	{
+		bool swapped = false;
+		for (std::size_t i = 1; i < m_particles.size(); ++i)
+		{
+			const float dotPrev = glm::dot(m_particles[i - 1].position, p_vec);
+			const float dotCurr = glm::dot(m_particles[i].position, p_vec);
+			if (dotPrev < dotCurr)
+			{
+				std::swap(m_particles[i - 1], m_particles[i]);
+				swapped = true;
+			}
+		}
+		if (!swapped)
+			break;
+	}
+}
+
 void ParticleEmitterComponent::StartImpl()
 {
 	SetRenderable();
@@ -162,8 +182,8 @@ void ParticleEmitterComponent::SetEmissionRateRange(const FloatRange &range)
 void ParticleEmitterComponent::SetInheritVelocity(float inheritVelocity) { m_inheritVelocity = std::max(0.0f, inheritVelocity); }
 void ParticleEmitterComponent::SetLifetimeRange(const FloatRange &range) { m_lifetimeRange = { std::max(0.001f, range.min), std::max(0.001f, range.max) }; }
 void ParticleEmitterComponent::SetSpeedRange(const FloatRange &range) { m_speedRange = range; }
-void ParticleEmitterComponent::SetWidthRange(const FloatRange &range) { m_widthRange = { std::max(0.0f, range.min), std::max(0.0f, range.max) }; }
-void ParticleEmitterComponent::SetHeightRange(const FloatRange &range) { m_heightRange = { std::max(0.0f, range.min), std::max(0.0f, range.max) }; }
+void ParticleEmitterComponent::SetSizeRange(const FloatRange &range) { m_sizeRange = { std::max(0.0f, range.min), std::max(0.0f, range.max) }; }
+void ParticleEmitterComponent::SetAspectRange(const FloatRange &range) { m_aspectRange = { std::max(0.0f, range.min), std::max(0.0f, range.max) }; }
 void ParticleEmitterComponent::SetRotationRange(const FloatRange &range) { m_rotationRange = range; }
 void ParticleEmitterComponent::SetBillboardOffset(const glm::vec2 &offset) { m_billboardOffset = offset; }
 void ParticleEmitterComponent::SetAngularVelocityRange(const FloatRange &range) { m_angularVelocityRange = range; }
@@ -551,7 +571,16 @@ void ParticleEmitterComponent::SpawnParticle()
 	particle.velocity = worldDirection * speed;
 	if (m_simulationSpace == SimulationSpace::World)
 		particle.velocity += m_emitterVelocity * m_inheritVelocity;
-	particle.baseSize = glm::vec2(RandomFloat(m_widthRange.min, m_widthRange.max), RandomFloat(m_heightRange.min, m_heightRange.max));
+	float size = RandomFloat(m_sizeRange.min, m_sizeRange.max);
+	float aspect = 1.0f;
+	// Randomize aspect, avoiding bias towards aspects above 1.0 (ex: range 0.5-1.0 should be the same as 1.0-2.0)
+	if (m_aspectRange.min > 0.0f && m_aspectRange.max > 0.0f)
+	{
+		const float logMin = std::log(m_aspectRange.min);
+		const float logMax = std::log(m_aspectRange.max);
+		aspect = std::exp(RandomFloat(logMin, logMax));
+	}
+	particle.baseSize = glm::vec2(size * aspect, size);
 	particle.size = particle.baseSize;
 	particle.rotation = glm::radians(RandomFloat(m_rotationRange.min, m_rotationRange.max));
 	particle.angularVelocity = glm::radians(RandomFloat(m_angularVelocityRange.min, m_angularVelocityRange.max));
@@ -1114,8 +1143,8 @@ nlohmann::json ParticleEmitterComponent::SerializeImpl()
 
 	json["lifetimeRange"] = { m_lifetimeRange.min, m_lifetimeRange.max };
 	json["speedRange"] = { m_speedRange.min, m_speedRange.max };
-	json["widthRange"] = { m_widthRange.min, m_widthRange.max };
-	json["heightRange"] = { m_heightRange.min, m_heightRange.max };
+	json["sizeRange"] = { m_sizeRange.min, m_sizeRange.max };
+	json["aspectRange"] = { m_aspectRange.min, m_aspectRange.max };
 	json["rotationRange"] = { m_rotationRange.min, m_rotationRange.max };
 	json["angularVelocityRange"] = { m_angularVelocityRange.min, m_angularVelocityRange.max };
 	json["startColorRange"] = {
@@ -1227,22 +1256,15 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 		const auto &v = p_compJson["speedRange"];
 		SetSpeedRange({ v[0].get<float>(), v[1].get<float>() });
 	}
-	if (p_compJson.contains("widthRange"))
-	{
-		const auto &v = p_compJson["widthRange"];
-		SetWidthRange({ v[0].get<float>(), v[1].get<float>() });
-	}
-	if (p_compJson.contains("heightRange"))
-	{
-		const auto &v = p_compJson["heightRange"];
-		SetHeightRange({ v[0].get<float>(), v[1].get<float>() });
-	}
-	// Scenes saved before width/height existed have a single uniform size range
-	if (p_compJson.contains("sizeRange") && !p_compJson.contains("widthRange") && !p_compJson.contains("heightRange"))
+	if (p_compJson.contains("sizeRange"))
 	{
 		const auto &v = p_compJson["sizeRange"];
-		SetWidthRange({ v[0].get<float>(), v[1].get<float>() });
-		SetHeightRange({ v[0].get<float>(), v[1].get<float>() });
+		SetSizeRange({ v[0].get<float>(), v[1].get<float>() });
+	}
+	if (p_compJson.contains("aspectRange"))
+	{
+		const auto &v = p_compJson["aspectRange"];
+		SetAspectRange({ v[0].get<float>(), v[1].get<float>() });
 	}
 	if (p_compJson.contains("rotationRange"))
 	{
@@ -1628,9 +1650,9 @@ void ParticleEmitterComponent::RenderUIImpl()
 		{
 			TextDisabled("Inherit Velocity requires World simulation space.");
 		}
-		RenderRange("Width", "Range particle widths are picked from, in world units.", m_widthRange, 0.005f, 0.0f, 1000.0f, { 0.1f, 0.1f });
-		RenderRange("Height", "Range particle heights are picked from, in world units.", m_heightRange, 0.005f, 0.0f, 1000.0f, { 0.1f, 0.1f });
-		RenderRange("Rotation", "Range initial particle rotations are picked from, in degrees.", m_rotationRange, 0.5f, -3600.0f, 3600.0f, { 0.0f, 360.0f });
+		RenderRange("Size", "Range particle sizes are picked from, in world units.", m_sizeRange, 0.005f, 0.0f, 1000.0f, { 0.1f, 0.1f });
+		RenderRange("Aspect", "Range particle aspect ratios are picked from.", m_aspectRange, 0.005f, 0.0f, 1000.0f, { 1.0f, 1.0f });
+		RenderRange("Rotation", "Range initial particle rotations are picked from, in degrees.", m_rotationRange, 0.5f, -3600.0f, 3600.0f, { 0.0f, 0.0f });
 		RenderRange("Angular Velocity", "Range particle spin speeds are picked from, in degrees per second.", m_angularVelocityRange, 0.5f, -3600.0f, 3600.0f, { 0.0f, 0.0f });
 		ColorEdit4("Start Color Min", &m_startColorRange.min.r);
 		SetItemTooltip("Lower colour bound. Each particle's starting colour is picked between Min and Max.");

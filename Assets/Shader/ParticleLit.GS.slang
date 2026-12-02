@@ -28,7 +28,7 @@ struct GSOutput
 };
 
 // the particle's share of the dome normal: 0 is flat, 1 is fully rounded
-static const float ROUNDNESS = 0.5;
+static const float ROUNDNESS = 0.75;
 
 [shader("geometry")]
 [maxvertexcount(4)]
@@ -70,8 +70,9 @@ void main(point GSInput input[1], inout TriangleStream<GSOutput> stream)
         vertex.uv = lerp(particle.uvRect.xy, particle.uvRect.zw, unitUV);
         vertex.color = particle.color;
         vertex.worldPos = particle.center + camRight * shifted.x + camUp * shifted.y;
-        // the corners lie on the dome's rim, so their share of the dome is the in-plane direction; the unrotated corner keeps the shading steady as the sprite turns
-        const float3 cornerDome = normalize(rightP * corner.x + upP * corner.y);
+        // the corners lie on the dome's rim, so their share of the dome is the in-plane direction, turned by the particle's rotation like the quad
+        const float2 rotatedCorner = float2(c * corner.x - s * corner.y, s * corner.x + c * corner.y);
+        const float3 cornerDome = normalize(rightP * rotatedCorner.x + upP * rotatedCorner.y);
         vertex.normal = normalize(lerp(facing, cornerDome, ROUNDNESS));
         stream.Append(vertex);
     }

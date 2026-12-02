@@ -54,6 +54,6 @@ float4 main(FSInput input) : SV_TARGET
         float3 lighting = diffuse * lightColor * intensity * attenuation;
         totalLighting += lighting * coneAttenuation;
     }
-    color.xyz *= 0.1 + totalLighting;
+    color.xyz *= totalLighting;
     return color;
 }
