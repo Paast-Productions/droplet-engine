@@ -27,7 +27,7 @@ namespace
 
 	void FindMatchingComponents(
 		const std::shared_ptr<Droplet::Scene::Node> &node,
-		bool (*acceptComponent)(const std::shared_ptr<Droplet::Scene::Component> &),
+		const std::function<bool(const std::shared_ptr<Droplet::Scene::Component> &)> &acceptComponent,
 		std::vector<ComponentChoice> &choices)
 	{
 		const auto addFromNode = [&](const std::shared_ptr<Droplet::Scene::Node> &currentNode)
@@ -59,7 +59,7 @@ bool Droplet::Editor::ComponentSlotImpl(
 	const char *p_label,
 	std::weak_ptr<Droplet::Scene::Component> &p_component,
 	ImVec2 p_buttonSize,
-	bool (*p_acceptComponent)(const std::shared_ptr<Droplet::Scene::Component> &))
+	const std::function<bool(const std::shared_ptr<Droplet::Scene::Component> &)> &p_acceptComponent)
 {
 	using namespace ImGui;
 	using namespace Droplet::Editor;
@@ -159,6 +159,23 @@ bool Droplet::Editor::ComponentSlotImpl(
 	EndGroup();
 	PopID();
 	return changed;
+}
+
+bool Droplet::Editor::ComponentSlotByType(
+	const char *p_label,
+	std::weak_ptr<Droplet::Scene::Component> &p_component,
+	const std::string &p_componentType,
+	ImVec2 p_buttonSize)
+{
+	return ComponentSlotImpl(
+		p_label,
+		p_component,
+		p_buttonSize,
+		[&p_componentType](const std::shared_ptr<Droplet::Scene::Component> &candidate)
+		{
+			return p_componentType.empty() || p_componentType == "Component" ||
+				candidate->GetTypeName() == p_componentType;
+		});
 }
 
 #endif

@@ -14,6 +14,11 @@
 #include <Common/RenderData.hpp>
 #include <SceneSystem/SceneManager.hpp>
 
+namespace Droplet::Scene
+{
+    class SerializationContext;
+}
+
 
 
 /// @brief Scene Object ID, used to locate a component attached to a node
@@ -45,6 +50,8 @@ struct SceneReference
     {
         return resolvedObject.lock();
     }
+
+    void ResolveReferences(Droplet::Scene::SerializationContext &p_context);
 
     void SetSerializedID(SceneObjectID p_id)
     {

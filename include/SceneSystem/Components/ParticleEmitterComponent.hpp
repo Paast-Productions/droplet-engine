@@ -21,10 +21,13 @@ namespace Droplet::Scene
 		{
 			Point,
 			Sphere,
+			SphereShell,
 			Hemisphere,
+			HemisphereShell,
 			Box,
 			Cone,
-			Circle
+			Circle,
+			CircleShell
 		};
 
 		enum class SimulationSpace
@@ -45,7 +48,8 @@ namespace Droplet::Scene
 			Shape,
 			Fixed,
 			TowardsPoint,		///< Every particle is aimed at the emitter's target point
-			RandomPointInShape	///< Every particle is aimed at a random point inside the emission shape
+			RandomPointInShape,	///< Every particle is aimed at a random point inside the emission shape
+			Random
 		};
 
 		/// @brief How a particle picks its tile when the texture is a particle sheet
@@ -135,6 +139,9 @@ namespace Droplet::Scene
 
 		[[nodiscard]] const std::vector<Particle> &GetParticles() const { return m_particles; }
 
+		void AddVelocity(const glm::vec3 &velocity);
+		void AddVelocityTowardsPoint(const glm::vec3 &point, float strength);
+
 		[[nodiscard]] float GetDuration() const { return m_duration; }
 		[[nodiscard]] bool GetLooping() const { return m_looping; }
 		[[nodiscard]] bool GetPlayOnAwake() const { return m_playOnAwake; }
@@ -215,12 +222,15 @@ namespace Droplet::Scene
 		[[nodiscard]] ColorRange GetStartColorRange() const { return m_startColorRange; }
 		[[nodiscard]] StartColorMode GetStartColorMode() const { return m_startColorMode; }
 
+		[[nodiscard]] std::weak_ptr<Node> GetSortingTarget() const { return m_sortingTargetRef.GetTarget(); }
+		[[nodiscard]] int GetSortingIterations() const { return m_sortingIterations; }
+
+		void SetSortingTarget(std::weak_ptr<Node> target) { m_sortingTargetRef.SetTarget(target.lock()); }
+		void SetSortingIterations(int iterations) { m_sortingIterations = std::max(0, iterations); }
+
 		void SetShapeRadius(float radius);
 		void SetShapeBoxSize(const glm::vec3 &size);
 		void SetConeAngle(float angleDegrees);
-
-		void SetDebugDraw(bool debugDraw) { m_debugDraw = debugDraw; }
-		[[nodiscard]] bool GetDebugDraw() const { return m_debugDraw; }
 
 		void AddBurst(float time, uint32_t count);
 		void ClearBursts();
@@ -306,7 +316,6 @@ namespace Droplet::Scene
 		bool m_looping = true;
 		bool m_transparent = true;
 		glm::vec2 m_billboardOffset = glm::vec2(0.0f);
-		bool m_debugDraw = false;
 		bool m_uiSelected = false;
 		float m_duration = 5.0f;
 		float m_startDelay = 0.0f;
@@ -340,6 +349,8 @@ namespace Droplet::Scene
 		uint32_t m_maxParticles = 1000;
 		uint32_t m_randomSeed = 0xD20B1E7u;
 		bool m_randomSeedEachPlay = false;
+
+		bool m_regenMesh = false;
 
 		SceneReference<Node> m_sortingTargetRef;
 		int m_sortingIterations = 10;

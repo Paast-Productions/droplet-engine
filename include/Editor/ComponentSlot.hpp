@@ -2,6 +2,8 @@
 #ifndef _GAME
 
 #include <memory>
+#include <functional>
+#include <string>
 #include <type_traits>
 #include <ImGui/imgui.h>
 #include <SceneSystem/Component.hpp>
@@ -12,7 +14,13 @@ namespace Droplet::Editor
 		const char *p_label,
 		std::weak_ptr<Droplet::Scene::Component> &p_component,
 		ImVec2 p_buttonSize,
-		bool (*p_acceptComponent)(const std::shared_ptr<Droplet::Scene::Component> &));
+		const std::function<bool(const std::shared_ptr<Droplet::Scene::Component> &)> &p_acceptComponent);
+
+	bool ComponentSlotByType(
+		const char *p_label,
+		std::weak_ptr<Droplet::Scene::Component> &p_component,
+		const std::string &p_componentType,
+		ImVec2 p_buttonSize = ImVec2(0, 0));
 
 	/// @brief Displays a slot that accepts a dropped component of type T.
 	/// Dropping a node searches it and its descendants for matching components.
