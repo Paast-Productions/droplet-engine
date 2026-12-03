@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "WindowColor3",
+            "guid": 5068980898259648410,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "WindowColor3",
+            "type": 1
+        }
+    ]
+}
