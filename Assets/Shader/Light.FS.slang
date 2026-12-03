@@ -73,7 +73,10 @@ float4 main(FSInput vertIn) : SV_TARGET
         totalLighting += lighting * coneAttenuation;
     }
 
-    color.xyz *= 0.1 + totalLighting;
+    color.xyz *=  0.015 + totalLighting;
 
-    return color;
+    float3 camToFrag = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
+    float4 blueTintColour = lerp(color, pc.clearColor, saturate(pow(length(pc.cameraPos.xyz - vertIn.wPos.xyz) / 150, 1.75)));
+
+    return blueTintColour;
 }

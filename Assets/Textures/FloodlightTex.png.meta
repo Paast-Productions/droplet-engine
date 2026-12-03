@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "FloodlightTex",
+            "guid": 1801224187271370886,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "FloodlightTex",
+            "type": 1
+        }
+    ]
+}
