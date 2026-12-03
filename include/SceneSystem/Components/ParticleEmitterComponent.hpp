@@ -5,6 +5,7 @@
 #include <Resource/Types/Texture2DResource.hpp>
 #include <Resource/Types/ShaderResource.hpp>
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
+#include <SceneSystem/Serialization/SceneSerializer.hpp>
 
 #include <glm/glm.hpp>
 #include <algorithm>
@@ -161,8 +162,8 @@ namespace Droplet::Scene
 		void SetInheritVelocity(float inheritVelocity);
 		void SetLifetimeRange(const FloatRange &range);
 		void SetSpeedRange(const FloatRange &range);
-		void SetWidthRange(const FloatRange &range);
-		void SetHeightRange(const FloatRange &range);
+		void SetSizeRange(const FloatRange &range);
+		void SetAspectRange(const FloatRange &range);
 		void SetRotationRange(const FloatRange &range);
 		void SetBillboardOffset(const glm::vec2 &offset);
 		void SetAngularVelocityRange(const FloatRange &range);
@@ -183,6 +184,7 @@ namespace Droplet::Scene
 		void SetDirectionSpread(float angleDegrees) { m_directionSpread = std::clamp(angleDegrees, 0.0f, 180.0f); }
 		[[nodiscard]] float GetDirectionSpread() const { return m_directionSpread; }
 		void SetTargetPoint(const glm::vec3 &point) { m_targetPoint = point; }
+		void SetTargetWorldMatrix(const glm::mat4 &matrix) { m_targetWorldMatrix = matrix; }
 		[[nodiscard]] const glm::vec3 &GetTargetPoint() const { return m_targetPoint; }
 
 		void SetAcceleration(const glm::vec3 &acceleration) { m_acceleration = acceleration; }
@@ -205,8 +207,8 @@ namespace Droplet::Scene
 
 		[[nodiscard]] FloatRange GetLifetimeRange() const { return m_lifetimeRange; }
 		[[nodiscard]] FloatRange GetSpeedRange() const { return m_speedRange; }
-		[[nodiscard]] FloatRange GetWidthRange() const { return m_widthRange; }
-		[[nodiscard]] FloatRange GetHeightRange() const { return m_heightRange; }
+		[[nodiscard]] FloatRange GetSizeRange() const { return m_sizeRange; }
+		[[nodiscard]] FloatRange GetAspectRange() const { return m_aspectRange; }
 		[[nodiscard]] FloatRange GetRotationRange() const { return m_rotationRange; }
 		[[nodiscard]] glm::vec2 GetBillboardOffset() const { return m_billboardOffset; }
 		[[nodiscard]] FloatRange GetAngularVelocityRange() const { return m_angularVelocityRange; }
@@ -254,6 +256,11 @@ namespace Droplet::Scene
 
 		void GenerateParticleMesh();
 
+		/// @brief Sorts the particles along a given axis using bubble sort, for better transparency rendering.
+		/// @param p_vec The axis to sort along, in world space. Does not need to be normalized.
+		/// @param p_iterations The number of bubble sort iterations to perform. More iterations = better sorting, but slower.
+		void SortAlongVector(const glm::vec3 &p_vec, int p_iterations);
+
 	protected:
 		void StartImpl() override;
 		void UpdateImpl() override;
@@ -263,6 +270,7 @@ namespace Droplet::Scene
 		[[nodiscard]] Droplet::Common::RenderData GetRenderDataImpl() override;
 		nlohmann::json SerializeImpl() override;
 		void DeserializeImpl(nlohmann::json p_compJson) override;
+		void ResolveReferences(SerializationContext &p_context) override;
 
 	private:
 		static ScalarCurve MakeDefaultCurve(float value);
@@ -294,7 +302,7 @@ namespace Droplet::Scene
 
 		bool m_playing = false;
 		bool m_paused = false;
-		bool m_playOnAwake = true;
+		bool m_playOnAwake = false;
 		bool m_looping = true;
 		bool m_transparent = true;
 		glm::vec2 m_billboardOffset = glm::vec2(0.0f);
@@ -324,6 +332,7 @@ namespace Droplet::Scene
 		glm::vec3 m_shapeBoxSize = glm::vec3(1.0f);
 		glm::vec3 m_direction = glm::vec3(0.0f, 1.0f, 0.0f);
 		glm::vec3 m_targetPoint = glm::vec3(0.0f, 5.0f, 0.0f);
+		glm::mat4 m_targetWorldMatrix{ 1.0f };
 		glm::vec3 m_acceleration = glm::vec3(0.0f);
 		glm::vec3 m_emitterVelocity = glm::vec3(0.0f);
 		glm::vec3 m_lastOwnerPosition = glm::vec3(0.0f);
@@ -332,15 +341,18 @@ namespace Droplet::Scene
 		uint32_t m_randomSeed = 0xD20B1E7u;
 		bool m_randomSeedEachPlay = false;
 
+		SceneReference<Node> m_sortingTargetRef;
+		int m_sortingIterations = 10;
+
 		EmissionShape m_emissionShape = EmissionShape::Point;
 		SimulationSpace m_simulationSpace = SimulationSpace::World;
 		StartColorMode m_startColorMode = StartColorMode::Lerp;
 		DirectionMode m_directionMode = DirectionMode::Shape;
 		FloatRange m_lifetimeRange{ 1.0f, 2.0f };
 		FloatRange m_speedRange{ 5.0f, 5.0f };
-		FloatRange m_widthRange{ 0.1f, 0.1f };
-		FloatRange m_heightRange{ 0.1f, 0.1f };
-		FloatRange m_rotationRange{ 0.0f, 360.0f };
+		FloatRange m_sizeRange{ 0.1f, 0.1f };
+		FloatRange m_aspectRange{ 1.0f, 1.0f };
+		FloatRange m_rotationRange{ 0.0f, 0.0f };
 		FloatRange m_angularVelocityRange{ 0.0f, 0.0f };
 		ColorRange m_startColorRange{};
 

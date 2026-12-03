@@ -162,6 +162,7 @@ namespace Droplet
                 {
                     knownTime->second = writeTime;
                     editorChanged.push_back(guid);
+					std::print("[ResourceManager] Detected change in resource {} (asset: {}).\n", guid, assetPath.generic_string());
                 }
             }
         }
@@ -177,6 +178,7 @@ namespace Droplet
 #ifdef _EDITOR
         for (const GUID guid : editorChanged)
         {
+			std::print("[ResourceManager] Reloading resource {}...\n", guid);
             ReloadResource(guid);
         }
 #endif
@@ -444,6 +446,7 @@ namespace Droplet
         
         live.resource.reset(); // Clear RAM
         live.state = ResourceState::LoadingAsync;
+        ++m_revisions[p_guid];
 
         reloadCallbacks = m_reloadCallbacks;
         
@@ -476,6 +479,7 @@ namespace Droplet
         else
         {
             // TODO: Log error (type is not registered)
+			std::cerr << "[ResourceManager] Error: Resource type " << static_cast<int>(metaEntry.type) << " is not registered for loading.\n";
             live.state = ResourceState::Failed;
         }
 
@@ -489,6 +493,13 @@ namespace Droplet
         {
             m_reloadCallbacks.push_back(std::move(p_onReload));
         }
+    }
+
+    std::uint64_t ResourceManager::GetRevision(GUID p_guid) const
+    {
+        std::lock_guard<std::recursive_mutex> lock(m_mutex);
+        const auto revisionIt = m_revisions.find(p_guid);
+        return revisionIt != m_revisions.end() ? revisionIt->second : 0;
     }
 
     void ResourceManager::RemoveResourceMeta(const GUID p_guid, bool p_forceRemove)

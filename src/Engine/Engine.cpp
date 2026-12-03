@@ -166,7 +166,7 @@ namespace
     }
 
     /// @brief Adds the default scene shader; production's own shaders need bindless
-    void AddShader(ResourceManager& resMan, Bridge::ResourceUploads& uploads, GUID id)
+    void AddShader(ResourceManager& resMan, Bridge::ResourceUploads& uploads, GUID id, std::uint64_t revision)
     {
         // not loaded yet: asked for again next frame (GetResource would hand over the fallback shader)
         if (resMan.GetState(id) != ResourceState::Ready)
@@ -200,7 +200,7 @@ namespace
 
         uploads.shaders.push_back({
             .id = id,
-            .revision = 0, // no revisions yet
+            .revision = revision, // the resource manager's reload count: a newer one replaces the GPU shader
             .stage = stage,
             .spirv = spirv,
             .entryPoint = "main"
@@ -245,10 +245,16 @@ namespace
         }
         for (const GUID id : required.shaders)
         {
-            if (!Find(resident.shaders, id) && !Find(resident.failedShaders, id))
+            // uploaded again when the resource was reloaded since; a failed one is retried only for a newer revision
+            const std::uint64_t revision = resMan.GetRevision(id);
+            const Bridge::ResidentResource* residentShader = Find(resident.shaders, id);
+            const Bridge::ResidentResource* failed = Find(resident.failedShaders, id);
+            const bool upToDate = residentShader && residentShader->revision >= revision;
+            const bool failedAtRevision = failed && failed->revision >= revision;
+            if (!upToDate && !failedAtRevision)
             {
                 RequestShader(requestedShaders, id);
-                AddShader(resMan, uploads, id);
+                AddShader(resMan, uploads, id, revision);
             }
         }
         for (const GUID id : required.fonts)

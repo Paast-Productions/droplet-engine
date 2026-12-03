@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cstring>
 #include <exception>
+#include <optional>
 #include <print>
 #include <stdexcept>
 #include <utility>
@@ -30,75 +31,56 @@ namespace Droplet::Graphics::Vulkan
         vk::ShaderStageFlagBits stage{};
         switch (upload.stage)
         {
-        case Bridge::ShaderStage::Vertex: stage = vk::ShaderStageFlagBits::eVertex;
-            break;
-        case Bridge::ShaderStage::TessControl: stage = vk::ShaderStageFlagBits::eTessellationControl;
-            break;
-        case Bridge::ShaderStage::TessEvaluation: stage = vk::ShaderStageFlagBits::eTessellationEvaluation;
-            break;
-        case Bridge::ShaderStage::Geometry: stage = vk::ShaderStageFlagBits::eGeometry;
-            break;
-        case Bridge::ShaderStage::Fragment: stage = vk::ShaderStageFlagBits::eFragment;
-            break;
+        case Bridge::ShaderStage::Vertex: stage = vk::ShaderStageFlagBits::eVertex; break;
+        case Bridge::ShaderStage::TessControl: stage = vk::ShaderStageFlagBits::eTessellationControl; break;
+        case Bridge::ShaderStage::TessEvaluation: stage = vk::ShaderStageFlagBits::eTessellationEvaluation; break;
+        case Bridge::ShaderStage::Geometry: stage = vk::ShaderStageFlagBits::eGeometry; break;
+        case Bridge::ShaderStage::Fragment: stage = vk::ShaderStageFlagBits::eFragment; break;
         default:
             std::println("ShaderLibrary: shader {:016x} has an unknown stage; not uploaded", upload.id);
             return false;
         }
         // not recorded as failed: m_failed is per GUID, which would also block the shader's supported stages
         if ((stage == vk::ShaderStageFlagBits::eGeometry && !m_geometryShaders)
-            || ((stage == vk::ShaderStageFlagBits::eTessellationControl || stage ==
-                vk::ShaderStageFlagBits::eTessellationEvaluation) && !m_tessellationShaders))
+            || ((stage == vk::ShaderStageFlagBits::eTessellationControl || stage == vk::ShaderStageFlagBits::eTessellationEvaluation) && !m_tessellationShaders))
         {
-            std::println("ShaderLibrary: shader {:016x} needs a stage the device does not support; not uploaded",
-                         upload.id);
+            std::println("ShaderLibrary: shader {:016x} needs a stage the device does not support; not uploaded", upload.id);
             return false;
         }
-        if (IsReady(upload.id, stage))
-        {
-            const std::uint64_t created = m_revisions[upload.id];
-            if (upload.revision > created && m_ignored[upload.id] < upload.revision)
-            {
-                std::println(
-                    "ShaderLibrary: shader {:016x} has a newer revision ({} > {}); not reloaded (no hot reload yet)",
-                    upload.id, upload.revision, created);
-                m_ignored[upload.id] = upload.revision;
-            }
+        // the same or an older revision than the one created: nothing to do
+        if (IsReady(upload.id, stage) && upload.revision <= m_revisions[upload.id])
             return true;
-        }
-        if (const auto failedIt = m_failed.find(upload.id); failedIt != m_failed.end() && failedIt->second >= upload.
-            revision)
-        {
+        if (const auto failedIt = m_failed.find(upload.id); failedIt != m_failed.end() && failedIt->second >= upload.revision)
             return false;
-        }
 
+        // a newer revision replaces the created stage; the old one stays in use if the new one does not compile
         try
         {
             constexpr std::uint32_t SPIRV_MAGIC = 0x07230203;
             if (upload.spirv.empty() || upload.spirv.size() % sizeof(std::uint32_t) != 0)
-            {
                 throw std::invalid_argument("no SPIR-V, or not whole words");
-            }
             std::vector<std::uint32_t> words(upload.spirv.size() / sizeof(std::uint32_t));
             std::memcpy(words.data(), upload.spirv.data(), upload.spirv.size());
             if (words.front() != SPIRV_MAGIC)
-            {
                 throw std::invalid_argument("not SPIR-V");
-            }
-            Set(upload.id, ShaderCreateInfo{
-                    .spirv = std::move(words), .stage = stage, .entrypoint = upload.entryPoint
-                });
+            Set(upload.id, ShaderCreateInfo{ .spirv = std::move(words), .stage = stage, .entrypoint = upload.entryPoint });
             m_failed.erase(upload.id);
             m_revisions[upload.id] = upload.revision;
             return true;
         }
         catch (const std::exception& exception)
         {
-            // a broken shader must not stop the renderer: report it once, the objects using it draw with the default
-            std::println("ShaderLibrary: shader {:016x} revision {} cannot be used: {}", upload.id, upload.revision,
-                         exception.what());
+            // a broken shader must not stop the renderer: report it once, the objects using it keep the last good one
+            std::println("ShaderLibrary: shader {:016x} revision {} cannot be used: {}", upload.id, upload.revision, exception.what());
             m_failed[upload.id] = upload.revision;
             return false;
         }
+    }
+
+    std::uint64_t ShaderLibrary::Revision(GUID id) const
+    {
+        const auto revisionIt = m_revisions.find(id);
+        return revisionIt != m_revisions.end() ? revisionIt->second : 0;
     }
 
     bool ShaderLibrary::GetOrCreate(GUID id, const Common::ShaderDesc& asset)
@@ -115,17 +97,15 @@ namespace Droplet::Graphics::Vulkan
         try
         {
             Set(id, ShaderCreateInfo{
-                    .spirv = m_compiler->CompileSpirv(asset.moduleName.c_str(), asset.sourcePath,
-                                                      asset.vertexEntry.c_str()),
-                    .stage = vk::ShaderStageFlagBits::eVertex,
-                    .entrypoint = asset.vertexEntry
-                });
+                .spirv = m_compiler->CompileSpirv(asset.moduleName.c_str(), asset.sourcePath,
+                                                  asset.vertexEntry.c_str()),
+                .stage = vk::ShaderStageFlagBits::eVertex,
+                .entrypoint = asset.vertexEntry});
             Set(id, ShaderCreateInfo{
-                    .spirv = m_compiler->CompileSpirv(asset.moduleName.c_str(), asset.sourcePath,
-                                                      asset.fragmentEntry.c_str()),
-                    .stage = vk::ShaderStageFlagBits::eFragment,
-                    .entrypoint = asset.fragmentEntry
-                });
+                .spirv = m_compiler->CompileSpirv(asset.moduleName.c_str(), asset.sourcePath,
+                                                  asset.fragmentEntry.c_str()),
+                .stage = vk::ShaderStageFlagBits::eFragment,
+                .entrypoint = asset.fragmentEntry});
             return true;
         }
         catch (const std::exception& exception)
@@ -146,17 +126,17 @@ namespace Droplet::Graphics::Vulkan
         m_builtInResource = std::move(builtIn);
     }
 
-    ShaderGroup ShaderLibrary::ResolveDefault(const ShaderGroup& defaultShaders)
+    ShaderGroup ShaderLibrary::ResolveDefault(const ShaderGroup &defaultShaders)
     {
         const GUID builtIn = m_builtInDefault;
         const ShaderGroup fallback = GetOrCreate(builtIn, m_builtInResource)
-                                         ? ShaderGroup{.vertex = builtIn, .fragment = builtIn}
-                                         : ShaderGroup{};
+            ? ShaderGroup{ .vertex = builtIn, .fragment = builtIn }
+            : ShaderGroup{};
 
         return Resolve(defaultShaders, fallback);
     }
 
-    ShaderGroup ShaderLibrary::Resolve(const ShaderGroup& shaders, const ShaderGroup& fallback) const
+    ShaderGroup ShaderLibrary::Resolve(const ShaderGroup &shaders, const ShaderGroup &fallback) const
     {
         // every stage the group uses must be created; an invalid group (no vertex or fragment stage, half a
         // tessellation pair) falls back
@@ -177,13 +157,9 @@ namespace Droplet::Graphics::Vulkan
     void ShaderLibrary::AppendResident(Bridge::ResidentResources& resident) const
     {
         for (const auto& [id, revision] : m_revisions)
-        {
-            resident.shaders.push_back({.id = id, .revision = revision});
-        }
+            resident.shaders.push_back({ .id = id, .revision = revision });
         for (const auto& [id, revision] : m_failed)
-        {
-            resident.failedShaders.push_back({.id = id, .revision = revision});
-        }
+            resident.failedShaders.push_back({ .id = id, .revision = revision });
     }
 
     const Shader& ShaderLibrary::Set(GUID id, const ShaderCreateInfo& info)
@@ -198,17 +174,13 @@ namespace Droplet::Graphics::Vulkan
     const Shader* ShaderLibrary::Find(GUID id, vk::ShaderStageFlagBits stage) const
     {
         const auto shaderIt = m_shaders.find({id, stage});
-        return shaderIt != m_shaders.end()
-                   ? shaderIt->second.get()
-                   : nullptr;
+        return shaderIt != m_shaders.end() ? shaderIt->second.get() : nullptr;
     }
 
     const Shader& ShaderLibrary::Get(GUID id, vk::ShaderStageFlagBits stage) const
     {
         if (const Shader* shader = Find(id, stage))
-        {
             return *shader;
-        }
         throw std::runtime_error("ShaderLibrary: unknown shader GUID");
     }
 
@@ -223,12 +195,11 @@ namespace Droplet::Graphics::Vulkan
     {
         const std::uint64_t key = desc.Hash();
         std::vector<Render::PipelineHandle>& candidates = m_lookup[key];
+        const Revisions revisions = RevisionsOf(desc.shaders);
         for (const Render::PipelineHandle candidate : candidates)
         {
-            if (const Entry* entry = m_pipelines.Get(candidate); entry && entry->desc == desc)
-            {
+            if (const Entry* entry = m_pipelines.Get(candidate); entry && entry->desc == desc && entry->revisions == revisions)
                 return candidate;
-            }
         }
 
         // the created stage for each GUID the group uses; an unused stage stays null
@@ -246,10 +217,39 @@ namespace Droplet::Graphics::Vulkan
 
         const Render::PipelineHandle handle = m_pipelines.Add(Entry{
             .desc = desc,
-            .pipeline = GraphicsPipeline(m_device, desc, stages, &m_vkCache)
-        });
+            .revisions = revisions,
+            .pipeline = GraphicsPipeline(m_device, desc, stages, &m_vkCache)});
         candidates.push_back(handle);
         return handle;
+    }
+
+    void PipelineLibrary::RetireStale(DeletionQueue& deletions, const QueueTimelineValues& retireValues)
+    {
+        for (auto lookupIt = m_lookup.begin(); lookupIt != m_lookup.end();)
+        {
+            std::vector<Render::PipelineHandle>& candidates = lookupIt->second;
+            std::erase_if(candidates, [this, &deletions, &retireValues](Render::PipelineHandle handle)
+            {
+                const Entry* entry = m_pipelines.Get(handle);
+                if (!entry || entry->revisions == RevisionsOf(entry->desc.shaders))
+                    return false;
+                if (std::optional<Entry> removed = m_pipelines.Remove(handle))
+                    deletions.Retire(std::move(*removed), retireValues);
+                return true;
+            });
+            lookupIt = candidates.empty() ? m_lookup.erase(lookupIt) : std::next(lookupIt);
+        }
+    }
+
+    PipelineLibrary::Revisions PipelineLibrary::RevisionsOf(const ShaderGroup& shaders) const
+    {
+        return {
+            m_shaders.Revision(shaders.vertex),
+            m_shaders.Revision(shaders.tessControl),
+            m_shaders.Revision(shaders.tessEvaluation),
+            m_shaders.Revision(shaders.geometry),
+            m_shaders.Revision(shaders.fragment),
+        };
     }
 
     const GraphicsPipeline* PipelineLibrary::Find(Render::PipelineHandle handle) const
@@ -261,12 +261,8 @@ namespace Droplet::Graphics::Vulkan
     void PipelineLibrary::Clear()
     {
         for (const auto& [key, handles] : m_lookup)
-        {
             for (const Render::PipelineHandle handle : handles)
-            {
                 m_pipelines.Remove(handle);
-            }
-        }
         m_lookup.clear();
     }
 }
