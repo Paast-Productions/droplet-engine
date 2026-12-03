@@ -255,7 +255,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 154,
+                    "id": 16,
                     "name": "Particles",
                     "transform": {
                         "position": [
@@ -311,6 +311,20 @@
                 {
                     "active": true,
                     "data": {
+                        "busName": "Master",
+                        "looping": false,
+                        "pitch": 1.0,
+                        "soundGuid": 1823816424439284859,
+                        "startTimeSeconds": 0.0,
+                        "stereoPan": 0.0,
+                        "volumeDb": 0.0
+                    },
+                    "id": 6,
+                    "type": "AudioPlayerComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
                         "data": "",
                         "filepath": "CurrentHazard.lua"
                     },
@@ -319,7 +333,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 153,
+            "id": 15,
             "name": "Current",
             "transform": {
                 "position": [
@@ -344,7 +358,7 @@
             "active": true,
             "collisionLayerMask": 33,
             "drawLayer": 1,
-            "id": 155,
+            "id": 17,
             "name": "Drone",
             "prefab": "Drone.json",
             "transform": {
@@ -396,7 +410,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 166,
+            "id": 28,
             "name": "Mesh Node",
             "transform": {
                 "position": [

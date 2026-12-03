@@ -3,8 +3,11 @@ local direction = nil
 local currentStrength = nil
 local velocity = Vec3.new(0.0, 0.0, 0.0)
 
+local audio = nil
+
 function OnStart()
     hazardComp = self:GetHazardComponent()
+    audio = self:GetAudioPlayer("CurrentHazard")
     if hazardComp ~= nil then
 		direction = hazardComp:GetDirection()
 		currentStrength = hazardComp:GetDamage()
@@ -27,6 +30,10 @@ function OnTrigger(dt, node)
 		direction = hazardComp:GetDirection()
         velocity = GLM.V3MulF(direction, currentStrength)
         physicsComponent:SetVelocity(velocity)
+        
+        if not audio:IsPlaying() then
+			audio:Play()
+		end
     end
 
     tracy.ZoneEnd()
@@ -42,5 +49,8 @@ function OnTriggerExit(dt, node)
 
 	if hazardComp ~= nil and physicsComponent ~= nil then
 		physicsComponent:SetVelocity(Vec3.new(0.0, 0.0, 0.0))
+		if audio:IsPlaying() then
+			audio:Stop()
+		end
 	end
 end
