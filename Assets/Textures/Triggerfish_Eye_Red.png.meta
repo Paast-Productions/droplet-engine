@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "Triggerfish_Eye_Red",
+            "guid": 4689320745080630303,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "Triggerfish_Eye_Red",
+            "type": 1
+        }
+    ]
+}

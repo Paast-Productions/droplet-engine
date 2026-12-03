@@ -353,7 +353,7 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
         "GetMeshGUID", &Scene::MeshComponent::GetMeshGUID,
         "SetTextureGUID", &Scene::MeshComponent::SetTextureGUID,
         "GetTextureGUID", &Scene::MeshComponent::GetTextureGUID,
-        "SetVSGUID", &Scene::MeshComponent::SetVSGUID,
+        "SetVSGUID", &Scene::MeshComponent::SetVSGUID,	
         "GetVSGUID", &Scene::MeshComponent::GetVSGUID,
         "SetTCSGUID", &Scene::MeshComponent::SetTCSGUID,
         "GetTCSGUID", &Scene::MeshComponent::GetTCSGUID,
