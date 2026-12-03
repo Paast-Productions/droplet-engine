@@ -14,6 +14,12 @@ namespace Droplet::Scene
 			glm::vec2 max = { 0.0f, 0.0f };
 		};
 
+		struct ray3D
+		{
+			glm::vec3 origin;
+			glm::vec3 ray;
+		};
+
 		UIElementComponent() = default;
 		~UIElementComponent() = default;
 
@@ -41,8 +47,9 @@ namespace Droplet::Scene
 		
 		void AdjustScaleToTextureSize(StaticResourceHandle<Texture2DResource> p_texture);
 
-		glm::vec2 FindCentralMesh(const glm::vec3 &p_worldPos, const glm::vec4 &p_view, const glm::vec4 &p_projection);
+		glm::vec2 FindCentralMesh( glm::vec3 &p_worldPos);
 
+		glm::vec2 raycast();
 	protected:
 		void StartImpl() override;
 		void UpdateImpl() override;

@@ -31,6 +31,8 @@ namespace Droplet::Scene
          * @brief Sets the texture the kept quad shows
          * @param p_guid The texture's GUID; invalid: white
          */
+
+        bool RayCastQuad();
         void SetTextureGUID(GUID p_guid);
 
         TestDynamicMeshComponent();

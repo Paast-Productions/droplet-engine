@@ -56,6 +56,7 @@ bool UIElementComponent::IsPointInsideRectangle(glm::vec2 min, glm::vec2 max)
 {
 	const glm::vec2 normCurser = GetCursorNormalize();
 	Bounds bounds = GetScreenToMesh(min, max);
+	raycast();
 
 	bool result = (normCurser.x >= bounds.min.x &&
 			normCurser.x <= bounds.max.x) &&
@@ -76,32 +77,38 @@ bool UIElementComponent::IsPointInsideRectangle(glm::vec2 min, glm::vec2 max)
 
 UIElementComponent::Bounds UIElementComponent::GetScreenToMesh(glm::vec2 min, glm::vec2 max)
 {
-	const glm::mat4 world = GetOwner()->GetTransform().GetMatrix(Transform::Space::World);
-	const glm::mat4 view = m_camera.GetViewMatrix();
-	const glm::mat4 proj = m_camera.GetProjectionMatrix();
+	glm::vec3 worldPos = GetOwner()->GetTransform().GetPosition(Transform::Space::World);
+	//const glm::mat4 view = m_camera.GetViewMatrix();
+	//const glm::mat4 proj = m_camera.GetProjectionMatrix();
+	//const glm::vec2 centralPos = FindCentralMesh(worldPos);
 	const glm::vec2 halfSize = GetOwner()->GetTransform().GetScale() * 0.5f;
 
-	const glm::vec2 corners[4] =
+	const std::array<glm::vec2, 4> corners =
 	{
-		{ -halfSize.x, -halfSize.y },
-		{ halfSize.x, -halfSize.y },
-		{ halfSize.x,  halfSize.y },
-		{ -halfSize.x,  halfSize.y }
+		glm::vec2{ worldPos.x - halfSize.x, worldPos.y - halfSize.y },
+		glm::vec2{ worldPos.x + halfSize.x, worldPos.y - halfSize.y },
+		glm::vec2{ worldPos.x + halfSize.x, worldPos.y + halfSize.y },
+		glm::vec2{ worldPos.x - halfSize.x, worldPos.y + halfSize.y }
 	};
 
-	glm::vec2 scrrenMin = { std::numeric_limits<float>::max(), std::numeric_limits<float>::max() };
-	glm::vec2 screenMax = { std::numeric_limits<float>::lowest(), std::numeric_limits<float>::lowest() };
+	//glm::vec2 screenMin = { std::numeric_limits<float>::max(), std::numeric_limits<float>::max() };
+	//glm::vec2 screenMax = { std::numeric_limits<float>::lowest(), std::numeric_limits<float>::lowest() };
 
 	for(int x = 0; x < 4; ++x)
 	{
 		const glm::vec2 corner = corners[x];
 
-		const glm::vec4 worldPos = world * glm::vec4(corner, 0.0f, 1.0f);
-		const glm::vec2 centralPos = FindCentralMesh(glm::vec3(worldPos), view, proj);
+		if (GameInput::Get().KeyPressed(Key::KeySpace))
+		{
+			std::cout << "x: (" << corner.x << ")" << std::endl;
+			std::cout << "y: (" << corner.y << ")" << std::endl;
+			std::cout << std::endl;
+		}
 
+		//screenMin = glm::min(screenMin, centralPos);
+		//screenMax = glm::max(screenMax, centralPos);
 	}
-
-	return Bounds{ scrrenMin, screenMax };
+	return Bounds{};
 }
 
 	//This one good be wrong/
@@ -164,16 +171,55 @@ void Droplet::Scene::UIElementComponent::AdjustScaleToTextureSize(StaticResource
 	}
 }
 
-glm::vec2 Droplet::Scene::UIElementComponent::FindCentralMesh(const glm::vec3 &p_worldPos,
-	const glm::vec4 &p_view, const glm::vec4 &p_projection)
+glm::vec2 Droplet::Scene::UIElementComponent::FindCentralMesh(glm::vec3 &p_worldPos)
 {
-	const glm::vec4 clipSpacePos = p_projection * p_view * glm::vec4(p_worldPos, 1.0f);
-	if (clipSpacePos.w < 1e-6f)
+	p_worldPos.y *= 0.5f;
+	p_worldPos.x *= 0.5f;
+
+	return { p_worldPos.x, p_worldPos.y };
+}
+
+bool Droplet::Scene::UIElementComponent::raycast()
+{
+	const glm::vec2 cursor01 = GetCursorNormalize();
+	if (cursor01.x < 0.0f || cursor01.x > 1.0f || cursor01.y < 0.0f || cursor01.y > 1.0f)
 	{
-		return glm::vec2(0.0f, 0.0f);
+		return false;
 	}
-	const glm::vec3 ndcSpacePos = glm::vec3(clipSpacePos) / clipSpacePos.w;
-	return glm::vec2(ndcSpacePos.x, ndcSpacePos.y);
+
+	const Math::Ray ray = m_camera.GetViewRay(cursor01);
+	const glm::vec3 rayOrigin = ray.pos;     // eller ray.GetOrigin() beroende på Math::Ray
+	const glm::vec3 rayDir = ray.dir;  // eller ray.GetDirection()
+
+	Transform &transform = GetOwner()->GetTransform();
+	const glm::vec3 planeOrigin = transform.GetPosition(Transform::Space::World);
+	const glm::vec3 right = glm::normalize(transform.GetRight(Transform::Space::World));
+	const glm::vec3 up = glm::normalize(transform.GetUp(Transform::Space::World));
+	const glm::vec3 normal = glm::normalize(glm::cross(right, up));
+
+	const float denom = glm::dot(rayDir, normal);
+	if (std::abs(denom) < 1e-6f)
+	{
+		return false;
+	}
+
+	const float t = glm::dot(planeOrigin - rayOrigin, normal) / denom;
+	if (t < 0.0f)
+	{
+		return false;
+	}
+
+	const glm::vec3 hitPoint = rayOrigin + rayDir * t;
+	const glm::vec3 offset = hitPoint - planeOrigin;
+
+	const glm::vec3 worldScale = transform.GetScale();
+	const float halfW = (m_size.x * m_scale.x * 0.5f) * worldScale.x;
+	const float halfH = (m_size.y * m_scale.y * 0.5f) * worldScale.y;
+
+	const float localX = glm::dot(offset, right);
+	const float localY = glm::dot(offset, up);
+
+	return (std::abs(localX) <= halfW) && (std::abs(localY) <= halfH);
 }
 
 void Droplet::Scene::UIElementComponent::StartImpl()
@@ -364,6 +410,7 @@ void UIElementComponent::BuildUIQuad()
 		.indices = {}
 	});
 		
+	// work with bounds it and ray cast.
 	m_bounds.SetExtents(glm::vec3{ halfWidth,halfHeight, 0.01f });
 	
 	GetTransform().MakePhysicsDirty();
