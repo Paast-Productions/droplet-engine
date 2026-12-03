@@ -20,6 +20,7 @@
 #include "Common/RenderDesc.hpp"
 #include "Graphics/Vulkan/Abstraction/GraphicsPipeline.hpp"
 #include "Graphics/Vulkan/Abstraction/Shader.hpp"
+#include "Graphics/Vulkan/Resources/DeletionQueue.hpp"
 #include "Graphics/Render/Handles.hpp"
 
 namespace Droplet::IO
