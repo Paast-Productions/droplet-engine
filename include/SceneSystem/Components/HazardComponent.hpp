@@ -40,6 +40,7 @@ namespace Droplet::Scene
     private:
         float m_damage{ 1.0f }; // Amount of damage per second
         glm::vec3 m_direction{ glm::vec3(0.0f, 0.0f, 1.0f) };
+        glm::vec3 m_localDirection{ glm::vec3(0.0f, 0.0f, 1.0f) };
         
         int m_zone{1};
     };
