@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cstring>
 #include <exception>
+#include <optional>
 #include <print>
 #include <stdexcept>
 #include <utility>
@@ -46,20 +47,13 @@ namespace Droplet::Graphics::Vulkan
             std::println("ShaderLibrary: shader {:016x} needs a stage the device does not support; not uploaded", upload.id);
             return false;
         }
-        if (IsReady(upload.id, stage))
-        {
-            const std::uint64_t created = m_revisions[upload.id];
-            if (upload.revision > created && m_ignored[upload.id] < upload.revision)
-            {
-                std::println("ShaderLibrary: shader {:016x} has a newer revision ({} > {}); not reloaded (no hot reload yet)",
-                             upload.id, upload.revision, created);
-                m_ignored[upload.id] = upload.revision;
-            }
+        // the same or an older revision than the one created: nothing to do
+        if (IsReady(upload.id, stage) && upload.revision <= m_revisions[upload.id])
             return true;
-        }
         if (const auto failedIt = m_failed.find(upload.id); failedIt != m_failed.end() && failedIt->second >= upload.revision)
             return false;
 
+        // a newer revision replaces the created stage; the old one stays in use if the new one does not compile
         try
         {
             constexpr std::uint32_t SPIRV_MAGIC = 0x07230203;
@@ -76,11 +70,17 @@ namespace Droplet::Graphics::Vulkan
         }
         catch (const std::exception& exception)
         {
-            // a broken shader must not stop the renderer: report it once, the objects using it draw with the default
+            // a broken shader must not stop the renderer: report it once, the objects using it keep the last good one
             std::println("ShaderLibrary: shader {:016x} revision {} cannot be used: {}", upload.id, upload.revision, exception.what());
             m_failed[upload.id] = upload.revision;
             return false;
         }
+    }
+
+    std::uint64_t ShaderLibrary::Revision(GUID id) const
+    {
+        const auto revisionIt = m_revisions.find(id);
+        return revisionIt != m_revisions.end() ? revisionIt->second : 0;
     }
 
     bool ShaderLibrary::GetOrCreate(GUID id, const Common::ShaderDesc& asset)
@@ -191,9 +191,10 @@ namespace Droplet::Graphics::Vulkan
     {
         const std::uint64_t key = desc.Hash();
         std::vector<Render::PipelineHandle>& candidates = m_lookup[key];
+        const Revisions revisions = RevisionsOf(desc.shaders);
         for (const Render::PipelineHandle candidate : candidates)
         {
-            if (const Entry* entry = m_pipelines.Get(candidate); entry && entry->desc == desc)
+            if (const Entry* entry = m_pipelines.Get(candidate); entry && entry->desc == desc && entry->revisions == revisions)
                 return candidate;
         }
 
@@ -212,9 +213,39 @@ namespace Droplet::Graphics::Vulkan
 
         const Render::PipelineHandle handle = m_pipelines.Add(Entry{
             .desc = desc,
+            .revisions = revisions,
             .pipeline = GraphicsPipeline(m_device, desc, stages, &m_vkCache)});
         candidates.push_back(handle);
         return handle;
+    }
+
+    void PipelineLibrary::RetireStale(DeletionQueue& deletions, const QueueTimelineValues& retireValues)
+    {
+        for (auto lookupIt = m_lookup.begin(); lookupIt != m_lookup.end();)
+        {
+            std::vector<Render::PipelineHandle>& candidates = lookupIt->second;
+            std::erase_if(candidates, [this, &deletions, &retireValues](Render::PipelineHandle handle)
+            {
+                const Entry* entry = m_pipelines.Get(handle);
+                if (!entry || entry->revisions == RevisionsOf(entry->desc.shaders))
+                    return false;
+                if (std::optional<Entry> removed = m_pipelines.Remove(handle))
+                    deletions.Retire(std::move(*removed), retireValues);
+                return true;
+            });
+            lookupIt = candidates.empty() ? m_lookup.erase(lookupIt) : std::next(lookupIt);
+        }
+    }
+
+    PipelineLibrary::Revisions PipelineLibrary::RevisionsOf(const ShaderGroup& shaders) const
+    {
+        return {
+            m_shaders.Revision(shaders.vertex),
+            m_shaders.Revision(shaders.tessControl),
+            m_shaders.Revision(shaders.tessEvaluation),
+            m_shaders.Revision(shaders.geometry),
+            m_shaders.Revision(shaders.fragment),
+        };
     }
 
     const GraphicsPipeline* PipelineLibrary::Find(Render::PipelineHandle handle) const

@@ -6,6 +6,7 @@
 
 #include <vulkan/vulkan_raii.hpp>
 
+#include <array>
 #include <cstdint>
 #include <memory>
 #include <unordered_map>
@@ -17,6 +18,7 @@
 #include "Core/Handle.hpp"
 #include "ResourceBridge/ResourceTransfer.hpp"
 #include "Common/RenderDesc.hpp"
+#include "Graphics/Vulkan/Resources/DeletionQueue.hpp"
 #include "Graphics/Vulkan/Resources/GraphicsPipeline.hpp"
 #include "Graphics/Vulkan/Abstraction/Shader.hpp"
 #include "Graphics/Render/Handles.hpp"
@@ -31,8 +33,8 @@ namespace Droplet::Graphics::Vulkan
     /**
      * @brief Owns every Shader, keyed by GUID and stage
      * @details Uploaded shaders arrive as one compiled stage each; the renderer's built-in shaders are compiled from
-     *          source, both stages under one GUID. A shader is created once: a newer revision of a created one is
-     *          reported and ignored (no hot reload yet); a newer revision of one that failed is tried again
+     *          source, both stages under one GUID. A newer revision of a created shader replaces it; a newer revision
+     *          of one that failed is tried again, and a failed replacement keeps the last good shader
      */
     class ShaderLibrary
     {
@@ -81,6 +83,9 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] bool IsReady(GUID id, vk::ShaderStageFlagBits stage) const { return Find(id, stage) != nullptr; }
         /// @brief True if `id` was tried and failed (tried again only for a newer revision)
         [[nodiscard]] bool HasFailed(GUID id) const { return m_failed.contains(id); }
+        /// @brief The revision of the created shader for `id`; 0 for built-in and unknown shaders
+        [[nodiscard]] std::uint64_t Revision(GUID id) const;
+
         [[nodiscard]] const Shader* Find(GUID id, vk::ShaderStageFlagBits stage) const;
         [[nodiscard]] const Shader& Get(GUID id, vk::ShaderStageFlagBits stage) const; ///< throws if missing
 
@@ -103,7 +108,6 @@ namespace Droplet::Graphics::Vulkan
         std::unordered_map<std::pair<GUID, vk::ShaderStageFlagBits>, std::unique_ptr<Shader>, StageKeyHash> m_shaders; ///< hashes shader groups to stage bits
         std::unordered_map<GUID, std::uint64_t> m_failed; ///< assets that did not compile, at this revision
         std::unordered_map<GUID, std::uint64_t> m_revisions; ///< revision each compiled asset was compiled from
-        std::unordered_map<GUID, std::uint64_t> m_ignored; ///< newest ignored revision per asset (reported once)
 
         GUID m_builtInDefault{ C_INVALID_GUID }; ///< the renderer's own default shader
         Common::ShaderDesc m_builtInResource;
@@ -113,7 +117,8 @@ namespace Droplet::Graphics::Vulkan
      * @brief Builds pipelines on demand and caches them.
      *
      * Key = desc.Hash() (shader GUIDs, layout, vertex layout, formats, fixed state), checked against the full
-     * description on a hit. Pipelines are requested during Prepare and bound by handle when drawing.
+     * description and the shader revisions on a hit. A pipeline whose shader was replaced is rebuilt by the next
+     * GetOrCreate after RetireStale moved it out. Pipelines are requested during Prepare and bound by handle when drawing.
      */
     class PipelineLibrary
     {
@@ -123,17 +128,26 @@ namespace Droplet::Graphics::Vulkan
         /// @brief The pipeline for `desc`, built the first time. @throws std::runtime_error if a shader is missing
         Render::PipelineHandle GetOrCreate(const GraphicsPipelineDesc& desc);
 
+        /// @brief Moves the pipelines whose shader revisions changed out of the cache into `deletions`, to be destroyed
+        ///        once the GPU is past `retireValues`. Call before requesting this frame's pipelines.
+        void RetireStale(DeletionQueue& deletions, const QueueTimelineValues& retireValues);
+
         [[nodiscard]] const GraphicsPipeline* Find(Render::PipelineHandle handle) const;
 
         /// Drops every pipeline. Caller must make sure the GPU no longer uses them.
         void Clear();
 
     private:
+        using Revisions = std::array<std::uint64_t, 5>; ///< per GraphicsPipelineDesc::ShaderGroup stage
+
         struct Entry
         {
             GraphicsPipelineDesc desc;
+            Revisions revisions; ///< the shader revisions the pipeline was built from
             GraphicsPipeline pipeline;
         };
+
+        [[nodiscard]] Revisions RevisionsOf(const ShaderGroup& shaders) const;
 
         const vk::raii::Device& m_device;
         const ShaderLibrary& m_shaders;

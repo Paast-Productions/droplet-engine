@@ -446,6 +446,7 @@ namespace Droplet
         
         live.resource.reset(); // Clear RAM
         live.state = ResourceState::LoadingAsync;
+        ++m_revisions[p_guid];
 
         reloadCallbacks = m_reloadCallbacks;
         
@@ -492,6 +493,13 @@ namespace Droplet
         {
             m_reloadCallbacks.push_back(std::move(p_onReload));
         }
+    }
+
+    std::uint64_t ResourceManager::GetRevision(GUID p_guid) const
+    {
+        std::lock_guard<std::recursive_mutex> lock(m_mutex);
+        const auto revisionIt = m_revisions.find(p_guid);
+        return revisionIt != m_revisions.end() ? revisionIt->second : 0;
     }
 
     void ResourceManager::RemoveResourceMeta(const GUID p_guid, bool p_forceRemove)

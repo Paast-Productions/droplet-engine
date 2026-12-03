@@ -314,6 +314,10 @@ namespace Droplet
         /// @brief Registers a callback that is invoked when a live resource starts reload.
         /// @param p_onReload Callback invoked with the resource GUID.
         void RegisterReloadCallback(std::function<void(GUID)> p_onReload);
+
+        /// @brief How many times the resource has been reloaded; 0 if never. Bumped when a reload starts, and kept
+        ///        after the resource is unloaded.
+        [[nodiscard]] std::uint64_t GetRevision(GUID p_guid) const;
 		
 		/// @brief Removes metadata and file of a resource
 		/// @param p_guid The GUID of the resource to be removed
@@ -376,6 +380,7 @@ namespace Droplet
 	    
 	    std::unordered_map<GUID, SoundResource*> m_pendingSoundLoads;
 	    std::vector<std::function<void(GUID)>> m_reloadCallbacks;
+        std::unordered_map<GUID, std::uint64_t> m_revisions; ///< reloads per resource
 
 #ifdef _EDITOR
         std::chrono::steady_clock::time_point m_editorLastFileCheck {};
