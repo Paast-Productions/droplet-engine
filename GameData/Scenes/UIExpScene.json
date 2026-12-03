@@ -16,7 +16,7 @@
                         "camera": {
                             "fov": 45.0,
                             "orthographic": true,
-                            "orthographicHeight": 3.799999952316284,
+                            "orthographicHeight": 1.0,
                             "planes": [
                                 0.10000000149011612,
                                 100.0
@@ -43,7 +43,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 11,
+            "id": 21,
             "name": "Camera Node",
             "transform": {
                 "position": [
@@ -94,7 +94,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 12,
+            "id": 22,
             "name": "cameraMesh",
             "transform": {
                 "position": [
@@ -152,7 +152,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 15,
+                            "id": 25,
                             "name": "Background",
                             "transform": {
                                 "position": [
@@ -213,7 +213,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 16,
+                            "id": 26,
                             "name": "UI node",
                             "transform": {
                                 "position": [
@@ -238,7 +238,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 14,
+                    "id": 24,
                     "name": "HPbar",
                     "transform": {
                         "position": [
@@ -293,7 +293,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 18,
+                            "id": 28,
                             "name": "background",
                             "transform": {
                                 "position": [
@@ -354,7 +354,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 19,
+                            "id": 29,
                             "name": "foreground",
                             "transform": {
                                 "position": [
@@ -379,7 +379,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 17,
+                    "id": 27,
                     "name": "Chunkybar",
                     "transform": {
                         "position": [
@@ -428,7 +428,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 13,
+            "id": 23,
             "name": "UI prop canvas",
             "transform": {
                 "position": [
@@ -479,7 +479,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 20,
+            "id": 30,
             "name": "Output",
             "transform": {
                 "position": [

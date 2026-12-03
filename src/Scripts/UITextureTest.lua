@@ -28,15 +28,12 @@ end
 -- Called every frame
 function OnUpdate(dt)
 
-    sizeMod = Vec2.new(-0.1,0.0)
-    scaleMod = Vec2.new(-0.1,0.0)
+    sizeMod = Vec2.new(0.1,0.0)
+    cropMod = Vec2.new(0.15,0.0)
+
+
     if dirtyflag then 
         rebuildQuad()
-    end
-
-    if Input:KeyPressed(Key.E) then
-        scale = GLM.V2Add(scale,scaleMod)
-        dirtyflag = true
     end
 
     if Input:KeyPressed(Key.Q) then
@@ -44,12 +41,23 @@ function OnUpdate(dt)
         dirtyflag = true
     end
 
-    if Input:KeyPressed(Key.A) then
-        scale = GLM.V2Add(scale,scaleMod)
-        uiComponent:SetScale(scale)
-        print("changed scale")
-        uiComponent:CropImage()
+    if Input:KeyPressed(Key.E) then
+        size = GLM.V2Sub(size,sizeMod)
+        dirtyflag = true
     end
+
+    if Input:KeyPressed(Key.A) then
+        scale = GLM.V2Add(scale,cropMod)
+        uiComponent:SetScale(scale)
+        uiComponent:CropImage() 
+    end
+
+    if Input:KeyPressed(Key.D) then
+        scale = GLM.V2Sub(scale,cropMod)
+        uiComponent:SetScale(scale)
+        uiComponent:CropImage() 
+    end
+
 end
 
 -- Called to render variables in the script

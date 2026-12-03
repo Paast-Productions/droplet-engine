@@ -136,10 +136,10 @@ void Droplet::Scene::UIElementComponent::CropImage()
 
 	float top = pivotCoord.y * (1.0f - m_scale.y);
 	float bottom = pivotCoord.y + (1.0f - pivotCoord.y) * m_scale.y;
-
+	
 	glm::vec2 uvMin = { left,top };
 	glm::vec2 uvMax = { right,bottom };
-
+	
 	SetUVRect(uvMin, uvMax);
 }
 
@@ -193,12 +193,14 @@ void UIElementComponent::RenderUIImpl()
 		}
 	}
 
+	bool dirty = false;
+
 	if (!m_UIMesh)
 	{
 		BuildUIQuad();
 	}
 
-	if (ImGui::Button("New revision"))
+	if (ImGui::Button("Rebuild " ICON_LC_ROTATE_CCW))
 	{
 		BuildUIQuad();
 	}
@@ -219,7 +221,26 @@ void UIElementComponent::RenderUIImpl()
 	}
 	ImGui::PopID();
 
-	if (ImGui::TreeNode("Pivot Point"))
+	if (ImGui::TreeNode("Fill amount " ICON_LC_GLASS_WATER))
+	{
+		if (ImGui::SliderFloat("Fill amount X ", &m_scale.x, 0.0f, 1.0f, "%3f"))
+		{
+			SetScale(m_scale);
+			CropImage();
+			dirty = true;
+		}
+
+
+		if (ImGui::SliderFloat("Fill amount Y ", &m_scale.y, 0.0f, 1.0f, "%3f"))
+		{
+			SetScale(m_scale);
+			CropImage();
+			dirty = true;
+		}
+		ImGui::TreePop();
+	}
+
+	if (ImGui::TreeNode("Pivot Point " ICON_LC_PANEL_LEFT_CLOSE))
 	{
 		const float cellSize = 30.0f;
 
@@ -253,6 +274,11 @@ void UIElementComponent::RenderUIImpl()
 			}
 		}
 		ImGui::TreePop();
+	}
+
+	if (dirty)
+	{
+		BuildUIQuad();
 	}
 
 #endif
@@ -351,8 +377,12 @@ void Droplet::Scene::UIElementComponent::SetUVRect(glm::vec2 p_uvMin, glm::vec2 
 	{
 		return;
 	}
-	m_uvMin = p_uvMin;
-	m_uvMax = p_uvMax;
+
+	glm::vec2 minBounds(0.0f, 0.0f);
+	glm::vec2 maxBounds(1.0f, 1.0f);
+
+	m_uvMin = glm::clamp(p_uvMin, minBounds, maxBounds);
+	m_uvMax = glm::clamp(p_uvMax, minBounds, maxBounds);
 
 	m_quadDirty = true;
 }

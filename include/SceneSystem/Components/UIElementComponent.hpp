@@ -6,6 +6,10 @@
 
 namespace Droplet::Scene
 {
+
+	/// @brief Is the position of the textures pivot point
+	/// The pivot point is used to shrink or size the texture from the pivot
+	/// Pivot to the left and the texture will shrink from right side to the left
 	enum class PivotPoint : uint8_t
 	{
 		BottomLeft,
@@ -37,9 +41,7 @@ namespace Droplet::Scene
 		
 		glm::vec2 GetCursorNormalize();
 
-		//glm::vec2 GetOrthoCursorPos();
 		void SetTextureGUID(GUID p_guid);
-
 
 		glm::vec2 GetSize() { return m_size; }
 		void SetSize(glm::vec2 p_size);
