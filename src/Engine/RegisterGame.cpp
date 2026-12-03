@@ -13,6 +13,7 @@
 #include <SceneSystem/Components/CollectibleTypeComponent.hpp>
 #include <SceneSystem/Components/TrackerComponent.hpp>
 #include <SceneSystem/Components/BoidsComponent.hpp>
+#include <SceneSystem/Components/NavComponent.hpp>
 
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Behaviours/PodBehaviour.hpp>
@@ -33,6 +34,7 @@ namespace Droplet::Game
 		Scene::ComponentRegistry::RegisterComponent("CollectibleTypeComponent", []() { return std::make_unique<Scene::CollectibleTypeComponent>(); });
 		Scene::ComponentRegistry::RegisterComponent("TrackerComponent", []() { return std::make_unique<Scene::TrackerComponent>(); });
 		Scene::ComponentRegistry::RegisterComponent("BoidsComponent", []() { return std::make_unique<Droplet::Scene::BoidsComponent>(); });
+		Scene::ComponentRegistry::RegisterComponent("NavComponent", []() { return std::make_unique<Droplet::Scene::NavComponent>(); });
 	}
 
 	void RegisterGameBehaviours()

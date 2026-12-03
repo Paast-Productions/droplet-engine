@@ -16,6 +16,7 @@
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
 #include <SceneSystem/Components/PodComponent.hpp>
+#include <SceneSystem/Components/NavComponent.hpp>
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
@@ -45,6 +46,7 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
     RegisterScriptComponent(p_luaState);
 	RegisterParticleEmitterComponent(p_luaState);
     RegisterPodComponent(p_luaState);
+	RegisterNavComponent(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
@@ -1108,4 +1110,13 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Droplet::Script::Bindings::RegisterNavComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::NavComponent>(
+        "NavComponent",
+        "GetTargetSceneName", &Scene::NavComponent::GetTargetSceneName,
+        "SetTargetSceneName", &Scene::NavComponent::SetTargetSceneName
+    );
 }

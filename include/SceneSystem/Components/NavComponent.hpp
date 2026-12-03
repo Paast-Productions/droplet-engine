@@ -25,7 +25,7 @@ namespace Droplet::Scene
 
     protected:
         void ConstructImpl() override;
-        void RenderUIImpl() override;
+        //void RenderUIImpl() override;
 
     private:
         std::weak_ptr<PodComponent> m_podComponent;

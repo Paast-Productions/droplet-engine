@@ -1,11 +1,23 @@
 #include "NavComponent.hpp"
-#include "PodComponent.hpp"
+
+#include <SceneSystem/Components/PodComponent.hpp>
+#include <SceneSystem/Node.hpp>
+#include <SceneSystem/Scene.hpp>
 
 namespace Droplet::Scene
 {
     void NavComponent::ConstructImpl()
     {
-        // Retrieve PodComponent from the appropriate node.
+        auto scene = GetScene();
+
+        for (const auto &root : scene->GetRoots())
+        {
+            if (root->GetName() != "Pod")
+                continue;
+
+            m_podComponent = root->GetComponent<PodComponent>();
+            break;
+        }
     }
 
     void NavComponent::SetTargetSceneName(
