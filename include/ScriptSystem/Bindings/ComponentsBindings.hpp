@@ -21,4 +21,5 @@ namespace Droplet::Script::Bindings
 	void RegisterAudioEmitterComponent(sol::state_view p_luaState);
 	void RegisterScriptComponent(sol::state_view p_luaState);
 	void RegisterParticleEmitterComponent(sol::state_view p_luaState);
+	void RegisterPodComponent(sol::state_view p_luaState);
 }

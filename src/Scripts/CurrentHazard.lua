@@ -17,34 +17,41 @@ function OnStart()
 	end
 end
 
-function OnUpdate(dt)
-    tracy.ZoneBeginN("CurrentHazard OnUpdate")
-    
-    tracy.ZoneEnd()
-end
-
 function OnTrigger(dt, node)
     tracy.ZoneBeginN("CurrentHazard OnTrigger")
 
     local player = node:GetPlayerComponent()
-    local pb = nil
+    local physicsComponent = nil
+    
     if player ~= nil then
-        pb = player:GetPlayerBehaviour()
+		physicsComponent = node:GetPhysicsComponent()
     end
 
-    if hazardComp ~= nil and pb ~= nil then
-        velocity = GLM.V3MulF(direction, currentStrength * dt)
-        local t = node:GetTransform()
-        t:Move(velocity)
+    if hazardComp ~= nil and physicsComponent ~= nil then
+        velocity = GLM.V3MulF(direction, currentStrength)
+        physicsComponent:SetVelocity(velocity)
     end
 
     tracy.ZoneEnd()
+end
+
+function OnTriggerExit(dt, node)
+	local player = node:GetPlayerComponent()
+	local physicsComponent = nil
+	
+	if player ~= nil then
+		physicsComponent = node:GetPhysicsComponent()
+	end
+
+	if hazardComp ~= nil and physicsComponent ~= nil then
+		physicsComponent:SetVelocity(Vec3.new(0.0, 0.0, 0.0))
+	end
 end
 
 function RenderUI()
     if hazardComp ~= nil then
 		local hasChanged = false
-				hasChanged, newStrength = ImGui.DragFloat("Strength", newStrength, 0.1, 0.0)
+		hasChanged, newStrength = ImGui.DragFloat("Strength", newStrength, 0.1, 0.0)
 		hazardComp:SetDamage(newStrength)
 		if hasChanged then
 			currentStrength = newStrength

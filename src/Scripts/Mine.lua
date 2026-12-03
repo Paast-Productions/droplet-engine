@@ -31,6 +31,8 @@ local appliedYaw = 0.0
 local mineMesh = nil
 local audioEmitter = nil
 
+local hitNode = nil
+local staticEnabled = false
 
 local function UndoShake()
     if shakeTrans == nil then
@@ -53,18 +55,37 @@ local function ApplyShake(strength)
     shakeTrans:Rotate(GLM.AngleAxis(Vec3.new(0.0, 1.0, 0.0), appliedYaw), TransformSpace.World)
 end
 
+local function EnableStatic()
+    if camera ~= nil then
+        print("adads")
+        if hitNode ~= nil then
+            local cameraComponent = hitNode:GetCameraComponent()
+
+            if cameraComponent ~= nil then
+                camera = cameraComponent:GetCamera()
+                print("1")
+                if camera ~= nil then
+                    print("2")
+                    local Children = hitNode:GetChildren()
+                    for index, value in ipairs(Children) do
+                        print(value:GetName())
+                        if(value:GetName() == "NoiseCamera") then
+                            --camera:SetActiveSelf(false)
+                            value:SetActiveSelf(true)
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
 local function OnEffectFinished()
     UndoShake()
-
-    if camera ~= nil then
-        camera:SetFOV(baseFov)
-    end
 
     camera = nil
     shakeTrans = nil
     launchVelocity = nil
-
-    -- TODO: start the static effect here.
 end
 
 function OnStart()
@@ -73,6 +94,7 @@ function OnStart()
     appliedPitch = 0.0
     appliedYaw = 0.0
     launchVelocity = nil
+    staticEnabled = false
 
     audioEmitter = self:GetAudioEmitter("large-underwater-explosion2")
 
@@ -100,7 +122,10 @@ function OnUpdate(dt)
         UndoShake()
 
         effectTimer = effectTimer - dt
-
+        if staticEnabled == false then
+            EnableStatic()
+            staticEnabled = true
+        end
         if effectTimer <= 0.0 then
             OnEffectFinished()
         else
@@ -120,7 +145,6 @@ function OnUpdate(dt)
                 physicsComponent:SetVelocity(launchVelocity)
 
                 local v = physicsComponent:GetVelocity()
-                print("set", launchVelocity.z, "actual", v.z)
             end
         end
     end
@@ -131,6 +155,7 @@ function OnTrigger(dt, node)
         return
     end
 
+    hitNode = node
     local health = node:GetHealthComponent()
     local player = node:GetPlayerComponent()
 
@@ -174,14 +199,9 @@ function OnTrigger(dt, node)
 
     back = GLM.V3Normalize(back)
 
-    print("incoming", incoming.x, incoming.y, incoming.z)
-    print("back", back.x, back.y, back.z)
-
     -- Launch back along the way we came (with upward bias).
     local dir = GLM.V3Add(back, Vec3.new(0.0, launchUpBias, 0.0))
     launchVelocity = GLM.V3MulF(GLM.V3Normalize(dir), launchSpeed)
-    
-    print("launch", launchVelocity and launchVelocity.x, launchVelocity and launchVelocity.y, launchVelocity and launchVelocity.z)
 
     if physicsComponent ~= nil then
         physicsComponent:SetVelocity(launchVelocity)

@@ -241,15 +241,12 @@ void PhysicsComponent::RemoveCollider()
 
 void PhysicsComponent::SetVelocity(const glm::vec3 &p_velocity)
 {
-	if (m_character != nullptr)
-	{
-		m_character->SetLinearVelocity(GLMtoJPH(p_velocity));
-	}
-	else
-	{
-		JPH::BodyInterface *bodyInterface = m_physics->GetBodyInterface();
-		bodyInterface->SetLinearVelocity(m_bodyID, GLMtoJPH(p_velocity));
-	}
+	m_otherVelocity = p_velocity;
+}
+
+void PhysicsComponent::SetPlayerVelocity(const glm::vec3 &p_velocity)
+{
+	m_playerVelocity = p_velocity;
 }
 
 void PhysicsComponent::AddVelocity(const glm::vec3 &p_velocity)
@@ -376,6 +373,17 @@ void PhysicsComponent::StartImpl()
 
 void PhysicsComponent::UpdateImpl()
 {
+	glm::vec3 velocity = m_playerVelocity + m_otherVelocity;
+	if (m_character != nullptr)
+	{
+		m_character->SetLinearVelocity(GLMtoJPH(velocity));
+	}
+	else
+	{
+		JPH::BodyInterface *bodyInterface = m_physics->GetBodyInterface();
+		bodyInterface->SetLinearVelocity(m_bodyID, GLMtoJPH(velocity));
+	}
+	
 	if (m_function != nullptr)
 	{
 		if (ResourceManager::GetInstance().LoadResource<MeshResource>(m_meshGuid).IsReady())
