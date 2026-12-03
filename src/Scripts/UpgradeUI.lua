@@ -11,6 +11,11 @@ local fishNames = {
 }
 
 function ApplyUpgrade(selectedUpgrade)
+    if selectedUpgrade == "FreezeUpgrade" then
+        print("Upgrade Freezeeeee")
+    elseif selectedUpgrade == "HeatUpgrade" then
+        print("Heatt Upgradeeee")
+    end
 end
 
 function TryApplyUpgrade(selectedUpgrade)
@@ -137,10 +142,10 @@ function OnStart()
     local wood = itemRegistry:Find("resource:metal")
     local wood2 = itemRegistry:Find("resource:wood")
     local freeze = itemRegistry:Find("upgrade:heat")
+    local freeze2 = itemRegistry:Find("upgrade:freeze")
 
     pb:AddItem(InventoryType.Player, wood, 2)
     pb:AddItem(InventoryType.Player, wood2, 2)
-    pb:AddItem(InventoryType.Player, freeze, 1)
 
     if itemRegistry == nil then
         print("Item registry is unavailable!")
@@ -160,17 +165,20 @@ function OnStart()
 
     selectedUpgrade = "HeatUpgrade"
     upgradeRecipes.RegisterRecipes(pb, itemRegistry)
-    print(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
     UpdateActiveFish(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
     SetRecipeText()
 end
 
 function OnUpdate(dt)
+    
     if Input:KeyPressed(Key.E) then
-
         selectedUpgrade = "HeatUpgrade"
-        upgradeRecipes.UpdateRecipeLevel(selectedUpgrade)
-        print("selectedLevel", upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
+        UpdateActiveFish(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
+        SetRecipeText()
+    end
+
+    if Input:KeyPressed(Key.R) then
+        selectedUpgrade = "FreezeUpgrade"
         UpdateActiveFish(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
         SetRecipeText()
     end
