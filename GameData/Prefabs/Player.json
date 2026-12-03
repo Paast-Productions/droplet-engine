@@ -7,6 +7,7 @@
                 {
                     "active": true,
                     "children": [],
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
@@ -23,6 +24,8 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
                             },
@@ -31,7 +34,7 @@
                         }
                     ],
                     "drawLayer": 32,
-                    "id": 29,
+                    "id": 276,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -53,9 +56,10 @@
                     }
                 }
             ],
+            "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 28,
+            "id": 275,
             "name": "Body",
             "transform": {
                 "position": [
@@ -82,6 +86,7 @@
                 {
                     "active": true,
                     "children": [],
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
@@ -98,6 +103,8 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
                             },
@@ -106,7 +113,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 31,
+                    "id": 278,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -130,6 +137,7 @@
                 {
                     "active": true,
                     "children": [],
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
@@ -137,17 +145,28 @@
                                 "autoRender": true,
                                 "camera": {
                                     "fov": 90.0,
+                                    "orthographic": false,
+                                    "orthographicHeight": 10.0,
                                     "planes": [
                                         0.10000000149011612,
                                         100.0
                                     ]
                                 },
+                                "clearColor": [
+                                    0.0,
+                                    0.0,
+                                    0.30000001192092896,
+                                    1.0
+                                ],
+                                "debugDraw": false,
                                 "drawLayerMask": 65503,
+                                "postEffects": [],
                                 "priority": 0,
                                 "resolution": [
                                     1280,
                                     720
-                                ]
+                                ],
+                                "targetId": 5599110655632967617
                             },
                             "id": 1,
                             "type": "CameraComponent"
@@ -155,6 +174,7 @@
                         {
                             "active": true,
                             "data": {
+                                "data": "",
                                 "filepath": "CameraController.lua"
                             },
                             "id": 2,
@@ -162,7 +182,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 32,
+                    "id": 279,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -184,9 +204,10 @@
                     }
                 }
             ],
+            "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 30,
+            "id": 277,
             "name": "Head",
             "transform": {
                 "position": [
@@ -208,11 +229,13 @@
             }
         }
     ],
+    "collisionLayerMask": 1,
     "components": [
         {
             "active": true,
             "data": {
-                "filepath": "Engine_Side/PlayerController.lua"
+                "data": "",
+                "filepath": "PlayerController.lua"
             },
             "id": 5,
             "type": "ScriptComponent"
@@ -220,17 +243,20 @@
         {
             "active": true,
             "data": {
+                "friction": 1.0,
                 "h": 0.5,
                 "halfExtentsX": 0.0,
                 "halfExtentsY": 0.0,
                 "halfExtentsZ": 0.0,
                 "layer": 1,
+                "mass": 80.0,
                 "meshGUID": 0,
                 "motionType": 2,
                 "offsetX": 0.0,
                 "offsetY": 0.0,
                 "offsetZ": 0.0,
                 "r": 0.30000001192092896,
+                "restitution": 0.0,
                 "shapeType": 7
             },
             "id": 6,
@@ -240,7 +266,9 @@
             "active": true,
             "data": {
                 "health": 100.0,
-                "maxHealth": 100.0
+                "hullIntegrity": 100.0,
+                "maxHealth": 100.0,
+                "maxHullIntegrity": 100.0
             },
             "id": 7,
             "type": "HealthComponent"
@@ -253,13 +281,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 27,
+    "id": 274,
     "name": "Player",
     "transform": {
         "position": [
-            0.0,
-            10.0,
-            0.0
+            -1.8932209014892578,
+            3.067441463470459,
+            0.5477729439735413
         ],
         "rotation": [
             1.0,

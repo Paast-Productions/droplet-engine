@@ -132,7 +132,7 @@
                 {
                     "active": true,
                     "data": {
-                        "filepath": "Engine_Side/PlayerController.lua"
+                        "filepath": "PlayerController.lua"
                     },
                     "id": 5,
                     "type": "ScriptComponent"

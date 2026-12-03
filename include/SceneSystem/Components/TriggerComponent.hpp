@@ -43,6 +43,10 @@ namespace Droplet::Scene
         /// Overloaded by derived components to implement their own deserialization logic.
         /// @param p_compJson A JSON object containing the component's state.
         void DeserializeImpl([[maybe_unused]] const nlohmann::json p_compJson) override;
+
+        virtual void OnTriggerEnter(std::shared_ptr<Node> p_otherNode);
+		virtual void OnTriggerStay(std::shared_ptr<Node> p_otherNode);
+		virtual void OnTriggerExit(std::shared_ptr<Node> p_otherNode);
     
     private:
         struct Trigger

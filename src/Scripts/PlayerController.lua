@@ -65,7 +65,7 @@ function OnUpdate(dt)
         walkDir = GLM.V3MulF(GLM.V3Normalize(walkDir), moveSpeed)
     end
     walkDir.y = physComp:GetVelocity().y
-    physComp:SetVelocity(walkDir)
+    physComp:SetPlayerVelocity(walkDir)
 
     if GLM.V3Length(walkDir) > 1 then
         IsWalking = true

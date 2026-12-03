@@ -223,6 +223,7 @@ Render::PreparedFrame Vulkan::Prepare(
 
     Render::PreparedFrame frame;
     frame.time = world.time;
+    frame.lights = world.lights;
 
     // 2. streamed dynamic meshes, packed once
     const auto packedStreamed = PackStreamedMeshes(world, plans, frame);
