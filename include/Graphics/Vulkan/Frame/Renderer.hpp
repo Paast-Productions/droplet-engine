@@ -137,7 +137,7 @@ namespace Droplet::Graphics::Vulkan
         vk::Format m_depthFormat{vk::Format::eUndefined};
         WSI m_wsi;               ///< Swapchain, acquire and present, frame slots
         /// Frame submitter, GPU resources, scene shaders and the deletion queue; flushed in ~Renderer, because the
-        /// deletion queue can hold DrawPass's material sets, whose pool goes before the device
+        /// deletion queue can hold DrawPass's descriptor sets
         RenderDevice m_device;
         Compositor m_compositor; ///< Fullscreen pipelines: fragment effects, effect-chain resolves, the composite
         EffectPass m_effectPass; ///< Compute pipeline of the compute effects

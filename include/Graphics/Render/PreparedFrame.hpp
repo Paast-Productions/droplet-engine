@@ -27,10 +27,10 @@ namespace Droplet::Graphics::Render
     /// One draw of a view. Every handle is valid: an object that cannot be drawn is not in the list
     struct DrawItem
     {
-        glm::mat4 model{1.0f};   ///< object to world
-        PipelineHandle pipeline; ///< the object's shader (or the default one), for the view's attachment formats
-        MeshHandle mesh;         ///< the object's mesh, or the placeholder cube
-        ImageBinding material;   ///< a texture (the object's, placeholder or white), or a render target or history
+        glm::mat4 model{1.0f}; ///< object to world
+        PipelineHandle pipeline;  ///< the object's shader (or the default one), for the view's attachment formats
+        MeshHandle mesh;          ///< the object's mesh, or the placeholder cube
+        ImageBinding texture;    ///< an image texture or a render target/history
     };
 
     /// @brief A run of PreparedFrame's packed dynamic geometry, drawn with one call
@@ -77,8 +77,8 @@ namespace Droplet::Graphics::Render
         std::vector<TargetHandle> previousReads; ///< other views' histories its draws sample (loop-breaking reads)
         std::vector<Common::PostEffectDesc> effects; ///< applied to the view's output, in order
 
-        /// opaque draws ordered by pipeline, then material (textures, render targets), then mesh, so consecutive draws
-        /// share pipelines, descriptor sets and vertex buffers; then transparent draws, back to front
+        /// opaque draws ordered by pipeline, then mesh, then material (textures, render targets), so consecutive draws
+        /// share pipelines and vertex/index buffers (materials are bindless); then transparent draws, back to front
         std::vector<DrawItem> items;
         /// after `items`: opaque, then blended, then without depth test; neighbours that share all state are merged
         std::vector<DynamicDrawItem> dynamicItems;

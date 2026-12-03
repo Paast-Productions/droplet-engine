@@ -12,7 +12,9 @@ Droplet::Common::ShaderDesc Droplet::Graphics::Vulkan::TextPass::ShaderAsset()
 
 Droplet::Graphics::Vulkan::TextPass::TextPass(const Context &p_context, RenderDevice &p_device,
 	uint32_t p_framesInFlight)
-		: m_context(&p_context), m_gpu(&p_device.Resources()), m_textures(&p_device.Textures())
+		: m_context(&p_context), m_gpu(&p_device.Resources()), m_textures(&p_device.Textures()),
+	m_storageBuffers(&p_device.StorageBuffers()), 
+	m_perFrameBuffers(&p_device.PerFrame())
 {
 	const vk::DescriptorSetLayoutBinding viewBinding {
 		.binding = 0,
@@ -29,24 +31,10 @@ Droplet::Graphics::Vulkan::TextPass::TextPass(const Context &p_context, RenderDe
 		}
 	);
 	
-	const vk::DescriptorSetLayoutBinding glyphBinding{
-		.binding = 0,
-		.descriptorType = vk::DescriptorType::eStorageBuffer,
-		.descriptorCount = 1,
-		.stageFlags = vk::ShaderStageFlagBits::eVertex | vk::ShaderStageFlagBits::eFragment,
-	};
-	
-	m_glyphLayout = vk::raii::DescriptorSetLayout(
-		m_context->GetDevice(),
-		vk::DescriptorSetLayoutCreateInfo{
-			.bindingCount = 1,
-			.pBindings = &glyphBinding
-		}
-	);
 	
 	const std::array layouts{
 		*m_viewLayout,
-		*m_glyphLayout,
+		m_storageBuffers->Layout(),
 		m_textures->Layout()
 	};
 	
@@ -70,10 +58,6 @@ Droplet::Graphics::Vulkan::TextPass::TextPass(const Context &p_context, RenderDe
 		vk::DescriptorPoolSize{
 			vk::DescriptorType::eUniformBufferDynamic,
 			p_framesInFlight
-		},
-		vk::DescriptorPoolSize{
-			vk::DescriptorType::eStorageBuffer,
-			p_framesInFlight
 		}
 	};
 	
@@ -81,14 +65,13 @@ Droplet::Graphics::Vulkan::TextPass::TextPass(const Context &p_context, RenderDe
 		m_context->GetDevice(),
 		vk::DescriptorPoolCreateInfo{
 			.flags = vk::DescriptorPoolCreateFlagBits::eFreeDescriptorSet,
-			.maxSets = p_framesInFlight * 2,
+			.maxSets = p_framesInFlight, // the camera sets; glyphs live in the storage buffer table
 			.poolSizeCount = poolSizes.size(),
 			.pPoolSizes = poolSizes.data()
 		}
 	);
 	
 	const std::vector<vk::DescriptorSetLayout> viewLayouts(p_framesInFlight, *m_viewLayout);
-	const std::vector<vk::DescriptorSetLayout> glyphLayouts(p_framesInFlight, *m_glyphLayout);
 	
 	m_viewSets = vk::raii::DescriptorSets(
 		m_context->GetDevice(),
@@ -98,22 +81,15 @@ Droplet::Graphics::Vulkan::TextPass::TextPass(const Context &p_context, RenderDe
 			.pSetLayouts = viewLayouts.data()
 		}
 	);
-	
-	m_glyphSets = vk::raii::DescriptorSets(
-		m_context->GetDevice(),
-		vk::DescriptorSetAllocateInfo{
-			.descriptorPool = *m_descriptorPool,
-			.descriptorSetCount = p_framesInFlight,
-			.pSetLayouts = glyphLayouts.data()
-		}
-	);
+
 	
 	m_viewBuffers.resize(p_framesInFlight);
-	m_glyphBuffers.resize(p_framesInFlight);
 	
 	const vk::DeviceSize alignment = m_context->GetPhysicalDevice().getProperties().limits.minUniformBufferOffsetAlignment;
 	
 	m_viewStride = ((sizeof(Common::ViewProjectionBuffer) + alignment - 1) / alignment) * alignment;
+	
+	m_glyphs = m_perFrameBuffers->Create(); // one glyph buffer, one copy per frame slot
 	
 	if (!p_device.Shaders().GetOrCreate(SHADER_ID, ShaderAsset()))
 	{
@@ -188,40 +164,15 @@ void Droplet::Graphics::Vulkan::TextPass::BeginFrame(uint32_t p_frameSlot, const
 	
 	const vk::DeviceSize glyphBytes = p_frame.glyphInstances.size() * sizeof(Common::GlyphInstance);
 	
+	// the glyphs through the storage buffer table; written before the table's BeginFrame (Renderer.cpp)
+	m_glyphBuffer = m_perFrameBuffers->Write(m_glyphs, p_frameSlot,
+	                                  std::span<const Common::GlyphInstance>(p_frame.glyphInstances));
+	
 	if (glyphBytes == 0)
-		return;
-	
-	Buffer& glyphBuffer = m_glyphBuffers[p_frameSlot];
-	
-	if (!glyphBuffer || glyphBuffer.GetSize() < glyphBytes)
 	{
-		glyphBuffer = Buffer::Create(
-			m_context->GetAllocator(),
-			BufferCreateOptions::For(
-				std::max<vk::DeviceSize>(glyphBytes * 2, 64 * 1024),
-				vk::BufferUsageFlagBits::eStorageBuffer,
-				MemoryAccess::Dynamic
-			)
-		);
-		
-		const vk::DescriptorBufferInfo info{
-			.buffer = glyphBuffer.Get(),
-			.offset = 0,
-			.range = glyphBuffer.GetSize()
-		};
-		
-		m_context->GetDevice().updateDescriptorSets(
-			vk::WriteDescriptorSet{
-				.dstSet = *m_glyphSets[p_frameSlot],
-				.dstBinding = 0,
-				.descriptorCount = 1,
-				.descriptorType = vk::DescriptorType::eStorageBuffer,
-				.pBufferInfo = &info
-			},
-			{}
-		);
+		return;
 	}
-	
+
 	{
 		ZoneScopedN("Text / Camera upload")
 		
@@ -244,8 +195,6 @@ void Droplet::Graphics::Vulkan::TextPass::BeginFrame(uint32_t p_frameSlot, const
 			"Text / Glyph upload KiB",
 			static_cast<double>(glyphBytes) / 1024.0
 		);
-		
-		glyphBuffer.Write(p_frame.glyphInstances.data(), glyphBytes);
 	}
 }
 
@@ -253,10 +202,12 @@ void Droplet::Graphics::Vulkan::TextPass::Record(vk::CommandBuffer p_cmd, vk::Ex
 	const Render::DrawList &p_view, uint32_t p_viewIndex, const PipelineLibrary &p_pipelines)
 {
 	if (p_view.textItems.empty())
+	{
 		return;
-	
-    ZoneScopedN("Text / Record")    
-	
+	}
+
+	ZoneScopedN("Text / Record")
+
 	const vk::Viewport viewport{
 		.x = 0.0f,
 		.y = static_cast<float>(p_extent.height),
@@ -277,7 +228,7 @@ void Droplet::Graphics::Vulkan::TextPass::Record(vk::CommandBuffer p_cmd, vk::Ex
 	const uint32_t viewOffset = static_cast<uint32_t>(p_viewIndex * m_viewStride);
 	
 	p_cmd.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, *m_pipelineLayout, 0, *m_viewSets[m_frameSlot], viewOffset);
-	p_cmd.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, *m_pipelineLayout, 1, *m_glyphSets[m_frameSlot], {});
+	p_cmd.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, *m_pipelineLayout, 1, m_storageBuffers->Set(m_frameSlot), {});
 	p_cmd.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, *m_pipelineLayout, 2, m_textures->Set(m_frameSlot), {});
 	
 	for (const Render::TextDrawItem& item : p_view.textItems)
@@ -286,15 +237,18 @@ void Droplet::Graphics::Vulkan::TextPass::Record(vk::CommandBuffer p_cmd, vk::Ex
 		const GpuTexture* fontTexture = m_gpu->Find(item.fontTexture);
 		
 		if (!pipeline || !fontTexture || item.instanceCount == 0)
+		{
 			continue;
-		
+		}
+
 		pipeline->Bind(p_cmd);
 		
 		const TextPushConstants constants{
 			.model = item.model,
 			.color = item.color,
 			.textureId = fontTexture->slot.Index(),
-			.firstInstance = item.firstInstance
+			.firstInstance = item.firstInstance,
+			.bufferIndex = m_glyphBuffer
 		};
 		
 		p_cmd.pushConstants(

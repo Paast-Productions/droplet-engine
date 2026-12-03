@@ -22,7 +22,9 @@ namespace Droplet::Graphics::Vulkan
     TextureSlot::~TextureSlot()
     {
         if (m_table)
+        {
             m_table->Free(m_index);
+        }
     }
 
     TextureSlot& TextureSlot::operator=(TextureSlot&& other) noexcept
@@ -30,7 +32,9 @@ namespace Droplet::Graphics::Vulkan
         if (this != &other)
         {
             if (m_table)
+            {
                 m_table->Free(m_index);
+            }
             m_table = std::exchange(other.m_table, nullptr);
             m_index = other.m_index;
         }
@@ -66,10 +70,10 @@ namespace Droplet::Graphics::Vulkan
         m_entries.resize(1); // index 0 is never handed out
         const std::uint32_t setCount = USE_BINDLESS ? 1 : framesInFlight;
         for (std::uint32_t setIndex = 0; setIndex < setCount; ++setIndex)
+        {
             m_sets.push_back(AllocateSet(m_capacity));
+        }
     }
-
-    TextureTable::~TextureTable() = default;
 
     TextureSlot TextureTable::Add(vk::ImageView view, vk::Sampler sampler)
     {
@@ -83,10 +87,14 @@ namespace Droplet::Graphics::Vulkan
         {
             index = static_cast<std::uint32_t>(m_entries.size());
             if (index >= m_maxCapacity)
+            {
                 throw std::runtime_error("TextureTable: more textures than the device allows in one array");
+            }
             m_entries.emplace_back();
             while (index >= m_capacity)
+            {
                 m_capacity = std::min(m_capacity * 2, m_maxCapacity); // the sets grow in BeginFrame
+            }
         }
         m_entries[index] = Entry{ .view = view, .sampler = sampler, .version = m_nextVersion++ };
         return TextureSlot(*this, index);
@@ -108,7 +116,9 @@ namespace Droplet::Graphics::Vulkan
             // a larger set: earlier frames may still use the old bindless set, a frame slot's own set is idle
             FrameSet larger = AllocateSet(m_capacity);
             if (USE_BINDLESS)
+            {
                 deletionQueue.Retire(std::move(frameSet), retireValues);
+            }
             frameSet = std::move(larger);
         }
         Write(frameSet);
@@ -152,7 +162,9 @@ namespace Droplet::Graphics::Vulkan
         {
             const Entry& entry = m_entries[index];
             if (!entry.view || frameSet.writtenVersions[index] == entry.version)
+            {
                 continue;
+            }
             images.push_back({ .sampler = entry.sampler, .imageView = entry.view, .imageLayout = vk::ImageLayout::eShaderReadOnlyOptimal });
             indices.push_back(index);
             frameSet.writtenVersions[index] = entry.version;
@@ -171,6 +183,8 @@ namespace Droplet::Graphics::Vulkan
                 .pImageInfo = &images[writeIndex] });
         }
         if (!writes.empty())
+        {
             m_context.GetDevice().updateDescriptorSets(writes, {});
+        }
     }
 }

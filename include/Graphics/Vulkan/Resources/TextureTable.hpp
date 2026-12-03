@@ -56,7 +56,7 @@ namespace Droplet::Graphics::Vulkan
          * @param framesInFlight The number of frame slots
          */
         TextureTable(const Context& context, std::uint32_t framesInFlight);
-        ~TextureTable();
+        ~TextureTable() = default;
 
         // no copy no move
         TextureTable(const TextureTable&) = delete;
