@@ -11,15 +11,12 @@ UpgradeRecipes.upgrades =
 UpgradeRecipes.recipes["FreezeUpgrade"] = 
 {
     [1] = {
-        Wood = 1,
         Metal = 2
     },
     [2] = {
-        Wood = 5,
         Metal = 7
     },
     [3] = {
-        Wood = 10,
         Metal = 12
     }
 }
