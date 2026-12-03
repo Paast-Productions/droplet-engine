@@ -1,7 +1,6 @@
 --
 -- Dependencies & State
 --
-local suctionSystem = require("SuctionSystem")
 
 local State = {
     Patrol = "Patrol",
@@ -13,7 +12,6 @@ local State = {
 
 local currentState = State.Patrol
 local alive = true
-local isRegisteredCollectible = false
 
 -- Refs
 local scene = nil
@@ -409,11 +407,7 @@ local function Explode()
     bodyNode:SetActiveSelf(false)
     eyeRedNode:SetActiveSelf(false)
     gooNode:SetActiveSelf(true)
-
-    if not isRegisteredCollectible then
-        suctionSystem.RegisterCollectible(self)
-        isRegisteredCollectible = true
-    end
+    
 end
 
 local function UpdateAI(dt)
@@ -743,8 +737,5 @@ function RenderUI()
 end
 
 function OnDestroy()
-    if isRegisteredCollectible then
-        suctionSystem.UnregisterCollectible(self)
-        isRegisteredCollectible = false
-    end
+    
 end
