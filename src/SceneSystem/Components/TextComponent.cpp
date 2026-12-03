@@ -280,6 +280,10 @@ void Droplet::Scene::TextComponent::UpdateBounds(bool p_hasGlyphs, const glm::ve
 
 void Droplet::Scene::TextComponent::RebuildText()
 {
+	// A reloaded font has new glyphs: the layout is built again, once the new font is ready
+	if (ResourceManager::GetInstance().GetRevision(m_font.GetGUID()) != m_fontRevision)
+		m_textIsDirty = true;
+
 	if (!m_textIsDirty || !m_font.IsReady())
 		return;
 	
@@ -298,5 +302,6 @@ void Droplet::Scene::TextComponent::RebuildText()
 	m_glyphInstances = std::make_shared<const std::vector<Common::GlyphInstance>>(std::move(layout.instances));
 	
 	m_textIsDirty = false;
+	m_fontRevision = ResourceManager::GetInstance().GetRevision(m_font.GetGUID());
 }
 

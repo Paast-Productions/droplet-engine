@@ -38,6 +38,28 @@ namespace Droplet::Graphics::Vulkan
             throw std::invalid_argument("Unknown or unsupported PixelFormat");
         }
 
+        vk::Filter ToVk(Common::TextureFilter filter)
+        {
+            return filter == Common::TextureFilter::Nearest ? vk::Filter::eNearest : vk::Filter::eLinear;
+        }
+
+        vk::SamplerMipmapMode ToVkMipmapMode(Common::TextureFilter mipFilter)
+        {
+            return mipFilter == Common::TextureFilter::Nearest ? vk::SamplerMipmapMode::eNearest : vk::SamplerMipmapMode::eLinear;
+        }
+
+        vk::SamplerAddressMode ToVk(Common::TextureWrap wrap)
+        {
+            switch (wrap)
+            {
+            case Common::TextureWrap::Repeat: return vk::SamplerAddressMode::eRepeat;
+            case Common::TextureWrap::MirroredRepeat: return vk::SamplerAddressMode::eMirroredRepeat;
+            case Common::TextureWrap::ClampToEdge: return vk::SamplerAddressMode::eClampToEdge;
+            case Common::TextureWrap::ClampToBorder: return vk::SamplerAddressMode::eClampToBorder;
+            }
+            throw std::invalid_argument("Unknown TextureWrap");
+        }
+
         /// @brief A cube of edge 2 * halfExtent around the origin: four vertices per face with the face's normal,
         ///        uv (0,0) at each face's top-left, counter-clockwise seen from outside (as the spoof scene's cubes).
         void MakeCube(float halfExtent, std::vector<Common::MeshVertex>& vertices, std::vector<std::uint32_t>& indices)
@@ -158,7 +180,8 @@ namespace Droplet::Graphics::Vulkan
         constexpr std::array<std::uint8_t, 4> MAGENTA{ 255, 0, 255, 255 };
         const std::vector<std::byte> checker = MakeChecker(64, 8, BLUE, MAGENTA);
         m_placeholderTexture = CreateTexture(64, 64, Common::PixelFormat::RGBA8_SRGB, checker,
-                                             Common::TextureSampling{ .filter = Common::TextureFilter::Nearest });
+                                             Common::TextureSampling{ .filter = Common::TextureFilter::Nearest,
+                                                                      .mipFilter = Common::TextureFilter::Nearest });
 
         // objects that have no texture at all
         constexpr std::array<std::byte, 4> whitePixel{
@@ -175,31 +198,30 @@ namespace Droplet::Graphics::Vulkan
     vk::Sampler GpuResourceManager::GetOrCreateSampler(const Common::TextureSampling& sampling)
     {
         // generateMips does not change the sampler: maxLod is unclamped, so it works with any number of levels
-        const auto sameFilteringAs = [&sampling](const CachedSampler& cached)
-        {
-            return cached.sampling.filter == sampling.filter && cached.sampling.repeat == sampling.repeat
-                && cached.sampling.maxAnisotropy == sampling.maxAnisotropy;
-        };
-        if (const auto cachedIt = std::ranges::find_if(m_samplers, sameFilteringAs); cachedIt != m_samplers.end())
+        Common::TextureSampling key = sampling;
+        key.generateMips = true;
+        if (const auto cachedIt = std::ranges::find_if(m_samplers, [&key](const CachedSampler& cached)
+            {
+                return cached.sampling == key;
+            }); cachedIt != m_samplers.end())
         {
             return *cachedIt->sampler;
         }
 
-        const bool nearest = sampling.filter == Common::TextureFilter::Nearest;
-        const vk::Filter filter = nearest ? vk::Filter::eNearest : vk::Filter::eLinear;
-        const vk::SamplerAddressMode addressMode =
-            sampling.repeat ? vk::SamplerAddressMode::eRepeat : vk::SamplerAddressMode::eClampToEdge;
+        const vk::SamplerAddressMode addressU = ToVk(sampling.wrapU);
+        const vk::SamplerAddressMode addressV = ToVk(sampling.wrapV);
         const float anisotropy = std::clamp(sampling.maxAnisotropy, 1.0f, m_context->GetMaxSamplerAnisotropy());
 
         m_samplers.push_back({
-            .sampling = sampling,
+            .sampling = key,
             .sampler = vk::raii::Sampler(m_context->GetDevice(), vk::SamplerCreateInfo{
-                .magFilter = filter,
-                .minFilter = filter,
-                .mipmapMode = nearest ? vk::SamplerMipmapMode::eNearest : vk::SamplerMipmapMode::eLinear,
-                .addressModeU = addressMode,
-                .addressModeV = addressMode,
-                .addressModeW = addressMode,
+                .magFilter = ToVk(sampling.filter),
+                .minFilter = ToVk(sampling.filter),
+                .mipmapMode = ToVkMipmapMode(sampling.mipFilter),
+                .addressModeU = addressU,
+                .addressModeV = addressV,
+                .addressModeW = addressU,
+                .mipLodBias = sampling.mipLodBias,
                 .anisotropyEnable = anisotropy > 1.0f ? vk::True : vk::False,
                 .maxAnisotropy = anisotropy,
                 .maxLod = vk::LodClampNone,

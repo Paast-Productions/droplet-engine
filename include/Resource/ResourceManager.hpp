@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <cassert>
 #include <functional>
+#include <optional>
 #include <typeindex>
 #include <chrono>
 
@@ -41,6 +42,8 @@ namespace Droplet
         uint32_t refCount = 0;
         
         std::vector<std::function<void()>> loadCallbacks; // Called when resource hits state: Ready
+        nlohmann::json loadedSettings = nlohmann::json::object(); // The load settings of the last load or reload dispatched
+        bool reloadPending = false; // A reload started and has not finished yet
     };
 
     /// @brief The package sent back from a worker thread after a load operation has been completed.
@@ -163,26 +166,13 @@ namespace Droplet
 			
 			if (loadAsync)
 			{
-			    if constexpr (std::is_same_v<T, SoundResource>) 
+			    it->second.loadedSettings = metaEntry.loadSettings;
+#ifdef _EDITOR
+			    WatchAsset(metaEntry.relAssetPath);
+#endif
+			    if constexpr (std::is_same_v<T, SoundResource>)
 			    {
-			        SoundType type = metaEntry.loadSettings.value(MetaLoadSettings::C_SOUND_TYPE.key, MetaLoadSettings::C_SOUND_TYPE.defaultValue);
-			        auto capturedGuid = metaEntry.guid;
-			        auto capturedFlags = metaEntry.loadFlags;
-			        
-			        // Sound resources are handled by AudioSystem
-			        std::filesystem::path absAssetPath = std::filesystem::absolute(m_rootDirectory) / metaEntry.relAssetPath;
-			        std::unique_ptr<T> loadedResource = Audio::AudioSystem::GetInstance().LoadSound(absAssetPath, type, [this, capturedGuid, capturedFlags](bool success)
-			        {
-			            AsyncLoadResult res;
-                        res.succeeded = success;
-                        res.guid = capturedGuid;
-                        res.resource = nullptr;
-                        res.loadFlags = capturedFlags;
-								                        
-                        m_asyncLoadResults.Push(res);
-			        });
-			        
-			        if (loadedResource) m_pendingSoundLoads[capturedGuid] = loadedResource.release();
+			        DispatchSoundLoad(p_guid, metaEntry);
 			    }
 			    else
 			    {
@@ -308,15 +298,17 @@ namespace Droplet
 		}
 
 		/// @brief Forces a live resource to reload its data from disk.
+		/// @note Does nothing while the resource is loading or uploading. Reload callbacks are invoked when the reload finishes.
 		/// @param p_guid The globally unique identifier for the resource.
         void ReloadResource(GUID p_guid);
 
-        /// @brief Registers a callback that is invoked when a live resource starts reload.
+        /// @brief Registers a callback that is invoked on the main thread when a reload of any live resource finishes,
+        ///        whether it succeeded or failed. Call GetState or GetResource to tell them apart.
         /// @param p_onReload Callback invoked with the resource GUID.
         void RegisterReloadCallback(std::function<void(GUID)> p_onReload);
 
         /// @brief How many times the resource has been reloaded; 0 if never. Bumped when a reload starts, and kept
-        ///        after the resource is unloaded.
+        ///        after the resource is unloaded. Derived data can compare it to know when to rebuild.
         [[nodiscard]] std::uint64_t GetRevision(GUID p_guid) const;
 		
 		/// @brief Removes metadata and file of a resource
@@ -361,7 +353,23 @@ namespace Droplet
             });
         }
         
-        // Guards m_registry, m_liveResources, m_pendingSoundLoads, m_reloadCallbacks and editor state.
+        /// @brief Starts loading a sound through the AudioSystem. The result arrives through the load results queue.
+        /// @param p_guid The guid of the sound.
+        /// @param p_metaEntry The meta entry of the sound.
+        void DispatchSoundLoad(GUID p_guid, const MetaEntry &p_metaEntry);
+
+#ifdef _EDITOR
+        /// @brief Records the current write times of an asset and its meta file, unless the asset is already watched.
+        /// @note Called when a load or reload is dispatched, so a change made after that point is always picked up.
+        void WatchAsset(const std::string &p_relAssetPath);
+
+        /// @brief Checks the asset and meta files of the live resources for changes, and the load settings of the live
+        ///        resources for differences from the ones they were loaded with. Changed resources are appended to p_changed.
+        /// @note Called with m_mutex held. The changed resources must be reloaded after releasing it.
+        void CollectChangedResources(std::vector<GUID> &p_changed);
+#endif
+        
+        // Guards m_registry, m_liveResources, m_pendingSoundLoads, m_reloadCallbacks and the file watch state.
         // Lock order: MeshColliderManager -> this -> AudioSystem. User callbacks must run after releasing it.
         mutable std::recursive_mutex m_mutex;
 
@@ -383,8 +391,14 @@ namespace Droplet
         std::unordered_map<GUID, std::uint64_t> m_revisions; ///< reloads per resource
 
 #ifdef _EDITOR
-        std::chrono::steady_clock::time_point m_editorLastFileCheck {};
-        std::unordered_map<GUID, std::filesystem::file_time_type> m_editorFileTimes;
+        /// @brief The last write times seen for an asset and its meta file. An empty optional: the file was not found.
+        struct WatchedFiles
+        {
+            std::optional<std::filesystem::file_time_type> assetTime;
+            std::optional<std::filesystem::file_time_type> metaTime;
+        };
+        std::unordered_map<std::string, WatchedFiles> m_watchedAssets; ///< keyed by the asset's relative path
+        std::chrono::steady_clock::time_point m_lastFileCheck {};
 #endif
     };
 }

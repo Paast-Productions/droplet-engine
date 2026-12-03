@@ -4,8 +4,38 @@
 #include "resource/meta/MetaUtils.hpp"
 #include <tracy/public/tracy/Tracy.hpp>
 
+#include <algorithm>
+#include <print>
+
 namespace Droplet
 {
+    namespace
+    {
+#ifdef _EDITOR
+        /// @brief How often the asset and meta files of live resources are checked for changes.
+        constexpr std::chrono::milliseconds C_FILE_CHECK_INTERVAL{ 500 };
+
+        /// @return The last write time of the file, or an empty optional if it cannot be read.
+        std::optional<std::filesystem::file_time_type> LastWriteTime(const std::filesystem::path &p_path)
+        {
+            std::error_code errorCode;
+            const std::filesystem::file_time_type writeTime = std::filesystem::last_write_time(p_path, errorCode);
+            if (errorCode)
+            {
+                return std::nullopt;
+            }
+            return writeTime;
+        }
+#endif
+
+        /// @brief True while a load or upload of the resource is pending. Such a resource must not be reloaded or have its
+        ///        meta entry replaced.
+        bool IsInFlight(ResourceState p_state)
+        {
+            return p_state == ResourceState::LoadingAsync || p_state == ResourceState::Queued || p_state == ResourceState::Uploading;
+        }
+    }
+
     void ResourceManager::Initialize(const std::filesystem::path &p_rootDirectory)
     {
         ZoneScoped;
@@ -30,6 +60,11 @@ namespace Droplet
         
         m_isInitialized = true;
         m_rootDirectory = p_rootDirectory;
+
+        m_loadDispatchers[StaticResourceType::Sound] = [this](GUID p_guid, MetaEntry p_metaEntry)
+        {
+            DispatchSoundLoad(p_guid, p_metaEntry);
+        };
     }
 
     void ResourceManager::Update()
@@ -40,9 +75,7 @@ namespace Droplet
         
         // User callbacks are collected under the lock and invoked after it is released.
         std::vector<std::function<void()>> deferredCallbacks;
-#ifdef _EDITOR
-        std::vector<GUID> editorChanged;
-#endif
+        std::vector<GUID> changedResources;
         std::unique_lock<std::recursive_mutex> lock(m_mutex);
 
         // A possible performance improvement for this function could be to limit the number of processed load and register
@@ -78,6 +111,7 @@ namespace Droplet
         }
         
         // --- Process Load Results ---
+        std::vector<GUID> finishedReloads;
         AsyncLoadResult loadRes;
         while (m_asyncLoadResults.Pop(loadRes))
         {
@@ -111,6 +145,12 @@ namespace Droplet
                 {
                     deferredCallbacks.push_back(std::move(callback));
                 }
+
+                if (liveResource.reloadPending)
+                {
+                    liveResource.reloadPending = false;
+                    finishedReloads.push_back(loadRes.guid);
+                }
                 
                 continue;
             }
@@ -126,45 +166,32 @@ namespace Droplet
             {
                 deferredCallbacks.push_back(std::move(callback));
             }
+
+            if (liveResource.reloadPending)
+            {
+                liveResource.reloadPending = false;
+                finishedReloads.push_back(loadRes.guid);
+            }
+        }
+
+        for (const GUID guid : finishedReloads)
+        {
+            for (const auto &callback : m_reloadCallbacks)
+            {
+                deferredCallbacks.push_back([callback, guid]()
+                {
+                    callback(guid);
+                });
+            }
         }
 
 #ifdef _EDITOR
+        // Asset and meta files of live resources are watched in the editor, so edits made while it runs are picked up
         const auto now = std::chrono::steady_clock::now();
-        if (now - m_editorLastFileCheck >= std::chrono::seconds(1))
+        if (now - m_lastFileCheck >= C_FILE_CHECK_INTERVAL)
         {
-            m_editorLastFileCheck = now;
-
-            for (const auto &[guid, liveResource] : m_liveResources)
-            {
-                MetaEntry metaEntry;
-                if (!m_registry.GetResourceMetaData(guid, metaEntry))
-                {
-                    continue;
-                }
-
-                const std::filesystem::path assetPath = m_rootDirectory / metaEntry.relAssetPath;
-                std::error_code errorCode;
-                const std::filesystem::file_time_type writeTime =
-                    std::filesystem::last_write_time(assetPath, errorCode);
-                if (errorCode)
-                {
-                    continue;
-                }
-
-                auto knownTime = m_editorFileTimes.find(guid);
-                if (knownTime == m_editorFileTimes.end())
-                {
-                    m_editorFileTimes.emplace(guid, writeTime);
-                    continue;
-                }
-
-                if (knownTime->second != writeTime)
-                {
-                    knownTime->second = writeTime;
-                    editorChanged.push_back(guid);
-					std::print("[ResourceManager] Detected change in resource {} (asset: {}).\n", guid, assetPath.generic_string());
-                }
-            }
+            m_lastFileCheck = now;
+            CollectChangedResources(changedResources);
         }
 #endif
 
@@ -175,13 +202,11 @@ namespace Droplet
             callback();
         }
 
-#ifdef _EDITOR
-        for (const GUID guid : editorChanged)
+        for (const GUID guid : changedResources)
         {
-			std::print("[ResourceManager] Reloading resource {}...\n", guid);
+            std::println("[ResourceManager] Reloading resource {}: its asset, meta file or load settings changed.", guid);
             ReloadResource(guid);
         }
-#endif
     }
 
     std::filesystem::path ResourceManager::GetRootDirectory() const
@@ -309,6 +334,16 @@ namespace Droplet
             }
         }
         m_registry.RegisterMetaEntry(relAssetPathStr, sanitizedEntry);
+
+        // Without a hot-reload the live resource keeps its data, so the new settings count as loaded and the file watch
+        // does not reload it for them
+        if (!hotReload)
+        {
+            if (auto liveIt = m_liveResources.find(p_guid); liveIt != m_liveResources.end())
+            {
+                liveIt->second.loadedSettings = sanitizedEntry.loadSettings;
+            }
+        }
         
         // Push an overwrite task to a worker thread
         std::filesystem::path absMetaPath = m_rootDirectory / (relAssetPathStr + ".meta");
@@ -354,9 +389,6 @@ namespace Droplet
                 }
                 
                 m_liveResources.erase(it);
-#ifdef _EDITOR
-                m_editorFileTimes.erase(p_guid);
-#endif
             }
         }
     }
@@ -421,14 +453,6 @@ namespace Droplet
         assert(m_isInitialized && "Resource manager is not initialized.");
         
         std::unique_lock<std::recursive_mutex> lock(m_mutex);
-        std::vector<std::function<void(GUID)>> reloadCallbacks;
-        auto notifyReload = [&]()
-        {
-            for (const auto &callback : reloadCallbacks)
-            {
-                callback(p_guid);
-            }
-        };
         
         auto it = m_liveResources.find(p_guid);
         if (it == m_liveResources.end())
@@ -439,56 +463,193 @@ namespace Droplet
         LiveResource &live = it->second;
         
         // Avoid ongoing loads/uploads
-        if (live.state == ResourceState::LoadingAsync || live.state == ResourceState::Queued || live.state == ResourceState::Uploading)
+        if (IsInFlight(live.state))
         {
             return;
         }
-        
+
+        // The AudioSystem owns sounds and has to let go of the old one before its replacement is loaded
+        if (live.type == StaticResourceType::Sound && live.resource)
+        {
+            Audio::AudioSystem::GetInstance().UnloadSound(static_cast<SoundResource*>(live.resource.get()));
+        }
         live.resource.reset(); // Clear RAM
         live.state = ResourceState::LoadingAsync;
+        live.reloadPending = true;
         ++m_revisions[p_guid];
 
-        reloadCallbacks = m_reloadCallbacks;
-        
         MetaEntry metaEntry; 
-        if (!m_registry.GetResourceMetaData(p_guid, metaEntry))
+        if (m_registry.GetResourceMetaData(p_guid, metaEntry))
         {
-            // TODO: Log error (resource with p_guid was not found)
-            live.state = ResourceState::Failed;
-            lock.unlock();
-            notifyReload();
-            return;
+            live.loadedSettings = metaEntry.loadSettings;
+#ifdef _EDITOR
+            WatchAsset(metaEntry.relAssetPath);
+#endif
+
+            // Look up the load dispatcher for the resource type and call it. Reload callbacks run once the load finishes.
+            auto dispatcherIt = m_loadDispatchers.find(metaEntry.type);
+            if (dispatcherIt != m_loadDispatchers.end())
+            {
+                dispatcherIt->second(p_guid, metaEntry);
+                return;
+            }
+
+            // TODO: Log error (type is not registered)
+            std::cerr << "[ResourceManager] Error: Resource type " << static_cast<int>(metaEntry.type) << " is not registered for loading.\n";
         }
+        // TODO: Log error (resource with p_guid was not found)
+
+        // Nothing was dispatched, so the reload is over: it has failed
+        live.state = ResourceState::Failed;
+        live.reloadPending = false;
+        const std::vector<std::function<void(GUID)>> reloadCallbacks = m_reloadCallbacks;
+        lock.unlock();
+
+        for (const auto &callback : reloadCallbacks)
+        {
+            callback(p_guid);
+        }
+    }
+
+    void ResourceManager::DispatchSoundLoad(GUID p_guid, const MetaEntry &p_metaEntry)
+    {
+        SoundType type = p_metaEntry.loadSettings.value(MetaLoadSettings::C_SOUND_TYPE.key, MetaLoadSettings::C_SOUND_TYPE.defaultValue);
+        auto capturedFlags = p_metaEntry.loadFlags;
+
+        // Sound resources are handled by AudioSystem
+        std::filesystem::path absAssetPath = std::filesystem::absolute(m_rootDirectory) / p_metaEntry.relAssetPath;
+        std::unique_ptr<SoundResource> loadedResource = Audio::AudioSystem::GetInstance().LoadSound(absAssetPath, type, [this, p_guid, capturedFlags](bool success)
+        {
+            AsyncLoadResult res;
+            res.succeeded = success;
+            res.guid = p_guid;
+            res.resource = nullptr;
+            res.loadFlags = capturedFlags;
+
+            m_asyncLoadResults.Push(res);
+        });
+
+        if (loadedResource) m_pendingSoundLoads[p_guid] = loadedResource.release();
+    }
 
 #ifdef _EDITOR
-        std::error_code errorCode;
-        const std::filesystem::file_time_type writeTime =
-            std::filesystem::last_write_time(m_rootDirectory / metaEntry.relAssetPath, errorCode);
-        if (!errorCode)
+    void ResourceManager::WatchAsset(const std::string &p_relAssetPath)
+    {
+        m_watchedAssets.try_emplace(p_relAssetPath, WatchedFiles{
+            LastWriteTime(m_rootDirectory / p_relAssetPath),
+            LastWriteTime(m_rootDirectory / (p_relAssetPath + ".meta"))
+        });
+    }
+
+    void ResourceManager::CollectChangedResources(std::vector<GUID> &p_changed)
+    {
+        ZoneScoped;
+
+        // The live resources of each asset. An asset with a load in flight is left alone until the load is over.
+        struct LiveAsset
         {
-            m_editorFileTimes[p_guid] = writeTime;
-        }
-#endif
-        
-        // Look up the load dispatcher for the resource type and call it
-        auto dispatcherIt = m_loadDispatchers.find(metaEntry.type);
-        if (dispatcherIt != m_loadDispatchers.end())
+            std::vector<GUID> guids;
+            bool busy = false;
+        };
+        std::unordered_map<std::string, LiveAsset> liveAssets;
+        for (const auto &[guid, live] : m_liveResources)
         {
-            dispatcherIt->second(p_guid, metaEntry);
-        }
-        else
-        {
-            // TODO: Log error (type is not registered)
-			std::cerr << "[ResourceManager] Error: Resource type " << static_cast<int>(metaEntry.type) << " is not registered for loading.\n";
-            live.state = ResourceState::Failed;
+            MetaEntry metaEntry;
+            if (!m_registry.GetResourceMetaData(guid, metaEntry))
+            {
+                continue;
+            }
+
+            LiveAsset &asset = liveAssets[metaEntry.relAssetPath];
+            asset.guids.push_back(guid);
+            asset.busy = asset.busy || IsInFlight(live.state);
         }
 
-        lock.unlock();
-        notifyReload();
+        // Assets that have no live resources are forgotten, and watched again when they are loaded again
+        std::erase_if(m_watchedAssets, [&liveAssets](const auto &watched)
+        {
+            return !liveAssets.contains(watched.first);
+        });
+
+        for (const auto &[relAssetPath, asset] : liveAssets)
+        {
+            if (asset.busy)
+            {
+                continue;
+            }
+
+            const std::filesystem::path absAssetPath = m_rootDirectory / relAssetPath;
+            const std::filesystem::path absMetaPath = m_rootDirectory / (relAssetPath + ".meta");
+            const WatchedFiles current{ LastWriteTime(absAssetPath), LastWriteTime(absMetaPath) };
+
+            auto [watchedIt, firstSeen] = m_watchedAssets.try_emplace(relAssetPath, current);
+            if (firstSeen)
+            {
+                continue;
+            }
+            WatchedFiles &watched = watchedIt->second;
+
+            if (current.metaTime != watched.metaTime && current.metaTime)
+            {
+                // Settings may have been edited by hand. A meta file that is mid-write does not parse yet and is read again.
+                std::vector<MetaEntry> fileEntries;
+                if (MetaUtils::Read(absMetaPath, fileEntries))
+                {
+                    watched.metaTime = current.metaTime;
+                    for (MetaEntry &fileEntry : fileEntries)
+                    {
+                        MetaEntry registered;
+                        if (!m_registry.GetResourceMetaData(fileEntry.guid, registered) || registered.relAssetPath != relAssetPath)
+                        {
+                            continue;
+                        }
+
+                        // Type and location are owned by the registry; everything else comes from the file
+                        fileEntry.type = registered.type;
+                        fileEntry.relAssetPath = relAssetPath;
+                        m_registry.RegisterMetaEntry(relAssetPath, fileEntry);
+                    }
+                }
+            }
+            else if (current.metaTime != watched.metaTime)
+            {
+                watched.metaTime = current.metaTime;
+            }
+
+            if (current.assetTime != watched.assetTime)
+            {
+                watched.assetTime = current.assetTime;
+                for (const GUID guid : asset.guids)
+                {
+                    p_changed.push_back(guid);
+                }
+            }
+        }
+
+        // Any resource whose settings differ from the ones it was loaded with is reloaded
+        for (const auto &[guid, live] : m_liveResources)
+        {
+            MetaEntry metaEntry;
+            if (IsInFlight(live.state) || !m_registry.GetResourceMetaData(guid, metaEntry))
+            {
+                continue;
+            }
+
+            if (metaEntry.loadSettings != live.loadedSettings)
+            {
+                p_changed.push_back(guid);
+            }
+        }
+
+        std::sort(p_changed.begin(), p_changed.end());
+        p_changed.erase(std::unique(p_changed.begin(), p_changed.end()), p_changed.end());
     }
+
+#endif
 
     void ResourceManager::RegisterReloadCallback(std::function<void(GUID)> p_onReload)
     {
+        std::lock_guard<std::recursive_mutex> lock(m_mutex);
         if (p_onReload)
         {
             m_reloadCallbacks.push_back(std::move(p_onReload));
@@ -505,9 +666,6 @@ namespace Droplet
     void ResourceManager::RemoveResourceMeta(const GUID p_guid, bool p_forceRemove)
     {
         std::lock_guard<std::recursive_mutex> lock(m_mutex);
-#ifdef _EDITOR
-        m_editorFileTimes.erase(p_guid);
-#endif
 
         if (!p_forceRemove)
         {
