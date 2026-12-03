@@ -148,7 +148,6 @@ function SetRecipeText()
                 if upgradeName == "HeatUpgrade" or upgradeName == "FreezeUpgrade" then
                     local currentLevel = upgradeRecipes.GetUpgradeLevel(upgradeName)
                     
-
                     local isSelected = selectedUpgrade == upgradeName
                     local isUnlocked = upgradeRecipes.GetUpgradeLevel(upgradeName) > 0
 
@@ -227,6 +226,18 @@ function SetInventoryText()
 
                 if nodeName == "HeatUpgrade" or nodeName == "FreezeUpgrade" then
                     child2:GetTextComponent():SetColor(0, 0, 0, 1)
+
+                    local displayName = "???"
+
+                    if upgradeRecipes.GetUpgradeLevel(nodeName) > 0 then
+                        if nodeName == "HeatUpgrade" then
+                            displayName = "Heat"
+                        else
+                            displayName = "Freeze"
+                        end
+                    end
+
+                    child2:GetTextComponent():SetText(displayName)
 
                     for _, levelNode in ipairs(child2:GetChildren()) do
                         if levelNode:GetName() == "Level" then
@@ -348,10 +359,9 @@ function OnStart()
         end
     end
 
-    selectedUpgrade = "HeatUpgrade"
+    selectedUpgrade = "Inventory"
     upgradeRecipes.RegisterRecipes(pb, itemRegistry)
-    UpdateActiveFish(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
-    SetRecipeText()
+    UpdateSelectedTab()
 end
 
 function OnUpdate(dt)
