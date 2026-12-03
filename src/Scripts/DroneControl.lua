@@ -366,7 +366,7 @@ function UpdateMovement(dt)
         velocity = GLM.V3MulF(GLM.V3Normalize(velocity), effectiveMaxSpeed)
     end
 
-    physicsComponent:SetVelocity(GLM.V3Add(velocity, boostVelocity))
+    physicsComponent:SetPlayerVelocity(GLM.V3Add(velocity, boostVelocity))
 
     tracy.ZoneEnd()
 end

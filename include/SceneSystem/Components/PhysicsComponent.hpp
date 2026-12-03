@@ -160,8 +160,14 @@ namespace Droplet::Scene
 		// ---------- Set physics ----------
 		
 		/// @brief Set the velocity to the physics body
+		/// @note Use SetPlayerVelocity() to set the velocity on the player, otherwise some things may not work
 		/// @param p_velocity The velocity vector
 		void SetVelocity(const glm::vec3 &p_velocity);
+		
+		/// @brief Set the velocity to the player physics body
+		/// @note Use this only for the player
+		/// @param p_velocity The velocity vector
+		void SetPlayerVelocity(const glm::vec3 &p_velocity);
 		
 		/// @brief Add velocity to the physics body
 		/// @param p_velocity The velocity vector
@@ -271,6 +277,9 @@ namespace Droplet::Scene
 		// Linear interpolation positions
 		glm::vec3 m_currentPos = glm::vec3(0.0f, 0.0f, 0.0f);
 		glm::vec3 m_previousPos = glm::vec3(0.0f, 0.0f, 0.0f);
+		
+		glm::vec3 m_playerVelocity = glm::vec3(0.0f, 0.0f, 0.0f);
+		glm::vec3 m_otherVelocity = glm::vec3(0.0f, 0.0f, 0.0f);
 		
 		Droplet::GUID m_meshGuid = C_INVALID_GUID;
 
