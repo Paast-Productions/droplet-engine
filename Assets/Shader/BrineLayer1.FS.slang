@@ -8,6 +8,18 @@ struct FSInput
     float2 fragTexCoord;
 };
 
+//HACK: So the brine effect reacts to lights
+struct LightData
+{
+    float4 positionAndRange;
+    float4 colorAndIntensity;
+    float4 directionAndCos;
+    float outerCos;
+    uint32_t type;
+}
+
+layout(set = 1, binding = 0) StructuredBuffer<LightData> lights;
+
 // Bottom layer (uv.y = 0): layer = 1, layerId = 0 of the shared brine model.
 static const float LAYER_ID = 0.0;
 static const float3 LAYER_OFFSET = float3(7.3, 3.1, 5.7);
@@ -129,6 +141,52 @@ float4 main(FSInput vertIn) : SV_TARGET
     float alpha = saturate(BASE_ALPHA * (0.6 + 0.7 * n1) + grazing * 0.5);
 
     float3 color = BASE_COLOR * (0.8 + 0.4 * n1);
+
+    float3 totalLighting = float3(0.0, 0.0, 0.0);
+
+    for (int i = 0; i < pc.lightCount; i++)
+    {
+        LightData light = lights[i];
+
+        float3 lightPos = light.positionAndRange.xyz;
+        float3 lightColor = light.colorAndIntensity.xyz;
+
+        float intensity = light.colorAndIntensity.w;
+        float range = light.positionAndRange.w;
+
+        float3 toLight = lightPos - vertIn.wPos.xyz;
+        float distanceToLight = length(toLight);
+
+        float3 L = toLight / max(distanceToLight, 0.0001);
+        float3 N = normalize(vertIn.fragNormal.xyz);
+
+        float coneAttenuation = 1.0;
+
+        if (light.type == 1)
+        {
+            float theta = dot(light.directionAndCos.xyz, -L);
+
+            coneAttenuation = smoothstep(
+                light.outerCos,
+                light.directionAndCos.w,
+                theta
+            );
+        }
+
+        float diffuse = saturate(dot(N, L));
+
+        float attenuation = saturate(
+            1.0 - distanceToLight / max(range, 0.0001)
+        );
+
+        attenuation *= attenuation;
+
+        float3 lighting = diffuse * lightColor * intensity * attenuation;
+
+        totalLighting += lighting * coneAttenuation;
+    }
+
+    color.xyz *= totalLighting;
 
     return float4(saturate(color), alpha);
 }

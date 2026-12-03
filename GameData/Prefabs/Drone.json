@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 2372,
+            "id": 32,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -91,7 +91,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2373,
+            "id": 33,
             "name": "currenthealth",
             "transform": {
                 "position": [
@@ -142,7 +142,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2374,
+            "id": 34,
             "name": "Healthbar",
             "transform": {
                 "position": [
@@ -216,7 +216,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2375,
+            "id": 35,
             "name": "Freeze UI Level 1",
             "transform": {
                 "position": [
@@ -290,7 +290,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2376,
+            "id": 36,
             "name": "Freeze UI Level 2",
             "transform": {
                 "position": [
@@ -308,6 +308,96 @@
                     2.513000011444092,
                     0.46063581109046936,
                     5.578000068664551
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.9545454382896423,
+                            0.9011316299438477,
+                            0.7195248007774353
+                        ],
+                        "innerAngle": 30.0,
+                        "intensity": 0.800000011920929,
+                        "outerAngle": 50.0,
+                        "range": 30.100000381469727,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 37,
+            "name": "Headlight",
+            "transform": {
+                "position": [
+                    -0.6009548306465149,
+                    0.284354567527771,
+                    1.095564842224121
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.9529411792755127,
+                            0.9019607901573181,
+                            0.7176470756530762
+                        ],
+                        "innerAngle": 30.0,
+                        "intensity": 0.800000011920929,
+                        "outerAngle": 50.0,
+                        "range": 30.0,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 38,
+            "name": "Headlight",
+            "transform": {
+                "position": [
+                    0.6339596509933472,
+                    0.2840930223464966,
+                    1.0889320373535156
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             }
         },
@@ -364,7 +454,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2377,
+            "id": 39,
             "name": "Freeze UI Level 3",
             "transform": {
                 "position": [
@@ -438,7 +528,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2378,
+            "id": 40,
             "name": "Freeze UI Level 4",
             "transform": {
                 "position": [
@@ -512,7 +602,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2379,
+            "id": 41,
             "name": "Freeze UI Level 5",
             "transform": {
                 "position": [
@@ -629,7 +719,7 @@
                         "orbitPoints": [],
                         "particleSheet": false,
                         "playOnAwake": true,
-                        "randomSeed": 2036498331,
+                        "randomSeed": 1995863427,
                         "randomSeedEachPlay": true,
                         "randomizeEmissionRate": true,
                         "rotationOverLifetime": {
@@ -794,12 +884,12 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2380,
+            "id": 42,
             "name": "Suction Particles",
             "transform": {
                 "position": [
-                    3.814697265625e-06,
-                    -9.5367431640625e-07,
+                    2.384185791015625e-07,
+                    -7.450580596923828e-09,
                     7.999967575073242
                 ],
                 "rotation": [
@@ -845,7 +935,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2381,
+            "id": 43,
             "name": "Rör",
             "transform": {
                 "position": [
@@ -1027,7 +1117,7 @@
         {
             "active": true,
             "data": {
-                "data": "{\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12}",
+                "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientChangeIntervalMax\":12,\"ambientChangeIntervalMin\":5,\"ambientTempVariation\":3,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
                 "filepath": "TempControl.lua"
             },
             "id": 18,
@@ -1077,13 +1167,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 2371,
+    "id": 31,
     "name": "Drone",
     "transform": {
         "position": [
-            43.0,
-            12.0,
-            -20.0
+            -3.3058485984802246,
+            -0.09330970048904419,
+            13.865967750549316
         ],
         "rotation": [
             1.0,
