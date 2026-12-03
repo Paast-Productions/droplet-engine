@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "blueChunkyBar",
+            "guid": 2423850893738363278,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "blueChunkyBar",
+            "type": 1
+        }
+    ]
+}

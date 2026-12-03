@@ -88,6 +88,8 @@ namespace Droplet::Scene
 		bool m_transparent = false;
 		glm::vec2 m_size{1.0f,1.0f};
 		glm::vec2 m_scale{1.0f,1.0f};
+		glm::vec2 m_aspectRatioScale{ 1.0f,1.0f };
+
 		glm::vec2 m_uvMin{ 0.0f,0.0f };
 		glm::vec2 m_uvMax{ 1.0f,1.0f };
 		PivotPoint m_pivotPoint = PivotPoint::CenterLeft;

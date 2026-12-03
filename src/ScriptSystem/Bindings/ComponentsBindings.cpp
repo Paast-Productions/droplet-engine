@@ -884,7 +884,8 @@ void Bindings::RegisterUIComponent(sol::state_view p_luaState)
         "GetSize", &UIElementComponent::GetSize,
         "SetSize", &UIElementComponent::SetSize,
         "GetScale", &UIElementComponent::GetScale,
-        "SetScale", &UIElementComponent::SetScale
+        "SetScale", &UIElementComponent::SetScale,
+        "CropImage", &UIElementComponent::CropImage
     );
 
     LuaClassDefinition classDef;
@@ -899,6 +900,7 @@ void Bindings::RegisterUIComponent(sol::state_view p_luaState)
         {"SetSize", "void", {{"size","ImVec2"}}},
         {"GetScale", "vec2", {}},
         {"SetScale", "void", {{"scale","ImVec2"}}},
+        {"CropImage", "void", {}},
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

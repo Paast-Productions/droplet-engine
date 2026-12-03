@@ -129,7 +129,18 @@ bool UIElementComponent::IsPointInsideCircle(glm::vec2 p_position, float p_radiu
 
 void Droplet::Scene::UIElementComponent::CropImage()
 {
+	glm::vec2 pivotCoord = GetPivotCoordinates(m_pivotPoint);
 
+	float left = pivotCoord.x *(1.0f - m_scale.x);
+	float right =pivotCoord.x + (1.0f - pivotCoord.x) * m_scale.x;
+
+	float top = pivotCoord.y * (1.0f - m_scale.y);
+	float bottom = pivotCoord.y + (1.0f - pivotCoord.y) * m_scale.y;
+
+	glm::vec2 uvMin = { left,top };
+	glm::vec2 uvMax = { right,bottom };
+
+	SetUVRect(uvMin, uvMax);
 }
 
 void Droplet::Scene::UIElementComponent::AdjustScaleToTextureSize(StaticResourceHandle<Texture2DResource> p_texture)
@@ -139,12 +150,13 @@ void Droplet::Scene::UIElementComponent::AdjustScaleToTextureSize(StaticResource
 
 	if (width <= height)
 	{
-		m_scale = glm::vec2(width/height, 1.0f);
+		m_aspectRatioScale = glm::vec2(width/height, 1.0f);
 	}
 	else
 	{
-		m_scale = glm::vec2(1.0f, height / width);
+		m_aspectRatioScale = glm::vec2(1.0f, height / width);
 	}
+	m_quadDirty = true;
 }
 
 void Droplet::Scene::UIElementComponent::StartImpl()
@@ -353,6 +365,7 @@ nlohmann::json UIElementComponent::SerializeImpl()
 
 	json["size"] = { m_size.x, m_size.y };
 	json["scale"] = { m_scale.x, m_scale.y };
+	json["aspectRatio"] = { m_aspectRatioScale.x,m_aspectRatioScale.y };
 	json["pivotpoint"] = static_cast<int>(m_pivotPoint);
 
 	json["transparency"] = m_transparent;
@@ -368,6 +381,7 @@ void UIElementComponent::DeserializeImpl(const nlohmann::json p_compJson)
 
 	if (p_compJson.contains("size")) m_size = glm::vec2(p_compJson["size"][0], p_compJson["size"][1]);
 	if (p_compJson.contains("scale")) m_scale = glm::vec2(p_compJson["scale"][0], p_compJson["scale"][1]);
+	if (p_compJson.contains("aspectRatio")) m_aspectRatioScale = glm::vec2(p_compJson["aspectRatio"][0], p_compJson["aspectRatio"][1]);
 	if (p_compJson.contains("pivotpoint")) SetPivotPoint(static_cast<PivotPoint>(p_compJson["pivotpoint"]));
 
 	if (p_compJson.contains("transparency")) m_transparent = p_compJson["transparency"];
@@ -388,8 +402,8 @@ void UIElementComponent::BuildUIQuad()
 		glm::vec2 uv;
 	};
 
-	const float width = m_size.x * m_scale.x;
-	const float height = m_size.y * m_scale.y;
+	const float width = m_size.x * m_scale.x * m_aspectRatioScale.x;
+	const float height = m_size.y * m_scale.y * m_aspectRatioScale.y;
 
 	glm::vec2 pivotCoord = GetPivotCoordinates(m_pivotPoint);
 
@@ -421,8 +435,8 @@ void UIElementComponent::BuildUIQuad()
 		.indices = {}
 	});
 	
-	const float halfWidth = m_size.x * m_scale.x / 2;
-	const float halfHeight = m_size.y * m_scale.y / 2;
+	const float halfWidth = m_size.x * m_aspectRatioScale.x *m_scale.x / 2;
+	const float halfHeight = m_size.y * m_aspectRatioScale.y * m_scale.y / 2;
 	m_bounds.SetExtents(glm::vec3{ halfWidth,halfHeight, 0.01f });
 	glm::vec3 center = { (right + left) * 0.5f, (top + bottom) * 0.5f, 0.0f };
 	m_bounds.SetCenter(center);

@@ -43,7 +43,13 @@ function OnUpdate(dt)
         size = GLM.V2Add(size,sizeMod)
         dirtyflag = true
     end
-    
+
+    if Input:KeyPressed(Key.A) then
+        scale = GLM.V2Add(scale,scaleMod)
+        uiComponent:SetScale(scale)
+        print("changed scale")
+        uiComponent:CropImage()
+    end
 end
 
 -- Called to render variables in the script
