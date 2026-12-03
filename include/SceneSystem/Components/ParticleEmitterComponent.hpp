@@ -5,6 +5,7 @@
 #include <Resource/Types/Texture2DResource.hpp>
 #include <Resource/Types/ShaderResource.hpp>
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
+#include <SceneSystem/Serialization/SceneSerializer.hpp>
 
 #include <glm/glm.hpp>
 #include <algorithm>
@@ -269,6 +270,7 @@ namespace Droplet::Scene
 		[[nodiscard]] Droplet::Common::RenderData GetRenderDataImpl() override;
 		nlohmann::json SerializeImpl() override;
 		void DeserializeImpl(nlohmann::json p_compJson) override;
+		void ResolveReferences(SerializationContext &p_context) override;
 
 	private:
 		static ScalarCurve MakeDefaultCurve(float value);
@@ -338,6 +340,9 @@ namespace Droplet::Scene
 		uint32_t m_maxParticles = 1000;
 		uint32_t m_randomSeed = 0xD20B1E7u;
 		bool m_randomSeedEachPlay = false;
+
+		SceneReference<Node> m_sortingTargetRef;
+		int m_sortingIterations = 10;
 
 		EmissionShape m_emissionShape = EmissionShape::Point;
 		SimulationSpace m_simulationSpace = SimulationSpace::World;

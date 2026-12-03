@@ -2,6 +2,7 @@
 
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Scene.hpp>
+#include <SceneSystem/Serialization/SerializationContext.hpp>
 #include <Time.hpp>
 #include <resource/ResourceManager.hpp>
 #include <SceneSystem/SceneResourceLoad.hpp>
@@ -14,6 +15,7 @@
 #include <cmath>
 #include <algorithm>
 #include <cstddef>
+#include <NodeSlot.hpp>
 
 using namespace Droplet;
 using namespace Droplet::Math;
@@ -699,6 +701,11 @@ void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 	uint32_t toEmit = static_cast<uint32_t>(m_emissionAccumulator);
 	m_emissionAccumulator -= static_cast<float>(toEmit);
 	Emit(toEmit);
+
+	if (auto sortingTarget = m_sortingTargetRef.GetTarget(); sortingTarget && m_sortingIterations > 0)
+	{
+		SortAlongVector(sortingTarget->GetTransform().GetForward(Transform::Space::World), m_sortingIterations);
+	}
 }
 
 glm::vec3 ParticleEmitterComponent::UpdateOwnerMotion(float deltaTime)
@@ -1104,6 +1111,12 @@ void ParticleEmitterComponent::UpdateBounds(glm::vec3 p_min, glm::vec3 p_max)
 nlohmann::json ParticleEmitterComponent::SerializeImpl()
 {
 	nlohmann::json json;
+
+	if (m_sortingTargetRef.GetTarget())
+	{
+		json["sortingTarget"] = m_sortingTargetRef.GetTarget()->GetID();
+	}
+	json["sortIterations"] = m_sortingIterations;
 	json["duration"] = m_duration;
 	json["looping"] = m_looping;
 	json["playOnAwake"] = m_playOnAwake;
@@ -1189,6 +1202,15 @@ nlohmann::json ParticleEmitterComponent::SerializeImpl()
 
 void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 {
+	if (p_compJson.contains("sortingTarget"))
+	{
+		SceneObjectID sortingTargetID;
+		sortingTargetID.nodeID = p_compJson["sortingTarget"].get<uint64_t>();
+		m_sortingTargetRef.SetSerializedID(sortingTargetID);
+	}
+
+	if (p_compJson.contains("sortIterations")) m_sortingIterations = p_compJson["sortIterations"].get<int>();
+
 	if (p_compJson.contains("duration")) SetDuration(p_compJson["duration"].get<float>());
 	if (p_compJson.contains("looping")) SetLooping(p_compJson["looping"].get<bool>());
 	if (p_compJson.contains("playOnAwake")) SetPlayOnAwake(p_compJson["playOnAwake"].get<bool>());
@@ -1344,6 +1366,15 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 			point.softening = orbit.value("softening", 0.5f);
 			AddOrbitPoint(point);
 		}
+}
+
+void ParticleEmitterComponent::ResolveReferences(SerializationContext &p_context)
+{
+	auto sortingTarget = p_context.FindNode(m_sortingTargetRef.serializedID.nodeID);
+	if (sortingTarget)
+	{
+		m_sortingTargetRef.SetTarget(sortingTarget);
+	}
 }
 
 void ParticleEmitterComponent::RenderUIImpl()
@@ -1978,6 +2009,18 @@ void ParticleEmitterComponent::RenderUIImpl()
 		Checkbox("Particle Sheet", &m_particleSheet);
 		SetItemTooltip("The texture is a grid of tiles. Each particle shows one tile instead of the whole texture.");
 		ResetOnRightClick([&] { SetParticleSheet(false); });
+
+		std::weak_ptr<Node> sortingTarget = m_sortingTargetRef.GetTarget();
+		if (Editor::NodeSlot("Sorting Target", sortingTarget))
+		{
+			m_sortingTargetRef.SetTarget(sortingTarget.lock());
+		}
+
+		if (!sortingTarget.expired())
+		{
+			ImGui::DragInt("Sorting Iterations", &m_sortingIterations, 0.25f);
+			m_sortingIterations = std::max(0, m_sortingIterations);
+		}
 
 		if (m_particleSheet)
 		{

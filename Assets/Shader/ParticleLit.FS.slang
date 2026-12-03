@@ -27,6 +27,7 @@ float4 main(FSInput input) : SV_TARGET
     float4 color = textureArr[pc.sampler].Sample(input.uv) * input.color;
     const float3 N = normalize(input.normal);
     float3 totalLighting = float3(0.0, 0.0, 0.0);
+    
     for (int i = 0; i < pc.lightCount; i++)
     {
         LightData light = lights[i];
@@ -40,20 +41,23 @@ float4 main(FSInput input) : SV_TARGET
         float coneAttenuation = 1.0;
         if (light.type == 1)
         {
-            float theta = dot(light.directionAndCos.xyz, -L);
+            float theta = dot(light.directionAndCos.xyz, -L);   
             coneAttenuation = smoothstep(
                 light.outerCos,
                 light.directionAndCos.w,
                 theta
             );
         }
-        float diffuse = saturate(dot(N, L));
+        float3 norm = normalize(N + normalize(toLight) * 0.5);
+
+        float diffuse = saturate(dot(norm, L));
         float attenuation = saturate(1.0 - distanceToLight / max(range, 0.0001));
         attenuation *= attenuation;
 
         float3 lighting = diffuse * lightColor * intensity * attenuation;
         totalLighting += lighting * coneAttenuation;
     }
+
     color.xyz *= totalLighting;
     return color;
 }

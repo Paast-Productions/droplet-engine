@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "PosterGround",
+            "guid": 7625142818377220071,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": false
+            },
+            "sourceName": "PosterGround",
+            "type": 1
+        }
+    ]
+}

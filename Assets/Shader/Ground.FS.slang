@@ -71,7 +71,7 @@ float4 main(FSInput vertIn) : SV_TARGET
         totalLighting += lighting * coneAttenuation;
     }
 
-    color.xyz *= totalLighting;
+    //color.xyz *= totalLighting;
 
     return float4(color);
 }

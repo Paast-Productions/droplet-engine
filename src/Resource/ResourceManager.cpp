@@ -162,6 +162,7 @@ namespace Droplet
                 {
                     knownTime->second = writeTime;
                     editorChanged.push_back(guid);
+					std::print("[ResourceManager] Detected change in resource {} (asset: {}).\n", guid, assetPath.generic_string());
                 }
             }
         }
@@ -177,6 +178,7 @@ namespace Droplet
 #ifdef _EDITOR
         for (const GUID guid : editorChanged)
         {
+			std::print("[ResourceManager] Reloading resource {}...\n", guid);
             ReloadResource(guid);
         }
 #endif
@@ -476,6 +478,7 @@ namespace Droplet
         else
         {
             // TODO: Log error (type is not registered)
+			std::cerr << "[ResourceManager] Error: Resource type " << static_cast<int>(metaEntry.type) << " is not registered for loading.\n";
             live.state = ResourceState::Failed;
         }
 
