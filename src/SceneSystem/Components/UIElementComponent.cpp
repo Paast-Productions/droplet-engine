@@ -398,6 +398,8 @@ nlohmann::json UIElementComponent::SerializeImpl()
 	json["aspectRatio"] = { m_aspectRatioScale.x,m_aspectRatioScale.y };
 	json["pivotpoint"] = static_cast<int>(m_pivotPoint);
 
+
+
 	json["transparency"] = m_transparent;
 	json["textureGUID"] = m_texture.GetGUID();
 	json["textureDisplatyName"] = m_textureDisplayName;
@@ -418,6 +420,7 @@ void UIElementComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	if (p_compJson.contains("textureGUID")) SetTextureGUID(p_compJson["textureGUID"].get<GUID>());
 	if (p_compJson.contains("textureDisplayName")) m_textureDisplayName = p_compJson["textureDisplayName"];
 
+	CropImage();
 	BuildUIQuad();
 }
 
