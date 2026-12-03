@@ -1,46 +1,26 @@
 local InteractableSystem = require("InteractableSystem")
+local currentScene = require("CurrentScene")
 local json = require("../Include/json")
-local diveSite
+local diveSite = currentScene.GetCurrentScene()
+local Nav = nil
 
 function OnStart()
     InteractableSystem.RegisterInteractable(self)
+    diveSite = currentScene.GetCurrentScene()
+    Nav = self:GetNavComponent()
+    if Nav == nil then
+        print("Nav component is unavailable!")
+        return
+    end
+    SelectedScene()
 end
 
 function OnDestroy()
     InteractableSystem.UnregisterInteractable(self)
 end
 
-function OnTrigger(dt, node)
-    tracy.ZoneBeginN("BoatEngine OnTrigger")
-
-    local player = node:GetPlayerComponent()
-
-    if player == nil then
-        tracy.ZoneEnd()
-        return
-    end
-
-    local pb = player:GetPlayerBehaviour()
-
-    if pb == nil then
-        tracy.ZoneEnd()
-        return
-    end
-
-    local Nav = self:GetNavComponent()
-    if Nav == nil then
-        print("Nav component is unavailable!")
-        tracy.ZoneEnd()
-        return
-    end
-    print("here")
-    if diveSite < 3 then
-        diveSite = diveSite + 1
-    else
-        diveSite = 1
-    end
-
-    if diveSite == 1 then
+function SelectedScene()
+     if diveSite == 1 then
         Nav:SetTargetSceneName("Divesite1")
     elseif diveSite == 2 then
         Nav:SetTargetSceneName("Divesite2")
@@ -80,6 +60,34 @@ function OnTrigger(dt, node)
                 end
             end
     print("scene set:", Nav:GetTargetSceneName())
+end
+
+function OnTrigger(dt, node)
+    tracy.ZoneBeginN("BoatEngine OnTrigger")
+
+    local player = node:GetPlayerComponent()
+
+    if player == nil then
+        tracy.ZoneEnd()
+        return
+    end
+
+    local pb = player:GetPlayerBehaviour()
+
+    if pb == nil then
+        tracy.ZoneEnd()
+        return
+    end
+
+    print("here")
+    if diveSite < 3 then
+        diveSite = diveSite + 1
+    else
+        diveSite = 1
+    end
+
+    SelectedScene()
+    currentScene.SetCurrentScene(diveSite)
     tracy.ZoneEnd()
 end 
 
