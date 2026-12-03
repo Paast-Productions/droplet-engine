@@ -12,7 +12,7 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "17/1",
+                                "displayText": "52/1",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
                                 "textColor": [
@@ -27,7 +27,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3,
+                    "id": 1569,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -76,7 +76,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2,
+            "id": 1568,
             "name": "Metal",
             "transform": {
                 "position": [
@@ -108,7 +108,7 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "16/3",
+                                "displayText": "48/3",
                                 "emSize": 1.4000002145767212,
                                 "fontGUID": 4747963063066069149,
                                 "textColor": [
@@ -123,7 +123,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 5,
+                    "id": 1571,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -172,7 +172,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 4,
+            "id": 1570,
             "name": "Wood",
             "transform": {
                 "position": [
@@ -219,13 +219,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 7,
+                    "id": 1573,
                     "name": "UpgradeText",
                     "transform": {
                         "position": [
                             0.2872886657714844,
                             0.0,
-                            0.0
+                            1.7241705656051636
                         ],
                         "rotation": [
                             -4.371138828673793e-08,
@@ -242,19 +242,64 @@
                 },
                 {
                     "active": true,
-                    "children": [],
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "displayText": "(0)",
+                                        "emSize": 0.5,
+                                        "fontGUID": 4747963063066069149,
+                                        "textColor": [
+                                            0.0,
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 1575,
+                            "name": "Level",
+                            "transform": {
+                                "position": [
+                                    -0.6612176895141602,
+                                    0.0521082878112793,
+                                    4.792213439941406e-05
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    0.6409260034561157,
+                                    0.7041056752204895,
+                                    0.7020000219345093
+                                ]
+                            }
+                        }
+                    ],
                     "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
                             "data": {
-                                "displayText": "???",
+                                "displayText": "Heat <-",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
                                 "textColor": [
                                     0.0,
                                     0.0,
-                                    0.0,
+                                    1.0,
                                     1.0
                                 ]
                             },
@@ -263,13 +308,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8,
+                    "id": 1574,
                     "name": "HeatUpgrade",
                     "transform": {
                         "position": [
-                            0.3493366241455078,
+                            -0.1851329803466797,
                             -1.961874008178711,
-                            0.0
+                            1.7030011415481567
                         ],
                         "rotation": [
                             -4.371138828673793e-08,
@@ -286,13 +331,58 @@
                 },
                 {
                     "active": true,
-                    "children": [],
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "displayText": "(0)",
+                                        "emSize": 0.5,
+                                        "fontGUID": 4747963063066069149,
+                                        "textColor": [
+                                            0.0,
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 1577,
+                            "name": "Level",
+                            "transform": {
+                                "position": [
+                                    -0.6405372619628906,
+                                    0.2053757905960083,
+                                    0.42446255683898926
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    0.6409260034561157,
+                                    0.7041056752204895,
+                                    0.7020000219345093
+                                ]
+                            }
+                        }
+                    ],
                     "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
                             "data": {
-                                "displayText": "???",
+                                "displayText": "Freeze",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
                                 "textColor": [
@@ -307,13 +397,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 9,
+                    "id": 1576,
                     "name": "FreezeUpgrade",
                     "transform": {
                         "position": [
-                            0.3682670593261719,
+                            -0.17166709899902344,
                             -3.1772027015686035,
-                            0.0
+                            1.7869296073913574
                         ],
                         "rotation": [
                             -4.371138828673793e-08,
@@ -332,7 +422,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 6,
+            "id": 1572,
             "name": "Recipes",
             "transform": {
                 "position": [
@@ -379,13 +469,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 12,
+                    "id": 1579,
                     "name": "Text",
                     "transform": {
                         "position": [
                             0.8799428343772888,
                             -0.12656213343143463,
-                            -2.7135136127471924
+                            -1.3465696573257446
                         ],
                         "rotation": [
                             -4.371138473402425e-08,
@@ -397,6 +487,50 @@
                             0.8400000929832458,
                             1.9480003118515015,
                             0.8149999976158142
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "displayText": "(Press Enter to Upgrade)",
+                                "emSize": 0.5,
+                                "fontGUID": 4747963063066069149,
+                                "textColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1580,
+                    "name": "HelpText",
+                    "transform": {
+                        "position": [
+                            0.6858924031257629,
+                            -1.2838972806930542,
+                            -0.7383370995521545
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.1860000342130661,
+                            0.3610000014305115,
+                            0.27799999713897705
                         ]
                     }
                 }
@@ -428,7 +562,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 10,
+            "id": 1578,
             "name": "UpgradeButton",
             "transform": {
                 "position": [
@@ -494,7 +628,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1,
+    "id": 1567,
     "name": "Plane",
     "transform": {
         "position": [

@@ -60,17 +60,20 @@ function UpgradeRecipes.GetRecipes(upgrade, level)
 end
 
 function UpgradeRecipes.RegisterRecipes(pb, itemRegistry)
-    local freezeUpgrade = itemRegistry:Find("upgrade:freeze")
-    if freezeUpgrade ~= nil then
-        if pb:CountItem(InventoryType.Player, freezeUpgrade) > 0 then 
-            UpgradeRecipes.upgrades.FreezeUpgrade = 1
-        end
-    end
+    UpgradeRecipes.upgrades.HeatUpgrade = 0
+    UpgradeRecipes.upgrades.FreezeUpgrade = 0
 
     local heatUpgrade = itemRegistry:Find("upgrade:heat")
     if heatUpgrade ~= nil then
         if pb:CountItem(InventoryType.Player, heatUpgrade) > 0 then
             UpgradeRecipes.upgrades.HeatUpgrade = 1
+        end
+    end
+
+    local freezeUpgrade = itemRegistry:Find("upgrade:freeze")
+    if freezeUpgrade ~= nil then
+        if pb:CountItem(InventoryType.Player, freezeUpgrade) > 0 then
+            UpgradeRecipes.upgrades.FreezeUpgrade = 1
         end
     end
 end
