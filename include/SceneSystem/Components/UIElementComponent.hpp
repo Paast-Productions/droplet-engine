@@ -49,7 +49,7 @@ namespace Droplet::Scene
 
 		glm::vec2 FindCentralMesh( glm::vec3 &p_worldPos);
 
-		glm::vec2 raycast();
+		bool raycast();
 	protected:
 		void StartImpl() override;
 		void UpdateImpl() override;
