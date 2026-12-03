@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 424,
+            "id": 2271,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -82,7 +82,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 425,
+            "id": 2272,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -369,7 +369,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 426,
+            "id": 2273,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -420,8 +420,60 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 427,
+            "id": 2274,
             "name": "Body",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 32,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "collisionLayerMask": 64544,
+                        "numAabb": 0,
+                        "numObb": 0,
+                        "numSphere": 1,
+                        "sphereOffX0": 0.0,
+                        "sphereOffY0": 0.0,
+                        "sphereOffZ0": 0.0,
+                        "sphereRadZ0": 3.4000000953674316
+                    },
+                    "id": 1,
+                    "type": "TriggerComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "Triggerfish_ExplosionTrigger.lua"
+                    },
+                    "id": 3,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 2275,
+            "name": "ExplosionTrigger",
             "transform": {
                 "position": [
                     0.0,
@@ -555,7 +607,7 @@
                     0.10000000149011612,
                     0.10000000149011612
                 ],
-                "inheritVelocity": 0.07000000029802322,
+                "inheritVelocity": 0.4699999988079071,
                 "lifetimeRange": [
                     1.0,
                     3.2249999046325684
@@ -828,7 +880,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 423,
+    "id": 2270,
     "name": "Triggerfish",
     "transform": {
         "position": [

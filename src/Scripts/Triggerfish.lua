@@ -26,7 +26,8 @@ local eyeRedTrans = nil
 local isRedEyeActive = false -- Keeps track of which eye is active
 
 local bodyNode = nil
-local GooNode = nil
+local gooNode = nil
+local triggerNode = nil
 
 local playerNode = nil
 
@@ -137,6 +138,8 @@ local function GetChildNodes()
                     bodyNode = child
                 elseif name == "Goo" and gooNode == nil then
                     gooNode = child
+                elseif name == "ExplosionTrigger" and triggerNode == nil then
+                    triggerNode = child
                 end
             end
         end
@@ -402,6 +405,7 @@ local function Explode()
     self:GetParticleEmitterComponent():Emit(1000)
 
     -- Swap mesh component to goo form here
+    triggerNode:SetActiveSelf(true) -- Activate explosion trigger
     bodyNode:SetActiveSelf(false)
     eyeRedNode:SetActiveSelf(false)
     gooNode:SetActiveSelf(true)
