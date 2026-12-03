@@ -3,7 +3,7 @@
 
 #include "Graphics/Vulkan/Passes/DrawPass.hpp"
 
-#include "Graphics/Vulkan/Core/Context.hpp"
+#include "Graphics/Vulkan/Context/Context.hpp"
 #include "Graphics/Vulkan/Frame/RenderDevice.hpp"
 
 #include <algorithm>

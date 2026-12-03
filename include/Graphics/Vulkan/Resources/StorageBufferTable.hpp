@@ -13,7 +13,7 @@
 
 #include "Graphics/Render/Handles.hpp"
 #include "Graphics/Vulkan/Abstraction/Buffer.hpp"
-#include "Graphics/Vulkan/Core/QueueTimelineValues.hpp"
+#include "Graphics/RenderGraph/QueueTimelineValues.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {

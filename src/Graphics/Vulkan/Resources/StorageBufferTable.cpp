@@ -11,7 +11,7 @@
 
 
 #include "Graphics/Vulkan/Abstraction/Device.hpp"
-#include "Graphics/Vulkan/Core/Context.hpp"
+#include "Graphics/Vulkan/Context/Context.hpp"
 #include "Graphics/Vulkan/Resources/DeletionQueue.hpp"
 
 namespace Droplet::Graphics::Vulkan

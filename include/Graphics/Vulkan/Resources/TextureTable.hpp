@@ -10,7 +10,7 @@
 
 #include <vulkan/vulkan_raii.hpp>
 
-#include "Graphics/Vulkan/Core/QueueTimelineValues.hpp"
+#include "Graphics/RenderGraph/QueueTimelineValues.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {

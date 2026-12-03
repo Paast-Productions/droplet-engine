@@ -1,7 +1,7 @@
 /// @file GraphicsPipeline.cpp
 /// @brief GraphicsPipelineDesc::Hash and graphics pipeline creation from a GraphicsPipelineDesc.
 
-#include "Graphics/Vulkan/Resources/GraphicsPipeline.hpp"
+#include "Graphics/Vulkan/Abstraction/GraphicsPipeline.hpp"
 
 #include "Graphics/Vulkan/Abstraction/Shader.hpp"
 
