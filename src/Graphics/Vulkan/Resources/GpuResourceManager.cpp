@@ -2,7 +2,7 @@
 /// @brief Vulkan::GpuResourceManager implementation: creation, upload and eviction.
 #include "Graphics/Vulkan/Resources/GpuResourceManager.hpp"
 
-#include "Graphics/Vulkan/Core/Context.hpp"
+#include "Graphics/Vulkan/Context/Context.hpp"
 
 #include <algorithm>
 #include <array>

@@ -13,7 +13,7 @@
 #include "Graphics/Render/RenderWorld.hpp"
 #include "Graphics/Vulkan/Resources/DeletionQueue.hpp"
 #include "Graphics/Vulkan/Resources/GpuResourceManager.hpp"
-#include "Graphics/Vulkan/Resources/GraphicsPipeline.hpp"
+#include "Graphics/Vulkan/Abstraction/GraphicsPipeline.hpp"
 #include "Graphics/Vulkan/Resources/PipelineLibrary.hpp"
 #include "Graphics/Vulkan/Resources/TextureTable.hpp"
 #include "Graphics/Vulkan/Resources/StorageBufferTable.hpp"
