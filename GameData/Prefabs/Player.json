@@ -8,6 +8,7 @@
                     "active": true,
                     "children": [],
                     "collisionLayerMask": 1,
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
@@ -24,6 +25,8 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
@@ -57,6 +60,7 @@
                 }
             ],
             "collisionLayerMask": 1,
+            "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
             "id": 70,
@@ -87,6 +91,7 @@
                     "active": true,
                     "children": [],
                     "collisionLayerMask": 1,
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
@@ -103,6 +108,8 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
@@ -138,6 +145,7 @@
                     "active": true,
                     "children": [],
                     "collisionLayerMask": 1,
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
@@ -145,6 +153,8 @@
                                 "autoRender": true,
                                 "camera": {
                                     "fov": 90.0,
+                                    "orthographic": false,
+                                    "orthographicHeight": 10.0,
                                     "orthographic": false,
                                     "orthographicHeight": 10.0,
                                     "planes": [
@@ -159,7 +169,15 @@
                                     1.0
                                 ],
                                 "debugDraw": false,
+                                "clearColor": [
+                                    0.0,
+                                    0.0,
+                                    0.30000001192092896,
+                                    1.0
+                                ],
+                                "debugDraw": false,
                                 "drawLayerMask": 65503,
+                                "postEffects": [],
                                 "postEffects": [],
                                 "priority": 0,
                                 "resolution": [
@@ -174,6 +192,7 @@
                         {
                             "active": true,
                             "data": {
+                                "data": "",
                                 "data": "",
                                 "filepath": "CameraController.lua"
                             },
@@ -205,6 +224,7 @@
                 }
             ],
             "collisionLayerMask": 1,
+            "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
             "id": 72,
@@ -230,6 +250,7 @@
         }
     ],
     "collisionLayerMask": 1,
+    "collisionLayerMask": 1,
     "components": [
         {
             "active": true,
@@ -244,11 +265,13 @@
             "active": true,
             "data": {
                 "friction": 1.0,
+                "friction": 1.0,
                 "h": 0.5,
                 "halfExtentsX": 0.0,
                 "halfExtentsY": 0.0,
                 "halfExtentsZ": 0.0,
                 "layer": 1,
+                "mass": 80.0,
                 "mass": 80.0,
                 "meshGUID": 0,
                 "motionType": 2,
@@ -256,6 +279,7 @@
                 "offsetY": 0.0,
                 "offsetZ": 0.0,
                 "r": 0.30000001192092896,
+                "restitution": 0.0,
                 "restitution": 0.0,
                 "shapeType": 7
             },
@@ -266,6 +290,9 @@
             "active": true,
             "data": {
                 "health": 100.0,
+                "hullIntegrity": 100.0,
+                "maxHealth": 100.0,
+                "maxHullIntegrity": 100.0
                 "hullIntegrity": 100.0,
                 "maxHealth": 100.0,
                 "maxHullIntegrity": 100.0

@@ -504,7 +504,10 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
         "RemoveCollider", &PhysicsComponent::RemoveCollider,
         
         "SetVelocity", &PhysicsComponent::SetVelocity,
-        "GetVelocity", &PhysicsComponent::GetVelocity
+        "SetPlayerVelocity", &PhysicsComponent::SetPlayerVelocity,
+        "GetVelocity", &PhysicsComponent::GetVelocity,
+        "AddVelocity", &PhysicsComponent::AddVelocity,
+        "AddForce", &PhysicsComponent::AddForce
     );
 
 
@@ -565,7 +568,19 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
             {"velocity", "Vec3"}
         }},
                 
-        {"GetVelocity", "Vec3", {}}
+        {"SetPlayerVelocity", "void", {
+            {"velocity", "Vec3"}
+        }},
+                
+        {"GetVelocity", "Vec3", {}},
+
+        {"AddVelocity", "void", {
+            {"velocity", "Vec3"}
+        }},
+        
+        {"AddForce", "void", {
+            {"force", "Vec3"}
+        }}
     };
 
 	LuaBindings::PushLuaClassDefinition(classDef);
