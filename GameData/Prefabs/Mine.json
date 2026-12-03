@@ -9,8 +9,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "seamine.001",
@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1501,
+            "id": 159,
             "name": "MineMesh",
             "transform": {
                 "position": [
@@ -102,7 +102,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1502,
+            "id": 160,
             "name": "MineTrigger",
             "transform": {
                 "position": [
@@ -153,7 +153,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1503,
+            "id": 161,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -178,13 +178,13 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 1500,
+    "id": 158,
     "name": "Mine",
     "transform": {
         "position": [
-            18.98036766052246,
-            -15.2572021484375,
-            -45.36231231689453
+            30.898109436035156,
+            -6.4520063400268555,
+            7.814117431640625
         ],
         "rotation": [
             1.0,
