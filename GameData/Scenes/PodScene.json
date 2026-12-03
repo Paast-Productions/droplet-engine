@@ -1,15 +1,19 @@
 {
     "name": "PodScene",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
     "roots": [
         {
             "active": true,
             "children": [
                 {
                     "active": true,
+                    "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 142,
+                    "id": 2,
                     "name": "Interior",
-                    "prefab": "GameData\\Prefabs\\Pod Interior.json",
+                    "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Pod Interior.json",
                     "transform": {
                         "position": [
                             0.0,
@@ -32,6 +36,7 @@
                 {
                     "active": true,
                     "children": [],
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
@@ -48,6 +53,8 @@
                                 "tesName": "",
                                 "textureDisplayName": "PodDoor",
                                 "textureGUID": 4743341834037859640,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
                             },
@@ -57,17 +64,20 @@
                         {
                             "active": true,
                             "data": {
+                                "friction": 0.20000000298023224,
                                 "h": 0.0,
                                 "halfExtentsX": 0.0,
                                 "halfExtentsY": 0.0,
                                 "halfExtentsZ": 0.0,
                                 "layer": 0,
+                                "mass": 1.0,
                                 "meshGUID": 10773550875263732350,
                                 "motionType": 0,
                                 "offsetX": 0.0,
                                 "offsetY": 0.0,
                                 "offsetZ": 0.0,
                                 "r": 0.0,
+                                "restitution": 0.0,
                                 "shapeType": 4
                             },
                             "id": 2,
@@ -75,7 +85,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 151,
+                    "id": 13,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -95,13 +105,66 @@
                             1.0
                         ]
                     }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": "PodTransitionSounds.lua"
+                            },
+                            "id": 1,
+                            "type": "ScriptComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "busName": "Master",
+                                "looping": false,
+                                "pitch": 1.0,
+                                "soundGuid": 2954954615848765804,
+                                "startTimeSeconds": 0.0,
+                                "stereoPan": 0.0,
+                                "volumeDb": -14.0
+                            },
+                            "id": 2,
+                            "type": "AudioPlayerComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 14,
+                    "name": "PodTransitionSound",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
                 }
             ],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
                     "data": {
-                        "player": 152,
+                        "hasTransitionPeriod": false,
+                        "player": 31,
                         "reach": 1.0,
                         "targetSceneName": ""
                     },
@@ -110,7 +173,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 141,
+            "id": 1,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -137,6 +200,7 @@
                 {
                     "active": true,
                     "children": [],
+                    "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
@@ -144,17 +208,28 @@
                                 "autoRender": true,
                                 "camera": {
                                     "fov": 90.0,
+                                    "orthographic": false,
+                                    "orthographicHeight": 10.0,
                                     "planes": [
                                         0.10000000149011612,
                                         100.0
                                     ]
                                 },
+                                "clearColor": [
+                                    0.0,
+                                    0.0,
+                                    0.30000001192092896,
+                                    1.0
+                                ],
+                                "debugDraw": false,
                                 "drawLayerMask": 65535,
+                                "postEffects": [],
                                 "priority": 0,
                                 "resolution": [
                                     1280,
                                     720
-                                ]
+                                ],
+                                "targetId": 2004229085854941956
                             },
                             "id": 1,
                             "type": "CameraComponent"
@@ -162,6 +237,7 @@
                         {
                             "active": true,
                             "data": {
+                                "data": "",
                                 "filepath": "CameraController.lua"
                             },
                             "id": 2,
@@ -169,7 +245,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 153,
+                    "id": 32,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -191,11 +267,13 @@
                     }
                 }
             ],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
                     "data": {
-                        "filepath": "PlayerController.lua"
+                        "data": "",
+                        "filepath": "Engine_Side/PlayerController.lua"
                     },
                     "id": 5,
                     "type": "ScriptComponent"
@@ -203,25 +281,42 @@
                 {
                     "active": true,
                     "data": {
+                        "friction": 1.0,
                         "h": 0.5,
                         "halfExtentsX": 0.0,
                         "halfExtentsY": 0.0,
                         "halfExtentsZ": 0.0,
                         "layer": 1,
+                        "mass": 80.0,
                         "meshGUID": 0,
                         "motionType": 2,
                         "offsetX": 0.0,
                         "offsetY": 0.0,
                         "offsetZ": 0.0,
                         "r": 0.30000001192092896,
+                        "restitution": 0.0,
                         "shapeType": 7
                     },
                     "id": 6,
                     "type": "PhysicsComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "busName": "Master",
+                        "looping": false,
+                        "pitch": 1.0,
+                        "soundGuid": 10509046783078981096,
+                        "startTimeSeconds": 0.0,
+                        "stereoPan": 0.0,
+                        "volumeDb": 0.0
+                    },
+                    "id": 7,
+                    "type": "AudioPlayerComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 152,
+            "id": 31,
             "name": "Player",
             "transform": {
                 "position": [
