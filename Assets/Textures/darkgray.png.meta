@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "darkgray",
+            "guid": 6369285276594466263,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "darkgray",
+            "type": 1
+        }
+    ]
+}

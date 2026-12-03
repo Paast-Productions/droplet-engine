@@ -40,6 +40,7 @@ local overlayGracePeriod = 0.1
 -- Temperature configuration
 local temperatureChangeRate = 2.0
 local temperatureScaling = 0.05
+local warmupRate = 60.0   -- degrees per second
 
 local function RandomRange(min, max)
     return min + math.random() * (max - min)
@@ -157,7 +158,7 @@ function OnTrigger(dt, node)
     end
 
     local droneTemp = pb:GetDroneTemp()
-
+    pb:SetFreezeTimer(-1)
     pb:SetOutsideTemp(outsideTemp)
 
     local heatResistance = pb:GetHeatResistance()
@@ -175,6 +176,10 @@ function OnTrigger(dt, node)
     local currentTemperatureRate =
         temperatureChangeRate * temperatureMultiplier
 
+    -- Warm up quickly while below heat resistance (e.g. after being frozen).
+    if droneTemp < heatResistance then
+        currentTemperatureRate = math.max(currentTemperatureRate, warmupRate)
+    end
     -- Gradually move drone temperature towards outside temperature.
     local temperatureDifference = outsideTemp - droneTemp
 
