@@ -1,14 +1,5 @@
-struct PushConstants
-{
-    float4x4 world;
-    float4 cameraDir;
-    float4 cameraPos;
-    float32_t time;
-    uint32_t sampler;
-    uint32_t lightCount;
-};
-
-[[vk::push_constant]] PushConstants pc;
+import "Modules/PushConstants.md.slang";
+import "Modules/GpuBuffers.md.slang";
 
 struct FSInput 
 {
@@ -27,9 +18,8 @@ struct LightData
     float4 directionAndCos;
     float outerCos;
     uint32_t type;
+    uint2 padding;
 }
-
-layout(set = 1, binding = 0) StructuredBuffer<LightData> lights;
 
 [shader("fragment")]
 float4 main(FSInput vertIn) : SV_TARGET
@@ -42,8 +32,7 @@ float4 main(FSInput vertIn) : SV_TARGET
 
     for (int i = 0; i < pc.lightCount; i++)
     {
-        LightData light = lights[i];
-
+        LightData light = LoadElement<LightData>(pc.lightBuffer, i);
 
         float3 lightPos = light.positionAndRange.xyz;
         float3 lightColor = light.colorAndIntensity.xyz;

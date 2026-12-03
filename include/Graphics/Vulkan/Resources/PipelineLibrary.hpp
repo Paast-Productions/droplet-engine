@@ -17,7 +17,7 @@
 #include "Core/Handle.hpp"
 #include "ResourceBridge/ResourceTransfer.hpp"
 #include "Common/RenderDesc.hpp"
-#include "Graphics/Vulkan/Resources/GraphicsPipeline.hpp"
+#include "Graphics/Vulkan/Abstraction/GraphicsPipeline.hpp"
 #include "Graphics/Vulkan/Abstraction/Shader.hpp"
 #include "Graphics/Render/Handles.hpp"
 
@@ -74,33 +74,60 @@ namespace Droplet::Graphics::Vulkan
         /// @brief Adds the created shaders and the failed ones, with their revisions, to `resident`.
         void AppendResident(Bridge::ResidentResources& resident) const;
 
-        /// Adds or replaces (hot reload) the shader for this GUID and stage.
+        /** 
+         * @brief Adds or replaces (hot reload) the shader for this GUID in the shader library
+        * @param id unique ID for this shader
+        * @param info a struct for creating the shader.
+        * @returns a const reference to the shader
+        */
         const Shader& Set(GUID id, const ShaderCreateInfo& info);
 
-        /// @brief True if `id` has `stage` created
+        /**
+        * @brief Check if shader `id` and type `stage` is ready/exists in the shader library
+        * @param id GUID for the shader
+        * @param stage The stage the shader belongs to
+        * @returns true if the shader is ready, false otherwise
+        */
         [[nodiscard]] bool IsReady(GUID id, vk::ShaderStageFlagBits stage) const { return Find(id, stage) != nullptr; }
         /// @brief True if `id` was tried and failed (tried again only for a newer revision)
         [[nodiscard]] bool HasFailed(GUID id) const { return m_failed.contains(id); }
-        [[nodiscard]] const Shader* Find(GUID id, vk::ShaderStageFlagBits stage) const;
-        [[nodiscard]] const Shader& Get(GUID id, vk::ShaderStageFlagBits stage) const; ///< throws if missing
 
-        /// The Slang compiler, for shaders outside the library (the compositor's).
-        [[nodiscard]] const Droplet::IO::ShaderCompiler& Compiler() const { return *m_compiler; }
+        /**
+         * @brief Attempts to get a shader from the ShaderLibrary.
+         * @param id id for the shader
+         * @param stage stage the shader belongs to
+         * @return const ptr to the Shader if it exists, else nullptr
+         */
+        [[nodiscard]] const Shader* Find(GUID id, vk::ShaderStageFlagBits stage) const;
+        /**
+         * @brief Gets shader `id` of type `stage` from the pipeline library
+         * @param id shader
+         * @param stage eVertexShader, eFragmentShader, etc.
+         * @return const reference to the shader
+         * @throws std::runtime_error if missing
+         */
+        [[nodiscard]] const Shader& Get(GUID id, vk::ShaderStageFlagBits stage) const;
+
+        /// The Slang compiler, for shaders outside the library (the compositor's)
+        [[nodiscard]] const IO::ShaderCompiler& Compiler() const { return *m_compiler; }
 
     private:
+        using ShaderIDStagePair = std::pair<GUID, vk::ShaderStageFlagBits>;
+        /// Helper struct to hash a GUID + ShaderStageFlagBits into an unordered map.
         struct StageKeyHash
         {
-            std::size_t operator()(const std::pair<GUID, vk::ShaderStageFlagBits>& key) const noexcept
+            std::size_t operator()(const ShaderIDStagePair& key) const noexcept
             {
                 return std::hash<GUID>{}(key.first) ^ (static_cast<std::size_t>(key.second) << 1);
             }
         };
+        using ShaderStageTable = std::unordered_map<ShaderIDStagePair, std::unique_ptr<Shader>, StageKeyHash>;
 
-        const vk::raii::Device& m_device;
-        std::unique_ptr<IO::ShaderCompiler> m_compiler;
-        bool m_geometryShaders; ///< the device has the geometry stage
-        bool m_tessellationShaders; ///< the device has the tessellation stages
-        std::unordered_map<std::pair<GUID, vk::ShaderStageFlagBits>, std::unique_ptr<Shader>, StageKeyHash> m_shaders; ///< hashes shader groups to stage bits
+        const vk::raii::Device& m_device; ///< unowned reference to device; must outlive this
+        std::unique_ptr<IO::ShaderCompiler> m_compiler; ///< owned instance of slang ShaderCompiler
+        bool m_geometryShaders;                         ///< the device has the geometry stage
+        bool m_tessellationShaders;                     ///< the device has the tessellation stages
+        ShaderStageTable m_shaders;                     ///< hashes shader groups to stage bits
         std::unordered_map<GUID, std::uint64_t> m_failed; ///< assets that did not compile, at this revision
         std::unordered_map<GUID, std::uint64_t> m_revisions; ///< revision each compiled asset was compiled from
         std::unordered_map<GUID, std::uint64_t> m_ignored; ///< newest ignored revision per asset (reported once)

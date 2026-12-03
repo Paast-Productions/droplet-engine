@@ -2,7 +2,7 @@
  * @file GpuProfiler.cpp
  * @brief Tracy GPU profiling implementation.
  */
-#include "Graphics/Vulkan/Core/GpuProfiler.hpp"
+#include "Graphics/Vulkan/Context/GpuProfiler.hpp"
 
 #include <algorithm>
 #include <cstring>
