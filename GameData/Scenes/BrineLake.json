@@ -13,9 +13,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1122,
+            "id": 267,
             "name": "BrinePoolSurface",
-            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "prefab": "BrinePoolSurface.json",
             "transform": {
                 "position": [
                     0.0,
@@ -87,7 +87,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1127,
+            "id": 272,
             "name": "BrineLake",
             "transform": {
                 "position": [
@@ -138,7 +138,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1128,
+            "id": 273,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -163,17 +163,17 @@
             "active": true,
             "collisionLayerMask": 33,
             "drawLayer": 1,
-            "id": 1129,
+            "id": 274,
             "name": "Drone",
             "prefab": "Drone.json",
             "transform": {
                 "position": [
                     -1.2361750602722168,
-                    1.8885154724121094,
+                    5.093593597412109,
                     7.568753719329834
                 ],
                 "rotation": [
-                    0.02799168787896633,
+                    0.027991656213998795,
                     0.0,
                     0.9996081590652466,
                     0.0
