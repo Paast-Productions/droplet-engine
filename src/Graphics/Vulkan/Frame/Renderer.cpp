@@ -32,10 +32,11 @@ using namespace Droplet;
 
 namespace
 {
-    constexpr auto FULLSCREEN_SHADER_PATH = ROOT_PATH "/Assets/Shader/fullscreen.VS.slang"; ///< fullscreen-triangle vertex shader
-    constexpr auto POST_PROCESSING_SHADER_PATH = ROOT_PATH "/Assets/Shader/postprocess.FS.slang"; ///< post-process fragment shader
-    constexpr auto EFFECT_SHADER_PATH = ROOT_PATH "/Assets/Shader/postprocess.CS.slang"; ///< post-process compute shader
-    constexpr auto SCENE_SHADER_PATH = ROOT_PATH "/Assets/Shader/scene.slang"; ///< scene vertex + fragment shader
+    
+    constexpr auto FULLSCREEN_SHADER_PATH = ROOT_PATH "/Assets/Shaders/fullscreen.vs.slang"; ///< fullscreen-triangle vertex shader
+    constexpr auto POST_PROCESSING_SHADER_PATH = ROOT_PATH "/Assets/Shaders/postprocess.fs.slang"; ///< post-process fragment shader
+    constexpr auto EFFECT_SHADER_PATH = ROOT_PATH "/Assets/Shaders/postprocess.cs.slang"; ///< post-process compute shader
+    constexpr auto SCENE_SHADER_PATH = ROOT_PATH "/Assets/Shaders/scene.slang"; ///< scene vertex + fragment shader
 
     /// The renderer's own default scene shader, drawn with until the default pair production names is ready
     constexpr GUID BUILT_IN_SCENE_SHADER = GuidFromName("shader/built-in-scene");
@@ -155,20 +156,13 @@ void Renderer::Render(const Render::RenderWorld& world, [[maybe_unused]] ImDrawD
     m_effectPass.BeginFrame(frame->frameSlot);
     // the texture array this frame binds holds every texture and target Prepare gave an index
     m_device.Textures().BeginFrame(frame->frameSlot, m_device.Deletions(), m_device.Submitter().FrameRetireValues());
-    
     m_drawPass.BeginFrame(frame->frameSlot, m_preparedFrame);
     m_textPass.BeginFrame(frame->frameSlot, m_preparedFrame);
-    
-    // the buffer array once every pass has written its per-frame buffers: the frame's set holds their indices
-    m_device.StorageBuffers().BeginFrame(frame->frameSlot, m_device.Deletions(), m_device.Submitter().FrameRetireValues());
-    
 
 #ifdef _EDITOR
     // the editor's ImGui: its textures uploaded before the graph, its render-target images resolved for this frame
     if (!m_imguiPass)
-    {
         overlay = nullptr;
-    }
     m_overlayReads.clear();
     if (overlay)
     {

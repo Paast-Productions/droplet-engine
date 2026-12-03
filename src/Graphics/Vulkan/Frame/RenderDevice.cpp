@@ -7,7 +7,7 @@
 #include <array>
 #include <print>
 
-#include "Graphics/Vulkan/Context/Context.hpp"
+#include "Graphics/Vulkan/Core/Context.hpp"
 #include "Graphics/Vulkan/Graph/RenderGraphVk.hpp"
 
 namespace
@@ -47,8 +47,6 @@ using namespace Droplet::Graphics::Vulkan;
 RenderDevice::RenderDevice(const Context& context, std::uint32_t framesInFlight)
     : m_frameSubmitter(context.GetDevice(), MakeQueueSlots(context), framesInFlight, context.GetGpuProfiler()),
       m_textureTable(context, framesInFlight),
-      m_storageBufferTable(context, framesInFlight),
-      m_perFrameBuffers(context, m_storageBufferTable, m_deletionQueue, framesInFlight),
       m_resources(context, m_deletionQueue, m_textureTable),
       m_shaders(context.GetDevice(), context.HasGeometryShader(), context.HasTessellationShader())
 {

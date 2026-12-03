@@ -115,33 +115,18 @@ void Droplet::Script::ScriptSystem::DeserializeBehaviour(Droplet::Scene::Behavio
 
 }
 
-void ScriptSystem::TriggerStayComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode )
+void ScriptSystem::TriggerComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode )
 {
+	//if(p_component.AlreadyTriggered) return
 	ZoneScoped;
 	std::lock_guard<std::recursive_mutex> lock(m_mutex);
 	
-	m_scriptManager.TriggerStayComponentScript(p_scriptComponent, p_deltaTime, p_otherNode);
+	m_scriptManager.TriggerComponentScript(p_scriptComponent, p_deltaTime, p_otherNode);
 	
 	if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipHotReloadScripts))
 	{
 		m_scriptManager.CheckForFileChanges();
 	}
-}
-
-void Droplet::Script::ScriptSystem::TriggerEnterComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
-{
-	ZoneScoped;
-	std::lock_guard<std::recursive_mutex> lock(m_mutex);
-
-	m_scriptManager.TriggerEnterComponentScript(p_scriptComponent, p_deltaTime, p_otherNode);
-}
-
-void Droplet::Script::ScriptSystem::TriggerExitComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
-{
-	ZoneScoped;
-	std::lock_guard<std::recursive_mutex> lock(m_mutex);
-
-	m_scriptManager.TriggerExitComponentScript(p_scriptComponent, p_deltaTime, p_otherNode);
 }
 
 void ScriptSystem::CreateComponentScript(Scene::Component *p_sciptComponent, const std::string &p_scriptFile)

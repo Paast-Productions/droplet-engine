@@ -128,13 +128,6 @@
 #include <cuchar>
 
 // Externals
-#include <bvh/v2/vec.h>
-#include <bvh/v2/default_builder.h>
-#include <bvh/v2/executor.h>
-#include <bvh/v2/stack.h>
-#include <bvh/v2/bvh.h>
-#include <bvh/v2/node.h>
-#include <bvh/v2/tri.h>
 #include <json/json.hpp>
 #include <glm/glm.hpp>
 #include <glm/gtx/quaternion.hpp>

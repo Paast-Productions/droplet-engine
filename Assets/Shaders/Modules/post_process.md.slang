@@ -1,15 +1,9 @@
 ﻿#language slang 2026
 
-module post_process;
-
 namespace PostProcess
 {
-// ============================================================================================
-// TYPEDEFS
-// ============================================================================================
-    
-public enum Effect 
-{
+// helper enum for pp
+public enum Effect {
     Grayscale,
     Contrast,
     Invert,
@@ -20,16 +14,12 @@ public enum Effect
     ApplyExposure     // compute shader only (cApplyExposure); amount: target brightness relative to mid grey
 }
 
-// parameters used for post-processing (update as needed)
+// parameters for the post-processing
 public struct Parameters
 {
     Effect effect;
     float amount;
 };
-
-// ============================================================================================
-// EFFECTS
-// ============================================================================================
 
 // remove chrominance and leave only the 'brightness' of the color
 // TODO: account for different colour scales than sRGB

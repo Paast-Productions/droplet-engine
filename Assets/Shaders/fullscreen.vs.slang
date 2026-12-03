@@ -5,7 +5,7 @@
 */
 #language slang 2026
 
-import "Modules/SharedTypes.md.slang"; // vertex and post-process
+import "Modules/shared_types.md.slang"; // vertex and post-process
 
 [shader("vertex")]
 Vertex::OUT_2PUV vMain(uint vertexID: SV_VertexID)

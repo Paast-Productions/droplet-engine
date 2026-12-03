@@ -267,18 +267,19 @@ std::shared_ptr<Node> Scene::AddNode(const std::string &p_name) // TODO: (SCENE)
 
 void Scene::SetRoot(const std::shared_ptr<Node> &p_node, bool p_makeRoot, bool p_skipActiveChange) // TODO: (SCENE) Make weak pointer
 {
+    ZoneScoped;
+    ZoneText(m_name.c_str(), m_name.size());
+
     if (!p_makeRoot)
     {
         RemoveRoot(p_node, p_skipActiveChange);
         return;
     }
 
-    ZoneScoped;
-    ZoneText(m_name.c_str(), m_name.size());
-
     // Ensure node is not already a root node
     if (std::find(m_roots.begin(), m_roots.end(), p_node) != m_roots.end())
     {
+		//throw std::runtime_error("Cannot add Node '" + p_node->GetName() + "' as a root: Node is already a root of this Scene.");
         return;
     }
 
@@ -286,7 +287,6 @@ void Scene::SetRoot(const std::shared_ptr<Node> &p_node, bool p_makeRoot, bool p
     if (!p_node->GetParent().expired())
 	{
 		throw std::runtime_error("Cannot add Node '" + p_node->GetName() + "' as a root: Node has a parent.");
-        return;
     }
 
     m_roots.push_back(p_node);

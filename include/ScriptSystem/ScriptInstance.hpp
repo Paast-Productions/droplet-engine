@@ -64,13 +64,9 @@ namespace Droplet::Script
 		/// @brief Calls the script's OnTrigger function
 		/// The OnTrigger fumction is intented to be called when a triggercomponent detects 
 		/// nodes inside its bounds.
-		/// @param p_deltaTime Time elapsed since previous update, in seconds.
+		/// @param deltatime Time elapsed since previous update, in seconds.
 		/// @param p_otherNode Other node that the script will affect
-		void OnTriggerStay(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
-		/// @copydoc OnTriggerStay()
-		void OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
-		/// @copydoc OnTriggerStay()
-		void OnTriggerExit(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+		void OnTrigger(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
 
 		/// @brief Serializes the script instance's state to a string.
 		/// @return Serialized string representation of the script instance's state.
@@ -116,11 +112,9 @@ namespace Droplet::Script
 
 		sol::protected_function m_onDestroy;
 		
-		sol::protected_function m_onTriggerStay;
+		sol::protected_function m_onTrigger;
 
-		sol::protected_function m_onTriggerEnter;
-
-		sol::protected_function m_onTriggerExit;
+		sol::protected_function m_onDestory;
 	};
 
 	/// @brief Calls a Lua function in the script instance's environment.

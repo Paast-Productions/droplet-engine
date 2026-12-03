@@ -9,7 +9,7 @@
 #include <vulkan/vulkan_raii.hpp>
 #include <vk_mem_alloc_raii.hpp>
 
-#include "Graphics/Vulkan/Context/GpuProfiler.hpp"
+#include "Graphics/Vulkan/Core/GpuProfiler.hpp"
 #include "Graphics/Vulkan/Core/SurfaceProvider.hpp"
 #include "Graphics/Vulkan/Abstraction/Device.hpp"
 #include "Graphics/Vulkan/Abstraction/Instance.hpp"

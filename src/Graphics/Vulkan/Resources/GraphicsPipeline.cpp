@@ -1,7 +1,7 @@
 /// @file GraphicsPipeline.cpp
 /// @brief GraphicsPipelineDesc::Hash and graphics pipeline creation from a GraphicsPipelineDesc.
 
-#include "Graphics/Vulkan/Abstraction/GraphicsPipeline.hpp"
+#include "Graphics/Vulkan/Resources/GraphicsPipeline.hpp"
 
 #include "Graphics/Vulkan/Abstraction/Shader.hpp"
 
@@ -96,13 +96,9 @@ namespace Droplet::Graphics::Vulkan
         HashCombine(seed, static_cast<std::uint64_t>(depth.compareOp));
 
         for (const vk::Format format : colorFormats)
-        {
             HashCombine(seed, static_cast<std::uint64_t>(format));
-        }
         for (const BlendMode mode : colorBlend)
-        {
             HashCombine(seed, static_cast<std::uint64_t>(mode));
-        }
         HashCombine(seed, static_cast<std::uint64_t>(depthFormat));
         HashCombine(seed, static_cast<std::uint64_t>(samples));
         return seed;
@@ -116,13 +112,9 @@ namespace Droplet::Graphics::Vulkan
         : m_layout(desc.layout)
     {
         if (!stages.vertex)
-        {
             throw std::invalid_argument("GraphicsPipeline: no vertex shader");
-        }
         if ((stages.tessControl == nullptr) != (stages.tessEvaluation == nullptr))
-        {
             throw std::invalid_argument("GraphicsPipeline: tessellation needs both a control and an evaluation shader");
-        }
 
         // in the order Vulkan runs them; each must be of its stage's type
         const std::array<std::pair<const Shader*, vk::ShaderStageFlagBits>, 5> ordered{ {
@@ -147,13 +139,9 @@ namespace Droplet::Graphics::Vulkan
             stageInfos[stageCount++] = shader->StageInfo();
         }
         if (!desc.layout)
-        {
             throw std::invalid_argument("GraphicsPipeline: pipeline layout is null");
-        }
         if (desc.colorBlend.size() != desc.colorFormats.size())
-        {
             throw std::invalid_argument("GraphicsPipeline: colorBlend and colorFormats size mismatch");
-        }
 
 
         constexpr std::array dynamicStates{vk::DynamicState::eViewport, vk::DynamicState::eScissor};
@@ -201,9 +189,7 @@ namespace Droplet::Graphics::Vulkan
         std::vector<vk::PipelineColorBlendAttachmentState> blendStates;
         blendStates.reserve(desc.colorBlend.size());
         for (const BlendMode mode : desc.colorBlend)
-        {
             blendStates.push_back(ToBlendState(mode));
-        }
 
         const vk::PipelineColorBlendStateCreateInfo colorBlendInfo{
             .logicOpEnable = vk::False,

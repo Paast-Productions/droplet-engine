@@ -2,8 +2,8 @@
 */
 #language slang 2026
 
-import "Modules/SharedTypes.md.slang"; // vertex and post-process
-import "Modules/PostProcess.md.slang"; // vertex and post-process
+import "Modules/shared_types.md.slang"; // vertex and post-process
+import "Modules/post_process.md.slang"; // vertex and post-process
 
 [[vk::binding(0, 0)]]
 Sampler2D sourceImage;

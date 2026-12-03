@@ -5,7 +5,7 @@
 */
 #language slang 2026
 
-import "Modules/PostProcess.md.slang"; // effects and their parameters
+import "Modules/post_process.md.slang"; // effects and their parameters
 
 [[vk::binding(0, 0)]]
 Sampler2D sourceImage;

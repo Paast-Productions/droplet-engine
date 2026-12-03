@@ -14,7 +14,7 @@
 #include "Graphics/Vulkan/Core/ImageState.hpp"
 #include "Graphics/Vulkan/Resources/DeletionQueue.hpp"
 #include "Graphics/Vulkan/Resources/Uploader.hpp"
-#include "Graphics/Vulkan/Abstraction/RenderTarget.hpp"
+#include "Graphics/Vulkan/Resources/RenderTarget.hpp"
 #include "Graphics/Vulkan/Resources/TextureTable.hpp"
 
 namespace Droplet::Common

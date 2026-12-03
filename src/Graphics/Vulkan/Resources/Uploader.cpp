@@ -1,6 +1,6 @@
 #include "Graphics/Vulkan/Resources/Uploader.hpp"
 
-#include "Graphics/Vulkan/Context/Context.hpp"
+#include "Graphics/Vulkan/Core/Context.hpp"
 
 #include <algorithm>
 #include <array>
@@ -53,9 +53,7 @@ namespace Droplet::Graphics::Vulkan
     Buffer Uploader::CreateStaging(const void* data, vk::DeviceSize size) const
     {
         if (!data || size == 0)
-        {
             throw std::invalid_argument("Data was nullptr or size was 0");
-        }
 
         // Uses the vk::BufferCreateInfo overload (BufferCreateOptions overload currently allocates twice).
         Buffer staging = Buffer::Create(
@@ -125,24 +123,18 @@ namespace Droplet::Graphics::Vulkan
         const vk::DeviceSize bytesPerTexel = BytesPerTexel(format);
         
         if (!pixels || extent.width == 0 || extent.height == 0)
-        {
             throw std::invalid_argument("Invalid image upload.");
-        }
-
+        
         const vk::DeviceSize expectedBytes = vk::DeviceSize{extent.width} * extent.height * bytesPerTexel;
         if (byteSize != expectedBytes)
-        {
             throw std::invalid_argument("Image payload size does not match dimensions and format.");
-        }
 
         // building mips blits each level from the one above with linear filtering, which the format must support
         constexpr vk::FormatFeatureFlags blitFeatures = vk::FormatFeatureFlagBits::eBlitSrc
             | vk::FormatFeatureFlagBits::eBlitDst | vk::FormatFeatureFlagBits::eSampledImageFilterLinear;
         const vk::FormatFeatureFlags formatFeatures = m_context->GetPhysicalDevice().getFormatProperties(format).optimalTilingFeatures;
         if ((formatFeatures & blitFeatures) != blitFeatures)
-        {
             mipLevels = 1;
-        }
         mipLevels = std::max(mipLevels, 1u);
 
         Buffer staging = CreateStaging(pixels, byteSize);
@@ -207,9 +199,7 @@ namespace Droplet::Graphics::Vulkan
             // every level ready for sampling: all but the last were blit sources
             const ImageState sampled = ImageState::Sampled(vk::PipelineStageFlagBits2::eFragmentShader);
             if (mipLevels > 1)
-            {
                 transitionLevels(0, mipLevels - 1, ImageState::TransferSrc(), sampled);
-            }
             transitionLevels(mipLevels - 1, 1, ImageState::TransferDst(), sampled);
         });
 

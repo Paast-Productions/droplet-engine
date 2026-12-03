@@ -1,5 +1,3 @@
-import "Modules/GpuBuffers.md.slang"; // the storage buffer table (set 1)
-
 struct GlyphInstance
 {
     float4 scaleBias;
@@ -14,8 +12,7 @@ struct TextPushConstants
 
     uint textureID;
     uint firstInstance;
-    uint bufferIndex;   // index into the gpubuffers table for the glyphs
-    uint padding;
+    uint2 padding;
 };
 
 [[vk::push_constant]]
@@ -30,11 +27,8 @@ struct ViewProjection
 [[vk::binding(0, 0)]]
 ConstantBuffer<ViewProjection> camera;
 
-/// The glyph instance at index of this frame's glyph buffer
-GlyphInstance GetGlyph(uint index)
-{
-    return LoadElement<GlyphInstance>(textPushConstants.bufferIndex, index);
-}
+[[vk::binding(0, 1)]]
+StructuredBuffer<GlyphInstance> glyphInstances;
 
 [[vk::binding(0, 2)]]
 Sampler2D textureArr[];
@@ -68,7 +62,7 @@ VertexOutput vMain(uint vertexID : SV_VertexID, uint instanceID : SV_InstanceID)
     };
 
     uint glyphIndex = textPushConstants.firstInstance + instanceID;
-    GlyphInstance glyph = GetGlyph(glyphIndex);
+    GlyphInstance glyph = glyphInstances[glyphIndex];
     
     float2 localPosition = positions[vertexID] * glyph.scaleBias.xy + glyph.scaleBias.zw;
 
@@ -182,7 +176,7 @@ float TraceRayBand(uint2 bandData, float pixelsPerEm, float2 texCoords, float2 g
 [shader("fragment")]
 float4 fMain(VertexOutput input) : SV_TARGET
 {
-    GlyphInstance glyph = GetGlyph(input.glyphIndex);
+    GlyphInstance glyph = glyphInstances[input.glyphIndex];
 
     if (glyph.glyphBandScale.x == 0.0f)
     {

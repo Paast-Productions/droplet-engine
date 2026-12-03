@@ -10,10 +10,8 @@
 #include <vector>
 
 #include "ResourceBridge/ResourceTransfer.hpp"
-#include "Graphics/RenderGraph/QueueTimelineValues.hpp"
+#include "Graphics/Vulkan/Core/QueueTimelineValues.hpp"
 #include "Graphics/Vulkan/Frame/FrameSubmitter.hpp"
-#include "Graphics/Vulkan/Resources/TextureTable.hpp"
-#include "Graphics/Vulkan/Resources/StorageBufferTable.hpp"
 #include "Graphics/Vulkan/Resources/DeletionQueue.hpp"
 #include "Graphics/Vulkan/Resources/GpuResourceManager.hpp"
 #include "Graphics/Vulkan/Resources/PipelineLibrary.hpp"
@@ -93,18 +91,12 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] DeletionQueue& Deletions() noexcept { return m_deletionQueue; }
         /// @brief The texture array (set 2) every texture, render target and history has an index in
         [[nodiscard]] TextureTable& Textures() noexcept { return m_textureTable; }
-        /// @brief The storage buffer array (set 1)
-        [[nodiscard]] StorageBufferTable& StorageBuffers() noexcept { return m_storageBufferTable; }
-        /// @brief Storage buffers this frame
-        [[nodiscard]] PerFrameBuffers & PerFrame() noexcept{ return m_perFrameBuffers; }
 
     private:
         // dependency order top to bottom
         FrameSubmitter m_frameSubmitter;  ///< Command buffers and submits per graph submission, timeline per queue
         TextureTable m_textureTable;      ///< Outlives the deletion queue, which frees retired slots into it
-        StorageBufferTable m_storageBufferTable; ///< Outlives the deletion queue, which frees retired slots into it
         DeletionQueue m_deletionQueue;    ///< Destroyed after the resources that retire into it
-        PerFrameBuffers m_perFrameBuffers; ///< Retires removed buffers into deletion queue
         GpuResourceManager m_resources;   ///< Retires evicted and replaced resources into m_deletionQueue
         ShaderLibrary m_shaders;          ///< Scene shaders; owns the Slang compiler
         std::vector<ReleaseListener> m_releaseListeners;

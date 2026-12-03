@@ -2,7 +2,7 @@
 /// @brief Vulkan::GpuResourceManager implementation: creation, upload and eviction.
 #include "Graphics/Vulkan/Resources/GpuResourceManager.hpp"
 
-#include "Graphics/Vulkan/Context/Context.hpp"
+#include "Graphics/Vulkan/Core/Context.hpp"
 
 #include <algorithm>
 #include <array>
@@ -116,9 +116,7 @@ namespace Droplet::Graphics::Vulkan
 
                 Residency& residency = resource->residency;
                 if (residency.lastUsedFrame == frameIndex)
-                {
                     residency.lastUsedRetireValues = frameRetireValues;
-                }
 
                 if (!residency.pinned && frameIndex - residency.lastUsedFrame >= idleFrames)
                 {
@@ -181,9 +179,7 @@ namespace Droplet::Graphics::Vulkan
                 && cached.sampling.maxAnisotropy == sampling.maxAnisotropy;
         };
         if (const auto cachedIt = std::ranges::find_if(m_samplers, sameFilteringAs); cachedIt != m_samplers.end())
-        {
             return *cachedIt->sampler;
-        }
 
         const bool nearest = sampling.filter == Common::TextureFilter::Nearest;
         const vk::Filter filter = nearest ? vk::Filter::eNearest : vk::Filter::eLinear;
@@ -230,18 +226,14 @@ namespace Droplet::Graphics::Vulkan
     void GpuResourceManager::Pin(Render::TextureHandle handle)
     {
         if (GpuTexture* texture = m_textures.Get(handle))
-        {
             texture->residency.pinned = true;
-        }
     }
 
     Render::MeshHandle GpuResourceManager::CreateMesh(
         std::span<const std::byte> vertexData, std::uint32_t vertexStride, std::span<const std::uint32_t> indices)
     {
         if (vertexData.empty() || vertexStride == 0 || vertexData.size() % vertexStride != 0)
-        {
             throw std::invalid_argument("Mesh has no vertices, or its data is not whole vertices");
-        }
 
         GpuMesh gpu;
         gpu.vertexCount = static_cast<std::uint32_t>(vertexData.size() / vertexStride);
@@ -291,14 +283,10 @@ namespace Droplet::Graphics::Vulkan
     {
         const auto cachedMesh = m_meshLookup.find(id);
         if (cachedMesh == m_meshLookup.end())
-        {
             return {};
-        }
         GpuMesh* existing = m_meshes.Get(cachedMesh->second);
         if (!existing)
-        {
             return {};
-        }
         MarkUsed(existing->residency);
         return cachedMesh->second;
     }
@@ -307,14 +295,10 @@ namespace Droplet::Graphics::Vulkan
     {
         const auto cachedTexture = m_textureLookup.find(id);
         if (cachedTexture == m_textureLookup.end())
-        {
             return {};
-        }
         GpuTexture* existing = m_textures.Get(cachedTexture->second);
         if (!existing)
-        {
             return {};
-        }
         MarkUsed(existing->residency);
         return cachedTexture->second;
     }
@@ -341,9 +325,7 @@ namespace Droplet::Graphics::Vulkan
             if (GpuMesh* resident = m_meshes.Get(residentIt->second))
             {
                 if (resident->residency.revision >= upload.revision)
-                {
                     return residentIt->second;
-                }
 
                 // an older revision: it leaves the pool now and is destroyed once the GPU is past its last use (uploads
                 // run before anything is resolved this frame, so this frame does not use it)
@@ -366,9 +348,7 @@ namespace Droplet::Graphics::Vulkan
             if (GpuTexture* resident = m_textures.Get(residentIt->second))
             {
                 if (resident->residency.revision >= upload.revision)
-                {
                     return residentIt->second;
-                }
 
                 // as for meshes; DrawPass retires the old texture's material set when it hears of the release
                 const QueueTimelineValues retireValues = resident->residency.lastUsedRetireValues;
@@ -423,16 +403,12 @@ namespace Droplet::Graphics::Vulkan
         for (const auto& [id, handle] : m_meshLookup)
         {
             if (const GpuMesh* mesh = m_meshes.Get(handle))
-            {
                 resident.meshes.push_back({ .id = id, .revision = mesh->residency.revision });
-            }
         }
         for (const auto& [id, handle] : m_textureLookup)
         {
             if (const GpuTexture* texture = m_textures.Get(handle))
-            {
                 resident.textures.push_back({ .id = id, .revision = texture->residency.revision });
-            }
         }
     }
 
@@ -443,9 +419,7 @@ namespace Droplet::Graphics::Vulkan
             if (GpuMesh* resident = m_meshes.Get(residentIt->second))
             {
                 if (resident->residency.revision >= mesh.revision)
-                {
                     return residentIt->second;
-                }
 
                 // an older revision, not used yet this frame: destroyed once the GPU is past its last use
                 const QueueTimelineValues retireValues = resident->residency.lastUsedRetireValues;
@@ -481,14 +455,10 @@ namespace Droplet::Graphics::Vulkan
     {
         const auto residentIt = m_dynamicMeshLookup.find(id);
         if (residentIt == m_dynamicMeshLookup.end())
-        {
             return {};
-        }
         GpuMesh* resident = m_meshes.Get(residentIt->second);
         if (!resident)
-        {
             return {};
-        }
         MarkUsed(resident->residency);
         return residentIt->second;
     }
@@ -520,14 +490,10 @@ namespace Droplet::Graphics::Vulkan
     {
         const auto cachedTarget = m_targetLookup.find(id);
         if (cachedTarget == m_targetLookup.end())
-        {
             return {};
-        }
         GpuRenderTarget* existing = m_targets.Get(cachedTarget->second);
         if (!existing)
-        {
             return {};
-        }
         MarkUsed(existing->residency);
         return cachedTarget->second;
     }

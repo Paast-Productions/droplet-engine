@@ -20,11 +20,10 @@ using namespace Droplet::Scene;
 namespace
 {
     /// @brief Gets the nodes a drag of p_dragged should move. If the dragged node is part of a multi-selection, all
-    /// selected nodes are moved.
+    /// selected nodes are moved. Nodes whose ancestor is also moved are excluded, since they follow their ancestor.
     std::vector<std::weak_ptr<Node>> GetDraggedNodes(
         const InteractionState &p_state,
-        const std::weak_ptr<Node> &p_dragged,
-        bool p_includeChildren = false)
+        const std::weak_ptr<Node> &p_dragged)
     {
         std::vector<std::weak_ptr<Node>> candidates;
 
@@ -37,13 +36,7 @@ namespace
             candidates.push_back(p_dragged);
         }
 
-		if (p_includeChildren)
-		{
-			return candidates;
-		}
-
         std::vector<std::weak_ptr<Node>> result;
-		result.reserve(candidates.size());
 
         for (const auto &weakNode : candidates)
         {
@@ -243,7 +236,7 @@ void HierarchyWindow::RenderImpl()
             if (draggedNode)
             {
                 // Remove all dragged nodes from their current parents, if any.
-                for (const auto &node : GetDraggedNodes(m_editorContext->GetInteractionState(), draggedNode->shared_from_this(), true))
+                for (const auto &node : GetDraggedNodes(m_editorContext->GetInteractionState(), draggedNode->shared_from_this()))
                 {
                     auto oldParent = node.lock()->GetParent();
 
@@ -389,8 +382,7 @@ void HierarchyWindow::RenderImpl()
                 {
                     for (const auto &weakNode : GetDraggedNodes(
                         m_editorContext->GetInteractionState(),
-                        draggedNodeShared, 
-                        true))
+                        draggedNodeShared))
                     {
                         auto node = weakNode.lock();
                         if (!node)
@@ -818,7 +810,7 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
 
             if (ImGui::MenuItem("Duplicate Node"))
             {
-                m_nodesToDuplicate = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node, true);
+                m_nodesToDuplicate = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node);
             }
 
             ImGui::Separator();
@@ -851,7 +843,7 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
 
             if (ImGui::MenuItem("Move to Root", nullptr, false, !node->GetParent().expired()))
             {
-                m_nodesToUnparent = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node, true);
+                m_nodesToUnparent = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node);
             }
 
             if (ImGui::MenuItem("Focus Camera"))
@@ -900,8 +892,7 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
                     {
                         m_nodesToReparent = GetDraggedNodes(
                             m_editorContext->GetInteractionState(),
-                            draggedNodeShared, 
-                            true);
+                            draggedNodeShared);
 
                         m_newParent = p_node;
                     }

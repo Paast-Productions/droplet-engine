@@ -21,7 +21,7 @@
 #include "Graphics/Vulkan/Abstraction/Image.hpp"
 #include "Graphics/Vulkan/Core/VulkanUtils.hpp"
 #include "Graphics/Vulkan/Core/ImageState.hpp"
-#include "Graphics/RenderGraph/QueueTimelineValues.hpp"
+#include "Graphics/Vulkan/Core/QueueTimelineValues.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {

@@ -10,7 +10,7 @@
 
 #include <vulkan/vulkan_raii.hpp>
 
-#include "Graphics/RenderGraph/QueueTimelineValues.hpp"
+#include "Graphics/Vulkan/Core/QueueTimelineValues.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {
@@ -56,7 +56,7 @@ namespace Droplet::Graphics::Vulkan
          * @param framesInFlight The number of frame slots
          */
         TextureTable(const Context& context, std::uint32_t framesInFlight);
-        ~TextureTable() = default;
+        ~TextureTable();
 
         // no copy no move
         TextureTable(const TextureTable&) = delete;

@@ -15,7 +15,7 @@
 
 #include "Graphics/Vulkan/Core/SurfaceProvider.hpp"
 #include "Graphics/Vulkan/Passes/Compositor.hpp"
-#include "Graphics/Vulkan/Context/Context.hpp"
+#include "Graphics/Vulkan/Core/Context.hpp"
 #include "Graphics/Vulkan/Frame/RenderDevice.hpp"
 #include "Graphics/Vulkan/Passes/DrawPass.hpp"
 #include "Graphics/Vulkan/Passes/ImGuiPass.hpp"
@@ -137,7 +137,7 @@ namespace Droplet::Graphics::Vulkan
         vk::Format m_depthFormat{vk::Format::eUndefined};
         WSI m_wsi;               ///< Swapchain, acquire and present, frame slots
         /// Frame submitter, GPU resources, scene shaders and the deletion queue; flushed in ~Renderer, because the
-        /// deletion queue can hold DrawPass's descriptor sets
+        /// deletion queue can hold DrawPass's material sets, whose pool goes before the device
         RenderDevice m_device;
         Compositor m_compositor; ///< Fullscreen pipelines: fragment effects, effect-chain resolves, the composite
         EffectPass m_effectPass; ///< Compute pipeline of the compute effects

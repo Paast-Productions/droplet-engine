@@ -15,11 +15,6 @@ using namespace Droplet::Editor;
 
 void NodeInspectorWindow::SetCurrentNode(std::weak_ptr<Droplet::Scene::Node> p_nodeToInspect)
 {
-	if (!m_isLocked)
-	{
-		m_editorContext->GetInteractionState().SelectNode(p_nodeToInspect);
-	}
-
 	m_currentNode = p_nodeToInspect;
 }
 
@@ -69,62 +64,6 @@ void NodeInspectorWindow::RenderToolbar()
 	if (!canToggleLock)
 	{
 		ImGui::EndDisabled();
-	}
-
-	std::weak_ptr<Droplet::Scene::Node> nodeToInspect = {};
-
-	if (auto nodeShared = m_currentNode.lock(); nodeShared && ImGui::BeginMenu("Advanced"))
-	{
-		auto node = nodeShared.get();
-
-		if (ImGui::BeginMenu("Parent"))
-		{
-			auto parent = node->GetParent().lock();
-
-			if (parent)
-			{
-				if (ImGui::Button((parent->GetName() + "##Parent").c_str()))
-				{
-					nodeToInspect = parent;
-				}
-			}
-			else
-			{
-				ImGui::Text("No parent");
-			}
-
-			ImGui::EndMenu();
-		}
-
-		if (ImGui::BeginMenu("Children"))
-		{
-			auto children = node->GetChildren();
-
-			if (!children.empty())
-			{
-				int i = 0;
-				for (const auto &child : children)
-				{
-					if (ImGui::Button((child->GetName() + "##" + std::to_string(i++)).c_str()))
-					{
-						nodeToInspect = child;
-					}
-				}
-			}
-			else
-			{
-				ImGui::Text("No children");
-			}
-
-			ImGui::EndMenu();
-		}
-		
-		ImGui::EndMenu();
-	}
-
-	if (!nodeToInspect.expired())
-	{
-		SetCurrentNode(nodeToInspect);
 	}
 }
 

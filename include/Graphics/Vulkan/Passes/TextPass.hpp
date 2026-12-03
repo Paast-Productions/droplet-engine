@@ -1,9 +1,7 @@
 #pragma once
-#include "Context/Context.hpp"
+#include "Context.hpp"
 #include "PreparedFrame.hpp"
 #include "RenderDevice.hpp"
-
-#include "StorageBufferTable.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {
@@ -15,9 +13,8 @@ namespace Droplet::Graphics::Vulkan
 		
         uint32_t textureId = 0;
         uint32_t firstInstance = 0;
-
-        uint32_t bufferIndex{0};
-        uint32_t padding{0};       
+		
+        uint32_t padding[2]{};
     };
     
     class TextPass
@@ -52,18 +49,18 @@ namespace Droplet::Graphics::Vulkan
         const Context* m_context = nullptr;
         GpuResourceManager* m_gpu = nullptr;
         TextureTable* m_textures = nullptr;
-        // storage buffer
-        StorageBufferTable * m_storageBuffers {nullptr};
-        PerFrameBuffers *m_perFrameBuffers {nullptr};
-        Render::StorageBufferHandle m_glyphs{};
-        uint32_t m_glyphBuffer{0};
         
         vk::raii::DescriptorSetLayout m_viewLayout{nullptr};
+        vk::raii::DescriptorSetLayout m_glyphLayout{nullptr};
         vk::raii::PipelineLayout m_pipelineLayout{nullptr};
         
         vk::raii::DescriptorPool m_descriptorPool{nullptr};
+        
         std::vector<vk::raii::DescriptorSet> m_viewSets;
+        std::vector<vk::raii::DescriptorSet> m_glyphSets;
+        
         std::vector<Buffer> m_viewBuffers;
+        std::vector<Buffer> m_glyphBuffers;
         
         vk::DeviceSize m_viewStride = 0;
         uint32_t m_frameSlot = 0;
