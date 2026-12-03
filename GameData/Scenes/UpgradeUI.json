@@ -8,7 +8,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 121,
+            "id": 485,
             "name": "Plane",
             "prefab": "GameData\\Prefabs\\Plane.json",
             "transform": {
@@ -69,7 +69,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 135,
+            "id": 500,
             "name": "Camera Node",
             "transform": {
                 "position": [

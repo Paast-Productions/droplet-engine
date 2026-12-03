@@ -339,14 +339,13 @@ function OnStart()
         return
     end
     
-    --temp, will be removed
+    -- temp, will be removed
     local wood = itemRegistry:Find("resource:metal")
     local wood2 = itemRegistry:Find("resource:wood")
     local heat = itemRegistry:Find("upgrade:heat")
     pb:AddItem(InventoryType.Player, wood, 2)
     pb:AddItem(InventoryType.Player, wood2, 2)
     pb:AddItem(InventoryType.Player, heat, 1)
-
 
     for _, child in ipairs(self:GetChildren()) do
         local nodeName = child:GetName()
@@ -361,6 +360,7 @@ function OnStart()
 
     selectedUpgrade = "Inventory"
     upgradeRecipes.RegisterRecipes(pb, itemRegistry)
+    SetRecipeText()
     UpdateSelectedTab()
 end
 
