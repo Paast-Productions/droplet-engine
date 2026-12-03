@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Hull",
+            "guid": 2881610720226513345,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Hull",
+            "type": 3
+        }
+    ]
+}

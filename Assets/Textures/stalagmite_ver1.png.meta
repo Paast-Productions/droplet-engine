@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "stalagmite_ver1",
+            "guid": 8963906149117397721,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "stalagmite_ver1",
+            "type": 1
+        }
+    ]
+}

@@ -25,6 +25,7 @@
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
+#include <SceneSystem/Components/PodComponent.hpp>
 #include <SceneSystem/Behaviour.hpp>
 #include <HealthComponent.hpp>
 #include <HazardComponent.hpp>
@@ -222,11 +223,6 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetComponent<Scene::InteractableComponent>();
 		},
-		"GetLadderComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::LadderComponent>();
-		},
 		"GetCollectibleTypeComponent",
 		[](Scene::Node &node)
 		{
@@ -264,6 +260,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::ParticleEmitterComponent>();
+		},
+		"GetPodComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::PodComponent>();
 		}
 	);
 
@@ -287,7 +288,8 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetHealthComponent", "HealthComponent", {} },
 		{"GetPlayerComponent", "PlayerComponent", {} },
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
-		{"GetAudioBehaviour", "AudioBehaviour", {}}
+		{"GetAudioBehaviour", "AudioBehaviour", {} },
+		{"GetPodComponent", "PodComponent",{} }
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);
