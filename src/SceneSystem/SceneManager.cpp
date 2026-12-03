@@ -376,9 +376,9 @@ using namespace Droplet::Common;
         ++it;
     }
 
-	// Sort the render views by priority (highest priority first)
+	// Sort the render views by priority (highest priority first: 0 is the highest, larger values are lower)
 	std::sort(renderViews.begin(), renderViews.end(), [](const CameraRenderData &a, const CameraRenderData &b) {
-		return a.priority > b.priority;
+		return a.priority < b.priority;
 	});
 
     return renderViews;
@@ -716,6 +716,11 @@ std::weak_ptr<CameraComponent> SceneManager::GetMainCamera() const
 				continue;
 			}
 
+			// ScreenSpace and UI cameras draw onto the main camera's image. Never the main camera.
+			if (camera->GetLayer() != Common::CameraLayer::Scene)
+			{
+				continue;
+			}
 			if (!mainCamera || camera->GetPriority() < mainCamera->GetPriority())
 			{
 				mainCamera = camera;

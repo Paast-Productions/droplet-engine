@@ -523,7 +523,7 @@ namespace Droplet::Graphics::Vulkan
                     break; // nothing was written this frame: a list kept past its frame
                 if (!bindPipeline(item.pipeline))
                     continue;
-                push(item.model, item.material);
+                push(item.model, item.texture);
 
                 if (item.vertexByteOffset != boundVertexOffset)
                 {

@@ -37,12 +37,17 @@ namespace Droplet::Scene
 
         [[nodiscard]] int32_t GetPriority() const { return m_priority; }
         void SetPriority(int32_t p_priority) { m_priority = p_priority; }
-        
-        [[nodiscard]] Common::CameraLayer GetCameraLayer()const noexcept { return m_cameraLayer; }
-        void SetCameraLayer(Common::CameraLayer p_layer) { m_cameraLayer = p_layer; }
-        
-        [[nodiscard]] GUID GetLayerTarget()const noexcept{return m_layerTargetId; }
-        void SetLayerTarget(GUID p_guid){ m_layerTargetId = p_guid; }
+
+        /// Which layer this camera renders to
+        [[nodiscard]] Common::CameraLayer GetLayer() const noexcept { return m_layer; }
+        /// Set which layer to render to. Need to SetLayerTarget or ScreenSpace/UI defaults to highest prio camera
+        void SetLayer(Common::CameraLayer p_layer) { m_layer = p_layer; }
+        const char * GetLayerName() const { return Common::ToString(m_layer); }
+
+        /// Gets valid ID to another camera's render target or invalid if own
+        [[nodiscard]] GUID GetLayerTarget() const noexcept { return m_layerTargetId; }
+        /// Sets layer output to another camera's render target
+        void SetLayerTarget(GUID p_target) { m_layerTargetId = p_target; }
 
         [[nodiscard]] glm::ivec2 GetResolution() const { return m_resolution; }
         void SetResolution(glm::ivec2 p_resolution);
@@ -88,7 +93,7 @@ namespace Droplet::Scene
         Common::DrawLayer m_drawLayerMask{ Common::DrawLayer::All };
         int32_t m_priority{ 0 };
 
-        Common::CameraLayer m_cameraLayer{ Common::CameraLayer::Scene }; ///< which stage this renders to
+        Common::CameraLayer m_layer{ Common::CameraLayer::Scene }; ///< which stage this renders to
         /// id of another camera's render target when drawing  ScreenSpace or UI camera layer. 
         /// If invalid the output defaults to the scene's highest priority camera's render target.
         GUID m_layerTargetId{ C_INVALID_GUID };
