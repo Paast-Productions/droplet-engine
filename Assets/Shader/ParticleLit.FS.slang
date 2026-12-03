@@ -50,7 +50,7 @@ float4 main(FSInput input) : SV_TARGET
         }
         float3 norm = normalize(N + normalize(toLight) * 0.25);
 
-        float diffuse = saturate(0.35 + saturate(dot(norm, L)));
+        float diffuse = saturate(0.25 + saturate(dot(norm, L)));
         float attenuation = saturate(1.0 - distanceToLight / max(range, 0.0001));
         attenuation *= attenuation;
 
