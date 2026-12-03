@@ -3,11 +3,17 @@ local pb = nil
 
 local itemRegistry = nil
 local selectedUpgrade = nil
+local selectedIndex = 1
 local fishNodes = {}
 
 local fishNames = {
     "Metal",
     "Wood"
+}
+
+local availableUpgrades = {
+    "HeatUpgrade",
+    "FreezeUpgrade"
 }
 
 function ApplyUpgrade(selectedUpgrade)
@@ -171,16 +177,21 @@ end
 
 function OnUpdate(dt)
     
-    if Input:KeyPressed(Key.E) then
-        selectedUpgrade = "HeatUpgrade"
-        UpdateActiveFish(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
-        SetRecipeText()
+    if Input:KeyPressed(Key.ArrowDown) then
+        selectedIndex = selectedIndex + 1
+    end
+    
+    if Input:KeyPressed(Key.ArrowUp) then
+        selectedIndex = selectedIndex - 1
     end
 
-    if Input:KeyPressed(Key.R) then
-        selectedUpgrade = "FreezeUpgrade"
-        UpdateActiveFish(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
-        SetRecipeText()
+    selectedIndex = math.max(1, math.min(selectedIndex, #availableUpgrades))
+
+    if Input:KeyPressed(Key.Space) then    
+        local selectedUpgrade = availableUpgrades[selectedIndex]
+        if TryApplyUpgrade(selectedUpgrade) then
+            ApplyUpgrade(selectedUpgrade)
+        end
     end
 
     if Input:KeyPressed(Key.Escape) then
@@ -196,10 +207,17 @@ function OnUpdate(dt)
         Input:HideCursor(true)
     end
 
-    if Input:KeyPressed(Key.Space) then
-        if TryApplyUpgrade(selectedUpgrade) then
-            ApplyUpgrade(selectedUpgrade)
-        end
+
+    if Input:KeyPressed(Key.R) then
+        selectedUpgrade = "FreezeUpgrade"
+        UpdateActiveFish(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
+        SetRecipeText()
+    end
+
+        if Input:KeyPressed(Key.E) then
+        selectedUpgrade = "HeatUpgrade"
+        UpdateActiveFish(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
+        SetRecipeText()
     end
 end
 
