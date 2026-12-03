@@ -28,7 +28,6 @@ end
 function OnTrigger(dt, node)
     local health = node:GetHealthComponent()
     local player = node:GetPlayerComponent()
-    print("trigger")
 
     if health == nil or player == nil or damageComp == nil then
         return
@@ -124,7 +123,7 @@ function OnTrigger(dt, node)
             local damagePerSecond = 1.0 +
                 damageScaling * freezeSeverity * freezeSeverity
 
-            health:TakeDamage(damagePerSecond * dt)
+            --health:TakeDamage(damagePerSecond * dt)
         end
 
         -- Prevent immediate recovery after leaving the hazard.

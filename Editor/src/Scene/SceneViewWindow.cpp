@@ -1252,8 +1252,9 @@ void SceneViewWindow::RenderPlayControls(ImVec2 p_sceneViewMin, ImVec2 p_sceneVi
 
 		if (ImGui::Button(ICON_LC_PLAY "##PlayButton", buttonSize))
 		{
-			if (m_editorContext->GetActiveScene().lock()->AreResourcesLoaded())
-				m_editorContext->EnterPlayMode();
+			/*if (m_editorContext->GetActiveScene().lock()->AreResourcesLoaded())
+				m_editorContext->EnterPlayMode();*/
+			m_editorContext->EnterPlayMode();
 		}
 
 		ImGui::PopStyleColor(4);
