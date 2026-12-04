@@ -4,9 +4,9 @@ UpgradeRecipes.upgrades =
 {
     HeatUpgrade = false,
     FreezeUpgrade = false,
-    RangeUpgrade1 = false,
+    RangeUpgrade = false,
     RangeUpgade2 = false,
-    PressureUpgrade1 = false,
+    PressureUpgrade = false,
     PresusureUpgrade2 = false
 }
 
@@ -57,9 +57,9 @@ function UpgradeRecipes.RegisterRecipes(pb, itemRegistry)
     local upgradeItems = {
         HeatUpgrade = "upgrade:heat",
         FreezeUpgrade = "upgrade:freeze",
-        RangeUpgrade1 = "upgrade:range_upgrade",
+        RangeUpgrade = "upgrade:range_upgrade",
         RangeUpgrade2 = "upgrade:range_upgrade2",
-        PressureUpgrade1 = "upgrade:pressure_upgrade",
+        PressureUpgrade = "upgrade:pressure_upgrade",
         PressureUpgrade2 = "upgrade:pressure_upgrade2"
     }
 
