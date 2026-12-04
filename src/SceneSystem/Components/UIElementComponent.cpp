@@ -56,7 +56,12 @@ bool UIElementComponent::IsPointInsideRectangle(glm::vec2 min, glm::vec2 max)
 {
 	const glm::vec2 normCurser = GetCursorNormalize();
 	Bounds bounds = GetScreenToMesh(min, max);
-	raycast();
+	bool good = raycast();
+
+	if(good)
+	{
+		std::cout << "Raycast hit the rectangle!" << std::endl;
+	}
 
 	bool result = (normCurser.x >= bounds.min.x &&
 			normCurser.x <= bounds.max.x) &&
@@ -98,12 +103,12 @@ UIElementComponent::Bounds UIElementComponent::GetScreenToMesh(glm::vec2 min, gl
 	{
 		const glm::vec2 corner = corners[x];
 
-		if (GameInput::Get().KeyPressed(Key::KeySpace))
-		{
-			std::cout << "x: (" << corner.x << ")" << std::endl;
-			std::cout << "y: (" << corner.y << ")" << std::endl;
-			std::cout << std::endl;
-		}
+		//if (GameInput::Get().KeyPressed(Key::KeySpace))
+		//{
+		//	std::cout << "x: (" << corner.x << ")" << std::endl;
+		//	std::cout << "y: (" << corner.y << ")" << std::endl;
+		//	std::cout << std::endl;
+		//}
 
 		//screenMin = glm::min(screenMin, centralPos);
 		//screenMax = glm::max(screenMax, centralPos);
@@ -114,20 +119,37 @@ UIElementComponent::Bounds UIElementComponent::GetScreenToMesh(glm::vec2 min, gl
 	//This one good be wrong/
 glm::vec2 UIElementComponent::GetCursorNormalize()
 {
-		//vi kan kolla om är i editorn eller inte
 	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
 	{
 		const glm::vec4 gameViewRect = GameInput::Get().GetGameViewRect();
 		const glm::vec2 mousePos = { GameInput::Get().GetCursorX(), GameInput::Get().GetCursorY() };
 
-		const float normX = (gameViewRect.z > 0.0f) ? ((mousePos.x - gameViewRect.x) / gameViewRect.z) : 0.0f;
-		const float normY = (gameViewRect.w > 0.0f) ? ((mousePos.y - gameViewRect.y) / gameViewRect.w) : 0.0f;
+		const float normX = (gameViewRect.z - gameViewRect.x > 0.0f) ? ((mousePos.x - gameViewRect.x) / (gameViewRect.z - gameViewRect.x)) : 0.0f;
+		const float normY = (gameViewRect.w - gameViewRect.y > 0.0f) ? ((mousePos.y - gameViewRect.y) / (gameViewRect.w - gameViewRect.y)) : 0.0f;
 
 		if (GameInput::Get().KeyPressed(Key::KeySpace))
 		{
 			std::cout << "x: (" << gameViewRect.x << " < " << mousePos.x << " < " << gameViewRect.z << ")" << std::endl;
 			std::cout << "y: (" << gameViewRect.y << " < " << mousePos.y << " < " << gameViewRect.w << ")" << std::endl;
+			std::cout << "(normX: " << normX << ", normY:" << normY << ")" << std::endl;
+
 			std::cout << std::endl;
+		}
+
+		const bool insideGameView =
+			normX >= 0.0f && normX <= 1.0f &&
+			normY >= 0.0f && normY <= 1.0f;
+
+		if (GameInput::Get().MousePressed(Mouse::RMB))
+		{
+			if (!insideGameView)
+			{
+				std::cout << "The mouse is not inside the editorView" << std::endl;
+			}
+			else
+			{
+				std::cout << "The mouse is inside the editorView" << std::endl;
+			}
 		}
 
 		return m_cursor = { normX, normY };
@@ -181,15 +203,11 @@ glm::vec2 Droplet::Scene::UIElementComponent::FindCentralMesh(glm::vec3 &p_world
 
 bool Droplet::Scene::UIElementComponent::raycast()
 {
-	const glm::vec2 cursor01 = GetCursorNormalize();
-	if (cursor01.x < 0.0f || cursor01.x > 1.0f || cursor01.y < 0.0f || cursor01.y > 1.0f)
-	{
-		return false;
-	}
+	const glm::vec2 cursor = GetCursorNormalize();
 
-	const Math::Ray ray = m_camera.GetViewRay(cursor01);
-	const glm::vec3 rayOrigin = ray.pos;     // eller ray.GetOrigin() beroende på Math::Ray
-	const glm::vec3 rayDir = ray.dir;  // eller ray.GetDirection()
+	const Math::Ray ray = m_camera.GetViewRay(cursor);
+	const glm::vec3 rayOrigin = ray.pos;
+	const glm::vec3 rayDir = ray.dir;
 
 	Transform &transform = GetOwner()->GetTransform();
 	const glm::vec3 planeOrigin = transform.GetPosition(Transform::Space::World);
@@ -218,6 +236,115 @@ bool Droplet::Scene::UIElementComponent::raycast()
 
 	const float localX = glm::dot(offset, right);
 	const float localY = glm::dot(offset, up);
+
+	const glm::vec3 toObject = glm::normalize(
+		planeOrigin - rayOrigin
+	);
+
+
+	if (GameInput::Get().MousePressed(Mouse::LMB))
+	{
+		std::cout << "========== RAYCAST DEBUG ==========" << std::endl;
+
+		std::cout << "Cursor Normalize: ("
+			<< cursor.x << ", "
+			<< cursor.y << ")" << std::endl;
+
+		std::cout << "Ray Origin: ("
+			<< rayOrigin.x << ", "
+			<< rayOrigin.y << ", "
+			<< rayOrigin.z << ")" << std::endl;
+
+		std::cout << "Ray Direction: ("
+			<< rayDir.x << ", "
+			<< rayDir.y << ", "
+			<< rayDir.z << ")" << std::endl;
+
+		std::cout << "Plane Origin: ("
+			<< planeOrigin.x << ", "
+			<< planeOrigin.y << ", "
+			<< planeOrigin.z << ")" << std::endl;
+
+		std::cout << "Right: ("
+			<< right.x << ", "
+			<< right.y << ", "
+			<< right.z << ")" << std::endl;
+
+		std::cout << "Up: ("
+			<< up.x << ", "
+			<< up.y << ", "
+			<< up.z << ")" << std::endl;
+
+		std::cout << "Normal: ("
+			<< normal.x << ", "
+			<< normal.y << ", "
+			<< normal.z << ")" << std::endl;
+
+		std::cout << "Denom: " << denom << std::endl;
+		std::cout << "T: " << t << std::endl;
+
+		std::cout << "Hit Point: ("
+			<< hitPoint.x << ", "
+			<< hitPoint.y << ", "
+			<< hitPoint.z << ")" << std::endl;
+
+		std::cout << "Offset: ("
+			<< offset.x << ", "
+			<< offset.y << ", "
+			<< offset.z << ")" << std::endl;
+
+		std::cout << "World Scale: ("
+			<< worldScale.x << ", "
+			<< worldScale.y << ", "
+			<< worldScale.z << ")" << std::endl;
+
+		std::cout << "m_size: ("
+			<< m_size.x << ", "
+			<< m_size.y << ")" << std::endl;
+
+		std::cout << "m_scale: ("
+			<< m_scale.x << ", "
+			<< m_scale.y << ")" << std::endl;
+
+		std::cout << "Transform Scale: ("
+			<< transform.GetScale().x << ", "
+			<< transform.GetScale().y << ", "
+			<< transform.GetScale().z << ")" << std::endl;
+
+		std::cout << "World Right: ("
+			<< right.x << ", "
+			<< right.y << ", "
+			<< right.z << ")" << std::endl;
+
+		std::cout << "World Up: ("
+			<< up.x << ", "
+			<< up.y << ", "
+			<< up.z << ")" << std::endl;
+
+		std::cout << "Half Width: " << halfW << std::endl;
+		std::cout << "Half Height: " << halfH << std::endl;
+
+		std::cout << "Local X: " << localX << std::endl;
+		std::cout << "Local Y: " << localY << std::endl;
+
+		std::cout << "Inside X: " << (std::abs(localX) <= halfW) << std::endl;
+		std::cout << "Inside Y: " << (std::abs(localY) <= halfH) << std::endl;
+
+		std::cout << "Is Inside: "
+			<< ((std::abs(localX) <= halfW) &&
+				(std::abs(localY) <= halfH))
+			<< std::endl;
+
+		std::cout << "Direction To Object: ("
+			<< toObject.x << ", "
+			<< toObject.y << ", "
+			<< toObject.z << ")" << std::endl;
+
+		std::cout << "Ray Dot Object: "
+			<< glm::dot(rayDir, toObject) << std::endl;
+
+		std::cout << "===================================" << std::endl;
+	}
 
 	return (std::abs(localX) <= halfW) && (std::abs(localY) <= halfH);
 }
