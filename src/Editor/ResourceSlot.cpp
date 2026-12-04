@@ -89,6 +89,7 @@ namespace Droplet
 
             BeginChild("ResourceList", ImVec2(0.0f, 300.0f), true);
             bool hasVisibleChoice = false;
+			PushID("choices");
             for (const ResourceSlotChoice &choice : p_choices)
             {
                 if (!matchesSearch(choice.displayName))
@@ -96,6 +97,7 @@ namespace Droplet
                     continue;
                 }
 
+				PushID(choice.guid);
                 if (Selectable(choice.displayName.c_str(), choice.guid == p_current))
                 {
                     p_outGUID = choice.guid;
@@ -103,9 +105,12 @@ namespace Droplet
                     CloseCurrentPopup();
                     changed = true;
                 }
+                PopID();
                 hasVisibleChoice = true;
             }
+            PopID();
 
+            PushID("entries");
             for (const MetaEntry *entry : resources)
             {
                 if (!matchesSlot(entry) || !matchesSearch(entry->displayName))
@@ -113,6 +118,7 @@ namespace Droplet
                     continue;
                 }
 
+                PushID(entry->guid);
                 if (Selectable(entry->displayName.c_str(), entry->guid == p_current))
                 {
                     p_outGUID = entry->guid;
@@ -120,8 +126,10 @@ namespace Droplet
                     CloseCurrentPopup();
                     changed = true;
                 }
+                PopID();
                 hasVisibleChoice = true;
             }
+            PopID();
 
             if (!hasVisibleChoice)
             {
