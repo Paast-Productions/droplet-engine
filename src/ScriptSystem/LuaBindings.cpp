@@ -46,6 +46,7 @@
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
+#include <SceneSystem/Components/NavComponent.hpp>
 
 #include <print>
 #include <filesystem>
@@ -265,7 +266,13 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::PodComponent>();
+		},
+		"GetNavComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::NavComponent>();
 		}
+		
 	);
 
 	LuaClassDefinition classDef;

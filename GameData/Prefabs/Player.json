@@ -256,7 +256,7 @@
             "active": true,
             "data": {
                 "data": "",
-                "filepath": "Engine_Side/PlayerController.lua"
+                "filepath": "PlayerController.lua"
             },
             "id": 5,
             "type": "ScriptComponent"
@@ -292,7 +292,7 @@
                 "health": 100.0,
                 "hullIntegrity": 100.0,
                 "maxHealth": 100.0,
-                "maxHullIntegrity": 100.0
+                "maxHullIntegrity": 100.0,
                 "hullIntegrity": 100.0,
                 "maxHealth": 100.0,
                 "maxHullIntegrity": 100.0
