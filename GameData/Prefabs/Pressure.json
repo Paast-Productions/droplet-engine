@@ -18,6 +18,7 @@
                 "tesName": "",
                 "textureDisplayName": "White",
                 "textureGUID": 13855953862202670664,
+                "textureIsRenderTarget": false,
                 "transparent": false,
                 "vs": 7809030845991192100,
                 "vsName": "Base.VS"
@@ -33,7 +34,8 @@
                     0.0,
                     0.0,
                     1.0
-                ]
+                ],
+                "zone": 1
             },
             "id": 2,
             "type": "HazardComponent"
@@ -41,7 +43,7 @@
         {
             "active": true,
             "data": {
-                "collisionLayerMask": 32,
+                "collisionLayerMask": 257,
                 "numAabb": 0,
                 "numObb": 1,
                 "numSphere": 0,
@@ -62,20 +64,20 @@
             "active": true,
             "data": {
                 "data": "",
-                "filepath": ""
+                "filepath": "pressure.lua"
             },
             "id": 4,
             "type": "ScriptComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 9,
+    "id": 54890,
     "name": "Pressure",
     "transform": {
         "position": [
-            0.0,
-            0.0,
-            0.0
+            28.415544509887695,
+            4.153792381286621,
+            116.033935546875
         ],
         "rotation": [
             1.0,
