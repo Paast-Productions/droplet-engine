@@ -14,6 +14,7 @@
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
+#include <SceneSystem/Component.hpp>
 
 #include "ItemRegistry.hpp"
 
@@ -23,6 +24,24 @@ using namespace Droplet::Script;
 
 void Bindings::RegisterComponents(sol::state_view p_luaState)
 {
+	p_luaState.new_usertype<Component>(
+		"Component",
+		sol::no_constructor,
+		"GetTypeName", &Component::GetTypeName,
+		"GetID", &Component::GetID,
+		"GetOwner", &Component::GetOwner
+	);
+
+	LuaClassDefinition componentDef;
+	componentDef.name = "Component";
+	componentDef.functions =
+	{
+		{ "GetTypeName", "string", {} },
+		{ "GetID", "integer", {} },
+		{ "GetOwner", "Node | nil", {} }
+	};
+	LuaBindings::PushLuaClassDefinition(componentDef);
+
 	RegisterCameraComponent(p_luaState);
 	RegisterHealthComponent(p_luaState);
 	RegisterPlayerComponent(p_luaState);

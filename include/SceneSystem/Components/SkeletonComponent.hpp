@@ -60,6 +60,7 @@ namespace Droplet::Scene
 
     protected:
         void StartImpl() override;
+		void UpdateImpl() override;
 		void EditorUpdateImpl() override;
         void RenderUIImpl() override;
 
@@ -80,6 +81,7 @@ namespace Droplet::Scene
 
         /// @brief Resource the current skeleton was built from (nullptr if built manually or not built).
         const SkinnedMeshResource *m_builtFrom = nullptr;
+        std::uint64_t m_builtRevision = 0; ///< the resource manager revision of m_skinnedMesh when the skeleton was built
 
         /// @brief Generated Nodes, indexed by bone index.
         std::vector<std::shared_ptr<Node>> m_boneNodes;

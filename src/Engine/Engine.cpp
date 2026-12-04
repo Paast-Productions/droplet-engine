@@ -76,8 +76,15 @@ namespace
         return assetIt != assets.end() ? &*assetIt : nullptr;
     }
 
+    /// @brief True if `id` is resident and was uploaded from `revision` or newer
+    bool IsResidentAt(const std::vector<Bridge::ResidentResource>& assets, GUID id, std::uint64_t revision)
+    {
+        const Bridge::ResidentResource* resident = Find(assets, id);
+        return resident && resident->revision >= revision;
+    }
+
     /// @brief Adds the mesh to `uploads` once the resource manager has loaded it
-    void AddMesh(ResourceManager& resMan, Bridge::ResourceUploads& uploads, GUID id)
+    void AddMesh(ResourceManager& resMan, Bridge::ResourceUploads& uploads, GUID id, std::uint64_t revision)
     {
         // not loaded yet: asked for again next frame (GetResource would hand over the fallback mesh)
         if (resMan.GetState(id) != ResourceState::Ready)
@@ -88,15 +95,34 @@ namespace
 
         uploads.meshes.push_back({
             .id = id,
-            .revision = 0, // no revisions yet
+            .revision = revision,
             .vertexData = mesh->GetVertexData(),
             .vertexStride = static_cast<std::uint32_t>(mesh->GetVertexByteSize()),
             .indices = mesh->GetIndexData()
         });
     }
 
+    /// @brief The render-side filter for a texture's load setting
+    ::Common::TextureFilter ToCommon(TextureResource::SamplerFilter p_filter)
+    {
+        return p_filter == TextureResource::SamplerFilter::Nearest ? ::Common::TextureFilter::Nearest : ::Common::TextureFilter::Linear;
+    }
+
+    /// @brief The render-side wrap mode for a texture's load setting
+    ::Common::TextureWrap ToCommon(TextureResource::SamplerWrap p_wrap)
+    {
+        switch (p_wrap)
+        {
+        case TextureResource::SamplerWrap::Repeat: return ::Common::TextureWrap::Repeat;
+        case TextureResource::SamplerWrap::MirroredRepeat: return ::Common::TextureWrap::MirroredRepeat;
+        case TextureResource::SamplerWrap::ClampToBorder: return ::Common::TextureWrap::ClampToBorder;
+        case TextureResource::SamplerWrap::ClampToEdge: break;
+        }
+        return ::Common::TextureWrap::ClampToEdge;
+    }
+
     /// @brief Adds the texture's top mip level to `uploads` once the resource manager has loaded it
-    void AddTexture(ResourceManager& resMan, Bridge::ResourceUploads& uploads, GUID id)
+    void AddTexture(ResourceManager& resMan, Bridge::ResourceUploads& uploads, GUID id, std::uint64_t revision)
     {
         // not loaded yet: asked for again next frame (GetResource would hand over the fallback texture)
         if (resMan.GetState(id) != ResourceState::Ready)
@@ -115,23 +141,27 @@ namespace
             return;
         }
 
+        const TextureResource::SamplerSettings& sampler = texture->GetSamplerSettings();
         uploads.textures.push_back({
             .id = id,
-            .revision = 0,
+            .revision = revision,
             .width = texture->GetWidth(),
             .height = texture->GetHeight(),
             .format = ::Common::PixelFormat::RGBA8_UNORM, // as production's targets
             .pixels = pixels.first(topLevelBytes),
             .sampling = ::Common::TextureSampling{
                 .generateMips = texture->GetGenerateMipmaps(), // the renderer builds the chain from the top level
-                .filter = ::Common::TextureFilter::Linear,
-                .maxAnisotropy = 8.0f,
-                .repeat = false
+                .filter = ToCommon(sampler.filter),
+                .mipFilter = ToCommon(sampler.mipFilter),
+                .wrapU = ToCommon(sampler.wrapU),
+                .wrapV = ToCommon(sampler.wrapV),
+                .maxAnisotropy = sampler.maxAnisotropy,
+                .mipLodBias = sampler.mipLodBias
             }
         });
     }
     
-    void AddFont(ResourceManager& p_resMan, Bridge::ResourceUploads& p_uploads, GUID p_id)
+    void AddFont(ResourceManager& p_resMan, Bridge::ResourceUploads& p_uploads, GUID p_id, std::uint64_t p_revision)
     {
         ZoneScopedN("Text / Prepare font upload")
         
@@ -151,7 +181,7 @@ namespace
         
         p_uploads.textures.push_back(Bridge::TextureUpload{
             .id = p_id,
-            .revision = 0,
+            .revision = p_revision,
             .width = packed.width,
             .height = packed.height,
             .format = Common::PixelFormat::RGBA32_FLOAT,
@@ -159,14 +189,14 @@ namespace
             .sampling = Common::TextureSampling{
                 .generateMips = false,
                 .filter = Common::TextureFilter::Nearest,
-                .maxAnisotropy = 1.0f,
-                .repeat = false
+                .mipFilter = Common::TextureFilter::Nearest,
+                .maxAnisotropy = 1.0f
             }
         });
     }
 
     /// @brief Adds the default scene shader; production's own shaders need bindless
-    void AddShader(ResourceManager& resMan, Bridge::ResourceUploads& uploads, GUID id)
+    void AddShader(ResourceManager& resMan, Bridge::ResourceUploads& uploads, GUID id, std::uint64_t revision)
     {
         // not loaded yet: asked for again next frame (GetResource would hand over the fallback shader)
         if (resMan.GetState(id) != ResourceState::Ready)
@@ -200,7 +230,7 @@ namespace
 
         uploads.shaders.push_back({
             .id = id,
-            .revision = 0, // no revisions yet
+            .revision = revision, // the resource manager's reload count: a newer one replaces the GPU shader
             .stage = stage,
             .spirv = spirv,
             .entryPoint = "main"
@@ -233,28 +263,38 @@ namespace
         ResourceManager& resMan = ResourceManager::GetInstance();
         Bridge::ResourceUploads uploads;
 
+        // an asset is uploaded again once it was reloaded since (its revision moved on)
         for (const GUID id : required.meshes)
         {
-            if (!Find(resident.meshes, id))
-                AddMesh(resMan, uploads, id);
+            const std::uint64_t revision = resMan.GetRevision(id);
+            if (!IsResidentAt(resident.meshes, id, revision))
+                AddMesh(resMan, uploads, id, revision);
         }
         for (const GUID id : required.textures)
         {
-            if (!Find(resident.textures, id))
-                AddTexture(resMan, uploads, id);
+            const std::uint64_t revision = resMan.GetRevision(id);
+            if (!IsResidentAt(resident.textures, id, revision))
+                AddTexture(resMan, uploads, id, revision);
         }
         for (const GUID id : required.shaders)
         {
-            if (!Find(resident.shaders, id) && !Find(resident.failedShaders, id))
+            // uploaded again when the resource was reloaded since; a failed one is retried only for a newer revision
+            const std::uint64_t revision = resMan.GetRevision(id);
+            const Bridge::ResidentResource* residentShader = Find(resident.shaders, id);
+            const Bridge::ResidentResource* failed = Find(resident.failedShaders, id);
+            const bool upToDate = residentShader && residentShader->revision >= revision;
+            const bool failedAtRevision = failed && failed->revision >= revision;
+            if (!upToDate && !failedAtRevision)
             {
                 RequestShader(requestedShaders, id);
-                AddShader(resMan, uploads, id);
+                AddShader(resMan, uploads, id, revision);
             }
         }
         for (const GUID id : required.fonts)
         {
-            if (!Find(resident.textures, id))
-                AddFont(resMan, uploads, id);
+            const std::uint64_t revision = resMan.GetRevision(id);
+            if (!IsResidentAt(resident.textures, id, revision))
+                AddFont(resMan, uploads, id, revision);
         }
         return uploads;
     }

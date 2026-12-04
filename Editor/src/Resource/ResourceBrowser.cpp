@@ -635,7 +635,8 @@ void ResourceBrowser::DrawResourceSettings(MetaEntry &p_entry) const
 	auto schema = ResourceManager::GetInstance().GetSettingsSchema(p_entry.type);
 	for (const auto &desc : schema)
 	{
-		if (!p_entry.loadSettings.contains(desc.key)) continue;
+		// Settings that a .meta file predates show their default; it is written with the next change to the entry
+		if (!p_entry.loadSettings.contains(desc.key)) p_entry.loadSettings[desc.key] = desc.defaultValue;
 
 		if (desc.type == MetaLoadSettings::Type::Bool)
 		{
