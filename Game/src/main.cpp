@@ -17,11 +17,11 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 
     Droplet::EngineConfig config{
         .WindowConfig = {
-            .title = "Drone Boy Journey: Deep Sea Discoveries",
+            .title = "D.R.O.N.E",
             .width = static_cast<int>(windowSize.x),
             .height = static_cast<int>(windowSize.y)
         },
-        .UpdateFlags = Droplet::UpdateFlags::EditorFlags
+        .UpdateFlags = Droplet::UpdateFlags::GameFlags
     };
     Droplet::Engine engine(config);
 
@@ -70,12 +70,14 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
         break;
     }
 
-    Droplet::EngineFlagsOwner::SetUpdateFlags(Droplet::UpdateFlags::GameFlags | Droplet::UpdateFlags::PlayModeFlags);
+    Droplet::EngineFlagsOwner::SetUpdateFlags(Droplet::UpdateFlags::GameFlags);
 
     bool mouseLock = true;
     bool fullscreen = true;
 
-    Droplet::GameInput::Get().LockCursor(mouseLock, windowSize.x / 2, windowSize.y / 2, engine.GetWindow());
+    // game gets control of the cursor
+    Droplet::GameInput::Get().SetGameControlsCursor(true);
+    Droplet::GameInput::Get().SetGameCursorLocked(true);
 
     FrameMark;
 
@@ -120,12 +122,6 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
         {
             SDL_SetWindowFullscreen(wnd, fullscreen);
             fullscreen = !fullscreen;
-        }
-
-        if (Droplet::GameInput::Get().KeyPressed(Droplet::Key::KeyTab))
-        {
-            Droplet::GameInput::Get().LockCursor(mouseLock, windowSize.x / 2, windowSize.y / 2, engine.GetWindow());
-            mouseLock = !mouseLock;
         }
     }
 

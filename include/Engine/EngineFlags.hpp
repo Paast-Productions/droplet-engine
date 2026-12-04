@@ -20,7 +20,7 @@ namespace Droplet
 
 		EditorFlags = InEditor | SkipAutoRender | SkipNodeLogic | SkipBehaviourLogic | SkipScriptLogic,
 		PlayModeFlags = InEditor | InPlayMode | SkipHotReloadScripts,
-		GameFlags = SkipHotReloadScripts,
+		GameFlags = SkipHotReloadScripts | InPlayMode,
 		DefaultFlags = None
 	}; 
 	
@@ -68,7 +68,7 @@ namespace Droplet
 		}
 
 		/// @brief Sets or clears a specific update flag bit.
-		/// @param p_flag The update flag bit to set or clear.
+		/// @param p_flags The update flag bit to set or clear.
 		/// @param p_value True to set the flag, false to clear it.
 		static void SetUpdateFlagBits(UpdateFlags p_flags, bool p_value)
 		{

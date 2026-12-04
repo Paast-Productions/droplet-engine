@@ -33,8 +33,8 @@ namespace Droplet
                 m_prevMouseX = m_lockedCursorX;
                 m_prevMouseY = m_lockedCursorY;
 			}
-
-            SDL_WarpMouseInWindow(m_cursorLockWindow, m_lockedCursorX, m_lockedCursorY);
+		    
+		    // no warp because it pulls the mouse back from the OS
 			m_firstLockFrame = false;
 		}
     }
@@ -60,10 +60,39 @@ namespace Droplet
 		case SDL_EVENT_MOUSE_MOTION:
             m_mouseX = p_event.motion.x;
             m_mouseY = p_event.motion.y;
+            if (m_skipNextMotion)
+            {
+                    m_skipNextMotion = false; // skip delta
+                break;
+            }
             m_deltaMouseX += p_event.motion.xrel;
 			m_deltaMouseY += p_event.motion.yrel;
 			break;
-
+        
+        case SDL_EVENT_WINDOW_FOCUS_LOST:
+            // release keys and buttons on tab out
+            m_currentKeys.clear();
+            m_currentMouse.fill(false);
+            m_deltaMouseX = 0.0f;
+            m_deltaMouseY = 0.0f;
+            
+            // give mouse to OS
+            if (m_cursorLockWindow && p_event.window.windowID == SDL_GetWindowID(m_cursorLockWindow))
+            {
+                SDL_SetWindowRelativeMouseMode(m_cursorLockWindow, false);
+                m_suspendedLockWindow = m_cursorLockWindow;
+                m_cursorLockWindow = nullptr;
+            }
+            break;
+        case SDL_EVENT_WINDOW_FOCUS_GAINED:
+            // restore mouse settings when regaining focus
+            if (m_suspendedLockWindow && p_event.window.windowID == SDL_GetWindowID(m_suspendedLockWindow))
+            {
+                SDL_Window * window = m_suspendedLockWindow;
+                m_suspendedLockWindow = nullptr;
+                LockCursor(true, m_lockedCursorX, m_lockedCursorY, window);
+            }
+            break;
 		case SDL_EVENT_MOUSE_BUTTON_DOWN:
             m_currentMouse[static_cast<std::size_t>(p_event.button.button)] = true;
 			break;
@@ -170,9 +199,14 @@ namespace Droplet
     {
 		if (!p_lock)
 		{
-			SDL_SetWindowRelativeMouseMode(m_cursorLockWindow, false);
+		    // unlock if window has focus
+		    if (m_cursorLockWindow)
+		    {
+			    SDL_SetWindowRelativeMouseMode(m_cursorLockWindow, false);
+		    }
 
 			m_cursorLockWindow = nullptr;
+		    m_suspendedLockWindow = nullptr; // unlocked on purpose, don't relock when window gets focus
             m_firstLockFrame = false;
 			return;
 		}
@@ -187,20 +221,42 @@ namespace Droplet
 		SDL_WarpMouseInWindow(m_cursorLockWindow, m_lockedCursorX, m_lockedCursorY);
     }
 
+    void GameInput::SetGameCursorLocked(bool p_locked)
+    {
+        m_gameCursorLocked = p_locked;
+        if (!m_gameControlsCursor || m_mainWindow == nullptr)
+        {
+            return;
+        }
+        
+        // unfocused
+        if (p_locked && (SDL_GetWindowFlags(m_mainWindow) & SDL_WINDOW_INPUT_FOCUS) == true)
+        {
+            m_suspendedLockWindow = m_mainWindow;
+            return;
+        }
+        
+        // centred in the window
+        int width = 0; 
+        int height = 0;
+        SDL_GetWindowSize(m_mainWindow, &width, &height);
+        LockCursor(p_locked, static_cast<float>(width) * 0.5f, static_cast<float>(height) * 0.5f, m_mainWindow);
+    }
+
     void GameInput::SetCursorPosition(SDL_Window *&p_window, bool p_relativeMouse, float p_x, float p_y)
     {
         float localX{}, localY{};
 
         if (p_relativeMouse)
         {
-            // calculate mousepos in SDL window
+            // calculate mouse pos in SDL window
             int windowX, windowY;
             SDL_GetWindowPosition(p_window, &windowX, &windowY);
             localX = p_x - static_cast<float>(windowX);
             localY = p_y - static_cast<float>(windowY);
         }
- 
-        // Set mousepos in global space (faster than local)
+    
+        // Set mouse pos in global space (faster than local)
         SDL_WarpMouseGlobal(p_x, p_y);
 
         if (p_relativeMouse)
