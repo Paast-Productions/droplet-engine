@@ -26,21 +26,46 @@ void TriggerComponent::FixedUpdateImpl()
     std::shared_ptr<Node> node = GetOwner();
     std::shared_ptr<Scene> scene = node->GetScene();
     std::vector<std::weak_ptr<Node>> insideNodes;
+	glm::mat4 worldMatrix = node->GetTransform().GetMatrix(Transform::Space::World);
 
     for (const TriggerAABB &aabb : m_AABBs)
     {
-        scene->GetNodesInShape(aabb.aabb, insideNodes, m_collisionLayerMask);
+		Math::AABB transformedAABB = aabb.aabb;
+		if (m_scaleTriggersWithNode)
+		{
+			transformedAABB = Math::AABB::Transform(transformedAABB, worldMatrix);
+		}
+
+        std::vector<std::weak_ptr<Node>> nodesInShape;
+        scene->GetNodesInShape(transformedAABB, nodesInShape, m_collisionLayerMask);
+        insideNodes.insert(insideNodes.end(), nodesInShape.begin(), nodesInShape.end());
     }
     
     for (const TriggerOBB &obb : m_OBBs)
     {
-        scene->GetNodesInShape(obb.obb, insideNodes, m_collisionLayerMask);
+        Math::OBB transformedOBB = obb.obb;
+        if (m_scaleTriggersWithNode)
+        {
+            transformedOBB = Math::OBB::Transform(transformedOBB, worldMatrix);
+        }
+
+        std::vector<std::weak_ptr<Node>> nodesInShape;
+        scene->GetNodesInShape(transformedOBB, nodesInShape, m_collisionLayerMask);
+        insideNodes.insert(insideNodes.end(), nodesInShape.begin(), nodesInShape.end());
     }
     //1.460
     //0.848
     for (const TriggerSphere &sphere : m_spheres)
     {
-        scene->GetNodesInShape(sphere.sphere, insideNodes, m_collisionLayerMask);
+        Math::Sphere transformedSphere = sphere.sphere;
+        if (m_scaleTriggersWithNode)
+        {
+            transformedSphere = Math::Sphere::Transform(transformedSphere, worldMatrix);
+        }
+
+        std::vector<std::weak_ptr<Node>> nodesInShape;
+        scene->GetNodesInShape(transformedSphere, nodesInShape, m_collisionLayerMask);
+        insideNodes.insert(insideNodes.end(), nodesInShape.begin(), nodesInShape.end());
     }
     
     // Remove duplicated nodes
@@ -64,8 +89,33 @@ void TriggerComponent::FixedUpdateImpl()
             uniqueNodes.push_back(node);
         }
     }
-    
-    // Run scripts attached to nodes triggering TriggerComponent
+
+	// Run OnTriggerExit for nodes that were colliding in the previous frame but are no longer colliding
+	for (int i = m_collidingNodes.size() - 1; i >= 0; i--)
+	{
+		auto &weakNode = m_collidingNodes[i];
+
+		auto otherNode = weakNode.lock();
+		if (!otherNode)
+		{
+			m_collidingNodes.erase(m_collidingNodes.begin() + i);
+			continue;
+		}
+
+		bool isStillColliding = std::ranges::any_of(uniqueNodes,
+			[&otherNode](const std::weak_ptr<Node> &current)
+			{
+				return current.lock() == otherNode;
+			});
+
+        if (!isStillColliding)
+        {
+			m_collidingNodes.erase(m_collidingNodes.begin() + i);
+			OnTriggerExit(otherNode);
+        }
+	}
+
+	// Run OnTriggerEnter and OnTriggerStay for nodes that are currently colliding with the trigger
     for (const auto &weakNode : uniqueNodes)
     {
         auto otherNode = weakNode.lock();
@@ -107,21 +157,26 @@ void TriggerComponent::RenderUIImpl()
 
     AddShape(currentShape);
     int selectedIdx = ListShapes(currentShape);
+
+	ImGui::Checkbox("Scale triggers with node", &m_scaleTriggersWithNode);
     
     // Draw wireframes of all shapes
     static bool drawShapes = true;
     ImGui::Checkbox("Draw trigger shapes", &drawShapes);
     if (drawShapes)
     {
+        glm::mat4 worldMatrix = GetOwner()->GetTransform().GetMatrix(Transform::Space::World);
+		glm::mat4 *matPtr = m_scaleTriggersWithNode ? &worldMatrix : nullptr;
+
         for (int i = 0; i < m_AABBs.size(); i++)
         {
             if (currentShape == 0 && i == selectedIdx)
             {
-                m_AABBs[i].Draw(glm::vec4(0.0, 1.0, 0.0f, 1.0f));
+                m_AABBs[i].Draw(glm::vec4(0.0, 1.0, 0.0f, 1.0f), true, true, matPtr);
             }
             else
             {
-                m_AABBs[i].Draw(glm::vec4(1.0, 0.0, 0.0f, 1.0f));
+                m_AABBs[i].Draw(glm::vec4(1.0, 0.0, 0.0f, 1.0f), true, true, matPtr);
             }
         }
     
@@ -129,11 +184,11 @@ void TriggerComponent::RenderUIImpl()
         {
             if (currentShape == 1 && i == selectedIdx)
             {
-                m_OBBs[i].Draw(glm::vec4(0.0, 1.0, 0.0f, 1.0f));
+                m_OBBs[i].Draw(glm::vec4(0.0, 1.0, 0.0f, 1.0f), true, true, matPtr);
             }
             else
             {
-                m_OBBs[i].Draw(glm::vec4(1.0, 0.0, 0.0f, 1.0f));
+                m_OBBs[i].Draw(glm::vec4(1.0, 0.0, 0.0f, 1.0f), true, true, matPtr);
             }
         }
     
@@ -141,11 +196,11 @@ void TriggerComponent::RenderUIImpl()
         {
             if (currentShape == 2 && i == selectedIdx)
             {
-                m_spheres[i].Draw(glm::vec4(0.0, 1.0, 0.0f, 1.0f));
+                m_spheres[i].Draw(glm::vec4(0.0, 1.0, 0.0f, 1.0f), true, true, matPtr);
             }
             else
             {
-                m_spheres[i].Draw(glm::vec4(1.0, 0.0, 0.0f, 1.0f));
+                m_spheres[i].Draw(glm::vec4(1.0, 0.0, 0.0f, 1.0f), true, true, matPtr);
             }
         }
     }
@@ -155,19 +210,22 @@ void TriggerComponent::RenderUIImpl()
     ImGui::Checkbox("Draw colliding shapes", &drawCollidingShapes);
     if (m_isColliding && drawCollidingShapes)
     {
+        glm::mat4 worldMatrix = GetOwner()->GetTransform().GetMatrix(Transform::Space::World);
+        glm::mat4 *matPtr = m_scaleTriggersWithNode ? &worldMatrix : nullptr;
+
         for (const TriggerAABB &aabb : m_AABBs)
         {
-            aabb.Draw(glm::vec4(1.0, 0.0, 0.0f, 0.25f), true, false);
+            aabb.Draw(glm::vec4(1.0, 0.0, 0.0f, 0.25f), true, false, matPtr);
         }
     
         for (const TriggerOBB &obb : m_OBBs)
         {
-            obb.Draw(glm::vec4(1.0, 0.0, 0.0f, 0.25f), true, false);
+            obb.Draw(glm::vec4(1.0, 0.0, 0.0f, 0.25f), true, false, matPtr);
         }
     
         for (const TriggerSphere &sphere : m_spheres)
         {
-            sphere.Draw(glm::vec4(1.0, 0.0, 0.0f, 0.25f), true, false);
+            sphere.Draw(glm::vec4(1.0, 0.0, 0.0f, 0.25f), true, false, matPtr);
         }
         
         for (const auto &weakNode : m_collidingNodes)
@@ -190,19 +248,37 @@ void TriggerComponent::RenderUIImpl()
         }
     }
     
-    // Move all shapes when the trigger node moves
-    glm::vec3 nodePos = GetOwner()->GetTransform().GetPosition(Transform::Space::World);
-    for (TriggerAABB &aabb : m_AABBs)
+    if (m_scaleTriggersWithNode)
     {
-        aabb.aabb.center = aabb.offset + nodePos;
+        for (TriggerAABB &aabb : m_AABBs)
+        {
+            aabb.aabb.center = aabb.offset;
+        }
+        for (TriggerOBB &obb : m_OBBs)
+        {
+            obb.obb.center = obb.offset;
+        }
+        for (TriggerSphere &sphere : m_spheres)
+        {
+			sphere.sphere.center = sphere.offset;
+        }
     }
-    for (TriggerOBB &obb : m_OBBs)
+    else
     {
-        obb.obb.center = obb.offset + nodePos;
-    }
-    for (TriggerSphere &sphere : m_spheres)
-    {
-        sphere.sphere.center = sphere.offset + nodePos;
+        // Move all shapes when the trigger node moves
+        glm::vec3 nodePos = GetOwner()->GetTransform().GetPosition(Transform::Space::World);
+        for (TriggerAABB &aabb : m_AABBs)
+        {
+            aabb.aabb.center = aabb.offset + nodePos;
+        }
+        for (TriggerOBB &obb : m_OBBs)
+        {
+            obb.obb.center = obb.offset + nodePos;
+        }
+        for (TriggerSphere &sphere : m_spheres)
+        {
+            sphere.sphere.center = sphere.offset + nodePos;
+        }
     }
 #endif
 }
@@ -215,6 +291,7 @@ nlohmann::json TriggerComponent::SerializeImpl()
     json["numAabb"] = m_AABBs.size();
     json["numObb"] = m_OBBs.size();
     json["numSphere"] = m_spheres.size();
+	json["scaleTriggersWithNode"] = m_scaleTriggersWithNode;
     
     for (int i = 0; i < m_AABBs.size(); i++)
     {
@@ -270,12 +347,22 @@ void TriggerComponent::DeserializeImpl(const nlohmann::json p_compJson)
     {
         m_collisionLayerMask = p_compJson["collisionLayerMask"];
 	}
+
+	if (p_compJson.contains("scaleTriggersWithNode"))
+	{
+		m_scaleTriggersWithNode = p_compJson["scaleTriggersWithNode"];
+	}
     
     m_AABBs.resize(p_compJson["numAabb"]);
     m_OBBs.resize(p_compJson["numObb"]);
     m_spheres.resize(p_compJson["numSphere"]);
     
-    glm::vec3 pos = GetOwner()->GetTransform().GetPosition(Transform::Space::World);
+    glm::vec3 pos{0.0f, 0.0f, 0.0f};
+    if (!m_scaleTriggersWithNode)
+    {
+        pos = GetOwner()->GetTransform().GetPosition(Transform::Space::World);
+    }
+
     for (int i = 0; i < m_AABBs.size(); i++)
     {
         std::string idx = std::to_string(i);
@@ -344,45 +431,70 @@ void TriggerComponent::AddShape(int& p_currentShape)
     {
         ImGui::Checkbox("Fit to node bounds", &fitNodeBounds);
     }
+
     if (!fitNodeBounds)
     {
         ImGui::DragFloat3("Position", &pos.x, 0.1f);
     }
+
+    glm::mat4 worldMatrix = GetOwner()->GetTransform().GetMatrix(Transform::Space::World);
+    glm::mat4 *matPtr = m_scaleTriggersWithNode ? &worldMatrix : nullptr;
+
     switch (p_currentShape)
     {
     case 0: // AABB
         ImGui::DragFloat3("Extents", &ext.x, 0.1f);
         newAabb.offset = pos;
-        newAabb.aabb.center = newAabb.offset + nodePos;
+        newAabb.aabb.center = newAabb.offset;
+        if (!m_scaleTriggersWithNode)
+            newAabb.aabb.center += nodePos;
         newAabb.aabb.extents = ext;
-        newAabb.Draw(glm::vec4(0.0f, 1.0f, 1.0f, 1.0f));
+        newAabb.Draw(glm::vec4(0.0f, 1.0f, 1.0f, 1.0f), true, true, matPtr);
         break;
+
     case 1: // OBB
         if (fitNodeBounds)
         {
-            const std::shared_ptr<Node> node = GetOwner();
-            const glm::mat4 worldMat = node->GetTransform().GetMatrix(Transform::Space::World);
-            newObb.obb = node->GetBounds()->GetTransformedOBB(worldMat);
-            newObb.offset = glm::vec3(0.0f, 0.0f, 0.0f);
+            if (m_scaleTriggersWithNode)
+            {
+				const std::shared_ptr<Node> node = GetOwner();
+                newObb.obb = node->GetBounds()->GetTransformedOBB(glm::mat4(1.0f));
+				newObb.offset = newObb.obb.center;
+				newObb.obb.center = glm::vec3(0.0f, 0.0f, 0.0f);
+            }
+            else
+            { 
+                const std::shared_ptr<Node> node = GetOwner();
+                const glm::mat4 worldMat = node->GetTransform().GetMatrix(Transform::Space::World);
+                newObb.obb = node->GetBounds()->GetTransformedOBB(worldMat);
+                newObb.offset = glm::vec3(0.0f, 0.0f, 0.0f);
+            }
         }
         else
         {
             ImGui::DragFloat3("Extents", &ext.x, 0.1f);
             ImGui::DragFloat3("Rotation", &rot.x, 0.1f);
             newObb.offset = pos;
-            newObb.obb.center = pos + nodePos;
+            newObb.obb.center = pos;
+            if (!m_scaleTriggersWithNode)
+                newObb.obb.center +=  nodePos;
             newObb.obb.extents = ext;
             newObb.obb.orientation = glm::mat3_cast(glm::quat(glm::radians(rot)));
         }
-        newObb.Draw(glm::vec4(0.0f, 1.0f, 1.0f, 1.0f));
+
+        newObb.Draw(glm::vec4(0.0f, 1.0f, 1.0f, 1.0f), true, true, matPtr);
         break;
+
     case 2: // Sphere
         ImGui::DragFloat("Radius", &r, 0.1f);
         newSphere.offset = pos;
-        newSphere.sphere.center = pos + nodePos;
+        newSphere.sphere.center = pos;
+		if (!m_scaleTriggersWithNode)
+			newSphere.sphere.center += nodePos;
         newSphere.sphere.radius = r;
-        newSphere.Draw(glm::vec4(0.0f, 1.0f, 1.0f, 1.0f));
+        newSphere.Draw(glm::vec4(0.0f, 1.0f, 1.0f, 1.0f), true, true, matPtr);
         break;
+
     default:
         break;
     }
@@ -408,6 +520,9 @@ void TriggerComponent::AddShape(int& p_currentShape)
 
 int TriggerComponent::ListShapes(const int p_currentShape)
 {
+    glm::mat4 worldMatrix = GetOwner()->GetTransform().GetMatrix(Transform::Space::World);
+    glm::mat4 *matPtr = m_scaleTriggersWithNode ? &worldMatrix : nullptr;
+
     // List all shapes & remove shapes
     static int returnSelected = -1;
     switch (p_currentShape)
@@ -425,7 +540,7 @@ int TriggerComponent::ListShapes(const int p_currentShape)
             }
             if (i == selected)
             {
-                m_AABBs[selected].Draw(glm::vec4(0.0f, 1.0f, 0.0f, 1.0f), false);
+                m_AABBs[selected].Draw(glm::vec4(0.0f, 1.0f, 0.0f, 1.0f), false, true, matPtr);
             }
             
             ImGui::SameLine();
@@ -449,7 +564,7 @@ int TriggerComponent::ListShapes(const int p_currentShape)
             }
             if (i == selected)
             {
-                m_OBBs[selected].Draw(glm::vec4(0.0f, 1.0f, 0.0f, 1.0f), false);
+                m_OBBs[selected].Draw(glm::vec4(0.0f, 1.0f, 0.0f, 1.0f), false, true, matPtr);
             }
         
             ImGui::SameLine();
@@ -473,7 +588,7 @@ int TriggerComponent::ListShapes(const int p_currentShape)
             }
             if (i == selected)
             {
-                m_spheres[selected].Draw(glm::vec4(0.0f, 1.0f, 0.0f, 1.0f), false);
+                m_spheres[selected].Draw(glm::vec4(0.0f, 1.0f, 0.0f, 1.0f), false, true, matPtr);
             }
         
             ImGui::SameLine();
