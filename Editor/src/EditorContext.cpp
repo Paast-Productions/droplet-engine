@@ -36,6 +36,8 @@ EditorContext::EditorContext(Droplet::Engine &p_engine)
 
 void EditorContext::SetActiveScene(std::string p_sceneName)
 {
+	m_interactionState.ClearNodeSelection();
+
 	auto newScene = m_engine.GetSceneManager().GetScene(p_sceneName);
 	m_engine.GetSceneManager().ActivateScene(p_sceneName); // TODO: (SCENE) Set active is not set active??
 
