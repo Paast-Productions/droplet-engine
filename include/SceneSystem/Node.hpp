@@ -72,6 +72,8 @@ namespace Droplet::Scene
 
 		/// @brief Called when the Node is constructed.
 		void Construct();
+		
+		void Destroy();
 
 		/// @brief Starts the Node, its Components, and its children.
 		///
@@ -195,7 +197,7 @@ namespace Droplet::Scene
 		/// @param p_keepWorldPos If true, the child's world position is preserved when reparenting.
 		/// @throws std::invalid_argument if p_child is nullptr.
 		/// @throws std::runtime_error if the Node is not a child of this Node.
-		void RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos = false); // TODO: (SCENE) Make weak pointer
+		void RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos = false, bool p_makeRoot = true); // TODO: (SCENE) Make weak pointer
  
 
 		/// @brief Gets the parent Node.
