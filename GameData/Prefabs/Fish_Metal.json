@@ -9,8 +9,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "metal_fish",
@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1041,
+            "id": 255,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -76,13 +76,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1040,
+    "id": 254,
     "name": "Fish_Metal",
     "transform": {
         "position": [
-            -0.0015428060432896018,
-            -34.428985595703125,
-            -116.62872314453125
+            -6.108759880065918,
+            15.049015045166016,
+            -27.441314697265625
         ],
         "rotation": [
             1.9861630562445498e-08,
