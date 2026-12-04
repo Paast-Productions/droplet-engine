@@ -41,6 +41,8 @@ namespace Droplet::Scene
 		
 		glm::vec2 GetCursorNormalize();
 
+
+
 		void SetTextureGUID(GUID p_guid);
 
 		glm::vec2 GetSize() { return m_size; }
