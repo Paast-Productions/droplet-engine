@@ -34,6 +34,7 @@ workspace "DropletEngine"
         runtime "Release"
         defines { "NDEBUG" }
         optimize "Full"
+        linktimeoptimization "On"
     filter "configurations:deploy"
         runtime "Release"
         defines { "NDEBUG", "DEPLOY" }
@@ -49,12 +50,10 @@ workspace "DropletEngine"
     end
 
     filter "system:linux"
-        buildoptions { "-fopenmp", "-pipe" }
+        buildoptions { "-fopenmp" }
         linkoptions { "-fopenmp" }
     filter "system:windows"
         buildoptions { "/openmp" }
-    filter { "system:windows", "configurations:debug" }
-        linkoptions { "/DEBUG:FASTLINK" }
     filter {}
 
 -- [[ PATHS ]] --

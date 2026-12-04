@@ -34,13 +34,7 @@ namespace Droplet::Math
 		[[nodiscard]] static inline Sphere Transform(const Sphere &p_sphere, const glm::mat4 &p_transform)
 		{
 			glm::vec3 newCenter = glm::vec3(p_transform * glm::vec4(p_sphere.center, 1.0f));
-
-			float scaleX = glm::length(glm::vec3(p_transform[0]));
-			float scaleY = glm::length(glm::vec3(p_transform[1]));
-			float scaleZ = glm::length(glm::vec3(p_transform[2]));
-			float scale = std::max({ scaleX, scaleY, scaleZ });
-			
-			float newRadius = p_sphere.radius * scale;
+			float newRadius = p_sphere.radius * glm::length(glm::vec3(p_transform[0])); // Assuming uniform scaling
 			return Sphere(newCenter, newRadius);
 		}
 	};
