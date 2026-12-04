@@ -101,7 +101,34 @@ void MeshComponent::StartImpl()
 
 void MeshComponent::UpdateImpl()
 {
-	//TODO: (COMPONENT) will be inplemted later when the mesh system is implemented
+	if (!m_material.IsValid() || !m_material.IsReady())
+	{
+		return;
+	}
+
+	const GUID materialGUID = m_material.GetGUID();
+	const std::uint64_t revision = ResourceManager::GetInstance().GetRevision(materialGUID);
+	if (materialGUID == m_appliedMaterialGUID && revision == m_appliedMaterialRevision)
+	{
+		return;
+	}
+
+	const MaterialResource *material = m_material.Get();
+	if (!material)
+	{
+		return;
+	}
+
+	const MaterialResource::ShaderStages &shaders = material->GetShaders();
+	SetVSGUID(shaders.vertex);
+	SetTCSGUID(shaders.tessControl);
+	SetTESGUID(shaders.tessEvaluation);
+	SetGSGUID(shaders.geometry);
+	SetFSGUID(shaders.fragment);
+	SetTextureGUID(material->GetPrimaryTextureGUID());
+
+	m_appliedMaterialGUID = materialGUID;
+	m_appliedMaterialRevision = revision;
 }
 
 void MeshComponent::QueueRenderImpl()
@@ -166,6 +193,21 @@ Droplet::Common::RenderData MeshComponent::GetRenderDataImpl()
 	renderData.texData.GUID = GetTextureGUID();
 	renderData.texData.isRenderTarget = m_textureIsTarget;
 
+	if (m_material.IsReady())
+	{
+		for (const auto &[name, binding] : m_material.Get()->GetResources())
+		{
+			if (binding.type == StaticResourceType::Texture2D && binding.guid != C_INVALID_GUID)
+			{
+				renderData.materialTextures.push_back({name, binding.guid, false});
+			}
+		}
+	}
+	for (const auto &[name, index] : m_materialBufferIndices)
+	{
+		renderData.materialBuffers.push_back({name, index});
+	}
+
 	renderData.transparent = m_transparent;
 
 	return renderData;
@@ -187,6 +229,20 @@ void MeshComponent::RenderUIImpl()
 
 		GUID newGUID = C_INVALID_GUID;
 		std::string newName;
+
+        if (ResourceSlot(
+            "Material",
+            m_material.GetGUID(),
+            m_materialDisplayName,
+            newGUID,
+            newName,
+            Droplet::StaticResourceType::Material))
+        {
+            SetMaterialGUID(newGUID);
+		}
+
+		newGUID = C_INVALID_GUID;
+		newName.clear();
 
 		// Retrieve the existing resource names from ResourceManager here.
 		// Replace these examples with your actual lookup API.
@@ -329,6 +385,8 @@ nlohmann::json MeshComponent::SerializeImpl()
 	// GUIDS
 
 	json["meshGUID"] = GetMeshGUID();
+	json["materialGUID"] = GetMaterialGUID();
+	json["materialBufferIndices"] = m_materialBufferIndices;
 	json["textureGUID"] = GetTextureGUID();
 	json["textureIsRenderTarget"] = m_textureIsTarget;
 
@@ -342,6 +400,7 @@ nlohmann::json MeshComponent::SerializeImpl()
 	// Names
 
 	json["meshDisplayName"] = m_meshDisplayName;
+	json["materialDisplayName"] = m_materialDisplayName;
 	json["textureDisplayName"] = m_textureDisplayName;
 
 	// Shader Names 
@@ -365,6 +424,23 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	if (p_compJson.contains("meshGUID"))
 	{
 		SetMeshGUID(p_compJson["meshGUID"].get<GUID>());
+	}
+
+	if (p_compJson.contains("materialGUID"))
+	{
+		SetMaterialGUID(p_compJson["materialGUID"].get<GUID>());
+	}
+	if (p_compJson.contains("materialBufferIndices") && p_compJson["materialBufferIndices"].is_object())
+	{
+		m_materialBufferIndices.clear();
+		for (auto it = p_compJson["materialBufferIndices"].begin();
+			it != p_compJson["materialBufferIndices"].end(); ++it)
+		{
+			if (it.value().is_number_unsigned() || it.value().is_number_integer())
+			{
+				m_materialBufferIndices.emplace(it.key(), it.value().get<std::uint32_t>());
+			}
+		}
 	}
 
 	if (p_compJson.contains("textureGUID"))
@@ -410,6 +486,11 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	if (p_compJson.contains("meshDisplayName"))
 	{
         m_meshDisplayName = p_compJson["meshDisplayName"].get<std::string>();
+    }
+
+	if (p_compJson.contains("materialDisplayName"))
+	{
+        m_materialDisplayName = p_compJson["materialDisplayName"].get<std::string>();
     }
 
 	if (p_compJson.contains("textureDisplayName"))
@@ -462,6 +543,7 @@ namespace
 		None,
 		Mesh,
 		Texture,
+		Material,
 		VS,
 		TCS,
 		TES,
@@ -477,6 +559,8 @@ namespace
 			return MeshSlotTarget::Mesh;
 		case StaticResourceType::Texture2D:
 			return MeshSlotTarget::Texture;
+		case StaticResourceType::Material:
+			return MeshSlotTarget::Material;
 		case StaticResourceType::Shader:
 		{
 			const auto shaderType = p_entry.loadSettings.value(MetaLoadSettings::C_SHADER_TYPE.key, MetaLoadSettings::C_SHADER_TYPE.defaultValue);
@@ -506,6 +590,7 @@ bool MeshComponent::TryApplyResource(const MetaEntry &p_entry)
 	switch (GetMeshSlotTarget(p_entry))
 	{
 	case MeshSlotTarget::Mesh:    SetMeshGUID(p_entry.guid); return true;
+	case MeshSlotTarget::Material: SetMaterialGUID(p_entry.guid); return true;
 	case MeshSlotTarget::Texture: SetTextureGUID(p_entry.guid); return true;
 	case MeshSlotTarget::VS:      SetVSGUID(p_entry.guid); return true;
 	case MeshSlotTarget::TCS:     SetTCSGUID(p_entry.guid); return true;
@@ -522,6 +607,32 @@ void MeshComponent::SetMeshGUID(GUID p_guid)
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{
 		m_meshDisplayName = entry.displayName;
+	}
+}
+
+void MeshComponent::SetMaterialGUID(GUID p_guid)
+{
+	if (p_guid == C_INVALID_GUID)
+	{
+		m_material = {};
+		m_materialDisplayName.clear();
+		m_appliedMaterialGUID = C_INVALID_GUID;
+		return;
+	}
+
+	m_material = LoadTrackedResource<MaterialResource>(TryGetScene(), p_guid);
+	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
+	{
+		m_materialDisplayName = entry.displayName;
+	}
+	m_appliedMaterialGUID = C_INVALID_GUID;
+}
+
+void MeshComponent::SetMaterialBufferIndex(std::string p_name, std::uint32_t p_index)
+{
+	if (!p_name.empty())
+	{
+		m_materialBufferIndices.insert_or_assign(std::move(p_name), p_index);
 	}
 }
 

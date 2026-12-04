@@ -9,7 +9,9 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
+#include <limits>
 #include <optional>
+#include <stdexcept>
 #include <variant>
 
 #include "Graphics/Vulkan/Resources/MeshVertex.hpp"
@@ -68,22 +70,22 @@ namespace Droplet::Graphics::Vulkan
       m_storageBuffers(&device.StorageBuffers()),
       m_perFrame(&device.PerFrame())
     {
-        // set 0 = the view's ViewProjectionBuffer, one dynamic offset per view
-        constexpr vk::DescriptorSetLayoutBinding viewBinding{
+        // set 0 = scene constants for one draw, selected by a dynamic offset
+        constexpr vk::DescriptorSetLayoutBinding sceneDataBinding{
             .binding = 0,
             .descriptorType = vk::DescriptorType::eUniformBufferDynamic,
             .descriptorCount = 1,
             .stageFlags = ALL_SHADER_STAGES
         };
-        m_viewSetLayout = vk::raii::DescriptorSetLayout(
+        m_sceneDataSetLayout = vk::raii::DescriptorSetLayout(
             context.GetDevice(),
             vk::DescriptorSetLayoutCreateInfo{
                 .bindingCount = 1,
-                .pBindings = &viewBinding
+                .pBindings = &sceneDataBinding
             }
         );
 
-        const std::array setLayouts{*m_viewSetLayout, m_storageBuffers->Layout(), m_textures->Layout()};
+        const std::array setLayouts{*m_sceneDataSetLayout, m_storageBuffers->Layout(), m_textures->Layout()};
         constexpr vk::PushConstantRange pushRange{
             .stageFlags = ALL_SHADER_STAGES,
             .offset = 0,
@@ -101,34 +103,34 @@ namespace Droplet::Graphics::Vulkan
 
         m_lights = m_perFrame->Create(); // create new handle for the frame
 
-        // the view sets point at their slot's buffer once it exists (BeginFrame)
+        // the scene-data sets point at their slot's buffer once it exists (BeginFrame)
         const vk::DeviceSize alignment = context.GetPhysicalDevice().getProperties().limits.
                                                  minUniformBufferOffsetAlignment;
-        m_viewUniformStride = (sizeof(Common::ViewProjectionBuffer) + alignment - 1) / alignment * alignment;
+        m_sceneDataStride = (sizeof(Common::ShaderSceneData) + alignment - 1) / alignment * alignment;
 
-        const vk::DescriptorPoolSize viewPoolSize{
+        const vk::DescriptorPoolSize sceneDataPoolSize{
             .type = vk::DescriptorType::eUniformBufferDynamic,
             .descriptorCount = info.framesInFlight
         };
-        m_viewPool = vk::raii::DescriptorPool(
+        m_sceneDataPool = vk::raii::DescriptorPool(
             context.GetDevice(),
             vk::DescriptorPoolCreateInfo{
                 .flags = vk::DescriptorPoolCreateFlagBits::eFreeDescriptorSet,
                 .maxSets = info.framesInFlight,
                 .poolSizeCount = 1,
-                .pPoolSizes = &viewPoolSize
+                .pPoolSizes = &sceneDataPoolSize
             }
         );
-        const std::vector<vk::DescriptorSetLayout> viewLayouts(info.framesInFlight, *m_viewSetLayout);
-        m_viewSets = vk::raii::DescriptorSets(
+        const std::vector<vk::DescriptorSetLayout> sceneDataLayouts(info.framesInFlight, *m_sceneDataSetLayout);
+        m_sceneDataSets = vk::raii::DescriptorSets(
             context.GetDevice(),
             vk::DescriptorSetAllocateInfo{
-                .descriptorPool = *m_viewPool,
+                .descriptorPool = *m_sceneDataPool,
                 .descriptorSetCount = info.framesInFlight,
-                .pSetLayouts = viewLayouts.data()
+                .pSetLayouts = sceneDataLayouts.data()
             }
         );
-        m_viewBuffers.resize(info.framesInFlight);
+        m_sceneDataBuffers.resize(info.framesInFlight);
 
         m_dynamicVertexBuffers.resize(info.framesInFlight);
         m_dynamicIndexBuffers.resize(info.framesInFlight);
@@ -148,26 +150,25 @@ namespace Droplet::Graphics::Vulkan
     {
         ZoneScoped
         m_frameSlot = frameSlot;
-        m_time = frame.time;
 
         // the slot's buffer is not in use any more: grow it in place, and point the slot's set at the new one
-        Buffer& buffer = m_viewBuffers[frameSlot];
-        const vk::DeviceSize needed = std::max<vk::DeviceSize>(frame.views.size(), 1) * m_viewUniformStride;
+        Buffer& buffer = m_sceneDataBuffers[frameSlot];
+        const vk::DeviceSize needed = std::max<vk::DeviceSize>(frame.sceneData.size(), 1) * m_sceneDataStride;
         if (!buffer || buffer.GetSize() < needed)
         {
             buffer = Buffer::Create(
                 m_context->GetAllocator(),
-                BufferCreateOptions::Uniform(std::max(needed * 2, 8 * m_viewUniformStride))
+                BufferCreateOptions::Uniform(std::max(needed * 2, 8 * m_sceneDataStride))
             );
 
             const vk::DescriptorBufferInfo bufferInfo{
                 .buffer = buffer.Get(),
                 .offset = 0,
-                .range = sizeof(Common::ViewProjectionBuffer)
+                .range = sizeof(Common::ShaderSceneData)
             };
             m_context->GetDevice().updateDescriptorSets(
                 vk::WriteDescriptorSet{
-                    .dstSet = *m_viewSets[frameSlot],
+                    .dstSet = *m_sceneDataSets[frameSlot],
                     .dstBinding = 0,
                     .dstArrayElement = 0,
                     .descriptorCount = 1,
@@ -178,7 +179,7 @@ namespace Droplet::Graphics::Vulkan
             );
         }
 
-        // all scene lights, through the storage buffer table (shaders: pc.lightBuffer, pc.lightCount)
+        // all scene lights, through the storage buffer table (shaders: buffer_lights, scene.lightCount)
         m_lightCount = static_cast<std::uint32_t>(frame.lights.size());
         m_lightBuffer = m_perFrame->Write(m_lights, frameSlot, std::span<const Common::LightData>(frame.lights));
 
@@ -212,11 +213,16 @@ namespace Droplet::Graphics::Vulkan
             true
         );
 
-        for (std::size_t viewIndex = 0; viewIndex < frame.views.size(); ++viewIndex)
+        for (std::size_t sceneDataIndex = 0; sceneDataIndex < frame.sceneData.size(); ++sceneDataIndex)
         {
-            const Render::DrawList& view = frame.views[viewIndex];
-            const Common::ViewProjectionBuffer uniforms{.view = view.view, .proj = view.proj};
-            buffer.Write(&uniforms, sizeof(uniforms), viewIndex * m_viewUniformStride);
+            Common::ShaderSceneData sceneData = frame.sceneData[sceneDataIndex];
+            sceneData.lightCount = m_lightCount;
+            const vk::DeviceSize offset = sceneDataIndex * m_sceneDataStride;
+            if (offset > std::numeric_limits<std::uint32_t>::max())
+            {
+                throw std::runtime_error("Scene uniform dynamic offset exceeds Vulkan's uint32 limit.");
+            }
+            buffer.Write(&sceneData, sizeof(sceneData), offset);
         }
     }
 
@@ -375,11 +381,81 @@ namespace Droplet::Graphics::Vulkan
         return m_gpu->Find(m_gpu->PlaceholderTexture())->slot.Index();
     }
 
+    void DrawPass::BindSceneData(vk::CommandBuffer cmd, std::uint32_t p_index) const
+    {
+        const vk::DeviceSize offset = static_cast<vk::DeviceSize>(p_index) * m_sceneDataStride;
+        if (offset > std::numeric_limits<std::uint32_t>::max())
+        {
+            throw std::runtime_error("Scene uniform dynamic offset exceeds Vulkan's uint32 limit.");
+        }
+        cmd.bindDescriptorSets(
+            vk::PipelineBindPoint::eGraphics,
+            *m_pipelineLayout,
+            0,
+            *m_sceneDataSets[m_frameSlot],
+            static_cast<std::uint32_t>(offset)
+        );
+    }
+
+    void DrawPass::PushMaterialIndices(
+        vk::CommandBuffer cmd,
+        const PipelineLibrary& pipelines,
+        Render::PipelineHandle pipeline,
+        const Render::ImageBinding& texture,
+        const std::vector<Render::NamedImageBinding>& materialTextures,
+        const std::vector<Render::NamedBufferBinding>& materialBuffers)
+    {
+        const std::uint32_t whiteTextureIndex = TextureIndexOf(Render::ImageBinding{m_gpu->WhiteTexture()});
+        for (const PipelineIndexBinding& indexBinding : pipelines.IndexBindings(pipeline))
+        {
+            std::uint32_t index = 0;
+            if (indexBinding.binding.kind == ShaderIndexKind::Texture)
+            {
+                const auto namedBinding = std::ranges::find(
+                    materialTextures, indexBinding.binding.name, &Render::NamedImageBinding::name);
+                if (namedBinding != materialTextures.end())
+                {
+                    index = TextureIndexOf(namedBinding->image);
+                }
+                else if (indexBinding.binding.name == "default")
+                {
+                    index = TextureIndexOf(texture);
+                }
+                else
+                {
+                    index = whiteTextureIndex;
+                }
+            }
+            else if (indexBinding.binding.name == "lights")
+            {
+                index = m_lightBuffer;
+            }
+            else
+            {
+                const auto namedBinding = std::ranges::find(
+                    materialBuffers, indexBinding.binding.name, &Render::NamedBufferBinding::name);
+                if (namedBinding != materialBuffers.end())
+                {
+                    index = namedBinding->index;
+                }
+            }
+
+            cmd.pushConstants<std::uint32_t>(
+                *m_pipelineLayout,
+                // The pipeline layout exposes this byte range to every graphics stage, so Vulkan requires every
+                // write to include the full range stage mask, even when reflection found the field in one stage.
+                ALL_SHADER_STAGES,
+                indexBinding.binding.offset,
+                index
+            );
+        }
+    }
+
     void DrawPass::Record(
         vk::CommandBuffer cmd,
         vk::Extent2D extent,
         const Render::DrawList& list,
-        std::uint32_t viewIndex,
+        [[maybe_unused]] std::uint32_t viewIndex,
         const PipelineLibrary& pipelines,
         DrawFilter filter)
     {
@@ -403,15 +479,7 @@ namespace Droplet::Graphics::Vulkan
         cmd.setViewport(0, viewport);
         cmd.setScissor(0, scissor);
 
-        // the view's uniforms, the storage buffers and the texture table stay bound for every draw (one pipeline layout)
-        const std::uint32_t viewOffset = static_cast<std::uint32_t>(viewIndex * m_viewUniformStride);
-        cmd.bindDescriptorSets(
-            vk::PipelineBindPoint::eGraphics,
-            *m_pipelineLayout,
-            0,
-            *m_viewSets[m_frameSlot],
-            viewOffset
-        );
+        // the storage buffers and texture table stay bound; each draw selects its own scene uniform
         cmd.bindDescriptorSets(
             vk::PipelineBindPoint::eGraphics,
             *m_pipelineLayout,
@@ -427,25 +495,15 @@ namespace Droplet::Graphics::Vulkan
             {}
         );
 
-        // what every draw of the view pushes besides its world matrix and texture
-        Common::PushConstantData pushConstants{
-            .cameraDir = {list.cameraForward.x, list.cameraForward.y, list.cameraForward.z, 0.0f},
-            .cameraPos = {list.cameraPosition.x, list.cameraPosition.y, list.cameraPosition.z, 1.0f},
-            .clearCol = {list.clearColor.x, list.clearColor.y, list.clearColor.z, 1.0f},
-            .time = m_time,
-            .lightCount = m_lightCount,
-            .lightBuffer = m_lightBuffer
-        };
-        const auto push = [&](const glm::mat4& world, const Render::ImageBinding& texture)
+        const auto push = [&](
+            Render::PipelineHandle pipeline,
+            std::uint32_t sceneDataIndex,
+            const Render::ImageBinding& texture,
+            const std::vector<Render::NamedImageBinding>& materialTextures,
+            const std::vector<Render::NamedBufferBinding>& materialBuffers)
         {
-            pushConstants.world = world;
-            pushConstants.textureID = TextureIndexOf(texture);
-            cmd.pushConstants<Common::PushConstantData>(
-                *m_pipelineLayout,
-                ALL_SHADER_STAGES,
-                0,
-                pushConstants
-            );
+            BindSceneData(cmd, sceneDataIndex);
+            PushMaterialIndices(cmd, pipelines, pipeline, texture, materialTextures, materialBuffers);
         };
 
         Render::PipelineHandle boundPipeline{};
@@ -480,7 +538,7 @@ namespace Droplet::Graphics::Vulkan
                 {
                     continue;
                 }
-                push(item.model, item.texture);
+                push(item.pipeline, item.sceneDataIndex, item.texture, item.materialTextures, item.materialBuffers);
 
                 // don't rebind if we're already using this mesh
                 if (mesh != boundMesh)
@@ -523,7 +581,12 @@ namespace Droplet::Graphics::Vulkan
                     break; // nothing was written this frame: a list kept past its frame
                 if (!bindPipeline(item.pipeline))
                     continue;
-                push(item.model, item.material);
+                push(
+                    item.pipeline,
+                    item.sceneDataIndex,
+                    item.material,
+                    item.materialTextures,
+                    item.materialBuffers);
 
                 if (item.vertexByteOffset != boundVertexOffset)
                 {

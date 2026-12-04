@@ -1,5 +1,12 @@
-import "Modules/PushConstants.md.slang";
+import "Modules/SceneData.md.slang";
 import "Modules/GpuBuffers.md.slang";
+
+struct MaterialPushConstants
+{
+    uint texture_default;
+    uint buffer_lights;
+};
+[[vk::push_constant]] MaterialPushConstants pc;
 
 struct FSInput 
 {
@@ -24,15 +31,15 @@ struct LightData
 [shader("fragment")]
 float4 main(FSInput vertIn) : SV_TARGET
 {
-    float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, -vertIn.fragTexCoord.y));
+    float4 color = textureArr[pc.texture_default].Sample(float2(vertIn.fragTexCoord.x, -vertIn.fragTexCoord.y));
     
     clip(color.w - 0.5);
 
     float3 totalLighting = float3(0.0, 0.0, 0.0);
 
-    for (int i = 0; i < pc.lightCount; i++)
+    for (int i = 0; i < scene.lightCount; i++)
     {
-        LightData light = LoadElement<LightData>(pc.lightBuffer, i);
+        LightData light = LoadElement<LightData>(pc.buffer_lights, i);
 
         float3 lightPos = light.positionAndRange.xyz;
         float3 lightColor = light.colorAndIntensity.xyz;

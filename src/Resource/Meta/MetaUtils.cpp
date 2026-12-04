@@ -1,5 +1,6 @@
 #include "resource/meta/MetaUtils.hpp"
 #include "resource/meta/MetaData.hpp"
+#include "resource/types/MaterialResource.hpp"
 #include "resource/types/ShaderResource.hpp"
 
 #include <fstream>
@@ -208,6 +209,15 @@ namespace Droplet::MetaUtils
             break;
         case StaticResourceType::Material:
             entry.loadFlags = ResourceLoadFlag::LoadCPU;
+            entry.loadSettings[MaterialSettings::C_PIPELINE] = {
+                {MaterialSettings::C_VERTEX_SHADER, C_INVALID_GUID},
+                {MaterialSettings::C_TESS_CONTROL_SHADER, C_INVALID_GUID},
+                {MaterialSettings::C_TESS_EVALUATION_SHADER, C_INVALID_GUID},
+                {MaterialSettings::C_GEOMETRY_SHADER, C_INVALID_GUID},
+                {MaterialSettings::C_FRAGMENT_SHADER, C_INVALID_GUID}
+            };
+            entry.loadSettings[MaterialSettings::C_RESOURCES] = json::object();
+            entry.loadSettings[MaterialSettings::C_PARAMETERS] = json::object();
             break;
         case StaticResourceType::Sound:
             entry.loadSettings[MetaLoadSettings::C_SOUND_TYPE.key] = MetaLoadSettings::C_SOUND_TYPE.defaultValue;

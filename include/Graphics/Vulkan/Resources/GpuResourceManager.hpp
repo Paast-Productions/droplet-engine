@@ -54,7 +54,7 @@ namespace Droplet::Graphics::Vulkan
         vk::Extent2D extent{};
         vk::Sampler sampler{}; ///< from the texture asset's sampling settings; owned by the GpuResourceManager
         Residency residency;
-        TextureSlot slot; ///< its index in the texture table (PushConstantData::textureID)
+        TextureSlot slot; ///< its index in the texture table (pushed through a named texture_* field)
     };
 
     /// @brief A render target (or a target's history) on the GPU.

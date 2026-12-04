@@ -1,4 +1,12 @@
-import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/SceneData.md.slang";
+import "Modules/GpuBuffers.md.slang";
+
+struct MaterialPushConstants
+{
+    uint texture_default;
+    uint buffer_lights;
+};
+[[vk::push_constant]] MaterialPushConstants pc;
 
 layout(set = 2, binding = 0) Sampler2D textureArr[];
 
@@ -19,18 +27,16 @@ struct LightData
     uint32_t type;
 }
 
-layout(set = 1, binding = 0) StructuredBuffer<LightData> lights;
-
 [shader("fragment")]
 float4 main(FSInput input) : SV_TARGET
 {
-    float4 color = textureArr[pc.sampler].Sample(input.uv) * input.color;
+    float4 color = textureArr[pc.texture_default].Sample(input.uv) * input.color;
     const float3 N = normalize(input.normal);
     float3 totalLighting = float3(0.0, 0.0, 0.0);
     
-    for (int i = 0; i < pc.lightCount; i++)
+    for (int i = 0; i < scene.lightCount; i++)
     {
-        LightData light = lights[i];
+        LightData light = LoadElement<LightData>(pc.buffer_lights, i);
         float3 lightPos = light.positionAndRange.xyz;
         float3 lightColor = light.colorAndIntensity.xyz;
         float intensity = light.colorAndIntensity.w;

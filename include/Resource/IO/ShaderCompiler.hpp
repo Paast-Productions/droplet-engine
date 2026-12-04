@@ -8,13 +8,27 @@
 #include <shader-slang/slang-com-ptr.h>
 #endif
 
+#include "resource/types/ShaderReflection.hpp"
+
 #include <cstdint>
 #include <filesystem>
 #include <string>
 #include <vector>
 
 namespace Droplet::IO
-{	
+{
+    struct ShaderCompilation
+    {
+        Slang::ComPtr<slang::IBlob> byteCode;
+        ShaderReflection reflection;
+    };
+
+    struct SpirvCompilation
+    {
+        std::vector<std::uint32_t> byteCode;
+        ShaderReflection reflection;
+    };
+
 	/// @struct SlangcConfig
 	/// @brief Slang Shader Compiler Options\n
 	/// 
@@ -42,8 +56,8 @@ namespace Droplet::IO
 		
 		/// @brief Compile file from .slang shader into a Blob
 		/// @param p_path Path to the slang shader
-		/// @returns Com-pointer of compiled shader Blob
-		Slang::ComPtr<slang::IBlob> CompileShader(const std::filesystem::path &p_path) const;
+		/// @returns Compiled bytecode and the shader's reflected interface
+		ShaderCompilation CompileShader(const std::filesystem::path &p_path) const;
 
 		/**
 		 * @brief Compiles one entry point of a .slang file to SPIR-V (the renderer's built-in shaders)
@@ -53,6 +67,9 @@ namespace Droplet::IO
 		 * @returns The SPIR-V words
 		 */
 		std::vector<std::uint32_t> CompileSpirv(
+			const char *p_moduleName, const std::filesystem::path &p_sourcePath, const char *p_entryPointName) const;
+		/// @brief Compiles one entry point and returns bytecode plus reflected material index bindings.
+		SpirvCompilation CompileSpirvWithReflection(
 			const char *p_moduleName, const std::filesystem::path &p_sourcePath, const char *p_entryPointName) const;
 	
 	private:

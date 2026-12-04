@@ -16,6 +16,8 @@
 #include <RegisterEngine.hpp>
 #include <Time.hpp>
 #include <Resource/IO/AudioFormat.hpp>
+#include <resource/io/MaterialFormat.hpp>
+#include <resource/types/MaterialResource.hpp>
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/SkeletonComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
@@ -233,7 +235,8 @@ namespace
             .revision = revision, // the resource manager's reload count: a newer one replaces the GPU shader
             .stage = stage,
             .spirv = spirv,
-            .entryPoint = "main"
+            .entryPoint = "main",
+            .indexBindings = shader->GetReflection().indexBindings
         });
     }
 
@@ -360,6 +363,7 @@ Engine::Engine(EngineConfig p_config)
     resManInstance.RegisterAssetScanner({".fbx", ".glb", ".gltf", ".obj"}, IO::AssimpFormat::ScanAssetResources);
     resManInstance.RegisterAssetScanner({".png", ".jpg", ".jpeg", ".ktx", ".dds"}, IO::GliFormat::ScanAssetResources);
     resManInstance.RegisterAssetScanner({".slang"}, IO::SlangFormat::ScanAssetResources);
+    resManInstance.RegisterAssetScanner({".material"}, IO::MaterialFormat::ScanAssetResources);
     resManInstance.RegisterAssetScanner({".ogg"}, IO::AudioFormat::ScanAssetResources);
 	resManInstance.RegisterAssetScanner({".slug"}, IO::FontFormat::ScanAssetResources);
 	
@@ -369,6 +373,7 @@ Engine::Engine(EngineConfig p_config)
     resManInstance.RegisterResourceType<SkinnedMeshResource>();
     resManInstance.RegisterResourceType<AnimationResource>();
     resManInstance.RegisterResourceType<ShaderResource>();
+    resManInstance.RegisterResourceType<MaterialResource>();
     resManInstance.RegisterResourceType<FontResource>();
     // Don't register SoundResource for now /Arvid
 

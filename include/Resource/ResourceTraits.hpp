@@ -73,17 +73,32 @@ namespace Droplet
     //     }
     // };
     
-    // TODO: (RESOURCES) Implement material traits
-    // template<>
-    // struct ResourceLoaderTraits<MaterialResource>
-    // {
-    //     static std::unique_ptr<MaterialResource> LoadCPU(
-    //          const std::filesystem::path& p_assetPath
-    //          const nlohmann::json &p_loadSettings)
-    //     {
-    //         
-    //     }
-    // };
+    /// @brief Resource traits for MaterialResource.
+    template<>
+    struct ResourceTraits<MaterialResource>
+    {
+        static StaticResourceType GetType()
+        {
+            return StaticResourceType::Material;
+        }
+
+        static std::unique_ptr<MaterialResource> LoadCPU(
+            const std::filesystem::path &p_assetPath,
+            [[maybe_unused]] const std::string &p_sourceName,
+            const nlohmann::json &p_loadSettings)
+        {
+            if (!std::filesystem::is_regular_file(p_assetPath))
+            {
+                return nullptr;
+            }
+            return std::make_unique<MaterialResource>(p_loadSettings);
+        }
+
+        static std::unique_ptr<MaterialResource> CreateFallback()
+        {
+            return MaterialResource::CreateFallback();
+        }
+    };
     
     // --- Meshes and Animations ---
     

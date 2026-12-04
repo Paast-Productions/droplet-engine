@@ -11,6 +11,7 @@
 
 #include "Common/RenderDesc.hpp"
 #include "Core/Guid.hpp"
+#include "resource/types/ShaderReflection.hpp"
 
 namespace Droplet::Graphics::Render
 {
@@ -61,6 +62,7 @@ namespace Droplet::Bridge
         ShaderStage stage{ ShaderStage::Vertex };
         std::span<const std::byte> spirv;  ///< SPIR-V; valid until Renderer::Upload returns
         std::string entryPoint = "main";
+        std::vector<ShaderIndexBinding> indexBindings;
     };
 
     /// @brief Asset data handed to the renderer for one frame.

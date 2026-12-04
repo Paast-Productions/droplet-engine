@@ -33,14 +33,13 @@ namespace Droplet::Graphics::Vulkan
 
     struct DrawPassCreateInfo
     {
-        std::uint32_t framesInFlight = 2; ///< one per-view uniform buffer per frame slot
+        std::uint32_t framesInFlight = 2; ///< one per-frame scene-data buffer per frame slot
     };
 
     /**
      * @brief The scene shader interface and the draw loop
-     * @details Push constants: Graphics::PushConstantData (vertex and fragment). Set 0: the view's
-     *          Graphics::Vulkan::ViewProjectionBuffer. Set 1: storage buffers. Set 2: the texture table, indexed by
-     *          PushConstantData::textureID
+     * @details Push constants carry up to 16 texture and 16 storage-buffer indices (128 bytes total). Set 0 holds
+     *          per-draw scene uniforms; set 1 is the storage-buffer table and set 2 is the texture table.
      */
     class DrawPass
     {
@@ -59,7 +58,7 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] static Common::ShaderDesc VertexColorShaderAsset();
 
         /**
-         * @brief Creates the pipeline layout and the per-view uniform buffers
+         * @brief Creates the pipeline layout and per-draw scene-data buffers
          * @param context Must outlive the pass
          * @param device Its resources and texture table; must outlive the pass
          * @param info The number of frame slots
@@ -101,35 +100,43 @@ namespace Droplet::Graphics::Vulkan
             const Common::DynamicMeshData& mesh,
             vk::Format colorFormat, vk::Format depthFormat, bool transparent) const;
 
-        /// @brief Writes every view's ViewProjectionBuffer and the frame's packed dynamic geometry. @pre the GPU is done with `frameSlot`'s last frame
+        /// @brief Writes per-draw scene uniforms and packed geometry. @pre the GPU is done with `frameSlot`'s last frame
         void BeginFrame(std::uint32_t frameSlot, const Render::PreparedFrame& frame);
 
         /// @brief Records `view`'s draws inside an open dynamic-rendering scope; sets viewport (Y flipped) and scissor.
-        /// @param viewIndex the list's position in the frame given to BeginFrame (its uniforms)
+        /// @param viewIndex retained for compatibility with the render-pass interface; unused
         void Record(
             vk::CommandBuffer cmd,
             vk::Extent2D extent,
             const Render::DrawList& list,
-            std::uint32_t viewIndex,
+            [[maybe_unused]] std::uint32_t viewIndex,
             const PipelineLibrary& pipelines,
             DrawFilter filter = DrawFilter::All);
 
     private:
         /// @brief The texture table index a draw samples; the placeholder's for a stale handle
         [[nodiscard]] std::uint32_t TextureIndexOf(const Render::ImageBinding& binding) const;
+        void PushMaterialIndices(
+            vk::CommandBuffer cmd,
+            const PipelineLibrary& pipelines,
+            Render::PipelineHandle pipeline,
+            const Render::ImageBinding& texture,
+            const std::vector<Render::NamedImageBinding>& materialTextures,
+            const std::vector<Render::NamedBufferBinding>& materialBuffers);
+        void BindSceneData(vk::CommandBuffer cmd, std::uint32_t p_index) const;
 
         const Context* m_context; ///< Not owned, outlives this.
         GpuResourceManager* m_gpu; ///< the device's; not owned
         TextureTable* m_textures;  ///< the device's; not owned
         StorageBufferTable* m_storageBuffers;  ///< the device's; not owned
 
-        vk::raii::DescriptorSetLayout m_viewSetLayout{nullptr};
+        vk::raii::DescriptorSetLayout m_sceneDataSetLayout{nullptr};
         vk::raii::PipelineLayout m_pipelineLayout{nullptr};
 
-        // == Per-view uniforms == a buffer and a set per frame slot; the pool is declared before the sets
-        vk::raii::DescriptorPool m_viewPool{nullptr};
-        std::vector<vk::raii::DescriptorSet> m_viewSets;
-        std::vector<Buffer> m_viewBuffers;
+        // == Per-draw scene uniforms == a buffer and a set per frame slot; the pool is declared before the sets
+        vk::raii::DescriptorPool m_sceneDataPool{nullptr};
+        std::vector<vk::raii::DescriptorSet> m_sceneDataSets;
+        std::vector<Buffer> m_sceneDataBuffers;
         
         PerFrameBuffers * m_perFrame{nullptr};
         Render::StorageBufferHandle m_lights{};
@@ -140,8 +147,7 @@ namespace Droplet::Graphics::Vulkan
         std::vector<Buffer> m_dynamicVertexBuffers;
         std::vector<Buffer> m_dynamicIndexBuffers;
         
-        vk::DeviceSize m_viewUniformStride = 0; ///< sizeof(ViewProjectionBuffer), aligned for dynamic offsets
+        vk::DeviceSize m_sceneDataStride = 0; ///< sizeof(ShaderSceneData), aligned for dynamic offsets
         std::uint32_t m_frameSlot = 0;
-        float m_time = 0.0f; ///< the frame's PreparedFrame::time
     };
 }

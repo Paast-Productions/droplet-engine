@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <fstream>
+#include <map>
 #include <optional>
 
 #include <IconFontCppHeaders/IconsLucide.h>
@@ -15,13 +17,45 @@
 #include <Core/FileExplorer.hpp>
 #include <resource/meta/MetaUtils.hpp>
 #include <Editor/DragDropFields.hpp>
+#include <Editor/ResourceSlot.hpp>
 
 
+using namespace Droplet;
 using namespace Droplet::Editor::Resource;
 
 namespace
 {
 	static bool s_isPreviewingResource = false;
+
+	GUID ReadSettingGUID(const nlohmann::json &p_object, const char *p_key)
+	{
+		if (!p_object.is_object() || !p_object.contains(p_key))
+		{
+			return C_INVALID_GUID;
+		}
+
+		const nlohmann::json &value = p_object[p_key];
+		if (!value.is_number_integer() && !value.is_number_unsigned())
+		{
+			return C_INVALID_GUID;
+		}
+		return value.get<GUID>();
+	}
+
+	nlohmann::json DefaultParameterValue(Droplet::ShaderParameterType p_type)
+	{
+		switch (p_type)
+		{
+		case Droplet::ShaderParameterType::Bool: return false;
+		case Droplet::ShaderParameterType::Int: return 0;
+		case Droplet::ShaderParameterType::UInt: return 0u;
+		case Droplet::ShaderParameterType::Float: return 0.0f;
+		case Droplet::ShaderParameterType::Float2: return nlohmann::json::array({0.0f, 0.0f});
+		case Droplet::ShaderParameterType::Float3: return nlohmann::json::array({0.0f, 0.0f, 0.0f});
+		case Droplet::ShaderParameterType::Float4: return nlohmann::json::array({0.0f, 0.0f, 0.0f, 0.0f});
+		}
+		return 0.0f;
+	}
 }
 
 ResourceBrowser::~ResourceBrowser()
@@ -61,10 +95,91 @@ void ResourceBrowser::InitImpl()
 void ResourceBrowser::RenderToolbar()
 {
 	using namespace ImGui;
+	ResourceManager &resManInstance = ResourceManager::GetInstance();
 	
 	if (Button("Register Resource"))
 	{
 		RegisterAsset();
+	}
+
+	SameLine();
+	if (Button("New Material"))
+	{
+		m_materialCreationError.clear();
+		OpenPopup("Create Material");
+	}
+
+	if (BeginPopupModal("Create Material", nullptr, ImGuiWindowFlags_AlwaysAutoResize))
+	{
+		InputText("Name", &m_newMaterialName);
+		if (!m_materialCreationError.empty())
+		{
+			TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "%s", m_materialCreationError.c_str());
+		}
+
+		if (Button("Create", ImVec2(100, 0)))
+		{
+			std::filesystem::path fileName(m_newMaterialName);
+			if (fileName.empty() || fileName.filename() != fileName || fileName == "." || fileName == "..")
+			{
+				m_materialCreationError = "Enter a material name without a path.";
+			}
+			else
+			{
+				if (fileName.extension() == ".material")
+				{
+					fileName.replace_extension();
+				}
+
+				const std::filesystem::path root = resManInstance.GetRootDirectory();
+				const std::filesystem::path materialPath =
+					root / m_currentBrowserPath / (fileName.string() + ".material");
+				if (std::filesystem::exists(materialPath))
+				{
+					m_materialCreationError = "A file with that name already exists.";
+				}
+				else
+				{
+					std::ofstream marker(materialPath, std::ios::binary);
+					if (!marker)
+					{
+						m_materialCreationError = "Could not create the material file.";
+					}
+					else
+					{
+						marker.close();
+						if (!marker)
+						{
+							m_materialCreationError = "Could not finish writing the material file.";
+						}
+						else
+						{
+							const std::filesystem::path relativePath = materialPath.lexically_relative(root);
+							resManInstance.RegisterAsset(relativePath,
+								[this](bool p_succeeded, const std::vector<MetaEntry> &p_entries)
+								{
+									if (p_succeeded && !p_entries.empty())
+									{
+										m_registerPopupQueue.push(p_entries);
+									}
+									else
+									{
+										m_materialCreationError = "Could not register the material.";
+									}
+								});
+							CloseCurrentPopup();
+						}
+					}
+				}
+			}
+		}
+
+		SameLine();
+		if (Button("Cancel", ImVec2(100, 0)))
+		{
+			CloseCurrentPopup();
+		}
+		EndPopup();
 	}
 
 	Separator();
@@ -619,7 +734,7 @@ void ResourceBrowser::DrawResourceInspector(const MetaEntry &p_entry)
 	EndChild();
 }
 
-void ResourceBrowser::DrawResourceSettings(MetaEntry &p_entry) const
+void ResourceBrowser::DrawResourceSettings(MetaEntry &p_entry)
 {
 	using namespace ImGui;
 
@@ -630,6 +745,16 @@ void ResourceBrowser::DrawResourceSettings(MetaEntry &p_entry) const
 	SameLine();
 	TextDisabled("%llu", p_entry.guid);
 
+	if (p_entry.type == StaticResourceType::Material)
+	{
+		DrawMaterialSettings(p_entry);
+		return;
+	}
+
+	for (StaticResourceHandle<ShaderResource> &shader : m_materialShaderHandles)
+	{
+		shader = {};
+	}
 
 	// Draw UI based on descriptor
 	auto schema = ResourceManager::GetInstance().GetSettingsSchema(p_entry.type);
@@ -707,6 +832,281 @@ void ResourceBrowser::DrawResourceSettings(MetaEntry &p_entry) const
 	}
 
 	// TODO: (RESOURCES) Dependency modifications should go here when we start using that
+}
+
+void ResourceBrowser::DrawMaterialSettings(MetaEntry &p_entry)
+{
+	using namespace ImGui;
+
+	ResourceManager &resMan = ResourceManager::GetInstance();
+	nlohmann::json &settings = p_entry.loadSettings;
+	if (!settings.is_object())
+	{
+		settings = nlohmann::json::object();
+	}
+
+	nlohmann::json &pipeline = settings[MaterialSettings::C_PIPELINE];
+	if (!pipeline.is_object())
+	{
+		pipeline = nlohmann::json::object();
+	}
+	nlohmann::json &resources = settings[MaterialSettings::C_RESOURCES];
+	if (!resources.is_object())
+	{
+		resources = nlohmann::json::object();
+	}
+	nlohmann::json &parameters = settings[MaterialSettings::C_PARAMETERS];
+	if (!parameters.is_object())
+	{
+		parameters = nlohmann::json::object();
+	}
+
+	struct ShaderSlot
+	{
+		const char *label;
+		const char *setting;
+		ShaderResource::ShaderType type;
+	};
+	constexpr std::array shaderSlots{
+		ShaderSlot{"Vertex Shader", MaterialSettings::C_VERTEX_SHADER, ShaderResource::ShaderType::Vertex},
+		ShaderSlot{"Tessellation Control Shader", MaterialSettings::C_TESS_CONTROL_SHADER, ShaderResource::ShaderType::TessellationControl},
+		ShaderSlot{"Tessellation Evaluation Shader", MaterialSettings::C_TESS_EVALUATION_SHADER, ShaderResource::ShaderType::TessellationEvaluation},
+		ShaderSlot{"Geometry Shader", MaterialSettings::C_GEOMETRY_SHADER, ShaderResource::ShaderType::Geometry},
+		ShaderSlot{"Fragment Shader", MaterialSettings::C_FRAGMENT_SHADER, ShaderResource::ShaderType::Fragment}
+	};
+
+	std::array<GUID, shaderSlots.size()> shaderGUIDs{};
+	for (std::size_t i = 0; i < shaderSlots.size(); ++i)
+	{
+		shaderGUIDs[i] = ReadSettingGUID(pipeline, shaderSlots[i].setting);
+		if (shaderGUIDs[i] != C_INVALID_GUID)
+		{
+			pipeline[shaderSlots[i].setting] = shaderGUIDs[i];
+		}
+		else if (!pipeline.contains(shaderSlots[i].setting))
+		{
+			pipeline[shaderSlots[i].setting] = C_INVALID_GUID;
+		}
+
+		if (m_materialShaderHandles[i].GetGUID() != shaderGUIDs[i])
+		{
+			m_materialShaderHandles[i] = shaderGUIDs[i] == C_INVALID_GUID
+				? StaticResourceHandle<ShaderResource>{}
+				: resMan.LoadResource<ShaderResource>(shaderGUIDs[i]);
+		}
+	}
+
+	TextUnformatted("Pipeline");
+	if (BeginTable("MaterialPipeline", 2, ImGuiTableFlags_SizingStretchProp))
+	{
+		TableSetupColumn("label", ImGuiTableColumnFlags_WidthFixed, 180.0f);
+		TableSetupColumn("value", ImGuiTableColumnFlags_WidthStretch);
+
+		for (std::size_t i = 0; i < shaderSlots.size(); ++i)
+		{
+			MetaEntry shaderEntry;
+			const std::string displayName = resMan.GetResourceMetaEntry(shaderGUIDs[i], shaderEntry)
+				? shaderEntry.displayName
+				: std::string{};
+
+			GUID newGUID = C_INVALID_GUID;
+			std::string newName;
+			if (ResourceSlot(
+				shaderSlots[i].label,
+				shaderGUIDs[i],
+				displayName,
+				newGUID,
+				newName,
+				StaticResourceType::Shader,
+				shaderSlots[i].type))
+			{
+				shaderGUIDs[i] = newGUID;
+				pipeline[shaderSlots[i].setting] = newGUID;
+				m_materialShaderHandles[i] = newGUID == C_INVALID_GUID
+					? StaticResourceHandle<ShaderResource>{}
+					: resMan.LoadResource<ShaderResource>(newGUID);
+			}
+		}
+		EndTable();
+	}
+
+	std::map<std::string, StaticResourceType> reflectedResources;
+	std::map<std::string, ShaderParameterType> reflectedParameters;
+	bool allShadersReady = true;
+	bool hasShader = false;
+	bool shaderFailed = false;
+	for (std::size_t i = 0; i < shaderSlots.size(); ++i)
+	{
+		if (shaderGUIDs[i] == C_INVALID_GUID)
+		{
+			continue;
+		}
+		hasShader = true;
+		if (!m_materialShaderHandles[i].IsReady())
+		{
+			allShadersReady = false;
+			shaderFailed = shaderFailed || m_materialShaderHandles[i].HasFailed();
+			continue;
+		}
+
+		const ShaderReflection &reflection = m_materialShaderHandles[i].Get()->GetReflection();
+		for (const ShaderIndexBinding &binding : reflection.indexBindings)
+		{
+			if (binding.kind == ShaderIndexKind::Texture)
+			{
+				reflectedResources.try_emplace(binding.name, StaticResourceType::Texture2D);
+			}
+		}
+		for (const ShaderParameter &parameter : reflection.parameters)
+		{
+			reflectedParameters.try_emplace(parameter.name, parameter.type);
+		}
+	}
+
+	if (allShadersReady && hasShader)
+	{
+		for (auto it = resources.begin(); it != resources.end();)
+		{
+			if (!reflectedResources.contains(it.key()))
+			{
+				it = resources.erase(it);
+			}
+			else
+			{
+				++it;
+			}
+		}
+		for (auto it = parameters.begin(); it != parameters.end();)
+		{
+			if (!reflectedParameters.contains(it.key()))
+			{
+				it = parameters.erase(it);
+			}
+			else
+			{
+				++it;
+			}
+		}
+	}
+
+	TextUnformatted("Reflected Resources");
+	if (reflectedResources.empty())
+	{
+		const char *message = !hasShader
+			? "Assign shaders to discover resources."
+			: shaderFailed
+				? "A shader failed to load; its interface is unavailable."
+				: allShadersReady
+					? "No bindable texture resources found."
+					: "Waiting for shader reflection.";
+		TextDisabled("%s", message);
+	}
+	else if (BeginTable("MaterialResources", 2, ImGuiTableFlags_SizingStretchProp))
+	{
+		TableSetupColumn("label", ImGuiTableColumnFlags_WidthFixed, 180.0f);
+		TableSetupColumn("value", ImGuiTableColumnFlags_WidthStretch);
+
+		for (const auto &[name, type] : reflectedResources)
+		{
+			const nlohmann::json stored = resources.value(name, nlohmann::json::object());
+			GUID currentGUID = stored.is_object()
+				? ReadSettingGUID(stored, MaterialSettings::C_RESOURCE_GUID)
+				: (stored.is_number_integer() || stored.is_number_unsigned()
+					? stored.get<GUID>()
+					: C_INVALID_GUID);
+			MetaEntry resourceEntry;
+			const std::string displayName = resMan.GetResourceMetaEntry(currentGUID, resourceEntry)
+				? resourceEntry.displayName
+				: std::string{};
+
+			GUID newGUID = C_INVALID_GUID;
+			std::string newName;
+			if (ResourceSlot(name.c_str(), currentGUID, displayName, newGUID, newName, type))
+			{
+				resources[name] = {
+					{MaterialSettings::C_RESOURCE_GUID, newGUID},
+					{MaterialSettings::C_RESOURCE_TYPE, static_cast<std::uint8_t>(type)}
+				};
+			}
+			else if (!resources.contains(name))
+			{
+				resources[name] = {
+					{MaterialSettings::C_RESOURCE_GUID, C_INVALID_GUID},
+					{MaterialSettings::C_RESOURCE_TYPE, static_cast<std::uint8_t>(type)}
+				};
+			}
+		}
+		EndTable();
+	}
+
+	TextUnformatted("Reflected Parameters");
+	if (reflectedParameters.empty())
+	{
+		TextDisabled("No editable scalar or vector parameters found.");
+	}
+	for (const auto &[name, type] : reflectedParameters)
+	{
+		const nlohmann::json defaultValue = DefaultParameterValue(type);
+		if (!parameters.contains(name))
+		{
+			parameters[name] = defaultValue;
+		}
+
+		nlohmann::json &value = parameters[name];
+		if (type == ShaderParameterType::Bool)
+		{
+			if (!value.is_boolean()) value = defaultValue;
+			bool current = value.get<bool>();
+			if (Checkbox(name.c_str(), &current)) value = current;
+		}
+		else if (type == ShaderParameterType::Int)
+		{
+			if (!value.is_number_integer()) value = defaultValue;
+			int current = value.get<int>();
+			if (InputInt(name.c_str(), &current)) value = current;
+		}
+		else if (type == ShaderParameterType::UInt)
+		{
+			if (!value.is_number_unsigned()) value = defaultValue;
+			std::uint32_t current = value.get<std::uint32_t>();
+			if (InputScalar(name.c_str(), ImGuiDataType_U32, &current)) value = current;
+		}
+		else if (type == ShaderParameterType::Float)
+		{
+			if (!value.is_number()) value = defaultValue;
+			float current = value.get<float>();
+			if (InputFloat(name.c_str(), &current)) value = current;
+		}
+		else
+		{
+			const int componentCount = type == ShaderParameterType::Float2 ? 2 :
+				type == ShaderParameterType::Float3 ? 3 : 4;
+			if (!value.is_array() || value.size() != static_cast<std::size_t>(componentCount))
+			{
+				value = defaultValue;
+			}
+
+			std::array<float, 4> components{};
+			for (int i = 0; i < componentCount; ++i)
+			{
+				if (!value[i].is_number())
+				{
+					value = defaultValue;
+				}
+				components[i] = value[i].get<float>();
+			}
+
+			bool changed = false;
+			if (componentCount == 2) changed = InputFloat2(name.c_str(), components.data());
+			else if (componentCount == 3) changed = InputFloat3(name.c_str(), components.data());
+			else changed = InputFloat4(name.c_str(), components.data());
+			if (changed)
+			{
+				value = nlohmann::json::array();
+				for (int i = 0; i < componentCount; ++i) value.push_back(components[i]);
+			}
+		}
+	}
 }
 
 void ResourceBrowser::DrawResourcePreview(const MetaEntry &p_entry)

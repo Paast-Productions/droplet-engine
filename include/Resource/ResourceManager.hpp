@@ -11,6 +11,7 @@
 #include <chrono>
 
 #include "Resource/Meta/MetaUtils.hpp"
+#include "Resource/GuidUtils.hpp"
 #include "resource/ResourceTraits.hpp"
 #include "resource/StaticResourceHandle.hpp"
 #include "resource/ResourceRegistry.hpp"

@@ -125,8 +125,9 @@ namespace Droplet::Common
         PixelFormat format = PixelFormat::RGBA8_UNORM;
     };
 
-    /// A scene shader: a Slang module with a vertex and a fragment entry point. It must follow the scene material
-    /// interface (Vulkan::DrawPass): vertex layout Common::MeshVertex, Graphics::PushConstantData, set 0 the view, set 2 the textures.
+    /// A scene shader: a Slang module with vertex and fragment entry points. It uses set 0 for per-draw scene data,
+    /// set 1 for the storage-buffer table, and set 2 for the bindless texture table. Named `uint texture_*` and
+    /// `uint buffer_*` push-constant fields are reflected and populated from material bindings.
     struct ShaderDesc
     {
         std::string moduleName;               ///< Slang module name

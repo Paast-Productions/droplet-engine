@@ -1,6 +1,6 @@
 /**
  * @file TextureTable.hpp
- * @brief The texture array shaders index with PushConstantData::textureID (set 2)
+ * @brief The bindless texture array shaders index with named texture_* push-constant fields (set 2)
  */
 #pragma once
 

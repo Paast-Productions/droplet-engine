@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <vector>
 
 #include "Common/Camera.hpp"
@@ -12,23 +13,51 @@
 
 namespace Droplet::Common
 {
-    /// The standard data passed to each shared
+    /// Named bindless table indices; shaders may declare up to 16 `texture_*` and 16 `buffer_*` uint fields.
     struct PushConstantData
     {
-        glm::mat4 world{};
-        float cameraDir[4]{};
-        float cameraPos[4]{};
-        float clearCol[4]{};
-        glm::float32_t time{0}; ///< Total time, not delta
-        std::uint32_t textureID{0};
-        std::uint32_t lightCount{0};
-        std::uint32_t lightBuffer{0}; ///< index of lights storage buffer
+        std::uint32_t textureIndices[16]{};
+        std::uint32_t bufferIndices[16]{};
     };
-    // we do this assert to ensure the data is aligned properly. It needs to match the shaders.
-    static_assert(sizeof(PushConstantData) == 128, "the push constants game shaders declare");
-    
+    static_assert(sizeof(PushConstantData) == 128, "scene push constants must fit Vulkan's minimum limit");
 
-    /// @brief The view's matrices at set 0, binding 0 of the scene shaders
+    /// Scene uniforms are per draw, while texture and storage-buffer table indices stay in push constants.
+    struct ShaderSceneData
+    {
+        glm::mat4 world{1.0f};
+        glm::mat4 view{1.0f};
+        glm::mat4 proj{1.0f};
+        glm::vec4 cameraDir{0.0f};
+        glm::vec4 cameraPos{0.0f};
+        glm::vec4 clearCol{0.0f};
+        glm::float32_t time{0};
+        std::uint32_t lightCount{0};
+        std::uint32_t padding[2]{};
+    };
+    static_assert(sizeof(ShaderSceneData) == 256);
+    static_assert(offsetof(ShaderSceneData, world) == 0);
+    static_assert(offsetof(ShaderSceneData, view) == 64);
+    static_assert(offsetof(ShaderSceneData, proj) == 128);
+    static_assert(offsetof(ShaderSceneData, cameraDir) == 192);
+    static_assert(offsetof(ShaderSceneData, cameraPos) == 208);
+    static_assert(offsetof(ShaderSceneData, clearCol) == 224);
+    static_assert(offsetof(ShaderSceneData, time) == 240);
+    static_assert(offsetof(ShaderSceneData, lightCount) == 244);
+
+    struct MaterialTextureBinding
+    {
+        std::string name;
+        std::uint64_t guid{0};
+        bool isRenderTarget{false};
+    };
+
+    struct MaterialBufferBinding
+    {
+        std::string name;
+        std::uint32_t index{0};
+    };
+
+    /// @brief The view's matrices at set 0, binding 0 of the text shader
     struct ViewProjectionBuffer
     {
         glm::mat4 view{};
@@ -138,6 +167,8 @@ namespace Droplet::Common
 
         MeshData meshData{};
         TextureData texData{};
+        std::vector<MaterialTextureBinding> materialTextures;
+        std::vector<MaterialBufferBinding> materialBuffers;
 
         glm::mat4 transform{};
         

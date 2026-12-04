@@ -22,6 +22,22 @@ namespace Droplet::Graphics::Render
     ///          valid. A default one holds an invalid texture handle: the passes draw the placeholder texture for it.
     using ImageBinding = std::variant<TextureHandle, TargetHandle>;
 
+    struct NamedImageBinding
+    {
+        std::string name;
+        ImageBinding image;
+
+        friend bool operator==(const NamedImageBinding&, const NamedImageBinding&) = default;
+    };
+
+    struct NamedBufferBinding
+    {
+        std::string name;
+        std::uint32_t index{0};
+
+        friend bool operator==(const NamedBufferBinding&, const NamedBufferBinding&) = default;
+    };
+
     // == Views ==
 
     /// One draw of a view. Every handle is valid: an object that cannot be drawn is not in the list
@@ -31,6 +47,9 @@ namespace Droplet::Graphics::Render
         PipelineHandle pipeline;  ///< the object's shader (or the default one), for the view's attachment formats
         MeshHandle mesh;          ///< the object's mesh, or the placeholder cube
         ImageBinding texture;    ///< an image texture or a render target/history
+        std::vector<NamedImageBinding> materialTextures;
+        std::vector<NamedBufferBinding> materialBuffers;
+        std::uint32_t sceneDataIndex{0};
     };
 
     /// @brief A run of PreparedFrame's packed dynamic geometry, drawn with one call
@@ -39,6 +58,9 @@ namespace Droplet::Graphics::Render
         glm::mat4 model{1.0f};
         PipelineHandle pipeline;
         ImageBinding material;
+        std::vector<NamedImageBinding> materialTextures;
+        std::vector<NamedBufferBinding> materialBuffers;
+        std::uint32_t sceneDataIndex{0};
         std::uint32_t vertexByteOffset = 0; ///< where the run's vertex layout starts in dynamicVertexData
         bool indexed = false;               ///< `first` and `count` are indices (into dynamicIndices), else vertices
         std::uint32_t first = 0;
@@ -101,6 +123,7 @@ namespace Droplet::Graphics::Render
         std::vector<std::uint32_t> dynamicIndices;
         
         std::vector<Common::GlyphInstance> glyphInstances;
+        std::vector<Common::ShaderSceneData> sceneData;
         
         // lighting
         std::vector<Common::LightData> lights;

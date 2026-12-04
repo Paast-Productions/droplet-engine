@@ -1,4 +1,7 @@
-import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/SceneData.md.slang";
+
+struct MaterialPushConstants { uint texture_default; };
+[[vk::push_constant]] MaterialPushConstants pc;
 
 struct FSInput 
 {
@@ -14,11 +17,11 @@ layout(set = 2, binding = 0) Sampler2D texture[];
 float4 main(FSInput vertIn) : SV_TARGET 
 {
     // Basic shading calculations
-    float3 color = texture[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y)).rgb;
+    float3 color = texture[pc.texture_default].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y)).rgb;
 
     float3 greyscale = dot(color, float3(0.299, 0.587, 0.114));
 
-    float3 camToFrag = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
+    float3 camToFrag = normalize(scene.cameraPos.xyz - vertIn.wPos.xyz);
 
     float viewDotNormal = abs(dot(vertIn.fragNormal.xyz, camToFrag));
     greyscale *= saturate((viewDotNormal + 1.0.rrr) / 2.0);

@@ -1,4 +1,4 @@
-import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/SceneData.md.slang";
 
 struct VSInput 
 {
@@ -15,22 +15,14 @@ struct VSOutput
     float2 fragTexCoord;
 };
 
-struct UniformBuffer
-{
-    float4x4 view;
-    float4x4 proj;
-};
-
-layout(set = 0, binding = 0) ConstantBuffer<UniformBuffer> vp; 
-
 [shader("vertex")]
 VSOutput main(VSInput input) 
 {
     VSOutput output;
-    float4 pos = float4(input.inPosition.x, input.inPosition.y + 0.05 * sin(pc.time * 20), input.inPosition.z, 1.0);
-    output.wPos = mul(pc.world, pos);
-    output.pos = mul(vp.proj, mul(vp.view, output.wPos));
+    float4 pos = float4(input.inPosition.x, input.inPosition.y + 0.05 * sin(scene.time * 20), input.inPosition.z, 1.0);
+    output.wPos = mul(scene.world, pos);
+    output.pos = mul(scene.proj, mul(scene.view, output.wPos));
     output.fragTexCoord = input.inTexCoord;
-    output.fragNormal = normalize(mul(pc.world, float4(input.inNormal, 0.0)));
+    output.fragNormal = normalize(mul(scene.world, float4(input.inNormal, 0.0)));
     return output;
 }

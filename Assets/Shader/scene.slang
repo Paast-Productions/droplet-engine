@@ -1,14 +1,9 @@
-// The renderer's built-in scene shader, used when the default shaders are missing. Production's binding interface:
-// push constants, set 0 view and projection, set 2 the texture array. Vertex layout P3N3UV2
+// The renderer's built-in scene shader, used when the default shaders are missing. Vertex layout P3N3UV2.
 
-import "Modules/PushConstants.md.slang"; // the push constants every scene shader shares (Common::PushConstantData)
+import "Modules/SceneData.md.slang";
 
-struct ViewProjection
-{
-    float4x4 view;
-    float4x4 proj;
-};
-[[vk::binding(0, 0)]] ConstantBuffer<ViewProjection> viewProjection;
+struct MaterialPushConstants { uint texture_default; };
+[[vk::push_constant]] MaterialPushConstants pc;
 
 // set 1 is reserved for storage buffers (lights)
 [[vk::binding(0, 2)]] Sampler2D textureArr[];
@@ -31,9 +26,9 @@ struct VertexOutput
 VertexOutput vMain(VertexInput input)
 {
     VertexOutput output;
-    float4 world = mul(pc.world, float4(input.position, 1.0));
-    output.position = mul(viewProjection.proj, mul(viewProjection.view, world));
-    output.worldNormal = mul((float3x3)pc.world, input.normal); // fine for uniform scale
+    float4 world = mul(scene.world, float4(input.position, 1.0));
+    output.position = mul(scene.proj, mul(scene.view, world));
+    output.worldNormal = mul((float3x3)scene.world, input.normal); // fine for uniform scale
     output.uv = input.uv;
     return output;
 }
@@ -46,6 +41,6 @@ float4 fMain(VertexOutput input) : SV_Target
     float3 toLight = normalize(float3(0.4, 0.8, 0.6));
     float diffuse = max(dot(normal, toLight), 0.0);
 
-    float3 albedo = textureArr[pc.sampler].Sample(input.uv).rgb;
+    float3 albedo = textureArr[pc.texture_default].Sample(input.uv).rgb;
     return float4(albedo * (0.25 + 0.75 * diffuse), 1.0);
 }

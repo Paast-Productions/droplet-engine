@@ -10,6 +10,7 @@
 #include <string>
 #include <string_view>
 #include <cstdint>
+#include <map>
 
 namespace Droplet::Scene
 {
@@ -37,6 +38,11 @@ namespace Droplet::Scene
         /// @brief Gets the GUID of the assigned mesh resource.
         /// @return GUID of the assigned mesh resource, or the invalid GUID if none is assigned.
         [[nodiscard]] GUID GetMeshGUID() const { return m_mesh.GetGUID(); }
+
+        /// @brief Sets the material resource used for this mesh's shaders and reflected texture bindings.
+        void SetMaterialGUID(GUID p_guid);
+        [[nodiscard]] GUID GetMaterialGUID() const { return m_material.GetGUID(); }
+        void SetMaterialBufferIndex(std::string p_name, std::uint32_t p_index);
 
         // Texture
 
@@ -97,6 +103,11 @@ namespace Droplet::Scene
 
         // Resource handles
         StaticResourceHandle<MeshResource> m_mesh {};
+        StaticResourceHandle<MaterialResource> m_material {};
+        std::map<std::string, std::uint32_t> m_materialBufferIndices;
+        GUID m_appliedMaterialGUID = C_INVALID_GUID;
+        std::uint64_t m_appliedMaterialRevision = 0;
+
         // A texture that is not a resource
         GUID m_textureTarget = C_INVALID_GUID; ///< a camera's target id, when m_textureIsTarget
         bool m_textureIsTarget = false;
@@ -116,6 +127,7 @@ namespace Droplet::Scene
         // Display Names
 
 		std::string m_meshDisplayName;
+		std::string m_materialDisplayName;
 		std::string m_textureDisplayName;
 
         std::string m_vsDisplayName;

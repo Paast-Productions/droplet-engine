@@ -1,6 +1,6 @@
 // Particle emitter vertex stage: places each particle's centre in world space. Particle.GS expands it into a quad.
 
-import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/SceneData.md.slang";
 
 struct VSInput
 {
@@ -26,9 +26,9 @@ struct VSOutput
 VSOutput main(VSInput input)
 {
     VSOutput output;
-    output.center = mul(pc.world, float4(input.position, 1.0)).xyz;
+    output.center = mul(scene.world, float4(input.position, 1.0)).xyz;
     // the emitter's scale applies to width, height and offset along its own axes
-    const float2 scale = float2(length(mul(pc.world, float4(1.0, 0.0, 0.0, 0.0)).xyz), length(mul(pc.world, float4(0.0, 1.0, 0.0, 0.0)).xyz));
+    const float2 scale = float2(length(mul(scene.world, float4(1.0, 0.0, 0.0, 0.0)).xyz), length(mul(scene.world, float4(0.0, 1.0, 0.0, 0.0)).xyz));
     output.size = input.size * scale;
     output.billboardOffset = input.billboardOffset * scale;
     output.color = input.color;

@@ -6,8 +6,10 @@
 #include <algorithm>
 #include <array>
 #include <format>
+#include <limits>
 #include <print>
 #include <span>
+#include <stdexcept>
 #include <tuple>
 #include <unordered_map>
 #include <utility>
@@ -188,6 +190,8 @@ namespace
             {
                 Render::DynamicDrawItem& previous = items.back();
                 if (previous.pipeline == item.pipeline && previous.material == item.material &&
+                    previous.materialTextures == item.materialTextures &&
+                    previous.materialBuffers == item.materialBuffers &&
                     previous.model == item.model && previous.vertexByteOffset == item.vertexByteOffset &&
                     previous.indexed == item.indexed && previous.first + previous.count == item.first)
                 {
@@ -371,6 +375,58 @@ Render::PreparedFrame Vulkan::Prepare(
             return material;
         };
 
+        const auto materialTexturesOf = [&](const Common::RenderData& source)
+        {
+            std::vector<Render::NamedImageBinding> bindings;
+            bindings.reserve(source.materialTextures.size());
+            for (const Common::MaterialTextureBinding& texture : source.materialTextures)
+            {
+                if (texture.guid == C_INVALID_GUID)
+                {
+                    continue;
+                }
+                bindings.push_back({
+                    texture.name,
+                    materialOf(Common::TextureData{
+                        .GUID = texture.guid,
+                        .isRenderTarget = texture.isRenderTarget
+                    })
+                });
+            }
+            return bindings;
+        };
+
+        const auto materialBuffersOf = [](const Common::RenderData& source)
+        {
+            std::vector<Render::NamedBufferBinding> bindings;
+            bindings.reserve(source.materialBuffers.size());
+            for (const Common::MaterialBufferBinding& buffer : source.materialBuffers)
+            {
+                bindings.push_back({buffer.name, buffer.index});
+            }
+            return bindings;
+        };
+
+        const auto addSceneData = [&frame, &list](const glm::mat4& world)
+        {
+            if (frame.sceneData.size() >= std::numeric_limits<std::uint32_t>::max())
+            {
+                throw std::runtime_error("Too many scene draws in one frame.");
+            }
+            const auto index = static_cast<std::uint32_t>(frame.sceneData.size());
+            frame.sceneData.push_back(Common::ShaderSceneData{
+                .world = world,
+                .view = list.view,
+                .proj = list.proj,
+                .cameraDir = {list.cameraForward, 0.0f},
+                .cameraPos = {list.cameraPosition, 1.0f},
+                .clearCol = {list.clearColor.x, list.clearColor.y, list.clearColor.z, 1.0f},
+                .time = frame.time,
+                .lightCount = static_cast<std::uint32_t>(frame.lights.size())
+            });
+            return index;
+        };
+
         // draws: per object the camera sees, with the pipeline for its shader and this view's attachment formats
         // (built on first use)
         list.items.reserve(camera.renderData.size());
@@ -468,6 +524,11 @@ Render::PreparedFrame Vulkan::Prepare(
                 const Render::ImageBinding material = vertexColor
                                                           ? Render::ImageBinding{gpu.WhiteTexture()}
                                                           : materialOf(source.texData);
+                const std::uint32_t sceneDataIndex = addSceneData(source.transform);
+                std::vector<Render::NamedImageBinding> materialTextures = vertexColor
+                    ? std::vector<Render::NamedImageBinding>{}
+                    : materialTexturesOf(source);
+                std::vector<Render::NamedBufferBinding> materialBuffers = materialBuffersOf(source);
                 const Render::PipelineHandle pipeline = context.pipelines.GetOrCreate(
                     context.scenePass.MakeMeshPipelineDesc(shaders,
                                                            mesh, colorFormat, context.depthFormat, source.transparent));
@@ -485,7 +546,10 @@ Render::PreparedFrame Vulkan::Prepare(
                         .model = source.transform,
                         .pipeline = pipeline,
                         .mesh = handle,
-                        .texture = material
+                        .texture = material,
+                        .materialTextures = std::move(materialTextures),
+                        .materialBuffers = std::move(materialBuffers),
+                        .sceneDataIndex = sceneDataIndex
                     };
                     if (!mesh.depthTest)
                     {
@@ -514,6 +578,9 @@ Render::PreparedFrame Vulkan::Prepare(
                                                .model = source.transform,
                                                .pipeline = pipeline,
                                                .material = material,
+                                               .materialTextures = std::move(materialTextures),
+                                               .materialBuffers = std::move(materialBuffers),
+                                               .sceneDataIndex = sceneDataIndex,
                                                .vertexByteOffset = packed->second.vertexByteOffset,
                                                .indexed = packed->second.indexed,
                                                .first = packed->second.first,
@@ -540,13 +607,18 @@ Render::PreparedFrame Vulkan::Prepare(
             }
 
             const Render::ImageBinding material = object.baseColor;
+            const std::vector<Render::NamedImageBinding> materialTextures = materialTexturesOf(source);
+            const std::vector<Render::NamedBufferBinding> materialBuffers = materialBuffersOf(source);
             Render::DrawItem item{
                 .model = source.transform,
                 .pipeline = context.pipelines.GetOrCreate(context.scenePass.MakePipelineDesc(
                     object.shaders,
                     colorFormat, context.depthFormat, source.transparent)),
                 .mesh = object.mesh,
-                .texture = material
+                .texture = material,
+                .materialTextures = materialTextures,
+                .materialBuffers = materialBuffers,
+                .sceneDataIndex = addSceneData(source.transform)
             };
             if (source.transparent)
             {

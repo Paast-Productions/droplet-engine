@@ -46,6 +46,13 @@ namespace Droplet::Bridge
                 
                 AddUniqueId(required.meshes, object.meshData.GUID);
                 AddRequiredTexture(required, object.texData);
+                for (const Common::MaterialTextureBinding& texture : object.materialTextures)
+                {
+                    if (!texture.isRenderTarget)
+                    {
+                        AddUniqueId(required.textures, texture.guid);
+                    }
+                }
                 AddUniqueId(required.shaders, object.vsData.guid);
                 AddUniqueId(required.shaders, object.tcsData.guid);
                 AddUniqueId(required.shaders, object.tesData.guid);

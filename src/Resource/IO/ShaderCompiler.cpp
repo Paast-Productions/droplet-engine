@@ -1,13 +1,244 @@
-﻿#include <Resource/IO/ShaderCompiler.hpp>
+#include <resource/io/ShaderCompiler.hpp>
 
+#include <Common/RenderData.hpp>
+
+#include <algorithm>
 #include <array>
 #include <cstring>
 #include <fstream>
 #include <iterator>
 #include <print>
 #include <stdexcept>
+#include <string_view>
+#include <utility>
 
+using namespace Droplet;
 using namespace Droplet::IO;
+
+namespace
+{
+    Droplet::ShaderParameterType GetParameterType(std::string_view p_typeName)
+    {
+        if (p_typeName == "bool") return Droplet::ShaderParameterType::Bool;
+        if (p_typeName == "int" || p_typeName == "int32_t") return Droplet::ShaderParameterType::Int;
+        if (p_typeName == "uint" || p_typeName == "uint32_t") return Droplet::ShaderParameterType::UInt;
+        if (p_typeName == "float") return Droplet::ShaderParameterType::Float;
+        if (p_typeName == "float2") return Droplet::ShaderParameterType::Float2;
+        if (p_typeName == "float3") return Droplet::ShaderParameterType::Float3;
+        if (p_typeName == "float4") return Droplet::ShaderParameterType::Float4;
+
+        return Droplet::ShaderParameterType::Float;
+    }
+
+    bool IsMaterialParameterType(std::string_view p_typeName)
+    {
+        return p_typeName == "bool" || p_typeName == "int" || p_typeName == "int32_t" ||
+            p_typeName == "uint" || p_typeName == "uint32_t" || p_typeName == "float" ||
+            p_typeName == "float2" || p_typeName == "float3" || p_typeName == "float4";
+    }
+
+    void ReflectGlobalParameters(
+        slang::ProgramLayout *p_programLayout,
+        Droplet::ShaderReflection &p_reflection)
+    {
+        slang::VariableLayoutReflection *globalParams = p_programLayout->getGlobalParamsVarLayout();
+        if (!globalParams)
+        {
+            return;
+        }
+
+        slang::TypeLayoutReflection *globalType = globalParams->getTypeLayout();
+        if (!globalType)
+        {
+            return;
+        }
+
+        for (unsigned int i = 0; i < globalType->getFieldCount(); ++i)
+        {
+            slang::VariableLayoutReflection *field = globalType->getFieldByIndex(i);
+            if (!field || field->getCategory() != slang::ParameterCategory::Uniform)
+            {
+                continue;
+            }
+
+            slang::TypeLayoutReflection *fieldType = field->getTypeLayout();
+            slang::TypeReflection *type = fieldType ? fieldType->getType() : nullptr;
+            const char *typeName = fieldType ? fieldType->getName() : nullptr;
+            if (!type || !typeName || !IsMaterialParameterType(typeName))
+            {
+                continue;
+            }
+
+            const char *name = field->getName();
+            if (name && *name)
+            {
+                p_reflection.parameters.push_back({name, GetParameterType(typeName)});
+            }
+        }
+    }
+
+    void ReflectResources(
+        slang::ProgramLayout *p_programLayout,
+        Droplet::ShaderReflection &p_reflection)
+    {
+        slang::VariableLayoutReflection *globalParams = p_programLayout->getGlobalParamsVarLayout();
+        slang::TypeLayoutReflection *globalType = globalParams ? globalParams->getTypeLayout() : nullptr;
+        if (!globalType)
+        {
+            return;
+        }
+
+        for (unsigned int i = 0; i < globalType->getFieldCount(); ++i)
+        {
+            slang::VariableLayoutReflection *field = globalType->getFieldByIndex(i);
+            slang::TypeLayoutReflection *fieldType = field ? field->getTypeLayout() : nullptr;
+            slang::TypeReflection *type = fieldType ? fieldType->getType() : nullptr;
+            if (!type)
+            {
+                continue;
+            }
+
+            const bool isArray = type->getKind() == slang::TypeReflection::Kind::Array;
+            if (isArray)
+            {
+                fieldType = fieldType->getElementTypeLayout();
+                type = fieldType ? fieldType->getType() : nullptr;
+            }
+            if (!type || type->getKind() != slang::TypeReflection::Kind::Resource)
+            {
+                continue;
+            }
+
+            Droplet::ShaderResourceKind kind;
+            switch (type->getResourceShape() & SLANG_RESOURCE_BASE_SHAPE_MASK)
+            {
+            case SLANG_TEXTURE_2D:
+                kind = Droplet::ShaderResourceKind::Texture2D;
+                break;
+            default:
+                continue;
+            }
+
+            const char *name = field->getName();
+            if (!name || !*name)
+            {
+                continue;
+            }
+
+            const SlangUInt set = field->getBindingSpace();
+            const SlangUInt binding = field->getBindingIndex();
+            p_reflection.resources.push_back({
+                name,
+                kind,
+                set == SLANG_UNKNOWN_SIZE ? 0u : static_cast<std::uint32_t>(set),
+                binding == SLANG_UNKNOWN_SIZE ? 0u : static_cast<std::uint32_t>(binding),
+                isArray
+            });
+        }
+    }
+
+    void ReflectIndexBindings(
+        slang::ProgramLayout *p_programLayout,
+        Droplet::ShaderReflection &p_reflection)
+    {
+        constexpr std::string_view TEXTURE_PREFIX = "texture_";
+        constexpr std::string_view BUFFER_PREFIX = "buffer_";
+
+        for (unsigned int parameterIndex = 0; parameterIndex < p_programLayout->getParameterCount(); ++parameterIndex)
+        {
+            slang::VariableLayoutReflection *parameter = p_programLayout->getParameterByIndex(parameterIndex);
+            if (!parameter || parameter->getCategory() != slang::ParameterCategory::PushConstantBuffer)
+            {
+                continue;
+            }
+
+            slang::TypeLayoutReflection *blockType = parameter->getTypeLayout();
+            if (blockType && blockType->getType() &&
+                blockType->getType()->getKind() == slang::TypeReflection::Kind::ConstantBuffer)
+            {
+                blockType = blockType->getElementTypeLayout();
+            }
+            if (!blockType || !blockType->getType() ||
+                blockType->getType()->getKind() != slang::TypeReflection::Kind::Struct)
+            {
+                continue;
+            }
+
+            for (unsigned int fieldIndex = 0; fieldIndex < blockType->getFieldCount(); ++fieldIndex)
+            {
+                slang::VariableLayoutReflection *field = blockType->getFieldByIndex(fieldIndex);
+                const char *rawName = field ? field->getName() : nullptr;
+                if (!rawName || !*rawName)
+                {
+                    continue;
+                }
+
+                const std::string_view fieldName(rawName);
+                Droplet::ShaderIndexKind kind;
+                std::string_view name;
+                if (fieldName.starts_with(TEXTURE_PREFIX))
+                {
+                    kind = ShaderIndexKind::Texture;
+                    name = fieldName.substr(TEXTURE_PREFIX.size());
+                }
+                else if (fieldName.starts_with(BUFFER_PREFIX))
+                {
+                    kind = ShaderIndexKind::Buffer;
+                    name = fieldName.substr(BUFFER_PREFIX.size());
+                }
+                else
+                {
+                    continue;
+                }
+
+                slang::TypeLayoutReflection *fieldType = field->getTypeLayout();
+                slang::TypeReflection *type = fieldType ? fieldType->getType() : nullptr;
+                if (!type || type->getKind() != slang::TypeReflection::Kind::Scalar ||
+                    type->getScalarType() != slang::TypeReflection::ScalarType::UInt32)
+                {
+                    throw std::runtime_error(
+                        "Material push-constant fields prefixed with texture_ or buffer_ must be uint32.");
+                }
+                if (name.empty())
+                {
+                    throw std::runtime_error("Material push-constant binding names cannot be empty.");
+                }
+
+                const std::size_t offset = field->getOffset(slang::ParameterCategory::PushConstantBuffer);
+                if (offset == SLANG_UNKNOWN_SIZE || offset % sizeof(std::uint32_t) != 0 ||
+                    offset + sizeof(std::uint32_t) > sizeof(Droplet::Common::PushConstantData))
+                {
+                    throw std::runtime_error("Material push-constant index is outside the 128-byte push-constant block.");
+                }
+
+                const auto duplicate = std::ranges::find_if(
+                    p_reflection.indexBindings,
+                    [name, kind](const Droplet::ShaderIndexBinding &binding)
+                    {
+                        return binding.kind == kind && binding.name == name;
+                    });
+                if (duplicate != p_reflection.indexBindings.end())
+                {
+                    throw std::runtime_error("Duplicate material push-constant binding name.");
+                }
+
+                const auto bindingCount = std::ranges::count(
+                    p_reflection.indexBindings, kind, &Droplet::ShaderIndexBinding::kind);
+                if (bindingCount >= 16)
+                {
+                    throw std::runtime_error("A shader may declare at most 16 texture and 16 buffer index fields.");
+                }
+
+                p_reflection.indexBindings.push_back({
+                    std::string(name),
+                    kind,
+                    static_cast<std::uint32_t>(offset)
+                });
+            }
+        }
+    }
+
+}
 
 ShaderCompiler::ShaderCompiler()
 {
@@ -18,7 +249,7 @@ ShaderCompiler::ShaderCompiler()
     }
 }
 
-Slang::ComPtr<slang::IBlob> ShaderCompiler::CompileShader(const std::filesystem::path &p_path) const
+ShaderCompilation ShaderCompiler::CompileShader(const std::filesystem::path &p_path) const
 {
     
     Slang::ComPtr<slang::ISession> localSession {};
@@ -155,10 +386,28 @@ Slang::ComPtr<slang::IBlob> ShaderCompiler::CompileShader(const std::filesystem:
         }
     }
     
-    return spirvCode;
+    Slang::ComPtr<ISlangBlob> reflectionDiagnostics {};
+    slang::ProgramLayout *programLayout = linkedProgram->getLayout(0, reflectionDiagnostics.writeRef());
+    if (!programLayout)
+    {
+        throw std::runtime_error("Failed to reflect shader interface.");
+    }
+
+    ShaderCompilation compilation;
+    compilation.byteCode = spirvCode;
+    ReflectGlobalParameters(programLayout, compilation.reflection);
+    ReflectResources(programLayout, compilation.reflection);
+    ReflectIndexBindings(programLayout, compilation.reflection);
+    return compilation;
 }
 
 std::vector<std::uint32_t> ShaderCompiler::CompileSpirv(
+    const char *p_moduleName, const std::filesystem::path &p_sourcePath, const char *p_entryPointName) const
+{
+    return CompileSpirvWithReflection(p_moduleName, p_sourcePath, p_entryPointName).byteCode;
+}
+
+SpirvCompilation ShaderCompiler::CompileSpirvWithReflection(
     const char *p_moduleName, const std::filesystem::path &p_sourcePath, const char *p_entryPointName) const
 {
     if (!p_moduleName || !p_entryPointName)
@@ -217,9 +466,20 @@ std::vector<std::uint32_t> ShaderCompiler::CompileSpirv(
     {
         throw std::runtime_error("Slang produced no or malformed SPIR-V");
     }
-    std::vector<std::uint32_t> code(codeSize / sizeof(std::uint32_t));
-    std::memcpy(code.data(), spirv->getBufferPointer(), codeSize);
-    return code;
+    SpirvCompilation compilation;
+    compilation.byteCode.resize(codeSize / sizeof(std::uint32_t));
+    std::memcpy(compilation.byteCode.data(), spirv->getBufferPointer(), codeSize);
+
+    Slang::ComPtr<ISlangBlob> reflectionDiagnostics {};
+    slang::ProgramLayout *programLayout = linkedProgram->getLayout(0, reflectionDiagnostics.writeRef());
+    if (!programLayout)
+    {
+        throw std::runtime_error("Failed to reflect shader interface.");
+    }
+    ReflectGlobalParameters(programLayout, compilation.reflection);
+    ReflectResources(programLayout, compilation.reflection);
+    ReflectIndexBindings(programLayout, compilation.reflection);
+    return compilation;
 }
 
 slang::ISession &ShaderCompiler::SpirvSession() const

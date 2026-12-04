@@ -63,7 +63,12 @@ namespace Droplet::Graphics::Vulkan
             std::memcpy(words.data(), upload.spirv.data(), upload.spirv.size());
             if (words.front() != SPIRV_MAGIC)
                 throw std::invalid_argument("not SPIR-V");
-            Set(upload.id, ShaderCreateInfo{ .spirv = std::move(words), .stage = stage, .entrypoint = upload.entryPoint });
+            Set(upload.id, ShaderCreateInfo{
+                .spirv = std::move(words),
+                .stage = stage,
+                .entrypoint = upload.entryPoint,
+                .indexBindings = upload.indexBindings
+            });
             m_failed.erase(upload.id);
             m_revisions[upload.id] = upload.revision;
             return true;
@@ -96,16 +101,22 @@ namespace Droplet::Graphics::Vulkan
 
         try
         {
+            SpirvCompilation compilation = m_compiler->CompileSpirvWithReflection(
+                asset.moduleName.c_str(), asset.sourcePath, asset.vertexEntry.c_str());
             Set(id, ShaderCreateInfo{
-                .spirv = m_compiler->CompileSpirv(asset.moduleName.c_str(), asset.sourcePath,
-                                                  asset.vertexEntry.c_str()),
+                .spirv = std::move(compilation.byteCode),
                 .stage = vk::ShaderStageFlagBits::eVertex,
-                .entrypoint = asset.vertexEntry});
+                .entrypoint = asset.vertexEntry,
+                .indexBindings = std::move(compilation.reflection.indexBindings)
+            });
+            compilation = m_compiler->CompileSpirvWithReflection(
+                asset.moduleName.c_str(), asset.sourcePath, asset.fragmentEntry.c_str());
             Set(id, ShaderCreateInfo{
-                .spirv = m_compiler->CompileSpirv(asset.moduleName.c_str(), asset.sourcePath,
-                                                  asset.fragmentEntry.c_str()),
+                .spirv = std::move(compilation.byteCode),
                 .stage = vk::ShaderStageFlagBits::eFragment,
-                .entrypoint = asset.fragmentEntry});
+                .entrypoint = asset.fragmentEntry,
+                .indexBindings = std::move(compilation.reflection.indexBindings)
+            });
             return true;
         }
         catch (const std::exception& exception)
@@ -215,9 +226,28 @@ namespace Droplet::Graphics::Vulkan
             .fragment = stage(desc.shaders.fragment, vk::ShaderStageFlagBits::eFragment),
         };
 
+        std::vector<PipelineIndexBinding> indexBindings;
+        const auto appendBindings = [&indexBindings](const Shader* shader)
+        {
+            if (!shader)
+            {
+                return;
+            }
+            for (const ShaderIndexBinding& binding : shader->IndexBindings())
+            {
+                indexBindings.push_back({shader->Stage(), binding});
+            }
+        };
+        appendBindings(stages.vertex);
+        appendBindings(stages.tessControl);
+        appendBindings(stages.tessEvaluation);
+        appendBindings(stages.geometry);
+        appendBindings(stages.fragment);
+
         const Render::PipelineHandle handle = m_pipelines.Add(Entry{
             .desc = desc,
             .revisions = revisions,
+            .indexBindings = std::move(indexBindings),
             .pipeline = GraphicsPipeline(m_device, desc, stages, &m_vkCache)});
         candidates.push_back(handle);
         return handle;
@@ -256,6 +286,14 @@ namespace Droplet::Graphics::Vulkan
     {
         const Entry* entry = m_pipelines.Get(handle);
         return entry ? &entry->pipeline : nullptr;
+    }
+
+    const std::vector<PipelineIndexBinding>& PipelineLibrary::IndexBindings(
+        Render::PipelineHandle handle) const
+    {
+        static const std::vector<PipelineIndexBinding> empty;
+        const Entry* entry = m_pipelines.Get(handle);
+        return entry ? entry->indexBindings : empty;
     }
 
     void PipelineLibrary::Clear()

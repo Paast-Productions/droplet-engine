@@ -4,6 +4,9 @@
 
 #include <cstdint>
 #include <string>
+#include <vector>
+
+#include "resource/types/ShaderReflection.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {
@@ -12,6 +15,7 @@ namespace Droplet::Graphics::Vulkan
         std::vector<std::uint32_t> spirv;
         vk::ShaderStageFlagBits stage{vk::ShaderStageFlagBits::eVertex};
         std::string entrypoint;
+        std::vector<ShaderIndexBinding> indexBindings;
     };
     
     class Shader
@@ -27,6 +31,7 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] vk::ShaderModule Module() const { return *m_module; }
         [[nodiscard]] vk::ShaderStageFlagBits Stage() const { return m_stage; }
         [[nodiscard]] const std::string& EntryPoint() const { return m_entryPoint; }
+        [[nodiscard]] const std::vector<ShaderIndexBinding>& IndexBindings() const { return m_indexBindings; }
 
         /// pName points into this object: the Shader must outlive the pipeline creation call.
         [[nodiscard]] vk::PipelineShaderStageCreateInfo StageInfo() const
@@ -42,5 +47,6 @@ namespace Droplet::Graphics::Vulkan
         vk::raii::ShaderModule m_module{nullptr};
         vk::ShaderStageFlagBits m_stage{};
         std::string m_entryPoint;
+        std::vector<ShaderIndexBinding> m_indexBindings;
     };
 }

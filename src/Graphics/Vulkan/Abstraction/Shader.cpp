@@ -7,7 +7,8 @@ using namespace Droplet::Graphics::Vulkan;
 Shader::Shader(const vk::raii::Device& device, const ShaderCreateInfo& info)
     :
     m_stage(info.stage),
-    m_entryPoint(info.entrypoint)
+    m_entryPoint(info.entrypoint),
+    m_indexBindings(info.indexBindings)
 {
     if (info.spirv.empty())
     {

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <optional>
+#include <array>
 #include <string>
 
 #include <EditorWindow.hpp>
@@ -98,7 +99,10 @@ namespace Droplet::Editor::Resource
 	    
         /// @brief Draws the meta settings for a resource.
         /// @param p_entry The meta entry to draw settings for.
-        void DrawResourceSettings(MetaEntry &p_entry) const;
+        void DrawResourceSettings(MetaEntry &p_entry);
+
+        /// @brief Draws the shader pipeline and reflection-driven values for a material.
+        void DrawMaterialSettings(MetaEntry &p_entry);
 
         /// @brief Opens a file explorer window and attempts to register all selected assets. Successfully registering
         /// an asset will queue a register popup that will prompt the user to modify the settings for the resources in
@@ -132,5 +136,9 @@ namespace Droplet::Editor::Resource
 		std::string m_searchFilter = "";
 		std::optional<StaticResourceType> m_typeFilter {}; // If set, only resources of this type are shown
 		bool m_showAllSubfolders = false; // If true, resources from all subfolders are shown in one flat list
+
+		std::array<StaticResourceHandle<ShaderResource>, 5> m_materialShaderHandles{};
+		std::string m_newMaterialName = "NewMaterial";
+		std::string m_materialCreationError;
 	};
 }

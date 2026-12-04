@@ -1,0 +1,27 @@
+{
+    "resources": [
+        {
+            "displayName": "Base",
+            "guid": 5627958532191447346,
+            "loadFlags": 1,
+            "loadSettings": {
+                "parameters": {},
+                "pipeline": {
+                    "fragment": 13680123319807966343,
+                    "geometry": 0,
+                    "tessControl": 0,
+                    "tessEvaluation": 0,
+                    "vertex": 7809030845991192100
+                },
+                "resources": {
+                    "default": {
+                        "guid": 7280437410301382172,
+                        "type": 1
+                    }
+                }
+            },
+            "sourceName": "NewMaterial",
+            "type": 7
+        }
+    ]
+}

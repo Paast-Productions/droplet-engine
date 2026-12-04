@@ -1,7 +1,7 @@
-#include "SlangFormat.hpp"
+#include "resource/io/SlangFormat.hpp"
 
-#include <Resource/IO/ShaderCompiler.hpp>
-#include <Resource/Meta/MetaUtils.hpp>
+#include <resource/io/ShaderCompiler.hpp>
+#include <resource/meta/MetaUtils.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 
 using json = nlohmann::json;
@@ -18,7 +18,11 @@ namespace Droplet::IO::SlangFormat
         try
         {
             thread_local ShaderCompiler s_compiler;
-            return std::make_unique<ShaderResource>(type, s_compiler.CompileShader(p_shaderPath));
+            ShaderCompilation compilation = s_compiler.CompileShader(p_shaderPath);
+            return std::make_unique<ShaderResource>(
+                type,
+                std::move(compilation.byteCode),
+                std::move(compilation.reflection));
         }
         catch (const std::exception&)
         {

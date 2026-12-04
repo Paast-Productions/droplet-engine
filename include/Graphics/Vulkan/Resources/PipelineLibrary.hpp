@@ -30,6 +30,12 @@ namespace Droplet::IO
 
 namespace Droplet::Graphics::Vulkan
 {
+    struct PipelineIndexBinding
+    {
+        vk::ShaderStageFlagBits stage{};
+        ShaderIndexBinding binding;
+    };
+
     /**
      * @brief Owns every Shader, keyed by GUID and stage
      * @details Uploaded shaders arrive as one compiled stage each; the renderer's built-in shaders are compiled from
@@ -137,6 +143,8 @@ namespace Droplet::Graphics::Vulkan
         void RetireStale(DeletionQueue& deletions, const QueueTimelineValues& retireValues);
 
         [[nodiscard]] const GraphicsPipeline* Find(Render::PipelineHandle handle) const;
+        [[nodiscard]] const std::vector<PipelineIndexBinding>& IndexBindings(
+            Render::PipelineHandle handle) const;
 
         /// Drops every pipeline. Caller must make sure the GPU no longer uses them.
         void Clear();
@@ -148,6 +156,7 @@ namespace Droplet::Graphics::Vulkan
         {
             GraphicsPipelineDesc desc;
             Revisions revisions; ///< the shader revisions the pipeline was built from
+            std::vector<PipelineIndexBinding> indexBindings;
             GraphicsPipeline pipeline;
         };
 

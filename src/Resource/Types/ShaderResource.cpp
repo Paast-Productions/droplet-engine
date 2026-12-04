@@ -1,11 +1,15 @@
 #include "ShaderResource.hpp"
 
 #include <tracy/public/tracy/Tracy.hpp>
+#include <utility>
 
 namespace Droplet
 {
-    ShaderResource::ShaderResource(ShaderType p_type, Slang::ComPtr<slang::IBlob> p_shaderByteCode)
-        : m_type(p_type), m_byteCode(p_shaderByteCode) {}
+    ShaderResource::ShaderResource(
+        ShaderType p_type,
+        Slang::ComPtr<slang::IBlob> p_shaderByteCode,
+        ShaderReflection p_reflection)
+        : m_type(p_type), m_byteCode(p_shaderByteCode), m_reflection(std::move(p_reflection)) {}
 
     std::unique_ptr<ShaderResource> ShaderResource::CreateFallback()
     {

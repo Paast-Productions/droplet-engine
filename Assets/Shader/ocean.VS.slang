@@ -1,4 +1,4 @@
-import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/SceneData.md.slang";
 
 struct VSInput 
 {
@@ -14,14 +14,6 @@ struct VSOutput
     float4 fragNormal;
     float2 fragTexCoord;
 };
-
-struct UniformBuffer
-{
-    float4x4 view;
-    float4x4 proj;
-};
-
-layout (set = 0, binding = 0) ConstantBuffer<UniformBuffer> vp;
 
 static const float WAVE_AMPLITUDE = 0.5;
 static const float WAVE_SCALE = 1.25;
@@ -88,11 +80,11 @@ VSOutput main(VSInput input)
     VSOutput output;
 
     // Waves are evaluated in world space, so the surface stays fixed as objects move.
-    float3 wp = mul(pc.world, float4(input.inPosition, 1.0)).xyz;
+    float3 wp = mul(scene.world, float4(input.inPosition, 1.0)).xyz;
 
     // Y is up: the water surface lies in the world XZ plane and is displaced along Y.
     float2 q = wp.xz * WAVE_SCALE;
-    float t = pc.time;
+    float t = scene.time;
     float h = waveHeight(q, t);
 
     // Central differences of the height field, converted back to world XZ units.
@@ -104,7 +96,7 @@ VSOutput main(VSInput input)
     float3 worldNormal = normalize(float3(-slope.x, 1.0, -slope.y));
 
     output.wPos = float4(wp.x, wp.y + WAVE_AMPLITUDE * h, wp.z, 1.0);
-    output.pos = mul(vp.proj, mul(vp.view, output.wPos));
+    output.pos = mul(scene.proj, mul(scene.view, output.wPos));
     output.fragNormal = float4(worldNormal, 0.0);
     output.fragTexCoord = input.inTexCoord;
 
