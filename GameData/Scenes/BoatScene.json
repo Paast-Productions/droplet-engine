@@ -61,7 +61,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 175,
+            "id": 181,
             "name": "Boat",
             "transform": {
                 "position": [
@@ -109,8 +109,10 @@
                                     0.30000001192092896,
                                     1.0
                                 ],
-                                "debugDraw": true,
-                                "drawLayerMask": 65535,
+                                "debugDraw": false,
+                                "drawLayerMask": 65263,
+                                "layer": "Scene",
+                                "layerTargetId": 0,
                                 "postEffects": [],
                                 "priority": 0,
                                 "resolution": [
@@ -133,13 +135,126 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 177,
-                    "name": "Camera",
+                    "id": 183,
+                    "name": "Player Camera",
                     "transform": {
                         "position": [
                             0.0,
                             0.800000011920929,
                             0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 64513,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Toe.001",
+                                "meshGUID": 2719175114284423147,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "ToeLust",
+                                "textureGUID": 14693253610216067968,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 256,
+                    "id": 184,
+                    "name": "Toe",
+                    "transform": {
+                        "position": [
+                            -0.10211336612701416,
+                            0.15624117851257324,
+                            0.40458500385284424
+                        ],
+                        "rotation": [
+                            0.7071067094802856,
+                            0.0,
+                            -0.7071068286895752,
+                            0.0
+                        ],
+                        "scale": [
+                            0.24999727308750153,
+                            0.25,
+                            0.24999727308750153
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 0,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "autoRender": true,
+                                "camera": {
+                                    "fov": 90.0,
+                                    "orthographic": false,
+                                    "orthographicHeight": 10.0,
+                                    "planes": [
+                                        0.10000000149011612,
+                                        300.0
+                                    ]
+                                },
+                                "clearColor": [
+                                    0.0,
+                                    0.0,
+                                    0.30000001192092896,
+                                    1.0
+                                ],
+                                "debugDraw": false,
+                                "drawLayerMask": 256,
+                                "layer": "ScreenSpace",
+                                "layerTargetId": 0,
+                                "postEffects": [],
+                                "priority": 0,
+                                "resolution": [
+                                    1280,
+                                    720
+                                ],
+                                "targetId": 6694501793097196005
+                            },
+                            "id": 1,
+                            "type": "CameraComponent"
+                        }
+                    ],
+                    "drawLayer": 128,
+                    "id": 185,
+                    "name": "Toe-o-vision",
+                    "transform": {
+                        "position": [
+                            0.2630000114440918,
+                            0.26448726654052734,
+                            0.08240282535552979
                         ],
                         "rotation": [
                             1.0,
@@ -190,7 +305,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 176,
+            "id": 182,
             "name": "Player",
             "transform": {
                 "position": [
@@ -269,7 +384,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 180,
+                            "id": 188,
                             "name": "Door",
                             "transform": {
                                 "position": [
@@ -294,7 +409,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 179,
+                    "id": 187,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -319,7 +434,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 181,
+                    "id": 189,
                     "name": "Pod Exterior",
                     "prefab": "Pod Exterior.json",
                     "transform": {
@@ -345,7 +460,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 182,
+                    "id": 190,
                     "name": "Pod Interior",
                     "prefab": "Pod Interior.json",
                     "transform": {
@@ -371,7 +486,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 178,
+            "id": 186,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -425,7 +540,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 192,
+                    "id": 200,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -450,7 +565,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 191,
+            "id": 199,
             "name": "Fish",
             "transform": {
                 "position": [
@@ -501,7 +616,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 193,
+            "id": 201,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -526,7 +641,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 194,
+            "id": 202,
             "name": "RonnyCutout",
             "prefab": "RonnyCutout.json",
             "transform": {
@@ -581,7 +696,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 203,
+                    "id": 211,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -632,7 +747,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 204,
+                    "id": 212,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -683,7 +798,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 205,
+                    "id": 213,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -734,7 +849,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 206,
+                    "id": 214,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -785,7 +900,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 207,
+                    "id": 215,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -836,7 +951,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 208,
+                    "id": 216,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -887,7 +1002,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 209,
+                    "id": 217,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -938,7 +1053,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 210,
+                    "id": 218,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -989,7 +1104,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 211,
+                    "id": 219,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1040,7 +1155,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 212,
+                    "id": 220,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1091,7 +1206,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 213,
+                    "id": 221,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1142,7 +1257,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 214,
+                    "id": 222,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1193,7 +1308,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 215,
+                    "id": 223,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1244,7 +1359,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 216,
+                    "id": 224,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1295,7 +1410,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 217,
+                    "id": 225,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1346,7 +1461,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 218,
+                    "id": 226,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1397,7 +1512,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 219,
+                    "id": 227,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1448,7 +1563,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 220,
+                    "id": 228,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1499,7 +1614,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 221,
+                    "id": 229,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1550,7 +1665,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 222,
+                    "id": 230,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1601,7 +1716,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 223,
+                    "id": 231,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1652,7 +1767,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 224,
+                    "id": 232,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1703,7 +1818,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 225,
+                    "id": 233,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1754,7 +1869,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 226,
+                    "id": 234,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1805,7 +1920,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 227,
+                    "id": 235,
                     "name": "Sea Tile",
                     "transform": {
                         "position": [
@@ -1830,7 +1945,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 202,
+            "id": 210,
             "name": "Sea",
             "transform": {
                 "position": [
@@ -1881,7 +1996,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 228,
+            "id": 236,
             "name": "Skybox",
             "transform": {
                 "position": [
@@ -1914,7 +2029,7 @@
                         "camera": {
                             "fov": 45.0,
                             "orthographic": true,
-                            "orthographicHeight": 50.0,
+                            "orthographicHeight": 30.0,
                             "planes": [
                                 0.009999999776482582,
                                 200.0
@@ -1928,8 +2043,10 @@
                         ],
                         "debugDraw": false,
                         "drawLayerMask": 65535,
+                        "layer": "Scene",
+                        "layerTargetId": 0,
                         "postEffects": [],
-                        "priority": 0,
+                        "priority": 1,
                         "resolution": [
                             1024,
                             1024
@@ -1941,22 +2058,22 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 229,
-            "name": "Empty Node",
+            "id": 237,
+            "name": "Sky Camera",
             "transform": {
                 "position": [
-                    -49.67124557495117,
-                    5.224360466003418,
-                    -29.541584014892578
+                    -47.78947830200195,
+                    14.111167907714844,
+                    -28.320358276367188
                 ],
                 "rotation": [
-                    0.8738900423049927,
-                    0.10813362151384354,
-                    0.4702218770980835,
-                    -0.059284403920173645
+                    0.8738901615142822,
+                    0.10813362896442413,
+                    0.47022193670272827,
+                    -0.05928441137075424
                 ],
                 "scale": [
-                    0.9999848008155823,
+                    0.9999839067459106,
                     0.9999997019767761,
                     0.999984860420227
                 ]
@@ -1976,7 +2093,7 @@
                             1.0
                         ],
                         "innerAngle": 20.0,
-                        "intensity": 1.0,
+                        "intensity": 5.599999904632568,
                         "outerAngle": 30.0,
                         "range": 100.0,
                         "type": 0
@@ -1986,7 +2103,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 230,
+            "id": 238,
             "name": "Empty Node",
             "transform": {
                 "position": [
@@ -2015,13 +2132,13 @@
                 {
                     "active": true,
                     "data": {
-                        "displayText": "Home \nSweet\nHome",
+                        "displayText": "LIVE\nLAUGH\nLOVE",
                         "emSize": 0.5,
-                        "fontGUID": 7383971057144588190,
+                        "fontGUID": 4747963063066069149,
                         "textColor": [
-                            0.9325259327888489,
-                            0.0,
-                            0.9607843160629272,
+                            1.0,
+                            0.5098038911819458,
+                            0.8702423572540283,
                             1.0
                         ]
                     },
@@ -2030,11 +2147,11 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 231,
+            "id": 239,
             "name": "Empty Node",
             "transform": {
                 "position": [
-                    -0.9643943309783936,
+                    -0.8491333723068237,
                     2.105633497238159,
                     -1.023172378540039
                 ],
@@ -2045,9 +2162,9 @@
                     0.0
                 ],
                 "scale": [
-                    0.4676000475883484,
-                    0.4676000475883484,
-                    0.4676000475883484
+                    0.4000000059604645,
+                    0.4000000059604645,
+                    0.4000000059604645
                 ]
             }
         },
@@ -2073,8 +2190,8 @@
                     "type": "TextComponent"
                 }
             ],
-            "drawLayer": 1,
-            "id": 232,
+            "drawLayer": 8,
+            "id": 240,
             "name": "Empty Node",
             "transform": {
                 "position": [
