@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Cliff",
+            "guid": 1853809533185066739,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Cliff",
+            "type": 3
+        }
+    ]
+}

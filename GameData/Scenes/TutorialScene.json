@@ -1,5 +1,13 @@
 {
+    "gravity": [
+        0.0,
+        -9.8100004196167,
+        0.0
+    ],
     "name": "TutorialScene",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
     "roots": [
         {
             "active": true,
@@ -21,6 +29,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seaflorr_base",
                         "textureGUID": 6101051464888118377,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -30,7 +39,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 506,
+            "id": 465,
             "name": "SeafloorMain",
             "transform": {
                 "position": [
@@ -71,6 +80,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seaflorr_base",
                         "textureGUID": 6101051464888118377,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -80,7 +90,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 507,
+            "id": 466,
             "name": "Seafloor",
             "transform": {
                 "position": [
@@ -121,6 +131,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seaflorr_base",
                         "textureGUID": 6101051464888118377,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -130,7 +141,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 508,
+            "id": 467,
             "name": "Seafloor",
             "transform": {
                 "position": [
@@ -171,6 +182,7 @@
                         "tesName": "",
                         "textureDisplayName": "underwater_lab2_base",
                         "textureGUID": 17525405162226008434,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -180,7 +192,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 509,
+            "id": 468,
             "name": "UnderWaterLab",
             "transform": {
                 "position": [
@@ -221,6 +233,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -230,7 +243,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 510,
+            "id": 469,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -271,6 +284,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seaflorr_base",
                         "textureGUID": 6101051464888118377,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -280,7 +294,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 511,
+            "id": 470,
             "name": "Seafloor",
             "transform": {
                 "position": [
@@ -321,6 +335,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -330,7 +345,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 512,
+            "id": 471,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -371,6 +386,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -380,7 +396,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 513,
+            "id": 472,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -421,6 +437,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -430,7 +447,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 514,
+            "id": 473,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -471,6 +488,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -480,7 +498,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 515,
+            "id": 474,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -521,6 +539,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -530,7 +549,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 516,
+            "id": 475,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -571,6 +590,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -580,7 +600,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 517,
+            "id": 476,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -621,6 +641,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -630,7 +651,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 518,
+            "id": 477,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -671,6 +692,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -680,7 +702,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 519,
+            "id": 478,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -721,6 +743,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -730,7 +753,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 520,
+            "id": 479,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -771,6 +794,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -780,7 +804,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 521,
+            "id": 480,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -821,6 +845,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -830,7 +855,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 522,
+            "id": 481,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -871,6 +896,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -880,7 +906,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 523,
+            "id": 482,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -921,6 +947,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -930,7 +957,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 524,
+            "id": 483,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -971,6 +998,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -980,7 +1008,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 525,
+            "id": 484,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -1021,6 +1049,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1030,7 +1059,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 526,
+            "id": 485,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -1071,6 +1100,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1080,7 +1110,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 527,
+            "id": 486,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -1121,6 +1151,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1130,7 +1161,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 528,
+            "id": 487,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1171,6 +1202,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1180,7 +1212,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 529,
+            "id": 488,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1221,6 +1253,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1230,7 +1263,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 530,
+            "id": 489,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1271,6 +1304,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1280,7 +1314,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 531,
+            "id": 490,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1321,6 +1355,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1330,7 +1365,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 532,
+            "id": 491,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1371,6 +1406,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1380,7 +1416,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 533,
+            "id": 492,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1421,6 +1457,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1430,7 +1467,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 534,
+            "id": 493,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1471,6 +1508,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1480,7 +1518,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 535,
+            "id": 494,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -1521,6 +1559,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1530,7 +1569,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 536,
+            "id": 495,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1571,6 +1610,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1580,7 +1620,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 537,
+            "id": 496,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -1621,6 +1661,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 0,
                         "vsName": "BaseVS"
@@ -1630,7 +1671,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 538,
+            "id": 497,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -1671,6 +1712,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1680,7 +1722,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 539,
+            "id": 498,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -1721,6 +1763,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1730,7 +1773,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 540,
+            "id": 499,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -1771,6 +1814,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -1780,7 +1824,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 541,
+            "id": 500,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -1821,6 +1865,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -1830,7 +1875,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 542,
+            "id": 501,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -1871,6 +1916,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -1880,7 +1926,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 543,
+            "id": 502,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -1921,6 +1967,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -1930,7 +1977,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 544,
+            "id": 503,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -1971,6 +2018,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -1980,7 +2028,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 545,
+            "id": 504,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -2021,6 +2069,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -2030,7 +2079,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 546,
+            "id": 505,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -2071,6 +2120,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -2080,7 +2130,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 547,
+            "id": 506,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -2121,6 +2171,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -2130,7 +2181,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 548,
+            "id": 507,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -2171,6 +2222,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -2180,7 +2232,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 549,
+            "id": 508,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -2221,6 +2273,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -2230,7 +2283,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 550,
+            "id": 509,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -2271,6 +2324,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -2280,7 +2334,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 551,
+            "id": 510,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -2321,6 +2375,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -2330,7 +2385,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 552,
+            "id": 511,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -2371,6 +2426,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -2380,7 +2436,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 553,
+            "id": 512,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -2421,6 +2477,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -2430,7 +2487,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 554,
+            "id": 513,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -2471,6 +2528,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -2480,7 +2538,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 555,
+            "id": 514,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -2521,6 +2579,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -2530,7 +2589,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 556,
+            "id": 515,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -2571,6 +2630,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -2580,7 +2640,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 557,
+            "id": 516,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -2621,6 +2681,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -2630,7 +2691,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 558,
+            "id": 517,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -2671,6 +2732,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -2680,7 +2742,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 559,
+            "id": 518,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -2721,6 +2783,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -2730,7 +2793,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 560,
+            "id": 519,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -2771,6 +2834,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -2780,7 +2844,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 561,
+            "id": 520,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -2821,6 +2885,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -2830,7 +2895,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 562,
+            "id": 521,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -2871,6 +2936,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -2880,7 +2946,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 563,
+            "id": 522,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -2921,6 +2987,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -2930,7 +2997,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 564,
+            "id": 523,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -2971,6 +3038,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -2980,7 +3048,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 565,
+            "id": 524,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -3021,6 +3089,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -3030,7 +3099,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 566,
+            "id": 525,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -3071,6 +3140,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -3080,7 +3150,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 567,
+            "id": 526,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -3121,6 +3191,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -3130,7 +3201,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 568,
+            "id": 527,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -3171,6 +3242,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -3180,7 +3252,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 569,
+            "id": 528,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -3221,6 +3293,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -3230,7 +3303,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 570,
+            "id": 529,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -3271,6 +3344,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -3280,7 +3354,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 571,
+            "id": 530,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -3321,6 +3395,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 6846475175127286139,
                         "vsName": "wavy.VS"
@@ -3330,7 +3405,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 572,
+            "id": 531,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -3371,6 +3446,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 6846475175127286139,
                         "vsName": "wavy.VS"
@@ -3380,7 +3456,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 573,
+            "id": 532,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -3421,6 +3497,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 6846475175127286139,
                         "vsName": "wavy.VS"
@@ -3430,7 +3507,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 574,
+            "id": 533,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -3471,6 +3548,7 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -3480,7 +3558,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 575,
+            "id": 534,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -3521,6 +3599,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -3530,7 +3609,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 576,
+            "id": 535,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -3571,6 +3650,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -3580,7 +3660,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 577,
+            "id": 536,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -3621,6 +3701,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -3630,7 +3711,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 578,
+            "id": 537,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -3671,6 +3752,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -3680,7 +3762,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 579,
+            "id": 538,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -3721,6 +3803,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -3730,7 +3813,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 580,
+            "id": 539,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -3771,6 +3854,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -3780,7 +3864,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 581,
+            "id": 540,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -3821,6 +3905,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -3830,7 +3915,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 582,
+            "id": 541,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -3871,6 +3956,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -3880,7 +3966,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 583,
+            "id": 542,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -3921,6 +4007,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -3930,7 +4017,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 584,
+            "id": 543,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -3971,6 +4058,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -3980,7 +4068,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 585,
+            "id": 544,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -4021,6 +4109,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -4030,7 +4119,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 586,
+            "id": 545,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -4071,6 +4160,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -4080,7 +4170,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 587,
+            "id": 546,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -4121,6 +4211,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -4130,7 +4221,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 588,
+            "id": 547,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -4171,6 +4262,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -4180,7 +4272,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 589,
+            "id": 548,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -4221,6 +4313,7 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
@@ -4230,7 +4323,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 590,
+            "id": 549,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -4271,6 +4364,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4280,7 +4374,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 591,
+            "id": 550,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -4321,6 +4415,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4330,7 +4425,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 592,
+            "id": 551,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -4371,6 +4466,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4380,7 +4476,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 593,
+            "id": 552,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -4421,6 +4517,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4430,7 +4527,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 594,
+            "id": 553,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -4471,6 +4568,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4480,7 +4578,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 595,
+            "id": 554,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -4521,6 +4619,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4530,7 +4629,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 596,
+            "id": 555,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -4571,6 +4670,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4580,7 +4680,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 597,
+            "id": 556,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -4621,6 +4721,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4630,7 +4731,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 598,
+            "id": 557,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -4671,6 +4772,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4680,7 +4782,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 599,
+            "id": 558,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -4721,6 +4823,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4730,7 +4833,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 600,
+            "id": 559,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -4771,6 +4874,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4780,7 +4884,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 601,
+            "id": 560,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -4821,6 +4925,7 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4830,7 +4935,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 602,
+            "id": 561,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -4853,16 +4958,16 @@
         },
         {
             "active": true,
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 33,
             "drawLayer": 1,
-            "id": 603,
+            "id": 562,
             "name": "Drone",
-            "prefab": "GameData\\Prefabs\\Drone.json",
+            "prefab": "Drone.json",
             "transform": {
                 "position": [
-                    0.0,
-                    17.699125289916992,
-                    0.0
+                    -3.72226619720459,
+                    11.120687484741211,
+                    5.3397746086120605
                 ],
                 "rotation": [
                     1.0,
@@ -4900,6 +5005,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -4928,7 +5034,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 605,
+                    "id": 575,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -4967,6 +5073,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -4976,7 +5083,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 604,
+            "id": 574,
             "name": "Empty Node",
             "transform": {
                 "position": [
@@ -5017,6 +5124,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -5045,7 +5153,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 606,
+            "id": 576,
             "name": "Mesh Node2",
             "transform": {
                 "position": [
@@ -5063,6 +5171,182 @@
                     0.30000001192092896,
                     0.30000001192092896,
                     0.30000001192092896
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 9759910495874114300,
+                                "fsName": "FreezeZone.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Sphere",
+                                "meshGUID": 4479448817565862415,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "Freeze_Transperency_color",
+                                "textureGUID": 8122894306574146974,
+                                "textureIsRenderTarget": false,
+                                "transparent": true,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 578,
+                    "name": "Freeze",
+                    "transform": {
+                        "position": [
+                            5.960464477539063e-08,
+                            2.9103830456733704e-11,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.0,
+                            -0.0,
+                            1.0,
+                            -0.0
+                        ],
+                        "scale": [
+                            -1.0,
+                            -0.99998939037323,
+                            -1.0
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 9759910495874114300,
+                        "fsName": "FreezeZone.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Freeze_Transperency_color",
+                        "textureGUID": 8122894306574146974,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "collisionLayerMask": 32,
+                        "numAabb": 0,
+                        "numObb": 1,
+                        "numSphere": 1,
+                        "obbExtX0": 0.0,
+                        "obbExtY0": 0.0,
+                        "obbExtZ0": 0.0,
+                        "obbOffX0": 0.0,
+                        "obbOffY0": 0.0,
+                        "obbOffZ0": 0.0,
+                        "obbRotX0": 0.0,
+                        "obbRotY0": -0.0,
+                        "obbRotZ0": 0.0,
+                        "sphereOffX0": 0.0,
+                        "sphereOffY0": 0.0,
+                        "sphereOffZ0": 0.0,
+                        "sphereRadZ0": 12.0
+                    },
+                    "id": 4,
+                    "type": "TriggerComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "damage": 1.0,
+                        "direction": [
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "zone": 1
+                    },
+                    "id": 5,
+                    "type": "HazardComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "Freeze.lua"
+                    },
+                    "id": 6,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 577,
+            "name": "Freeze",
+            "transform": {
+                "position": [
+                    10.98258113861084,
+                    12.096725463867188,
+                    17.384180068969727
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    12.0,
+                    11.999999046325684,
+                    11.999999046325684
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 256,
+            "drawLayer": 2,
+            "id": 579,
+            "name": "BrineHazard",
+            "prefab": "BrineHazard.json",
+            "transform": {
+                "position": [
+                    -18.662372589111328,
+                    12.096725463867188,
+                    17.384180068969727
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    12.0,
+                    11.999999046325684,
+                    11.999999046325684
                 ]
             }
         }

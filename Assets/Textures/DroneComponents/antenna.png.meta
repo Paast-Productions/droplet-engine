@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "antenna",
+            "guid": 8540693626504590003,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "antenna",
+            "type": 1
+        }
+    ]
+}

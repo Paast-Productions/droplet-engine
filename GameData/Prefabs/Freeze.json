@@ -21,6 +21,7 @@
                         "tesName": "",
                         "textureDisplayName": "Freeze_Transperency_color",
                         "textureGUID": 8122894306574146974,
+                        "textureIsRenderTarget": false,
                         "transparent": true,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -62,7 +63,8 @@
                             0.0,
                             0.0,
                             1.0
-                        ]
+                        ],
+                        "zone": 1
                     },
                     "id": 5,
                     "type": "HazardComponent"
@@ -78,7 +80,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 33,
+            "id": 115,
             "name": "Freeze",
             "transform": {
                 "position": [
@@ -117,6 +119,7 @@
                 "tesName": "",
                 "textureDisplayName": "Freeze_Transperency_color",
                 "textureGUID": 8122894306574146974,
+                "textureIsRenderTarget": false,
                 "transparent": true,
                 "vs": 7809030845991192100,
                 "vsName": "Base.VS"
@@ -133,7 +136,7 @@
                 "aabbOffX0": 0.0,
                 "aabbOffY0": 0.0,
                 "aabbOffZ0": 0.0,
-                "collisionLayerMask": 65535,
+                "collisionLayerMask": 32,
                 "numAabb": 1,
                 "numObb": 1,
                 "numSphere": 0,
@@ -158,7 +161,8 @@
                     0.0,
                     0.0,
                     1.0
-                ]
+                ],
+                "zone": 1
             },
             "id": 5,
             "type": "HazardComponent"
@@ -174,13 +178,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 32,
+    "id": 114,
     "name": "Freeze",
     "transform": {
         "position": [
-            -14.58353042602539,
-            -0.0070362091064453125,
-            -1.524233341217041
+            -0.8658742904663086,
+            11.852192878723145,
+            32.801456451416016
         ],
         "rotation": [
             1.0,

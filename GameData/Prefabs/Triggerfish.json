@@ -3,7 +3,53 @@
     "children": [
         {
             "active": true,
-            "children": [],
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    0.0,
+                                    1.0,
+                                    0.0
+                                ],
+                                "innerAngle": 20.0,
+                                "intensity": 3.700000047683716,
+                                "outerAngle": 30.0,
+                                "range": 21.200000762939453,
+                                "type": 1
+                            },
+                            "id": 1,
+                            "type": "LightComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1925,
+                    "name": "light",
+                    "transform": {
+                        "position": [
+                            0.00604248046875,
+                            -0.14441299438476563,
+                            -0.2775115966796875
+                        ],
+                        "rotation": [
+                            0.9999998807907104,
+                            8.564133895561099e-05,
+                            0.0006355224759317935,
+                            5.1215817364891336e-08
+                        ],
+                        "scale": [
+                            1.0000001192092896,
+                            1.0,
+                            1.0000001192092896
+                        ]
+                    }
+                }
+            ],
             "collisionLayerMask": 1,
             "components": [
                 {
@@ -31,7 +77,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2271,
+            "id": 1924,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -54,7 +100,53 @@
         },
         {
             "active": false,
-            "children": [],
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "innerAngle": 20.0,
+                                "intensity": 3.700000047683716,
+                                "outerAngle": 30.0,
+                                "range": 21.200000762939453,
+                                "type": 1
+                            },
+                            "id": 1,
+                            "type": "LightComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1927,
+                    "name": "light",
+                    "transform": {
+                        "position": [
+                            0.0066375732421875,
+                            -0.14434051513671875,
+                            -0.27671051025390625
+                        ],
+                        "rotation": [
+                            0.9999998807907104,
+                            8.564133895561099e-05,
+                            0.0006355224759317935,
+                            5.1215817364891336e-08
+                        ],
+                        "scale": [
+                            1.0000001192092896,
+                            1.0,
+                            1.0000001192092896
+                        ]
+                    }
+                }
+            ],
             "collisionLayerMask": 1,
             "components": [
                 {
@@ -82,7 +174,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2272,
+            "id": 1926,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -379,7 +471,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2273,
+            "id": 1928,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -408,8 +500,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Body",
@@ -430,7 +522,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2274,
+            "id": 1929,
             "name": "Body",
             "transform": {
                 "position": [
@@ -463,6 +555,7 @@
                         "numAabb": 0,
                         "numObb": 0,
                         "numSphere": 1,
+                        "scaleTriggersWithNode": true,
                         "sphereOffX0": 0.0,
                         "sphereOffY0": 0.0,
                         "sphereOffZ0": 0.0,
@@ -482,7 +575,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2275,
+            "id": 1930,
             "name": "ExplosionTrigger",
             "transform": {
                 "position": [
@@ -890,13 +983,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 2270,
+    "id": 1923,
     "name": "Triggerfish",
     "transform": {
         "position": [
-            -9.274553298950195,
-            16.349775314331055,
-            -24.607492446899414
+            -62.67823791503906,
+            -33.08203125,
+            76.45484161376953
         ],
         "rotation": [
             1.0,

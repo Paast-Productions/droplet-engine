@@ -13,6 +13,7 @@
 #include <Common/Camera.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/LightComponent.hpp>
+#include <Graphics/Debug/DebugDraw.hpp>
 
 using namespace Droplet::Scene;
 
@@ -341,7 +342,7 @@ std::vector<Droplet::Common::CameraRenderData> SceneManager::GetRenderData()
     ZoneScoped;
 
 	using namespace Droplet::Graphics;
-using namespace Droplet::Common;
+    using namespace Droplet::Common;
 
     std::vector<CameraRenderData> renderViews{};
     

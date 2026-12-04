@@ -1,5 +1,6 @@
 ﻿#include <SceneSystem/Components/HazardComponent.hpp>
 #include <SceneSystem/Node.hpp>
+#include <Graphics/Debug/DebugDraw.hpp>
 
 using namespace Droplet::Scene;
 
