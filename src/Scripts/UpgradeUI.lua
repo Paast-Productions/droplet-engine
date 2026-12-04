@@ -1,29 +1,44 @@
+
 local upgradeRecipes = require("UpgradeRecipes")
 local pb = nil
-
 local itemRegistry = nil
+
 local selectedUpgrade = nil
 local selectedIndex = 1
+
 local fishNodes = {}
 
 local fishNames = {
     "Metal",
-    "Wood"
+    "Wood",
+    "Tin",
+    "Copper"
 }
 
 local availableTabs = {
     "Inventory",
     "HeatUpgrade",
-    "FreezeUpgrade"
+    "FreezeUpgrade",
+    "RangeUpgrade",
+    "RangeUpgrade2",
+    "PressureUpgrade",
+    "PressureUpgrade2"
 }
 
 function ApplyUpgrade(selectedUpgrade)
-    if selectedUpgrade == "FreezeUpgrade" then
-        print("Upgrade Freezeeeee")
-    elseif selectedUpgrade == "HeatUpgrade" then
+    if selectedUpgrade == "HeatUpgrade" then
         print("Heatt Upgradeeee")
+    elseif selectedUpgrade == "FreezeUpgrade" then
+        print("Upgrade Freezeeeee")
+    elseif selectedUpgrade == "RangeUpgrade" then
+        print("Upgrade Rangeeeeee")
+    elseif selectedUpgrade == "RangeUpgrade2" then
+        print("Upgrade Rangeeeeeeee222")
+    elseif selectedUpgrade == "PressureUpgrade" then
+        print("Upgrade Presssssure")
+    elseif selectedUpgrade == "PressureUpgrade2" then
+        print("Upgrade Pressssure222")
     end
-    upgradeRecipes.UpdateRecipeLevel(selectedUpgrade)
 end
 
 function TryApplyUpgrade(selectedUpgrade)
@@ -31,7 +46,7 @@ function TryApplyUpgrade(selectedUpgrade)
         return false
     end
     
-    local recipe = upgradeRecipes.GetRecipes(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
+    local recipe = upgradeRecipes.GetRecipes(selectedUpgrade)
 
     if recipe == nil then
         print("No recipe found", selectedUpgrade)
@@ -86,10 +101,7 @@ end
 function CanUpgrade(selectedUpgrade)
     print("Can upgrade", selectedUpgrade)
 
-    local recipe = upgradeRecipes.GetRecipes(
-        selectedUpgrade,
-        upgradeRecipes.GetUpgradeLevel(selectedUpgrade)
-    )
+    local recipe = upgradeRecipes.GetRecipes(selectedUpgrade)
 
     -- No recipe available: disable visually.
     if recipe == nil then
@@ -141,45 +153,32 @@ end
 
 function SetRecipeText()
     for _, child in ipairs(self:GetChildren()) do
+        print("childname", child:GetName())
         if child:GetName() == "Recipes" then
             for _, child2 in ipairs(child:GetChildren()) do
                 local upgradeName = child2:GetName()
 
-                if upgradeName == "HeatUpgrade" or upgradeName == "FreezeUpgrade" then
-                    local currentLevel = upgradeRecipes.GetUpgradeLevel(upgradeName)
-                    
+                if upgradeName == "HeatUpgrade" or
+                   upgradeName == "FreezeUpgrade" or
+                   upgradeName == "RangeUpgrade" or
+                   upgradeName == "RangeUpgrade2" or
+                   upgradeName == "PressureUpgrade" or
+                   upgradeName == "PressureUpgrade2" then
+
                     local isSelected = selectedUpgrade == upgradeName
-                    local isUnlocked = upgradeRecipes.GetUpgradeLevel(upgradeName) > 0
-
-                    if isSelected then
-                        child2:GetTextComponent():SetColor(0, 0, 1, 1)
-                    else
-                        child2:GetTextComponent():SetColor(0, 0, 0, 1)
-                    end
-
-                    SetUpgradeLevelText(child2, currentLevel)
-                    for _, child3 in ipairs(child2:GetChildren()) do
-                        if child3:GetName() == "Level" then
-                            if isSelected then
-                                child3:GetTextComponent():SetColor(0, 0, 1, 1)
-                            else
-                                child3:GetTextComponent():SetColor(0, 0, 0, 1)
-                            end
-                        end
-                    end
-
+                    local isUnlocked = upgradeRecipes.IsUpgradeOwned(upgradeName)
+                    
                     local displayName = "???"
 
                     if isUnlocked then
-                        if upgradeName == "HeatUpgrade" then
-                            displayName = "Heat"
-                        else
-                            displayName = "Freeze"
-                        end
+                        displayName = upgradeName
                     end
 
                     if isSelected then
                         displayName = displayName .. " <-"
+                        child2:GetTextComponent():SetColor(0, 0, 1, 1)
+                    else
+                        child2:GetTextComponent():SetColor(0, 0, 0, 1)
                     end
 
                     child2:GetTextComponent():SetText(displayName)
@@ -193,7 +192,7 @@ function SetRecipeText()
         end
     end
 
-    UpdateFishVisibility(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
+    UpdateFishVisibility(selectedUpgrade)
 end
 
 function SetAmountText(node, countInventory, countRecipe, inventoryOnly)
@@ -229,21 +228,27 @@ function SetInventoryText()
 
                     local displayName = "???"
 
-                    if upgradeRecipes.GetUpgradeLevel(nodeName) > 0 then
+                    if upgradeRecipes.IsUpgradeOwned(nodeName) then
                         if nodeName == "HeatUpgrade" then
                             displayName = "Heat"
-                        else
+                        elseif nodeName == "FreezeUpgrade" then
                             displayName = "Freeze"
+                        elseif nodeName == "RangeUpgrade" then
+                            displayName = "Range"
+                        elseif nodeName == "RangeUpgrade2" then
+                            displayName = "Range 2"
+                        elseif nodeName == "PressureUpgrade" then
+                            displayName = "Pressure"
+                        elseif nodeName == "PressureUpgrade2" then
+                            displayName = "Pressure 2"
+                        else
+                            displayName = "???"
                         end
+                            
                     end
 
                     child2:GetTextComponent():SetText(displayName)
 
-                    for _, levelNode in ipairs(child2:GetChildren()) do
-                        if levelNode:GetName() == "Level" then
-                            levelNode:GetTextComponent():SetColor(0, 0, 0, 1)
-                        end
-                    end
                 end
             end
         end
@@ -252,16 +257,16 @@ function SetInventoryText()
     SetUpgradeButtonColor(0, 0, 0, 0)
 end
 
-function UpdateFishVisibility(upgradeName, upgradeLevel)
+function UpdateFishVisibility(upgradeName)
     for _, node in pairs(fishNodes) do
         node:SetActiveSelf(false)
     end
 
-    if upgradeLevel <= 0 then
+    if not upgradeRecipes.IsUpgradeOwned(upgradeName) then
         return
     end
 
-    local recipe = upgradeRecipes.GetRecipes(upgradeName, upgradeLevel)
+    local recipe = upgradeRecipes.GetRecipes(upgradeName)
 
     if recipe == nil then
         return
@@ -276,10 +281,10 @@ function UpdateFishVisibility(upgradeName, upgradeLevel)
     end
 end
 
-function UpdateActiveFish(upgradeName, upgradeLevel)
+function UpdateActiveFish(upgradeName)
     CanUpgrade(selectedUpgrade)
 
-    local recipe = upgradeRecipes.GetRecipes(upgradeName, upgradeLevel)
+    local recipe = upgradeRecipes.GetRecipes(upgradeName)
 
     if recipe == nil then
         return
@@ -319,7 +324,7 @@ function UpdateSelectedTab()
         UpdateInventoryDisplay()
         SetInventoryText()
     else
-        UpdateActiveFish(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
+        UpdateActiveFish(selectedUpgrade)
         SetRecipeText()
     end
 end
@@ -370,8 +375,7 @@ function OnUpdate(dt)
         selectedIndex = selectedIndex + 1
         selectedIndex = math.max(1, math.min(selectedIndex, #availableTabs))
         selectedUpgrade = availableTabs[selectedIndex]
-        UpdateActiveFish(selectedUpgrade, upgradeRecipes.GetUpgradeLevel(selectedUpgrade))
-        SetRecipeText()
+        UpdateSelectedTab()
     end
     
     if Input:KeyPressed(Key.W) or Input:KeyPressed(Key.ArrowUp) then
@@ -406,5 +410,4 @@ function OnUpdate(dt)
 end
 
 function RenderUI()
-    
 end
