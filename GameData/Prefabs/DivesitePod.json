@@ -9,8 +9,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Pod_Exterior",
@@ -53,7 +53,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1767,
+            "id": 595,
             "name": "Pod Exterior",
             "transform": {
                 "position": [
@@ -85,8 +85,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Pod_Door",
@@ -129,7 +129,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1769,
+                    "id": 597,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -154,7 +154,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1768,
+            "id": 596,
             "name": "Pod Door",
             "transform": {
                 "position": [
@@ -181,7 +181,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1770,
+            "id": 598,
             "name": "InteractionButton",
             "transform": {
                 "position": [
@@ -208,8 +208,6 @@
         {
             "active": true,
             "data": {
-                "button": 1770,
-                "drone": 1819,
                 "hasTransitionPeriod": false,
                 "reach": 1.0,
                 "targetSceneName": "BoatScene"
@@ -219,18 +217,18 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1766,
+    "id": 594,
     "name": "DivesitePod",
     "transform": {
         "position": [
-            1.3917770385742188,
-            0.3373584747314453,
-            -0.6799697875976563
+            -23.44609260559082,
+            -40.60582733154297,
+            54.956356048583984
         ],
         "rotation": [
-            -4.371138828673793e-08,
-            0.0,
             1.0,
+            0.0,
+            0.0,
             0.0
         ],
         "scale": [
