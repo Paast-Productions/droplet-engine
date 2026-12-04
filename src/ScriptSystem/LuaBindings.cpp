@@ -2116,6 +2116,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 	keyDef.properties =
 	{
+		{ "Any", "Key"},
 		{ "A", "Key" },
 		{ "B", "Key" },
 		{ "C", "Key" },
@@ -2186,6 +2187,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 	mouseDef.properties =
 	{
+		{ "Any", "Mouse"},
 		{ "LMB", "Mouse" },
 		{ "RMB", "Mouse" }
 	};
