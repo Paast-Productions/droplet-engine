@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <utility>
 #include <vector>
 
 #ifdef _EDITOR
@@ -126,6 +127,7 @@ void MeshComponent::UpdateImpl()
 	SetGSGUID(shaders.geometry);
 	SetFSGUID(shaders.fragment);
 	SetTextureGUID(material->GetPrimaryTextureGUID());
+	LoadMaterialTextures(*material);
 
 	m_appliedMaterialGUID = materialGUID;
 	m_appliedMaterialRevision = revision;
@@ -195,11 +197,16 @@ Droplet::Common::RenderData MeshComponent::GetRenderDataImpl()
 
 	if (m_material.IsReady())
 	{
-		for (const auto &[name, binding] : m_material.Get()->GetResources())
+		const MaterialResource *material = m_material.Get();
+		if (material)
 		{
-			if (binding.type == StaticResourceType::Texture2D && binding.guid != C_INVALID_GUID)
+			LoadMaterialTextures(*material);
+			for (const auto &[name, binding] : material->GetResources())
 			{
-				renderData.materialTextures.push_back({name, binding.guid, false});
+				if (binding.type == StaticResourceType::Texture2D && binding.guid != C_INVALID_GUID)
+				{
+					renderData.materialTextures.push_back({name, binding.guid, false});
+				}
 			}
 		}
 	}
@@ -615,17 +622,50 @@ void MeshComponent::SetMaterialGUID(GUID p_guid)
 	if (p_guid == C_INVALID_GUID)
 	{
 		m_material = {};
+		m_materialTextures.clear();
+		m_loadedMaterialTextureGUID = C_INVALID_GUID;
+		m_loadedMaterialTextureRevision = 0;
 		m_materialDisplayName.clear();
 		m_appliedMaterialGUID = C_INVALID_GUID;
 		return;
 	}
 
 	m_material = LoadTrackedResource<MaterialResource>(TryGetScene(), p_guid);
+	m_materialTextures.clear();
+	m_loadedMaterialTextureGUID = C_INVALID_GUID;
+	m_loadedMaterialTextureRevision = 0;
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{
 		m_materialDisplayName = entry.displayName;
 	}
 	m_appliedMaterialGUID = C_INVALID_GUID;
+}
+
+void MeshComponent::LoadMaterialTextures(const MaterialResource &p_material)
+{
+	const GUID materialGUID = m_material.GetGUID();
+	const std::uint64_t revision = ResourceManager::GetInstance().GetRevision(materialGUID);
+	if (materialGUID == m_loadedMaterialTextureGUID && revision == m_loadedMaterialTextureRevision)
+	{
+		return;
+	}
+
+	std::map<GUID, StaticResourceHandle<Texture2DResource>> textures;
+	for (const auto &[name, binding] : p_material.GetResources())
+	{
+		static_cast<void>(name);
+		if (binding.type != StaticResourceType::Texture2D || binding.guid == C_INVALID_GUID ||
+			textures.contains(binding.guid))
+		{
+			continue;
+		}
+
+		textures.emplace(binding.guid, LoadTrackedResource<Texture2DResource>(TryGetScene(), binding.guid));
+	}
+
+	m_materialTextures = std::move(textures);
+	m_loadedMaterialTextureGUID = materialGUID;
+	m_loadedMaterialTextureRevision = revision;
 }
 
 void MeshComponent::SetMaterialBufferIndex(std::string p_name, std::uint32_t p_index)

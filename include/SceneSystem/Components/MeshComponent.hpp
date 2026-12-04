@@ -98,12 +98,17 @@ namespace Droplet::Scene
         void DeserializeImpl(nlohmann::json p_compJson) override;
 
     private:
+        void LoadMaterialTextures(const MaterialResource &p_material);
+
         // Settings
 		bool m_transparent = false;
 
         // Resource handles
         StaticResourceHandle<MeshResource> m_mesh {};
         StaticResourceHandle<MaterialResource> m_material {};
+        std::map<GUID, StaticResourceHandle<Texture2DResource>> m_materialTextures;
+        GUID m_loadedMaterialTextureGUID = C_INVALID_GUID;
+        std::uint64_t m_loadedMaterialTextureRevision = 0;
         std::map<std::string, std::uint32_t> m_materialBufferIndices;
         GUID m_appliedMaterialGUID = C_INVALID_GUID;
         std::uint64_t m_appliedMaterialRevision = 0;
@@ -112,7 +117,7 @@ namespace Droplet::Scene
         GUID m_textureTarget = C_INVALID_GUID; ///< a camera's target id, when m_textureIsTarget
         bool m_textureIsTarget = false;
 
-        StaticResourceHandle<Texture2DResource> m_2dTexture {}; // HACK: (RENDERING) Until Material class is implemented
+        StaticResourceHandle<Texture2DResource> m_2dTexture {}; // legacy texture fallback for shaders using texture_default
 
         // TODO: (RENDERING) REWRITE AS MATERIAL
         struct ShaderResources

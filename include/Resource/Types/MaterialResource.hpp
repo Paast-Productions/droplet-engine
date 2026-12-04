@@ -53,7 +53,7 @@ namespace Droplet
         [[nodiscard]] const ResourceBindings &GetResources() const { return m_resources; }
         [[nodiscard]] const nlohmann::json &GetParameters() const { return m_parameters; }
 
-        /// @brief Returns the first assigned 2D texture GUID for the renderer's current single-texture interface.
+        /// @brief Returns the first assigned 2D texture GUID for the legacy default-texture fallback.
         [[nodiscard]] GUID GetPrimaryTextureGUID() const;
 
     private:
