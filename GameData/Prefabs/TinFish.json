@@ -1,0 +1,99 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "TinFish",
+                        "meshGUID": 7889729473442955758,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "TinFish",
+                        "textureGUID": 4141520958137428914,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 264,
+            "name": "Mesh",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    -4.371138828673793e-08,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "scale": [
+                    5.0,
+                    5.0,
+                    5.0
+                ]
+            }
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "amount": 1,
+                "collectibleType": 0,
+                "itemId": 7
+            },
+            "id": 1,
+            "type": "CollectibleTypeComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "Engine_Side/Fih.lua"
+            },
+            "id": 2,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 263,
+    "name": "TinFish",
+    "transform": {
+        "position": [
+            -11.329045295715332,
+            37.592010498046875,
+            41.56953811645508
+        ],
+        "rotation": [
+            -4.371138828673793e-08,
+            0.0,
+            0.0,
+            1.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    }
+}

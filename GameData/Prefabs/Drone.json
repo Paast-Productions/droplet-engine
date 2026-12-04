@@ -9,8 +9,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Drone",
@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 32,
+            "id": 2653,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -91,7 +91,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 33,
+            "id": 2654,
             "name": "currenthealth",
             "transform": {
                 "position": [
@@ -120,8 +120,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Plane",
@@ -142,7 +142,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 34,
+            "id": 2655,
             "name": "Healthbar",
             "transform": {
                 "position": [
@@ -171,8 +171,8 @@
                 {
                     "active": false,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Plane",
@@ -216,7 +216,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 35,
+            "id": 2656,
             "name": "Freeze UI Level 1",
             "transform": {
                 "position": [
@@ -245,8 +245,8 @@
                 {
                     "active": false,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Plane",
@@ -290,7 +290,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 36,
+            "id": 2657,
             "name": "Freeze UI Level 2",
             "transform": {
                 "position": [
@@ -317,100 +317,10 @@
             "collisionLayerMask": 1,
             "components": [
                 {
-                    "active": true,
-                    "data": {
-                        "color": [
-                            0.9545454382896423,
-                            0.9011316299438477,
-                            0.7195248007774353
-                        ],
-                        "innerAngle": 30.0,
-                        "intensity": 0.800000011920929,
-                        "outerAngle": 50.0,
-                        "range": 30.100000381469727,
-                        "type": 1
-                    },
-                    "id": 1,
-                    "type": "LightComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 37,
-            "name": "Headlight",
-            "transform": {
-                "position": [
-                    -0.6009548306465149,
-                    0.284354567527771,
-                    1.095564842224121
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "color": [
-                            0.9529411792755127,
-                            0.9019607901573181,
-                            0.7176470756530762
-                        ],
-                        "innerAngle": 30.0,
-                        "intensity": 0.800000011920929,
-                        "outerAngle": 50.0,
-                        "range": 30.0,
-                        "type": 1
-                    },
-                    "id": 1,
-                    "type": "LightComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 38,
-            "name": "Headlight",
-            "transform": {
-                "position": [
-                    0.6339596509933472,
-                    0.2840930223464966,
-                    1.0889320373535156
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
                     "active": false,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Plane",
@@ -454,7 +364,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 39,
+            "id": 2658,
             "name": "Freeze UI Level 3",
             "transform": {
                 "position": [
@@ -483,8 +393,8 @@
                 {
                     "active": false,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Plane",
@@ -528,7 +438,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 40,
+            "id": 2659,
             "name": "Freeze UI Level 4",
             "transform": {
                 "position": [
@@ -557,8 +467,8 @@
                 {
                     "active": false,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Plane",
@@ -602,7 +512,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 41,
+            "id": 2660,
             "name": "Freeze UI Level 5",
             "transform": {
                 "position": [
@@ -719,7 +629,7 @@
                         "orbitPoints": [],
                         "particleSheet": false,
                         "playOnAwake": true,
-                        "randomSeed": 1995863427,
+                        "randomSeed": 1293925950,
                         "randomSeedEachPlay": true,
                         "randomizeEmissionRate": true,
                         "rotationOverLifetime": {
@@ -884,13 +794,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 42,
+            "id": 2661,
             "name": "Suction Particles",
             "transform": {
                 "position": [
-                    2.384185791015625e-07,
-                    -7.450580596923828e-09,
-                    7.999967575073242
+                    -1.9073486328125e-06,
+                    3.814697265625e-06,
+                    7.999969482421875
                 ],
                 "rotation": [
                     -0.00348300370387733,
@@ -913,8 +823,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Cube",
@@ -935,7 +845,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 43,
+            "id": 2662,
             "name": "Rör",
             "transform": {
                 "position": [
@@ -953,6 +863,161 @@
                     0.30000001192092896,
                     0.30000001192092896,
                     1.190000057220459
+                ]
+            }
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 75.51200103759766,
+                            "orthographic": false,
+                            "orthographicHeight": 10.0,
+                            "planes": [
+                                0.10000000149011612,
+                                100.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.0,
+                            0.0,
+                            0.30000001192092896,
+                            1.0
+                        ],
+                        "debugDraw": false,
+                        "drawLayerMask": 65471,
+                        "postEffects": [
+                            {
+                                "amount": 4.230000019073486,
+                                "effect": "Noise"
+                            }
+                        ],
+                        "priority": -1,
+                        "resolution": [
+                            1920,
+                            1080
+                        ],
+                        "targetId": 4563909038217115424
+                    },
+                    "id": 1,
+                    "type": "CameraComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 2663,
+            "name": "NoiseCamera",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 1.0,
+                        "outerAngle": 30.0,
+                        "range": 20.0,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 2664,
+            "name": "HeadLight",
+            "transform": {
+                "position": [
+                    -0.6514110565185547,
+                    0.5728607177734375,
+                    1.1481094360351563
+                ],
+                "rotation": [
+                    0.9966879487037659,
+                    0.08132098615169525,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 1.0,
+                        "outerAngle": 30.0,
+                        "range": 20.0,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 2665,
+            "name": "HeadLight",
+            "transform": {
+                "position": [
+                    0.6707553863525391,
+                    0.5730000138282776,
+                    1.1480000019073486
+                ],
+                "rotation": [
+                    0.9966879487037659,
+                    0.0813213437795639,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    0.9999970197677612,
+                    0.999997079372406
                 ]
             }
         }
@@ -1117,7 +1182,7 @@
         {
             "active": true,
             "data": {
-                "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientChangeIntervalMax\":12,\"ambientChangeIntervalMin\":5,\"ambientTempVariation\":3,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
+                "data": "{\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10}",
                 "filepath": "TempControl.lua"
             },
             "id": 18,
@@ -1167,13 +1232,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 31,
+    "id": 2652,
     "name": "Drone",
     "transform": {
         "position": [
-            -3.3058485984802246,
-            -0.09330970048904419,
-            13.865967750549316
+            -26.418123245239258,
+            -36.43571472167969,
+            51.375282287597656
         ],
         "rotation": [
             1.0,

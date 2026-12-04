@@ -1,1186 +1,21 @@
 {
     "gravity": [
         0.0,
-        -9.8100004196167,
+        0.0,
         0.0
     ],
     "name": "Divesite2",
-    "octreeExt": 500.0,
+    "octreeExt": 150.0,
     "octreeMaxDepth": 6,
     "octreeMaxNodes": 32,
     "roots": [
         {
             "active": true,
-            "collisionLayerMask": 1,
-            "drawLayer": 1,
-            "id": 3465,
-            "name": "Pod",
-            "prefab": "Pod.json",
-            "transform": {
-                "position": [
-                    -27.638080596923828,
-                    -40.830928802490234,
-                    51.54881286621094
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Drone",
-                                "meshGUID": 11502053657790986835,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "Drone",
-                                "textureGUID": 1365390299680718017,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 64,
-                    "id": 3479,
-                    "name": "Mesh",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            -0.09999960660934448,
-                            -0.09999960660934448
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            0.5,
-                            0.5,
-                            0.5
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 10241900047444207644,
-                                "fsName": "PlayerView.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Plane",
-                                "meshGUID": 10065599574837318982,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "FreezeColor",
-                                "textureGUID": 4599309985099221335,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "ShowHealth.lua"
-                            },
-                            "id": 2,
-                            "type": "ScriptComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 3480,
-                    "name": "currenthealth",
-                    "transform": {
-                        "position": [
-                            0.03141021728515625,
-                            -0.17428016662597656,
-                            0.35747718811035156
-                        ],
-                        "rotation": [
-                            -0.4999999403953552,
-                            0.5,
-                            0.5000000596046448,
-                            -0.5
-                        ],
-                        "scale": [
-                            0.032347384840250015,
-                            0.9999234080314636,
-                            0.20565082132816315
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Plane",
-                                "meshGUID": 10065599574837318982,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 3481,
-                    "name": "Healthbar",
-                    "transform": {
-                        "position": [
-                            0.0327911376953125,
-                            -0.17444610595703125,
-                            0.3579978942871094
-                        ],
-                        "rotation": [
-                            -0.4999999403953552,
-                            0.5,
-                            0.5000000596046448,
-                            -0.5
-                        ],
-                        "scale": [
-                            0.03234725818037987,
-                            0.9999194741249084,
-                            0.20565082132816315
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": false,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Plane",
-                                "meshGUID": 10065599574837318982,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "FreezeEffect_ver3_1",
-                                "textureGUID": 13378112930153838476,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "damage": 1.0,
-                                "direction": [
-                                    0.0,
-                                    0.0,
-                                    1.0
-                                ],
-                                "zone": 1
-                            },
-                            "id": 3,
-                            "type": "HazardComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "ShowVisualFeedback.lua"
-                            },
-                            "id": 4,
-                            "type": "ScriptComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 3482,
-                    "name": "Freeze UI Level 1",
-                    "transform": {
-                        "position": [
-                            -0.02410888671875,
-                            -0.016134262084960938,
-                            1.0771045684814453
-                        ],
-                        "rotation": [
-                            0.499955415725708,
-                            -0.49995583295822144,
-                            0.5000444650650024,
-                            -0.5000442862510681
-                        ],
-                        "scale": [
-                            2.513322591781616,
-                            0.460999995470047,
-                            5.578161239624023
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": false,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Plane",
-                                "meshGUID": 10065599574837318982,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "FreezeEffect_ver3_2",
-                                "textureGUID": 16967291178797757359,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "ShowVisualFeedback.lua"
-                            },
-                            "id": 2,
-                            "type": "ScriptComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "damage": 2.0,
-                                "direction": [
-                                    0.0,
-                                    0.0,
-                                    1.0
-                                ],
-                                "zone": 1
-                            },
-                            "id": 3,
-                            "type": "HazardComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 3483,
-                    "name": "Freeze UI Level 2",
-                    "transform": {
-                        "position": [
-                            -0.0269927978515625,
-                            -0.015999794006347656,
-                            1.0789909362792969
-                        ],
-                        "rotation": [
-                            -0.5,
-                            0.5,
-                            -0.5,
-                            0.5
-                        ],
-                        "scale": [
-                            2.513000011444092,
-                            0.46063581109046936,
-                            5.578000068664551
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": false,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Plane",
-                                "meshGUID": 10065599574837318982,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "FreezeEffect_ver3_3",
-                                "textureGUID": 7860564897902025064,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "ShowVisualFeedback.lua"
-                            },
-                            "id": 2,
-                            "type": "ScriptComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "damage": 3.0,
-                                "direction": [
-                                    0.0,
-                                    0.0,
-                                    1.0
-                                ],
-                                "zone": 1
-                            },
-                            "id": 3,
-                            "type": "HazardComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 3484,
-                    "name": "Freeze UI Level 3",
-                    "transform": {
-                        "position": [
-                            -0.0269927978515625,
-                            -0.015999794006347656,
-                            1.0789909362792969
-                        ],
-                        "rotation": [
-                            -0.5,
-                            0.5,
-                            -0.5,
-                            0.5
-                        ],
-                        "scale": [
-                            2.513000011444092,
-                            0.46063581109046936,
-                            5.578000068664551
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": false,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Plane",
-                                "meshGUID": 10065599574837318982,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "FreezeEffect_ver3_4",
-                                "textureGUID": 7653706612453229096,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "ShowVisualFeedback.lua"
-                            },
-                            "id": 2,
-                            "type": "ScriptComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "damage": 4.0,
-                                "direction": [
-                                    0.0,
-                                    0.0,
-                                    1.0
-                                ],
-                                "zone": 1
-                            },
-                            "id": 3,
-                            "type": "HazardComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 3485,
-                    "name": "Freeze UI Level 4",
-                    "transform": {
-                        "position": [
-                            -0.0269927978515625,
-                            -0.015999794006347656,
-                            1.0789909362792969
-                        ],
-                        "rotation": [
-                            0.5,
-                            -0.5,
-                            0.5,
-                            -0.5
-                        ],
-                        "scale": [
-                            2.513000011444092,
-                            0.46063581109046936,
-                            5.578000068664551
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": false,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Plane",
-                                "meshGUID": 10065599574837318982,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "FreezeEffect_ver3_5",
-                                "textureGUID": 4120819183314893811,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "ShowVisualFeedback.lua"
-                            },
-                            "id": 2,
-                            "type": "ScriptComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "damage": 5.0,
-                                "direction": [
-                                    0.0,
-                                    0.0,
-                                    1.0
-                                ],
-                                "zone": 1
-                            },
-                            "id": 3,
-                            "type": "HazardComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 3486,
-                    "name": "Freeze UI Level 5",
-                    "transform": {
-                        "position": [
-                            -0.0269927978515625,
-                            -0.015999794006347656,
-                            1.0789909362792969
-                        ],
-                        "rotation": [
-                            -0.5,
-                            0.5,
-                            -0.5,
-                            0.5
-                        ],
-                        "scale": [
-                            2.513000011444092,
-                            0.46063581109046936,
-                            5.578000068664551
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "acceleration": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "angularVelocityRange": [
-                                    0.0,
-                                    0.0
-                                ],
-                                "billboardOffset": [
-                                    0.0,
-                                    0.0
-                                ],
-                                "bursts": [],
-                                "colorOverLifetime": [
-                                    {
-                                        "color": [
-                                            0.0054597798734903336,
-                                            0.0,
-                                            0.4640883803367615,
-                                            1.0
-                                        ],
-                                        "time": 0.14329268038272858
-                                    },
-                                    {
-                                        "color": [
-                                            0.008940190076828003,
-                                            0.0,
-                                            0.7624309062957764,
-                                            1.0
-                                        ],
-                                        "time": 0.4573170840740204
-                                    },
-                                    {
-                                        "color": [
-                                            0.2678486704826355,
-                                            0.2596685290336609,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "time": 0.75
-                                    },
-                                    {
-                                        "color": [
-                                            0.7270066738128662,
-                                            0.7237569093704224,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "time": 1.0
-                                    }
-                                ],
-                                "coneAngle": 25.0,
-                                "debugDraw": false,
-                                "direction": [
-                                    0.0,
-                                    1.0,
-                                    0.0
-                                ],
-                                "directionMode": 2,
-                                "directionSpread": 0.0,
-                                "duration": 5.0,
-                                "emissionRate": 200.0,
-                                "emissionRateOverDistance": 0.0,
-                                "emissionRateRange": [
-                                    30.0,
-                                    300.0
-                                ],
-                                "emissionShape": 2,
-                                "fsDisplayName": "Particle.FS",
-                                "fsGUID": 1836046263311467133,
-                                "gravityModifier": 0.0,
-                                "gsDisplayName": "Particle.GS",
-                                "gsGUID": 698209572438075209,
-                                "heightRange": [
-                                    0.10000000149011612,
-                                    0.10000000149011612
-                                ],
-                                "inheritVelocity": 0.0,
-                                "lifetimeRange": [
-                                    0.10000000149011612,
-                                    0.4000000059604645
-                                ],
-                                "looping": true,
-                                "maxParticles": 10000,
-                                "orbitPoints": [],
-                                "particleSheet": false,
-                                "playOnAwake": true,
-                                "randomSeed": 1025844954,
-                                "randomSeedEachPlay": true,
-                                "randomizeEmissionRate": true,
-                                "rotationOverLifetime": {
-                                    "points": [
-                                        {
-                                            "controlPoint1": [
-                                                0.0,
-                                                0.8823530077934265
-                                            ],
-                                            "controlPoint2": [
-                                                0.0,
-                                                0.8823530077934265
-                                            ],
-                                            "position": [
-                                                0.0,
-                                                0.8823530077934265
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                1.0,
-                                                1.0980392694473267
-                                            ],
-                                            "controlPoint2": [
-                                                1.0,
-                                                1.0980392694473267
-                                            ],
-                                            "position": [
-                                                1.0,
-                                                1.0980392694473267
-                                            ]
-                                        }
-                                    ],
-                                    "type": 0
-                                },
-                                "rotationRange": [
-                                    0.0,
-                                    360.0
-                                ],
-                                "shapeBoxSize": [
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "shapeRadius": 3.0999999046325684,
-                                "sheetColumns": 1,
-                                "sheetRows": 1,
-                                "simulationSpace": 0,
-                                "sizeOverLifetime": {
-                                    "points": [
-                                        {
-                                            "controlPoint1": [
-                                                0.0,
-                                                1.0
-                                            ],
-                                            "controlPoint2": [
-                                                0.0,
-                                                1.0
-                                            ],
-                                            "position": [
-                                                0.0,
-                                                1.0
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                1.0,
-                                                1.0
-                                            ],
-                                            "controlPoint2": [
-                                                1.0,
-                                                1.0
-                                            ],
-                                            "position": [
-                                                1.0,
-                                                1.0
-                                            ]
-                                        }
-                                    ],
-                                    "type": 0
-                                },
-                                "speedRange": [
-                                    5.0,
-                                    10.0
-                                ],
-                                "startColorMode": 1,
-                                "startColorRange": [
-                                    [
-                                        0.8740484118461609,
-                                        0.8725489974021912,
-                                        1.0,
-                                        1.0
-                                    ],
-                                    [
-                                        0.6124564409255981,
-                                        0.6078431606292725,
-                                        1.0,
-                                        1.0
-                                    ]
-                                ],
-                                "startDelay": 0.0,
-                                "targetPoint": [
-                                    1.0,
-                                    -1.0,
-                                    6.0
-                                ],
-                                "textureDisplayName": "Particle2",
-                                "textureGUID": 4458026237732665319,
-                                "tileIndex": 0,
-                                "tileRange": [
-                                    0,
-                                    0
-                                ],
-                                "tileSelection": 0,
-                                "timeScale": 1.0,
-                                "transparent": true,
-                                "turbulenceFrequency": 1.0,
-                                "turbulenceStrength": 0.0,
-                                "updateRate": 0.0,
-                                "velocityOverLifetime": {
-                                    "points": [
-                                        {
-                                            "controlPoint1": [
-                                                0.0,
-                                                1.0
-                                            ],
-                                            "controlPoint2": [
-                                                0.0,
-                                                1.0
-                                            ],
-                                            "position": [
-                                                0.0,
-                                                1.0
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                1.0,
-                                                1.0
-                                            ],
-                                            "controlPoint2": [
-                                                1.0,
-                                                1.0
-                                            ],
-                                            "position": [
-                                                1.0,
-                                                1.0
-                                            ]
-                                        }
-                                    ],
-                                    "type": 0
-                                },
-                                "vsDisplayName": "Particle.VS",
-                                "vsGUID": 697027261207849031,
-                                "widthRange": [
-                                    0.10000000149011612,
-                                    0.10000000149011612
-                                ]
-                            },
-                            "id": 4,
-                            "type": "ParticleEmitterComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 3487,
-                    "name": "Suction Particles",
-                    "transform": {
-                        "position": [
-                            -1.9073486328125e-06,
-                            3.814697265625e-06,
-                            7.999969482421875
-                        ],
-                        "rotation": [
-                            -0.00348300370387733,
-                            0.0,
-                            0.9999939203262329,
-                            0.0
-                        ],
-                        "scale": [
-                            0.999955952167511,
-                            1.0,
-                            0.9999573826789856
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Cube",
-                                "meshGUID": 15104664662864096133,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 3488,
-                    "name": "Rör",
-                    "transform": {
-                        "position": [
-                            -1.3077392578125,
-                            -0.8650856018066406,
-                            0.16401100158691406
-                        ],
-                        "rotation": [
-                            0.9961947202682495,
-                            0.0,
-                            0.08715573698282242,
-                            0.0
-                        ],
-                        "scale": [
-                            0.30000001192092896,
-                            0.30000001192092896,
-                            1.190000057220459
-                        ]
-                    }
-                },
-                {
-                    "active": false,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "autoRender": true,
-                                "camera": {
-                                    "fov": 75.51200103759766,
-                                    "orthographic": false,
-                                    "orthographicHeight": 10.0,
-                                    "planes": [
-                                        0.10000000149011612,
-                                        100.0
-                                    ]
-                                },
-                                "clearColor": [
-                                    0.0,
-                                    0.0,
-                                    0.30000001192092896,
-                                    1.0
-                                ],
-                                "debugDraw": false,
-                                "drawLayerMask": 65471,
-                                "postEffects": [
-                                    {
-                                        "amount": 4.230000019073486,
-                                        "effect": "Noise"
-                                    }
-                                ],
-                                "priority": -1,
-                                "resolution": [
-                                    1920,
-                                    1080
-                                ],
-                                "targetId": 4563909038217115424
-                            },
-                            "id": 1,
-                            "type": "CameraComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 3489,
-                    "name": "NoiseCamera",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                }
-            ],
             "collisionLayerMask": 33,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "autoRender": true,
-                        "camera": {
-                            "fov": 75.0,
-                            "orthographic": false,
-                            "orthographicHeight": 10.0,
-                            "planes": [
-                                0.10000000149011612,
-                                500.0
-                            ]
-                        },
-                        "clearColor": [
-                            0.0,
-                            0.0,
-                            0.30000001192092896,
-                            1.0
-                        ],
-                        "debugDraw": false,
-                        "drawLayerMask": 65471,
-                        "postEffects": [],
-                        "priority": 0,
-                        "resolution": [
-                            1920,
-                            1080
-                        ],
-                        "targetId": 8353240613360224910
-                    },
-                    "id": 9,
-                    "type": "CameraComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "DroneControl.lua"
-                    },
-                    "id": 3,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "health": 100.0,
-                        "hullIntegrity": 100.0,
-                        "maxHealth": 100.0,
-                        "maxHullIntegrity": 100.0
-                    },
-                    "id": 4,
-                    "type": "HealthComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "busName": "Master",
-                        "looping": false,
-                        "pitch": 1.0,
-                        "soundGuid": 10719051070911821420,
-                        "startTimeSeconds": 0.0,
-                        "stereoPan": 0.0,
-                        "volumeDb": 0.0
-                    },
-                    "id": 10,
-                    "type": "AudioPlayerComponent"
-                },
-                {
-                    "active": true,
-                    "data": {},
-                    "id": 5,
-                    "type": "PlayerComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "SuctionInteraction.lua"
-                    },
-                    "id": 8,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "Death.lua"
-                    },
-                    "id": 17,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "busName": "Water",
-                        "looping": true,
-                        "pitch": 0.8600000143051147,
-                        "soundGuid": 5649831997769777985,
-                        "startTimeSeconds": 0.0,
-                        "stereoPan": 0.0,
-                        "volumeDb": -9.729999542236328
-                    },
-                    "id": 12,
-                    "type": "AudioPlayerComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "DroneAudioController.lua"
-                    },
-                    "id": 13,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "busName": "Water",
-                        "looping": true,
-                        "pitch": 0.800000011920929,
-                        "soundGuid": 8694620601437719986,
-                        "startTimeSeconds": 0.0,
-                        "stereoPan": 0.0,
-                        "volumeDb": -3.4100000858306885
-                    },
-                    "id": 14,
-                    "type": "AudioPlayerComponent"
-                },
-                {
-                    "active": true,
-                    "data": null,
-                    "id": 16,
-                    "type": "AudioListenerComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "friction": 1.0,
-                        "h": 0.10000000149011612,
-                        "halfExtentsX": 0.0,
-                        "halfExtentsY": 0.0,
-                        "halfExtentsZ": 0.0,
-                        "layer": 1,
-                        "mass": 80.0,
-                        "meshGUID": 0,
-                        "motionType": 2,
-                        "offsetX": 0.0,
-                        "offsetY": 0.0,
-                        "offsetZ": 0.0,
-                        "r": 1.0,
-                        "restitution": 0.0,
-                        "shapeType": 7
-                    },
-                    "id": 15,
-                    "type": "PhysicsComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "{\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5}",
-                        "filepath": "TempControl.lua"
-                    },
-                    "id": 18,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "busName": "WaterSFX",
-                        "looping": false,
-                        "pitch": 1.0,
-                        "soundGuid": 2864208152884035373,
-                        "startTimeSeconds": 0.0,
-                        "stereoPan": -0.257999986410141,
-                        "volumeDb": 3.1700000762939453
-                    },
-                    "id": 19,
-                    "type": "AudioPlayerComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "busName": "WaterSFX",
-                        "looping": false,
-                        "pitch": 1.0,
-                        "soundGuid": 6432343425258581869,
-                        "startTimeSeconds": 0.0,
-                        "stereoPan": 0.0,
-                        "volumeDb": -3.619999885559082
-                    },
-                    "id": 20,
-                    "type": "AudioPlayerComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "busName": "Master",
-                        "looping": false,
-                        "pitch": 1.0,
-                        "soundGuid": 1853965128819197757,
-                        "startTimeSeconds": 0.0,
-                        "stereoPan": 0.0,
-                        "volumeDb": -12.0
-                    },
-                    "id": 21,
-                    "type": "AudioPlayerComponent"
-                }
-            ],
             "drawLayer": 1,
-            "id": 3478,
+            "id": 1945,
             "name": "Drone",
+            "prefab": "Drone.json",
             "transform": {
                 "position": [
                     -26.418123245239258,
@@ -1211,8 +46,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Divesite2",
@@ -1255,7 +90,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3491,
+                    "id": 1960,
                     "name": "mapMesh",
                     "transform": {
                         "position": [
@@ -1280,7 +115,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 3490,
+            "id": 1959,
             "name": "Map",
             "transform": {
                 "position": [
@@ -1334,7 +169,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3493,
+                    "id": 1962,
                     "name": "Freeze",
                     "transform": {
                         "position": [
@@ -1432,7 +267,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 3492,
+            "id": 1961,
             "name": "Freeze",
             "transform": {
                 "position": [
@@ -1464,8 +299,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -1508,7 +343,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3495,
+                    "id": 1964,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -1537,8 +372,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -1581,7 +416,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3496,
+                    "id": 1965,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -1610,8 +445,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -1654,7 +489,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3497,
+                    "id": 1966,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -1686,8 +521,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -1730,7 +565,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3499,
+                            "id": 1968,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1759,8 +594,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -1803,7 +638,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3500,
+                            "id": 1969,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1832,8 +667,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -1876,7 +711,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3501,
+                            "id": 1970,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1905,8 +740,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -1949,7 +784,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3502,
+                            "id": 1971,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1978,8 +813,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -2022,7 +857,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3503,
+                            "id": 1972,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2047,7 +882,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3498,
+                    "id": 1967,
                     "name": "StalagmiteGroup",
                     "transform": {
                         "position": [
@@ -2076,8 +911,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -2120,7 +955,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3504,
+                    "id": 1973,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -2152,8 +987,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -2196,7 +1031,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3506,
+                            "id": 1975,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2225,8 +1060,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -2269,7 +1104,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3507,
+                            "id": 1976,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2298,8 +1133,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -2342,7 +1177,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3508,
+                            "id": 1977,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2371,8 +1206,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -2415,7 +1250,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3509,
+                            "id": 1978,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2444,8 +1279,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -2488,7 +1323,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3510,
+                            "id": 1979,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2513,7 +1348,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3505,
+                    "id": 1974,
                     "name": "StalagmiteGroup",
                     "transform": {
                         "position": [
@@ -2545,8 +1380,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -2589,7 +1424,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3512,
+                            "id": 1981,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2618,8 +1453,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -2662,7 +1497,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3513,
+                            "id": 1982,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2691,8 +1526,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -2735,7 +1570,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3514,
+                            "id": 1983,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2764,8 +1599,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -2808,7 +1643,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3515,
+                            "id": 1984,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2837,8 +1672,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -2881,7 +1716,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3516,
+                            "id": 1985,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2906,7 +1741,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3511,
+                    "id": 1980,
                     "name": "StalagmiteGroup",
                     "transform": {
                         "position": [
@@ -2935,8 +1770,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -2979,7 +1814,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3517,
+                    "id": 1986,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -2988,10 +1823,10 @@
                             -15.97585678100586
                         ],
                         "rotation": [
-                            0.965290904045105,
-                            0.20880907773971558,
-                            0.05811762064695358,
-                            0.1457207053899765
+                            0.9652910232543945,
+                            0.20880910754203796,
+                            0.05811762809753418,
+                            0.1457207202911377
                         ],
                         "scale": [
                             0.3260117471218109,
@@ -3008,8 +1843,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -3052,7 +1887,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3518,
+                    "id": 1987,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -3081,8 +1916,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -3125,7 +1960,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3519,
+                    "id": 1988,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -3157,8 +1992,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -3201,7 +2036,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3521,
+                            "id": 1990,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -3230,8 +2065,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -3274,7 +2109,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3522,
+                            "id": 1991,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -3303,8 +2138,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -3347,7 +2182,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3523,
+                            "id": 1992,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -3376,8 +2211,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -3420,7 +2255,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3524,
+                            "id": 1993,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -3449,8 +2284,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "stalagmite",
@@ -3493,7 +2328,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3525,
+                            "id": 1994,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -3518,7 +2353,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3520,
+                    "id": 1989,
                     "name": "StalagmiteGroup",
                     "transform": {
                         "position": [
@@ -3547,8 +2382,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -3591,7 +2426,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3526,
+                    "id": 1995,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -3620,8 +2455,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -3664,7 +2499,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3527,
+                    "id": 1996,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -3673,10 +2508,10 @@
                             21.988834381103516
                         ],
                         "rotation": [
-                            0.9994943141937256,
+                            0.9994944334030151,
                             0.0,
                             0.0,
-                            0.03179784491658211
+                            0.031797848641872406
                         ],
                         "scale": [
                             0.6370000243186951,
@@ -3693,8 +2528,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -3737,80 +2572,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3528,
-                    "name": "Stalagmite",
-                    "transform": {
-                        "position": [
-                            -31.052030563354492,
-                            -4.324869632720947,
-                            -72.50526428222656
-                        ],
-                        "rotation": [
-                            -0.035784557461738586,
-                            0.0,
-                            0.0,
-                            0.9993595480918884
-                        ],
-                        "scale": [
-                            2.208052396774292,
-                            2.208052396774292,
-                            2.207993984222412
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "stalagmite",
-                                "meshGUID": 1518041753389223745,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "stalagmite_ver1",
-                                "textureGUID": 8963906149117397721,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "friction": 0.20000000298023224,
-                                "h": 0.0,
-                                "halfExtentsX": 1.0403525829315186,
-                                "halfExtentsY": 2.5,
-                                "halfExtentsZ": 0.9603040218353271,
-                                "layer": 0,
-                                "mass": 1.0,
-                                "meshGUID": 0,
-                                "motionType": 0,
-                                "offsetX": -0.04035252332687378,
-                                "offsetY": 2.5,
-                                "offsetZ": 0.03969600796699524,
-                                "r": 0.0,
-                                "restitution": 0.0,
-                                "shapeType": 1
-                            },
-                            "id": 2,
-                            "type": "PhysicsComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 3529,
+                    "id": 1997,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -3839,8 +2601,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -3883,7 +2645,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3530,
+                    "id": 1998,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -3912,8 +2674,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -3956,7 +2718,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3531,
+                    "id": 1999,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -3985,8 +2747,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -4029,7 +2791,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3532,
+                    "id": 2000,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -4058,8 +2820,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -4102,7 +2864,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3533,
+                    "id": 2001,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -4131,8 +2893,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -4175,7 +2937,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3534,
+                    "id": 2002,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -4184,10 +2946,10 @@
                             60.46546173095703
                         ],
                         "rotation": [
-                            -0.03560983017086983,
-                            0.09853938221931458,
-                            0.003528534434735775,
-                            0.9944896697998047
+                            -0.03560982644557953,
+                            0.09853936731815338,
+                            0.0035285339690744877,
+                            0.9944895505905151
                         ],
                         "scale": [
                             5.520064353942871,
@@ -4204,8 +2966,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -4248,7 +3010,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3535,
+                    "id": 2003,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -4277,8 +3039,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 4700928726894490275,
-                                "fsName": "Screen.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "stalagmite",
@@ -4321,7 +3083,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3536,
+                    "id": 2004,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -4346,7 +3108,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 3494,
+            "id": 1963,
             "name": "Stalagmites",
             "transform": {
                 "position": [
@@ -4374,7 +3136,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3538,
+                    "id": 2006,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -4400,7 +3162,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3542,
+                    "id": 2010,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -4426,7 +3188,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3546,
+                    "id": 2014,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -4452,7 +3214,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3550,
+                    "id": 2018,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -4478,7 +3240,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3554,
+                    "id": 2022,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -4504,7 +3266,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3558,
+                    "id": 2026,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -4530,7 +3292,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3562,
+                    "id": 2030,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -4556,7 +3318,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3566,
+                    "id": 2034,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -4582,7 +3344,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3570,
+                    "id": 2038,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -4592,10 +3354,10 @@
                             -46.337913513183594
                         ],
                         "rotation": [
-                            -0.13294705748558044,
-                            0.8428738117218018,
-                            0.35996007919311523,
-                            0.37724989652633667
+                            -0.13294707238674164,
+                            0.8428739309310913,
+                            0.3599601089954376,
+                            0.37724995613098145
                         ],
                         "scale": [
                             1.415010929107666,
@@ -4608,7 +3370,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3574,
+                    "id": 2042,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -4634,7 +3396,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 3537,
+            "id": 2005,
             "name": "Volcanos",
             "transform": {
                 "position": [
@@ -4663,8 +3425,8 @@
                 {
                     "active": false,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Cube",
@@ -4726,7 +3488,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMin\":0,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"outsideTemp\":100,\"inactiveTimeMax\":0}",
+                        "data": "{\"outsideTemp\":100,\"inactiveTime\":15,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"activeTimeMax\":7,\"overlayGracePeriod\":0.10000000149012,\"activeTimeMin\":1,\"damageScaling\":5,\"activeTime\":5,\"useRandomTiming\":true}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -4734,7 +3496,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 3578,
+            "id": 2046,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -4743,10 +3505,10 @@
                     -114.20114135742188
                 ],
                 "rotation": [
-                    0.9999988675117493,
-                    -1.1805424549038435e-07,
-                    0.0015633796574547887,
-                    -7.459121320607665e-07
+                    0.9999987483024597,
+                    -1.1805423127952963e-07,
+                    0.001563379424624145,
+                    -7.459120183739287e-07
                 ],
                 "scale": [
                     8.802632331848145,
@@ -4763,8 +3525,8 @@
                 {
                     "active": false,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Cube",
@@ -4826,7 +3588,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMin\":0,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"outsideTemp\":100,\"inactiveTimeMax\":0}",
+                        "data": "{\"outsideTemp\":100,\"inactiveTime\":15,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"activeTimeMax\":7,\"overlayGracePeriod\":0.10000000149012,\"activeTimeMin\":1,\"damageScaling\":5,\"activeTime\":5,\"useRandomTiming\":true}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -4834,7 +3596,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 3579,
+            "id": 2047,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -4843,10 +3605,10 @@
                     -122.90802764892578
                 ],
                 "rotation": [
-                    0.9999988675117493,
-                    -1.1806957900262205e-07,
-                    0.0015637477627024055,
-                    -7.459624953298771e-07
+                    0.9999987483024597,
+                    -1.1806956479176733e-07,
+                    0.0015637475298717618,
+                    -7.459623816430394e-07
                 ],
                 "scale": [
                     8.802632331848145,
@@ -4863,8 +3625,8 @@
                 {
                     "active": false,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Cube",
@@ -4926,7 +3688,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMin\":0,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"outsideTemp\":100,\"inactiveTimeMax\":0}",
+                        "data": "{\"outsideTemp\":100,\"inactiveTime\":15,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"activeTimeMax\":7,\"overlayGracePeriod\":0.10000000149012,\"activeTimeMin\":1,\"damageScaling\":5,\"activeTime\":5,\"useRandomTiming\":true}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -4934,7 +3696,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 3580,
+            "id": 2048,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -4943,10 +3705,10 @@
                     -46.03512954711914
                 ],
                 "rotation": [
-                    0.9999988675117493,
-                    -1.181055182541968e-07,
-                    0.0015645449748262763,
-                    -7.462164148819284e-07
+                    0.9999987483024597,
+                    -1.1810550404334208e-07,
+                    0.0015645447419956326,
+                    -7.462163011950906e-07
                 ],
                 "scale": [
                     8.802632331848145,
@@ -4969,8 +3731,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "seamine.001",
@@ -4991,7 +3753,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3583,
+                            "id": 2051,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -5062,7 +3824,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3584,
+                            "id": 2052,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -5113,7 +3875,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3585,
+                            "id": 2053,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -5122,9 +3884,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002252221107483,
+                                    0.9002253413200378,
                                     0.0,
-                                    0.4354245364665985,
+                                    0.4354245960712433,
                                     0.0
                                 ],
                                 "scale": [
@@ -5138,7 +3900,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3582,
+                    "id": 2050,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -5163,7 +3925,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3586,
+                    "id": 2054,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5189,7 +3951,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3590,
+                    "id": 2058,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5215,7 +3977,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3594,
+                    "id": 2062,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5248,8 +4010,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "seamine.001",
@@ -5270,7 +4032,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3599,
+                            "id": 2067,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -5341,7 +4103,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3600,
+                            "id": 2068,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -5392,7 +4154,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3601,
+                            "id": 2069,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -5401,9 +4163,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002252221107483,
+                                    0.9002253413200378,
                                     0.0,
-                                    0.4354245364665985,
+                                    0.4354245960712433,
                                     0.0
                                 ],
                                 "scale": [
@@ -5417,7 +4179,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3598,
+                    "id": 2066,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -5449,8 +4211,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "seamine.001",
@@ -5471,7 +4233,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3603,
+                            "id": 2071,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -5542,7 +4304,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3604,
+                            "id": 2072,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -5593,7 +4355,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3605,
+                            "id": 2073,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -5618,7 +4380,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3602,
+                    "id": 2070,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -5643,7 +4405,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3606,
+                    "id": 2074,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5676,8 +4438,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "seamine.001",
@@ -5698,7 +4460,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3611,
+                            "id": 2079,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -5769,7 +4531,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3612,
+                            "id": 2080,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -5820,7 +4582,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3613,
+                            "id": 2081,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -5829,9 +4591,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002252221107483,
+                                    0.9002253413200378,
                                     0.0,
-                                    0.4354245364665985,
+                                    0.4354245960712433,
                                     0.0
                                 ],
                                 "scale": [
@@ -5845,7 +4607,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3610,
+                    "id": 2078,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -5870,7 +4632,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3614,
+                    "id": 2082,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5896,7 +4658,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3618,
+                    "id": 2086,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5922,7 +4684,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3622,
+                    "id": 2090,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5948,7 +4710,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3626,
+                    "id": 2094,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5974,7 +4736,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3630,
+                    "id": 2098,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -6007,8 +4769,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "seamine.001",
@@ -6029,7 +4791,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3635,
+                            "id": 2103,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -6100,7 +4862,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3636,
+                            "id": 2104,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -6151,7 +4913,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3637,
+                            "id": 2105,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -6160,9 +4922,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002253413200378,
+                                    0.9002252221107483,
                                     0.0,
-                                    0.4354245960712433,
+                                    0.4354245364665985,
                                     0.0
                                 ],
                                 "scale": [
@@ -6176,7 +4938,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3634,
+                    "id": 2102,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -6208,8 +4970,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "seamine.001",
@@ -6230,7 +4992,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3639,
+                            "id": 2107,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -6301,7 +5063,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3640,
+                            "id": 2108,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -6352,7 +5114,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3641,
+                            "id": 2109,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -6361,9 +5123,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002253413200378,
+                                    0.9002252221107483,
                                     0.0,
-                                    0.4354245960712433,
+                                    0.4354245364665985,
                                     0.0
                                 ],
                                 "scale": [
@@ -6377,7 +5139,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3638,
+                    "id": 2106,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -6409,8 +5171,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "seamine.001",
@@ -6431,7 +5193,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3643,
+                            "id": 2111,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -6502,7 +5264,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3644,
+                            "id": 2112,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -6553,7 +5315,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3645,
+                            "id": 2113,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -6562,9 +5324,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002252817153931,
+                                    0.9002251625061035,
                                     0.0,
-                                    0.43542471528053284,
+                                    0.43542465567588806,
                                     0.0
                                 ],
                                 "scale": [
@@ -6578,7 +5340,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3642,
+                    "id": 2110,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -6603,7 +5365,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3646,
+                    "id": 2114,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -6629,7 +5391,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3650,
+                    "id": 2118,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -6655,7 +5417,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3654,
+                    "id": 2122,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -6681,7 +5443,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3658,
+                    "id": 2126,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -6707,7 +5469,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3662,
+                    "id": 2130,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -6733,7 +5495,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3666,
+                    "id": 2134,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -6759,7 +5521,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3670,
+                    "id": 2138,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -6792,8 +5554,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "seamine.001",
@@ -6814,7 +5576,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3675,
+                            "id": 2143,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -6885,7 +5647,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3676,
+                            "id": 2144,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -6936,7 +5698,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3677,
+                            "id": 2145,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -6961,7 +5723,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3674,
+                    "id": 2142,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -6986,7 +5748,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3678,
+                    "id": 2146,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -7019,8 +5781,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
                                         "meshDisplayName": "seamine.001",
@@ -7041,7 +5803,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3683,
+                            "id": 2151,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -7112,7 +5874,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3684,
+                            "id": 2152,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -7163,7 +5925,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3685,
+                            "id": 2153,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -7172,9 +5934,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002252221107483,
+                                    0.9002253413200378,
                                     0.0,
-                                    0.4354245364665985,
+                                    0.4354245960712433,
                                     0.0
                                 ],
                                 "scale": [
@@ -7188,7 +5950,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 3682,
+                    "id": 2150,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -7213,7 +5975,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 3581,
+            "id": 2049,
             "name": "mines",
             "transform": {
                 "position": [
@@ -7245,8 +6007,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Cube",
@@ -7286,7 +6048,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3687,
+                    "id": 2155,
                     "name": "freeze upgrade",
                     "transform": {
                         "position": [
@@ -7315,8 +6077,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Cube",
@@ -7356,7 +6118,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3688,
+                    "id": 2156,
                     "name": "bomb part 1",
                     "transform": {
                         "position": [
@@ -7385,8 +6147,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Cube",
@@ -7426,7 +6188,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3689,
+                    "id": 2157,
                     "name": "Depth upgrade",
                     "transform": {
                         "position": [
@@ -7451,7 +6213,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 3686,
+            "id": 2154,
             "name": "upgrades",
             "transform": {
                 "position": [
@@ -7474,54 +6236,9 @@
         },
         {
             "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "color": [
-                            0.6225490570068359,
-                            0.2563437223434448,
-                            0.2563437223434448
-                        ],
-                        "innerAngle": 20.0,
-                        "intensity": 20.5,
-                        "outerAngle": 30.0,
-                        "range": 76.0,
-                        "type": 0
-                    },
-                    "id": 1,
-                    "type": "LightComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 3690,
-            "name": "Empty Node",
-            "transform": {
-                "position": [
-                    -36.007415771484375,
-                    -0.5782852172851563,
-                    -68.70626068115234
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
-        },
-        {
-            "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 3691,
+            "id": 2158,
             "name": "Stone",
             "prefab": "Stone.json",
             "transform": {
@@ -7547,7 +6264,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 3692,
+            "id": 2159,
             "name": "Stone",
             "prefab": "Stone.json",
             "transform": {
@@ -7573,7 +6290,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 3693,
+            "id": 2160,
             "name": "Stone",
             "prefab": "Stone.json",
             "transform": {
@@ -7599,7 +6316,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 3694,
+            "id": 2161,
             "name": "Stone",
             "prefab": "Stone.json",
             "transform": {
@@ -7628,7 +6345,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3696,
+                    "id": 2163,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7654,7 +6371,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3698,
+                    "id": 2165,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7680,7 +6397,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3700,
+                    "id": 2167,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7706,7 +6423,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3702,
+                    "id": 2169,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7732,7 +6449,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3704,
+                    "id": 2171,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7758,7 +6475,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3706,
+                    "id": 2173,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7784,7 +6501,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3708,
+                    "id": 2175,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7810,7 +6527,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3710,
+                    "id": 2177,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7836,7 +6553,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3712,
+                    "id": 2179,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7862,7 +6579,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3714,
+                    "id": 2181,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7888,7 +6605,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3716,
+                    "id": 2183,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7914,7 +6631,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3718,
+                    "id": 2185,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7940,7 +6657,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3720,
+                    "id": 2187,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7966,7 +6683,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3722,
+                    "id": 2189,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -7992,7 +6709,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3724,
+                    "id": 2191,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -8018,7 +6735,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3726,
+                    "id": 2193,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -8044,7 +6761,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3728,
+                    "id": 2195,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -8070,7 +6787,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3730,
+                    "id": 2197,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -8091,18 +6808,961 @@
                             1.0
                         ]
                     }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 2199,
+                    "name": "TinFish",
+                    "prefab": "TinFish.json",
+                    "transform": {
+                        "position": [
+                            -11.461118698120117,
+                            40.722999572753906,
+                            37.067657470703125
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 2201,
+                    "name": "TinFish",
+                    "prefab": "TinFish.json",
+                    "transform": {
+                        "position": [
+                            -7.685218811035156,
+                            38.30701446533203,
+                            36.143985748291016
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 2203,
+                    "name": "TinFish",
+                    "prefab": "TinFish.json",
+                    "transform": {
+                        "position": [
+                            -11.329045295715332,
+                            37.592010498046875,
+                            41.56953811645508
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 2205,
+                    "name": "TinFish",
+                    "prefab": "TinFish.json",
+                    "transform": {
+                        "position": [
+                            -1.9757194519042969,
+                            37.40970993041992,
+                            36.94211959838867
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 2207,
+                    "name": "TinFish",
+                    "prefab": "TinFish.json",
+                    "transform": {
+                        "position": [
+                            0.5304861068725586,
+                            38.61565399169922,
+                            40.04479217529297
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 2209,
+                    "name": "TinFish",
+                    "prefab": "TinFish.json",
+                    "transform": {
+                        "position": [
+                            -7.623406887054443,
+                            14.345687866210938,
+                            -29.944252014160156
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 2211,
+                    "name": "TinFish",
+                    "prefab": "TinFish.json",
+                    "transform": {
+                        "position": [
+                            -3.8406333923339844,
+                            16.844364166259766,
+                            -31.430191040039063
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 2213,
+                    "name": "TinFish",
+                    "prefab": "TinFish.json",
+                    "transform": {
+                        "position": [
+                            -5.047752380371094,
+                            15.33603286743164,
+                            -31.745887756347656
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 3695,
+            "id": 2162,
             "name": "Fish",
             "transform": {
                 "position": [
                     10.266968727111816,
                     -49.611202239990234,
                     -84.9705581665039
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    0.6225490570068359,
+                                    0.2563437223434448,
+                                    0.2563437223434448
+                                ],
+                                "innerAngle": 20.0,
+                                "intensity": 10.0,
+                                "outerAngle": 30.0,
+                                "range": 20.0,
+                                "type": 0
+                            },
+                            "id": 1,
+                            "type": "LightComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 2216,
+                    "name": "CaveLight",
+                    "transform": {
+                        "position": [
+                            -15.90798568725586,
+                            -20.85666847229004,
+                            -1.5790977478027344
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    0.6225490570068359,
+                                    0.2563437223434448,
+                                    0.2563437223434448
+                                ],
+                                "innerAngle": 20.0,
+                                "intensity": 10.0,
+                                "outerAngle": 30.0,
+                                "range": 20.0,
+                                "type": 0
+                            },
+                            "id": 1,
+                            "type": "LightComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 2217,
+                    "name": "CaveLight",
+                    "transform": {
+                        "position": [
+                            -7.154716491699219,
+                            -18.827266693115234,
+                            -17.145999908447266
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 2215,
+            "name": "Lights",
+            "transform": {
+                "position": [
+                    -24.381668090820313,
+                    20.278383255004883,
+                    -56.95241928100586
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "collisionLayerMask": 32,
+                                "numAabb": 0,
+                                "numObb": 1,
+                                "numSphere": 0,
+                                "obbExtX0": 3.9000000953674316,
+                                "obbExtY0": 4.0,
+                                "obbExtZ0": 12.0,
+                                "obbOffX0": 0.0,
+                                "obbOffY0": 0.0,
+                                "obbOffZ0": 0.0,
+                                "obbRotX0": 0.542797327041626,
+                                "obbRotY0": -0.684169352054596,
+                                "obbRotZ0": 5.7686055043859596e-08
+                            },
+                            "id": 1,
+                            "type": "TriggerComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "damage": 5.0,
+                                "direction": [
+                                    0.0,
+                                    0.0,
+                                    1.0
+                                ],
+                                "zone": 1
+                            },
+                            "id": 2,
+                            "type": "HazardComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "busName": "WaterSFX",
+                                "looping": true,
+                                "pitch": 1.0,
+                                "soundGuid": 1823816424439284859,
+                                "startTimeSeconds": 0.0,
+                                "stereoPan": 0.0,
+                                "volumeDb": 0.0
+                            },
+                            "id": 5,
+                            "type": "AudioPlayerComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": "CurrentHazard.lua"
+                            },
+                            "id": 3,
+                            "type": "ScriptComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "acceleration": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "angularVelocityRange": [
+                                    0.0,
+                                    0.0
+                                ],
+                                "billboardOffset": [
+                                    0.0,
+                                    0.0
+                                ],
+                                "bursts": [],
+                                "colorOverLifetime": [
+                                    {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "time": 0.0
+                                    },
+                                    {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "time": 1.0
+                                    }
+                                ],
+                                "coneAngle": 25.0,
+                                "debugDraw": false,
+                                "direction": [
+                                    0.0,
+                                    0.0,
+                                    1.0
+                                ],
+                                "directionMode": 1,
+                                "directionSpread": 0.0,
+                                "duration": 5.0,
+                                "emissionRate": 50.0,
+                                "emissionRateOverDistance": 0.0,
+                                "emissionRateRange": [
+                                    5.0,
+                                    15.0
+                                ],
+                                "emissionShape": 3,
+                                "fsDisplayName": "Light.FS",
+                                "fsGUID": 5121821445021654134,
+                                "gravityModifier": 0.0,
+                                "gsDisplayName": "Particle.GS",
+                                "gsGUID": 698209572438075209,
+                                "heightRange": [
+                                    0.10000000149011612,
+                                    0.10000000149011612
+                                ],
+                                "inheritVelocity": 0.0,
+                                "lifetimeRange": [
+                                    1.0,
+                                    2.0
+                                ],
+                                "looping": true,
+                                "maxParticles": 1000,
+                                "orbitPoints": [],
+                                "particleSheet": false,
+                                "playOnAwake": true,
+                                "randomSeed": 220246503,
+                                "randomSeedEachPlay": false,
+                                "randomizeEmissionRate": false,
+                                "rotationOverLifetime": {
+                                    "points": [
+                                        {
+                                            "controlPoint1": [
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "controlPoint2": [
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "position": [
+                                                0.0,
+                                                0.0
+                                            ]
+                                        },
+                                        {
+                                            "controlPoint1": [
+                                                1.0,
+                                                0.0
+                                            ],
+                                            "controlPoint2": [
+                                                1.0,
+                                                0.0
+                                            ],
+                                            "position": [
+                                                1.0,
+                                                0.0
+                                            ]
+                                        }
+                                    ],
+                                    "type": 0
+                                },
+                                "rotationRange": [
+                                    0.0,
+                                    360.0
+                                ],
+                                "shapeBoxSize": [
+                                    7.800000190734863,
+                                    8.0,
+                                    24.0
+                                ],
+                                "shapeRadius": 1.0,
+                                "sheetColumns": 1,
+                                "sheetRows": 1,
+                                "simulationSpace": 1,
+                                "sizeOverLifetime": {
+                                    "points": [
+                                        {
+                                            "controlPoint1": [
+                                                0.0,
+                                                1.0
+                                            ],
+                                            "controlPoint2": [
+                                                0.0,
+                                                1.0
+                                            ],
+                                            "position": [
+                                                0.0,
+                                                1.0
+                                            ]
+                                        },
+                                        {
+                                            "controlPoint1": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "controlPoint2": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "position": [
+                                                1.0,
+                                                1.0
+                                            ]
+                                        }
+                                    ],
+                                    "type": 0
+                                },
+                                "speedRange": [
+                                    5.0,
+                                    5.0
+                                ],
+                                "startColorMode": 1,
+                                "startColorRange": [
+                                    [
+                                        1.0,
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ],
+                                    [
+                                        1.0,
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                ],
+                                "startDelay": 0.0,
+                                "targetPoint": [
+                                    0.0,
+                                    5.0,
+                                    0.0
+                                ],
+                                "textureDisplayName": "White",
+                                "textureGUID": 13855953862202670664,
+                                "tileIndex": 0,
+                                "tileRange": [
+                                    0,
+                                    0
+                                ],
+                                "tileSelection": 0,
+                                "timeScale": 1.0,
+                                "transparent": true,
+                                "turbulenceFrequency": 1.0,
+                                "turbulenceStrength": 0.0,
+                                "updateRate": 0.0,
+                                "velocityOverLifetime": {
+                                    "points": [
+                                        {
+                                            "controlPoint1": [
+                                                0.0,
+                                                1.0
+                                            ],
+                                            "controlPoint2": [
+                                                0.0,
+                                                1.0
+                                            ],
+                                            "position": [
+                                                0.0,
+                                                1.0
+                                            ]
+                                        },
+                                        {
+                                            "controlPoint1": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "controlPoint2": [
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "position": [
+                                                1.0,
+                                                1.0
+                                            ]
+                                        }
+                                    ],
+                                    "type": 0
+                                },
+                                "vsDisplayName": "Particle.VS",
+                                "vsGUID": 697027261207849031,
+                                "widthRange": [
+                                    0.10000000149011612,
+                                    0.10000000149011612
+                                ]
+                            },
+                            "id": 4,
+                            "type": "ParticleEmitterComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 2219,
+                    "name": "CurrentHazard",
+                    "transform": {
+                        "position": [
+                            -4.828571319580078,
+                            -4.800664901733398,
+                            -2.6671981811523438
+                        ],
+                        "rotation": [
+                            0.9075751900672913,
+                            0.25254595279693604,
+                            -0.32317301630973816,
+                            0.08992757648229599
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 2218,
+            "name": "Currents",
+            "transform": {
+                "position": [
+                    26.396663665771484,
+                    -5.827633857727051,
+                    -70.1302490234375
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 2220,
+            "name": "TinFish",
+            "prefab": "TinFish.json",
+            "transform": {
+                "position": [
+                    2.1071462631225586,
+                    -11.23104476928711,
+                    -36.21138000488281
+                ],
+                "rotation": [
+                    -4.371138828673793e-08,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Pod_Exterior",
+                                "meshGUID": 7445482948709711179,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "PodExterior",
+                                "textureGUID": 7599848563937726273,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "friction": 0.20000000298023224,
+                                "h": 0.0,
+                                "halfExtentsX": 0.0,
+                                "halfExtentsY": 0.0,
+                                "halfExtentsZ": 0.0,
+                                "layer": 0,
+                                "mass": 1.0,
+                                "meshGUID": 7445482948709711179,
+                                "motionType": 0,
+                                "offsetX": 0.0,
+                                "offsetY": 0.0,
+                                "offsetZ": 0.0,
+                                "r": 0.0,
+                                "restitution": 0.0,
+                                "shapeType": 4
+                            },
+                            "id": 2,
+                            "type": "PhysicsComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 2223,
+                    "name": "Pod Exterior",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Pod_Door",
+                                        "meshGUID": 10773550875263732350,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "PodDoor",
+                                        "textureGUID": 4743341834037859640,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "friction": 0.20000000298023224,
+                                        "h": 0.0,
+                                        "halfExtentsX": 0.0,
+                                        "halfExtentsY": 0.0,
+                                        "halfExtentsZ": 0.0,
+                                        "layer": 0,
+                                        "mass": 1.0,
+                                        "meshGUID": 10773550875263732350,
+                                        "motionType": 0,
+                                        "offsetX": 0.0,
+                                        "offsetY": 0.0,
+                                        "offsetZ": 0.0,
+                                        "r": 0.0,
+                                        "restitution": 0.0,
+                                        "shapeType": 4
+                                    },
+                                    "id": 2,
+                                    "type": "PhysicsComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 2225,
+                            "name": "Door",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    1.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 2224,
+                    "name": "Pod Door",
+                    "transform": {
+                        "position": [
+                            -0.5377653241157532,
+                            0.0,
+                            -1.242548942565918
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 2226,
+                    "name": "InteractionButton",
+                    "transform": {
+                        "position": [
+                            0.0083770751953125,
+                            1.283616065979004,
+                            0.015195846557617188
+                        ],
+                        "rotation": [
+                            4.371138828673793e-08,
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "scale": [
+                            4.0,
+                            4.0,
+                            4.0
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "button": 2226,
+                        "drone": 1945,
+                        "hasTransitionPeriod": false,
+                        "reach": 1.0,
+                        "targetSceneName": "BoatScene"
+                    },
+                    "id": 1,
+                    "type": "PodComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 2222,
+            "name": "DivesitePod",
+            "transform": {
+                "position": [
+                    -23.44609260559082,
+                    -40.60582733154297,
+                    54.956356048583984
                 ],
                 "rotation": [
                     1.0,
