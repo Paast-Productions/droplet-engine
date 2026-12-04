@@ -122,6 +122,9 @@ void Scene::Update()
 
     if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
     {
+        if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipHotReloadScripts))
+            Script::ScriptSystem::Get().ReloadChangedScripts();
+        
         for (const auto &root : m_roots)
         {
             if (root == nullptr || !this->IsActive())
@@ -245,7 +248,7 @@ void Scene::PostRender()
     m_lights.clear();
 }
 
-std::shared_ptr<Node> Scene::AddNode(const std::string &p_name) // TODO: (SCENE) Make weak pointer
+std::shared_ptr<Node> Scene::AddNode(const std::string &p_name, bool p_skipActiveChange) // TODO: (SCENE) Make weak pointer
 {
     ZoneScoped;
     ZoneText(m_name.c_str(), m_name.size());
@@ -257,7 +260,7 @@ std::shared_ptr<Node> Scene::AddNode(const std::string &p_name) // TODO: (SCENE)
 
     node->Construct();
 
-    if (m_active)
+    if (m_active && !p_skipActiveChange)
     {
         node->Start();
     }
@@ -267,19 +270,18 @@ std::shared_ptr<Node> Scene::AddNode(const std::string &p_name) // TODO: (SCENE)
 
 void Scene::SetRoot(const std::shared_ptr<Node> &p_node, bool p_makeRoot, bool p_skipActiveChange) // TODO: (SCENE) Make weak pointer
 {
-    ZoneScoped;
-    ZoneText(m_name.c_str(), m_name.size());
-
     if (!p_makeRoot)
     {
         RemoveRoot(p_node, p_skipActiveChange);
         return;
     }
 
+    ZoneScoped;
+    ZoneText(m_name.c_str(), m_name.size());
+
     // Ensure node is not already a root node
     if (std::find(m_roots.begin(), m_roots.end(), p_node) != m_roots.end())
     {
-		//throw std::runtime_error("Cannot add Node '" + p_node->GetName() + "' as a root: Node is already a root of this Scene.");
         return;
     }
 
@@ -287,6 +289,7 @@ void Scene::SetRoot(const std::shared_ptr<Node> &p_node, bool p_makeRoot, bool p
     if (!p_node->GetParent().expired())
 	{
 		throw std::runtime_error("Cannot add Node '" + p_node->GetName() + "' as a root: Node has a parent.");
+        return;
     }
 
     m_roots.push_back(p_node);
@@ -479,7 +482,7 @@ std::vector<std::weak_ptr<Node>> Scene::GetNodesFullyInFrustum(const Math::Frust
 }
 
 void Scene::GetNodesInShape(const Math::AABB& p_shape, std::vector<std::weak_ptr<Node>>& p_nodes, CollisionLayer p_layerMask)
-{
+{       
     m_octree.GetNodesFromAABB(p_shape, p_nodes, p_layerMask);
 }
 
@@ -511,15 +514,18 @@ std::weak_ptr<Droplet::Physics> Scene::GetPhysics()
 
 std::shared_ptr<Node> Scene::LoadNodeFromFile(const std::string& p_filepath, std::optional<glm::vec3> p_overridePosition)
 {
-    SceneSerializer serializer;
     nlohmann::json json = Droplet::Core::JsonIO::ReadRecursive(std::filesystem::path(ROOT_PATH "/GameData/Prefabs"), p_filepath);
 
+    SceneSerializer serializer;
 	auto node = serializer.DeserializeLonsesomeNode(json, *this, p_overridePosition);
 
-	std::string relativePath = std::filesystem::relative(
-        std::filesystem::absolute(p_filepath), 
-        std::filesystem::path(ROOT_PATH)
-    ).string();
+	std::string relativePath = p_filepath;
+
+	// If path is not relative to the Prefabs directory, remove everything before the Prefabs directory
+	if (relativePath.find("Prefabs/") != std::string::npos || relativePath.find("Prefabs\\") != std::string::npos)
+	{
+		relativePath = relativePath.substr(relativePath.find("Prefabs") + 8);
+	}
 
 	node->SetPrefabPath(relativePath);
 

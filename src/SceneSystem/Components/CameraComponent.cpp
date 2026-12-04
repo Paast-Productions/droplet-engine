@@ -14,7 +14,7 @@ namespace
 {
 	/// The renderer's built-in effects, in the order the inspector lists them
 	constexpr PostEffect C_POST_EFFECTS[] = {
-		PostEffect::Grayscale, PostEffect::Contrast, PostEffect::Invert, PostEffect::Blur, PostEffect::AutoExposure
+		PostEffect::Grayscale, PostEffect::Contrast, PostEffect::Invert, PostEffect::Blur, PostEffect::AutoExposure, PostEffect::Noise
 	};
 
 	/// What an effect's amount means; nullptr if the effect has no amount
@@ -25,7 +25,46 @@ namespace
 		case PostEffect::Contrast: return "Contrast";      // 1 = unchanged
 		case PostEffect::Blur: return "Radius (px)";
 		case PostEffect::AutoExposure: return "Brightness"; // 1 = mid grey
+		case PostEffect::Noise: return "Noise";
 		default: return nullptr;
+		}
+	}
+}
+
+void CameraComponent::AddEffect(const std::string &p_effect)
+{
+	PostEffect effect = ToEnum(p_effect);
+	if (effect == PostEffect::Unknown)
+		return;
+	
+	m_postEffects.push_back({.effect = effect, .amount = 1.0f});
+}
+
+void CameraComponent::RemoveEffect(const std::string &p_effect)
+{
+	PostEffect effect = ToEnum(p_effect);
+	int i = 0;
+	for (auto effectDesc : m_postEffects)
+	{
+		if (effectDesc.effect == effect)
+		{
+			m_postEffects.erase(m_postEffects.begin() + i);
+			break;
+		}
+		++i;
+	}
+}
+
+void CameraComponent::SetEffectAmount(const std::string &p_effect, float p_amount)
+{
+	PostEffect effect = ToEnum(p_effect);
+	
+	for (auto& effectDesc : m_postEffects)
+	{
+		if (effectDesc.effect == effect)
+		{
+			effectDesc.amount = p_amount;
+			break;
 		}
 	}
 }
@@ -40,16 +79,32 @@ void CameraComponent::StartImpl()
 
 void CameraComponent::LateUpdateImpl()
 {
-	Transform &t = GetOwner()->GetTransform();
+	if (m_camPosDirty)
+	{
+		Transform &t = GetOwner()->GetTransform();
 
-	m_camera.SetPosition(t.GetPosition(Transform::Space::World));
-	m_camera.SetOrientation(t.GetRotation(Transform::Space::World));
+		m_camera.SetPosition(t.GetPosition(Transform::Space::World));
+		m_camera.SetOrientation(t.GetRotation(Transform::Space::World));
 
-	m_frustum = m_camera.GetFrustum();
+		m_frustum = m_camera.GetFrustum();
+	}
+
+	m_camPosDirty = true;
 }
 
 void CameraComponent::QueueRenderImpl()
 {
+	if (m_camPosDirty)
+	{
+		Transform &t = GetOwner()->GetTransform();
+
+		m_camera.SetPosition(t.GetPosition(Transform::Space::World));
+		m_camera.SetOrientation(t.GetRotation(Transform::Space::World));
+
+		m_frustum = m_camera.GetFrustum();
+		m_camPosDirty = false;
+	}
+
 	if (m_dirty)
 	{
 		// same id, new size: the renderer replaces the image

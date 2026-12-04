@@ -223,26 +223,8 @@ Render::PreparedFrame Vulkan::Prepare(
 
     Render::PreparedFrame frame;
     frame.time = world.time;
-    
-    // Hardcoded light
-    
     frame.lights = world.lights;
-    /*{
-        {
-            .positionAndRange = glm::vec4(-5, 5, 0, 20),
-            .colorAndIntensity = glm::vec4(1, 0, 0, 5)
-        },
-        {
-            .positionAndRange = glm::vec4(5, 5, 0, 20),
-            .colorAndIntensity = glm::vec4(0, 0, 1, 5)
-        },
-        {
-            .positionAndRange = glm::vec4(0, 5, 10, 20),
-            .colorAndIntensity = glm::vec4(0, 1, 0, 5)
-        }
-    };
-    */
-    
+
     // 2. streamed dynamic meshes, packed once
     const auto packedStreamed = PackStreamedMeshes(world, plans, frame);
     const bool usesVertexColor = std::ranges::any_of(world.cameras, [](const Common::CameraRenderData& camera)
@@ -277,7 +259,7 @@ Render::PreparedFrame Vulkan::Prepare(
         const glm::mat4 proj = camera.camera.GetProjectionMatrix();
 
         const auto settings = std::ranges::find(world.viewSettings, camera.target.id, &Render::ViewSettings::targetId);
-        
+
         Render::DrawList list{
             .name = settings != world.viewSettings.end()
                         ? settings->name
@@ -290,7 +272,9 @@ Render::PreparedFrame Vulkan::Prepare(
             .target = target,
             .history = plan.needsHistory ? gpu.GetOrCreateHistory(target) : Render::TargetHandle{},
             .presented = !presentedFound && target == presented,
-            .effects = settings != world.viewSettings.end() && !settings->effects.empty() ? settings->effects : camera.postEffects,
+            .effects = settings != world.viewSettings.end() && !settings->effects.empty()
+                           ? settings->effects
+                           : camera.postEffects,
         };
         presentedFound = presentedFound || list.presented;
 
@@ -344,33 +328,34 @@ Render::PreparedFrame Vulkan::Prepare(
         // draws: per object the camera sees, with the pipeline for its shader and this view's attachment formats
         // (built on first use)
         list.items.reserve(camera.renderData.size());
-        std::vector<std::pair<float, Render::DrawItem>> transparentItems; // with their view-space depth
+        std::vector<std::pair<float, Render::DrawItem>> transparentItems; // with their squared distance to the camera
         std::vector<std::pair<std::uint32_t, Render::DynamicDrawItem>> rankedDynamic;
         for (const Common::RenderData& source : camera.renderData)
         {
             if (source.textData)
             {
                 ZoneScopedN("Text / PrepareDraw")
-                
+
                 const Common::TextData& text = *source.textData;
-                
+
                 if (!text.glyphInstances || text.glyphInstances->empty())
                     continue;
-                
+
                 const Render::TextureHandle fontTexture = gpu.FindTexture(text.fontGUID);
                 if (!fontTexture.IsValid())
                     continue;
-                
+
                 const auto& instances = *text.glyphInstances;
                 if (instances.size() > std::numeric_limits<uint32_t>::max() - frame.glyphInstances.size())
                     throw std::runtime_error("Too many glyph instances in prepared frame.");
-                
+
                 const auto firstInstance = static_cast<uint32_t>(frame.glyphInstances.size());
-                
+
                 frame.glyphInstances.insert(frame.glyphInstances.end(), instances.begin(), instances.end());
-                
-                const auto pipeline = context.pipelines.GetOrCreate(context.textPass.MakePipelineDesc(colorFormat, context.depthFormat));
-                
+
+                const auto pipeline = context.pipelines.GetOrCreate(
+                    context.textPass.MakePipelineDesc(colorFormat, context.depthFormat));
+
                 list.textItems.push_back(Render::TextDrawItem{
                         .model = source.transform,
                         .color = text.color,
@@ -380,10 +365,10 @@ Render::PreparedFrame Vulkan::Prepare(
                         .instanceCount = static_cast<uint32_t>(instances.size())
                     }
                 );
-                
+
                 continue;
             }
-            
+
             const ShaderGroup objectShaders{
                 .vertex = source.vsData.guid,
                 .tessControl = source.tcsData.guid,
@@ -411,12 +396,14 @@ Render::PreparedFrame Vulkan::Prepare(
                     continue;
                 // particles have their own vertex layout, so scene shaders cannot stand in for them
                 const ShaderGroup shaders = vertexColor
-                                                ? ShaderGroup{ .vertex = DrawPass::VERTEX_COLOR_SHADER,
-                                                              .fragment = DrawPass::VERTEX_COLOR_SHADER}
+                                                ? ShaderGroup{
+                                                    .vertex = DrawPass::VERTEX_COLOR_SHADER,
+                                                    .fragment = DrawPass::VERTEX_COLOR_SHADER
+                                                }
                                                 : context.shaders.Resolve(
-                                                    objectShaders, particle 
-                                                    ? ShaderGroup() 
-                                                    : defaultShaders);
+                                                    objectShaders, particle
+                                                                       ? ShaderGroup()
+                                                                       : defaultShaders);
                 if (!shaders.IsValid())
                     continue;
 
@@ -425,7 +412,7 @@ Render::PreparedFrame Vulkan::Prepare(
                                                           : materialOf(source.texData);
                 const Render::PipelineHandle pipeline = context.pipelines.GetOrCreate(
                     context.scenePass.MakeMeshPipelineDesc(shaders,
-                        mesh, colorFormat, context.depthFormat, source.transparent));
+                                                           mesh, colorFormat, context.depthFormat, source.transparent));
                 const bool blended = vertexColor || particle || source.transparent;
 
                 if (mesh.id != C_INVALID_GUID)
@@ -435,12 +422,18 @@ Render::PreparedFrame Vulkan::Prepare(
                     if (!handle.IsValid())
                         continue;
                     Render::DrawItem item{
-                        .model = source.transform, .pipeline = pipeline, .mesh = handle, .material = material
+                        .model = source.transform,
+                        .pipeline = pipeline,
+                        .mesh = handle,
+                        .material = material
                     };
                     if (!mesh.depthTest)
                         list.lateItems.push_back(std::move(item));
                     else if (blended)
-                        transparentItems.emplace_back((view * source.transform[3]).z, std::move(item));
+                    {
+                        const glm::vec3 offset = glm::vec3(source.transform[3]) - list.cameraPosition;
+                        transparentItems.emplace_back(glm::dot(offset, offset), std::move(item));
+                    }
                     else
                         list.items.push_back(std::move(item));
                     continue;
@@ -488,7 +481,10 @@ Render::PreparedFrame Vulkan::Prepare(
                 .material = material
             };
             if (source.transparent)
-                transparentItems.emplace_back((view * source.transform[3]).z, std::move(item));
+            {
+                const glm::vec3 offset = glm::vec3(source.transform[3]) - list.cameraPosition;
+                transparentItems.emplace_back(glm::dot(offset, offset), std::move(item));
+            }
             else
                 list.items.push_back(std::move(item));
         }
@@ -496,8 +492,8 @@ Render::PreparedFrame Vulkan::Prepare(
 
         BatchDynamicItems(rankedDynamic, list.dynamicItems);
 
-        // transparent draws blend over what is behind them: farthest first (view space looks down -Z)
-        std::ranges::stable_sort(transparentItems, {}, &std::pair<float, Render::DrawItem>::first);
+        // transparent draws blend over what is behind them: farthest from the camera first
+        std::ranges::stable_sort(transparentItems, std::ranges::greater{}, &std::pair<float, Render::DrawItem>::first);
         for (auto& [depth, item] : transparentItems)
             list.items.push_back(std::move(item));
 

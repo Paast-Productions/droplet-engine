@@ -20,10 +20,11 @@ using namespace Droplet::Scene;
 namespace
 {
     /// @brief Gets the nodes a drag of p_dragged should move. If the dragged node is part of a multi-selection, all
-    /// selected nodes are moved. Nodes whose ancestor is also moved are excluded, since they follow their ancestor.
+    /// selected nodes are moved.
     std::vector<std::weak_ptr<Node>> GetDraggedNodes(
         const InteractionState &p_state,
-        const std::weak_ptr<Node> &p_dragged)
+        const std::weak_ptr<Node> &p_dragged,
+        bool p_includeChildren = false)
     {
         std::vector<std::weak_ptr<Node>> candidates;
 
@@ -36,7 +37,13 @@ namespace
             candidates.push_back(p_dragged);
         }
 
+		if (p_includeChildren)
+		{
+			return candidates;
+		}
+
         std::vector<std::weak_ptr<Node>> result;
+		result.reserve(candidates.size());
 
         for (const auto &weakNode : candidates)
         {
@@ -230,7 +237,7 @@ void HierarchyWindow::RenderImpl()
             if (draggedNode)
             {
                 // Remove all dragged nodes from their current parents, if any.
-                for (const auto &node : GetDraggedNodes(m_editorContext->GetInteractionState(), draggedNode->shared_from_this()))
+                for (const auto &node : GetDraggedNodes(m_editorContext->GetInteractionState(), draggedNode->shared_from_this(), true))
                 {
                     auto oldParent = node.lock()->GetParent();
 
@@ -376,7 +383,8 @@ void HierarchyWindow::RenderImpl()
                 {
                     for (const auto &weakNode : GetDraggedNodes(
                         m_editorContext->GetInteractionState(),
-                        draggedNodeShared))
+                        draggedNodeShared, 
+                        true))
                     {
                         auto node = weakNode.lock();
                         if (!node)
@@ -506,8 +514,9 @@ void HierarchyWindow::RenderImpl()
 
     if (m_pasteRequested)
     {
+        EditorShortcuts::GetInstance().PasteNodes(*m_editorContext, m_pasteParent);
         m_pasteRequested = false;
-        EditorShortcuts::GetInstance().PasteNodes(*m_editorContext);
+		m_pasteParent.reset();
     }
 
     DrawRenamePopup();
@@ -618,22 +627,51 @@ void HierarchyWindow::DrawSceneWindow()
 
     if (ImGui::BeginMenu("Loaded Scenes"))
     {
-		auto &loadedScenes = m_editorContext->GetEngine().GetSceneManager().GetScenes();
+        auto &loadedScenes = m_editorContext->GetEngine().GetSceneManager().GetScenes();
 
-		for (const auto &[sceneName, scene] : loadedScenes)
-		{
-			if (ImGui::MenuItem(sceneName.c_str()))
-			{
-                auto &sceneManager = m_editorContext->GetEngine().GetSceneManager();
-                sceneManager.DeactivateScene(m_editorContext->GetActiveScene().lock()->GetName());
+        for (const auto &[sceneName, scene] : loadedScenes)
+        {
+            if (ImGui::BeginMenu(sceneName.c_str()))
+            {
+                bool isActiveScene = (m_editorContext->GetActiveScene().lock() == scene);
+                bool isSceneActive = scene->IsActive();
 
-				m_editorContext->SetActiveScene(sceneName);
+                if (isActiveScene)
+                {
+                    ImGui::Text("Focused Scene");
+				}
+                else
+                {
+                    ImGui::BeginDisabled(!isSceneActive);
+                    if (ImGui::Button("Focus Scene"))
+                    {
+                        m_editorContext->SetActiveScene(sceneName);
 
-                std::strncpy(fileName, sceneName.c_str(), sceneName.size() - 1);
-                fileName[sceneName.size() - 1] = '\0';
-			}
-		}
-		ImGui::EndMenu();
+                        std::strncpy(fileName, sceneName.c_str(), sceneName.size() - 1);
+                        fileName[sceneName.size() - 1] = '\0';
+                    }
+                    ImGui::EndDisabled();
+                }
+
+				ImGui::BeginDisabled(isActiveScene);
+                if (ImGui::Checkbox("Active", &isSceneActive))
+                {
+                    if (isSceneActive)
+                    {
+                        m_editorContext->GetEngine().GetSceneManager().ActivateScene(sceneName);
+                    }
+                    else
+                    {
+                        m_editorContext->GetEngine().GetSceneManager().DeactivateScene(sceneName);
+					}
+                }
+				ImGui::EndDisabled();
+
+                ImGui::EndMenu();
+            }
+        }
+
+        ImGui::EndMenu();
     }
 }
 
@@ -804,7 +842,7 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
 
             if (ImGui::MenuItem("Duplicate Node"))
             {
-                m_nodesToDuplicate = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node);
+                m_nodesToDuplicate = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node, true);
             }
 
             ImGui::Separator();
@@ -826,6 +864,7 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
             if (ImGui::MenuItem("Paste", "Ctrl+V"))
             {
                 m_pasteRequested = true;
+				m_pasteParent = p_node;
             }
 
             ImGui::Separator();
@@ -837,7 +876,7 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
 
             if (ImGui::MenuItem("Move to Root", nullptr, false, !node->GetParent().expired()))
             {
-                m_nodesToUnparent = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node);
+                m_nodesToUnparent = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node, true);
             }
 
             if (ImGui::MenuItem("Focus Camera"))
@@ -886,7 +925,8 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
                     {
                         m_nodesToReparent = GetDraggedNodes(
                             m_editorContext->GetInteractionState(),
-                            draggedNodeShared);
+                            draggedNodeShared, 
+                            true);
 
                         m_newParent = p_node;
                     }

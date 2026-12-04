@@ -18,6 +18,15 @@
 #include <tracy/public/tracy/Tracy.hpp>
 #include <tracy/public/tracy/TracyLua.hpp>
 #include <Component.hpp>
+#include <SceneSystem/Components/HealthComponent.hpp>
+#include <SceneSystem/Components/HazardComponent.hpp>
+#include <SceneSystem/Components/CollectibleTypeComponent.hpp>
+#include <SceneSystem/Components/PlayerComponent.hpp>
+#include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/MeshComponent.hpp>
+#include <SceneSystem/Components/PhysicsComponent.hpp>
+#include <SceneSystem/Components/PodComponent.hpp>
+#include <SceneSystem/Behaviour.hpp>
 #include <HealthComponent.hpp>
 #include <HazardComponent.hpp>
 #include <PlayerComponent.hpp>
@@ -28,22 +37,22 @@
 #include <Behaviour.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
-#include <TextComponent.hpp>
-#include <SceneSystem/Items/Item.hpp>
-#include <SceneSystem/Items/ItemRegistry.hpp>
+#include <SceneSystem/Components/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/AudioEmitterComponent.hpp>
+#include <SceneSystem/Components/TextComponent.hpp>
 #include <SceneSystem/Components/InteractableComponent.hpp>
 #include <SceneSystem/Components/LadderComponent.hpp>
-#include <SceneSystem/Components/AudioEmitterComponent.hpp>
-#include <AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
+#include <SceneSystem/Items/Item.hpp>
+#include <SceneSystem/Items/ItemRegistry.hpp>
+#include <SceneSystem/Components/ParticleEmitterComponent.hpp>
+#include <SceneSystem/Components/NavComponent.hpp>
 
 #include <print>
 #include <filesystem>
 #include <tuple>
 #include <algorithm>
 #include <vector>
-
-#include "AudioBehaviour.hpp"
 
 using namespace Droplet::Script;
 using namespace Droplet::Script::Bindings;
@@ -167,14 +176,13 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			return node.GetComponent<Scene::PlayerComponent>();
 		},
 		"GetPlayerBehaviour",
-		[](Scene::Node &node) -> Scene::PlayerBehaviour*
+		[](Scene::Node& node) -> std::shared_ptr<Scene::PlayerBehaviour>
 		{
-			auto playerComponent = node.GetComponent<Scene::PlayerComponent>();
-			if (playerComponent)
-			{
-				return playerComponent->GetPlayerBehaviourLua().get();
-			}
-			return nullptr;
+			auto scene = node.GetScene();
+			if (!scene)
+				return nullptr;
+
+			return scene->GetBehaviour<Scene::PlayerBehaviour>();
 		},
 		"GetAudioBehaviour",
 		[](Scene::Node &node, const std::string &p_name) -> Scene::AudioBehaviour*
@@ -216,11 +224,6 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetComponent<Scene::InteractableComponent>();
 		},
-		"GetLadderComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::LadderComponent>();
-		},
 		"GetCollectibleTypeComponent",
 		[](Scene::Node &node)
 		{
@@ -253,7 +256,23 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::TextComponent>();
-        }	
+        },	
+		"GetParticleEmitterComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::ParticleEmitterComponent>();
+		},
+		"GetPodComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::PodComponent>();
+		},
+		"GetNavComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::NavComponent>();
+		}
+		
 	);
 
 	LuaClassDefinition classDef;
@@ -276,7 +295,8 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetHealthComponent", "HealthComponent", {} },
 		{"GetPlayerComponent", "PlayerComponent", {} },
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
-		{"GetAudioBehaviour", "AudioBehaviour", {}}
+		{"GetAudioBehaviour", "AudioBehaviour", {} },
+		{"GetPodComponent", "PodComponent",{} }
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);

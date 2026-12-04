@@ -126,13 +126,27 @@ void Droplet::Script::ScriptManager::DeserializeBehaviour(Droplet::Scene::Behavi
 	}
 }
 
-void Droplet::Script::ScriptManager::TriggerComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+void Droplet::Script::ScriptManager::TriggerStayComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
 {
-	ZoneScoped;
-	
 	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
 	{
-		instance->OnTrigger(p_deltaTime, p_otherNode);
+		instance->OnTriggerStay(p_deltaTime, p_otherNode);
+	}
+}
+
+void Droplet::Script::ScriptManager::TriggerEnterComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+{
+	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
+	{
+		instance->OnTriggerEnter(p_deltaTime, p_otherNode);
+	}
+}
+
+void Droplet::Script::ScriptManager::TriggerExitComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+{
+	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
+	{
+		instance->OnTriggerExit(p_deltaTime, p_otherNode);
 	}
 }
 
@@ -346,8 +360,9 @@ void ScriptManager::LoadScript(const std::string &p_scriptFile)
 
 	if (scriptPath.empty())
 	{
-		throw std::runtime_error(
-			"Could not find script: " + p_scriptFile);
+		//throw std::runtime_error(
+			//"Could not find script: " + p_scriptFile);
+		return;
 	}
 
 	sol::load_result loadResult;

@@ -70,7 +70,7 @@ void cMain(uint3 pixel : SV_DispatchThreadID)
 
     // per-pixel effects
     default:
-        destinationImage[pixel.xy] = PostProcess::apply(sourceImage.SampleLevel(uv, 0.0f), postProcess);
+        destinationImage[pixel.xy] = PostProcess::apply(sourceImage.SampleLevel(uv, 0.0f), uv, postProcess);
         break;
     }
 }

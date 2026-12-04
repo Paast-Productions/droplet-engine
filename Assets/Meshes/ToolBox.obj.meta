@@ -1,0 +1,28 @@
+{
+    "resources": [
+        {
+            "displayName": "Cube",
+            "guid": 4752550894919702686,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Cube",
+            "type": 3
+        },
+        {
+            "displayName": "ToolBox",
+            "guid": 2540343458290505239,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "ToolBox",
+            "type": 3
+        }
+    ]
+}

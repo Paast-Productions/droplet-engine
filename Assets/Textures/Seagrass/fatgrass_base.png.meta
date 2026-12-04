@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "fatgrass_base",
+            "guid": 4790521728826876296,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "fatgrass_base",
+            "type": 1
+        }
+    ]
+}

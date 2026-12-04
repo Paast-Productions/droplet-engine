@@ -3,6 +3,7 @@ local state = "ALIVE"
 local deathTimer = 0.0
 local deathDuration = 3.0
 local sinkSpeed = 0.4
+local respawnPos = nil
 
 local screenAlpha = 0.0
 
@@ -18,6 +19,7 @@ function OnStart()
     health = self:GetHealthComponent()
     physics = self:GetPhysicsComponent()
     trans = self:GetTransform()
+    respawnPos = trans:GetPosition(TransformSpace.World)
 
     local player = self:GetPlayerComponent()
     pb = player:GetPlayerBehaviour()
@@ -60,8 +62,8 @@ function OnUpdate(dt)
             state = "RESPAWNING"
         end
     elseif state == "RESPAWNING" then
-        local newPos = Vec3.new(46.000, 12.000, -20.000)
-        trans:SetPosition(newPos)
+        -- local newPos = Vec3.new(46.000, 12.000, -20.000)        
+        trans:SetPosition(respawnPos)
         health:Heal(health:GetMaxHealth())
         local freezeLevel = pb:GetFreezeLevel()
         pb:IncreaseFreezeLevel(-freezeLevel)

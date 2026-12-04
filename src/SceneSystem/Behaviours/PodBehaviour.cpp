@@ -4,6 +4,7 @@
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Components/PodComponent.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/PlayerComponent.hpp>
 #include <Time.hpp>
 
 using namespace Droplet::Scene;
@@ -122,13 +123,23 @@ void PodBehaviour::RenderUIImpl()
 	{
 		ImGui::TableSetupColumn("Scene");
 		ImGui::TableSetupColumn("Node");
-
-		for (const auto &podComponent : m_podComponents)
+		//const auto &podComponent : m_podComponents
+		for (int i = 0; i < m_podComponents.size(); i++)
 		{
+			auto &podComponent = m_podComponents[i];
 			auto podComponentShared = podComponent.lock();
 			if (!podComponentShared)
 			{
+				m_podComponents.erase(m_podComponents.begin() + i);
+				i--;
 				continue; // Skip expired weak pointers
+			}
+
+			if (!podComponentShared->GetOwner())
+			{
+				m_podComponents.erase(m_podComponents.begin() + i);
+				i--;
+				continue;
 			}
 
 			auto scene = podComponentShared->GetOwner()->GetScene();
@@ -292,6 +303,13 @@ void PodBehaviour::BeginTransition(const std::string &p_targetSceneName, std::we
 		return; // No pod in the target scene, cannot transition
 	}
 
+	// Find the pod in the transition scene and set the target scene.
+	// To find out where the pod is headed in the transition scene.
+	if (auto podInPodScene = GetPodInScene("PodScene").lock())
+	{
+		podInPodScene->SetTargetSceneName(p_targetSceneName);
+	}
+
 	// If moving from the boat scene, set the pod player node's position and rotation 
 	// to match the boat player node's position and rotation relative to the pod node.
 	if (auto currentSceneShared = p_currentScene.lock())
@@ -305,7 +323,7 @@ void PodBehaviour::BeginTransition(const std::string &p_targetSceneName, std::we
 			auto podPlayerNode = podPod->GetPlayerNode().lock();
 
 			std::shared_ptr<Node> boatPlayerHeadNode = nullptr;
-			for (const auto &child : boatPlayerNode->GetChildren())
+			for (const auto &child : boatPlayerNode->GetChildren(true))
 			{
 				if (child->GetComponent<CameraComponent>())
 				{
@@ -315,7 +333,7 @@ void PodBehaviour::BeginTransition(const std::string &p_targetSceneName, std::we
 			}
 
 			std::shared_ptr<Node> podPlayerHeadNode = nullptr;
-			for (const auto &child : podPlayerNode->GetChildren())
+			for (const auto &child : podPlayerNode->GetChildren(true))
 			{
 				if (child->GetComponent<CameraComponent>())
 				{

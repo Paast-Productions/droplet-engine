@@ -62,12 +62,6 @@ void ScriptSystem::UpdateComponent(Droplet::Scene::Component *p_scriptComponent,
 	std::lock_guard<std::recursive_mutex> lock(m_mutex);
 
 	m_scriptManager.UpdateComponent(p_scriptComponent, p_deltaTime);
-
-	// Check for script file changes and reload if necessary, unless the SkipHotReloadScripts flag is set
-	if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipHotReloadScripts))
-	{
-		m_scriptManager.CheckForFileChanges();
-	}
 }
 
 void ScriptSystem::UpdateBehaviour(Droplet::Scene::Behaviour *p_scriptBehaviour, float p_deltaTime)
@@ -116,18 +110,33 @@ void Droplet::Script::ScriptSystem::DeserializeBehaviour(Droplet::Scene::Behavio
 	m_scriptManager.DeserializeBehaviour(p_scriptBehaviour, p_data);
 }
 
-void ScriptSystem::TriggerComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode )
+void ScriptSystem::TriggerStayComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode )
 {
-	//if(p_component.AlreadyTriggered) return
 	ZoneScoped;
 	std::lock_guard<std::recursive_mutex> lock(m_mutex);
 	
-	m_scriptManager.TriggerComponentScript(p_scriptComponent, p_deltaTime, p_otherNode);
+	m_scriptManager.TriggerStayComponentScript(p_scriptComponent, p_deltaTime, p_otherNode);
 	
 	if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipHotReloadScripts))
 	{
 		m_scriptManager.CheckForFileChanges();
 	}
+}
+
+void Droplet::Script::ScriptSystem::TriggerEnterComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+{
+	ZoneScoped;
+	std::lock_guard<std::recursive_mutex> lock(m_mutex);
+
+	m_scriptManager.TriggerEnterComponentScript(p_scriptComponent, p_deltaTime, p_otherNode);
+}
+
+void Droplet::Script::ScriptSystem::TriggerExitComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+{
+	ZoneScoped;
+	std::lock_guard<std::recursive_mutex> lock(m_mutex);
+
+	m_scriptManager.TriggerExitComponentScript(p_scriptComponent, p_deltaTime, p_otherNode);
 }
 
 void ScriptSystem::CreateComponentScript(Scene::Component *p_sciptComponent, const std::string &p_scriptFile)
@@ -209,6 +218,14 @@ std::string ScriptSystem::GetScriptPath()
 {
 	std::lock_guard<std::recursive_mutex> lock(m_mutex);
 	return m_scriptManager.GetScriptDirectory();
+}
+
+void ScriptSystem::ReloadChangedScripts()
+{
+	ZoneScoped;
+	std::lock_guard<std::recursive_mutex> lock(m_mutex);
+
+	m_scriptManager.CheckForFileChanges(); // No flag check since this is an explicit reload call
 }
 
 void ScriptSystem::DetachAllInstancesToScript(const std::string &p_scriptPath)

@@ -14,14 +14,15 @@
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
+#include <SceneSystem/Components/ParticleEmitterComponent.hpp>
+#include <SceneSystem/Components/PodComponent.hpp>
+#include <SceneSystem/Components/NavComponent.hpp>
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
 #include <Component.hpp>
-#include "ItemRegistry.hpp"
 #include <SceneSystem/Components/LadderComponent.hpp>
 #include <SceneSystem/Node.hpp>
-#include <SceneSystem/Components/InteractableComponent.hpp>
 
 using namespace Droplet::Scene;
 using namespace Droplet::Script;
@@ -43,6 +44,9 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	RegisterLadderComponent(p_luaState);
 	RegisterCollectibleTypeComponent(p_luaState);
     RegisterScriptComponent(p_luaState);
+	RegisterParticleEmitterComponent(p_luaState);
+    RegisterPodComponent(p_luaState);
+	RegisterNavComponent(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
@@ -91,9 +95,11 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 		"TriggerRender", &Scene::CameraComponent::TriggerRender,
 
 		"GetTarget", &Scene::CameraComponent::GetTarget,
-		"SetTarget", &Scene::CameraComponent::SetTarget
-
-
+		"SetTarget", &Scene::CameraComponent::SetTarget,
+		
+		"AddEffect", &Scene::CameraComponent::AddEffect,
+        "RemoveEffect", &Scene::CameraComponent::RemoveEffect,
+        "SetEffectAmount", &Scene::CameraComponent::SetEffectAmount
 	);
 
     LuaClassDefinition classDef;
@@ -313,6 +319,28 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
             {
                 {"minMax", "Vec4"}
             }
+        },
+        {
+            "AddEffect",
+            "void",
+            {
+                {"effect", "string"}
+            }
+        },
+        {
+            "RemoveEffect",
+            "void",
+            {
+                {"effect", "string"}
+            }
+        },
+        {
+            "SetEffectAmount",
+            "void",
+            {
+                {"effect", "string"},
+                {"amount", "number"}
+            }
         }
     };
 
@@ -327,7 +355,7 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
         "GetMeshGUID", &Scene::MeshComponent::GetMeshGUID,
         "SetTextureGUID", &Scene::MeshComponent::SetTextureGUID,
         "GetTextureGUID", &Scene::MeshComponent::GetTextureGUID,
-        "SetVSGUID", &Scene::MeshComponent::SetVSGUID,
+        "SetVSGUID", &Scene::MeshComponent::SetVSGUID,	
         "GetVSGUID", &Scene::MeshComponent::GetVSGUID,
         "SetTCSGUID", &Scene::MeshComponent::SetTCSGUID,
         "GetTCSGUID", &Scene::MeshComponent::GetTCSGUID,
@@ -478,7 +506,10 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
         "RemoveCollider", &PhysicsComponent::RemoveCollider,
         
         "SetVelocity", &PhysicsComponent::SetVelocity,
-        "GetVelocity", &PhysicsComponent::GetVelocity
+        "SetPlayerVelocity", &PhysicsComponent::SetPlayerVelocity,
+        "GetVelocity", &PhysicsComponent::GetVelocity,
+        "AddVelocity", &PhysicsComponent::AddVelocity,
+        "AddForce", &PhysicsComponent::AddForce
     );
 
 
@@ -539,7 +570,19 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
             {"velocity", "Vec3"}
         }},
                 
-        {"GetVelocity", "Vec3", {}}
+        {"SetPlayerVelocity", "void", {
+            {"velocity", "Vec3"}
+        }},
+                
+        {"GetVelocity", "Vec3", {}},
+
+        {"AddVelocity", "void", {
+            {"velocity", "Vec3"}
+        }},
+        
+        {"AddForce", "void", {
+            {"force", "Vec3"}
+        }}
     };
 
 	LuaBindings::PushLuaClassDefinition(classDef);
@@ -623,7 +666,6 @@ void Bindings::RegisterPlayerComponent(sol::state_view p_luaState)
 	LuaBindings::PushLuaClassDefinition(classDef);
 }
 
-
 void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
 {
     // Item identifier.
@@ -653,6 +695,9 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
 	
 	p_luaState.new_usertype<Scene::PlayerBehaviour>(
 		"PlayerBehaviour",
+		
+		"GetPlayerNode", &Scene::PlayerBehaviour::GetPlayer,
+		
 		"GetMaxHealth", &Scene::PlayerBehaviour::GetMaxHealth,
 
         "GetHullIntegrity", &Scene::PlayerBehaviour::GetHullIntegrity,
@@ -705,6 +750,7 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
     classDef.name = "PlayerBehaviour";
     classDef.functions =
     {
+    	{ "GetPlayerNode", "Node", {} },
         { "GetMaxHealth", "float", {} },
         { "GetHullIntegrity", "float",{} },
         { "SetHullIntegrity", "void",{ { "resistance", "number" } } },
@@ -807,6 +853,7 @@ void Bindings::RegisterLadderComponent(sol::state_view p_luaState)
 
     LuaBindings::PushLuaClassDefinition(classDef);
 }
+
 void Droplet::Script::Bindings::RegisterCollectibleTypeComponent(sol::state_view p_luaState)
 {
 	p_luaState.new_enum<Scene::CollectibleType>(
@@ -1015,4 +1062,61 @@ void Bindings::RegisterScriptComponent(sol::state_view p_luaState)
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Droplet::Script::Bindings::RegisterParticleEmitterComponent(sol::state_view p_luaState)
+{
+	p_luaState.new_usertype<Scene::ParticleEmitterComponent>(
+		"ParticleEmitterComponent",
+		"Play", &Scene::ParticleEmitterComponent::Play,
+		"Pause", &Scene::ParticleEmitterComponent::Pause,
+        "Stop", [](ParticleEmitterComponent &emitter, bool clearParticles)
+        {
+            emitter.Stop(clearParticles);
+        },
+		"Emit", &Scene::ParticleEmitterComponent::Emit,
+		"SetPlaying", &Scene::ParticleEmitterComponent::SetPlaying,
+		"IsPlaying", &Scene::ParticleEmitterComponent::IsPlaying,
+		"IsPaused", &Scene::ParticleEmitterComponent::IsPaused,
+        "GetDirectionMode", &Scene::ParticleEmitterComponent::GetDirectionMode,
+        "SetTargetPoint", &Scene::ParticleEmitterComponent::SetTargetPoint,
+        "SetLifetimeRange", [](ParticleEmitterComponent &emitter, float min, float max)
+        {
+            emitter.SetLifetimeRange(Scene::ParticleEmitterComponent::FloatRange{ min, max });
+        },
+        "SetTargetWorldMatrix",
+        [](ParticleEmitterComponent &emitter, const glm::mat4 &matrix)
+        {
+            emitter.SetTargetWorldMatrix(matrix);
+        }
+
+	); 
+
+}
+
+void Bindings::RegisterPodComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::PodComponent>(
+        "PodComponent",
+        "GetTargetSceneName", &Scene::PodComponent::GetTargetSceneName
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "PodComponent";
+
+    classDef.functions =
+    {
+        { "GetTargetSceneName", "string",{} }
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Droplet::Script::Bindings::RegisterNavComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::NavComponent>(
+        "NavComponent",
+        "GetTargetSceneName", &Scene::NavComponent::GetTargetSceneName,
+        "SetTargetSceneName", &Scene::NavComponent::SetTargetSceneName
+    );
 }
