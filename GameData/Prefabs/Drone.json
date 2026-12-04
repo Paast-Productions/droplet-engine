@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 1130,
+            "id": 32,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -91,7 +91,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1131,
+            "id": 33,
             "name": "currenthealth",
             "transform": {
                 "position": [
@@ -142,7 +142,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1132,
+            "id": 34,
             "name": "Healthbar",
             "transform": {
                 "position": [
@@ -216,7 +216,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1133,
+            "id": 35,
             "name": "Freeze UI Level 1",
             "transform": {
                 "position": [
@@ -290,7 +290,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1134,
+            "id": 36,
             "name": "Freeze UI Level 2",
             "transform": {
                 "position": [
@@ -308,6 +308,96 @@
                     2.513000011444092,
                     0.46063581109046936,
                     5.578000068664551
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.9545454382896423,
+                            0.9011316299438477,
+                            0.7195248007774353
+                        ],
+                        "innerAngle": 30.0,
+                        "intensity": 0.800000011920929,
+                        "outerAngle": 50.0,
+                        "range": 30.100000381469727,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 37,
+            "name": "Headlight",
+            "transform": {
+                "position": [
+                    -0.6009548306465149,
+                    0.284354567527771,
+                    1.095564842224121
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.9529411792755127,
+                            0.9019607901573181,
+                            0.7176470756530762
+                        ],
+                        "innerAngle": 30.0,
+                        "intensity": 0.800000011920929,
+                        "outerAngle": 50.0,
+                        "range": 30.0,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 38,
+            "name": "Headlight",
+            "transform": {
+                "position": [
+                    0.6339596509933472,
+                    0.2840930223464966,
+                    1.0889320373535156
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             }
         },
@@ -364,7 +454,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1135,
+            "id": 39,
             "name": "Freeze UI Level 3",
             "transform": {
                 "position": [
@@ -438,7 +528,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1136,
+            "id": 40,
             "name": "Freeze UI Level 4",
             "transform": {
                 "position": [
@@ -512,7 +602,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1137,
+            "id": 41,
             "name": "Freeze UI Level 5",
             "transform": {
                 "position": [
@@ -628,8 +718,8 @@
                         "maxParticles": 10000,
                         "orbitPoints": [],
                         "particleSheet": false,
-                        "playOnAwake": false,
-                        "randomSeed": 1433018674,
+                        "playOnAwake": true,
+                        "randomSeed": 1995863427,
                         "randomSeedEachPlay": true,
                         "randomizeEmissionRate": true,
                         "rotationOverLifetime": {
@@ -794,13 +884,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1138,
+            "id": 42,
             "name": "Suction Particles",
             "transform": {
                 "position": [
-                    5.960464477539063e-08,
-                    0.0,
-                    7.999968528747559
+                    2.384185791015625e-07,
+                    -7.450580596923828e-09,
+                    7.999967575073242
                 ],
                 "rotation": [
                     -0.00348300370387733,
@@ -845,7 +935,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1139,
+            "id": 43,
             "name": "Rör",
             "transform": {
                 "position": [
@@ -863,80 +953,6 @@
                     0.30000001192092896,
                     0.30000001192092896,
                     1.190000057220459
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 64,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "ShowBrinedEffect.lua"
-                    },
-                    "id": 4,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": false,
-                    "data": {
-                        "fs": 13112886787923826438,
-                        "fsName": "Transparent.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Plane",
-                        "meshGUID": 10065599574837318982,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "BrinedEffect",
-                        "textureGUID": 5493692209266135476,
-                        "textureIsRenderTarget": false,
-                        "transparent": true,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "busName": "Master",
-                        "looping": true,
-                        "pitch": 1.0,
-                        "soundGuid": 8694620601437719986,
-                        "startTimeSeconds": 0.0,
-                        "stereoPan": 0.0,
-                        "volumeDb": -21.079999923706055
-                    },
-                    "id": 5,
-                    "type": "AudioPlayerComponent"
-                }
-            ],
-            "drawLayer": 16,
-            "id": 1140,
-            "name": "Brine UI",
-            "transform": {
-                "position": [
-                    -0.024000000208616257,
-                    -0.01600000075995922,
-                    1.0770000219345093
-                ],
-                "rotation": [
-                    2.3991785269572574e-07,
-                    3.0173507070685446e-07,
-                    -0.7071068286895752,
-                    0.7071068286895752
-                ],
-                "scale": [
-                    3.757999897003174,
-                    0.38260573148727417,
-                    2.0856597423553467
                 ]
             }
         }
@@ -1087,7 +1103,7 @@
                 "layer": 1,
                 "mass": 80.0,
                 "meshGUID": 0,
-                "motionType": 1,
+                "motionType": 2,
                 "offsetX": 0.0,
                 "offsetY": 0.0,
                 "offsetZ": 0.0,
@@ -1101,7 +1117,7 @@
         {
             "active": true,
             "data": {
-                "data": "{\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12}",
+                "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientChangeIntervalMax\":12,\"ambientChangeIntervalMin\":5,\"ambientTempVariation\":3,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
                 "filepath": "TempControl.lua"
             },
             "id": 18,
@@ -1148,54 +1164,26 @@
             },
             "id": 21,
             "type": "AudioPlayerComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "busName": "Master",
-                "looping": true,
-                "pitch": 1.0,
-                "soundGuid": 7945008565781159975,
-                "startTimeSeconds": 0.0,
-                "stereoPan": 0.0,
-                "volumeDb": -3.9100000858306885
-            },
-            "id": 22,
-            "type": "AudioPlayerComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "busName": "Master",
-                "looping": false,
-                "pitch": 0.17499999701976776,
-                "soundGuid": 1286428123693757038,
-                "startTimeSeconds": 0.0,
-                "stereoPan": 0.0,
-                "volumeDb": 10.670000076293945
-            },
-            "id": 23,
-            "type": "AudioPlayerComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 1129,
+    "id": 31,
     "name": "Drone",
     "transform": {
         "position": [
-            -1.2361750602722168,
-            1.8885154724121094,
-            7.568753719329834
+            -3.3058485984802246,
+            -0.09330970048904419,
+            13.865967750549316
         ],
         "rotation": [
-            0.02799168787896633,
+            1.0,
             0.0,
-            0.9996081590652466,
+            0.0,
             0.0
         ],
         "scale": [
-            1.0000039339065552,
             1.0,
+            1.0000039339065552,
             1.0000039339065552
         ]
     }
