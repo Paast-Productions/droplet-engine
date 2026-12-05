@@ -1,0 +1,815 @@
+{
+    "name": "MainMenu",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
+    "roots": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Plane",
+                                "meshGUID": 10065599574837318982,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "PaastLogo",
+                                "textureGUID": 3853268959054388765,
+                                "textureIsRenderTarget": false,
+                                "transparent": true,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 437,
+                    "name": "Logo",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            2.0,
+                            -10.0
+                        ],
+                        "rotation": [
+                            0.7071068286895752,
+                            0.7071068286895752,
+                            2.7535756430552283e-07,
+                            3.3717478231665154e-07
+                        ],
+                        "scale": [
+                            10.000001907348633,
+                            10.000000953674316,
+                            10.000000953674316
+                        ]
+                    }
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "displayText": "Press any button to start",
+                                "emSize": 0.5,
+                                "fontGUID": 4747963063066069149,
+                                "textColor": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 438,
+                    "name": "PressAnyKey",
+                    "transform": {
+                        "position": [
+                            -3.5999999046325684,
+                            -3.0,
+                            -10.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            4.371139183945161e-08,
+                            -4.371138473402425e-08,
+                            4.371139183945161e-08
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "autoRender": true,
+                                "camera": {
+                                    "fov": 45.0,
+                                    "orthographic": true,
+                                    "orthographicHeight": 10.0,
+                                    "planes": [
+                                        0.10000000149011612,
+                                        100.0
+                                    ]
+                                },
+                                "clearColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "debugDraw": false,
+                                "drawLayerMask": 65535,
+                                "postEffects": [],
+                                "priority": -1,
+                                "resolution": [
+                                    1920,
+                                    1080
+                                ],
+                                "targetId": 1873093491717540447
+                            },
+                            "id": 1,
+                            "type": "CameraComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Cube",
+                                "meshGUID": 17470227938033865898,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "White",
+                                "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 2,
+                            "type": "MeshComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": "MainMenu.lua"
+                            },
+                            "id": 3,
+                            "type": "ScriptComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 439,
+                    "name": "CameraOrthographic",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Plane",
+                                "meshGUID": 10065599574837318982,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 440,
+                    "name": "Background",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            -99.0
+                        ],
+                        "rotation": [
+                            0.7071067094802856,
+                            0.7071068286895752,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            19.200000762939453,
+                            1.0000001192092896,
+                            10.80000114440918
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 436,
+            "name": "FirstScene",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "autoRender": true,
+                                "camera": {
+                                    "fov": 90.0,
+                                    "orthographic": false,
+                                    "orthographicHeight": 10.0,
+                                    "planes": [
+                                        0.10000000149011612,
+                                        500.0
+                                    ]
+                                },
+                                "clearColor": [
+                                    0.0,
+                                    0.0,
+                                    0.3921568691730499,
+                                    1.0
+                                ],
+                                "debugDraw": false,
+                                "drawLayerMask": 65535,
+                                "postEffects": [],
+                                "priority": 0,
+                                "resolution": [
+                                    1920,
+                                    1080
+                                ],
+                                "targetId": 3077730737253473209
+                            },
+                            "id": 1,
+                            "type": "CameraComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 442,
+                    "name": "CameraPerspective",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Drone",
+                                "meshGUID": 11502053657790986835,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "Drone",
+                                "textureGUID": 1365390299680718017,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 443,
+                    "name": "Drone",
+                    "transform": {
+                        "position": [
+                            -7.0,
+                            0.0,
+                            7.0
+                        ],
+                        "rotation": [
+                            -0.52070552110672,
+                            -0.09838823974132538,
+                            -0.8333030343055725,
+                            0.15745411813259125
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Cylinder.004",
+                                "meshGUID": 17990721949996262870,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "UnderwaterLab_base",
+                                "textureGUID": 3762111224955377677,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 444,
+                    "name": "Lab",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            -14.829999923706055,
+                            100.0
+                        ],
+                        "rotation": [
+                            0.966403603553772,
+                            0.0,
+                            -0.2570295035839081,
+                            0.0
+                        ],
+                        "scale": [
+                            0.4999999701976776,
+                            0.5,
+                            0.4999999701976776
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Seafloor",
+                                "meshGUID": 783955779018406974,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "Seaflorr_base",
+                                "textureGUID": 6101051464888118377,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 445,
+                    "name": "Ground",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            -50.47413635253906,
+                            224.7358856201172
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            5.0,
+                            3.0,
+                            5.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "displayText": "New Game",
+                                        "emSize": 0.5,
+                                        "fontGUID": 4747963063066069149,
+                                        "textColor": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 447,
+                            "name": "NewGame",
+                            "transform": {
+                                "position": [
+                                    -8.0,
+                                    0.0,
+                                    -11.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "displayText": "Load Game",
+                                        "emSize": 0.5,
+                                        "fontGUID": 4747963063066069149,
+                                        "textColor": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 448,
+                            "name": "LoadGame",
+                            "transform": {
+                                "position": [
+                                    -8.0,
+                                    -1.0,
+                                    -11.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "displayText": "Credits",
+                                        "emSize": 0.5,
+                                        "fontGUID": 4747963063066069149,
+                                        "textColor": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 449,
+                            "name": "Credits",
+                            "transform": {
+                                "position": [
+                                    -8.0,
+                                    -2.0,
+                                    -11.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "displayText": "Quit",
+                                        "emSize": 0.5,
+                                        "fontGUID": 4747963063066069149,
+                                        "textColor": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 450,
+                            "name": "Quit",
+                            "transform": {
+                                "position": [
+                                    -8.0,
+                                    -3.0,
+                                    -11.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "displayText": "D.R.O.N.E.",
+                                        "emSize": 1.0000001192092896,
+                                        "fontGUID": 4747963063066069149,
+                                        "textColor": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 451,
+                            "name": "D.R.O.N.E.",
+                            "transform": {
+                                "position": [
+                                    -2.8939037322998047,
+                                    3.0,
+                                    -11.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Plane",
+                                        "meshGUID": 10065599574837318982,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "PaastLogo",
+                                        "textureGUID": 3853268959054388765,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": true,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 452,
+                            "name": "Logo",
+                            "transform": {
+                                "position": [
+                                    7.75,
+                                    -4.5,
+                                    -11.0
+                                ],
+                                "rotation": [
+                                    0.7071067094802856,
+                                    0.7071068286895752,
+                                    2.7535759272723226e-07,
+                                    3.3717478231665154e-07
+                                ],
+                                "scale": [
+                                    2.0,
+                                    1.999999761581421,
+                                    1.999999761581421
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 446,
+                    "name": "UI",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 441,
+            "name": "SecondScene",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        }
+    ],
+    "version": 1
+}
