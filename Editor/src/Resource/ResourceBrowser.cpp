@@ -23,7 +23,7 @@
 #include <Editor/DragDropFields.hpp>
 #include <Editor/ResourceSlot.hpp>
 
-
+using namespace Droplet;
 using namespace Droplet::Editor::Resource;
 
 namespace
