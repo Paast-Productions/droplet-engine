@@ -5,7 +5,7 @@
 #include <Jolt/Jolt.h>
 #include <Jolt/Physics/Collision/Shape/Shape.h>
 #include <glm/glm.hpp>
-#include <Resource/Types/MeshResource.hpp>
+#include <resource/types/MeshResource.hpp>
 #include <SceneSystem/Physics/Physics.hpp>
 #include <Transform.hpp>
 #include <Jolt/Physics/Character/Character.h>

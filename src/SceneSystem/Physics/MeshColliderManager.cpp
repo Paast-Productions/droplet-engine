@@ -1,6 +1,6 @@
 ﻿#include <MeshColliderManager.hpp>
 
-#include <resource/Types/MeshResource.hpp>
+#include <resource/types/MeshResource.hpp>
 #include <resource/ResourceManager.hpp>
 
 using namespace Droplet;

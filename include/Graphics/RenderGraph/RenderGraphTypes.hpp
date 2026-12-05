@@ -9,7 +9,7 @@
 #include <optional>
 #include <utility>
 
-#include "Core/Timeline.hpp"
+#include "core/Timeline.hpp"
 
 namespace RenderGraph
 {

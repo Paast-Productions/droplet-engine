@@ -3,7 +3,7 @@
 #include <json/json.hpp>
 #include <memory>
 #include <string_view>
-#include <SceneSystem/Bounds/NodeBounds.hpp>
+#include <SceneSystem/bounds/NodeBounds.hpp>
 #include <Common/RenderData.hpp>
 
 namespace Droplet

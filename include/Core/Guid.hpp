@@ -3,7 +3,7 @@
 #include <functional>
 #include <string_view>
 
-#include <Resource/GuidUtils.hpp>
+#include <resource/GuidUtils.hpp>
 
 namespace Droplet
 {

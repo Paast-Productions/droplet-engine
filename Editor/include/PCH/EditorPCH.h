@@ -9,7 +9,7 @@
 #include <ImGuizmo/ImGuizmo.h>
 
 // Editor
-#include <Core/FileExplorer.hpp>
+#include <core/FileExplorer.hpp>
 //#include <ImGui/UIStyle.hpp>
 //#include <Scene/ComponentList.hpp>
 #include <EditorConfig.hpp>

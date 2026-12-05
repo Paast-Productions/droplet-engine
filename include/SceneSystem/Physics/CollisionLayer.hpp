@@ -1,5 +1,5 @@
 #pragma once
-#include <Core/Layer.hpp>
+#include <core/Layer.hpp>
 #include <cstdint>
 #include <map>
 #include <string>

@@ -1,9 +1,9 @@
 #pragma once
 #include <SceneSystem/Component.hpp>
 #include <Audio/AudioSystem.hpp>
-#include <Resource/Types/SoundResource.hpp>
+#include <resource/types/SoundResource.hpp>
 
-#include "Resource/StaticResourceHandle.hpp"
+#include "resource/StaticResourceHandle.hpp"
 
 namespace Droplet::Scene 
 {

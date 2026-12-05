@@ -1,9 +1,9 @@
 ﻿#pragma once
 
 #include <Component.hpp>
-#include <Math/Bounds/AABB.hpp>
-#include <Math/Bounds/OBB.hpp>
-#include <Math/Bounds/Sphere.hpp>
+#include <math/bounds/AABB.hpp>
+#include <math/bounds/OBB.hpp>
+#include <math/bounds/Sphere.hpp>
 #include <SceneSystem/Physics/CollisionLayer.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
 

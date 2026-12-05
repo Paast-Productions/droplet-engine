@@ -1,6 +1,6 @@
-#include "Core/Layer.hpp"
+#include "core/Layer.hpp"
 #include "json/json.hpp"
-#include "Core/IoManager.hpp"
+#include "core/IoManager.hpp"
 
 #ifdef _EDITOR
 #include "ImGui/imgui.h"

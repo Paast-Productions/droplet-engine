@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <vector>
 
-#include "Core/Guid.hpp"
+#include "core/Guid.hpp"
 #include "Common/RenderData.hpp"
 #include "Graphics/Render/PreparedFrame.hpp"
 #include "Graphics/Vulkan/Abstraction/Buffer.hpp"

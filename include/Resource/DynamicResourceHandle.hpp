@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Resource/ResourceHandle.hpp>
+#include <resource/ResourceHandle.hpp>
 
 namespace Droplet
 {
@@ -44,4 +44,4 @@ namespace Droplet
     };
 }
 
-#include "Resource/DynamicResourceHandle.inl"
+#include "resource/DynamicResourceHandle.inl"

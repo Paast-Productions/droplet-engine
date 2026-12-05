@@ -1,8 +1,8 @@
-#include "SceneSystem/Bounds/MeshNodeBounds.hpp"
+#include "SceneSystem/bounds/MeshNodeBounds.hpp"
 #include <SceneSystem/Components/MeshComponent.hpp>
-#include <Math/Bounds/Conversion.hpp>
+#include <math/bounds/Conversion.hpp>
 #include <resource/types/MeshResource.hpp>
-#include <Math/Bounds/MeshBVH.hpp>
+#include <math/bounds/MeshBVH.hpp>
 
 using namespace Droplet::Scene;
 using namespace Droplet::Math;

@@ -1,5 +1,5 @@
 #pragma once
-#include <Math/Bezier.hpp>
+#include <math/Bezier.hpp>
 #include <glm/glm.hpp>
 #include <vector>
 

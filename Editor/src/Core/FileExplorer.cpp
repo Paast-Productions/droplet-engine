@@ -1,4 +1,4 @@
-#include "Core/FileExplorer.hpp"
+#include "core/FileExplorer.hpp"
 
 #include <PortableFileDialogs/portable-file-dialogs.h>
 

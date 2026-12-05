@@ -14,7 +14,7 @@
 
 #include <vulkan/vulkan_raii.hpp>
 
-#include "Core/Timeline.hpp"
+#include "core/Timeline.hpp"
 #include "Graphics/Vulkan/Context/GpuProfiler.hpp"
 #include "Graphics/RenderGraph/QueueTimelineValues.hpp"
 #include "Graphics/Vulkan/Abstraction/Semaphore.hpp"

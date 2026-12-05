@@ -2,7 +2,7 @@
 
 #include "SceneSystem/Component.hpp"
 #include "Audio/AudioSystem.hpp"
-#include "Resource/StaticResourceHandle.hpp"
+#include "resource/StaticResourceHandle.hpp"
 
 #include <string>
 

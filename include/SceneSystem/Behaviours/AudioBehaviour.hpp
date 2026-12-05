@@ -1,8 +1,8 @@
 #pragma once 
 #include "SceneSystem/Behaviour.hpp"
 #include "Audio/AudioSystem.hpp"
-#include "Resource/Types/SoundResource.hpp"
-#include "Resource/StaticResourceHandle.hpp"
+#include "resource/types/SoundResource.hpp"
+#include "resource/StaticResourceHandle.hpp"
 
 #include <unordered_map>
 #include <string>

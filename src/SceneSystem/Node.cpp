@@ -2,7 +2,7 @@
 #include "Scene.hpp"
 #include "Component.hpp"
 #include "ComponentFactory.hpp"
-#include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
+#include <SceneSystem/bounds/DefaultNodeBounds.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/DamageComponent.hpp>

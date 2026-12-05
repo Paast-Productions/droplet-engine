@@ -3,7 +3,7 @@
 /// The scene never sees these, it refers to assets and targets by Guid
 #pragma once
 
-#include "Core/Handle.hpp"
+#include "core/Handle.hpp"
 
 namespace Droplet::Graphics::Render
 {

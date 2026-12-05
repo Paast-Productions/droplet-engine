@@ -1,4 +1,4 @@
-#include "Core/ThreadPool.hpp"
+#include "core/ThreadPool.hpp"
 #include <string>
 #include <iostream>
 #include <tracy/public/tracy/Tracy.hpp>

@@ -9,7 +9,7 @@
 
 #include <vulkan/vulkan_raii.hpp>
 
-#include "Core/Timeline.hpp"
+#include "core/Timeline.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {

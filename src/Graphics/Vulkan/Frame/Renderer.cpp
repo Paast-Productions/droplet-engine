@@ -23,7 +23,7 @@
 #include "Graphics/Vulkan/Frame/Prepare.hpp"
 #include "Graphics/Vulkan/Graph/FrameGraphBuilder.hpp"
 #include "Graphics/Vulkan/Graph/RenderGraphVk.hpp"
-#include "Resource/IO/ShaderCompiler.hpp"
+#include "resource/io/ShaderCompiler.hpp"
 
 #ifdef _EDITOR
 #include <ImGui/imgui.h>

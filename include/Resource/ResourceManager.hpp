@@ -10,13 +10,13 @@
 #include <typeindex>
 #include <chrono>
 
-#include "Resource/Meta/MetaUtils.hpp"
+#include "resource/meta/MetaUtils.hpp"
 #include "resource/ResourceTraits.hpp"
 #include "resource/StaticResourceHandle.hpp"
 #include "resource/ResourceRegistry.hpp"
 
-#include "Core/ThreadSafeQueue.hpp"
-#include "Core/ThreadPool.hpp"
+#include "core/ThreadSafeQueue.hpp"
+#include "core/ThreadPool.hpp"
 
 #include "Audio/AudioSystem.hpp"
 

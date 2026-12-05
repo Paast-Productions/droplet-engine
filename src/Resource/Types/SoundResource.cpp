@@ -1,4 +1,4 @@
-#include "Resource/Types/SoundResource.hpp"
+#include "resource/types/SoundResource.hpp"
 
 namespace Droplet
 {

@@ -9,10 +9,10 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
-#include <Math/Bounds/AABB.hpp>
-#include <Math/Bounds/Frustum.hpp>
+#include <math/bounds/AABB.hpp>
+#include <math/bounds/Frustum.hpp>
 #include <SceneSystem/Node.hpp>
-#include <Resource/GuidUtils.hpp>
+#include <resource/GuidUtils.hpp>
 
 namespace Droplet::Scene
 {

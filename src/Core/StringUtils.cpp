@@ -1,4 +1,4 @@
-#include "Core/StringUtils.hpp"
+#include "core/StringUtils.hpp"
 
 #include <algorithm>
 

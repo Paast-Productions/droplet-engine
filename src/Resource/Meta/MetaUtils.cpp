@@ -5,7 +5,7 @@
 #include <fstream>
 #include <type_traits>
 
-#include "Core/StringUtils.hpp"
+#include "core/StringUtils.hpp"
 #include <tracy/public/tracy/Tracy.hpp>
 
 using json = nlohmann::json;

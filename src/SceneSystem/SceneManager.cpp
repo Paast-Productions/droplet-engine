@@ -4,8 +4,8 @@
 #include <Scene.hpp>
 #include <Behaviour.hpp>
 
-#include <Core/IoManager.hpp>
-#include <Core/ThreadPool.hpp>
+#include <core/IoManager.hpp>
+#include <core/ThreadPool.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <iostream>
 #include <EngineFlags.hpp>

@@ -8,9 +8,9 @@
 #include <vector>
 #include <string>
 #include <unordered_set>
-#include <Math/Bounds/Intersection.hpp>
+#include <math/bounds/Intersection.hpp>
 #include <SceneSystem/Node.hpp>
-#include <SceneSystem/Bounds/NodeBounds.hpp>
+#include <SceneSystem/bounds/NodeBounds.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
 #include <GameInput.hpp>

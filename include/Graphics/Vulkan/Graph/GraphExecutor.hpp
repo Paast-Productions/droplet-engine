@@ -11,7 +11,7 @@
 
 #include <vulkan/vulkan_raii.hpp>
 
-#include "Core/Timeline.hpp"
+#include "core/Timeline.hpp"
 #include "Graphics/Vulkan/Frame/FrameSubmitter.hpp"
 #include "Graphics/Vulkan/Resources/TransientPool.hpp"
 #include "Graphics/RenderGraph/RenderGraph.hpp"

@@ -3,8 +3,8 @@
 #include <ImGui/imgui.h>
 #include <string>
 #include <string_view>
-#include <Resource/GuidUtils.hpp>
-#include <Resource/IStaticResource.hpp>
+#include <resource/GuidUtils.hpp>
+#include <resource/IStaticResource.hpp>
 
 namespace Droplet::Scene
 {

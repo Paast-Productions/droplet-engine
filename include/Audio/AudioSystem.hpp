@@ -1,6 +1,6 @@
 #pragma once
 #include "Audio/AudioMixer.hpp"
-#include "Resource/Types/SoundResource.hpp"
+#include "resource/types/SoundResource.hpp"
 #include "Audio/Constants.hpp"
 #include <dalia/dalia.hpp> // Ideally we don't include this here
 #include <glm/glm.hpp>

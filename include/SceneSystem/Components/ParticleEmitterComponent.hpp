@@ -1,10 +1,10 @@
 #pragma once
 #include <SceneSystem/Component.hpp>
-#include <Math/Curves.hpp>
-#include <Resource/StaticResourceHandle.hpp>
-#include <Resource/Types/Texture2DResource.hpp>
-#include <Resource/Types/ShaderResource.hpp>
-#include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
+#include <math/Curves.hpp>
+#include <resource/StaticResourceHandle.hpp>
+#include <resource/types/Texture2DResource.hpp>
+#include <resource/types/ShaderResource.hpp>
+#include <SceneSystem/bounds/DefaultNodeBounds.hpp>
 #include <SceneSystem/Serialization/SceneSerializer.hpp>
 
 #include <glm/glm.hpp>

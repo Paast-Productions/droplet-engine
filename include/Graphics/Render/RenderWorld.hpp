@@ -8,7 +8,7 @@
 
 #include "Common/RenderData.hpp"
 #include "Common/RenderDesc.hpp"
-#include "Core/Guid.hpp"
+#include "core/Guid.hpp"
 
 namespace Droplet::Graphics::Render
 {

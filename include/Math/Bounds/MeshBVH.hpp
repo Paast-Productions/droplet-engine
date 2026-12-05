@@ -1,7 +1,7 @@
 #pragma once
 #include <vector>
 #include <memory>
-#include <Math/Bounds/Intersection.hpp>
+#include <math/bounds/Intersection.hpp>
 #include <glm/glm.hpp>
 #include <bvh/v2/bvh.h>
 #include <bvh/v2/node.h>

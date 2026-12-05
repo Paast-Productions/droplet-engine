@@ -1,6 +1,6 @@
 #pragma once
 #include <glm/glm.hpp>
-#include <Math/Bounds/Plane.hpp>
+#include <math/bounds/Plane.hpp>
 
 namespace Droplet::Math
 {
