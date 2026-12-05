@@ -6,6 +6,7 @@
 
 #include <vulkan/vulkan_raii.hpp>
 
+#include <array>
 #include <cstdint>
 #include <memory>
 #include <unordered_map>
@@ -19,6 +20,7 @@
 #include "Common/RenderDesc.hpp"
 #include "Graphics/Vulkan/Abstraction/GraphicsPipeline.hpp"
 #include "Graphics/Vulkan/Abstraction/Shader.hpp"
+#include "Graphics/Vulkan/Resources/DeletionQueue.hpp"
 #include "Graphics/Render/Handles.hpp"
 
 namespace Droplet::IO
@@ -31,8 +33,8 @@ namespace Droplet::Graphics::Vulkan
     /**
      * @brief Owns every Shader, keyed by GUID and stage
      * @details Uploaded shaders arrive as one compiled stage each; the renderer's built-in shaders are compiled from
-     *          source, both stages under one GUID. A shader is created once: a newer revision of a created one is
-     *          reported and ignored (no hot reload yet); a newer revision of one that failed is tried again
+     *          source, both stages under one GUID. A newer revision of a created shader replaces it; a newer revision
+     *          of one that failed is tried again, and a failed replacement keeps the last good shader
      */
     class ShaderLibrary
     {
@@ -74,42 +76,21 @@ namespace Droplet::Graphics::Vulkan
         /// @brief Adds the created shaders and the failed ones, with their revisions, to `resident`.
         void AppendResident(Bridge::ResidentResources& resident) const;
 
-        /** 
-         * @brief Adds or replaces (hot reload) the shader for this GUID in the shader library
-        * @param id unique ID for this shader
-        * @param info a struct for creating the shader.
-        * @returns a const reference to the shader
-        */
+        /// Adds or replaces (hot reload) the shader for this GUID and stage.
         const Shader& Set(GUID id, const ShaderCreateInfo& info);
 
-        /**
-        * @brief Check if shader `id` and type `stage` is ready/exists in the shader library
-        * @param id GUID for the shader
-        * @param stage The stage the shader belongs to
-        * @returns true if the shader is ready, false otherwise
-        */
+        /// @brief True if `id` has `stage` created
         [[nodiscard]] bool IsReady(GUID id, vk::ShaderStageFlagBits stage) const { return Find(id, stage) != nullptr; }
         /// @brief True if `id` was tried and failed (tried again only for a newer revision)
         [[nodiscard]] bool HasFailed(GUID id) const { return m_failed.contains(id); }
+        /// @brief The revision of the created shader for `id`; 0 for built-in and unknown shaders
+        [[nodiscard]] std::uint64_t Revision(GUID id) const;
 
-        /**
-         * @brief Attempts to get a shader from the ShaderLibrary.
-         * @param id id for the shader
-         * @param stage stage the shader belongs to
-         * @return const ptr to the Shader if it exists, else nullptr
-         */
         [[nodiscard]] const Shader* Find(GUID id, vk::ShaderStageFlagBits stage) const;
-        /**
-         * @brief Gets shader `id` of type `stage` from the pipeline library
-         * @param id shader
-         * @param stage eVertexShader, eFragmentShader, etc.
-         * @return const reference to the shader
-         * @throws std::runtime_error if missing
-         */
-        [[nodiscard]] const Shader& Get(GUID id, vk::ShaderStageFlagBits stage) const;
+        [[nodiscard]] const Shader& Get(GUID id, vk::ShaderStageFlagBits stage) const; ///< throws if missing
 
-        /// The Slang compiler, for shaders outside the library (the compositor's)
-        [[nodiscard]] const IO::ShaderCompiler& Compiler() const { return *m_compiler; }
+        /// The Slang compiler, for shaders outside the library (the compositor's).
+        [[nodiscard]] const Droplet::IO::ShaderCompiler& Compiler() const { return *m_compiler; }
 
     private:
         using ShaderIDStagePair = std::pair<GUID, vk::ShaderStageFlagBits>;
@@ -140,7 +121,8 @@ namespace Droplet::Graphics::Vulkan
      * @brief Builds pipelines on demand and caches them.
      *
      * Key = desc.Hash() (shader GUIDs, layout, vertex layout, formats, fixed state), checked against the full
-     * description on a hit. Pipelines are requested during Prepare and bound by handle when drawing.
+     * description and the shader revisions on a hit. A pipeline whose shader was replaced is rebuilt by the next
+     * GetOrCreate after RetireStale moved it out. Pipelines are requested during Prepare and bound by handle when drawing.
      */
     class PipelineLibrary
     {
@@ -150,17 +132,26 @@ namespace Droplet::Graphics::Vulkan
         /// @brief The pipeline for `desc`, built the first time. @throws std::runtime_error if a shader is missing
         Render::PipelineHandle GetOrCreate(const GraphicsPipelineDesc& desc);
 
+        /// @brief Moves the pipelines whose shader revisions changed out of the cache into `deletions`, to be destroyed
+        ///        once the GPU is past `retireValues`. Call before requesting this frame's pipelines.
+        void RetireStale(DeletionQueue& deletions, const QueueTimelineValues& retireValues);
+
         [[nodiscard]] const GraphicsPipeline* Find(Render::PipelineHandle handle) const;
 
         /// Drops every pipeline. Caller must make sure the GPU no longer uses them.
         void Clear();
 
     private:
+        using Revisions = std::array<std::uint64_t, 5>; ///< per GraphicsPipelineDesc::ShaderGroup stage
+
         struct Entry
         {
             GraphicsPipelineDesc desc;
+            Revisions revisions; ///< the shader revisions the pipeline was built from
             GraphicsPipeline pipeline;
         };
+
+        [[nodiscard]] Revisions RevisionsOf(const ShaderGroup& shaders) const;
 
         const vk::raii::Device& m_device;
         const ShaderLibrary& m_shaders;

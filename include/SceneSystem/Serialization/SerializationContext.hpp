@@ -3,8 +3,11 @@
 #include <json/json.hpp>
 
 #include <SceneSystem/Scene.hpp>
+#include <SceneSystem/Component.hpp>
 
 #include "Debug/Logger.hpp"
+
+#include <type_traits>
 
 namespace Droplet::Scene
 {
@@ -58,3 +61,37 @@ namespace Droplet::Scene
 		std::vector<std::weak_ptr<Component>> m_registeredComponents;
 	};
 };
+
+template<typename T>
+void SceneReference<T>::ResolveReferences(Droplet::Scene::SerializationContext &p_context)
+{
+	if constexpr (std::is_same_v<T, Droplet::Scene::Node>)
+	{
+		if (auto target = p_context.FindNode(serializedID.nodeID))
+		{
+			SetTarget(target);
+		}
+		else
+		{
+			resolvedObject.reset();
+		}
+	}
+	else if constexpr (std::is_base_of_v<Droplet::Scene::Component, T>)
+	{
+		if (auto target = std::dynamic_pointer_cast<T>(
+			p_context.FindComponent(serializedID.nodeID, serializedID.componentID)))
+		{
+			SetTarget(target);
+		}
+		else
+		{
+			resolvedObject.reset();
+		}
+	}
+	else
+	{
+		static_assert(std::is_same_v<T, Droplet::Scene::Node> ||
+			std::is_base_of_v<Droplet::Scene::Component, T>,
+			"SceneReference only supports Node and Component types.");
+	}
+}

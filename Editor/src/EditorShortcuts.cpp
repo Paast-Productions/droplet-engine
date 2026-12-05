@@ -154,7 +154,7 @@ void Droplet::Editor::EditorShortcuts::CopySelectedNodes(EditorContext &p_editor
 		{
 			continue;
 		}
-		nlohmann::json nodeJson = serializer.SerializeNode(*node.lock(), true);
+		nlohmann::json nodeJson = serializer.SerializeNode(*node.lock(), true, false, true);
 
 		if (node.lock()->IsPrefab())
 		{
@@ -180,7 +180,7 @@ void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext
 
 	bool keepTransformOnCopy = EditorConfig::LoadBool("KeepTransformOnCopy", true);
 
-	glm::vec3 objectPos{};
+	std::optional<glm::vec3> objectPos = std::nullopt;
 	if (!keepTransformOnCopy)
 	{
 		objectPos = p_editorContext.GetEditorCamera().GetPosition() + 

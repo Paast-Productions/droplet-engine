@@ -44,8 +44,9 @@ namespace Droplet::Scene
 		/// @param p_node The node you want to serialize
 		/// @param p_undoPrefab Whether to undo the prefab path
 		/// @param p_undoPrefabRecursively Whether to undo the prefab path recursively for all children
+		/// @param p_worldSpace Whether the transform is in world space
 		/// @return Returns a json to be stored in the scene json
-		nlohmann::json SerializeNode(const Droplet::Scene::Node& p_node, bool p_undoPrefab = false, bool p_undoPrefabRecursively = false);
+		nlohmann::json SerializeNode(const Droplet::Scene::Node& p_node, bool p_undoPrefab = false, bool p_undoPrefabRecursively = false, bool p_worldSpace = false);
 
 		/// @brief Deserializes a node, Creating it, its transform, and its children
 		/// @param p_json the saved node saved as a json
@@ -63,12 +64,14 @@ namespace Droplet::Scene
 
 		/// @brief Serializes a transform, saves it as position rotation and scale
 		/// @param p_transform The transform that is being serialized
+		/// @param p_worldSpace Whether the transform is in world space
 		/// @return Returns a json to be stored in the corresponding owning node
-		nlohmann::json SerializeTransform(const Droplet::Scene::Transform& p_transform);
+		nlohmann::json SerializeTransform(const Droplet::Scene::Transform& p_transform, bool p_worldSpace);
 
 		/// @brief Deserializes a transform, setting its values
 		/// @param p_json The transform saved as a json
 		/// @param p_transform the transform that has it's values changed
-		void DeserializeTransform(const nlohmann::json& p_json, Droplet::Scene::Transform& p_transform);
+		/// @param p_isWorldSpace Whether the transform is in world space
+		void DeserializeTransform(const nlohmann::json& p_json, Droplet::Scene::Transform& p_transform, bool p_isWorldSpace);
 	};
 };

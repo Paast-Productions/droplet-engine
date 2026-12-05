@@ -116,6 +116,9 @@ void Renderer::Render(const Render::RenderWorld& world, [[maybe_unused]] ImDrawD
 
     m_device.BeginFrame(); // what Prepare resolves counts as used this frame
 
+    // pipelines of a shader replaced by a newer revision leave the cache; Prepare builds them again
+    m_pipelineLibrary.RetireStale(m_device.Deletions(), m_device.Submitter().FrameRetireValues());
+
     // 1. prepare: which cameras draw and what each reads, then the world (by GUID) becomes a draw list per drawn
     //    camera (by GPU handle, or a placeholder). From here on nothing looks at the world
     const std::vector<Render::ViewPlan> plans = Render::PlanViews(world);
