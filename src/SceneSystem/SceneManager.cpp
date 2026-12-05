@@ -8,6 +8,7 @@
 #include <Core/ThreadPool.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <iostream>
+#include <unordered_set>
 #include <EngineFlags.hpp>
 #include <Time.hpp>
 #include <Common/Camera.hpp>
@@ -16,7 +17,7 @@
 
 using namespace Droplet::Scene;
 
-std::weak_ptr<Scene> SceneManager::LoadScene(const std::string &p_name)
+std::weak_ptr<Scene> SceneManager::LoadScene(const std::string& p_name)
 {
     ZoneScoped;
     ZoneText(p_name.c_str(), p_name.size());
@@ -28,7 +29,7 @@ std::weak_ptr<Scene> SceneManager::LoadScene(const std::string &p_name)
     }
 
     std::shared_ptr<Scene> scene = SceneFactory::CreateScene(p_name);
-	scene->SetSceneManager(this);
+    scene->SetSceneManager(this);
 
     if (!scene)
     {
@@ -36,12 +37,12 @@ std::weak_ptr<Scene> SceneManager::LoadScene(const std::string &p_name)
     }
 
     scene->Load();
-    
+
     m_scenes[p_name] = scene;
     return scene;
 }
 
-void SceneManager::UnloadScene(const std::string &p_name)
+void SceneManager::UnloadScene(const std::string& p_name)
 {
     ZoneScoped;
     ZoneText(p_name.c_str(), p_name.size());
@@ -63,7 +64,7 @@ void SceneManager::UnloadScene(const std::string &p_name)
     m_scenes.erase(it);
 }
 
-void SceneManager::UnloadSceneAsync(const std::string &p_name, std::function<void()> p_onUnloaded)
+void SceneManager::UnloadSceneAsync(const std::string& p_name, std::function<void()> p_onUnloaded)
 {
     ZoneScoped;
     ZoneText(p_name.c_str(), p_name.size());
@@ -91,7 +92,7 @@ void SceneManager::UnloadSceneAsync(const std::string &p_name, std::function<voi
     ThreadPool::GetInstance().PushTask([this, scene = std::move(scene), onUnloaded = std::move(p_onUnloaded)]() mutable
     {
         scene.reset();
-        m_asyncSceneUnloadResults.Push(AsyncSceneUnloadResult{ std::move(onUnloaded) });
+        m_asyncSceneUnloadResults.Push(AsyncSceneUnloadResult{std::move(onUnloaded)});
     });
 }
 
@@ -116,7 +117,7 @@ void SceneManager::FinalizeAsyncSceneUnloads()
     }
 }
 
-void SceneManager::ActivateScene(const std::string &p_name)
+void SceneManager::ActivateScene(const std::string& p_name)
 {
     ZoneScoped;
     ZoneText(p_name.c_str(), p_name.size());
@@ -135,7 +136,7 @@ void SceneManager::ActivateScene(const std::string &p_name)
 
     if (scene->IsActive())
     {
-		return; // Scene is already active
+        return; // Scene is already active
     }
 
     scene->SetActive(true);
@@ -143,7 +144,7 @@ void SceneManager::ActivateScene(const std::string &p_name)
     m_activeScenes.push_back(scene);
 }
 
-void SceneManager::DeactivateScene(const std::string &p_name)
+void SceneManager::DeactivateScene(const std::string& p_name)
 {
     ZoneScoped;
     ZoneText(p_name.c_str(), p_name.size());
@@ -162,32 +163,33 @@ void SceneManager::DeactivateScene(const std::string &p_name)
 
     if (!scene->IsActive())
     {
-		return; // Scene is already inactive
+        return; // Scene is already inactive
     }
 
     scene->SetActive(false);
 
-    m_activeScenes.erase(std::remove_if(m_activeScenes.begin(), m_activeScenes.end(), [&p_name](const std::weak_ptr<Scene> &p_scene)
-    {
-        auto scene = p_scene.lock();
+    m_activeScenes.erase(std::remove_if(m_activeScenes.begin(), m_activeScenes.end(),
+                                        [&p_name](const std::weak_ptr<Scene>& p_scene)
+                                        {
+                                            auto scene = p_scene.lock();
 
-        if (!scene)
-        {
-            return true;
-        }
+                                            if (!scene)
+                                            {
+                                                return true;
+                                            }
 
-        if (scene->GetName() == p_name)
-        {
-            return true;
-        }
+                                            if (scene->GetName() == p_name)
+                                            {
+                                                return true;
+                                            }
 
-        return false;
-    }
-    ),
-    m_activeScenes.end());
+                                            return false;
+                                        }
+                         ),
+                         m_activeScenes.end());
 }
 
-std::shared_ptr<Scene> SceneManager::GetScene(const std::string &p_name) const // TODO: (SCENE) Make weak pointer
+std::shared_ptr<Scene> SceneManager::GetScene(const std::string& p_name) const // TODO: (SCENE) Make weak pointer
 {
     auto it = m_scenes.find(p_name);
 
@@ -199,7 +201,7 @@ std::shared_ptr<Scene> SceneManager::GetScene(const std::string &p_name) const /
     return it->second;
 }
 
-const std::vector<std::weak_ptr<Scene>> &SceneManager::GetActiveScenes() const
+const std::vector<std::weak_ptr<Scene>>& SceneManager::GetActiveScenes() const
 {
     return m_activeScenes;
 }
@@ -211,18 +213,18 @@ void SceneManager::Update()
     FinalizeAsyncSceneLoads();
     FinalizeAsyncSceneUnloads();
 
-    Droplet::Time &time = Droplet::Time::Get();
+    Droplet::Time& time = Droplet::Time::Get();
 
-	// Pre-Update all active Behaviours
+    // Pre-Update all active Behaviours
     if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipBehaviourLogic))
     {
-		ZoneNamedNC(behaviourPreUpdateZone, "Behaviour Pre-Update", tracy::Color::Green, true);
+        ZoneNamedNC(behaviourPreUpdateZone, "Behaviour Pre-Update", tracy::Color::Green, true);
 
         // Iterate a snapshot so behaviours can be started or shut down during the update
         std::vector<std::shared_ptr<Behaviour>> behaviours = GetBehaviours();
-        for (auto it = behaviours.begin(); it != behaviours.end(); )
+        for (auto it = behaviours.begin(); it != behaviours.end();)
         {
-            auto &behaviour = *it;
+            auto& behaviour = *it;
 
             if (behaviour->IsActive())
             {
@@ -237,9 +239,9 @@ void SceneManager::Update()
     }
 
     // Copy the active scenes to avoid iterator invalidation
-    std::vector<std::weak_ptr<Scene>> activeScenesCopy = m_activeScenes; 
+    std::vector<std::weak_ptr<Scene>> activeScenesCopy = m_activeScenes;
 
-	// Update all active Scenes
+    // Update all active Scenes
     {
         ZoneNamedNC(sceneUpdateZone, "Scene Update", tracy::Color::DarkSeaGreen1, true);
 
@@ -255,7 +257,7 @@ void SceneManager::Update()
         }
     }
 
-	// Fixed-Update all active Scenes
+    // Fixed-Update all active Scenes
     while (time.GetFixedTimeAccumulator() >= time.GetFixedDeltaTime())
     {
         ZoneNamedNC(sceneFixedUpdateZone, "Scene Fixed Update", tracy::Color::Orange, true);
@@ -274,9 +276,9 @@ void SceneManager::Update()
         time.ConsumeFixedTime();
     }
 
-	// Late-Update all active Scenes
+    // Late-Update all active Scenes
     {
-		ZoneNamedNC(sceneLateUpdateZone, "Scene Late Update", tracy::Color::Blue, true);
+        ZoneNamedNC(sceneLateUpdateZone, "Scene Late Update", tracy::Color::Blue, true);
 
         for (int i = 0; i < activeScenesCopy.size(); ++i)
         {
@@ -293,12 +295,12 @@ void SceneManager::Update()
     // Post-Update all active Behaviours
     if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipBehaviourLogic))
     {
-		ZoneNamedNC(behaviourPostUpdateZone, "Behaviour Post-Update", tracy::Color::Red, true);
+        ZoneNamedNC(behaviourPostUpdateZone, "Behaviour Post-Update", tracy::Color::Red, true);
 
         std::vector<std::shared_ptr<Behaviour>> behaviours = GetBehaviours();
-        for (auto it = behaviours.begin(); it != behaviours.end(); )
+        for (auto it = behaviours.begin(); it != behaviours.end();)
         {
-            auto &behaviour = *it;
+            auto& behaviour = *it;
 
             if (behaviour->IsActive())
             {
@@ -320,7 +322,7 @@ void SceneManager::PrepareRender()
     ZoneScoped;
 
     // Prepare all active Scenes for rendering
-    for (auto it = m_activeScenes.begin(); it != m_activeScenes.end(); )
+    for (auto it = m_activeScenes.begin(); it != m_activeScenes.end();)
     {
         auto scene = it->lock();
 
@@ -340,46 +342,47 @@ std::vector<Droplet::Common::CameraRenderData> SceneManager::GetRenderData()
 {
     ZoneScoped;
 
-	using namespace Droplet::Graphics;
-using namespace Droplet::Common;
+    using namespace Droplet::Graphics;
+    using namespace Droplet::Common;
 
     std::vector<CameraRenderData> renderViews{};
-    
-    for (auto it = m_activeScenes.begin(); it != m_activeScenes.end(); )
+
+    for (auto it = m_activeScenes.begin(); it != m_activeScenes.end();)
     {
         auto scene = it->lock();
 
-		if (!scene)
-		{
-			it = m_activeScenes.erase(it);
-			continue;
-		}
+        if (!scene)
+        {
+            it = m_activeScenes.erase(it);
+            continue;
+        }
 
         if (!scene->IsActive())
         {
             it = m_activeScenes.erase(it);
             continue;
         }
-        
-        auto &renderers = scene->m_renderers;
 
-		for (std::shared_ptr<CameraComponent> &renderer : renderers)
-		{
-			if (!renderer)
-			{
-				continue;
-			}
+        auto& renderers = scene->m_renderers;
 
-			renderViews.emplace_back(renderer->GetRenderData());
-		}
-        
+        for (std::shared_ptr<CameraComponent>& renderer : renderers)
+        {
+            if (!renderer)
+            {
+                continue;
+            }
+
+            renderViews.emplace_back(renderer->GetRenderData());
+        }
+
         ++it;
     }
 
-	// Sort the render views by priority (highest priority first: 0 is the highest, larger values are lower)
-	std::sort(renderViews.begin(), renderViews.end(), [](const CameraRenderData &a, const CameraRenderData &b) {
-		return a.priority < b.priority;
-	});
+    // Sort the render views by priority (highest priority first: 0 is the highest, larger values are lower)
+    std::sort(renderViews.begin(), renderViews.end(), [](const CameraRenderData& a, const CameraRenderData& b)
+    {
+        return a.priority < b.priority;
+    });
 
     return renderViews;
 }
@@ -393,7 +396,6 @@ std::vector<Droplet::Common::LightData> SceneManager::GetLightData()
 
     for (auto it = m_activeScenes.begin(); it != m_activeScenes.end();)
     {
-
         auto scene = it->lock();
         if (!scene)
         {
@@ -406,9 +408,9 @@ std::vector<Droplet::Common::LightData> SceneManager::GetLightData()
             it = m_activeScenes.erase(it);
             continue;
         }
-        
-        const auto &sceneLights = scene->GetLights();
-        
+
+        const auto& sceneLights = scene->GetLights();
+
         lightData.insert(lightData.end(), sceneLights.begin(), sceneLights.end());
 
         ++it;
@@ -421,8 +423,8 @@ void SceneManager::PostRender()
 {
     ZoneScoped;
 
-	// Perform post-rendering operations for all active Scenes
-    for (auto it = m_activeScenes.begin(); it != m_activeScenes.end(); )
+    // Perform post-rendering operations for all active Scenes
+    for (auto it = m_activeScenes.begin(); it != m_activeScenes.end();)
     {
         auto scene = it->lock();
 
@@ -438,7 +440,7 @@ void SceneManager::PostRender()
     }
 }
 
-void SceneManager::SerializeToFile(std::shared_ptr<Scene> p_scene, const std::string &p_filePath)
+void SceneManager::SerializeToFile(std::shared_ptr<Scene> p_scene, const std::string& p_filePath)
 {
     ZoneScoped;
 
@@ -449,7 +451,7 @@ void SceneManager::SerializeToFile(std::shared_ptr<Scene> p_scene, const std::st
     Droplet::Core::JsonIO::Write(p_filePath, json);
 }
 
-std::weak_ptr<Scene> SceneManager::LoadFromFile(const std::string &p_filePath)
+std::weak_ptr<Scene> SceneManager::LoadFromFile(const std::string& p_filePath)
 {
     ZoneScoped;
 
@@ -464,10 +466,11 @@ std::weak_ptr<Scene> SceneManager::LoadFromFile(const std::string &p_filePath)
 
     m_scenes[name] = scene;
 
-	return scene;
+    return scene;
 }
 
-void SceneManager::LoadFromFileAsync(const std::string &p_filePath, std::function<void(std::shared_ptr<Scene>)> p_onLoaded)
+void SceneManager::LoadFromFileAsync(const std::string& p_filePath,
+                                     std::function<void(std::shared_ptr<Scene>)> p_onLoaded)
 {
     ZoneScoped;
 
@@ -475,7 +478,7 @@ void SceneManager::LoadFromFileAsync(const std::string &p_filePath, std::functio
 
     ThreadPool::GetInstance().PushTask([this, p_filePath, onLoaded = std::move(p_onLoaded)]() mutable
     {
-        AsyncSceneLoadResult result{ p_filePath, {}, nullptr, {}, std::move(onLoaded) };
+        AsyncSceneLoadResult result{p_filePath, {}, nullptr, {}, std::move(onLoaded)};
 
         try
         {
@@ -489,7 +492,7 @@ void SceneManager::LoadFromFileAsync(const std::string &p_filePath, std::functio
             result.sceneName = json["name"].get<std::string>();
             result.scene = CreateSceneFromJson(json);
         }
-        catch (const std::exception &e)
+        catch (const std::exception& e)
         {
             result.error = e.what();
         }
@@ -510,7 +513,7 @@ bool SceneManager::IsLoadingComplete() const
         return false;
     }
 
-    for (const auto &[name, scene] : m_scenes)
+    for (const auto& [name, scene] : m_scenes)
     {
         if (!scene->AreResourcesLoaded())
         {
@@ -555,7 +558,7 @@ void SceneManager::FinalizeAsyncSceneLoads()
     }
 }
 
-std::shared_ptr<Scene> SceneManager::CreateSceneFromJson(const nlohmann::json &p_json)
+std::shared_ptr<Scene> SceneManager::CreateSceneFromJson(const nlohmann::json& p_json)
 {
     ZoneScoped;
 
@@ -569,7 +572,7 @@ std::shared_ptr<Scene> SceneManager::CreateSceneFromJson(const nlohmann::json &p
     std::shared_ptr<Scene> scene = SceneFactory::CreateScene(p_json["name"]);
     if (!scene)
     {
-        throw std::runtime_error("Cannot load Scene "+ p_json["name"].get<std::string>());
+        throw std::runtime_error("Cannot load Scene " + p_json["name"].get<std::string>());
     }
     scene->SetSceneManager(this);
     scene->Load();
@@ -579,7 +582,7 @@ std::shared_ptr<Scene> SceneManager::CreateSceneFromJson(const nlohmann::json &p
 }
 
 
-void SceneManager::SerializeNodeToFile(Node &p_node, const std::string &p_filePath)
+void SceneManager::SerializeNodeToFile(Node& p_node, const std::string& p_filePath)
 {
     ZoneScoped;
 
@@ -599,69 +602,71 @@ void SceneManager::SerializeNodeToFile(Node &p_node, const std::string &p_filePa
 
 void SceneManager::SerializeBehaviours()
 {
-	nlohmann::json data;
-    
-	data["behaviours"] = nlohmann::json::array();
-	for (const auto& behaviour : m_behaviours)
-	{
-		data["behaviours"].push_back(behaviour->Serialize());
-	}
-    
-	if (!std::filesystem::exists(std::filesystem::path(BEHAVIOUR_SAVE_PATH)))
-	{
-		Core::JsonIO::CreateFile(std::string(BEHAVIOUR_SAVE_PATH));
-	}
+    nlohmann::json data;
 
-	try
-	{
-		Core::JsonIO::Write(std::string(BEHAVIOUR_SAVE_PATH), data);
-	}
-	catch (const std::runtime_error& e)
-	{
-		Debug::Log(Debug::LogType::Error, std::string("SceneManager: Failed to save behaviour data: ") + e.what());
-	}
+    data["behaviours"] = nlohmann::json::array();
+    for (const auto& behaviour : m_behaviours)
+    {
+        data["behaviours"].push_back(behaviour->Serialize());
+    }
+
+    if (!std::filesystem::exists(std::filesystem::path(BEHAVIOUR_SAVE_PATH)))
+    {
+        Core::JsonIO::CreateFile(std::string(BEHAVIOUR_SAVE_PATH));
+    }
+
+    try
+    {
+        Core::JsonIO::Write(std::string(BEHAVIOUR_SAVE_PATH), data);
+    }
+    catch (const std::runtime_error& e)
+    {
+        Debug::Log(Debug::LogType::Error, std::string("SceneManager: Failed to save behaviour data: ") + e.what());
+    }
 }
 
 void SceneManager::DeserializeBehaviours()
 {
-	m_behaviours.clear();
-    
-	nlohmann::json data;
-	try
-	{
-		data = Core::JsonIO::Read(std::string(BEHAVIOUR_SAVE_PATH));
-	}
-	catch (const std::runtime_error &e)
-	{
-		Debug::Log(Debug::LogType::Error, std::string("SceneManager: Failed to read saved behaviour data: ") + e.what());
-		return;
-	}
-    
-	if (data.contains("behaviours"))
-	{
-		for (const auto &entry : data["behaviours"])
-		{
-			if (entry.contains("type"))
-			{
-				std::string type = entry["type"];
-				auto behaviour = BehaviourFactory::CreateBehaviour(type);
-				if (!behaviour)
-				{
-					Debug::Log(Debug::LogType::Warning, "SceneManager: Failed to deserialize unknown behaviour type: "+ type);
-					continue;
-				}
-				behaviour->SetSceneManager(this);
-				m_behaviours.push_back(std::move(behaviour));   
-				m_behaviours.back()->Deserialize(entry);
-				m_behaviours.back()->Start();
-			}
-		}
-	}
+    m_behaviours.clear();
+
+    nlohmann::json data;
+    try
+    {
+        data = Core::JsonIO::Read(std::string(BEHAVIOUR_SAVE_PATH));
+    }
+    catch (const std::runtime_error& e)
+    {
+        Debug::Log(Debug::LogType::Error,
+                   std::string("SceneManager: Failed to read saved behaviour data: ") + e.what());
+        return;
+    }
+
+    if (data.contains("behaviours"))
+    {
+        for (const auto& entry : data["behaviours"])
+        {
+            if (entry.contains("type"))
+            {
+                std::string type = entry["type"];
+                auto behaviour = BehaviourFactory::CreateBehaviour(type);
+                if (!behaviour)
+                {
+                    Debug::Log(Debug::LogType::Warning,
+                               "SceneManager: Failed to deserialize unknown behaviour type: " + type);
+                    continue;
+                }
+                behaviour->SetSceneManager(this);
+                m_behaviours.push_back(std::move(behaviour));
+                m_behaviours.back()->Deserialize(entry);
+                m_behaviours.back()->Start();
+            }
+        }
+    }
 }
 
-std::weak_ptr<Behaviour> SceneManager::StartBehaviour(const std::string &p_behaviourTypeName)
+std::weak_ptr<Behaviour> SceneManager::StartBehaviour(const std::string& p_behaviourTypeName)
 {
-	std::shared_ptr<Behaviour> behaviour = std::move(BehaviourFactory::CreateBehaviour(p_behaviourTypeName));
+    std::shared_ptr<Behaviour> behaviour = std::move(BehaviourFactory::CreateBehaviour(p_behaviourTypeName));
 
     behaviour->SetSceneManager(this);
     {
@@ -671,7 +676,7 @@ std::weak_ptr<Behaviour> SceneManager::StartBehaviour(const std::string &p_behav
 
     behaviour->Start();
 
-	return behaviour;
+    return behaviour;
 }
 
 void SceneManager::ShutdownBehaviour(std::weak_ptr<Behaviour> p_behaviour)
@@ -679,7 +684,7 @@ void SceneManager::ShutdownBehaviour(std::weak_ptr<Behaviour> p_behaviour)
     auto behaviour = p_behaviour.lock();
     if (!behaviour)
     {
-		return;
+        return;
     }
 
     std::lock_guard<std::recursive_mutex> lock(m_behavioursMutex);
@@ -687,7 +692,7 @@ void SceneManager::ShutdownBehaviour(std::weak_ptr<Behaviour> p_behaviour)
     if (it != m_behaviours.end())
     {
         m_behaviours.erase(it);
-	}
+    }
 }
 
 std::vector<std::shared_ptr<Behaviour>> SceneManager::GetBehaviours() const
@@ -698,35 +703,45 @@ std::vector<std::shared_ptr<Behaviour>> SceneManager::GetBehaviours() const
 
 std::weak_ptr<CameraComponent> SceneManager::GetMainCamera() const
 {
-	std::shared_ptr<CameraComponent> mainCamera = nullptr;
-	for (const auto &sceneWeak : m_activeScenes)
-	{
-		auto scene = sceneWeak.lock();
-		if (!scene)
-		{
-			continue;
-		}
+    std::shared_ptr<CameraComponent> mainCamera = nullptr;
+    for (const auto& sceneWeak : m_activeScenes)
+    {
+        auto scene = sceneWeak.lock();
+        if (!scene)
+        {
+            continue;
+        }
 
-		const auto &cameraStack = scene->GetCameraStack();
-		for (const auto &cameraWeak : cameraStack)
-		{
-			auto camera = cameraWeak.lock();
-			if (!camera)
-			{
-				continue;
-			}
+        const auto& cameraStack = scene->GetCameraStack();
 
-			// ScreenSpace and UI cameras draw onto the main camera's image. Never the main camera.
-			if (camera->GetLayer() != Common::CameraLayer::Scene)
-			{
-				continue;
-			}
-			if (!mainCamera || camera->GetPriority() < mainCamera->GetPriority())
-			{
-				mainCamera = camera;
-			}
-		}
-	}
+        // overlay cameras in another camera's view
+        std::unordered_set<const Node*> overlays;
+        for (const auto& cameraWeak : cameraStack)
+        {
+            if (const auto camera = cameraWeak.lock())
+            {
+                for (const std::weak_ptr<Node>& overlay :
+                     camera->GetOverlayCameras())
+                {
+                    overlays.insert(overlay.lock().get());
+                }
+            }
+        }
+        
+        for (const auto& cameraWeak : cameraStack)
+        {
+            auto camera = cameraWeak.lock();
+            if (!camera || overlays.contains(camera->GetOwner().get()))
+            {
+                continue; // skip overlay cameras
+            }
+            
+            if (!mainCamera || camera->GetPriority() < mainCamera->GetPriority())
+            {
+                mainCamera = camera;
+            }
+        }
+    }
 
-	return mainCamera;
+    return mainCamera;
 }

@@ -18,6 +18,7 @@ namespace Droplet::Graphics::Render
         GUID targetId = C_INVALID_GUID; ///< What it draws onto. Its own target or another it gets layered on top of
         bool layered{ false }; ///< whether the output goes on top of another camera's output
         uint32_t sceneView{ 0 }; ///< which camera in the view plan list draws targetId. self if layered is false
+        uint32_t stackOrder{ 0 }; ///< position in the stacked camera's overlays, 0 means not stacked
         std::vector<GUID> readIds; ///< other views' targets, this frame's contents
         std::vector<GUID> previousReadIds; ///< other views' targets as last frame's copy (breaks a loop)
         bool needsHistory = false; ///< the target keeps a previous-frame copy

@@ -503,12 +503,20 @@ DROPLET_RETURNTYPE Engine::Render(std::span<const Common::CameraRenderData> p_ca
     m_renderer.SetCompositeScene(false); // the editor's windows show the cameras
 #else
     // In game mode we don't render to imgui, so we pick the camera in the world with the highest priority (lowest value).
-    // ScreenSpace and UI cameras draw onto the main camera's image, so only CameraLayer::Scene cameras are candidates
-    auto sceneCameras = world.cameras | std::views::filter([](const Common::CameraRenderData& camera)
+    // overlay cameras draw onto another camera's image, so they are never presented
+    std::unordered_set<GUID> overlays; // track unique ids
+    for (const Common::CameraRenderData& camera : world.cameras)
     {
-        return camera.layer == Common::CameraLayer::Scene;
+        overlays.insert(camera.overlayTargets.begin(), camera.overlayTargets.end());
+    }
+    
+    auto sceneCameras = world.cameras | std::views::filter([&overlays](const Common::CameraRenderData& camera)
+    {
+        return !overlays.contains(camera.target.id);
     });
+
     const auto presented = std::ranges::min_element(sceneCameras, {}, &Common::CameraRenderData::priority);
+    
     if(presented != sceneCameras.end())
     {
         world.presentedId = presented->target.id;

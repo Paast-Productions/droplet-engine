@@ -159,34 +159,14 @@ namespace Droplet::Common
         }
     };
 
-    /// Decides where in the render stack a camera does its draw
-    enum class CameraLayer
-    {
-        Scene,       ///< draws onto its own render target
-        ScreenSpace, ///< draws onto another's render target with its own depth (to prevent clipping)
-        UI           ///< draws over Scene and ScreenSpace
-    };
-
-    /// Returns the name of the layer as a const char string
-    inline constexpr const char* ToString(CameraLayer layer)
-    {
-        switch (layer)
-        {
-        case CameraLayer::Scene: return "Scene";
-        case CameraLayer::ScreenSpace: return "ScreenSpace";
-        case CameraLayer::UI: return "UI";
-        }
-        std::unreachable();
-    }
-
     /// Data that gets passed for a single rendering camera
     struct CameraRenderData
     {
         Camera camera{}; ///< Camera data
         RenderTargetDesc target{}; ///< Camera render target's properties
         std::int32_t priority{ 0 }; ///< higher is lower priority
-        CameraLayer layer{CameraLayer::Scene}; ///< layer to render to
-        GUID layerTargetId{C_INVALID_GUID}; ///< the target to draw onto, if invalid the highest priority camera
+        /// ids of cameras that stack on top of this one
+        std::vector<GUID> overlayTargets{};
         std::vector<RenderData> renderData{}; ///< objects this camera sees and wants drawn
         glm::vec4 clearColor{ glm::vec4(0.0f, 0.0f, 0.0f, 1.0f) }; ///< clear colour for this camera
         std::vector<PostEffectDesc> postEffects{}; ///< the renderer's built-in effects, applied to the image in order

@@ -620,17 +620,33 @@ std::vector<Graphics::Render::TargetHandle> Renderer::ResolveImGuiTextures(
             // a camera's target, else an idle target (its last image), else a texture asset
             Render::TargetHandle handle{};
             Render::TextureHandle textureHandle{};
-            const auto camera = std::ranges::find(
+
+            // exclude overlay cameras
+            const auto camera = std::ranges::find_if(
                 world.cameras,
-                image,
-                [](const Common::CameraRenderData& data) { return data.target.id; }
+                [&](const Common::CameraRenderData& data)
+                {
+                    return data.target.id == image && !std::ranges::any_of(
+                        world.cameras,
+                        [image](const Common::CameraRenderData& other)
+                        {
+                            return std::ranges::find(other.overlayTargets, image) != other.overlayTargets.end();
+                        });
+                }
             );
+            
             if (camera != world.cameras.end() && camera->target.extent.width != 0 && camera->target.extent.height != 0)
+            {
                 handle = gpu.GetOrCreateTarget(camera->target);
+            }
             else
+            {
                 handle = gpu.FindTarget(image);
+            }
             if (!handle.IsValid())
+            {
                 textureHandle = gpu.FindTexture(image);
+            }
 
             vk::ImageView view;
             vk::Sampler sampler = gpu.DefaultSampler();

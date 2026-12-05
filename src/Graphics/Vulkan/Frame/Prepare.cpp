@@ -315,7 +315,7 @@ Render::PreparedFrame Vulkan::Prepare(
         {},
         [&](std::size_t index)
         {
-            return std::pair{ plans[index].sceneView, world.cameras[index].layer };
+            return std::pair{ plans[index].sceneView, plans[index].stackOrder };
         }
     );
 

@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <unordered_map>
+#include <unordered_set>
 #include <utility>
 
 using namespace Droplet;
@@ -51,17 +52,52 @@ namespace Droplet::Graphics::Render
     std::vector<ViewPlan> PlanViews(const RenderWorld& world)
     {
         using Camera = Common::CameraRenderData;
-        using Layer  = Common::CameraLayer;
 
         std::vector<ViewPlan> plans(world.cameras.size());
 
-        // one writer per target: the first camera that draws into it
+        // track cameras, ensuring a camera that is part of another camera's overlayTargets draws onto its target, in the order they are listed. Set prevents nesting, camera belongs to the first view that lists it
+        std::unordered_set<GUID> listed;
+
+        for (const Camera& camera : world.cameras) 
+        {
+          listed.insert(
+            camera.overlayTargets.begin(),
+            camera.overlayTargets.end());
+        }
+
+        /// position of camera in the draw stack
+        struct StackPosition
+        {
+          std::uint32_t base;  ///< camera whose image is being drawn onto
+          std::uint32_t order; ///< where in order, starting from 1
+        };
+        std::unordered_map<GUID, StackPosition> overlayOf;
+        for (std::uint32_t cameraIndex = 0; cameraIndex < world.cameras.size();
+             ++cameraIndex) 
+        {
+            const Camera& camera = world.cameras[cameraIndex];
+
+            if (listed.contains(camera.target.id))
+            {
+                continue; // no nesting
+            }
+
+            for (std::uint32_t position = 0; position < camera.overlayTargets.size(); ++position)
+            {
+                const GUID overlay = camera.overlayTargets[position];
+                if (overlay != C_INVALID_GUID && overlay != camera.target.id)
+                {
+                    overlayOf.try_emplace(overlay, StackPosition{ cameraIndex, position + 1 });
+                }
+            }
+        }
+        // only one writer per target, first camera that is not an overlay
         std::unordered_map<GUID, std::uint32_t> viewOfTarget;
         for (std::uint32_t cameraIndex = 0; cameraIndex < world.cameras.size(); ++cameraIndex)
         {
             const Camera& camera = world.cameras[cameraIndex];
 
-            if (camera.layer != Layer::Scene || !HasValidTarget(camera))
+            if (listed.contains(camera.target.id) || !HasValidTarget(camera))
             {
                 continue;
             }
@@ -71,31 +107,11 @@ namespace Droplet::Graphics::Render
             plans[cameraIndex].sceneView = cameraIndex;
         }
 
-        // layers other than scene draw on top of scene, so scene has to go first
-        // get all cameras that want to do scene rendering
-        const auto scene = std::ranges::find_if(
-            world.cameras,
-            [&](const Camera& p_camera)
-            {
-                return p_camera.layer == Layer::Scene && HasValidTarget(p_camera);
-            }
-        );
-
+        // overlay cameras draw onto their base camera's target, after it; not drawn while it is not
         for (std::uint32_t cameraIndex = 0; cameraIndex < world.cameras.size(); ++cameraIndex)
         {
-            const Camera& camera = world.cameras[cameraIndex];
-            if (camera.layer == Layer::Scene)
-            {
-                continue;
-            }
-
-            const GUID onto = camera.layerTargetId != C_INVALID_GUID
-                                  ? camera.layerTargetId
-                                  : scene != world.cameras.end()
-                                  ? scene->target.id
-                                  : C_INVALID_GUID;
-
-            if (!viewOfTarget.contains(onto))
+            const auto position = overlayOf.find(world.cameras[cameraIndex].target.id);
+            if (position == overlayOf.end() || !plans[position->second.base].drawn)
             {
                 continue;
             }
@@ -103,9 +119,9 @@ namespace Droplet::Graphics::Render
             ViewPlan& plan = plans[cameraIndex];
             plan.drawn    = true;
             plan.layered  = true;
-            plan.targetId = onto;
-            plan.sceneView = viewOfTarget.at(onto);
-            
+            plan.targetId = plans[position->second.base].targetId;
+            plan.sceneView = position->second.base;
+            plan.stackOrder = position->second.order;
         }
 
         // targets the views' objects show; one no camera draws this frame shows its last image (Prepare)

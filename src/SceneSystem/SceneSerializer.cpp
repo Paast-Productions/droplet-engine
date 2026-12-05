@@ -297,7 +297,7 @@ void Droplet::Scene::SceneSerializer::DeserializeComponent(const nlohmann::json 
     sharedComponent->Deserialize(p_json);
 
     std::uint64_t ID = p_json["id"];
-    p_context.RegisterCopmonent(p_serializedNodeID, ID, sharedComponent);
+    p_context.RegisterComponent(p_serializedNodeID, ID, sharedComponent);
 }
 
 nlohmann::json SceneSerializer::SerializeTransform( const Transform &p_transform)

@@ -2,9 +2,14 @@
 
 #include <SceneSystem/Scene.hpp>
 #include <SceneSystem/Node.hpp>
+#include <SceneSystem/Serialization/SerializationContext.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
 #include <ImGui/imgui.h>
 
+#include <algorithm>
+#include <unordered_map>
+
+using Droplet::GUID;
 using namespace Droplet::Scene;
 using namespace Droplet::Common;
 using namespace Droplet::Graphics;
@@ -12,8 +17,48 @@ using namespace Droplet::Graphics::Debug;
 
 namespace
 {
-    /// camera layers in the order of how they are stacked (Scene < ScreenSpace < UI)
-    constexpr CameraLayer C_CAMERA_LAYERS[] = { CameraLayer::Scene, CameraLayer::ScreenSpace, CameraLayer::UI };
+    /// Which camera draws into each target id, so a copied camera will gets its own id.
+    std::unordered_map<GUID, const CameraComponent*>& TargetOwners()
+    {
+        static std::unordered_map<GUID, const CameraComponent*> owners;
+        return owners;
+    }
+
+    /// The camera components in a scene's hierarchy
+    std::vector<std::shared_ptr<CameraComponent>> CamerasIn(const Scene& p_scene)
+    {
+        std::vector<std::shared_ptr<CameraComponent>> cameras;
+        for (const std::shared_ptr<Node>& root : p_scene.GetRoots())
+        {
+            if (!root)
+            {
+                continue;
+            }
+
+            std::vector<std::shared_ptr<Node>> nodes = root->GetChildren(true);
+            nodes.push_back(root);
+
+            for (const std::shared_ptr<Node>& node : nodes)
+            {
+                if (const std::shared_ptr<CameraComponent> camera = node
+                                                                        ? node->GetComponent<CameraComponent>()
+                                                                        : nullptr)
+                {
+                    cameras.push_back(camera);
+                }
+            }
+        }
+        return cameras;
+    }
+
+    /// True if `p_nodes` holds `p_node`
+    bool ContainsNode(const std::vector<std::weak_ptr<Node>>& p_nodes, const Node* p_node)
+    {
+        return std::ranges::any_of(p_nodes, [p_node](const std::weak_ptr<Node>& node)
+        {
+            return node.lock().get() == p_node;
+        });
+    }
 
     /// The renderer's built-in effects, in the order the inspector lists them
     constexpr PostEffect C_POST_EFFECTS[] = {
@@ -43,13 +88,13 @@ void CameraComponent::AddEffect(const std::string& p_effect)
         return;
     }
 
-    m_postEffects.push_back({ .effect = effect, .amount = 1.0f });
+    m_postEffects.push_back({.effect = effect, .amount = 1.0f});
 }
 
 void CameraComponent::RemoveEffect(const std::string& p_effect)
 {
     PostEffect effect = ToEnum(p_effect);
-    int i             = 0;
+    int i = 0;
     for (auto effectDesc : m_postEffects)
     {
         if (effectDesc.effect == effect)
@@ -75,15 +120,105 @@ void CameraComponent::SetEffectAmount(const std::string& p_effect, float p_amoun
     }
 }
 
+CameraComponent::~CameraComponent()
+{
+    ReleaseTargetId(); // free up this camera's target id
+}
+
+void CameraComponent::ClaimTargetId()
+{
+    std::unordered_map<GUID, const CameraComponent*>& owners = TargetOwners();
+
+    if (m_target.id != C_INVALID_GUID)
+    {
+        const auto [owner, claimed] = owners.try_emplace(m_target.id, this);
+        if (claimed || owner->second == this)
+        {
+            return;
+        }
+    }
+
+    // if code reaches here, this camera does not have a unique target id and it was most likely copy pasted, or another
+    // camera draws onto this
+    ReleaseTargetId();
+    m_target.id = GuidUtils::Generate();
+    owners.emplace(m_target.id, this);
+}
+
+void CameraComponent::ReleaseTargetId()
+{
+    std::unordered_map<GUID, const CameraComponent*>& owners = TargetOwners();
+    if (const auto owner = owners.find(m_target.id); owner != owners.end() && owner->second == this)
+    {
+        owners.erase(owner);
+    }
+}
+
+void CameraComponent::AddOverlayCamera(const std::shared_ptr<Node>& p_cameraNode)
+{
+    if (p_cameraNode && p_cameraNode != GetOwner() && !ContainsNode(m_overlayCameras, p_cameraNode.get()))
+    {
+        m_overlayCameras.push_back(p_cameraNode);
+    }
+}
+
+void CameraComponent::RemoveOverlayCamera(const Node* p_cameraNode)
+{
+    std::erase_if(m_overlayCameras, [p_cameraNode](const std::weak_ptr<Node>& node)
+    {
+        return node.lock().get() == p_cameraNode;
+    });
+}
+
+std::shared_ptr<CameraComponent> CameraComponent::FindStackBase() const
+{
+    const std::shared_ptr<Scene> scene = TryGetScene();
+    const std::shared_ptr<Node> owner = GetOwner();
+    if (!scene || !owner)
+    {
+        return nullptr;
+    }
+    for (const std::shared_ptr<CameraComponent>& camera : CamerasIn(*scene))
+    {
+        if (camera.get() != this && ContainsNode(camera->m_overlayCameras, owner.get()))
+        {
+            return camera;
+        }
+    }
+    return nullptr;
+}
+
+GUID CameraComponent::PreviewTargetId() const
+{
+    // an overlay draws onto its base's image and has none of its own
+    const std::shared_ptr<CameraComponent> base = FindStackBase();
+    return base ? base->GetTarget().id : m_target.id;
+}
+
+void CameraComponent::ResolveReferences(SerializationContext& p_context)
+{
+    std::vector<std::uint64_t> stillUnresolved;
+    for (const std::uint64_t id : m_unresolvedOverlayIDs)
+    {
+        if (const std::shared_ptr<Node> node = p_context.FindNode(id))
+        {
+            AddOverlayCamera(node);
+        }
+        else
+        {
+            stillUnresolved.push_back(id); // not in this load (a pasted camera whose overlays were not copied)
+        }
+    }
+    m_unresolvedOverlayIDs = std::move(stillUnresolved);
+}
+
 void CameraComponent::StartImpl()
 {
     // store target id case meshes refer to it
-    if (m_target.id == C_INVALID_GUID)
-    {
-        m_target.id = GuidUtils::Generate();
-    }
+    ClaimTargetId();
+
     m_target.extent = {
-        .width  = static_cast<std::uint32_t>(m_resolution.x),
+        .width = static_cast<std::uint32_t>(m_resolution.x),
         .height = static_cast<std::uint32_t>(m_resolution.y)
     };
 }
@@ -105,6 +240,8 @@ void CameraComponent::LateUpdateImpl()
 
 void CameraComponent::QueueRenderImpl()
 {
+    ClaimTargetId(); // called every frame so a copy-pasted camera has its own id
+
     if (m_camPosDirty)
     {
         Transform& t = GetOwner()->GetTransform();
@@ -112,15 +249,15 @@ void CameraComponent::QueueRenderImpl()
         m_camera.SetPosition(t.GetPosition(Transform::Space::World));
         m_camera.SetOrientation(t.GetRotation(Transform::Space::World));
 
-        m_frustum     = m_camera.GetFrustum();
+        m_frustum = m_camera.GetFrustum();
         m_camPosDirty = false;
     }
 
     if (m_dirty)
     {
         // same id, new size: the renderer replaces the image
-        m_target.extent = { static_cast<std::uint32_t>(m_resolution.x), static_cast<std::uint32_t>(m_resolution.y) };
-        m_dirty         = false;
+        m_target.extent = {static_cast<std::uint32_t>(m_resolution.x), static_cast<std::uint32_t>(m_resolution.y)};
+        m_dirty = false;
     }
 
     if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipAutoRender) || !m_autoRender)
@@ -133,8 +270,8 @@ void CameraComponent::QueueRenderImpl()
 
     m_manualRender = false;
 
-    std::weak_ptr<Scene> scene                  = GetOwner()->GetScene();
-    std::shared_ptr<Component> comp             = shared_from_this();
+    std::weak_ptr<Scene> scene = GetOwner()->GetScene();
+    std::shared_ptr<Component> comp = shared_from_this();
     std::shared_ptr<CameraComponent> cameraComp = std::dynamic_pointer_cast<CameraComponent>(comp);
 
     scene.lock()->QueueRenderer(cameraComp);
@@ -175,57 +312,143 @@ void CameraComponent::RenderUIImpl()
 
     InputInt("Priority", &m_priority);
 
-    if (BeginCombo("Camera Layer", GetLayerName()))
+    if (const std::shared_ptr<CameraComponent> base = FindStackBase())
     {
-        for (const CameraLayer option : C_CAMERA_LAYERS)
-        {
-            if (Selectable(ToString(option), option == m_layer))
-            {
-                m_layer = option;
-            }
-        }
-        EndCombo();
+        const std::shared_ptr<Node> baseNode = base->GetOwner();
+        TextDisabled("Drawn over: %s", baseNode ? baseNode->GetName().c_str() : "a camera");
+        SetItemTooltip(
+            "In that camera's Overlay Cameras: draws onto its image, after it. Remove it there to draw on its own");
     }
-    SetItemTooltip("Layer to draw to. Scene: default, ScreenSpace: Own depth, UI: on top");
-
-    if (m_layer != CameraLayer::Scene)
+    else
     {
-        std::vector<std::pair<GUID, std::string>> options{ { C_INVALID_GUID, "Main camera" } };
-        if (const std::shared_ptr<Scene> scene = TryGetScene())
+        // a camera node that is not this one, not listed yet, not in another stack and without overlays of its own
+        const auto acceptCamera = [this](Node* p_node)
         {
-            for (const std::weak_ptr<CameraComponent>& cameraWeak : scene->GetCameraStack())
+            if (p_node == nullptr || p_node == GetOwner().get() || ContainsNode(m_overlayCameras, p_node))
             {
-                std::shared_ptr<CameraComponent> camera = cameraWeak.lock();
-                if (camera && camera.get() != this && camera->GetLayer() == CameraLayer::Scene && camera->GetTarget().id
-                    != C_INVALID_GUID)
+                return false;
+            }
+
+            const std::shared_ptr<CameraComponent> camera = p_node->GetComponent<CameraComponent>();
+            if (!camera || !camera->m_overlayCameras.empty())
+            {
+                return false;
+            }
+
+            const std::shared_ptr<Scene> scene = TryGetScene();
+            return !scene || std::ranges::none_of(CamerasIn(*scene),
+                                                  [p_node](const std::shared_ptr<CameraComponent>& other)
+                                                  {
+                                                      return ContainsNode(other->m_overlayCameras, p_node);
+                                                  });
+        };
+
+        // makes the last item accept a camera dragged from the hierarchy
+        const auto cameraDropTarget = [this, &acceptCamera]()
+        {
+            if (!BeginDragDropTarget())
+            {
+                return;
+            }
+            const ImGuiPayload* payload = GetDragDropPayload();
+            if (payload && payload->IsDataType("SCENE_NODE") && payload->DataSize == sizeof(Node*))
+            {
+                Node* dropped = *static_cast<Node**>(payload->Data);
+                if (!acceptCamera(dropped))
                 {
-                    const std::shared_ptr<Node> owner = camera->GetOwner();
-                    options.emplace_back(
-                        camera->GetTarget().id,
-                        owner
-                            ? owner->GetName()
-                            : "Camera"
-                    );
+                    SetTooltip(
+                        "Needs a camera node: not this one, not already in a stack, without overlays of its own");
+                }
+                else if (AcceptDragDropPayload("SCENE_NODE"))
+                {
+                    AddOverlayCamera(dropped->shared_from_this());
                 }
             }
-        }
-        const auto current = std::ranges::find(options, m_layerTargetId, &std::pair<GUID, std::string>::first);
-        if (BeginCombo("Draw Onto", current != options.end() ? current->second.c_str() : "missing camera"))
+            EndDragDropTarget();
+        };
+
+        const bool open = TreeNode("Overlay Cameras");
+        SetItemTooltip("Drawn over this camera in order of top to bottom.");
+        cameraDropTarget();
+        if (open)
         {
-            for (const auto& [targetId, name] : options)
+            // changes are collected and applied after the loop, as in Post Effects
+            int removeIndex = -1;
+            int swapIndex = -1; // swaps with the next camera
+            const float arrowsWidth = 2.0f * GetFrameHeight() + 2.0f * GetStyle().ItemSpacing.x;
+            for (int i = 0; i < static_cast<int>(m_overlayCameras.size()); ++i)
             {
-                PushID(static_cast<int>(targetId ^ (targetId >> 32))); // have to bit shift to make it fit the uint32
-                if (Selectable(name.c_str(), targetId == m_layerTargetId))
+                PushID(i);
+                const std::shared_ptr<Node> node = m_overlayCameras[i].lock();
+                Selectable(node ? node->GetName().c_str() : "(missing)", false, 0,
+                           ImVec2(std::max(1.0f, GetContentRegionAvail().x - arrowsWidth), 0.0f));
+                if (BeginPopupContextItem())
                 {
-                    m_layerTargetId = targetId;
+                    if (MenuItem("Remove"))
+                    {
+                        removeIndex = i;
+                    }
+                    EndPopup();
+                }
+                SetItemTooltip("Right-click to remove");
+
+                SameLine();
+                if (ArrowButton("##up", ImGuiDir_Up) && i > 0)
+                {
+                    swapIndex = i - 1;
+                }
+                SameLine();
+                if (ArrowButton("##down", ImGuiDir_Down) && i + 1 < static_cast<int>(m_overlayCameras.size()))
+                {
+                    swapIndex = i;
                 }
                 PopID();
             }
-            EndCombo();
-        }
-        SetItemTooltip("The Scene camera whose image this camera draws onto. Not drawn while that camera is not");
-    }
 
+            if (swapIndex >= 0)
+            {
+                std::swap(m_overlayCameras[swapIndex], m_overlayCameras[swapIndex + 1]);
+            }
+            if (removeIndex >= 0)
+            {
+                m_overlayCameras.erase(m_overlayCameras.begin() + removeIndex);
+            }
+
+            if (Button("Add Camera"))
+            {
+                OpenPopup("AddOverlayCamera");
+            }
+            cameraDropTarget();
+            if (BeginPopup("AddOverlayCamera"))
+            {
+                bool anyCamera = false;
+                if (const std::shared_ptr<Scene> scene = TryGetScene())
+                {
+                    for (const std::shared_ptr<CameraComponent>& camera : CamerasIn(*scene))
+                    {
+                        const std::shared_ptr<Node> node = camera->GetOwner();
+                        if (!node || !acceptCamera(node.get()))
+                        {
+                            continue;
+                        }
+                        anyCamera = true;
+                        PushID(node.get());
+                        if (Selectable(node->GetName().c_str()))
+                        {
+                            AddOverlayCamera(node);
+                        }
+                        PopID();
+                    }
+                }
+                if (!anyCamera)
+                {
+                    TextDisabled("No camera can be added");
+                }
+                EndPopup();
+            }
+            TreePop();
+        }
+    }
 
     Checkbox("Auto Render", &m_autoRender);
 
@@ -259,10 +482,10 @@ void CameraComponent::RenderUIImpl()
         SetResolution(res);
     }
 
-    glm::vec2 planes   = m_camera.GetPlanes();
+    glm::vec2 planes = m_camera.GetPlanes();
     bool planesChanged = false;
-    planesChanged      |= DragFloat("Near", &planes.x, 0.001f);
-    planesChanged      |= DragFloat("Far", &planes.y, 0.1f);
+    planesChanged |= DragFloat("Near", &planes.x, 0.001f);
+    planesChanged |= DragFloat("Far", &planes.y, 0.1f);
     if (planesChanged)
     {
         m_camera.SetPlanes(std::max(0.01f, planes.x), std::max(0.01f, planes.y));
@@ -276,7 +499,7 @@ void CameraComponent::RenderUIImpl()
     {
         // applied top to bottom; changes are collected and applied after the loop
         int removeIndex = -1;
-        int swapIndex   = -1; // swaps with the next effect
+        int swapIndex = -1; // swaps with the next effect
         for (int i = 0; i < static_cast<int>(m_postEffects.size()); ++i)
         {
             PostEffectDesc& effect = m_postEffects[i];
@@ -342,11 +565,11 @@ void CameraComponent::RenderUIImpl()
 
     if (TreeNode("Preview"))
     {
-        ImTextureRef camViewTexture = ImTextureRef(Common::ImGuiTextureId(m_target.id));
+        ImTextureRef camViewTexture = ImTextureRef(Common::ImGuiTextureId(PreviewTargetId()));
         SliderFloat("Zoom", &m_uiScale, 0.0f, 2.0f);
 
-        float availWidth  = GetContentRegionAvail().x;
-        float imageWidth  = availWidth * m_uiScale;
+        float availWidth = GetContentRegionAvail().x;
+        float imageWidth = availWidth * m_uiScale;
         float imageHeight = imageWidth / m_camera.GetAspect();
 
         // Render the camera view texture to the scene view window
@@ -409,15 +632,14 @@ void CameraComponent::CullRenderables(
 CameraRenderData CameraComponent::GetRenderData() const
 {
     CameraRenderData renderData{};
-    renderData.camera        = m_camera;
-    renderData.priority      = m_priority;
-    renderData.layer         = m_layer;
-    renderData.layerTargetId = m_layerTargetId;
-    renderData.target        = m_target;
-    renderData.renderData    = m_renderData;
-    renderData.debug         = m_debugDraw;
-    renderData.clearColor    = m_clearColor;
-    renderData.postEffects   = m_postEffects;
+    renderData.camera = m_camera;
+    renderData.priority = m_priority;
+    renderData.overlayTargets = GetOverlayTargets();
+    renderData.target = m_target;
+    renderData.renderData = m_renderData;
+    renderData.debug = m_debugDraw;
+    renderData.clearColor = m_clearColor;
+    renderData.postEffects = m_postEffects;
 
     return renderData;
 }
@@ -430,29 +652,44 @@ nlohmann::json CameraComponent::SerializeImpl()
 
     json cameraJson = json::object();
     {
-        cameraJson["fov"]                = m_camera.GetFOV();
-        cameraJson["planes"]             = { m_camera.GetPlanes().x, m_camera.GetPlanes().y };
-        cameraJson["orthographic"]       = m_camera.GetProjection() == Projection::Orthographic;
+        cameraJson["fov"] = m_camera.GetFOV();
+        cameraJson["planes"] = {m_camera.GetPlanes().x, m_camera.GetPlanes().y};
+        cameraJson["orthographic"] = m_camera.GetProjection() == Projection::Orthographic;
         cameraJson["orthographicHeight"] = m_camera.GetOrthographicHeight();
     }
     compJson["camera"] = cameraJson;
 
     compJson["drawLayerMask"] = m_drawLayerMask;
-    compJson["priority"]      = m_priority;
-    compJson["layer"]         = GetLayerName();
-    compJson["layerTargetId"] = m_layerTargetId;
-    compJson["autoRender"]    = m_autoRender;
-    compJson["resolution"]    = { m_resolution.x, m_resolution.y };
-    compJson["clearColor"]    = { m_clearColor.r, m_clearColor.g, m_clearColor.b, m_clearColor.a };
-    compJson["debugDraw"]     = m_debugDraw;
+    compJson["priority"] = m_priority;
+
+    // by node id, resolved after load; ids not resolved yet are kept
+    json overlaysJson = json::array();
+    for (const std::weak_ptr<Node>& weakNode : m_overlayCameras)
+    {
+        if (const std::shared_ptr<Node> node = weakNode.lock())
+        {
+            overlaysJson.push_back(node->GetID());
+        }
+    }
+
+    for (const std::uint64_t id : m_unresolvedOverlayIDs)
+    {
+        overlaysJson.push_back(id);
+    }
+
+    compJson["overlayCameras"] = overlaysJson;
+    compJson["autoRender"] = m_autoRender;
+    compJson["resolution"] = {m_resolution.x, m_resolution.y};
+    compJson["clearColor"] = {m_clearColor.r, m_clearColor.g, m_clearColor.b, m_clearColor.a};
+    compJson["debugDraw"] = m_debugDraw;
 
     json effectsJson = json::array();
     for (const PostEffectDesc& effect : m_postEffects)
     {
-        effectsJson.push_back({ { "effect", ToString(effect.effect) }, { "amount", effect.amount } });
+        effectsJson.push_back({{"effect", ToString(effect.effect)}, {"amount", effect.amount}});
     }
     compJson["postEffects"] = effectsJson;
-    compJson["targetId"]    = m_target.id; // if a mesh uses the output as a texture
+    compJson["targetId"] = m_target.id; // if a mesh uses the output as a texture
 
     return compJson;
 }
@@ -475,7 +712,7 @@ void CameraComponent::DeserializeImpl(nlohmann::json p_compJson)
             if (planes.is_array() && planes.size() == 2)
             {
                 float nearPlane = planes[0].get<float>();
-                float farPlane  = planes[1].get<float>();
+                float farPlane = planes[1].get<float>();
                 m_camera.SetPlanes(nearPlane, farPlane);
             }
         }
@@ -503,21 +740,14 @@ void CameraComponent::DeserializeImpl(nlohmann::json p_compJson)
         m_priority = p_compJson["priority"].get<int32_t>();
     }
 
-    if (p_compJson.contains("layer"))
+    if (p_compJson.contains("overlayCameras") && p_compJson["overlayCameras"].is_array())
     {
-        const std::string name = p_compJson["layer"].get<std::string>();
-
-        const auto layer = std::ranges::find_if(
-            C_CAMERA_LAYERS,
-            [&name](CameraLayer p_layer) { return name == ToString(p_layer); }
-        );
-        m_layer = layer != std::end(C_CAMERA_LAYERS)
-                      ? *layer
-                      : CameraLayer::Scene;
-    }
-    if (p_compJson.contains("layerTargetId"))
-    {
-        m_layerTargetId = p_compJson["layerTargetId"].get<GUID>();
+        m_overlayCameras.clear();
+        m_unresolvedOverlayIDs.clear();
+        for (const json& id : p_compJson["overlayCameras"])
+        {
+            m_unresolvedOverlayIDs.push_back(id.get<std::uint64_t>());
+        }
     }
 
     if (p_compJson.contains("autoRender"))
@@ -530,7 +760,7 @@ void CameraComponent::DeserializeImpl(nlohmann::json p_compJson)
         auto& res = p_compJson["resolution"];
         if (res.is_array() && res.size() == 2)
         {
-            int width  = res[0].get<int>();
+            int width = res[0].get<int>();
             int height = res[1].get<int>();
             SetResolution(glm::ivec2(width, height));
         }
@@ -555,13 +785,13 @@ void CameraComponent::DeserializeImpl(nlohmann::json p_compJson)
         for (const json& effectJson : p_compJson["postEffects"])
         {
             const std::string name = effectJson.value("effect", std::string{});
-            const auto known       = std::ranges::find_if(
+            const auto known = std::ranges::find_if(
                 C_POST_EFFECTS,
                 [&name](PostEffect p_effect) { return name == ToString(p_effect); }
             );
             if (known != std::end(C_POST_EFFECTS))
             {
-                m_postEffects.push_back({ .effect = *known, .amount = effectJson.value("amount", 1.0f) });
+                m_postEffects.push_back({.effect = *known, .amount = effectJson.value("amount", 1.0f)});
             }
         }
     }
@@ -573,8 +803,30 @@ void CameraComponent::DeserializeImpl(nlohmann::json p_compJson)
 
     if (p_compJson.contains("targetId"))
     {
+        ReleaseTargetId();
         m_target.id = p_compJson["targetId"].get<GUID>();
     }
 
     m_dirty = true;
+}
+
+std::vector<GUID> CameraComponent::GetOverlayTargets() const
+{
+    std::vector<GUID> targets;
+    targets.reserve(m_overlayCameras.size());
+
+    for (const std::weak_ptr<Node>& weakNode : m_overlayCameras)
+    {
+        // a removed node, a node whose camera was removed, or a camera without a target yet is skipped
+        const std::shared_ptr<Node> node = weakNode.lock();
+        const std::shared_ptr<CameraComponent> camera = node
+                                                            ? node->GetComponent<CameraComponent>()
+                                                            : nullptr;
+        if (camera && camera.get() != this && camera->GetTarget().id != C_INVALID_GUID)
+        {
+            targets.push_back(camera->GetTarget().id);
+        }
+    }
+
+    return targets;
 }
