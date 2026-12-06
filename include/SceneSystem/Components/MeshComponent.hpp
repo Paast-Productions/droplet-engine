@@ -7,6 +7,8 @@
 #include <resource/types/MeshResource.hpp>
 #include <resource/types/Texture2DResource.hpp>
 
+#include <glm/vec4.hpp>
+
 #include <string>
 #include <string_view>
 #include <cstdint>
@@ -38,7 +40,12 @@ namespace Droplet::Scene
         /// @return GUID of the assigned mesh resource, or the invalid GUID if none is assigned.
         [[nodiscard]] GUID GetMeshGUID() const { return m_mesh.GetGUID(); }
 
-        // Texture
+        /// @brief Sets the material resource using its GUID.
+        void SetMaterialGUID(GUID p_guid);
+        [[nodiscard]] GUID GetMaterialGUID() const { return m_material.GetGUID(); }
+        [[nodiscard]] const StaticResourceHandle<MaterialResource> &GetMaterialResource() const { return m_material; }
+
+        // Material overrides
 
         /// @brief Sets the 2D texture resource using its GUID.
         /// @param p_guid GUID identifying the texture resource to load.
@@ -75,10 +82,10 @@ namespace Droplet::Scene
         /// @return The bounding box provided by the component.
         [[nodiscard]] const NodeBounds *GetBounds() const override { return &m_bounds; }
 
-        /// @brief Determines whether a mesh, texture or shader resource fits one of the component's slots.
+        /// @brief Determines whether a mesh, material, texture or shader resource fits one of the component's slots.
         [[nodiscard]] bool CanApplyResource(const Droplet::MetaEntry &p_entry) const override;
 
-        /// @brief Applies a mesh, texture or shader resource to the slot it fits.
+        /// @brief Applies a mesh, material, texture or shader resource to the slot it fits.
         bool TryApplyResource(const Droplet::MetaEntry &p_entry) override;
 
     protected:
@@ -92,18 +99,23 @@ namespace Droplet::Scene
         void DeserializeImpl(nlohmann::json p_compJson) override;
 
     private:
+        void UpdateMaterialResources();
+
         // Settings
 		bool m_transparent = false;
+        glm::vec4 m_color{1.0f};
+        float m_effectStrength{1.0f};
 
         // Resource handles
         StaticResourceHandle<MeshResource> m_mesh {};
+        StaticResourceHandle<MaterialResource> m_material {};
+
         // A texture that is not a resource
         GUID m_textureTarget = C_INVALID_GUID; ///< a camera's target id, when m_textureIsTarget
         bool m_textureIsTarget = false;
 
-        StaticResourceHandle<Texture2DResource> m_2dTexture {}; // HACK: (RENDERING) Until Material class is implemented
+        StaticResourceHandle<Texture2DResource> m_2dTexture {};
 
-        // TODO: (RENDERING) REWRITE AS MATERIAL
         struct ShaderResources
         {
             StaticResourceHandle<ShaderResource> vs {};
@@ -113,9 +125,14 @@ namespace Droplet::Scene
             StaticResourceHandle<ShaderResource> fs {};
         } m_shaderData;
 
+        StaticResourceHandle<Texture2DResource> m_materialTexture {};
+        ShaderResources m_materialShaderData {};
+        MaterialResource::Properties m_materialDependencyGuids {};
+
         // Display Names
 
 		std::string m_meshDisplayName;
+        std::string m_materialDisplayName;
 		std::string m_textureDisplayName;
 
         std::string m_vsDisplayName;

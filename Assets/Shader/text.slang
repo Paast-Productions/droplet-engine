@@ -15,7 +15,7 @@ struct TextPushConstants
     uint textureID;
     uint firstInstance;
     uint bufferIndex;   // index into the gpubuffers table for the glyphs
-    uint padding;
+    float effectStrength;
 };
 
 [[vk::push_constant]]

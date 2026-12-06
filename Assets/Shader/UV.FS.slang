@@ -14,5 +14,5 @@ layout(set = 2, binding = 0) Sampler2D textureArr[];
 float4 main(FSInput vertIn) : SV_TARGET
 {
     float4 color = float4(vertIn.fragTexCoord, 0.0, 1.0);
-    return color;
+    return color * pc.color;
 }

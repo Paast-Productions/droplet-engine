@@ -198,6 +198,8 @@ namespace
                 Render::DynamicDrawItem& previous = items.back();
                 if (previous.pipeline == item.pipeline && previous.texture == item.texture &&
                     previous.model == item.model && previous.vertexByteOffset == item.vertexByteOffset &&
+                    glm::all(glm::equal(previous.color, item.color)) &&
+                    previous.effectStrength == item.effectStrength &&
                     previous.indexed == item.indexed && previous.first + previous.count == item.first)
                 {
                     previous.count += item.count;
@@ -452,14 +454,14 @@ Render::PreparedFrame Vulkan::Prepare(
                     context.textPass.MakePipelineDesc(colorFormat, context.depthFormat)
                 );
 
-                list.textItems.push_back(
-                    Render::TextDrawItem{
-                        .model         = source.transform,
-                        .color         = text.color,
-                        .pipeline      = pipeline,
-                        .fontTexture   = fontTexture,
-                        .firstInstance = firstInstance,
-                        .instanceCount = static_cast<uint32_t>(instances.size())
+                list.textItems.push_back(Render::TextDrawItem{
+                        .model          = source.transform,
+                        .color          = text.color * source.color,
+                        .effectStrength = source.effectStrength,
+                        .pipeline       = pipeline,
+                        .fontTexture    = fontTexture,
+                        .firstInstance  = firstInstance,
+                        .instanceCount  = static_cast<uint32_t>(instances.size())
                     }
                 );
 
@@ -536,10 +538,12 @@ Render::PreparedFrame Vulkan::Prepare(
                         continue;
                     }
                     Render::DrawItem item{
-                        .model    = source.transform,
-                        .pipeline = pipeline,
-                        .mesh     = handle,
-                        .texture  = material
+                        .model          = source.transform,
+                        .color          = source.color,
+                        .effectStrength = source.effectStrength,
+                        .pipeline       = pipeline,
+                        .mesh           = handle,
+                        .texture        = material
                     };
                     if (!mesh.depthTest)
                     {
@@ -565,17 +569,18 @@ Render::PreparedFrame Vulkan::Prepare(
                 }
                 const std::uint32_t rank = !mesh.depthTest ? 2u : (blended ? 1u : 0u);
                 rankedDynamic.emplace_back(
-                    rank,
-                    Render::DynamicDrawItem{
-                        .model            = source.transform,
-                        .pipeline         = pipeline,
-                        .texture          = material,
-                        .vertexByteOffset = packed->second.vertexByteOffset,
-                        .indexed          = packed->second.indexed,
-                        .first            = packed->second.first,
-                        .count            = packed->second.count
-                    }
-                );
+                  rank, 
+                  Render::DynamicDrawItem{
+                     .model = source.transform,
+                     .color = source.color,
+                     .effectStrength = source.effectStrength,
+                     .pipeline = pipeline,
+                     .texture = material,
+                     .vertexByteOffset = packed->second.vertexByteOffset,
+                     .indexed = packed->second.indexed,
+                     .first = packed->second.first,
+                     .count = packed->second.count
+                 });
                 continue;
             }
 
@@ -598,16 +603,13 @@ Render::PreparedFrame Vulkan::Prepare(
 
             const Render::ImageBinding material = object.baseColor;
             Render::DrawItem item{
-                .model    = source.transform,
-                .pipeline = context.pipelines.GetOrCreate(
-                    context.scenePass.MakePipelineDesc(
-                        object.shaders,
-                        colorFormat,
-                        context.depthFormat,
-                        source.transparent
-                    )
-                ),
-                .mesh    = object.mesh,
+                .model = source.transform,
+                .color = source.color,
+                .effectStrength = source.effectStrength,
+                .pipeline = context.pipelines.GetOrCreate(context.scenePass.MakePipelineDesc(
+                    object.shaders,
+                    colorFormat, context.depthFormat, source.transparent)),
+                .mesh = object.mesh,
                 .texture = material
             };
             if (source.transparent)

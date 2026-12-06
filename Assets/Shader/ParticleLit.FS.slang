@@ -58,6 +58,6 @@ float4 main(FSInput input) : SV_TARGET
         totalLighting += lighting * coneAttenuation;
     }
 
-    color.xyz *= totalLighting;
-    return color;
+    color.xyz *= lerp(float3(1.0), totalLighting, saturate(pc.effectStrength));
+    return color * pc.color;
 }
