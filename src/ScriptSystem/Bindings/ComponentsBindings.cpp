@@ -11,6 +11,7 @@
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
+#include <SceneSystem/Components/UIElementComponent.hpp>
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
@@ -53,6 +54,8 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
     RegisterAudioBehaviour(p_luaState);
     RegisterAudioEmitterComponent(p_luaState);
     RegisterAudioPlayerComponent(p_luaState);
+    RegisterUIElementComponent(p_luaState);
+
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
@@ -918,6 +921,32 @@ void Bindings::RegisterAudioPlayerComponent(sol::state_view p_luaState)
         {"GetPitch", "float",{}},
         {"IsLooping", "bool", {}},
         {"GetStereoPan", "float", {}},
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<UIElementComponent>(
+        "UIElementComponent",
+        "GetSize", &UIElementComponent::GetSize,
+        "SetSize", &UIElementComponent::SetSize,
+        "GetScale", &UIElementComponent::GetScale,
+        "SetScale", &UIElementComponent::SetScale,
+        "CropImage", &UIElementComponent::CropImage
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "UIElementComponent";
+
+    classDef.functions =
+    {
+        {"GetSize", "vec2", {}},
+        {"SetSize", "void", {{"size","ImVec2"}}},
+        {"GetScale", "vec2", {}},
+        {"SetScale", "void", {{"scale","ImVec2"}}},
+        {"CropImage", "void", {}},
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
