@@ -575,7 +575,7 @@ Render::PreparedFrame Vulkan::Prepare(
                      .color = source.color,
                      .effectStrength = source.effectStrength,
                      .pipeline = pipeline,
-                     .material = material,
+                     .texture = material,
                      .vertexByteOffset = packed->second.vertexByteOffset,
                      .indexed = packed->second.indexed,
                      .first = packed->second.first,
