@@ -17,4 +17,5 @@ namespace Droplet::Script::Bindings
     void RegisterAudioBehaviour(sol::state_view p_luaState);
 	void RegisterAudioPlayerComponent(sol::state_view p_luaState);
 	void RegisterAudioEmitterComponent(sol::state_view p_luaState);
+	void RegisterUIElementComponent(sol::state_view p_luaState);
 }
