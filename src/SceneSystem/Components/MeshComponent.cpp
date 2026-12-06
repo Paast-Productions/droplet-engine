@@ -166,8 +166,8 @@ Droplet::Common::RenderData MeshComponent::GetRenderDataImpl()
 	renderData.texData.isRenderTarget = m_textureIsTarget && GetTextureGUID() != C_INVALID_GUID;
 
 	renderData.transparent = m_transparent;
-	renderData.color = m_color;
-	renderData.effectStrength = m_effectStrength;
+	renderData.color = m_colorOverride.value_or(properties.color);
+	renderData.effectStrength = m_effectStrengthOverride.value_or(properties.effectStrength);
 
 	return renderData;
 }
@@ -177,11 +177,47 @@ void MeshComponent::RenderUIImpl()
 #ifdef _EDITOR
 	using namespace ImGui;
 
-	Checkbox("Transparent", &m_transparent);
-	ColorEdit4("Color", &m_color.x, ImGuiColorEditFlags_Float);
-	DragFloat("Effect Strength", &m_effectStrength, 0.01f);
-
 	PushID(this);
+
+	Checkbox("Transparent", &m_transparent);
+
+	const MaterialResource *material = m_material.Get();
+	const MaterialResource::Properties *materialProperties =
+		material ? &material->GetProperties() : nullptr;
+
+	bool overrideColor = m_colorOverride.has_value();
+	if (Checkbox("Override Color", &overrideColor))
+	{
+		if (overrideColor)
+		{
+			m_colorOverride = materialProperties ? materialProperties->color : glm::vec4{1.0f};
+		}
+		else
+		{
+			m_colorOverride.reset();
+		}
+	}
+	if (m_colorOverride)
+	{
+		ColorEdit4("Color", &m_colorOverride->x, ImGuiColorEditFlags_Float);
+	}
+
+	bool overrideEffectStrength = m_effectStrengthOverride.has_value();
+	if (Checkbox("Override Effect Strength", &overrideEffectStrength))
+	{
+		if (overrideEffectStrength)
+		{
+			m_effectStrengthOverride = materialProperties ? materialProperties->effectStrength : 0.0f;
+		}
+		else
+		{
+			m_effectStrengthOverride.reset();
+		}
+	}
+	if (m_effectStrengthOverride)
+	{
+		DragFloat("Effect Strength", &*m_effectStrengthOverride, 0.01f);
+	}
 
 	GUID newGUID = C_INVALID_GUID;
 	std::string newName;
@@ -378,8 +414,21 @@ nlohmann::json MeshComponent::SerializeImpl()
 
 	// Settings
 	json["transparent"] = m_transparent;
-	json["color"] = { m_color.r, m_color.g, m_color.b, m_color.a };
-	json["effectStrength"] = m_effectStrength;
+	json["colorOverrideEnabled"] = m_colorOverride.has_value();
+	if (m_colorOverride)
+	{
+		json["color"] = {
+			m_colorOverride->r,
+			m_colorOverride->g,
+			m_colorOverride->b,
+			m_colorOverride->a
+		};
+	}
+	json["effectStrengthOverrideEnabled"] = m_effectStrengthOverride.has_value();
+	if (m_effectStrengthOverride)
+	{
+		json["effectStrength"] = *m_effectStrengthOverride;
+	}
 
 	return json;
 }
@@ -488,21 +537,42 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	{
 		m_transparent = p_compJson["transparent"].get<bool>();
 	}
-	if (p_compJson.contains("color"))
+	const bool hasColorOverride = p_compJson.value("colorOverrideEnabled", p_compJson.contains("color"));
+	if (hasColorOverride)
 	{
-		const auto &color = p_compJson["color"];
-		if (color.is_array() && color.size() == 4)
+		if (!p_compJson.contains("color"))
 		{
-			m_color = glm::vec4(
-				color[0].get<float>(),
-				color[1].get<float>(),
-				color[2].get<float>(),
-				color[3].get<float>());
+			throw std::runtime_error("MeshComponent color override is enabled but has no color value.");
 		}
+		const auto &color = p_compJson["color"];
+		if (!color.is_array() || color.size() != 4)
+		{
+			throw std::runtime_error("MeshComponent color override must be an array of four values.");
+		}
+		m_colorOverride = glm::vec4(
+			color[0].get<float>(),
+			color[1].get<float>(),
+			color[2].get<float>(),
+			color[3].get<float>());
 	}
-	if (p_compJson.contains("effectStrength"))
+	else
 	{
-		m_effectStrength = p_compJson["effectStrength"].get<float>();
+		m_colorOverride.reset();
+	}
+
+	const bool hasEffectStrengthOverride =
+		p_compJson.value("effectStrengthOverrideEnabled", p_compJson.contains("effectStrength"));
+	if (hasEffectStrengthOverride)
+	{
+		if (!p_compJson.contains("effectStrength"))
+		{
+			throw std::runtime_error("MeshComponent effect strength override is enabled but has no value.");
+		}
+		m_effectStrengthOverride = p_compJson["effectStrength"].get<float>();
+	}
+	else
+	{
+		m_effectStrengthOverride.reset();
 	}
 }
 

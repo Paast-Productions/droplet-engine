@@ -3,6 +3,8 @@
 #include "resource/IStaticResource.hpp"
 #include "resource/GuidUtils.hpp"
 
+#include <glm/vec4.hpp>
+
 #include <memory>
 
 namespace Droplet
@@ -19,6 +21,8 @@ namespace Droplet
             GUID tesGUID = C_INVALID_GUID;
             GUID gsGUID = C_INVALID_GUID;
             GUID fsGUID = C_INVALID_GUID;
+            glm::vec4 color{1.0f};
+            float effectStrength{0.0f};
 
             bool operator==(const Properties &) const = default;
         };

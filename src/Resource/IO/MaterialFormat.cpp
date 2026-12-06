@@ -30,6 +30,20 @@ namespace Droplet::IO::MaterialFormat
         properties.tesGUID = definition.value("tes", C_INVALID_GUID);
         properties.gsGUID = definition.value("gs", C_INVALID_GUID);
         properties.fsGUID = definition.value("fs", C_INVALID_GUID);
+        if (definition.contains("color"))
+        {
+            const auto &color = definition["color"];
+            if (!color.is_array() || color.size() != 4)
+            {
+                throw std::runtime_error("Material color must be an array of four values.");
+            }
+            properties.color = glm::vec4(
+                color[0].get<float>(),
+                color[1].get<float>(),
+                color[2].get<float>(),
+                color[3].get<float>());
+        }
+        properties.effectStrength = definition.value("effectStrength", 0.0f);
 
         return std::make_unique<MaterialResource>(properties);
     }
@@ -59,7 +73,14 @@ namespace Droplet::IO::MaterialFormat
             {"tcs", p_properties.tcsGUID},
             {"tes", p_properties.tesGUID},
             {"gs", p_properties.gsGUID},
-            {"fs", p_properties.fsGUID}
+            {"fs", p_properties.fsGUID},
+            {"color", {
+                p_properties.color.r,
+                p_properties.color.g,
+                p_properties.color.b,
+                p_properties.color.a
+            }},
+            {"effectStrength", p_properties.effectStrength}
         };
         file << definition.dump(4);
         if (!file)

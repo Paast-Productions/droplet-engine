@@ -9,9 +9,10 @@
 
 #include <glm/vec4.hpp>
 
+#include <cstdint>
+#include <optional>
 #include <string>
 #include <string_view>
-#include <cstdint>
 
 namespace Droplet::Scene
 {
@@ -103,8 +104,8 @@ namespace Droplet::Scene
 
         // Settings
 		bool m_transparent = false;
-        glm::vec4 m_color{1.0f};
-        float m_effectStrength{1.0f};
+        std::optional<glm::vec4> m_colorOverride;
+        std::optional<float> m_effectStrengthOverride;
 
         // Resource handles
         StaticResourceHandle<MeshResource> m_mesh {};

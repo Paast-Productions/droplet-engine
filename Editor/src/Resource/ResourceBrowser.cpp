@@ -1097,6 +1097,9 @@ void ResourceBrowser::DrawMaterialProperties()
 		EndTable();
 	}
 
+	ColorEdit4("Color", &m_inspectedMaterialProperties.color.x, ImGuiColorEditFlags_Float);
+	DragFloat("Effect Strength", &m_inspectedMaterialProperties.effectStrength, 0.01f);
+
 	if (!m_materialSaveError.empty())
 	{
 		TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "%s", m_materialSaveError.c_str());
