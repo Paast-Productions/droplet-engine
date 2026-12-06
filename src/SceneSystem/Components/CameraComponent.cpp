@@ -4,9 +4,11 @@
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Serialization/SerializationContext.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
+#include <Editor/NodeSlot.hpp>
 #include <ImGui/imgui.h>
 
 #include <algorithm>
+#include <string>
 #include <unordered_map>
 
 using Droplet::GUID;
@@ -51,12 +53,12 @@ namespace
         return cameras;
     }
 
-    /// True if `p_nodes` holds `p_node`
-    bool ContainsNode(const std::vector<std::weak_ptr<Node>>& p_nodes, const Node* p_node)
+    /// true if the vector holds p_node
+    bool ContainsNode(const std::vector<SceneReference<Node>>& p_nodes, const Node* p_node)
     {
-        return std::ranges::any_of(p_nodes, [p_node](const std::weak_ptr<Node>& node)
+        return std::ranges::any_of(p_nodes, [p_node](const SceneReference<Node>& node)
         {
-            return node.lock().get() == p_node;
+            return node.GetTarget().get() == p_node;
         });
     }
 
@@ -78,6 +80,43 @@ namespace
         default: return nullptr;
         }
     }
+
+#ifdef _EDITOR
+    /// A titled section heading with a line, like SeparatorText, that collapses the fields under it
+    /// @return true while the section is open
+    bool SectionHeader(const char* p_label, const char* p_tooltip = nullptr, bool p_defaultOpen = true)
+    {
+        using namespace ImGui;
+
+        // an unlabelled tree node gives the arrow and a full-width click area; the title and line go over it
+        const float startX = GetCursorPosX();
+        AlignTextToFramePadding(); // the arrow at the title's height
+        PushID(p_label);
+        const bool open = TreeNodeEx("##section",
+                                     (p_defaultOpen ? ImGuiTreeNodeFlags_DefaultOpen : ImGuiTreeNodeFlags_None)
+                                     | ImGuiTreeNodeFlags_NoTreePushOnOpen | ImGuiTreeNodeFlags_SpanAvailWidth
+                                     | ImGuiTreeNodeFlags_AllowOverlap);
+        PopID();
+        if (p_tooltip)
+        {
+            SetItemTooltip("%s", p_tooltip);
+        }
+        SameLine();
+        SetCursorPosX(startX + GetTreeNodeToLabelSpacing());
+
+        // no line before the title (the arrow is there); title at the arrow's height
+        PushStyleVar(ImGuiStyleVar_SeparatorTextPadding, ImVec2(0.0f, GetStyle().FramePadding.y));
+        SeparatorText(p_label);
+        PopStyleVar();
+        return open;
+    }
+
+    void SectionEnd()
+    {
+        ImGui::Spacing();
+        ImGui::Separator();
+    }
+#endif
 }
 
 void CameraComponent::AddEffect(const std::string& p_effect)
@@ -87,7 +126,6 @@ void CameraComponent::AddEffect(const std::string& p_effect)
     {
         return;
     }
-
     m_postEffects.push_back({.effect = effect, .amount = 1.0f});
 }
 
@@ -145,7 +183,7 @@ void CameraComponent::ClaimTargetId()
     owners.emplace(m_target.id, this);
 }
 
-void CameraComponent::ReleaseTargetId()
+void CameraComponent::ReleaseTargetId() const
 {
     std::unordered_map<GUID, const CameraComponent*>& owners = TargetOwners();
     if (const auto owner = owners.find(m_target.id); owner != owners.end() && owner->second == this)
@@ -154,19 +192,55 @@ void CameraComponent::ReleaseTargetId()
     }
 }
 
-void CameraComponent::AddOverlayCamera(const std::shared_ptr<Node>& p_cameraNode)
+bool CameraComponent::AddOverlayCamera(const std::shared_ptr<Node>& p_cameraNode)
 {
-    if (p_cameraNode && p_cameraNode != GetOwner() && !ContainsNode(m_overlayCameras, p_cameraNode.get()))
+    if (!CanAddOverlay(p_cameraNode.get()))
     {
-        m_overlayCameras.push_back(p_cameraNode);
+        return false;
     }
+
+    SceneReference<Node> reference;
+    reference.SetTarget(p_cameraNode);
+    m_overlayCameras.push_back(reference);
+
+    return true;
+}
+
+bool CameraComponent::CanAddOverlay(Node* p_cameraNode) const
+{
+    if (p_cameraNode == nullptr || p_cameraNode == GetOwner().get() || ContainsNode(m_overlayCameras, p_cameraNode))
+    {
+        return false;
+    }
+
+    const std::shared_ptr<CameraComponent> camera = p_cameraNode->GetComponent<CameraComponent>();
+    if (!camera)
+    {
+        return false;
+    }
+    const bool hasOverlays = std::ranges::any_of(camera->m_overlayCameras, [](const SceneReference<Node>& p_overlay)
+    {
+        return p_overlay.GetTarget() != nullptr;
+    });
+    if (hasOverlays)
+    {
+        return false;
+    }
+
+    const std::shared_ptr<Scene> scene = TryGetScene();
+    return !scene || std::ranges::none_of(CamerasIn(*scene),
+                                          [this, p_cameraNode](const std::shared_ptr<CameraComponent>& other)
+                                          {
+                                              return other.get() != this
+                                                  && ContainsNode(other->m_overlayCameras, p_cameraNode);
+                                          });
 }
 
 void CameraComponent::RemoveOverlayCamera(const Node* p_cameraNode)
 {
-    std::erase_if(m_overlayCameras, [p_cameraNode](const std::weak_ptr<Node>& node)
+    std::erase_if(m_overlayCameras, [p_cameraNode](const SceneReference<Node>& node)
     {
-        return node.lock().get() == p_cameraNode;
+        return node.GetTarget().get() == p_cameraNode;
     });
 }
 
@@ -195,21 +269,28 @@ GUID CameraComponent::PreviewTargetId() const
     return base ? base->GetTarget().id : m_target.id;
 }
 
+std::vector<std::weak_ptr<Node>> CameraComponent::GetOverlayCameras() const
+{
+    std::vector<std::weak_ptr<Node>> nodes;
+    nodes.reserve(m_overlayCameras.size());
+
+    for (const SceneReference<Node>& reference : m_overlayCameras)
+    {
+        nodes.push_back(reference.GetTarget());
+    }
+    return nodes;
+}
+
 void CameraComponent::ResolveReferences(SerializationContext& p_context)
 {
-    std::vector<std::uint64_t> stillUnresolved;
-    for (const std::uint64_t id : m_unresolvedOverlayIDs)
+    for (SceneReference<Node>& reference : m_overlayCameras)
     {
-        if (const std::shared_ptr<Node> node = p_context.FindNode(id))
+        // a saved id that hasn't been resolved yet
+        if (!reference.GetTarget() && reference.serializedID.nodeID != 0)
         {
-            AddOverlayCamera(node);
-        }
-        else
-        {
-            stillUnresolved.push_back(id); // not in this load (a pasted camera whose overlays were not copied)
+            reference.ResolveReferences(p_context);
         }
     }
-    m_unresolvedOverlayIDs = std::move(stillUnresolved);
 }
 
 void CameraComponent::StartImpl()
@@ -238,7 +319,17 @@ void CameraComponent::LateUpdateImpl()
     m_camPosDirty = true;
 }
 
-void CameraComponent::QueueRenderImpl()
+void CameraComponent::TriggerRender()
+{
+    if (const std::shared_ptr<CameraComponent> base = FindStackBase())
+    {
+        base->TriggerRender(); // an overlay has no image of its own
+        return;
+    }
+    m_manualRender = true;
+}
+
+void CameraComponent::PrepareView()
 {
     ClaimTargetId(); // called every frame so a copy-pasted camera has its own id
 
@@ -259,6 +350,18 @@ void CameraComponent::QueueRenderImpl()
         m_target.extent = {static_cast<std::uint32_t>(m_resolution.x), static_cast<std::uint32_t>(m_resolution.y)};
         m_dirty = false;
     }
+}
+
+void CameraComponent::QueueRenderImpl()
+{
+    PrepareView();
+
+    // an overlay gets queued when its base renders
+    if (FindStackBase())
+    {
+        m_manualRender = false;
+        return;
+    }
 
     if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipAutoRender) || !m_autoRender)
     {
@@ -275,6 +378,21 @@ void CameraComponent::QueueRenderImpl()
     std::shared_ptr<CameraComponent> cameraComp = std::dynamic_pointer_cast<CameraComponent>(comp);
 
     scene.lock()->QueueRenderer(cameraComp);
+
+    for (const SceneReference<Node>& reference : m_overlayCameras)
+    {
+        const std::shared_ptr<Node> node = reference.GetTarget();
+        const std::shared_ptr<CameraComponent> overlay = node
+                                                             ? node->GetComponent<CameraComponent>()
+                                                             : nullptr;
+        // only from this scene: FindStackBase only finds bases there
+        if (!overlay || overlay.get() == this || !overlay->IsActive() || node->GetScene() != scene.lock())
+        {
+            continue;
+        }
+        overlay->PrepareView(); // its own QueueRenderImpl may not have run yet this frame
+        scene.lock()->QueueRenderer(overlay);
+    }
 }
 
 void CameraComponent::EditorUpdateImpl()
@@ -308,204 +426,109 @@ void CameraComponent::RenderUIImpl()
 
     m_uiSelected = true;
 
-    Common::DrawLayerUtility::SetLayerMaskUI("Draw Layers", m_drawLayerMask);
-
     InputInt("Priority", &m_priority);
 
-    if (const std::shared_ptr<CameraComponent> base = FindStackBase())
+    if (SectionHeader("View"))
     {
-        const std::shared_ptr<Node> baseNode = base->GetOwner();
-        TextDisabled("Drawn over: %s", baseNode ? baseNode->GetName().c_str() : "a camera");
-        SetItemTooltip(
-            "In that camera's Overlay Cameras: draws onto its image, after it. Remove it there to draw on its own");
+        bool orthographic = m_camera.GetProjection() == Projection::Orthographic;
+        if (Checkbox("Orthographic", &orthographic))
+        {
+            m_camera.SetProjection(orthographic ? Projection::Orthographic : Projection::Perspective);
+        }
+
+        if (orthographic)
+        {
+            float height = m_camera.GetOrthographicHeight();
+            if (DragFloat("Ortho Height", &height, 0.1f, 0.01f, 100000.0f))
+            {
+                m_camera.SetOrthographicHeight(std::max(0.01f, height));
+            }
+        }
+        else
+        {
+            float fov = m_camera.GetFOV();
+            if (SliderFloat("FOV", &fov, 1.0f, 179.0f))
+            {
+                m_camera.SetFOV(fov);
+            }
+        }
+
+        glm::ivec2 res = m_resolution;
+        if (DragInt2("Resolution", &res.x, 0.25f))
+        {
+            res = glm::max(res, glm::ivec2(1, 1));
+            SetResolution(res);
+        }
+
+        glm::vec2 planes = m_camera.GetPlanes();
+        bool planesChanged = false;
+        planesChanged |= DragFloat("Near", &planes.x, 0.001f);
+        planesChanged |= DragFloat("Far", &planes.y, 0.1f);
+        if (planesChanged)
+        {
+            m_camera.SetPlanes(std::max(0.01f, planes.x), std::max(0.01f, planes.y));
+        }
+
+        ColorEdit4("Clear Color", &m_clearColor.x);
+        SectionEnd();
     }
-    else
+
+    if (SectionHeader("Rendering"))
     {
-        // a camera node that is not this one, not listed yet, not in another stack and without overlays of its own
-        const auto acceptCamera = [this](Node* p_node)
+        DrawLayerUtility::SetLayerMaskUI("Layers Drawn", m_drawLayerMask);
+
+        Checkbox("Debug Draw", &m_debugDraw);
+
+        const bool isOverlay = FindStackBase() != nullptr;
+        BeginDisabled(isOverlay);
+        Checkbox("Auto Render", &m_autoRender);
+        EndDisabled();
+
+        if (isOverlay)
         {
-            if (p_node == nullptr || p_node == GetOwner().get() || ContainsNode(m_overlayCameras, p_node))
-            {
-                return false;
-            }
+            SetItemTooltip("Follows the base camera");
+        }
 
-            const std::shared_ptr<CameraComponent> camera = p_node->GetComponent<CameraComponent>();
-            if (!camera || !camera->m_overlayCameras.empty())
-            {
-                return false;
-            }
-
-            const std::shared_ptr<Scene> scene = TryGetScene();
-            return !scene || std::ranges::none_of(CamerasIn(*scene),
-                                                  [p_node](const std::shared_ptr<CameraComponent>& other)
-                                                  {
-                                                      return ContainsNode(other->m_overlayCameras, p_node);
-                                                  });
-        };
-
-        // makes the last item accept a camera dragged from the hierarchy
-        const auto cameraDropTarget = [this, &acceptCamera]()
+        if (Button("Trigger Render"))
         {
-            if (!BeginDragDropTarget())
-            {
-                return;
-            }
-            const ImGuiPayload* payload = GetDragDropPayload();
-            if (payload && payload->IsDataType("SCENE_NODE") && payload->DataSize == sizeof(Node*))
-            {
-                Node* dropped = *static_cast<Node**>(payload->Data);
-                if (!acceptCamera(dropped))
-                {
-                    SetTooltip(
-                        "Needs a camera node: not this one, not already in a stack, without overlays of its own");
-                }
-                else if (AcceptDragDropPayload("SCENE_NODE"))
-                {
-                    AddOverlayCamera(dropped->shared_from_this());
-                }
-            }
-            EndDragDropTarget();
-        };
+            TriggerRender();
+        }
 
-        const bool open = TreeNode("Overlay Cameras");
-        SetItemTooltip("Drawn over this camera in order of top to bottom.");
-        cameraDropTarget();
-        if (open)
+        if (TreeNode("Preview"))
         {
-            // changes are collected and applied after the loop, as in Post Effects
-            int removeIndex = -1;
-            int swapIndex = -1; // swaps with the next camera
-            const float arrowsWidth = 2.0f * GetFrameHeight() + 2.0f * GetStyle().ItemSpacing.x;
-            for (int i = 0; i < static_cast<int>(m_overlayCameras.size()); ++i)
-            {
-                PushID(i);
-                const std::shared_ptr<Node> node = m_overlayCameras[i].lock();
-                Selectable(node ? node->GetName().c_str() : "(missing)", false, 0,
-                           ImVec2(std::max(1.0f, GetContentRegionAvail().x - arrowsWidth), 0.0f));
-                if (BeginPopupContextItem())
-                {
-                    if (MenuItem("Remove"))
-                    {
-                        removeIndex = i;
-                    }
-                    EndPopup();
-                }
-                SetItemTooltip("Right-click to remove");
+            ImTextureRef camViewTexture = ImTextureRef(Common::ImGuiTextureId(PreviewTargetId()));
+            SliderFloat("Zoom", &m_uiScale, 0.0f, 2.0f);
 
-                SameLine();
-                if (ArrowButton("##up", ImGuiDir_Up) && i > 0)
-                {
-                    swapIndex = i - 1;
-                }
-                SameLine();
-                if (ArrowButton("##down", ImGuiDir_Down) && i + 1 < static_cast<int>(m_overlayCameras.size()))
-                {
-                    swapIndex = i;
-                }
-                PopID();
-            }
+            float availWidth = GetContentRegionAvail().x;
+            float imageWidth = availWidth * m_uiScale;
+            float imageHeight = imageWidth / m_camera.GetAspect();
 
-            if (swapIndex >= 0)
-            {
-                std::swap(m_overlayCameras[swapIndex], m_overlayCameras[swapIndex + 1]);
-            }
-            if (removeIndex >= 0)
-            {
-                m_overlayCameras.erase(m_overlayCameras.begin() + removeIndex);
-            }
+            // render the camera view texture to the scene view window
+            Image(camViewTexture, ImVec2(imageWidth, imageHeight), ImVec2(0, 0), ImVec2(1, 1));
 
-            if (Button("Add Camera"))
-            {
-                OpenPopup("AddOverlayCamera");
-            }
-            cameraDropTarget();
-            if (BeginPopup("AddOverlayCamera"))
-            {
-                bool anyCamera = false;
-                if (const std::shared_ptr<Scene> scene = TryGetScene())
-                {
-                    for (const std::shared_ptr<CameraComponent>& camera : CamerasIn(*scene))
-                    {
-                        const std::shared_ptr<Node> node = camera->GetOwner();
-                        if (!node || !acceptCamera(node.get()))
-                        {
-                            continue;
-                        }
-                        anyCamera = true;
-                        PushID(node.get());
-                        if (Selectable(node->GetName().c_str()))
-                        {
-                            AddOverlayCamera(node);
-                        }
-                        PopID();
-                    }
-                }
-                if (!anyCamera)
-                {
-                    TextDisabled("No camera can be added");
-                }
-                EndPopup();
-            }
             TreePop();
         }
+        SectionEnd();
     }
 
-    Checkbox("Auto Render", &m_autoRender);
-
-    bool orthographic = m_camera.GetProjection() == Projection::Orthographic;
-    if (Checkbox("Orthographic", &orthographic))
+    if (SectionHeader("Post Effects", "Applied top to bottom"))
     {
-        m_camera.SetProjection(orthographic ? Projection::Orthographic : Projection::Perspective);
-    }
-
-    if (orthographic)
-    {
-        float height = m_camera.GetOrthographicHeight();
-        if (DragFloat("Ortho Height", &height, 0.1f, 0.01f, 100000.0f))
-        {
-            m_camera.SetOrthographicHeight(std::max(0.01f, height));
-        }
-    }
-    else
-    {
-        float fov = m_camera.GetFOV();
-        if (SliderFloat("FOV", &fov, 1.0f, 179.0f))
-        {
-            m_camera.SetFOV(fov);
-        }
-    }
-
-    glm::ivec2 res = m_resolution;
-    if (DragInt2("Resolution", &res.x, 0.25f))
-    {
-        res = glm::max(res, glm::ivec2(1, 1));
-        SetResolution(res);
-    }
-
-    glm::vec2 planes = m_camera.GetPlanes();
-    bool planesChanged = false;
-    planesChanged |= DragFloat("Near", &planes.x, 0.001f);
-    planesChanged |= DragFloat("Far", &planes.y, 0.1f);
-    if (planesChanged)
-    {
-        m_camera.SetPlanes(std::max(0.01f, planes.x), std::max(0.01f, planes.y));
-    }
-
-    Checkbox("Debug Draw", &m_debugDraw);
-
-    ColorEdit4("Clear Color", &m_clearColor.x);
-
-    if (TreeNode("Post Effects"))
-    {
-        // applied top to bottom; changes are collected and applied after the loop
+        // applied top to bottom
         int removeIndex = -1;
         int swapIndex = -1; // swaps with the next effect
+
+        // the arrows and X sit at a fixed place, whatever the effect's amount label is
+        const ImGuiStyle& style = GetStyle();
+        const float buttonsX = GetCursorPosX() + GetContentRegionAvail().x - 2.0f
+            * GetFrameHeight() - CalcTextSize("X").x - 2.0f
+            * style.FramePadding.x - 2.0f
+            * style.ItemSpacing.x;
         for (int i = 0; i < static_cast<int>(m_postEffects.size()); ++i)
         {
             PostEffectDesc& effect = m_postEffects[i];
             PushID(i);
 
-            SetNextItemWidth(120.0f);
+            SetNextItemWidth(180.0f);
             if (BeginCombo("##effect", ToString(effect.effect)))
             {
                 for (const PostEffect candidate : C_POST_EFFECTS)
@@ -526,6 +549,7 @@ void CameraComponent::RenderUIImpl()
             }
 
             SameLine();
+            SetCursorPosX(std::max(GetCursorPosX(), buttonsX));
             if (ArrowButton("##up", ImGuiDir_Up) && i > 0)
             {
                 swapIndex = i - 1;
@@ -555,27 +579,136 @@ void CameraComponent::RenderUIImpl()
         {
             m_postEffects.push_back({});
         }
-        TreePop();
+        SectionEnd();
     }
 
-    if (Button("Trigger Render"))
+    if (SectionHeader("Overlay Cameras", "Drawn over this camera in order top down"))
     {
-        TriggerRender();
-    }
+        if (const std::shared_ptr<CameraComponent> base = FindStackBase())
+        {
+            const std::shared_ptr<Node> baseNode = base->GetOwner();
+            TextDisabled("Overlay unavailable for this camera.");
+            TextDisabled("Drawn onto: %s", baseNode
+                                               ? baseNode->GetName().c_str()
+                                               : "a camera");
+        }
+        else
+        {
+            // the camera already in slot p_slot, or one CanAddOverlay accepts
+            const auto acceptCamera = [this](Node* p_node, int p_slot)
+            {
+                return (p_node != nullptr && m_overlayCameras[p_slot].GetTarget().get() == p_node) ||
+                    CanAddOverlay(p_node);
+            };
 
-    if (TreeNode("Preview"))
-    {
-        ImTextureRef camViewTexture = ImTextureRef(Common::ImGuiTextureId(PreviewTargetId()));
-        SliderFloat("Zoom", &m_uiScale, 0.0f, 2.0f);
 
-        float availWidth = GetContentRegionAvail().x;
-        float imageWidth = availWidth * m_uiScale;
-        float imageHeight = imageWidth / m_camera.GetAspect();
+            // overlays are applied in order, from top to bottom
+            int removeSlot = -1;
+            int swapSlot = -1; // swaps with the next camera
+            const ImGuiStyle& style = GetStyle();
+            const float buttonsWidth = 2.0f * GetFrameHeight() + CalcTextSize("X").x + 2.0f * style.FramePadding.x
+                + 3.0f * style.ItemSpacing.x;
+            for (int i = 0; i < static_cast<int>(m_overlayCameras.size()); ++i)
+            {
+                PushID(i);
 
-        // Render the camera view texture to the scene view window
-        ImGui::Image(camViewTexture, ImVec2(imageWidth, imageHeight), ImVec2(0, 0), ImVec2(1, 1));
+                // the camera slot (numbered in draw order): drop a camera node from the hierarchy, or click to pick by
+                // name. Cleared with right-click
+                const std::shared_ptr<Node> node = m_overlayCameras[i].GetTarget();
+                std::weak_ptr<Node> slotNode = node;
+                const ImGuiID pickPopup = ImGui::GetID("pick");
+                AlignTextToFramePadding(); // the number lines up with the slot's text
+                if (Editor::NodeSlot(
+                    std::to_string(i + 1).c_str(),
+                    slotNode,
+                    ImVec2(std::max(1.0f, GetContentRegionAvail().x - buttonsWidth), 0.0f),
+                    [&acceptCamera, i](Node* p_node) { return acceptCamera(p_node, i); },
+                    [pickPopup]() { OpenPopup(pickPopup); },
+                    "Not a camera that can be added"))
+                {
+                    m_overlayCameras[i].SetTarget(slotNode.lock());
+                }
+                SetItemTooltip("Click to pick, or drop a camera");
 
-        TreePop();
+                if (BeginPopup("pick"))
+                {
+                    std::vector<std::shared_ptr<Node>> candidates;
+                    if (const std::shared_ptr<Scene> scene = TryGetScene())
+                    {
+                        for (const std::shared_ptr<CameraComponent>& camera : CamerasIn(*scene))
+                        {
+                            const std::shared_ptr<Node> candidate = camera->GetOwner();
+                            if (candidate && acceptCamera(candidate.get(), i))
+                            {
+                                candidates.push_back(candidate);
+                            }
+                        }
+                    }
+
+                    for (const std::shared_ptr<Node>& candidate : candidates)
+                    {
+                        // cameras that share a name are told apart by node id
+                        const bool sharedName = std::ranges::count_if(candidates,
+                                                                      [&candidate](const std::shared_ptr<Node>& other)
+                                                                      {
+                                                                          return other->GetName() == candidate->
+                                                                              GetName();
+                                                                      }) > 1;
+                        const std::string label = sharedName
+                                                      ? candidate->GetName() + " [node " + std::to_string(
+                                                          candidate->GetID()) + "]"
+                                                      : candidate->GetName();
+
+                        PushID(candidate.get());
+                        if (Selectable(label.c_str(), candidate == node))
+                        {
+                            m_overlayCameras[i].SetTarget(candidate);
+                        }
+                        PopID();
+                    }
+                    if (!candidates.empty())
+                    {
+                        Separator();
+                    }
+                    if (Selectable("Clear"))
+                    {
+                        m_overlayCameras[i].SetTarget(nullptr); // also drops a saved id that never resolved
+                    }
+                    EndPopup();
+                }
+
+                SameLine();
+                if (ArrowButton("##up", ImGuiDir_Up) && i > 0)
+                {
+                    swapSlot = i - 1;
+                }
+                SameLine();
+                if (ArrowButton("##down", ImGuiDir_Down) && i + 1 < static_cast<int>(m_overlayCameras.size()))
+                {
+                    swapSlot = i;
+                }
+                SameLine();
+                if (SmallButton("X"))
+                {
+                    removeSlot = i;
+                }
+                PopID();
+            }
+
+            if (swapSlot >= 0)
+            {
+                std::swap(m_overlayCameras[swapSlot], m_overlayCameras[swapSlot + 1]);
+            }
+            if (removeSlot >= 0)
+            {
+                m_overlayCameras.erase(m_overlayCameras.begin() + removeSlot);
+            }
+            if (Button("Add Camera"))
+            {
+                m_overlayCameras.emplace_back(); // an empty slot, filled by picking or dropping
+            }
+        }
+        SectionEnd();
     }
 
 #endif
@@ -662,19 +795,13 @@ nlohmann::json CameraComponent::SerializeImpl()
     compJson["drawLayerMask"] = m_drawLayerMask;
     compJson["priority"] = m_priority;
 
-    // by node id, resolved after load; ids not resolved yet are kept
+    // by node id, resolved after load; ids not resolved yet are kept, empty slots are 0
     json overlaysJson = json::array();
-    for (const std::weak_ptr<Node>& weakNode : m_overlayCameras)
-    {
-        if (const std::shared_ptr<Node> node = weakNode.lock())
-        {
-            overlaysJson.push_back(node->GetID());
-        }
-    }
 
-    for (const std::uint64_t id : m_unresolvedOverlayIDs)
+    for (const SceneReference<Node>& reference : m_overlayCameras)
     {
-        overlaysJson.push_back(id);
+        const std::shared_ptr<Node> node = reference.GetTarget();
+        overlaysJson.push_back(node ? node->GetID() : reference.serializedID.nodeID);
     }
 
     compJson["overlayCameras"] = overlaysJson;
@@ -743,10 +870,11 @@ void CameraComponent::DeserializeImpl(nlohmann::json p_compJson)
     if (p_compJson.contains("overlayCameras") && p_compJson["overlayCameras"].is_array())
     {
         m_overlayCameras.clear();
-        m_unresolvedOverlayIDs.clear();
         for (const json& id : p_compJson["overlayCameras"])
         {
-            m_unresolvedOverlayIDs.push_back(id.get<std::uint64_t>());
+            SceneReference<Node> reference;
+            reference.SetSerializedID({.nodeID = id.get<std::uint64_t>()});
+            m_overlayCameras.push_back(reference);
         }
     }
 
@@ -815,10 +943,10 @@ std::vector<GUID> CameraComponent::GetOverlayTargets() const
     std::vector<GUID> targets;
     targets.reserve(m_overlayCameras.size());
 
-    for (const std::weak_ptr<Node>& weakNode : m_overlayCameras)
+    for (const SceneReference<Node>& reference : m_overlayCameras)
     {
         // a removed node, a node whose camera was removed, or a camera without a target yet is skipped
-        const std::shared_ptr<Node> node = weakNode.lock();
+        const std::shared_ptr<Node> node = reference.GetTarget();
         const std::shared_ptr<CameraComponent> camera = node
                                                             ? node->GetComponent<CameraComponent>()
                                                             : nullptr;

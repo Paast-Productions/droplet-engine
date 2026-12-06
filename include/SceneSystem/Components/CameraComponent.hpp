@@ -8,6 +8,7 @@
 #include <json/json.hpp>
 
 #include <SceneSystem/Component.hpp>
+#include <SceneSystem/Scene.hpp>
 #include <Common/RenderDesc.hpp>
 #include <Common/Camera.hpp>
 #include <Common/DrawLayer.hpp>
@@ -34,19 +35,20 @@ namespace Droplet::Scene
         [[nodiscard]] const Math::Frustum& GetFrustum() const { return m_frustum; }
 
         [[nodiscard]] Common::DrawLayer GetDrawLayerMask() const { return m_drawLayerMask; }
+        void SetDrawLayerMask(Common::DrawLayer p_mask) { m_drawLayerMask = p_mask; }
 
         [[nodiscard]] int32_t GetPriority() const { return m_priority; }
         void SetPriority(int32_t p_priority) { m_priority = p_priority; }
 
         /// Gets the parent nodes of all cameras that draw on top of this one's output.
-        [[nodiscard]] const std::vector<std::weak_ptr<Node>>&
-        GetOverlayCameras() const
-        {
-            return m_overlayCameras;
-        }
+        [[nodiscard]] std::vector<std::weak_ptr<Node>> GetOverlayCameras() const;
         
         /// @brief Adds a camera node at the top of the stack.
-        void AddOverlayCamera(const std::shared_ptr<Node>& p_cameraNode);
+        /// @returns false if camera cannot be an overlay here
+        bool AddOverlayCamera(const std::shared_ptr<Node>& p_cameraNode);
+        
+        /// returns true if the node being added is not this, not already an overlay and doesn't have its own overlays
+        [[nodiscard]] bool CanAddOverlay(Node * p_cameraNode) const;
         void RemoveOverlayCamera(const Node* p_cameraNode);
 
         /// @brief The camera whose Overlay Cameras list this one; null if this
@@ -60,7 +62,8 @@ namespace Droplet::Scene
 
         [[nodiscard]] bool IsAutoRenderEnabled() const { return m_autoRender; }
         void SetAutoRender(bool p_enabled) { m_autoRender = p_enabled; }
-        void TriggerRender() { m_manualRender = true; }
+        /// @brief Renders once. On an overlay camera it renders its base camera's stack
+        void TriggerRender();
 
         void CullRenderables(
             const std::vector<std::pair<std::shared_ptr<Node>, std::shared_ptr<Component>>>& p_renderables);
@@ -100,7 +103,10 @@ namespace Droplet::Scene
     private:
         /// Gives the camera a unique target id  (fix for copied cameras)
         void ClaimTargetId();
-        void ReleaseTargetId();
+        void ReleaseTargetId() const;
+
+        /// Updates the target id, view and target size for this frame
+        void PrepareView();
 
         /// ID of the image for the inspector preview, either camera's own or the one at its stack base
         [[nodiscard]] GUID PreviewTargetId() const;
@@ -114,8 +120,7 @@ namespace Droplet::Scene
         Common::DrawLayer m_drawLayerMask{Common::DrawLayer::All};
         int32_t m_priority{0};
 
-        std::vector<std::weak_ptr<Node>> m_overlayCameras{}; ///< drawn over this camera, in order
-        std::vector<std::uint64_t> m_unresolvedOverlayIDs{}; ///< saved node ids, until ResolveReferences
+        std::vector<SceneReference<Node>> m_overlayCameras{}; ///< drawn over this camera, in order; may hold empty slots
 
         Common::RenderTargetDesc m_target{};
         glm::ivec2 m_resolution{256, 256};

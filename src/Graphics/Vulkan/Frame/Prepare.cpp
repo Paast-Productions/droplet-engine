@@ -263,7 +263,7 @@ Render::PreparedFrame Vulkan::Prepare(
     std::unordered_map<GUID, Render::TargetHandle> targetHandles;
     for (std::size_t cameraIndex = 0; cameraIndex < world.cameras.size(); ++cameraIndex)
     {
-        if (plans[cameraIndex].drawn && !plans[cameraIndex].layered)
+        if (plans[cameraIndex].drawn && !plans[cameraIndex].stacked)
         {
             const Common::RenderTargetDesc& desc = world.cameras[cameraIndex].target;
             targetHandles.emplace(desc.id, gpu.GetOrCreateTarget(desc));
@@ -300,8 +300,7 @@ Render::PreparedFrame Vulkan::Prepare(
     const Render::TargetHandle presented = ResolveTarget(world.presentedId, targetHandles);
     bool presentedFound                  = false;
 
-    // each target's views together: its Scene view, then ScreenSpace, then UI. A view that reads the target is then
-    // either before all of them or after all of them, and the graph gives it the finished image either way
+    // target's camera stack, with overlays stacked on top of the base camera
     std::vector<std::size_t> cameraOrder;
     for (std::size_t cameraIndex = 0; cameraIndex < world.cameras.size(); ++cameraIndex)
     {
@@ -354,8 +353,8 @@ Render::PreparedFrame Vulkan::Prepare(
             .history        = plan.needsHistory
                            ? gpu.GetOrCreateHistory(target)
                            : Render::TargetHandle{},
-            .presented = !presentedFound && !plan.layered && target == presented,
-            .layered   = plan.layered,
+            .presented = !presentedFound && !plan.stacked && target == presented,
+            .stacked   = plan.stacked,
             .effects   = settings != world.viewSettings.end() && !settings->effects.empty()
                            ? settings->effects
                            : camera.postEffects,

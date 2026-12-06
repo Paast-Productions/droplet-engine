@@ -140,8 +140,8 @@ namespace Droplet::Graphics::Vulkan
 
             // with effects the view draws into a transient; the effect chain ends in the view's target
             const bool hasEffects       = !effectSteps.empty() && inputs.targetFormat;
-            const bool layered = view.layered;
-            const ResourceId drawTarget = hasEffects && !layered
+            const bool stacked = view.stacked;
+            const ResourceId drawTarget = hasEffects && !stacked
                                               ? out.graph.Create(
                                                   view.name + " scene",
                                                   {
@@ -225,7 +225,7 @@ namespace Droplet::Graphics::Vulkan
 
                 const ResourceId destination = !step.writesImage
                                                    ? ResourceId{}
-                                                   : lastStep && !computeStep && !layered
+                                                   : lastStep && !computeStep && !stacked
                                                    ? self
                                                    : out.graph.Create(
                                                        view.name + " " + stepName,
@@ -306,9 +306,9 @@ namespace Droplet::Graphics::Vulkan
                 }
             }
 
-            // a chain that ends on the compute queue or a layered view's, 
+            // a chain that ends on the compute queue or a stacked view's, 
             // a graphics pass writes its last image into the view's target
-            if (hasEffects && (layered || effectSteps.back().technique == EffectTechnique:: Compute))
+            if (hasEffects && (stacked || effectSteps.back().technique == EffectTechnique:: Compute))
             {
                 out.graph.AddPass(
                     "Resolve: " + view.name,

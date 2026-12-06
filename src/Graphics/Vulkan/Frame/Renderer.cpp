@@ -281,10 +281,10 @@ void Renderer::RecordFrameGraph(const Frame& frame, [[maybe_unused]] ImDrawData*
             const vk::RenderingAttachmentInfo color{
                 .imageView   = ctx.resources->View(targets.color),
                 .imageLayout = vk::ImageLayout::eColorAttachmentOptimal,
-                .loadOp      = view.layered
+                .loadOp      = view.stacked
                                    ? vk::AttachmentLoadOp::eLoad
                                    : vk::AttachmentLoadOp::eClear,
-                // a layered view draws onto the image the views below it left
+                // a stacked view draws onto the image the views below it left
                 .storeOp    = vk::AttachmentStoreOp::eStore,
                 .clearValue = vk::ClearValue{}.setColor(
                     vk::ClearColorValue{}.setFloat32(

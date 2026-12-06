@@ -118,7 +118,7 @@ namespace Droplet::Graphics::Render
 
             ViewPlan& plan = plans[cameraIndex];
             plan.drawn    = true;
-            plan.layered  = true;
+            plan.stacked  = true;
             plan.targetId = plans[position->second.base].targetId;
             plan.sceneView = position->second.base;
             plan.stackOrder = position->second.order;
@@ -143,7 +143,7 @@ namespace Droplet::Graphics::Render
                 }
                 if (target == ownTarget)
                 {
-                    plan.needsHistory = !plan.layered; // sees its own output, non-scene sees placeholder
+                    plan.needsHistory = !plan.stacked; // sees its own output, non-scene sees placeholder
                 }
                 else if (std::ranges::find(plan.readIds, target) == plan.readIds.end())
                 {

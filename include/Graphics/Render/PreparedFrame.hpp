@@ -72,7 +72,7 @@ namespace Droplet::Graphics::Render
         TargetHandle target;    ///< what the view draws to
         TargetHandle history;   ///< previous-frame copy of target, refreshed after the view; invalid: none is kept
         bool presented = false; ///< the frame presents this view's target (at most one list of a frame)
-        bool layered = false; ///< Draws onto the image already in its target, keeps colour and uses own depth
+        bool stacked = false;   ///< Draws onto the image already in its target, keeps colour and uses own depth
         
         std::vector<TargetHandle> reads{};             ///< other views' targets its draws sample, this frame's contents
         std::vector<TargetHandle> previousReads{};     ///< other views' histories its draws sample (loop-breaking reads)
