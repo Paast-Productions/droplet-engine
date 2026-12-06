@@ -104,8 +104,8 @@ namespace Droplet::Scene
 
         // Settings
 		bool m_transparent = false;
-        std::optional<glm::vec4> m_colorOverride;
-        std::optional<float> m_effectStrengthOverride;
+        std::optional<glm::vec4> m_colorOverride = glm::vec4(1.0f);
+        std::optional<float> m_effectStrengthOverride = 1.0f;
 
         // Resource handles
         StaticResourceHandle<MeshResource> m_mesh {};

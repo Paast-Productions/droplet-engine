@@ -185,40 +185,6 @@ void MeshComponent::RenderUIImpl()
 	const MaterialResource::Properties *materialProperties =
 		material ? &material->GetProperties() : nullptr;
 
-	bool overrideColor = m_colorOverride.has_value();
-	if (Checkbox("Override Color", &overrideColor))
-	{
-		if (overrideColor)
-		{
-			m_colorOverride = materialProperties ? materialProperties->color : glm::vec4{1.0f};
-		}
-		else
-		{
-			m_colorOverride.reset();
-		}
-	}
-	if (m_colorOverride)
-	{
-		ColorEdit4("Color", &m_colorOverride->x, ImGuiColorEditFlags_Float);
-	}
-
-	bool overrideEffectStrength = m_effectStrengthOverride.has_value();
-	if (Checkbox("Override Effect Strength", &overrideEffectStrength))
-	{
-		if (overrideEffectStrength)
-		{
-			m_effectStrengthOverride = materialProperties ? materialProperties->effectStrength : 0.0f;
-		}
-		else
-		{
-			m_effectStrengthOverride.reset();
-		}
-	}
-	if (m_effectStrengthOverride)
-	{
-		DragFloat("Effect Strength", &*m_effectStrengthOverride, 0.01f);
-	}
-
 	GUID newGUID = C_INVALID_GUID;
 	std::string newName;
 	if (BeginTable("MeshProps", 2, ImGuiTableFlags_SizingStretchProp))
@@ -258,6 +224,40 @@ void MeshComponent::RenderUIImpl()
 
 	if (TreeNode("Material Overrides"))
 	{
+		bool overrideColor = m_colorOverride.has_value();
+		if (Checkbox("Override Color", &overrideColor))
+		{
+			if (overrideColor)
+			{
+				m_colorOverride = materialProperties ? materialProperties->color : glm::vec4{ 1.0f };
+			}
+			else
+			{
+				m_colorOverride.reset();
+			}
+		}
+		if (m_colorOverride)
+		{
+			ColorEdit4("Color", &m_colorOverride->x, ImGuiColorEditFlags_Float);
+		}
+
+		bool overrideEffectStrength = m_effectStrengthOverride.has_value();
+		if (Checkbox("Override Effect Strength", &overrideEffectStrength))
+		{
+			if (overrideEffectStrength)
+			{
+				m_effectStrengthOverride = materialProperties ? materialProperties->effectStrength : 0.0f;
+			}
+			else
+			{
+				m_effectStrengthOverride.reset();
+			}
+		}
+		if (m_effectStrengthOverride)
+		{
+			DragFloat("Effect Strength", &*m_effectStrengthOverride, 0.01f);
+		}
+
 		const auto scene = GetOwner()->GetScene();
 		const std::vector<ResourceSlotChoice> cameraChoices = scene
 			? CameraChoices(scene->GetRoots())
@@ -373,6 +373,20 @@ void MeshComponent::RenderUIImpl()
 
 			EndTable();
 		}
+
+		if (Button("Clear Overrides"))
+		{
+			m_colorOverride.reset();
+			m_effectStrengthOverride.reset();
+
+			SetTextureGUID(C_INVALID_GUID);
+			SetVSGUID(C_INVALID_GUID);
+			SetFSGUID(C_INVALID_GUID);
+			SetGSGUID(C_INVALID_GUID);
+			SetTCSGUID(C_INVALID_GUID);
+			SetTESGUID(C_INVALID_GUID);
+		}
+
 		TreePop();
 	}
 	
@@ -557,7 +571,7 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	}
 	else
 	{
-		m_colorOverride.reset();
+		//m_colorOverride.reset();
 	}
 
 	const bool hasEffectStrengthOverride =
@@ -572,7 +586,7 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	}
 	else
 	{
-		m_effectStrengthOverride.reset();
+		//m_effectStrengthOverride.reset();
 	}
 }
 
