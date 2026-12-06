@@ -13,8 +13,8 @@
 #include <glm/mat4x4.hpp>
 #include <glm/gtc/quaternion.hpp>
 
-#include <core/Transform.hpp>
-#include <SceneSystem/bounds/NodeBounds.hpp>
+#include <Core/Transform.hpp>
+#include <SceneSystem/Bounds/NodeBounds.hpp>
 #include <Common/RenderData.hpp>
 #include <Common/DrawLayer.hpp>
 #include <SceneSystem/Physics/CollisionLayer.hpp>

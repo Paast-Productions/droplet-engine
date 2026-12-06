@@ -2,12 +2,12 @@
 #include <vector>
 #include <map>
 #include <glm/glm.hpp>
-#include <math/bounds/Ray.hpp>
-#include <math/bounds/AABB.hpp>
-#include <math/bounds/OBB.hpp>
-#include <math/bounds/Sphere.hpp>
-#include <math/bounds/Frustum.hpp>
-#include <resource/GuidUtils.hpp>
+#include <Math/Bounds/Ray.hpp>
+#include <Math/Bounds/AABB.hpp>
+#include <Math/Bounds/OBB.hpp>
+#include <Math/Bounds/Sphere.hpp>
+#include <Math/Bounds/Frustum.hpp>
+#include <Resource/GuidUtils.hpp>
 #include <Common/RenderData.hpp>
 
 #include <array>

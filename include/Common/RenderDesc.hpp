@@ -11,7 +11,7 @@
 
 #include <glm/glm.hpp>
 
-#include "core/Guid.hpp"
+#include "Core/Guid.hpp"
 
 /// namespace shared by scene (CPU) side and the render (GPU) side
 namespace Droplet::Common

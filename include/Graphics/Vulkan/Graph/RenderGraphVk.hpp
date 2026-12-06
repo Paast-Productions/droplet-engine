@@ -21,7 +21,7 @@
 
 #include <vulkan/vulkan_raii.hpp>
 
-#include "core/Timeline.hpp"
+#include "Core/Timeline.hpp"
 #include "Graphics/Vulkan/Abstraction/Device.hpp"
 #include "Graphics/Vulkan/Core/ImageState.hpp"
 #include "Graphics/Vulkan/Core/VulkanUtils.hpp"

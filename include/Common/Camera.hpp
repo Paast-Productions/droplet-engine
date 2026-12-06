@@ -2,8 +2,8 @@
 
 #include <glm/glm.hpp>
 
-#include <math/bounds/Frustum.hpp>
-#include <math/bounds/Ray.hpp>
+#include <Math/Bounds/Frustum.hpp>
+#include <Math/Bounds/Ray.hpp>
 
 namespace Droplet::Common
 {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include <core/Layer.hpp>
+#include <Core/Layer.hpp>
 #include <cstdint>
 #include <map>
 #include <string>

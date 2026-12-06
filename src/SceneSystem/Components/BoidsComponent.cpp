@@ -8,16 +8,16 @@
 
 #include <ImGui/imgui.h>
 
-#include <core/DeferredTask.hpp>
-#include <core/ParallelFor.hpp>
+#include <Core/DeferredTask.hpp>
+#include <Core/ParallelFor.hpp>
 
 #ifdef _EDITOR
 #include <Editor/NodeSlot.hpp>
 #endif
 
 #include <Graphics/Debug/DebugDraw.hpp>
-#include <math/bounds/OBB.hpp>
-#include <math/bounds/Sphere.hpp>
+#include <Math/Bounds/OBB.hpp>
+#include <Math/Bounds/Sphere.hpp>
 #include <Node.hpp>
 #include <Time.hpp>
 #include <Transform.hpp>

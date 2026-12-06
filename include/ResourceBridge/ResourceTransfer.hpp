@@ -10,7 +10,7 @@
 #include <vector>
 
 #include "Common/RenderDesc.hpp"
-#include "core/Guid.hpp"
+#include "Core/Guid.hpp"
 
 namespace Droplet::Graphics::Render
 {

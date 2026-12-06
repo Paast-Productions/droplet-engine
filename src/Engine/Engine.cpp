@@ -16,8 +16,7 @@
 #include <RegisterGame.hpp>
 #include <RegisterEngine.hpp>
 #include <Time.hpp>
-#include <resource/io/AudioFormat.hpp>
-#include <resource/io/MaterialFormat.hpp>
+#include <Resource/IO/AudioFormat.hpp>
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/SkeletonComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>

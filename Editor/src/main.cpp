@@ -22,7 +22,7 @@
 #include <ImGui/UIStyle.hpp>
 #include <IconFontCppHeaders/IconsLucide.h>
 #include <ImGui/imgui_stdlib.h>
-#include <math/Curves.hpp>
+#include <Math/Curves.hpp>
 #include <Editor/ImGuiCurve.hpp>
 
 using namespace Droplet::Editor;

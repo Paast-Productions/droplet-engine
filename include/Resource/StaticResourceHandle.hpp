@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include <resource/ResourceHandle.hpp>
-#include <resource/GuidUtils.hpp>
+#include <Resource/ResourceHandle.hpp>
+#include <Resource/GuidUtils.hpp>
 
 namespace Droplet
 {

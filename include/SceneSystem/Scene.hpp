@@ -8,7 +8,7 @@
 
 #include <resource/GuidUtils.hpp>
 
-#include <math/bounds/Intersection.hpp>
+#include <Math/Bounds/Intersection.hpp>
 #include <SceneSystem/Octree.hpp>
 #include <SceneSystem/Physics/Physics.hpp>
 #include <Common/RenderData.hpp>

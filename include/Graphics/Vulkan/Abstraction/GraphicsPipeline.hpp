@@ -9,7 +9,7 @@
 #include <cstdint>
 #include <vector>
 
-#include "core/Guid.hpp" // assumed: Guid is equality-comparable and has a std::hash specialization
+#include "Core/Guid.hpp" // assumed: Guid is equality-comparable and has a std::hash specialization
 
 namespace Droplet::Graphics::Vulkan
 {

@@ -5,7 +5,7 @@
 #include <mutex>
 #include <utility>
 
-#include <core/ThreadPool.hpp>
+#include <Core/ThreadPool.hpp>
 
 namespace Droplet
 {

@@ -8,7 +8,7 @@
 #include <string_view>
 
 #include "TextLayout.hpp"
-#include "SceneSystem/bounds/DefaultNodeBounds.hpp"
+#include "SceneSystem/Bounds/DefaultNodeBounds.hpp"
 
 namespace Droplet::Scene
 {

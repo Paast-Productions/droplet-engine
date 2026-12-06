@@ -17,8 +17,8 @@
 #endif
 
 #include <Common/RenderData.hpp>
-#include <resource/StaticResourceHandle.hpp>
-#include <resource/types/ShaderResource.hpp>
+#include <Resource/StaticResourceHandle.hpp>
+#include <Resource/Types/ShaderResource.hpp>
 #include <Engine/EngineFlags.hpp>
 #include <ScriptSystem/ScriptSystem.hpp>
 #include <SceneSystem/SceneManager.hpp>

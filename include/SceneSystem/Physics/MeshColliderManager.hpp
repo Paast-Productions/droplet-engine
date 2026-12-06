@@ -5,7 +5,7 @@
 #include <mutex>
 #include <Jolt/Physics/Collision/Shape/MeshShape.h>
 #include <Jolt/Physics/Collision/Shape/ConvexHullShape.h>
-#include <resource/types/MeshResource.hpp>
+#include <resource/Types/MeshResource.hpp>
 #include <resource/GuidUtils.hpp>
 
 /// @brief Class caching loaded mesh colliders

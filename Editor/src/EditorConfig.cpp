@@ -1,5 +1,5 @@
 #include "EditorConfig.hpp"
-#include <core/IoManager.hpp>
+#include <Core/IoManager.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <Time.hpp>
 

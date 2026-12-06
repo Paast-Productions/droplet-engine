@@ -14,8 +14,8 @@
 #include <utility>
 #include <vector>
 
-#include "core/Guid.hpp"
-#include "core/Handle.hpp"
+#include "Core/Guid.hpp"
+#include "Core/Handle.hpp"
 #include "ResourceBridge/ResourceTransfer.hpp"
 #include "Common/RenderDesc.hpp"
 #include "Graphics/Vulkan/Abstraction/GraphicsPipeline.hpp"

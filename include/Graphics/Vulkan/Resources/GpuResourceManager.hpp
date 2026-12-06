@@ -6,7 +6,7 @@
 #include <span>
 #include <unordered_map>
 
-#include "core/Guid.hpp"
+#include "Core/Guid.hpp"
 #include "Common/RenderData.hpp"
 
 #include "ResourceBridge/ResourceTransfer.hpp"

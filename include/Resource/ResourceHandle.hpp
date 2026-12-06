@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include <resource/IStaticResource.hpp>
-#include <resource/IDynamicResource.hpp>
+#include <Resource/IStaticResource.hpp>
+#include <Resource/IDynamicResource.hpp>
 
 namespace Droplet
 {

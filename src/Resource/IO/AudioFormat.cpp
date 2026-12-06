@@ -1,4 +1,4 @@
-#include "resource/io/AudioFormat.hpp"
+#include "Resource/IO/AudioFormat.hpp"
 
 namespace Droplet::IO::AudioFormat
 {

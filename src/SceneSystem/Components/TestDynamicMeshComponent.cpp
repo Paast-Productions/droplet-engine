@@ -6,8 +6,8 @@
 
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Scene.hpp>
-#include <resource/GuidUtils.hpp>
-#include <resource/ResourceManager.hpp>
+#include <Resource/GuidUtils.hpp>
+#include <Resource/ResourceManager.hpp>
 #include <Time.hpp>
 
 #include <array>

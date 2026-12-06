@@ -5,7 +5,7 @@
 #include <array>
 #include <cstddef>
 
-#include "core/Timeline.hpp"
+#include "Core/Timeline.hpp"
 #include "Graphics/RenderGraph/RenderGraphTypes.hpp"
 
 namespace Droplet::Graphics

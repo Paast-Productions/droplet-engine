@@ -17,7 +17,7 @@
 
 #include <EditorConfig.hpp>
 #include <Platform/GameInput.hpp>
-#include <core/FileExplorer.hpp>
+#include <Core/FileExplorer.hpp>
 #include <resource/meta/MetaUtils.hpp>
 #include <resource/io/MaterialFormat.hpp>
 #include <Editor/DragDropFields.hpp>

@@ -1,7 +1,7 @@
 #include "SlangFormat.hpp"
 
-#include <resource/io/ShaderCompiler.hpp>
-#include <resource/meta/MetaUtils.hpp>
+#include <Resource/IO/ShaderCompiler.hpp>
+#include <Resource/Meta/MetaUtils.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 
 using json = nlohmann::json;

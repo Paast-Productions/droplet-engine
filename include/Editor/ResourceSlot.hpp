@@ -3,8 +3,8 @@
 
 #include <span>
 #include <string>
-#include <resource/GuidUtils.hpp>
-#include <resource/IStaticResource.hpp>
+#include <Resource/GuidUtils.hpp>
+#include <Resource/IStaticResource.hpp>
 
 #include "ShaderResource.hpp"
 

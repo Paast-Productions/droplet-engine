@@ -1,6 +1,6 @@
-#include "core/IoManager.hpp"
+#include "Core/IoManager.hpp"
 #include "Debug/Logger.hpp"
-#include "core/ThreadPool.hpp"
+#include "Core/ThreadPool.hpp"
 
 #include <fstream>
 #include <filesystem>

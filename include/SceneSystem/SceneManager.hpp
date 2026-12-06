@@ -9,7 +9,7 @@
 #include <vector>
 #include <json/json.hpp>
 #include <Audio/AudioSystem.hpp>
-#include <core/ThreadSafeQueue.hpp>
+#include <Core/ThreadSafeQueue.hpp>
 
 namespace Droplet::Common
 {

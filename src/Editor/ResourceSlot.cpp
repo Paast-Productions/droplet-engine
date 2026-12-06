@@ -8,9 +8,9 @@
 #include <unordered_map>
 #include <Editor/DragDropFields.hpp>
 #include <Editor/ImGuiUtils.hpp>
-#include <resource/GuidUtils.hpp>
-#include <resource/IStaticResource.hpp>
-#include <resource/meta/MetaData.hpp>
+#include <Resource/GuidUtils.hpp>
+#include <Resource/IStaticResource.hpp>
+#include <Resource/Meta/MetaData.hpp>
 #include <resource/ResourceManager.hpp>
 
 namespace Droplet

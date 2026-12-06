@@ -5,7 +5,7 @@
 
 // ALWAYS FIRST INCLUDE
 #include <Debug/TracyTrackedAlloc.hpp>
-#include <core/GlobalDefs.hpp>
+#include <Core/GlobalDefs.hpp>
 
 // C++ library headers
 #include <algorithm>
@@ -155,24 +155,24 @@ JPH_SUPPRESS_WARNING_PUSH
 JPH_SUPPRESS_WARNING_POP
 
 // Engine
-#include <core/IoManager.hpp>
-#include <core/StringUtils.hpp>
-#include <core/ThreadPool.hpp>
-#include <core/ThreadSafeQueue.hpp>
+#include <Core/IoManager.hpp>
+#include <Core/StringUtils.hpp>
+#include <Core/ThreadPool.hpp>
+#include <Core/ThreadSafeQueue.hpp>
 #include <Debug/Logger.hpp>
 #include <Editor/DragDropFields.hpp>
 #include <Editor/ImGuiUtils.hpp>
 #include <Engine/EngineFlags.hpp>
-#include <math/Bezier.hpp>
-#include <math/Curves.hpp>
-#include <math/EasingFunctions.hpp>
-#include <math/bounds/AABB.hpp>
-#include <math/bounds/Frustum.hpp>
-#include <math/bounds/OBB.hpp>
-#include <math/bounds/Plane.hpp>
-#include <math/bounds/Ray.hpp>
-#include <math/bounds/Sphere.hpp>
-#include <math/bounds/Intersection.hpp>
-#include <math/bounds/Conversion.hpp>
-#include <resource/GuidUtils.hpp>
-#include <resource/ResourceHandle.hpp>
+#include <Math/Bezier.hpp>
+#include <Math/Curves.hpp>
+#include <Math/EasingFunctions.hpp>
+#include <Math/Bounds/AABB.hpp>
+#include <Math/Bounds/Frustum.hpp>
+#include <Math/Bounds/OBB.hpp>
+#include <Math/Bounds/Plane.hpp>
+#include <Math/Bounds/Ray.hpp>
+#include <Math/Bounds/Sphere.hpp>
+#include <Math/Bounds/Intersection.hpp>
+#include <Math/Bounds/Conversion.hpp>
+#include <Resource/GuidUtils.hpp>
+#include <Resource/ResourceHandle.hpp>

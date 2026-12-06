@@ -6,7 +6,7 @@
 
 #include <vector>
 
-#include "core/Guid.hpp"
+#include "Core/Guid.hpp"
 #include "Graphics/Render/RenderWorld.hpp"
 
 namespace Droplet::Graphics::Render

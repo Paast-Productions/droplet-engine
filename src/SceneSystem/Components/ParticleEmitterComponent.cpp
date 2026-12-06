@@ -9,9 +9,9 @@
 #include <Editor/ResourceSlot.hpp>
 #include <Editor/ImGuiCurve.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
-#include <math/bounds/Sphere.hpp>
-#include <math/bounds/AABB.hpp>
-#include <math/bounds/OBB.hpp>
+#include <Math/Bounds/Sphere.hpp>
+#include <Math/Bounds/AABB.hpp>
+#include <Math/Bounds/OBB.hpp>
 #include <cmath>
 #include <algorithm>
 #include <cstddef>

@@ -1,6 +1,6 @@
 #include "ImGui/UIStyle.hpp"
 #include <ImGui/imgui.h>
-#include <core/IoManager.hpp>
+#include <Core/IoManager.hpp>
 #include <EditorConfig.hpp>
 #include <filesystem>
 #include <fstream>

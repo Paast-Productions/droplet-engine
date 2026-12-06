@@ -5,10 +5,10 @@
 #pragma once
 
 #include <SceneSystem/Component.hpp>
-#include <SceneSystem/bounds/DefaultNodeBounds.hpp>
+#include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
 #include <Common/RenderData.hpp>
-#include <resource/StaticResourceHandle.hpp>
-#include <resource/types/Texture2DResource.hpp>
+#include <Resource/StaticResourceHandle.hpp>
+#include <Resource/Types/Texture2DResource.hpp>
 
 #include <cstdint>
 #include <memory>

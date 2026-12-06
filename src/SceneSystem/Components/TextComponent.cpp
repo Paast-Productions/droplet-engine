@@ -1,6 +1,6 @@
 #include "TextComponent.hpp"
 
-#include <resource/ResourceManager.hpp>
+#include <Resource/ResourceManager.hpp>
 #include <Engine/EngineFlags.hpp>
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Scene.hpp>

@@ -1,7 +1,7 @@
 #include "MeshComponent.hpp"
 
 #include <SceneSystem/Scene.hpp>
-#include <resource/ResourceManager.hpp>
+#include <Resource/ResourceManager.hpp>
 #include <SceneSystem/SceneResourceLoad.hpp>
 #include <Common/RenderData.hpp>
 #include <Engine/Engine.hpp>

@@ -5,7 +5,7 @@
 #include "Effects/HighPassEffect.hpp"
 #include "Effects/BandPassEffect.hpp"
 #include "SceneSystem/Components/AudioListenerComponent.hpp"
-#include "resource/types/SoundResource.hpp"
+#include "Resource/Types/SoundResource.hpp"
 #include "SceneSystem/Components/AudioPlayerComponent.hpp"
 #include "SceneSystem/Components/AudioEmitterComponent.hpp"
 #include "SceneSystem/Components/AudioListenerComponent.hpp"

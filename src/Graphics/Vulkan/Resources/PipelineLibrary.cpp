@@ -3,7 +3,7 @@
  * @brief Shader and pipeline caches.
  */
 #include "Graphics/Vulkan/Resources/PipelineLibrary.hpp"
-#include "resource/io/ShaderCompiler.hpp"
+#include "Resource/IO/ShaderCompiler.hpp"
 
 #include <algorithm>
 #include <cstring>
