@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Bottle",
+            "guid": 6673055508455939510,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Bottle",
+            "type": 3
+        }
+    ]
+}
