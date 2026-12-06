@@ -13,29 +13,33 @@
 
 namespace Droplet::Common
 {
-    /// The standard data passed to each shared
+    /// @brief What every scene draw pushes. Only what changes per draw / mesh
     struct PushConstantData
     {
         glm::mat4 world{};
-        float cameraDir[4]{};
-        float cameraPos[4]{};
-        float clearCol[4]{};
-        glm::float32_t time{ 0 }; ///< Total time, not delta
         std::uint32_t textureID{ 0 };
-        std::uint32_t lightCount{ 0 };
-        std::uint32_t lightBuffer{ 0 }; ///< index of lights storage buffer
+        std::uint32_t reserved[3]{}; ///< free: a material index, a light list
     };
 
-    // we do this assert to ensure the data is aligned properly. It needs to match the shaders.
-    static_assert(sizeof(PushConstantData) == 128, "the push constants game shaders declare");
+    // must match the shaders' push constants
+    static_assert(sizeof(PushConstantData) == 80, "the push constants game shaders declare");
 
-
-    /// @brief The view's matrices at set 0, binding 0 of the scene shaders
-    struct ViewProjectionBuffer
+    /// @brief The view's data at set 0, binding 0 of the scene shaders, one per camera per frame
+    /// @note See Modules/View.md.slang
+    struct ViewBuffer
     {
-        glm::mat4 view{};
-        glm::mat4 proj{};
+        glm::mat4 view{}; ///< view matrix
+        glm::mat4 proj{}; ///< projection matrix
+        glm::vec4 position{}; ///< camera position in world space, w = 1
+        glm::vec4 forward{}; ///< camera's forward direction in world space, w = 0
+        glm::vec4 clearColor{}; ///< colour the view's image clears to
+        float time { 0.0f }; ///< seconds since start, not delta
+        std::uint32_t lightCount{ 0 }; ///< number of lights drawn
+        std::uint32_t lightBuffer{ 0 }; ///< storage buffer table index of this frame's lights
+        std::uint32_t padding{ 0 }; ///< alignment
     };
+    // must match shaders' uniform buffer
+    static_assert(sizeof(ViewBuffer) == 192, "view buffer that game shaders declare");
 
     struct ShaderData
     {

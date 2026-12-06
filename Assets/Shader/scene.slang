@@ -2,13 +2,8 @@
 // push constants, set 0 view and projection, set 2 the texture array. Vertex layout P3N3UV2
 
 import "Modules/PushConstants.md.slang"; // the push constants every scene shader shares (Common::PushConstantData)
+import "Modules/View.md.slang"; // the view's camera, time and lights
 
-struct ViewProjection
-{
-    float4x4 view;
-    float4x4 proj;
-};
-[[vk::binding(0, 0)]] ConstantBuffer<ViewProjection> viewProjection;
 
 // set 1 is reserved for storage buffers (lights)
 [[vk::binding(0, 2)]] Sampler2D textureArr[];
@@ -32,7 +27,7 @@ VertexOutput vMain(VertexInput input)
 {
     VertexOutput output;
     float4 world = mul(pc.world, float4(input.position, 1.0));
-    output.position = mul(viewProjection.proj, mul(viewProjection.view, world));
+    output.position = mul(camera.proj, mul(camera.view, world));
     output.worldNormal = mul((float3x3)pc.world, input.normal); // fine for uniform scale
     output.uv = input.uv;
     return output;

@@ -9,13 +9,10 @@ module push_constants;
 public struct PushConstants
 {
     float4x4 world;
-    float4 cameraDir;
-    float4 cameraPos;
-    float4 clearColor;
-    float32_t time;
-    uint32_t sampler;
-    uint32_t lightCount;
-    uint32_t lightBuffer; // table index of this frame's lights (set 1)
+    uint32_t sampler;     // texture table index at set 2
+    uint32_t reserved0;   // free: a material index, a light list
+    uint32_t reserved1;
+    uint32_t reserved2;
 };
 
 [[vk::push_constant]] public PushConstants pc;

@@ -56,6 +56,12 @@ namespace Droplet::Graphics::Vulkan
             vk::ShaderStageFlagBits::eTessellationEvaluation |
             vk::ShaderStageFlagBits::eGeometry |
             vk::ShaderStageFlagBits::eFragment;
+
+        /// Size of the push constant range pushed to the scene pipeline layout
+        constexpr std::uint32_t PUSH_CONSTANT_RANGE_SIZE = 128;
+        
+        /// Vulkan guarantees 128 bytes for push constants, 256 are only in api version 1.4
+        static_assert(sizeof(Common::PushConstantData) <= PUSH_CONSTANT_RANGE_SIZE);
     }
 
     DrawPass::DrawPass(
@@ -68,7 +74,7 @@ namespace Droplet::Graphics::Vulkan
       m_storageBuffers(&device.StorageBuffers()),
       m_perFrame(&device.PerFrame())
     {
-        // set 0 = the view's ViewProjectionBuffer, one dynamic offset per view
+        // set 0 = the view's ViewBuffer, one dynamic offset per view
         constexpr vk::DescriptorSetLayoutBinding viewBinding{
             .binding = 0,
             .descriptorType = vk::DescriptorType::eUniformBufferDynamic,
@@ -87,7 +93,7 @@ namespace Droplet::Graphics::Vulkan
         constexpr vk::PushConstantRange pushRange{
             .stageFlags = ALL_SHADER_STAGES,
             .offset = 0,
-            .size = sizeof(Common::PushConstantData)
+            .size = PUSH_CONSTANT_RANGE_SIZE
         };
         m_pipelineLayout = vk::raii::PipelineLayout(
             context.GetDevice(),
@@ -104,7 +110,7 @@ namespace Droplet::Graphics::Vulkan
         // the view sets point at their slot's buffer once it exists (BeginFrame)
         const vk::DeviceSize alignment = context.GetPhysicalDevice().getProperties().limits.
                                                  minUniformBufferOffsetAlignment;
-        m_viewUniformStride = (sizeof(Common::ViewProjectionBuffer) + alignment - 1) / alignment * alignment;
+        m_viewUniformStride = (sizeof(Common::ViewBuffer) + alignment - 1) / alignment * alignment;
 
         const vk::DescriptorPoolSize viewPoolSize{
             .type = vk::DescriptorType::eUniformBufferDynamic,
@@ -136,7 +142,7 @@ namespace Droplet::Graphics::Vulkan
 
     Common::ShaderDesc DrawPass::VertexColorShaderAsset()
     {
-        return Common::ShaderDesc{
+        return {
             .moduleName = "vertex_color",
             .sourcePath = ROOT_PATH "/Assets/Shader/vertex_color.slang",
             .vertexEntry = "vMain",
@@ -148,7 +154,6 @@ namespace Droplet::Graphics::Vulkan
     {
         ZoneScoped
         m_frameSlot = frameSlot;
-        m_time = frame.time;
 
         // the slot's buffer is not in use any more: grow it in place, and point the slot's set at the new one
         Buffer& buffer = m_viewBuffers[frameSlot];
@@ -163,7 +168,7 @@ namespace Droplet::Graphics::Vulkan
             const vk::DescriptorBufferInfo bufferInfo{
                 .buffer = buffer.Get(),
                 .offset = 0,
-                .range = sizeof(Common::ViewProjectionBuffer)
+                .range = sizeof(Common::ViewBuffer)
             };
             m_context->GetDevice().updateDescriptorSets(
                 vk::WriteDescriptorSet{
@@ -179,8 +184,9 @@ namespace Droplet::Graphics::Vulkan
         }
 
         // all scene lights, through the storage buffer table (shaders: pc.lightBuffer, pc.lightCount)
-        m_lightCount = static_cast<std::uint32_t>(frame.lights.size());
-        m_lightBuffer = m_perFrame->Write(m_lights, frameSlot, std::span<const Common::LightData>(frame.lights));
+        const auto lightCount = static_cast<std::uint32_t>(frame.lights.size());
+        const std::uint32_t lightBuffer = m_perFrame->Write(m_lights, frameSlot,
+                                                            std::span<const Common::LightData>(frame.lights));
 
         // the frame's dynamic geometry; the slot's buffers are not in use any more, so a small one is replaced
         const auto writeStream = [this](Buffer& stream, const void* data, vk::DeviceSize byteSize, bool isIndex)
@@ -215,7 +221,17 @@ namespace Droplet::Graphics::Vulkan
         for (std::size_t viewIndex = 0; viewIndex < frame.views.size(); ++viewIndex)
         {
             const Render::DrawList& view = frame.views[viewIndex];
-            const Common::ViewProjectionBuffer uniforms{.view = view.view, .proj = view.proj};
+            const Common::ViewBuffer uniforms
+            {
+                .view = view.view,
+                .proj = view.proj,
+                .position = glm::vec4(view.cameraPosition, 1.0f),
+                .forward = glm::vec4(view.cameraForward, 0.0f),
+                .clearColor = view.clearColor,
+                .time = frame.time,
+                .lightCount = lightCount,
+                .lightBuffer = lightBuffer
+            };
             buffer.Write(&uniforms, sizeof(uniforms), viewIndex * m_viewUniformStride);
         }
     }
@@ -427,19 +443,16 @@ namespace Droplet::Graphics::Vulkan
             {}
         );
 
-        // what every draw of the view pushes besides its world matrix and texture
-        Common::PushConstantData pushConstants{
-            .cameraDir = {list.cameraForward.x, list.cameraForward.y, list.cameraForward.z, 0.0f},
-            .cameraPos = {list.cameraPosition.x, list.cameraPosition.y, list.cameraPosition.z, 1.0f},
-            .clearCol = {list.clearColor.x, list.clearColor.y, list.clearColor.z, 1.0f},
-            .time = m_time,
-            .lightCount = m_lightCount,
-            .lightBuffer = m_lightBuffer
-        };
+        // every draw pushes its world matrix and texture id as an index
         const auto push = [&](const glm::mat4& world, const Render::ImageBinding& texture)
         {
-            pushConstants.world = world;
-            pushConstants.textureID = TextureIndexOf(texture);
+            const Common::PushConstantData pushConstants
+            {
+                .world = world,
+                .textureID = TextureIndexOf(texture)
+            };
+            
+            // push to layout
             cmd.pushConstants<Common::PushConstantData>(
                 *m_pipelineLayout,
                 ALL_SHADER_STAGES,

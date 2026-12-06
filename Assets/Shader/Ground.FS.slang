@@ -1,4 +1,5 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang"; // the view's camera, time and lights
 
 struct FSInput 
 {
@@ -16,7 +17,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     float2 uv = float2(0.0, saturate(vertIn.fragNormal.y * 0.5 + 0.5));
     float4 color = textureArr[pc.sampler].Sample(uv);
     
-    float3 camToFrag = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
+    float3 camToFrag = normalize(camera.position.xyz - vertIn.wPos.xyz);
 
     float viewDotNormal = (dot(vertIn.fragNormal.xyz, camToFrag));
     color.xyz *= saturate((viewDotNormal + 1.0.rrr) / 2.0);
