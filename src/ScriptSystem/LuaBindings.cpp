@@ -2018,6 +2018,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 	p_luaState.new_enum<Key>(
 		"Key",
 		{
+			{"Any", Key::KeyAny},
 			{"A", Key::KeyA},
 			{"B", Key::KeyB},
 			{"C", Key::KeyC},
@@ -2089,6 +2090,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 	p_luaState.new_enum<Mouse>(
 		"Mouse",
 		{
+			{"Any", Mouse::Any},
 			{"LMB", Mouse::LMB},
 			{"RMB", Mouse::RMB}
 		}
@@ -2114,6 +2116,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 	keyDef.properties =
 	{
+		{ "Any", "Key"},
 		{ "A", "Key" },
 		{ "B", "Key" },
 		{ "C", "Key" },
@@ -2184,6 +2187,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 	mouseDef.properties =
 	{
+		{ "Any", "Mouse"},
 		{ "LMB", "Mouse" },
 		{ "RMB", "Mouse" }
 	};
