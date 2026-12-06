@@ -7,6 +7,7 @@
 #include <Jolt/Core/IssueReporting.h>
 #include <algorithm>
 #include <cstddef>
+#include <ranges>
 #include <SceneSystem/Items/BaseItems.hpp>
 
 #include <SceneSystem/ComponentRegistry.hpp>
@@ -541,9 +542,22 @@ DROPLET_RETURNTYPE Engine::Render(std::span<const Common::CameraRenderData> p_ca
         world, Vulkan::Renderer::ImGuiImages(*overlay));
     m_renderer.SetCompositeScene(false); // the editor's windows show the cameras
 #else
-    // In game mode we don't render to imgui, so we pick the camera in the world with the highest priority.
-    const auto presented = std::ranges::max_element(world.cameras, {}, &Common::CameraRenderData::priority);
-    if(presented != world.cameras.end())
+    // In game mode we don't render to imgui, so we pick the camera in the world with the highest priority (lowest value).
+    // overlay cameras draw onto another camera's image, so they are never presented
+    std::unordered_set<GUID> overlays; // track unique ids
+    for (const Common::CameraRenderData& camera : world.cameras)
+    {
+        overlays.insert(camera.overlayTargets.begin(), camera.overlayTargets.end());
+    }
+    
+    auto sceneCameras = world.cameras | std::views::filter([&overlays](const Common::CameraRenderData& camera)
+    {
+        return !overlays.contains(camera.target.id);
+    });
+
+    const auto presented = std::ranges::min_element(sceneCameras, {}, &Common::CameraRenderData::priority);
+    
+    if(presented != sceneCameras.end())
     {
         world.presentedId = presented->target.id;
     }

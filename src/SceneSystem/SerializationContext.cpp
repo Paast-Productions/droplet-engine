@@ -20,7 +20,7 @@ void SerializationContext::RegisterNode(std::uint64_t p_nodeID, std::shared_ptr<
 	}
 }
 
-void Droplet::Scene::SerializationContext::RegisterCopmonent(std::uint64_t p_nodeID, std::uint64_t p_componentID, std::shared_ptr<Component> p_component)
+void Droplet::Scene::SerializationContext::RegisterComponent(std::uint64_t p_nodeID, std::uint64_t p_componentID, std::shared_ptr<Component> p_component)
 {
 	if (p_nodeID == 0)
 	{

@@ -28,7 +28,7 @@ void Script::Bindings::RegisterScenes(sol::state_view p_luaState, Scene::SceneMa
 		[](Scene::SerializationContext &p_context, std::uint64_t p_nodeID,
 			std::uint64_t p_componentID, const std::shared_ptr<Scene::Component> &p_component)
 		{
-			p_context.RegisterCopmonent(p_nodeID, p_componentID, p_component);
+			p_context.RegisterComponent(p_nodeID, p_componentID, p_component);
 		},
 		"FindNode", &Scene::SerializationContext::FindNode,
 		"FindComponent", &Scene::SerializationContext::FindComponent,
