@@ -7,6 +7,8 @@
 #include <resource/types/MeshResource.hpp>
 #include <resource/types/Texture2DResource.hpp>
 
+#include <glm/vec4.hpp>
+
 #include <string>
 #include <string_view>
 #include <cstdint>
@@ -101,6 +103,8 @@ namespace Droplet::Scene
 
         // Settings
 		bool m_transparent = false;
+        glm::vec4 m_color{1.0f};
+        float m_effectStrength{0.0f};
 
         // Resource handles
         StaticResourceHandle<MeshResource> m_mesh {};

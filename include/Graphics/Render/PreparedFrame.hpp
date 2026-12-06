@@ -28,6 +28,8 @@ namespace Droplet::Graphics::Render
     struct DrawItem
     {
         glm::mat4 model{1.0f}; ///< object to world
+        glm::vec4 color{1.0f};
+        float effectStrength{0.0f};
         PipelineHandle pipeline;  ///< the object's shader (or the default one), for the view's attachment formats
         MeshHandle mesh;          ///< the object's mesh, or the placeholder cube
         ImageBinding texture;    ///< an image texture or a render target/history
@@ -37,6 +39,8 @@ namespace Droplet::Graphics::Render
     struct DynamicDrawItem
     {
         glm::mat4 model{1.0f};
+        glm::vec4 color{1.0f};
+        float effectStrength{0.0f};
         PipelineHandle pipeline;
         ImageBinding material;
         std::uint32_t vertexByteOffset = 0; ///< where the run's vertex layout starts in dynamicVertexData
@@ -50,6 +54,7 @@ namespace Droplet::Graphics::Render
     {
         glm::mat4 model{1.0f};
         glm::vec4 color{1.0f};
+        float effectStrength{0.0f};
         
         PipelineHandle pipeline;
         TextureHandle fontTexture;

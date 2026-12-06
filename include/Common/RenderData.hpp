@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <vector>
 
 #include "Common/Camera.hpp"
@@ -12,28 +13,37 @@
 
 namespace Droplet::Common
 {
-    /// The standard data passed to each shared
+    /// Per-draw push constants shared by scene shaders.
     struct PushConstantData
     {
         glm::mat4 world{};
-        float cameraDir[4]{};
-        float cameraPos[4]{};
-        float clearCol[4]{};
+        float cameraDir[3]{};
+        float effectStrength{0.0f}; ///< Optional per-object shader effect control.
+        float cameraPos[3]{};
         glm::float32_t time{0}; ///< Total time, not delta
+        float color[4]{1.0f, 1.0f, 1.0f, 1.0f}; ///< Optional per-object shader tint.
         std::uint32_t textureID{0};
         std::uint32_t lightCount{0};
         std::uint32_t lightBuffer{0}; ///< index of lights storage buffer
+        std::uint32_t padding{0};
     };
-    // we do this assert to ensure the data is aligned properly. It needs to match the shaders.
-    static_assert(sizeof(PushConstantData) == 128, "the push constants game shaders declare");
-    
+    static_assert(sizeof(PushConstantData) == 128, "push constant layout must match the shaders and Vulkan minimum");
+    static_assert(offsetof(PushConstantData, effectStrength) == 76);
+    static_assert(offsetof(PushConstantData, cameraPos) == 80);
+    static_assert(offsetof(PushConstantData, time) == 92);
+    static_assert(offsetof(PushConstantData, color) == 96);
+    static_assert(offsetof(PushConstantData, textureID) == 112);
 
-    /// @brief The view's matrices at set 0, binding 0 of the scene shaders
+
+    /// @brief View data at set 0, binding 0 of the scene shaders.
     struct ViewProjectionBuffer
     {
         glm::mat4 view{};
         glm::mat4 proj{};
+        glm::vec4 clearColor{1.0f}; ///< The view's clear color, also available to scene shaders.
     };
+    static_assert(offsetof(ViewProjectionBuffer, clearColor) == 128);
+    static_assert(sizeof(ViewProjectionBuffer) == 144);
 
     struct ShaderData
     {
@@ -140,6 +150,8 @@ namespace Droplet::Common
         TextureData texData{};
 
         glm::mat4 transform{};
+        glm::vec4 color{1.0f}; ///< Per-draw tint passed in the `color` push constant.
+        float effectStrength{0.0f}; ///< Per-draw value available to shaders; interpretation is shader-defined.
         
         // Settings
         bool transparent{false};

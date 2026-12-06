@@ -179,7 +179,11 @@ void Droplet::Graphics::Vulkan::TextPass::BeginFrame(uint32_t p_frameSlot, const
 		for (std::size_t viewIndex = 0; viewIndex < p_frame.views.size(); ++viewIndex)
 		{
 			const Render::DrawList& view = p_frame.views[viewIndex];
-			const Common::ViewProjectionBuffer uniforms{ .view = view.view, .proj = view.proj };
+			const Common::ViewProjectionBuffer uniforms{
+				.view = view.view,
+				.proj = view.proj,
+				.clearColor = view.clearColor
+			};
 			viewBuffer.Write(&uniforms, sizeof(uniforms), viewIndex * m_viewStride);
 		}
 	}
@@ -248,7 +252,8 @@ void Droplet::Graphics::Vulkan::TextPass::Record(vk::CommandBuffer p_cmd, vk::Ex
 			.color = item.color,
 			.textureId = fontTexture->slot.Index(),
 			.firstInstance = item.firstInstance,
-			.bufferIndex = m_glyphBuffer
+			.bufferIndex = m_glyphBuffer,
+			.effectStrength = item.effectStrength
 		};
 		
 		p_cmd.pushConstants(

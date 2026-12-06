@@ -166,6 +166,8 @@ Droplet::Common::RenderData MeshComponent::GetRenderDataImpl()
 	renderData.texData.isRenderTarget = m_textureIsTarget && GetTextureGUID() != C_INVALID_GUID;
 
 	renderData.transparent = m_transparent;
+	renderData.color = m_color;
+	renderData.effectStrength = m_effectStrength;
 
 	return renderData;
 }
@@ -176,6 +178,8 @@ void MeshComponent::RenderUIImpl()
 	using namespace ImGui;
 
 	Checkbox("Transparent", &m_transparent);
+	ColorEdit4("Color", &m_color.x, ImGuiColorEditFlags_Float);
+	DragFloat("Effect Strength", &m_effectStrength, 0.01f);
 
 	PushID(this);
 
@@ -374,6 +378,8 @@ nlohmann::json MeshComponent::SerializeImpl()
 
 	// Settings
 	json["transparent"] = m_transparent;
+	json["color"] = { m_color.r, m_color.g, m_color.b, m_color.a };
+	json["effectStrength"] = m_effectStrength;
 
 	return json;
 }
@@ -481,6 +487,22 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	if (p_compJson.contains("transparent"))
 	{
 		m_transparent = p_compJson["transparent"].get<bool>();
+	}
+	if (p_compJson.contains("color"))
+	{
+		const auto &color = p_compJson["color"];
+		if (color.is_array() && color.size() == 4)
+		{
+			m_color = glm::vec4(
+				color[0].get<float>(),
+				color[1].get<float>(),
+				color[2].get<float>(),
+				color[3].get<float>());
+		}
+	}
+	if (p_compJson.contains("effectStrength"))
+	{
+		m_effectStrength = p_compJson["effectStrength"].get<float>();
 	}
 }
 

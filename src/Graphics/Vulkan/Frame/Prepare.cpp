@@ -189,6 +189,8 @@ namespace
                 Render::DynamicDrawItem& previous = items.back();
                 if (previous.pipeline == item.pipeline && previous.material == item.material &&
                     previous.model == item.model && previous.vertexByteOffset == item.vertexByteOffset &&
+                    glm::all(glm::equal(previous.color, item.color)) &&
+                    previous.effectStrength == item.effectStrength &&
                     previous.indexed == item.indexed && previous.first + previous.count == item.first)
                 {
                     previous.count += item.count;
@@ -410,7 +412,8 @@ Render::PreparedFrame Vulkan::Prepare(
 
                 list.textItems.push_back(Render::TextDrawItem{
                         .model = source.transform,
-                        .color = text.color,
+                        .color = text.color * source.color,
+                        .effectStrength = source.effectStrength,
                         .pipeline = pipeline,
                         .fontTexture = fontTexture,
                         .firstInstance = firstInstance,
@@ -483,6 +486,8 @@ Render::PreparedFrame Vulkan::Prepare(
                     }
                     Render::DrawItem item{
                         .model = source.transform,
+                        .color = source.color,
+                        .effectStrength = source.effectStrength,
                         .pipeline = pipeline,
                         .mesh = handle,
                         .texture = material
@@ -512,6 +517,8 @@ Render::PreparedFrame Vulkan::Prepare(
                 const std::uint32_t rank = !mesh.depthTest ? 2u : (blended ? 1u : 0u);
                 rankedDynamic.emplace_back(rank, Render::DynamicDrawItem{
                                                .model = source.transform,
+                                               .color = source.color,
+                                               .effectStrength = source.effectStrength,
                                                .pipeline = pipeline,
                                                .material = material,
                                                .vertexByteOffset = packed->second.vertexByteOffset,
@@ -542,6 +549,8 @@ Render::PreparedFrame Vulkan::Prepare(
             const Render::ImageBinding material = object.baseColor;
             Render::DrawItem item{
                 .model = source.transform,
+                .color = source.color,
+                .effectStrength = source.effectStrength,
                 .pipeline = context.pipelines.GetOrCreate(context.scenePass.MakePipelineDesc(
                     object.shaders,
                     colorFormat, context.depthFormat, source.transparent)),
