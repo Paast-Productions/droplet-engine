@@ -13,6 +13,7 @@
 #include <Common/Camera.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/LightComponent.hpp>
+#include <Graphics/Debug/DebugDraw.hpp>
 
 using namespace Droplet::Scene;
 
@@ -341,7 +342,7 @@ std::vector<Droplet::Common::CameraRenderData> SceneManager::GetRenderData()
     ZoneScoped;
 
 	using namespace Droplet::Graphics;
-using namespace Droplet::Common;
+    using namespace Droplet::Common;
 
     std::vector<CameraRenderData> renderViews{};
     
@@ -708,12 +709,27 @@ std::weak_ptr<CameraComponent> SceneManager::GetMainCamera() const
 		}
 
 		const auto &cameraStack = scene->GetCameraStack();
+
+        // overlay cameras in another camera's view get tracked
+        std::unordered_set<const Node*> overlays;
+        for (const auto& cameraWeak : cameraStack)
+        {
+            if (const auto camera = cameraWeak.lock())
+            {
+                for (const std::weak_ptr<Node>& overlay :
+                     camera->GetOverlayCameras())
+                {
+                    overlays.insert(overlay.lock().get());
+                }
+            }
+        }
+        
 		for (const auto &cameraWeak : cameraStack)
 		{
 			auto camera = cameraWeak.lock();
-			if (!camera)
+            if (!camera || overlays.contains(camera->GetOwner().get()))
 			{
-				continue;
+                continue; // skip overlay cameras
 			}
 
 			if (!mainCamera || camera->GetPriority() < mainCamera->GetPriority())

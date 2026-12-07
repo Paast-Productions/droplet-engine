@@ -43,7 +43,7 @@ namespace Droplet::Scene
 	class DamageComponent;
 	class AudioEmitterComponent;
 	class AudioPlayerComponent;
-
+	class UIElementComponent;
 	/// @brief Represents a game object in a scene hierarchy.
 	///
 	/// A Node can contain child Nodes and Components and has a local
@@ -442,6 +442,8 @@ namespace Droplet::Scene
 		/// @brief Gets the DamageComponent attached to this Node.
 		/// @return The DamageComponent, or nullptr if none is attached.
 		[[nodiscard]] std::shared_ptr<DamageComponent> GetDamageComponent();
+
+		[[nodiscard]] std::shared_ptr<UIElementComponent> GetUIElementComponent();
 
 		[[nodiscard]] bool IsPrefab() const
 		{

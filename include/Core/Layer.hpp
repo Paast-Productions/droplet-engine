@@ -6,7 +6,7 @@
 namespace Droplet::Core
 {
 	/// @brief Enum mask representing different layers
-	enum class Layer : uint16_t
+	enum class Layer : uint16_t	
 	{
 		None = 0,
 		All = 0xFFFF,
@@ -79,7 +79,7 @@ namespace Droplet::Core
 
 		// Layer Naming
 
-		inline const std::string &GetLayerName(Layer p_layer)
+		inline std::string GetLayerName(Layer p_layer) const
 		{
 			// Ensure only one flag is set in the layer enum value
 			assert(
@@ -92,7 +92,11 @@ namespace Droplet::Core
 			{
 				return it->second;
 			}
-			return "Unknown Layer";
+			
+			// string must outlive the call
+			static const std::string C_UNKNOWN_LAYER = "Unknown Layer";
+			
+			return C_UNKNOWN_LAYER;
 		}
 
 		inline void SetLayerName(Layer p_layer, const std::string &p_name)

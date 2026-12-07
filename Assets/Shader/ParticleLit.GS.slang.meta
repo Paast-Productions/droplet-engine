@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "ParticleLit.GS",
+            "guid": 834325056240172494,
+            "loadFlags": 3,
+            "loadSettings": {
+                "shader_type": 2
+            },
+            "sourceName": "ParticleLit.GS",
+            "type": 6
+        }
+    ]
+}

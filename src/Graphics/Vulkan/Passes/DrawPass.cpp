@@ -215,7 +215,11 @@ namespace Droplet::Graphics::Vulkan
         for (std::size_t viewIndex = 0; viewIndex < frame.views.size(); ++viewIndex)
         {
             const Render::DrawList& view = frame.views[viewIndex];
-            const Common::ViewProjectionBuffer uniforms{.view = view.view, .proj = view.proj};
+            const Common::ViewProjectionBuffer uniforms{
+                .view = view.view,
+                .proj = view.proj,
+                .clearColor = view.clearColor
+            };
             buffer.Write(&uniforms, sizeof(uniforms), viewIndex * m_viewUniformStride);
         }
     }
@@ -429,17 +433,25 @@ namespace Droplet::Graphics::Vulkan
 
         // what every draw of the view pushes besides its world matrix and texture
         Common::PushConstantData pushConstants{
-            .cameraDir = {list.cameraForward.x, list.cameraForward.y, list.cameraForward.z, 0.0f},
-            .cameraPos = {list.cameraPosition.x, list.cameraPosition.y, list.cameraPosition.z, 1.0f},
-            .clearCol = {list.clearColor.x, list.clearColor.y, list.clearColor.z, 1.0f},
+            .cameraDir = {list.cameraForward.x, list.cameraForward.y, list.cameraForward.z},
+            .cameraPos = {list.cameraPosition.x, list.cameraPosition.y, list.cameraPosition.z},
             .time = m_time,
             .lightCount = m_lightCount,
             .lightBuffer = m_lightBuffer
         };
-        const auto push = [&](const glm::mat4& world, const Render::ImageBinding& texture)
+        const auto push = [&](
+            const glm::mat4& world,
+            const Render::ImageBinding& texture,
+            const glm::vec4& color,
+            float effectStrength)
         {
             pushConstants.world = world;
             pushConstants.textureID = TextureIndexOf(texture);
+            pushConstants.color[0] = color.r;
+            pushConstants.color[1] = color.g;
+            pushConstants.color[2] = color.b;
+            pushConstants.color[3] = color.a;
+            pushConstants.effectStrength = effectStrength;
             cmd.pushConstants<Common::PushConstantData>(
                 *m_pipelineLayout,
                 ALL_SHADER_STAGES,
@@ -480,7 +492,7 @@ namespace Droplet::Graphics::Vulkan
                 {
                     continue;
                 }
-                push(item.model, item.texture);
+                push(item.model, item.texture, item.color, item.effectStrength);
 
                 // don't rebind if we're already using this mesh
                 if (mesh != boundMesh)
@@ -523,7 +535,7 @@ namespace Droplet::Graphics::Vulkan
                     break; // nothing was written this frame: a list kept past its frame
                 if (!bindPipeline(item.pipeline))
                     continue;
-                push(item.model, item.material);
+                push(item.model, item.texture, item.color, item.effectStrength);
 
                 if (item.vertexByteOffset != boundVertexOffset)
                 {

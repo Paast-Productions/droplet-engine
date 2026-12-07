@@ -5,39 +5,50 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <vector>
+#include <utility>
 
 #include "Common/Camera.hpp"
 #include "Common/RenderDesc.hpp"
 
 namespace Droplet::Common
 {
-    /// The standard data passed to each shared
+    /// Per-draw push constants shared by scene shaders.
     struct PushConstantData
     {
         glm::mat4 world{};
-        float cameraDir[4]{};
-        float cameraPos[4]{};
-        float clearCol[4]{};
+        float cameraDir[3]{};
+        float effectStrength{0.0f}; ///< Optional per-object shader effect control.
+        float cameraPos[3]{};
         glm::float32_t time{0}; ///< Total time, not delta
+        float color[4]{1.0f, 1.0f, 1.0f, 1.0f}; ///< Optional per-object shader tint.
         std::uint32_t textureID{0};
         std::uint32_t lightCount{0};
         std::uint32_t lightBuffer{0}; ///< index of lights storage buffer
+        std::uint32_t padding{0};
     };
-    // we do this assert to ensure the data is aligned properly. It needs to match the shaders.
-    static_assert(sizeof(PushConstantData) == 128, "the push constants game shaders declare");
-    
+    static_assert(sizeof(PushConstantData) == 128, "push constant layout must match the shaders and Vulkan minimum");
+    static_assert(offsetof(PushConstantData, effectStrength) == 76);
+    static_assert(offsetof(PushConstantData, cameraPos) == 80);
+    static_assert(offsetof(PushConstantData, time) == 92);
+    static_assert(offsetof(PushConstantData, color) == 96);
+    static_assert(offsetof(PushConstantData, textureID) == 112);
 
-    /// @brief The view's matrices at set 0, binding 0 of the scene shaders
+
+    /// @brief View data at set 0, binding 0 of the scene shaders.
     struct ViewProjectionBuffer
     {
         glm::mat4 view{};
         glm::mat4 proj{};
+        glm::vec4 clearColor{1.0f}; ///< The view's clear color, also available to scene shaders.
     };
+    static_assert(offsetof(ViewProjectionBuffer, clearColor) == 128);
+    static_assert(sizeof(ViewProjectionBuffer) == 144);
 
     struct ShaderData
     {
-        std::uint64_t guid{0};
+        std::uint64_t guid{ 0 };
     };
 
     struct PipelineData
@@ -52,14 +63,14 @@ namespace Droplet::Common
     struct MeshData
     {
         //Extra mesh rendering options could possibly be added here
-        std::uint64_t GUID{0};
+        std::uint64_t GUID{ 0 };
     };
 
     struct TextureData
     {
         //Texture sampling options could be added here
-        std::uint64_t GUID{0};
-        bool isRenderTarget{false};
+        std::uint64_t GUID{ 0 };
+        bool isRenderTarget{ false };
     };
 
     // == Dynamic meshes ==
@@ -70,7 +81,7 @@ namespace Droplet::Common
         Float1,
         Float2,
         Float3,
-        Float4,  
+        Float4,
         UNorm8x4 ///< four consecutive bytes read as floats from 0..1 (colours)
     };
 
@@ -93,16 +104,16 @@ namespace Droplet::Common
     /// @brief Geometry built by the game side; never changed once handed over (build a new one instead)
     struct DynamicMeshData
     {
-        GUID id{ C_INVALID_GUID };          ///< invalid: sent every frame; valid: kept on the GPU by id
-        std::uint64_t revision{ 0 };        ///< kept meshes: a higher revision replaces the GPU copy
-        std::uint32_t vertexStride{ 0 };    ///< bytes per vertex
+        GUID id{ C_INVALID_GUID };       ///< invalid: sent every frame; valid: kept on the GPU by id
+        std::uint64_t revision{ 0 };     ///< kept meshes: a higher revision replaces the GPU copy
+        std::uint32_t vertexStride{ 0 }; ///< bytes per vertex
         std::vector<VertexAttribute> attributes;
         std::vector<std::byte> vertexData;
         std::vector<std::uint32_t> indices; ///< empty: drawn in vertex order
         MeshTopology topology{ MeshTopology::Triangles };
-        bool depthTest{ true };             ///< false -> drawn over everything
+        bool depthTest{ true }; ///< false -> drawn over everything
     };
-    
+
     /// @brief Contains the per-glyph data required for instanced text rendering.
     /// @details Stores the glyph's transformation, dimensions, color, and
     /// band metadata used by the Slug rendering shader.
@@ -118,13 +129,13 @@ namespace Droplet::Common
         /// and starting coordinates in the band texture (zw).
         glm::uvec4 bandMaxTexCoords;
     };
-    
+
     /// @brief Needed information to render a text component
     struct TextData
     {
-        GUID fontGUID{C_INVALID_GUID};
-        glm::vec4 color{1.0f};
-        
+        GUID fontGUID{ C_INVALID_GUID };
+        glm::vec4 color{ 1.0f };
+
         std::shared_ptr<const std::vector<GlyphInstance>> glyphInstances;
     };
 
@@ -140,13 +151,15 @@ namespace Droplet::Common
         TextureData texData{};
 
         glm::mat4 transform{};
+        glm::vec4 color{1.0f}; ///< Per-draw tint passed in the `color` push constant.
+        float effectStrength{0.0f}; ///< Per-draw value available to shaders; interpretation is shader-defined.
         
         // Settings
-        bool transparent{false};
+        bool transparent{ false };
 
         /// drawn instead of meshData when set
         std::shared_ptr<const DynamicMeshData> dynamicMesh{};
-        
+
         /// drawn instead of meshData and dynamicmeshdata when set
         std::optional<TextData> textData{};
 
@@ -154,33 +167,38 @@ namespace Droplet::Common
         bool operator<(const RenderData& p_other) const
         {
             return transparent < p_other.transparent;
-        }        
+        }
     };
 
+    /// Data that gets passed for a single rendering camera
     struct CameraRenderData
     {
-        Camera camera{};
-        RenderTargetDesc target{};
-        std::int32_t priority{};
-        std::vector<RenderData> renderData{};
-        glm::vec4 clearColor{glm::vec4(0.0f, 0.0f, 0.0f, 1.0f)};
+        Camera camera{}; ///< Camera data
+        RenderTargetDesc target{}; ///< Camera render target's properties
+        std::int32_t priority{ 0 }; ///< higher is lower priority
+        /// ids of cameras that stack on top of this one
+        std::vector<GUID> overlayTargets{};
+        std::vector<RenderData> renderData{}; ///< objects this camera sees and wants drawn
+        glm::vec4 clearColor{ glm::vec4(0.0f, 0.0f, 0.0f, 1.0f) }; ///< clear colour for this camera
         std::vector<PostEffectDesc> postEffects{}; ///< the renderer's built-in effects, applied to the image in order
 
         // DEBUG
-        bool debug = false;
+        bool debug = false; ///< true to include debug shapes when rendering
     };
-    
+
+    /// Properties for a light
     struct alignas(16) LightData
     {
         glm::vec4 positionAndRange{};
         glm::vec4 colorAndIntensity{};
         glm::vec4 directionAndInnerCos{};
-        
+
         float outerCos{};
         uint32_t type{};
         uint32_t padding[2]{};
     };
-    
+
+    /// Ensure alignment for the sake of the structured buffer
     static_assert(sizeof(LightData) == 64);
 
 #ifdef _EDITOR
@@ -188,6 +206,5 @@ namespace Droplet::Common
 
     /// The ImGui texture id that shows render target or texture p_image, resolved by renderer each frame
     constexpr std::uint64_t ImGuiTextureId(GUID p_image) noexcept { return p_image; }
-
 #endif
 }

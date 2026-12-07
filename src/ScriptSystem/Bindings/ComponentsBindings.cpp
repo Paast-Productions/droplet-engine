@@ -11,9 +11,11 @@
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
+#include <SceneSystem/Components/UIElementComponent.hpp>
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
+#include <SceneSystem/Component.hpp>
 
 #include "ItemRegistry.hpp"
 
@@ -23,6 +25,24 @@ using namespace Droplet::Script;
 
 void Bindings::RegisterComponents(sol::state_view p_luaState)
 {
+	p_luaState.new_usertype<Component>(
+		"Component",
+		sol::no_constructor,
+		"GetTypeName", &Component::GetTypeName,
+		"GetID", &Component::GetID,
+		"GetOwner", &Component::GetOwner
+	);
+
+	LuaClassDefinition componentDef;
+	componentDef.name = "Component";
+	componentDef.functions =
+	{
+		{ "GetTypeName", "string", {} },
+		{ "GetID", "integer", {} },
+		{ "GetOwner", "Node | nil", {} }
+	};
+	LuaBindings::PushLuaClassDefinition(componentDef);
+
 	RegisterCameraComponent(p_luaState);
 	RegisterHealthComponent(p_luaState);
 	RegisterPlayerComponent(p_luaState);
@@ -34,6 +54,8 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
     RegisterAudioBehaviour(p_luaState);
     RegisterAudioEmitterComponent(p_luaState);
     RegisterAudioPlayerComponent(p_luaState);
+    RegisterUIElementComponent(p_luaState);
+
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
@@ -899,6 +921,32 @@ void Bindings::RegisterAudioPlayerComponent(sol::state_view p_luaState)
         {"GetPitch", "float",{}},
         {"IsLooping", "bool", {}},
         {"GetStereoPan", "float", {}},
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<UIElementComponent>(
+        "UIElementComponent",
+        "GetSize", &UIElementComponent::GetSize,
+        "SetSize", &UIElementComponent::SetSize,
+        "GetScale", &UIElementComponent::GetScale,
+        "SetScale", &UIElementComponent::SetScale,
+        "CropImage", &UIElementComponent::CropImage
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "UIElementComponent";
+
+    classDef.functions =
+    {
+        {"GetSize", "vec2", {}},
+        {"SetSize", "void", {{"size","ImVec2"}}},
+        {"GetScale", "vec2", {}},
+        {"SetScale", "void", {{"scale","ImVec2"}}},
+        {"CropImage", "void", {}},
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
