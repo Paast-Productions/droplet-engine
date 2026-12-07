@@ -1,6 +1,11 @@
 {
+    "gravity": [
+        0.0,
+        -9.8100004196167,
+        0.0
+    ],
     "name": "MainMenu",
-    "octreeExt": 100.0,
+    "octreeExt": 400.0,
     "octreeMaxDepth": 6,
     "octreeMaxNodes": 32,
     "roots": [
@@ -37,7 +42,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 437,
+                    "id": 1389,
                     "name": "Logo",
                     "transform": {
                         "position": [
@@ -81,7 +86,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 438,
+                    "id": 1390,
                     "name": "PressAnyKey",
                     "transform": {
                         "position": [
@@ -173,7 +178,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 439,
+                    "id": 1391,
                     "name": "CameraOrthographic",
                     "transform": {
                         "position": [
@@ -224,7 +229,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 440,
+                    "id": 1392,
                     "name": "Background",
                     "transform": {
                         "position": [
@@ -249,7 +254,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 436,
+            "id": 1388,
             "name": "FirstScene",
             "transform": {
                 "position": [
@@ -300,7 +305,7 @@
                                 "debugDraw": false,
                                 "drawLayerMask": 65535,
                                 "postEffects": [],
-                                "priority": 0,
+                                "priority": -2,
                                 "resolution": [
                                     1920,
                                     1080
@@ -312,7 +317,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 442,
+                    "id": 1394,
                     "name": "CameraPerspective",
                     "transform": {
                         "position": [
@@ -335,14 +340,118 @@
                 },
                 {
                     "active": true,
-                    "children": [],
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 5121821445021654134,
+                                                "fsName": "Light.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "DroneHatPropeller",
+                                                "meshGUID": 1009707168330389059,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "DroneHat",
+                                                "textureGUID": 2299623996454516810,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 1397,
+                                    "name": "DroneHatPropeller",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "DroneHat",
+                                        "meshGUID": 7579230180171768502,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "DroneHat",
+                                        "textureGUID": 2299623996454516810,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 1396,
+                            "name": "DroneHat",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    -4.371138828673793e-08,
+                                    -0.0,
+                                    1.0,
+                                    -0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        }
+                    ],
                     "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Drone",
@@ -363,7 +472,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 443,
+                    "id": 1395,
                     "name": "Drone",
                     "transform": {
                         "position": [
@@ -372,10 +481,10 @@
                             7.0
                         ],
                         "rotation": [
-                            -0.52070552110672,
-                            -0.09838823974132538,
-                            -0.8333030343055725,
-                            0.15745411813259125
+                            -0.5207054615020752,
+                            -0.09838822484016418,
+                            -0.833302915096283,
+                            0.15745410323143005
                         ],
                         "scale": [
                             1.0,
@@ -392,8 +501,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Cylinder.004",
@@ -414,7 +523,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 444,
+                    "id": 1398,
                     "name": "Lab",
                     "transform": {
                         "position": [
@@ -443,8 +552,8 @@
                         {
                             "active": true,
                             "data": {
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
                                 "meshDisplayName": "Seafloor",
@@ -465,13 +574,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 445,
+                    "id": 1399,
                     "name": "Ground",
                     "transform": {
                         "position": [
                             0.0,
-                            -50.47413635253906,
-                            224.7358856201172
+                            -50.0,
+                            224.0
                         ],
                         "rotation": [
                             1.0,
@@ -512,7 +621,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 447,
+                            "id": 1401,
                             "name": "NewGame",
                             "transform": {
                                 "position": [
@@ -556,7 +665,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 448,
+                            "id": 1402,
                             "name": "LoadGame",
                             "transform": {
                                 "position": [
@@ -600,7 +709,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 449,
+                            "id": 1403,
                             "name": "Credits",
                             "transform": {
                                 "position": [
@@ -644,7 +753,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 450,
+                            "id": 1404,
                             "name": "Quit",
                             "transform": {
                                 "position": [
@@ -673,37 +782,44 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "displayText": "D.R.O.N.E.",
-                                        "emSize": 1.0000001192092896,
-                                        "fontGUID": 4747963063066069149,
-                                        "textColor": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ]
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Plane",
+                                        "meshGUID": 10065599574837318982,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "Title",
+                                        "textureGUID": 5959232863275236301,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
                                     },
-                                    "id": 1,
-                                    "type": "TextComponent"
+                                    "id": 2,
+                                    "type": "MeshComponent"
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 451,
+                            "id": 1405,
                             "name": "D.R.O.N.E.",
                             "transform": {
                                 "position": [
-                                    -2.8939037322998047,
+                                    0.0,
                                     3.0,
                                     -11.0
                                 ],
                                 "rotation": [
-                                    1.0,
-                                    0.0,
+                                    0.7071068286895752,
+                                    0.7071068286895752,
                                     0.0,
                                     0.0
                                 ],
                                 "scale": [
-                                    1.0,
+                                    6.099999904632568,
                                     1.0,
                                     1.0
                                 ]
@@ -739,7 +855,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 452,
+                            "id": 1406,
                             "name": "Logo",
                             "transform": {
                                 "position": [
@@ -764,7 +880,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 446,
+                    "id": 1400,
                     "name": "UI",
                     "transform": {
                         "position": [
@@ -784,12 +900,1077 @@
                             1.0
                         ]
                     }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "LargeKelp",
+                                "meshGUID": 4412153412144208407,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1407,
+                    "name": "LargeKelp",
+                    "transform": {
+                        "position": [
+                            -6.87453556060791,
+                            -50.47324752807617,
+                            55.38624572753906
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "SmallKelp",
+                                "meshGUID": 3377220498417546825,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1408,
+                    "name": "SmallKelp",
+                    "transform": {
+                        "position": [
+                            4.446694374084473,
+                            -50.474143981933594,
+                            49.19981384277344
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "VeryTallKelp",
+                                "meshGUID": 220951642492553788,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1409,
+                    "name": "VeryTallKelp",
+                    "transform": {
+                        "position": [
+                            7.388276100158691,
+                            -50.082618713378906,
+                            76.08500671386719
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "VeryTallKelp",
+                                "meshGUID": 220951642492553788,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1410,
+                    "name": "VeryTallKelp",
+                    "transform": {
+                        "position": [
+                            -3.914389133453369,
+                            -50.37737274169922,
+                            71.71087646484375
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "VeryTallKelp",
+                                "meshGUID": 220951642492553788,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1411,
+                    "name": "VeryTallKelp",
+                    "transform": {
+                        "position": [
+                            25.51677703857422,
+                            -50.36574172973633,
+                            61.18531799316406
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "VeryTallKelp",
+                                "meshGUID": 220951642492553788,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1412,
+                    "name": "VeryTallKelp",
+                    "transform": {
+                        "position": [
+                            9.054755210876465,
+                            -50.42316436767578,
+                            65.01689147949219
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "TallKelp",
+                                "meshGUID": 4337836062518405061,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1413,
+                    "name": "TallKelp",
+                    "transform": {
+                        "position": [
+                            1.4568367004394531,
+                            -50.46299743652344,
+                            63.07940673828125
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "VeryTallKelp",
+                                "meshGUID": 220951642492553788,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1414,
+                    "name": "VeryTallKelp",
+                    "transform": {
+                        "position": [
+                            -39.35186004638672,
+                            -49.42469024658203,
+                            59.58305358886719
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "VeryTallKelp",
+                                "meshGUID": 220951642492553788,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1415,
+                    "name": "VeryTallKelp",
+                    "transform": {
+                        "position": [
+                            -10.625617980957031,
+                            -50.47249221801758,
+                            57.50628662109375
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "VeryTallKelp",
+                                "meshGUID": 220951642492553788,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1416,
+                    "name": "VeryTallKelp",
+                    "transform": {
+                        "position": [
+                            6.491849899291992,
+                            -50.47414779663086,
+                            46.67933654785156
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "SmallKelp",
+                                "meshGUID": 3377220498417546825,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1417,
+                    "name": "SmallKelp",
+                    "transform": {
+                        "position": [
+                            -16.409103393554688,
+                            -50.45452880859375,
+                            62.150360107421875
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "TallKelp",
+                                "meshGUID": 4337836062518405061,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1418,
+                    "name": "TallKelp",
+                    "transform": {
+                        "position": [
+                            -2.065725326538086,
+                            -50.47285079956055,
+                            56.50074768066406
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "LargeKelp",
+                                "meshGUID": 4412153412144208407,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1419,
+                    "name": "LargeKelp",
+                    "transform": {
+                        "position": [
+                            -14.229126930236816,
+                            -50.28175354003906,
+                            84.33135986328125
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "TallKelp",
+                                "meshGUID": 4337836062518405061,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1420,
+                    "name": "TallKelp",
+                    "transform": {
+                        "position": [
+                            4.972196578979492,
+                            -50.474143981933594,
+                            46.75105285644531
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "VeryTallKelp",
+                                "meshGUID": 220951642492553788,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1421,
+                    "name": "VeryTallKelp",
+                    "transform": {
+                        "position": [
+                            -4.831902980804443,
+                            -50.472110748291016,
+                            58.57487487792969
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "LargeKelp",
+                                "meshGUID": 4412153412144208407,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "kelp_base",
+                                "textureGUID": 14395557324987730134,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1422,
+                    "name": "LargeKelp",
+                    "transform": {
+                        "position": [
+                            27.96379852294922,
+                            -48.479087829589844,
+                            95.04463195800781
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5,
+                            1.5
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Rock",
+                                "meshGUID": 4011034188648480238,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "RockV2_base",
+                                "textureGUID": 2617992142281023542,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "BaseVS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1423,
+                    "name": "Stone",
+                    "transform": {
+                        "position": [
+                            0.43533921241760254,
+                            -47.31871032714844,
+                            111.1109848022461
+                        ],
+                        "rotation": [
+                            0.43696659803390503,
+                            5.841783234927789e-08,
+                            -0.8994777202606201,
+                            5.841783234927789e-08
+                        ],
+                        "scale": [
+                            5.0,
+                            5.0,
+                            5.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Rock",
+                                "meshGUID": 4011034188648480238,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "RockV2_base",
+                                "textureGUID": 2617992142281023542,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "BaseVS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1424,
+                    "name": "Stone",
+                    "transform": {
+                        "position": [
+                            34.297950744628906,
+                            -47.98598861694336,
+                            46.09773254394531
+                        ],
+                        "rotation": [
+                            0.8310875296592712,
+                            0.0,
+                            -0.5561416149139404,
+                            0.0
+                        ],
+                        "scale": [
+                            5.0,
+                            5.0,
+                            5.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "innerAngle": 20.0,
+                                "intensity": 1.0,
+                                "outerAngle": 30.0,
+                                "range": 500.0,
+                                "type": 0
+                            },
+                            "id": 1,
+                            "type": "LightComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1425,
+                    "name": "Light",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            5.739100456237793
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Rock",
+                                "meshGUID": 4011034188648480238,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "RockV2_base",
+                                "textureGUID": 2617992142281023542,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "BaseVS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1426,
+                    "name": "Stone",
+                    "transform": {
+                        "position": [
+                            -61.941898345947266,
+                            -48.03872299194336,
+                            98.57958984375
+                        ],
+                        "rotation": [
+                            0.8310875296592712,
+                            0.0,
+                            -0.5561416149139404,
+                            0.0
+                        ],
+                        "scale": [
+                            5.0,
+                            5.0,
+                            5.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Rock",
+                                "meshGUID": 4011034188648480238,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "RockV2_base",
+                                "textureGUID": 2617992142281023542,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "BaseVS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1427,
+                    "name": "Stone",
+                    "transform": {
+                        "position": [
+                            89.9543228149414,
+                            -39.350303649902344,
+                            101.9586181640625
+                        ],
+                        "rotation": [
+                            0.8310875296592712,
+                            0.0,
+                            -0.5561416149139404,
+                            0.0
+                        ],
+                        "scale": [
+                            8.0,
+                            8.0,
+                            8.0
+                        ]
+                    }
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 441,
+            "id": 1393,
             "name": "SecondScene",
             "transform": {
                 "position": [
