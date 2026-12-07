@@ -46,7 +46,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 147,
+                            "id": 15,
                             "name": "background",
                             "transform": {
                                 "position": [
@@ -101,14 +101,14 @@
                                     "active": true,
                                     "data": {
                                         "data": "",
-                                        "filepath": ""
+                                        "filepath": "UI-HP-Controler.lua"
                                     },
                                     "id": 2,
                                     "type": "ScriptComponent"
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 148,
+                            "id": 16,
                             "name": "hp",
                             "transform": {
                                 "position": [
@@ -134,7 +134,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 8,
-                    "id": 146,
+                    "id": 14,
                     "name": "HP bar",
                     "transform": {
                         "position": [
@@ -187,7 +187,7 @@
                             1920,
                             1080
                         ],
-                        "targetId": 4133387207890617732
+                        "targetId": 3288538251610399623
                     },
                     "id": 1,
                     "type": "CameraComponent"
@@ -228,7 +228,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 145,
+            "id": 13,
             "name": "Orthographic drone HUD",
             "transform": {
                 "position": [
@@ -291,7 +291,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 149,
+            "id": 17,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -340,7 +340,7 @@
                         "debugDraw": false,
                         "drawLayerMask": 65535,
                         "overlayCameras": [
-                            145
+                            13
                         ],
                         "postEffects": [],
                         "priority": 0,
@@ -348,7 +348,7 @@
                             1920,
                             1080
                         ],
-                        "targetId": 3311033119811072006
+                        "targetId": 3142827923862079476
                     },
                     "id": 1,
                     "type": "CameraComponent"
@@ -371,8 +371,19 @@
                 {
                     "active": true,
                     "data": {
+                        "health": 100.0,
+                        "hullIntegrity": 100.0,
+                        "maxHealth": 100.0,
+                        "maxHullIntegrity": 100.0
+                    },
+                    "id": 5,
+                    "type": "HealthComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
                         "friction": 1.0,
-                        "h": 0.0,
+                        "h": 0.10000000149011612,
                         "halfExtentsX": 0.0,
                         "halfExtentsY": 0.0,
                         "halfExtentsZ": 0.0,
@@ -383,16 +394,16 @@
                         "offsetX": 0.0,
                         "offsetY": 0.0,
                         "offsetZ": 0.0,
-                        "r": 0.0,
+                        "r": 0.009999999776482582,
                         "restitution": 0.0,
                         "shapeType": 7
                     },
-                    "id": 4,
+                    "id": 6,
                     "type": "PhysicsComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 150,
+            "id": 18,
             "name": "TestPlayer",
             "transform": {
                 "position": [
@@ -455,7 +466,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 151,
+            "id": 19,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -518,7 +529,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 152,
+            "id": 20,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -581,7 +592,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 153,
+            "id": 21,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -644,7 +655,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 154,
+            "id": 22,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -707,7 +718,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 155,
+            "id": 23,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -770,7 +781,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 156,
+            "id": 24,
             "name": "Mesh Node",
             "transform": {
                 "position": [

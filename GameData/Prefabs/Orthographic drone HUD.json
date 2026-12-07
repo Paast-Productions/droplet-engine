@@ -35,7 +35,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 27,
+                    "id": 15,
                     "name": "background",
                     "transform": {
                         "position": [
@@ -97,7 +97,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 28,
+                    "id": 16,
                     "name": "hp",
                     "transform": {
                         "position": [
@@ -123,7 +123,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 8,
-            "id": 26,
+            "id": 14,
             "name": "HP bar",
             "transform": {
                 "position": [
@@ -176,7 +176,7 @@
                     1920,
                     1080
                 ],
-                "targetId": 579380902474637802
+                "targetId": 2777687744259074619
             },
             "id": 1,
             "type": "CameraComponent"
@@ -217,7 +217,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 25,
+    "id": 13,
     "name": "Orthographic drone HUD",
     "transform": {
         "position": [

@@ -5,9 +5,10 @@ local healthComponent
 
 local maxHealth
 
+local lastHP = 0
 
 local size = Vec2.new(0.0,0.0)
-local scale = Vec2.new(0.0,0.0)
+
 
 -- Called when script starts
 function OnStart()
@@ -31,17 +32,32 @@ function OnStart()
     end
 
     healthComponent = player:GetHealthComponent()
-    
+    if not healthComponent then
+        print("GetHealthComponent returned nil (UI-HP-Controler)")
+        return
+    end
 
     size = uiElement:GetSize()
     scale = uiElement:GetScale()
     maxHealth = playerBehaviour:GetMaxHealth()
+    
 end
 
 -- Called every frame
 function OnUpdate(dt)
 
-    local currentHealh = playerBehaviour:GetHealthComponent()
+    local currentHealth = healthComponent:GetHealth()
+    if currentHealth ~= lastHP then
+
+
+    end
+    local fillAmount = currentHealth / maxHealth
+    size = Vec2.new(fillAmount,1.0)
+    uiElement:SetSize(size)
+    print(fillAmount)
+    if currentHealth == 0 then
+       uiElement:SetSize(Vec2.new(-0.01,0.0))
+    end
 
 end
 
