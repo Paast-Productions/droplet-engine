@@ -28,16 +28,38 @@
                     },
                     "id": 1,
                     "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "h": 0.0,
+                        "halfExtentsX": 0.5,
+                        "halfExtentsY": 0.5,
+                        "halfExtentsZ": 0.5,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 0,
+                        "motionType": 0,
+                        "offsetX": 0.0,
+                        "offsetY": 0.0,
+                        "offsetZ": 0.0,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 1
+                    },
+                    "id": 2,
+                    "type": "PhysicsComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 532,
+            "id": 329,
             "name": "Hull",
             "transform": {
                 "position": [
                     -0.06748771667480469,
-                    0.0,
-                    9.298324584960938e-05
+                    0.0212247371673584,
+                    9.202957153320313e-05
                 ],
                 "rotation": [
                     1.0,
@@ -82,7 +104,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 533,
+            "id": 330,
             "name": "Frame",
             "transform": {
                 "position": [
@@ -133,7 +155,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 534,
+            "id": 331,
             "name": "Jets",
             "transform": {
                 "position": [
@@ -187,13 +209,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 536,
+                    "id": 333,
                     "name": "HeatUpgrade",
                     "transform": {
                         "position": [
+                            -0.027763843536376953,
                             0.0,
-                            0.0,
-                            -4.76837158203125e-07
+                            -9.5367431640625e-07
                         ],
                         "rotation": [
                             1.0,
@@ -258,7 +280,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 538,
+                            "id": 335,
                             "name": "HeaterGlass",
                             "transform": {
                                 "position": [
@@ -307,8 +329,8 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 537,
-                    "name": "Heater",
+                    "id": 334,
+                    "name": "FreezeUpgrade",
                     "transform": {
                         "position": [
                             -0.22662830352783203,
@@ -358,8 +380,8 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 539,
-                    "name": "Antenna",
+                    "id": 336,
+                    "name": "RangeUpgrade",
                     "transform": {
                         "position": [
                             0.3006472587585449,
@@ -409,8 +431,8 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 540,
-                    "name": "Antenna",
+                    "id": 337,
+                    "name": "RangeUpgrade2",
                     "transform": {
                         "position": [
                             0.825620174407959,
@@ -444,7 +466,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 535,
+            "id": 332,
             "name": "Upgradeables",
             "transform": {
                 "position": [
@@ -469,7 +491,7 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 531,
+    "id": 328,
     "name": "ModularDrone",
     "transform": {
         "position": [

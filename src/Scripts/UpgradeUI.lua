@@ -23,7 +23,7 @@ local availableTabs = {
     "RangeUpgrade2",
     "PressureUpgrade",
     "PressureUpgrade2",
-    "Bomba"
+    "BombUpgrade"
 }
 
 function ApplyUpgrade(selectedUpgrade)
@@ -165,7 +165,8 @@ function SetRecipeText()
                    upgradeName == "RangeUpgrade" or
                    upgradeName == "RangeUpgrade2" or
                    upgradeName == "PressureUpgrade" or
-                   upgradeName == "PressureUpgrade2" then
+                   upgradeName == "PressureUpgrade2" or
+                   upgradeName == "BombUpgrade" then
 
                     local isSelected = selectedUpgrade == upgradeName
                     local isUnlocked = upgradeRecipes.IsUpgradeOwned(upgradeName)
@@ -174,17 +175,19 @@ function SetRecipeText()
 
                     if isUnlocked then
                         if upgradeName == "HeatUpgrade" then
-                            displayName = "Heat"
+                            displayName = "Heat Shield"
                         elseif upgradeName == "FreezeUpgrade" then
-                            displayName = "Freeze"
+                            displayName = "Freeze Resist"
                         elseif upgradeName == "RangeUpgrade" then
                             displayName = "Range"
                         elseif upgradeName == "RangeUpgrade2" then
-                            displayName = "Range2"
+                            displayName = "Range 2"
                         elseif upgradeName == "PressureUpgrade" then
                             displayName = "Pressure"
                         elseif upgradeName == "PressureUpgrade2" then
-                            displayName = "Pressure2"
+                            displayName = "Pressure 2"
+                        elseif upgradeName == "BombUpgrade" then
+                            displayName = "Bomb"
                         else
                             displayName = "???"
                         end
@@ -246,9 +249,9 @@ function SetInventoryText()
 
                     if upgradeRecipes.IsUpgradeOwned(nodeName) then
                         if nodeName == "HeatUpgrade" then
-                            displayName = "Heat"
+                            displayName = "Heat Shield"
                         elseif nodeName == "FreezeUpgrade" then
-                            displayName = "Freeze"
+                            displayName = "Freeze Resist"
                         elseif nodeName == "RangeUpgrade" then
                             displayName = "Range"
                         elseif nodeName == "RangeUpgrade2" then
@@ -257,6 +260,8 @@ function SetInventoryText()
                             displayName = "Pressure"
                         elseif nodeName == "PressureUpgrade2" then
                             displayName = "Pressure 2"
+                        elseif nodeName == "BombUpgrade" then
+                            displayName = "Bomb"
                         else
                             displayName = "???"
                         end

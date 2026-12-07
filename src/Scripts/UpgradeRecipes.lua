@@ -7,7 +7,8 @@ UpgradeRecipes.potentialUpgrades =
     RangeUpgrade = false,
     RangeUpgrade2 = false,
     PressureUpgrade = false,
-    PressureUpgrade2 = false
+    PressureUpgrade2 = false,
+    BombUpgrade = false
 }
 
 UpgradeRecipes.completedUpgrades = 
@@ -15,9 +16,10 @@ UpgradeRecipes.completedUpgrades =
     HeatUpgrade = false,
     FreezeUpgrade = false,
     RangeUpgrade = false,
-    RangeUpgade2 = false,
+    RangeUpgrade2 = false,
     PressureUpgrade = false,
-    PressureUpgrade2 = false
+    PressureUpgrade2 = false,
+    BombUpgrade = false
 }
 
 
@@ -45,6 +47,10 @@ UpgradeRecipes.recipes = {
 
     PressureUpgrade2 = {
 
+    },
+
+    BombUpgrade = {
+
     }
 }
 
@@ -68,10 +74,11 @@ function UpgradeRecipes.RegisterRecipes(pb, itemRegistry)
     local upgradeItems = {
         HeatUpgrade = "upgrade:heat",
         FreezeUpgrade = "upgrade:freeze",
-        RangeUpgrade = "upgrade:range_upgrade",
-        RangeUpgrade2 = "upgrade:range_upgrade2",
-        PressureUpgrade = "upgrade:pressure_upgrade",
-        PressureUpgrade2 = "upgrade:pressure_upgrade2"
+        RangeUpgrade = "upgrade:range",
+        RangeUpgrade2 = "upgrade:range2",
+        PressureUpgrade = "upgrade:pressure",
+        PressureUpgrade2 = "upgrade:pressure2",
+        BombUpgrade = "upgrade:bomb"
     }
 
     for upgradeName, itemId in pairs(upgradeItems) do

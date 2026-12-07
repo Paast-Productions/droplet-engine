@@ -70,34 +70,26 @@ void CollectibleTypeComponent::RenderUIImpl()
     const char *itemNames[] =
     {
         "Wood",
-        "Stone",
-        "Steel",
         "Metal",
         "Copper",
         "Tin",
-        "Lead",
-        "Goo",
         "Broken Engine Part",
         "Repaired Engine Part",
-        "Antenna1",
-        "Antenna2",
-        "Hull1",
-        "Hull2",
-        "Jets",
-        "Heater",
-        "HeatSink"
+        "RangeUpgrade",
+        "RangeUpgrade2",
+        "PressureUpgrade",
+        "PressureUpgrade2",
+        "FreezeUpgrade",
+        "HeatUpgrade",
+        "BombUpgrade"
     };
 
     Game::ItemId itemIds[] =
     {
         Game::Items::Wood,
-        Game::Items::Stone,
-        Game::Items::Steel,
         Game::Items::Metal,
         Game::Items::Copper,
         Game::Items::Tin,
-        Game::Items::Lead,
-        Game::Items::Goo,
         Game::Items::BrokenEnginePart,
         Game::Items::RepairedEnginePart,
         Game::Items::RangeUpgrade,
@@ -105,7 +97,8 @@ void CollectibleTypeComponent::RenderUIImpl()
         Game::Items::PressureUpgrade,
         Game::Items::PressureUpgrade2,
         Game::Items::FreezeUpgrade,
-        Game::Items::HeatUpgrade
+        Game::Items::HeatUpgrade,
+        Game::Items::BombUpgrade
     };
 
     int currentItem = -1;

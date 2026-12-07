@@ -12,7 +12,7 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "12x",
+                                "displayText": "32x",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
                                 "textColor": [
@@ -27,7 +27,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 357,
+                    "id": 1998,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -76,12 +76,12 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 356,
+            "id": 1997,
             "name": "Metal",
             "transform": {
                 "position": [
                     0.30282318592071533,
-                    0.5851672887802124,
+                    0.4483949840068817,
                     -1.1010644435882568
                 ],
                 "rotation": [
@@ -91,7 +91,7 @@
                     0.0
                 ],
                 "scale": [
-                    1.4668861627578735,
+                    1.466874122619629,
                     0.9729999899864197,
                     0.5000179409980774
                 ]
@@ -108,7 +108,7 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "12x",
+                                "displayText": "30x",
                                 "emSize": 2.5,
                                 "fontGUID": 4747963063066069149,
                                 "textColor": [
@@ -123,7 +123,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 359,
+                    "id": 2000,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -172,12 +172,12 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 358,
+            "id": 1999,
             "name": "Wood",
             "transform": {
                 "position": [
                     -0.20136091113090515,
-                    0.5987719893455505,
+                    0.43669983744621277,
                     -1.1541948318481445
                 ],
                 "rotation": [
@@ -204,8 +204,8 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "Upgrade\nRecepies",
-                                "emSize": 0.5,
+                                "displayText": "Crafting Table",
+                                "emSize": 1.0,
                                 "fontGUID": 4747963063066069149,
                                 "textColor": [
                                     0.16176468133926392,
@@ -219,12 +219,12 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 361,
+                    "id": 2002,
                     "name": "UpgradeText",
                     "transform": {
                         "position": [
-                            0.2872886657714844,
-                            0.0,
+                            0.1664600372314453,
+                            -0.27249670028686523,
                             1.7241705656051636
                         ],
                         "rotation": [
@@ -266,7 +266,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 363,
+                            "id": 2004,
                             "name": "Mark",
                             "transform": {
                                 "position": [
@@ -293,7 +293,7 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "Heat",
+                                "displayText": "Heat Shield",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
                                 "textColor": [
@@ -308,7 +308,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 362,
+                    "id": 2003,
                     "name": "HeatUpgrade",
                     "transform": {
                         "position": [
@@ -355,7 +355,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 365,
+                            "id": 2006,
                             "name": "Mark",
                             "transform": {
                                 "position": [
@@ -397,7 +397,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 364,
+                    "id": 2005,
                     "name": "FreezeUpgrade",
                     "transform": {
                         "position": [
@@ -441,7 +441,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 366,
+                    "id": 2007,
                     "name": "Inventory",
                     "transform": {
                         "position": [
@@ -488,7 +488,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 368,
+                            "id": 2009,
                             "name": "Mark",
                             "transform": {
                                 "position": [
@@ -530,7 +530,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 367,
+                    "id": 2008,
                     "name": "RangeUpgrade",
                     "transform": {
                         "position": [
@@ -577,7 +577,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 370,
+                            "id": 2011,
                             "name": "Mark",
                             "transform": {
                                 "position": [
@@ -619,7 +619,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 369,
+                    "id": 2010,
                     "name": "RangeUpgrade2",
                     "transform": {
                         "position": [
@@ -666,7 +666,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 372,
+                            "id": 2013,
                             "name": "Mark",
                             "transform": {
                                 "position": [
@@ -708,7 +708,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 371,
+                    "id": 2012,
                     "name": "PressureUpgrade",
                     "transform": {
                         "position": [
@@ -755,7 +755,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 374,
+                            "id": 2015,
                             "name": "Mark",
                             "transform": {
                                 "position": [
@@ -797,7 +797,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 373,
+                    "id": 2014,
                     "name": "PressureUpgrade2",
                     "transform": {
                         "position": [
@@ -817,12 +817,101 @@
                             1.0
                         ]
                     }
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": false,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "displayText": "X",
+                                        "emSize": 0.5,
+                                        "fontGUID": 4747963063066069149,
+                                        "textColor": [
+                                            0.0,
+                                            1.0,
+                                            0.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 2017,
+                            "name": "Mark",
+                            "transform": {
+                                "position": [
+                                    0.0065364837646484375,
+                                    -0.029840946197509766,
+                                    -0.07634925842285156
+                                ],
+                                "rotation": [
+                                    4.371138828673793e-08,
+                                    0.0,
+                                    1.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "displayText": "???",
+                                "emSize": 0.5,
+                                "fontGUID": 4747963063066069149,
+                                "textColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 2016,
+                    "name": "BombUpgrade",
+                    "transform": {
+                        "position": [
+                            -0.21024227142333984,
+                            -7.81757116317749,
+                            1.5684564113616943
+                        ],
+                        "rotation": [
+                            -4.371138828673793e-08,
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 360,
+            "id": 2001,
             "name": "Recipes",
             "transform": {
                 "position": [
@@ -869,7 +958,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 376,
+                    "id": 2019,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -898,8 +987,8 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "(Press Enter to Upgrade)",
-                                "emSize": 0.5,
+                                "displayText": "(Press Enter to Craft)",
+                                "emSize": 1.0,
                                 "fontGUID": 4747963063066069149,
                                 "textColor": [
                                     0.0,
@@ -913,24 +1002,24 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 377,
+                    "id": 2020,
                     "name": "HelpText",
                     "transform": {
                         "position": [
-                            0.6858924031257629,
+                            0.8125354051589966,
                             -1.2838972806930542,
                             -0.7383370995521545
                         ],
                         "rotation": [
-                            -4.371138828673793e-08,
+                            -4.371137762859689e-08,
                             0.0,
                             1.0,
                             0.0
                         ],
                         "scale": [
-                            0.1860000342130661,
-                            0.3610000014305115,
-                            0.27799999713897705
+                            0.11800001561641693,
+                            0.22902147471904755,
+                            0.1763654202222824
                         ]
                     }
                 }
@@ -962,12 +1051,12 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 375,
+            "id": 2018,
             "name": "UpgradeButton",
             "transform": {
                 "position": [
-                    -0.10519921034574509,
-                    -0.5818879008293152,
+                    -0.0332610160112381,
+                    -0.627332866191864,
                     -1.0537610054016113
                 ],
                 "rotation": [
@@ -984,7 +1073,7 @@
             }
         },
         {
-            "active": true,
+            "active": false,
             "children": [
                 {
                     "active": true,
@@ -994,7 +1083,7 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "2x",
+                                "displayText": "0x",
                                 "emSize": 2.5,
                                 "fontGUID": 4747963063066069149,
                                 "textColor": [
@@ -1009,7 +1098,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 379,
+                    "id": 2022,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -1058,12 +1147,12 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 378,
+            "id": 2021,
             "name": "Tin",
             "transform": {
                 "position": [
                     0.2970757484436035,
-                    0.017372405156493187,
+                    -0.0510738268494606,
                     -1.1541948318481445
                 ],
                 "rotation": [
@@ -1073,14 +1162,14 @@
                     0.0
                 ],
                 "scale": [
-                    0.9999901056289673,
+                    0.9999857544898987,
                     1.0,
                     0.5999992489814758
                 ]
             }
         },
         {
-            "active": true,
+            "active": false,
             "children": [
                 {
                     "active": true,
@@ -1090,7 +1179,7 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "2x",
+                                "displayText": "0x",
                                 "emSize": 2.5,
                                 "fontGUID": 4747963063066069149,
                                 "textColor": [
@@ -1105,7 +1194,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 382,
+                    "id": 2024,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -1154,12 +1243,12 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 381,
+            "id": 2023,
             "name": "Copper",
             "transform": {
                 "position": [
                     -0.15406940877437592,
-                    0.0034744811709970236,
+                    -0.0677577406167984,
                     -1.1541948318481445
                 ],
                 "rotation": [
@@ -1169,9 +1258,53 @@
                     0.0
                 ],
                 "scale": [
-                    0.9999867677688599,
+                    0.999982476234436,
                     1.0,
                     0.539999783039093
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "displayText": "Esc->",
+                        "emSize": 1.0,
+                        "fontGUID": 4747963063066069149,
+                        "textColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 2025,
+            "name": "EscText",
+            "transform": {
+                "position": [
+                    -0.8626831769943237,
+                    -0.9528946876525879,
+                    -1.037455439567566
+                ],
+                "rotation": [
+                    -4.371138828673793e-08,
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "scale": [
+                    0.03999999910593033,
+                    0.06666668504476547,
+                    0.05000000819563866
                 ]
             }
         }
@@ -1220,7 +1353,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 355,
+    "id": 1996,
     "name": "Plane",
     "transform": {
         "position": [

@@ -25,6 +25,7 @@ namespace Droplet::Game
         static inline ItemId RangeUpgrade2 = InvalidItemId;
         static inline ItemId PressureUpgrade = InvalidItemId;
         static inline ItemId PressureUpgrade2 = InvalidItemId;
+        static inline ItemId BombUpgrade = InvalidItemId;
     };
 
     /// Registers the built-in items and fills the Items:: cache. Call once at startup.
