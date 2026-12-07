@@ -343,7 +343,9 @@ function UpdateInventoryDisplay()
         if item ~= nil then
             local countInventory = pb:CountItem(InventoryType.Player, item)
 
-            node:SetActiveSelf(true)
+            if (countInventory > 0) then
+                node:SetActiveSelf(true)
+            end
             SetAmountText(node, countInventory, 0, true)
         end
     end
