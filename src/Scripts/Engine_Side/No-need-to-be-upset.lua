@@ -64,7 +64,8 @@ function OnUpdate(dt)
         --print("Pre-Nuke")
         if childNode ~= nil then
             print("Nuke Child")
-            self:RemoveChild(childNode, false, true)
+            self:RemoveChild(childNode, true, true)
+            self:Destroy()
 
             
         end

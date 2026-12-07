@@ -107,12 +107,18 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		"GetID", &Scene::Node::GetID,
 		"GetTransform", static_cast<Scene::Transform & (Scene::Node:: *)()>(&Scene::Node::GetTransform),
 		"GetParent", &Scene::Node::GetParent,
-		"RemoveChild", 
-		[] (Scene::Node &p_node, std::shared_ptr<Scene::Node> p_child, sol::optional<bool> p_keepWorldPos, sol::optional<bool> p_makeRoot)
+		"RemoveChild",
+		[](Scene::Node& p_node, Scene::Node* p_child, sol::optional<bool> p_keepWorldPos, sol::optional<bool> p_makeRoot)
 		{
-			p_node.RemoveChild(p_child, p_keepWorldPos.value_or(false), p_makeRoot.value_or(true));
+			if (!p_child) return;
+
+			p_node.RemoveChild(
+				p_child->shared_from_this(),
+				p_keepWorldPos.value_or(false),
+				p_makeRoot.value_or(true)
+			);
 		},
-		"Destroy", 
+		"Destroy",
 		[] (Scene::Node &p_node)
 		{
 			p_node.Destroy();
