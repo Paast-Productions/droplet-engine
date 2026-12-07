@@ -1,7 +1,5 @@
---local MeshToggleSystem = require("MeshToggleSystem")
-
 local pb = nil
-local trans = nil
+local parent = nil
 local level = nil
 
 -- Called when script starts
@@ -26,10 +24,10 @@ function OnUpdate(dt)
         print("pb is niL!=!==!")
         return
     end
-
+    
     local freezeLevel = pb:GetFreezeLevel() / 200
     local mesh = self:GetMeshComponent()
-    
+
     if freezeLevel >= level and freezeLevel < level + 1 then
         mesh:SetActiveSelf(true)
     else
