@@ -41,6 +41,26 @@ function ApplyUpgrade(selectedUpgrade)
     end
 
     upgradeRecipes.SetUpgradeCrafted(selectedUpgrade, true)
+    ApplyCheckmark(selectedUpgrade, true)
+end
+
+function ApplyCheckmark(selectedUpgrade, marked)
+    for _, child in ipairs(self:GetChildren()) do
+        if child:GetName() == "Recipes" then
+            for _, child2 in ipairs(child:GetChildren()) do
+                if child2:GetName() == selectedUpgrade then
+                    for _, mark in ipairs(child2:GetChildren()) do
+                        if mark:GetName() == "Mark" then
+                            print("name", mark:GetName())
+                            print("SetActive", mark:IsActiveSelf())
+                            mark:SetActiveSelf(marked)
+                            print("SetActive2", mark:IsActiveSelf())
+                        end
+                    end
+                end
+            end
+        end
+    end
 end
 
 function TryApplyUpgrade(selectedUpgrade)
@@ -373,6 +393,10 @@ function OnStart()
                 break
             end
         end
+    end
+
+    for _, tabName in ipairs(availableTabs) do
+        ApplyCheckmark(tabName, false)
     end
 
     selectedUpgrade = "Inventory"
