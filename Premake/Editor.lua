@@ -98,6 +98,7 @@ project "Editor"
         "ImGui",
         "ImGuizmo",
         "VulkanMemoryAllocator",
+        "SPIRV-Cross",
         "tracy",
         "IconFontCppHeaders",
         "PortableFileDialogs",
@@ -115,7 +116,7 @@ project "Editor"
     }
 
     filter "configurations:debug"
-		links { AddQuotation("Slangd"), AddQuotation("spirv-cross-cored"), AddQuotation("zlibstaticd"), AddQuotation("assimp-mtd"), AddQuotation("msvcrtd") }
+		links { AddQuotation("Slangd"), AddQuotation("zlibstaticd"), AddQuotation("assimp-mtd"), AddQuotation("msvcrtd") }
     filter "configurations:release or deploy"
-		links { AddQuotation("Slang"), AddQuotation("spirv-cross-core"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt"), AddQuotation("msvcrt") }
+		links { AddQuotation("Slang"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt"), AddQuotation("msvcrt") }
     filter {}

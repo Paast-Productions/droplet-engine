@@ -1,9 +1,12 @@
 ﻿#pragma once
 
+#include "Resource/IO/SpirvReflection.hpp"
+
 #include <vulkan/vulkan_raii.hpp>
 #include <stdexcept>
 #include <string_view>
 #include <string>
+
 
 namespace Droplet::Graphics::Vulkan::Utils
 {
@@ -37,7 +40,9 @@ namespace Droplet::Graphics::Vulkan::Utils
         if constexpr (sizeof...(expectedResults) == 0)
         {
             if (result == vk::Result::eSuccess)
+            {
                 return;
+            }
         }
         else if (((result == expectedResults) || ...))
         {
@@ -67,6 +72,44 @@ namespace Droplet::Graphics::Vulkan::Utils
             return vk::ImageAspectFlagBits::eColor;
         }
     }
+    
+    /// How a vertex format's values reach the shader: unorm / snorm read as float. Other: not checked
+    constexpr IO::ShaderNumeric NumericOf(vk::Format format) noexcept
+    {
+        using IO::ShaderNumeric;
+        switch (format)
+        {
+        case vk::Format::eR32Sfloat:
+        case vk::Format::eR32G32Sfloat:
+        case vk::Format::eR32G32B32Sfloat:
+        case vk::Format::eR32G32B32A32Sfloat:
+        case vk::Format::eR16G16Sfloat:
+        case vk::Format::eR16G16B16A16Sfloat:
+        case vk::Format::eR8G8B8A8Unorm:
+        case vk::Format::eR8G8B8A8Snorm:
+        case vk::Format::eR16G16Unorm:
+        case vk::Format::eR16G16B16A16Unorm:
+        case vk::Format::eR16G16B16A16Snorm:
+            return ShaderNumeric::Float;
+        case vk::Format::eR32Sint:
+        case vk::Format::eR32G32Sint:
+        case vk::Format::eR32G32B32Sint:
+        case vk::Format::eR32G32B32A32Sint:
+        case vk::Format::eR16G16B16A16Sint:
+        case vk::Format::eR8G8B8A8Sint:
+            return ShaderNumeric::SInt;
+        case vk::Format::eR32Uint:
+        case vk::Format::eR32G32Uint:
+        case vk::Format::eR32G32B32Uint:
+        case vk::Format::eR32G32B32A32Uint:
+        case vk::Format::eR16G16B16A16Uint:
+        case vk::Format::eR8G8B8A8Uint:
+            return ShaderNumeric::UInt;
+        default:
+            return ShaderNumeric::Other;
+        }
+    }
+
 
     constexpr bool FormatHasStencil(vk::Format format) noexcept
     {
@@ -83,7 +126,9 @@ namespace Droplet::Graphics::Vulkan::Utils
         {
             const vk::FormatProperties props = physicalDevice.getFormatProperties(candidate);
             if (props.optimalTilingFeatures & vk::FormatFeatureFlagBits::eDepthStencilAttachment)
+            {
                 return candidate;
+            }
         }
         throw std::runtime_error("No supported depth format");
     }

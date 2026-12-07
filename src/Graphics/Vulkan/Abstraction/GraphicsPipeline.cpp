@@ -4,11 +4,14 @@
 #include "Graphics/Vulkan/Abstraction/GraphicsPipeline.hpp"
 
 #include "Graphics/Vulkan/Abstraction/Shader.hpp"
+#include "Graphics/Vulkan/Abstraction/ShaderInterfaceChecks.hpp"
 
+#include <algorithm>
 #include <array>
 #include <bit>
 #include <functional>
 #include <stdexcept>
+#include <string>
 
 namespace
 {
@@ -146,6 +149,20 @@ namespace Droplet::Graphics::Vulkan
             }
             stageInfos[stageCount++] = shader->StageInfo();
         }
+        // each stage reads only what the one before it writes
+        const Shader* previous = nullptr;
+        for (const auto& [shader, stage] : ordered)
+        {
+            if (!shader)
+            {
+                continue;
+            }
+            if (previous)
+            {
+                CheckLinked(*previous, *shader);
+            }
+            previous = shader;
+        }
         if (!desc.layout)
         {
             throw std::invalid_argument("GraphicsPipeline: pipeline layout is null");
@@ -162,12 +179,15 @@ namespace Droplet::Graphics::Vulkan
             .pDynamicStates = dynamicStates.data()
         };
 
+        // only what the vertex shader reads; the description (and the cache key) keeps the mesh's whole layout
         const auto& vl = desc.vertexLayout;
-        const vk::PipelineVertexInputStateCreateInfo vertexInputInfo{
+        const std::vector<vk::VertexInputAttributeDescription> attributes = AttributesRead(vl, *stages.vertex);
+        const vk::PipelineVertexInputStateCreateInfo vertexInputInfo
+        {
             .vertexBindingDescriptionCount = static_cast<std::uint32_t>(vl.bindings.size()),
             .pVertexBindingDescriptions = vl.bindings.data(),
-            .vertexAttributeDescriptionCount = static_cast<std::uint32_t>(vl.attributes.size()),
-            .pVertexAttributeDescriptions = vl.attributes.data()
+            .vertexAttributeDescriptionCount = static_cast<std::uint32_t>(attributes.size()),
+            .pVertexAttributeDescriptions = attributes.data()
         };
 
         const vk::PipelineInputAssemblyStateCreateInfo inputAssemblyInfo{

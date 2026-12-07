@@ -171,7 +171,31 @@ namespace Droplet::Graphics::Vulkan
         /// @returns invalid handle if desc
         /// @throws std::runtime_error if a shader is missing
         Render::PipelineHandle GetOrCreate(const GraphicsPipelineDesc& p_desc);
+        
+        /**
+         * @brief Gets the handle for a key
+         * @param key Everything the description depends on
+         * @param makeDesc Returns the GraphicsPipelineDesc for `key`
+         * @return As GetOrCreate(desc): invalid if it cannot be built
+         * @throws std::runtime_error if a shader is missing
+         */
+        template <class MakeDesc>
+        Render::PipelineHandle GetOrCreate(const PipelineKey& key, MakeDesc&& makeDesc)
+        {
+            if (const auto found = m_byKey.find(key); found != m_byKey.end())
+            {
+                return found->second.handle;
+            }
+            
+            const Render::PipelineHandle handle = GetOrCreate(makeDesc());
 
+            m_byKey.emplace(key, KeyEntry{ 
+                .handle = handle, 
+                .revisions = RevisionsOf(key.shaders) 
+            });
+
+            return handle;
+        }
         /// @brief Moves the pipelines whose shader revisions changed out of the cache into `deletions`, to be destroyed
         ///        once the GPU is past `retireValues`. Call before requesting this frame's pipelines.
         void RetireStale(DeletionQueue& deletions, const QueueTimelineValues& retireValues);
