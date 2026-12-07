@@ -1,14 +1,25 @@
 UpgradeRecipes = UpgradeRecipes or {}
 
-UpgradeRecipes.upgrades = 
+UpgradeRecipes.potentialUpgrades = 
+{
+    HeatUpgrade = false,
+    FreezeUpgrade = false,
+    RangeUpgrade = false,
+    RangeUpgrade2 = false,
+    PressureUpgrade = false,
+    PressureUpgrade2 = false
+}
+
+UpgradeRecipes.completedUpgrades = 
 {
     HeatUpgrade = false,
     FreezeUpgrade = false,
     RangeUpgrade = false,
     RangeUpgade2 = false,
     PressureUpgrade = false,
-    PresusureUpgrade2 = false
+    PressureUpgrade2 = false
 }
+
 
 UpgradeRecipes.recipes = {
     FreezeUpgrade = {
@@ -50,8 +61,9 @@ function UpgradeRecipes.GetRecipes(upgrade)
 end
 
 function UpgradeRecipes.RegisterRecipes(pb, itemRegistry)
-    for upgradeName, _ in pairs(UpgradeRecipes.upgrades) do
-        UpgradeRecipes.upgrades[upgradeName] = false
+    for upgradeName, _ in pairs(UpgradeRecipes.potentialUpgrades) do
+        print("upgradename", upgradeName)
+        UpgradeRecipes.potentialUpgrades[upgradeName] = false
     end
 
     local upgradeItems = {
@@ -68,22 +80,34 @@ function UpgradeRecipes.RegisterRecipes(pb, itemRegistry)
 
         if item ~= nil then
             if pb:CountItem(InventoryType.Player, item) > 0 then
-                UpgradeRecipes.upgrades[upgradeName] = true
+                UpgradeRecipes.potentialUpgrades[upgradeName] = true
             end
         end
     end
 end
 
 function UpgradeRecipes.SetUpgradeOwned(upgradeName, owned)
-    if UpgradeRecipes.upgrades[upgradeName] == nil then
+    if UpgradeRecipes.potentialUpgrades[upgradeName] == nil then
         print("Unkown uprade: ".. tostring(upgradeName))
         return
     end
-    UpgradeRecipes.upgrades[upgradeName] = owned
+    UpgradeRecipes.potentialUpgrades[upgradeName] = owned
+end
+
+function UpgradeRecipes.SetUpgradeCrafted(upgradeName, owned)
+    if UpgradeRecipes.completedUpgrades[upgradeName] == nil then
+        print("Unkown uprade: ".. tostring(upgradeName))
+        return
+    end
+    UpgradeRecipes.completedUpgrades[upgradeName] = owned
 end
 
 function UpgradeRecipes.IsUpgradeOwned(upgradeName)
-    return UpgradeRecipes.upgrades[upgradeName] == true
+    return UpgradeRecipes.potentialUpgrades[upgradeName] == true
+end
+
+function UpgradeRecipes.IsUpgradeCrafted(upgradeName)
+    return UpgradeRecipes.completedUpgrades[upgradeName] == true
 end
 
 

@@ -19,6 +19,10 @@ namespace Droplet::Game
 
 		Items::FreezeUpgrade = p_registry.Register({ "upgrade:freeze", "Freeze Upgrade", 1 });
 		Items::HeatUpgrade = p_registry.Register({ "upgrade:heat", "Heat Upgrade", 1 });
+		Items::RangeUpgrade = p_registry.Register({ "upgrade:range", "Range Upgrade", 1 });
+		Items::RangeUpgrade2 = p_registry.Register({ "upgrade:range2", "Range Upgrade 2", 1 });
+		Items::PressureUpgrade = p_registry.Register({ "upgrade:pressure", "Pressure Upgrade", 1 });
+		Items::PressureUpgrade2 = p_registry.Register({ "upgrade:pressure2", "Pressure Upgrade 2", 1 });
 
         assert(Items::Wood);
         assert(Items::Stone);
@@ -33,5 +37,9 @@ namespace Droplet::Game
 
 		assert(Items::FreezeUpgrade);
         assert(Items::HeatUpgrade);
+        assert(Items::RangeUpgrade);
+        assert(Items::RangeUpgrade2);
+        assert(Items::PressureUpgrade);
+        assert(Items::PressureUpgrade2);
     }
 }

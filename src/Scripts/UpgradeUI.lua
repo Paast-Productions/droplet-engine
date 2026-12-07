@@ -39,6 +39,8 @@ function ApplyUpgrade(selectedUpgrade)
     elseif selectedUpgrade == "PressureUpgrade2" then
         print("Upgrade Pressssure222")
     end
+
+    upgradeRecipes.SetUpgradeCrafted(selectedUpgrade, true)
 end
 
 function TryApplyUpgrade(selectedUpgrade)
@@ -99,13 +101,16 @@ function SetUpgradeButtonColor(r, g, b, a)
 end
 
 function CanUpgrade(selectedUpgrade)
-    print("Can upgrade", selectedUpgrade)
 
     local recipe = upgradeRecipes.GetRecipes(selectedUpgrade)
 
-    -- No recipe available: disable visually.
-    if recipe == nil then
+    if not upgradeRecipes.IsUpgradeOwned(selectedUpgrade) then
         SetUpgradeButtonColor(0.5, 0.5, 0.5, 1)
+        return false
+    end
+
+    if upgradeRecipes.IsUpgradeCrafted(selectedUpgrade) then
+        SetUpgradeButtonColor(0.5, 0.5, 0.5, 0)
         return false
     end
 
@@ -127,6 +132,13 @@ function CanUpgrade(selectedUpgrade)
             canUpgrade = false
             break
         end
+
+        if upgradeRecipes.IsUpgradeOwned(selectedUpgrade) == false then
+            print("what", selectedUpgrade)
+            canUpgrade = false
+            break
+        end
+
     end
 
     if canUpgrade then
@@ -138,22 +150,8 @@ function CanUpgrade(selectedUpgrade)
     return canUpgrade
 end
 
-function SetUpgradeLevelText(upgradeNode, level)
-    for _, child in ipairs(upgradeNode:GetChildren()) do
-        if child:GetName() == "Level" then
-            if level <= 0 then
-                child:GetTextComponent():SetText("")
-            else
-                child:GetTextComponent():SetText(string.format("(%d)", level-1))
-            end
-            break;
-        end
-    end
-end
-
 function SetRecipeText()
     for _, child in ipairs(self:GetChildren()) do
-        print("childname", child:GetName())
         if child:GetName() == "Recipes" then
             for _, child2 in ipairs(child:GetChildren()) do
                 local upgradeName = child2:GetName()
@@ -171,7 +169,21 @@ function SetRecipeText()
                     local displayName = "???"
 
                     if isUnlocked then
-                        displayName = upgradeName
+                        if upgradeName == "HeatUpgrade" then
+                            displayName = "Heat"
+                        elseif upgradeName == "FreezeUpgrade" then
+                            displayName = "Freeze"
+                        elseif upgradeName == "RangeUpgrade" then
+                            displayName = "Range"
+                        elseif upgradeName == "RangeUpgrade2" then
+                            displayName = "Range2"
+                        elseif upgradeName == "PressureUpgrade" then
+                            displayName = "Pressure"
+                        elseif upgradeName == "PressureUpgrade2" then
+                            displayName = "Pressure2"
+                        else
+                            displayName = "???"
+                        end
                     end
 
                     if isSelected then
