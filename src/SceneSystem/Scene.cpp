@@ -110,7 +110,8 @@ void Scene::Update()
 
     if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipNodeLogic))
     {
-        for (const auto &root : m_roots)
+    	auto rootsCopy = m_roots;
+        for (const auto &root : rootsCopy)
         {
             if (root == nullptr || !this->IsActive())
             {
@@ -119,7 +120,7 @@ void Scene::Update()
             root->Update();
         }
     }
-
+	
     if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
     {
         if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipHotReloadScripts))

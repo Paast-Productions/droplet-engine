@@ -12,10 +12,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Dive_Button_Panel_Up_Button",
                                 "meshGUID": 10887746034569240971,
                                 "tcs": 0,
@@ -34,7 +45,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 97,
+                    "id": 1439,
                     "name": "Button Up",
                     "transform": {
                         "position": [
@@ -53,7 +64,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -63,10 +75,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Dive_Button_Panel_Down_Button",
                                 "meshGUID": 4160102955947918536,
                                 "tcs": 0,
@@ -85,7 +108,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 98,
+                    "id": 1440,
                     "name": "Button Down",
                     "transform": {
                         "position": [
@@ -104,7 +127,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -112,10 +136,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Dive_Button_Panel",
                         "meshGUID": 17802790710848415372,
                         "tcs": 0,
@@ -134,7 +169,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 96,
+            "id": 1438,
             "name": "Dive Panel",
             "transform": {
                 "position": [
@@ -153,7 +188,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -169,19 +205,30 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "Drone_Camera_Monitor_Screen",
                                         "meshGUID": 14897551395876017893,
                                         "tcs": 0,
                                         "tcsName": "",
                                         "tes": 0,
                                         "tesName": "",
-                                        "textureDisplayName": "screenshot",
-                                        "textureGUID": 15328768961354679266,
-                                        "textureIsRenderTarget": false,
+                                        "textureDisplayName": "Camera: Drone",
+                                        "textureGUID": 7982204998266496045,
+                                        "textureIsRenderTarget": true,
                                         "transparent": false,
                                         "vs": 7809030845991192100,
                                         "vsName": "Base.VS"
@@ -191,7 +238,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 101,
+                            "id": 1443,
                             "name": "Drone Monitor Screen",
                             "transform": {
                                 "position": [
@@ -210,7 +257,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -218,10 +266,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Drone_Camera_Monitor",
                                 "meshGUID": 1727540110432887223,
                                 "tcs": 0,
@@ -240,7 +299,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 100,
+                    "id": 1442,
                     "name": "Drone Monitor",
                     "transform": {
                         "position": [
@@ -259,7 +318,8 @@
                             1.0,
                             1.3329999446868896
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -269,10 +329,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Drone_Control_Keyboard",
                                 "meshGUID": 231537602037856420,
                                 "tcs": 0,
@@ -291,7 +362,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 102,
+                    "id": 1444,
                     "name": "Keyboard",
                     "transform": {
                         "position": [
@@ -310,7 +381,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -320,10 +392,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Drone_Control_Joystick",
                                 "meshGUID": 491672134965601999,
                                 "tcs": 0,
@@ -342,7 +425,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 103,
+                    "id": 1445,
                     "name": "Joystick",
                     "transform": {
                         "position": [
@@ -361,13 +444,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 99,
+            "id": 1441,
             "name": "Drone Control",
             "transform": {
                 "position": [
@@ -386,7 +470,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -415,7 +500,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 105,
+                    "id": 1447,
                     "name": "PointLight",
                     "transform": {
                         "position": [
@@ -434,7 +519,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -442,10 +528,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "PodLamp",
                         "meshGUID": 12631460672734736476,
                         "tcs": 0,
@@ -464,7 +561,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 104,
+            "id": 1446,
             "name": "Pod Lamp",
             "transform": {
                 "position": [
@@ -483,50 +580,8 @@
                     1.0,
                     1.0
                 ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": null,
-                    "id": 1,
-                    "type": "InteractableComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "PodMonitor.lua"
-                    },
-                    "id": 2,
-                    "type": "ScriptComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 106,
-            "name": "TriggerNode",
-            "transform": {
-                "position": [
-                    0.8246224522590637,
-                    1.233967661857605,
-                    -0.006850242614746094
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    0.07931050658226013,
-                    0.9153318405151367,
-                    0.7730041742324829
-                ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
@@ -534,10 +589,21 @@
         {
             "active": true,
             "data": {
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrength": 1.0,
+                "effectStrengthOverrideEnabled": true,
                 "fs": 5121821445021654134,
                 "fsName": "Light.FS",
                 "gs": 0,
                 "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
                 "meshDisplayName": "Pod_Interior",
                 "meshGUID": 1464719813823980015,
                 "tcs": 0,
@@ -578,7 +644,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 95,
+    "id": 1437,
     "name": "Interior",
     "transform": {
         "position": [
@@ -597,5 +663,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }

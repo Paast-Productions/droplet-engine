@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 1561,
+            "id": 1145,
             "name": "Layer 1",
             "transform": {
                 "position": [
@@ -82,7 +82,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 1562,
+            "id": 1146,
             "name": "Layer 2",
             "transform": {
                 "position": [
@@ -133,7 +133,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 1563,
+            "id": 1147,
             "name": "Layer 3",
             "transform": {
                 "position": [
@@ -167,10 +167,10 @@
                         "numObb": 1,
                         "numSphere": 0,
                         "obbExtX0": 0.5,
-                        "obbExtY0": 0.5,
+                        "obbExtY0": 7.0,
                         "obbExtZ0": 0.5,
                         "obbOffX0": 0.0,
-                        "obbOffY0": 0.0,
+                        "obbOffY0": -7.0,
                         "obbOffZ0": 0.0,
                         "obbRotX0": 0.0,
                         "obbRotY0": -0.0,
@@ -205,7 +205,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 1564,
+            "id": 1148,
             "name": "BrineHazard",
             "transform": {
                 "position": [
@@ -250,7 +250,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1565,
+            "id": 1149,
             "name": "Glow",
             "transform": {
                 "position": [
@@ -275,7 +275,7 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 1560,
+    "id": 1144,
     "name": "BrinePoolSurface",
     "transform": {
         "position": [
@@ -291,7 +291,7 @@
         ],
         "scale": [
             28.123340606689453,
-            0.47999998927116394,
+            1.0,
             29.756515502929688
         ]
     }

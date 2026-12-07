@@ -9,6 +9,8 @@
 #ifdef _EDITOR
 #include <ImGui/imgui.h>
 #include <ImGui/imgui_stdlib.h>
+#include <Editor/NodeSlot.hpp>
+#include <Editor/ComponentSlot.hpp>
 #endif
 #include <DebugDrawBindings.hpp>
 #include <BoundsBindings.hpp>
@@ -43,6 +45,7 @@
 #include <SceneSystem/Components/InteractableComponent.hpp>
 #include <SceneSystem/Components/LadderComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
+#include <SceneSystem/Components/UIElementComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
@@ -122,11 +125,25 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		"GetPlayerComponent", &Scene::Node::GetPlayerComponent,
 		"GetID", &Scene::Node::GetID,
 		"GetTransform", static_cast<Scene::Transform & (Scene::Node:: *)()>(&Scene::Node::GetTransform),
-		"GetParent", [](Scene::Node &node) -> std::shared_ptr<Scene::Node>
+		"GetParent", &Scene::Node::GetParent,
+		"RemoveChild",
+		[](Scene::Node& p_node, Scene::Node* p_child, sol::optional<bool> p_keepWorldPos, sol::optional<bool> p_makeRoot)
 		{
-			return node.GetParent().lock();
+			if (!p_child) return;
+
+			p_node.RemoveChild(
+				p_child->shared_from_this(),
+				p_keepWorldPos.value_or(false),
+				p_makeRoot.value_or(true)
+			);
 		},
-		"GetChildren", [](Scene::Node &node)
+		"Destroy",
+		[] (Scene::Node &p_node)
+		{
+			p_node.Destroy();
+		},
+		"GetChildren", 
+		[](Scene::Node &node)
 		{
 			auto childrenShared = node.GetChildren();
 			std::vector<Scene::Node *> children;
@@ -273,6 +290,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetComponent<Scene::NavComponent>();
 		},
+		"GetUIElementComponent",
+		[](Scene::Node& node)
+		{
+			return node.GetUIElementComponent();
+		},
 		"GetPodBehaviour",
 		[](Scene::Node &node) -> std::shared_ptr<Scene::PodBehaviour>
 		{
@@ -289,22 +311,26 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 
 	classDef.functions =
 	{
-		{"GetPlayerData","PlayerData", {} },
-		{"GetName", "string", {} },
-		{"GetID", "integer", {} },
-		{"GetTransform", "Transform", {} },
+		{"RemoveChild", "void", { { "child", "Node", false }, { "keepWorldPos", "bool", true }, { "makeRoot", "bool", true } }},
+		{"Destroy", "void", {}},
+		{"GetPlayerData","PlayerData",{}},
+		{"GetName", "string", {}},
+		{"GetID", "integer", {}},
+		{"GetTransform", "Transform", {}},
 		{"IsActive", "bool", {} },
 		{"IsActiveSelf", "bool", {} },
 		{"SetActiveSelf", "void", {{ "state", "bool" }} },
-		{"GetParent", "Node", {} },
+		{"GetParent", "Node", {}},
 		{"GetChildren", "table", {} },
-		{"GetCameraComponent", "CameraComponent", {} },
-		{"GetMeshComponent", "MeshComponent", {} },
-		{"GetPhysicsComponent", "PhysicsComponent", {} },
-		{"GetHealthComponent", "HealthComponent", {} },
-		{"GetPlayerComponent", "PlayerComponent", {} },
+		{"GetCameraComponent", "CameraComponent", {}},
+		{"GetMeshComponent", "MeshComponent", {}},
+		{"GetPhysicsComponent", "PhysicsComponent", {}},
+		{"GetHealthComponent", "HealthComponent", {}},
+		{"GetPlayerComponent", "PlayerComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
-		{"GetAudioBehaviour", "AudioBehaviour", {} },
+		{"GetAudioBehaviour", "AudioBehaviour", {}},
+		{"GetTextComponent", "TextComponent", {}},
+		{"GetUIElementComponent", "UIElementComponent", {}},
 		{"GetPodComponent", "PodComponent",{} }
 	};
 
@@ -2115,6 +2141,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 	p_luaState.new_enum<Key>(
 		"Key",
 		{
+			{"Any", Key::KeyAny},
 			{"A", Key::KeyA},
 			{"B", Key::KeyB},
 			{"C", Key::KeyC},
@@ -2186,6 +2213,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 	p_luaState.new_enum<Mouse>(
 		"Mouse",
 		{
+			{"Any", Mouse::Any},
 			{"LMB", Mouse::LMB},
 			{"RMB", Mouse::RMB}
 		}
@@ -2203,7 +2231,8 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 		"GetCursorX", &GameInput::GetCursorX,
 		"GetCursorY", &GameInput::GetCursorY,
 		"GetDeltaMouseX", &GameInput::GetDeltaMouseX,
-		"GetDeltaMouseY", &GameInput::GetDeltaMouseY
+		"GetDeltaMouseY", &GameInput::GetDeltaMouseY,
+		"HideCursor", &GameInput::HideCursor
 	);
 
 	LuaClassDefinition keyDef;
@@ -2211,6 +2240,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 	keyDef.properties =
 	{
+		{ "Any", "Key"},
 		{ "A", "Key" },
 		{ "B", "Key" },
 		{ "C", "Key" },
@@ -2281,6 +2311,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 	mouseDef.properties =
 	{
+		{ "Any", "Mouse"},
 		{ "LMB", "Mouse" },
 		{ "RMB", "Mouse" }
 	};
@@ -2422,6 +2453,36 @@ void LuaBindings::RegisterImGui(sol::state_view p_luaState)
 
 	{
 		sol::table imgui = p_luaState.create_table("ImGui");
+
+		imgui.set_function(
+			"NodeSlot",
+			[](const std::string &p_label,
+				std::shared_ptr<Droplet::Scene::Node> p_node)
+			{
+				std::weak_ptr<Droplet::Scene::Node> node = std::move(p_node);
+				const bool changed = Droplet::Editor::NodeSlot(
+					p_label.c_str(),
+					node,
+					ImVec2(0.0f, 0.0f));
+				return std::make_tuple(changed, node.lock());
+			}
+		);
+
+		imgui.set_function(
+			"ComponentSlot",
+			[](const std::string &p_label,
+				std::shared_ptr<Droplet::Scene::Component> p_component,
+				sol::optional<std::string> p_componentType)
+			{
+				std::weak_ptr<Droplet::Scene::Component> component = std::move(p_component);
+				const bool changed = Droplet::Editor::ComponentSlotByType(
+					p_label.c_str(),
+					component,
+					p_componentType.value_or("Component"),
+					ImVec2(0.0f, 0.0f));
+				return std::make_tuple(changed, component.lock());
+			}
+		);
 
 		imgui.set_function(
 			"Begin",
@@ -2874,6 +2935,22 @@ void LuaBindings::RegisterImGui(sol::state_view p_luaState)
 				ImGui::Dummy(p_size);
 			}
 		);
+
+		LuaClassDefinition imguiDef;
+		imguiDef.name = "ImGui";
+		imguiDef.functions =
+		{
+			{ "NodeSlot", "tuple<boolean, Node | nil>", true, {
+				{ "label", "string" },
+				{ "node", "Node | nil" }
+			} },
+			{ "ComponentSlot", "tuple<boolean, Component | nil>", true, {
+				{ "label", "string" },
+				{ "component", "Component | nil" },
+				{ "componentType", "string", true }
+			} }
+		};
+		LuaBindings::PushLuaClassDefinition(imguiDef);
 	}
 #endif
 }
