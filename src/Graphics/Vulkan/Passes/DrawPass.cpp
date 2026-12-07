@@ -477,8 +477,8 @@ namespace Droplet::Graphics::Vulkan
             {
                 .world = world,
                 .color = color,
+                .effectStrength = effectStrength,
                 .textureID = TextureIndexOf(texture),
-                .effectStrength = effectStrength
             };
 
             // push to layout
