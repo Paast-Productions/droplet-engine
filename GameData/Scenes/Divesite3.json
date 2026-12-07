@@ -64,7 +64,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 300,
+                    "id": 2,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -135,7 +135,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 299,
+            "id": 1,
             "name": "ShipWreck",
             "transform": {
                 "position": [
@@ -211,7 +211,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 302,
+                    "id": 4,
                     "name": "FloorQ1",
                     "transform": {
                         "position": [
@@ -284,7 +284,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 303,
+                    "id": 5,
                     "name": "FloorQ2",
                     "transform": {
                         "position": [
@@ -357,7 +357,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 304,
+                    "id": 6,
                     "name": "FloorQ3",
                     "transform": {
                         "position": [
@@ -430,7 +430,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 305,
+                    "id": 7,
                     "name": "FloorQ4",
                     "transform": {
                         "position": [
@@ -455,7 +455,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 301,
+            "id": 3,
             "name": "SeaFloor",
             "transform": {
                 "position": [
@@ -483,7 +483,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 307,
+                    "id": 9,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -538,7 +538,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 314,
+                            "id": 16,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -589,7 +589,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 315,
+                            "id": 17,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -640,7 +640,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 316,
+                            "id": 18,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -712,7 +712,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 317,
+                            "id": 19,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -757,7 +757,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 318,
+                            "id": 20,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -802,7 +802,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 319,
+                            "id": 21,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -847,7 +847,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 320,
+                            "id": 22,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -872,7 +872,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 313,
+                    "id": 15,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -897,7 +897,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 321,
+                    "id": 23,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -923,7 +923,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 327,
+                    "id": 29,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -949,7 +949,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 333,
+                    "id": 35,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -975,7 +975,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 339,
+                    "id": 41,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1001,7 +1001,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 345,
+                    "id": 47,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1027,7 +1027,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 351,
+                    "id": 53,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1053,7 +1053,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 357,
+                    "id": 59,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1063,9 +1063,9 @@
                             65.23416137695313
                         ],
                         "rotation": [
-                            0.9725201725959778,
+                            0.9725202918052673,
                             0.0,
-                            0.2328185737133026,
+                            0.232818603515625,
                             0.0
                         ],
                         "scale": [
@@ -1079,7 +1079,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 363,
+                    "id": 65,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1089,9 +1089,9 @@
                             107.7633056640625
                         ],
                         "rotation": [
-                            0.9441465139389038,
+                            0.9441466331481934,
                             0.0,
-                            0.3295259177684784,
+                            0.3295259475708008,
                             0.0
                         ],
                         "scale": [
@@ -1105,7 +1105,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 369,
+                    "id": 71,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1115,9 +1115,9 @@
                             127.20657348632813
                         ],
                         "rotation": [
-                            0.9283571839332581,
+                            0.9283573031425476,
                             0.0,
-                            0.37168926000595093,
+                            0.3716892898082733,
                             0.0
                         ],
                         "scale": [
@@ -1131,7 +1131,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 375,
+                    "id": 77,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1157,7 +1157,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 381,
+                    "id": 83,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1183,7 +1183,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 387,
+                    "id": 89,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1193,9 +1193,9 @@
                             -57.218048095703125
                         ],
                         "rotation": [
-                            0.9919870495796204,
+                            0.9919871687889099,
                             0.0,
-                            -0.1263394057750702,
+                            -0.12633942067623138,
                             0.0
                         ],
                         "scale": [
@@ -1209,7 +1209,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 393,
+                    "id": 95,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1219,9 +1219,9 @@
                             81.40826416015625
                         ],
                         "rotation": [
-                            0.95121830701828,
+                            0.9512184262275696,
                             0.0,
-                            0.30851852893829346,
+                            0.30851855874061584,
                             0.0
                         ],
                         "scale": [
@@ -1235,7 +1235,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 399,
+                    "id": 101,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1245,9 +1245,9 @@
                             112.16207885742188
                         ],
                         "rotation": [
-                            0.9701496958732605,
+                            0.97014981508255,
                             0.0,
-                            0.242506742477417,
+                            0.24250677227973938,
                             0.0
                         ],
                         "scale": [
@@ -1261,7 +1261,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 405,
+                    "id": 107,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1287,7 +1287,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 411,
+                    "id": 113,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1313,7 +1313,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 417,
+                    "id": 119,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1339,7 +1339,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 423,
+                    "id": 125,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1349,9 +1349,9 @@
                             29.103912353515625
                         ],
                         "rotation": [
-                            0.9725201725959778,
+                            0.9725202918052673,
                             0.0,
-                            0.2328185737133026,
+                            0.232818603515625,
                             0.0
                         ],
                         "scale": [
@@ -1365,7 +1365,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 429,
+                    "id": 131,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1420,7 +1420,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 436,
+                            "id": 138,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -1471,7 +1471,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 437,
+                            "id": 139,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -1522,7 +1522,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 438,
+                            "id": 140,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -1594,7 +1594,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 439,
+                            "id": 141,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -1639,7 +1639,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 440,
+                            "id": 142,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1684,7 +1684,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 441,
+                            "id": 143,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1729,7 +1729,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 442,
+                            "id": 144,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1774,7 +1774,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 443,
+                            "id": 145,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1819,7 +1819,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 444,
+                            "id": 146,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1864,7 +1864,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 445,
+                            "id": 147,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1909,7 +1909,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 446,
+                            "id": 148,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1954,7 +1954,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 447,
+                            "id": 149,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1979,7 +1979,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 435,
+                    "id": 137,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -2004,7 +2004,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 448,
+                    "id": 150,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -2030,7 +2030,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 454,
+                    "id": 156,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -2040,9 +2040,9 @@
                             -69.20988464355469
                         ],
                         "rotation": [
-                            0.9252285957336426,
+                            0.9252287149429321,
                             0.0,
-                            -0.379410058259964,
+                            -0.37941011786460876,
                             0.0
                         ],
                         "scale": [
@@ -2085,7 +2085,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 461,
+                            "id": 163,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -2136,7 +2136,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 462,
+                            "id": 164,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -2187,7 +2187,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 463,
+                            "id": 165,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -2259,7 +2259,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 464,
+                            "id": 166,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -2304,7 +2304,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 465,
+                            "id": 167,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2349,7 +2349,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 466,
+                            "id": 168,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2374,7 +2374,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 460,
+                    "id": 162,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -2428,7 +2428,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 468,
+                            "id": 170,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -2479,7 +2479,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 469,
+                            "id": 171,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -2530,7 +2530,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 470,
+                            "id": 172,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -2602,7 +2602,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 471,
+                            "id": 173,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -2647,7 +2647,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 472,
+                            "id": 174,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2692,7 +2692,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 473,
+                            "id": 175,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2717,7 +2717,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 467,
+                    "id": 169,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -2742,7 +2742,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 306,
+            "id": 8,
             "name": "BrinePools",
             "transform": {
                 "position": [
@@ -2815,7 +2815,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 474,
+            "id": 176,
             "name": "WhaleCorpse",
             "transform": {
                 "position": [
@@ -2891,7 +2891,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 476,
+                    "id": 178,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -2967,7 +2967,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 478,
+                            "id": 180,
                             "name": "Door",
                             "transform": {
                                 "position": [
@@ -2992,7 +2992,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 477,
+                    "id": 179,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -3019,7 +3019,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 479,
+                    "id": 181,
                     "name": "InteractionButton",
                     "transform": {
                         "position": [
@@ -3070,7 +3070,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 480,
+                    "id": 182,
                     "name": "Chain",
                     "transform": {
                         "position": [
@@ -3079,9 +3079,9 @@
                             0.0
                         ],
                         "rotation": [
-                            0.9808179140090942,
+                            0.9808177947998047,
                             0.0,
-                            0.19492672383785248,
+                            0.1949266940355301,
                             0.0
                         ],
                         "scale": [
@@ -3097,7 +3097,7 @@
                 {
                     "active": true,
                     "data": {
-                        "button": 479,
+                        "button": 181,
                         "hasTransitionPeriod": false,
                         "reach": 1.0,
                         "targetSceneName": "BoatScene"
@@ -3107,7 +3107,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 475,
+            "id": 177,
             "name": "DivesitePod",
             "transform": {
                 "position": [
@@ -3116,9 +3116,9 @@
                     163.3377685546875
                 ],
                 "rotation": [
-                    0.9808179140090942,
+                    0.9808177947998047,
                     0.0,
-                    -0.19492672383785248,
+                    -0.1949266940355301,
                     0.0
                 ],
                 "scale": [
@@ -3161,7 +3161,7 @@
                         }
                     ],
                     "drawLayer": 64,
-                    "id": 482,
+                    "id": 200,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -3221,7 +3221,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 483,
+                    "id": 201,
                     "name": "currenthealth",
                     "transform": {
                         "position": [
@@ -3272,7 +3272,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 484,
+                    "id": 202,
                     "name": "Healthbar",
                     "transform": {
                         "position": [
@@ -3346,7 +3346,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 485,
+                    "id": 203,
                     "name": "Freeze UI Level 1",
                     "transform": {
                         "position": [
@@ -3420,7 +3420,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 486,
+                    "id": 204,
                     "name": "Freeze UI Level 2",
                     "transform": {
                         "position": [
@@ -3465,7 +3465,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 487,
+                    "id": 205,
                     "name": "Headlight",
                     "transform": {
                         "position": [
@@ -3510,7 +3510,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 488,
+                    "id": 206,
                     "name": "Headlight",
                     "transform": {
                         "position": [
@@ -3584,7 +3584,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 489,
+                    "id": 207,
                     "name": "Freeze UI Level 3",
                     "transform": {
                         "position": [
@@ -3658,7 +3658,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 490,
+                    "id": 208,
                     "name": "Freeze UI Level 4",
                     "transform": {
                         "position": [
@@ -3732,7 +3732,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 491,
+                    "id": 209,
                     "name": "Freeze UI Level 5",
                     "transform": {
                         "position": [
@@ -3849,7 +3849,7 @@
                                 "orbitPoints": [],
                                 "particleSheet": false,
                                 "playOnAwake": true,
-                                "randomSeed": 163560855,
+                                "randomSeed": 1000149446,
                                 "randomSeedEachPlay": true,
                                 "randomizeEmissionRate": true,
                                 "rotationOverLifetime": {
@@ -4014,7 +4014,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 492,
+                    "id": 210,
                     "name": "Suction Particles",
                     "transform": {
                         "position": [
@@ -4065,7 +4065,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 493,
+                    "id": 211,
                     "name": "Rör",
                     "transform": {
                         "position": [
@@ -4329,7 +4329,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 494,
+                    "id": 212,
                     "name": "WaterParticles",
                     "transform": {
                         "position": [
@@ -4511,7 +4511,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10}",
+                        "data": "{\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012}",
                         "filepath": "TempControl.lua"
                     },
                     "id": 18,
@@ -4561,7 +4561,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 481,
+            "id": 199,
             "name": "Drone",
             "transform": {
                 "position": [
@@ -4586,7 +4586,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 495,
+            "id": 213,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -4660,7 +4660,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 503,
+            "id": 221,
             "name": "Cliff",
             "transform": {
                 "position": [
@@ -4685,7 +4685,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 504,
+            "id": 222,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -4711,7 +4711,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 512,
+            "id": 230,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -4763,7 +4763,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 522,
+                            "id": 240,
                             "name": "Light",
                             "transform": {
                                 "position": [
@@ -4812,7 +4812,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 521,
+                    "id": 239,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -4857,7 +4857,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 520,
+            "id": 238,
             "name": "RepairPart",
             "transform": {
                 "position": [
@@ -4911,7 +4911,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 524,
+                    "id": 242,
                     "name": "Gunpowder",
                     "transform": {
                         "position": [
@@ -4979,7 +4979,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 523,
+            "id": 241,
             "name": "Bottle",
             "transform": {
                 "position": [
@@ -5033,7 +5033,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 526,
+                    "id": 244,
                     "name": "TreeWood.007",
                     "transform": {
                         "position": [
@@ -5084,7 +5084,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 527,
+                    "id": 245,
                     "name": "TreeWood.013",
                     "transform": {
                         "position": [
@@ -5135,7 +5135,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 528,
+                    "id": 246,
                     "name": "TreeWood.012",
                     "transform": {
                         "position": [
@@ -5186,7 +5186,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 529,
+                    "id": 247,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -5237,7 +5237,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 530,
+                    "id": 248,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -5288,7 +5288,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 531,
+                    "id": 249,
                     "name": "TreeWood.011",
                     "transform": {
                         "position": [
@@ -5339,7 +5339,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 532,
+                    "id": 250,
                     "name": "TreeWood.011",
                     "transform": {
                         "position": [
@@ -5390,7 +5390,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 533,
+                    "id": 251,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -5441,7 +5441,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 534,
+                    "id": 252,
                     "name": "TreeWood.002",
                     "transform": {
                         "position": [
@@ -5492,7 +5492,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 535,
+                    "id": 253,
                     "name": "TreeWood.013",
                     "transform": {
                         "position": [
@@ -5543,7 +5543,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 536,
+                    "id": 254,
                     "name": "TreeWood.018",
                     "transform": {
                         "position": [
@@ -5594,7 +5594,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 537,
+                    "id": 255,
                     "name": "TreeWood.018",
                     "transform": {
                         "position": [
@@ -5645,7 +5645,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 538,
+                    "id": 256,
                     "name": "BranchPile3",
                     "transform": {
                         "position": [
@@ -5696,7 +5696,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 539,
+                    "id": 257,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -5747,7 +5747,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 540,
+                    "id": 258,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -5798,7 +5798,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 541,
+                    "id": 259,
                     "name": "BranchPile3",
                     "transform": {
                         "position": [
@@ -5849,7 +5849,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 542,
+                    "id": 260,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -5900,7 +5900,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 543,
+                    "id": 261,
                     "name": "BranchPile1",
                     "transform": {
                         "position": [
@@ -5951,7 +5951,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 544,
+                    "id": 262,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -6002,7 +6002,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 545,
+                    "id": 263,
                     "name": "BranchPile3",
                     "transform": {
                         "position": [
@@ -6053,7 +6053,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 546,
+                    "id": 264,
                     "name": "BranchPile1",
                     "transform": {
                         "position": [
@@ -6104,7 +6104,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 547,
+                    "id": 265,
                     "name": "TreeWood.016",
                     "transform": {
                         "position": [
@@ -6155,7 +6155,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 548,
+                    "id": 266,
                     "name": "TreeWood.015",
                     "transform": {
                         "position": [
@@ -6206,7 +6206,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 549,
+                    "id": 267,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -6257,7 +6257,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 550,
+                    "id": 268,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -6308,7 +6308,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 551,
+                    "id": 269,
                     "name": "TreeWood.002",
                     "transform": {
                         "position": [
@@ -6359,7 +6359,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 552,
+                    "id": 270,
                     "name": "TreeWood.000",
                     "transform": {
                         "position": [
@@ -6410,7 +6410,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 553,
+                    "id": 271,
                     "name": "TreeWood.001",
                     "transform": {
                         "position": [
@@ -6461,7 +6461,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 554,
+                    "id": 272,
                     "name": "TreeWood.007",
                     "transform": {
                         "position": [
@@ -6512,7 +6512,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 555,
+                    "id": 273,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -6563,7 +6563,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 556,
+                    "id": 274,
                     "name": "TreeWood.013",
                     "transform": {
                         "position": [
@@ -6614,7 +6614,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 557,
+                    "id": 275,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -6665,7 +6665,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 558,
+                    "id": 276,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -6716,7 +6716,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 559,
+                    "id": 277,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -6767,7 +6767,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 560,
+                    "id": 278,
                     "name": "TreeWood.005",
                     "transform": {
                         "position": [
@@ -6818,7 +6818,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 561,
+                    "id": 279,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -6869,7 +6869,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 562,
+                    "id": 280,
                     "name": "BranchPile1",
                     "transform": {
                         "position": [
@@ -6894,13 +6894,39 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 525,
+            "id": 243,
             "name": "Foliage",
             "transform": {
                 "position": [
                     23.06869888305664,
                     39.867340087890625,
                     14.760188102722168
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 281,
+            "name": "EdvinDivesite3",
+            "prefab": "EdvinDivesite3.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
                 ],
                 "rotation": [
                     1.0,
