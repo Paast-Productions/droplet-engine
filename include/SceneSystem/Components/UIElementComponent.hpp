@@ -35,24 +35,15 @@ namespace Droplet::Scene
 		~UIElementComponent() = default;
 
 		[[nodiscard]] std::string_view GetTypeName() const override { return "UIElementComponent"; }
-		const std::string GetName() { return m_soundName; }
-		
-		///@brief Check if a point is inside a rectangle defined by min and max points.
-		bool UpdateInteraction();
+		const std::string GetName() { return m_uiName; }
 		
 		///@brief Find the camera component in the parent hierarchy of the UI element's owner node.
 		std::shared_ptr<CameraComponent> FindingCamera();
-		
-		///@brief calulating the buttons raycasting, if the mouse is inside the button's rectangle, it will return true.
-		bool Raycast();
 
 		void SetTextureGUID(GUID p_guid);
 		///@brief Adjust the scale of the UI element based on the size of the provided texture.
 		void SetPressedGUID(GUID p_guid);
 
-		///@brief Get the cursor position normalized to the game view rectangle.
-		glm::vec2 GetCursorNormalize();
-		
 		glm::vec2 GetSize() { return m_size; }
 		void SetSize(glm::vec2 p_size);
 
@@ -89,11 +80,11 @@ namespace Droplet::Scene
 
 	private:
 		///@brief Build the dynamic mesh for the UI element.
-		void BuildUIQuad();
+		virtual void BuildUIQuad();
 
 		bool m_quadDirty = true;
 
-		std::string m_soundName = "None";
+		std::string m_uiName = "None";
 		glm::vec2 m_cursor={0,0};
 		
 		bool m_pressed = false;
