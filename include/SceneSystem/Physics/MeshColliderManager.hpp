@@ -31,8 +31,11 @@ public:
 	void UnloadMeshSetting(const Droplet::GUID p_guid);
     
 private:
-	MeshColliderManager() = default;
+	MeshColliderManager();
 	~MeshColliderManager() = default;
+
+	/// @brief Rebuilds the cached shape of a mesh once it has been reloaded. Bodies that already use the old shape keep it.
+	void OnMeshReloaded(Droplet::GUID p_guid);
 	
 	struct MeshColliderCache
 	{

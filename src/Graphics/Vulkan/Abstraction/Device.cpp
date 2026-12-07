@@ -125,16 +125,21 @@ namespace
             vk::PhysicalDeviceVulkan13Features,
             vk::PhysicalDeviceExtendedDynamicStateFeaturesEXT>();
 
-        // the texture array (set 2): an unsized array, entries left unwritten, grown by allocating a larger count
+        // enable storing textures and storage buffers as unsized arrays, entries left unwritten, 
+        // grown by allocating a larger count
         const vk::PhysicalDeviceVulkan12Features& vulkan12 = features.get<vk::PhysicalDeviceVulkan12Features>();
-        const bool supportsTextureArray = vulkan12.runtimeDescriptorArray && vulkan12.descriptorBindingPartiallyBound
-            && vulkan12.descriptorBindingVariableDescriptorCount;
+        const bool supportsTextureArray = vulkan12.runtimeDescriptorArray 
+            && vulkan12.descriptorBindingPartiallyBound
+            && vulkan12.descriptorBindingVariableDescriptorCount
+            && vulkan12.shaderSampledImageArrayNonUniformIndexing 
+            && vulkan12.shaderStorageBufferArrayNonUniformIndexing;
         const bool supportsBindless = vulkan12.descriptorBindingSampledImageUpdateAfterBind
+            && vulkan12.descriptorBindingStorageBufferUpdateAfterBind
             && vulkan12.descriptorBindingUpdateUnusedWhilePending;
 
         const bool supportsRequiredFeatures =
             features.get<vk::PhysicalDeviceVulkan11Features>().shaderDrawParameters
-            && supportsTextureArray && (!Droplet::Graphics::Vulkan::USE_BINDLESS || supportsBindless)
+            && supportsTextureArray && (!USE_BINDLESS || supportsBindless)
             && features.get<vk::PhysicalDeviceVulkan12Features>().timelineSemaphore
             && features.get<vk::PhysicalDeviceVulkan13Features>().dynamicRendering
             && features.get<vk::PhysicalDeviceVulkan13Features>().synchronization2
@@ -239,8 +244,11 @@ namespace Droplet::Graphics::Vulkan
                           .samplerAnisotropy = hasSamplerAnisotropy ? vk::True : vk::False}}, // Features2
             {.shaderDrawParameters = vk::True}, // vk::PhysicalDeviceVulkan11Features
             {
-                .descriptorBindingSampledImageUpdateAfterBind = Droplet::Graphics::Vulkan::USE_BINDLESS ? vk::True : vk::False,
-                .descriptorBindingUpdateUnusedWhilePending = Droplet::Graphics::Vulkan::USE_BINDLESS ? vk::True : vk::False,
+                .shaderSampledImageArrayNonUniformIndexing = vk::True,
+                .shaderStorageBufferArrayNonUniformIndexing = vk::True,
+                .descriptorBindingSampledImageUpdateAfterBind = USE_BINDLESS ? vk::True : vk::False,
+                .descriptorBindingStorageBufferUpdateAfterBind = USE_BINDLESS ? vk::True : vk::False,
+                .descriptorBindingUpdateUnusedWhilePending = USE_BINDLESS ? vk::True : vk::False,
                 .descriptorBindingPartiallyBound = vk::True,
                 .descriptorBindingVariableDescriptorCount = vk::True,
                 .runtimeDescriptorArray = vk::True,

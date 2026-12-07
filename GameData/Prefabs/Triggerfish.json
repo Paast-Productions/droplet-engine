@@ -13,7 +13,7 @@
                             "active": true,
                             "data": {
                                 "color": [
-                                    0.0,
+                                    1.0,
                                     1.0,
                                     0.0
                                 ],
@@ -28,13 +28,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1925,
+                    "id": 3364,
                     "name": "light",
                     "transform": {
                         "position": [
-                            0.00604248046875,
-                            -0.14441299438476563,
-                            -0.2775115966796875
+                            0.0,
+                            0.0,
+                            0.0
                         ],
                         "rotation": [
                             0.9999998807907104,
@@ -77,7 +77,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1924,
+            "id": 3363,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -125,13 +125,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1927,
+                    "id": 3366,
                     "name": "light",
                     "transform": {
                         "position": [
-                            0.0066375732421875,
-                            -0.14434051513671875,
-                            -0.27671051025390625
+                            0.0,
+                            0.0,
+                            0.0
                         ],
                         "rotation": [
                             0.9999998807907104,
@@ -174,7 +174,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1926,
+            "id": 3365,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -203,8 +203,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 7015514721383411364,
-                        "fsName": "BrineLayer2.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Eye",
@@ -213,8 +213,8 @@
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
-                        "textureDisplayName": "Seagrass_2",
-                        "textureGUID": 3979492177554091074,
+                        "textureDisplayName": "Triggerfish_Body",
+                        "textureGUID": 3873217729032528248,
                         "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 14984259795497788457,
@@ -462,16 +462,25 @@
                 {
                     "active": true,
                     "data": {
-                        "amount": 0,
+                        "amount": 1,
                         "collectibleType": 0,
-                        "itemId": 1
+                        "itemId": 7
                     },
                     "id": 3,
                     "type": "CollectibleTypeComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "CollectibleItem.lua"
+                    },
+                    "id": 4,
+                    "type": "ScriptComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 1928,
+            "id": 3367,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -522,7 +531,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1929,
+            "id": 3368,
             "name": "Body",
             "transform": {
                 "position": [
@@ -575,7 +584,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1930,
+            "id": 3369,
             "name": "ExplosionTrigger",
             "transform": {
                 "position": [
@@ -983,13 +992,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1923,
+    "id": 3362,
     "name": "Triggerfish",
     "transform": {
         "position": [
-            -62.67823791503906,
-            -33.08203125,
-            76.45484161376953
+            193.2237091064453,
+            1.184251308441162,
+            47.78641128540039
         ],
         "rotation": [
             1.0,
@@ -998,9 +1007,9 @@
             0.0
         ],
         "scale": [
-            1.0,
-            1.0,
-            1.0
+            3.0,
+            3.0,
+            3.0
         ]
     }
 }

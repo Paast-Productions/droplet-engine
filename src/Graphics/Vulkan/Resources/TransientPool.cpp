@@ -1,6 +1,6 @@
 #include "Graphics/Vulkan/Resources/TransientPool.hpp"
 
-#include "Graphics/Vulkan/Core/Context.hpp"
+#include "Graphics/Vulkan/Context/Context.hpp"
 
 #include <algorithm>
 #include <stdexcept>
@@ -58,7 +58,9 @@ PooledBuffer& TransientPool::AcquireBuffer(const TransientBufferDesc& desc)
     for (const std::unique_ptr<PooledBuffer>& pooled : m_buffers)
     {
         if (pooled->acquiredThisFrame || pooled->desc != desc)
+        {
             continue;
+        }
         pooled->acquiredThisFrame = true;
         pooled->lastUsedFrame = m_frameIndex;
         pooled->lastUsedRetireValues = m_frameRetireValues;
@@ -80,7 +82,9 @@ PooledImage& TransientPool::Acquire(const TransientImageDesc& desc)
     for (const std::unique_ptr<PooledImage>& pooled : m_images)
     {
         if (pooled->acquiredThisFrame || (pooled->desc != desc))
+        {
             continue;
+        }
         pooled->acquiredThisFrame = true;
         pooled->lastUsedFrame = m_frameIndex;
         pooled->lastUsedRetireValues = m_frameRetireValues;
@@ -88,7 +92,9 @@ PooledImage& TransientPool::Acquire(const TransientImageDesc& desc)
     }
 
     if (desc.arrayLayers != 1)
+    {
         throw std::invalid_argument("image arrays are not supported yet");
+    }
 
     auto created = std::make_unique<PooledImage>();
     created->desc = desc;

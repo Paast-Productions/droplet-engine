@@ -15,6 +15,8 @@ namespace Droplet
 	/// @brief Customized keycodes using SDL_Scancode
 	enum class Key : std::uint32_t
 	{
+		KeyAny = SDL_SCANCODE_UNKNOWN,
+		
 		KeyA = SDL_SCANCODE_A,
 		KeyB = SDL_SCANCODE_B,
 		KeyC = SDL_SCANCODE_C,
@@ -87,6 +89,7 @@ namespace Droplet
 	/// @brief Customized mouse codes using ...
 	enum class Mouse : std::uint8_t
 	{
+		Any = 0,
 		LMB = SDL_BUTTON_LEFT,
 		MMB = SDL_BUTTON_MIDDLE, 
 		RMB = SDL_BUTTON_RIGHT,
@@ -198,6 +201,13 @@ namespace Droplet
 		[[nodiscard]] SDL_Window *GetMainWindow() const { return m_mainWindow; }
 
 	private:
+		/// @brief Checks if any key has been inputted
+		/// @return True if any key has been inputted
+		bool CheckAnyKey();
+		/// @brief Checks if any mouse button has been inputted
+		/// @return True if any mouse button has been inputted
+		bool CheckAnyMouse();
+		
 		// Keyboard variables
 		std::unordered_set<Key> m_currentKeys{};
 		std::unordered_set<Key> m_previousKeys{};

@@ -76,6 +76,7 @@ void CollectibleTypeComponent::RenderUIImpl()
         "Copper",
         "Tin",
         "Lead",
+        "Goo",
         "Broken Engine Part",
         "Repaired Engine Part",
         "Antenna1",
