@@ -89,7 +89,8 @@ project "Editor"
     files 
     {
         "../Editor/include/**.hpp",
-        "../Editor/src/**.cpp"
+        "../Editor/src/**.cpp",
+        "../src/Debug/TracyTrackedAlloc.cpp"
     }
 
     links 

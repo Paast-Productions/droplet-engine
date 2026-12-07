@@ -11,6 +11,7 @@
 #include <SceneSystem/Components/HazardComponent.hpp>
 #include <SceneSystem/Components/HealthComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
+#include <SceneSystem/Components/UIElementComponent.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <stdexcept>
 #include <glm/gtc/matrix_transform.hpp>
@@ -67,6 +68,16 @@ void Node::Construct()
 	}
 }
 
+void Node::Destroy()
+{
+	if (auto parent = m_parent.lock())
+	{
+		parent->RemoveChild(shared_from_this(), false);
+	}
+	
+	GetScene()->RemoveRoot(shared_from_this());
+}
+
 void Node::Start()
 {
 	if (!m_active || m_started)
@@ -116,7 +127,8 @@ void Node::Update()
 		component->Update();
 	}
 
-	for (const auto &child : m_children)
+	auto childrenCopy = m_children;
+	for (const auto &child : childrenCopy)
 	{
 		child->Update();
 	}
@@ -340,14 +352,14 @@ std::shared_ptr<Node> Node::AddChild(std::shared_ptr<Node> p_child, bool p_keepW
 	return p_child;
 }
 
-void Node::RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos) // TODO: (SCENE) Make weak pointer
+void Node::RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos, bool p_makeRoot) // TODO: (SCENE) Make weak pointer
 {
 	if (!p_child)
 	{
 		throw std::invalid_argument("Cannot remove nullptr as a child Node.");
 	}
 
-	if (p_child.get()->m_parent.lock() != shared_from_this())
+	if (p_child->m_parent.lock() != shared_from_this())
 	{
 		throw std::runtime_error("Cannot remove Node '" + p_child->GetName() + "': Node is not a child of '" + m_name + "'.");
 	}
@@ -380,7 +392,7 @@ void Node::RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos
 	m_children.erase(it);
 
 	// Add the removed child to the scene's root nodes
-	m_scene.lock()->SetRoot(p_child, true);
+	if (p_makeRoot) m_scene.lock()->SetRoot(p_child, true);
 
 	p_child->GetTransform().MakeDirty();
 	p_child->GetTransform().MakePhysicsDirty();
@@ -825,5 +837,11 @@ std::shared_ptr<PlayerComponent> Node::GetPlayerComponent()
 std::shared_ptr<HazardComponent> Node::GetHazardComponent()
 {
 	const auto components = GetComponents<HazardComponent>();
+	return components.empty() ? nullptr : components.front();
+}
+
+std::shared_ptr<UIElementComponent> Droplet::Scene::Node::GetUIElementComponent()
+{
+	const auto components = GetComponents<UIElementComponent>();
 	return components.empty() ? nullptr : components.front();
 }

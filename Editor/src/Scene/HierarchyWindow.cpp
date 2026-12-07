@@ -627,7 +627,7 @@ void HierarchyWindow::DrawSceneWindow()
 
     if (ImGui::BeginMenu("Loaded Scenes"))
     {
-        auto &loadedScenes = m_editorContext->GetEngine().GetSceneManager().GetScenes();
+        auto loadedScenes = m_editorContext->GetEngine().GetSceneManager().GetScenes();
 
         for (const auto &[sceneName, scene] : loadedScenes)
         {
@@ -654,6 +654,11 @@ void HierarchyWindow::DrawSceneWindow()
                 }
 
 				ImGui::BeginDisabled(isActiveScene);
+                if (ImGui::Button("Unload Scene"))
+                {
+                    m_editorContext->GetEngine().GetSceneManager().UnloadScene(sceneName);
+                }
+
                 if (ImGui::Checkbox("Active", &isSceneActive))
                 {
                     if (isSceneActive)

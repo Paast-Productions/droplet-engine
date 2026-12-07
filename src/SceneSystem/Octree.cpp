@@ -200,6 +200,11 @@ void Octree::CollectIntersected(std::vector<std::weak_ptr<Node>> &p_nodes, const
 			continue;
 		}
 
+		if (!nodePtr->IsActive())
+		{
+			continue;
+		}
+
 		if (octantContained)
 		{
 			p_nodes.push_back(node);
@@ -263,6 +268,11 @@ void Octree::CollectContained(std::vector<std::weak_ptr<Node>> &p_nodes, const F
 		}
 
 		if (!LayerUtility::IsAnyLayerEnabled(p_layerMask, nodePtr->GetCollisionLayerMask()))
+		{
+			continue;
+		}
+
+		if (!nodePtr->IsActive())
 		{
 			continue;
 		}
@@ -415,6 +425,11 @@ void Octree::CheckIntersecting(std::vector<std::weak_ptr<Node>>& p_nodes, const 
 		{
 			continue;
 		}
+
+		if (!nodePtr->IsActive())
+		{
+			continue;
+		}
 			
 		const NodeBounds *bounds = nodePtr->GetBounds();
 			
@@ -473,6 +488,11 @@ void Octree::CheckIntersecting(std::vector<std::weak_ptr<Node>> &p_nodes, const 
 		{
 			continue;
 		}
+
+		if (!nodePtr->IsActive())
+		{
+			continue;
+		}
 			
 		const NodeBounds *bounds = nodePtr->GetBounds();
 			
@@ -528,6 +548,11 @@ void Octree::CheckIntersecting(std::vector<std::weak_ptr<Node>>& p_nodes, const 
 		}
 
 		if (!LayerUtility::IsAnyLayerEnabled(p_layerMask, nodePtr->GetCollisionLayerMask()))
+		{
+			continue;
+		}
+
+		if (!nodePtr->IsActive())
 		{
 			continue;
 		}
@@ -864,6 +889,11 @@ void Octree::CheckIntersection(std::vector<std::weak_ptr<Node>> &p_nodes, const 
 				continue;
 			}
 
+			if (!nodePtr->IsActive())
+			{
+				continue;
+			}
+
 			if (nodePtr->GetBounds()->Intersect(p_frustum, nodePtr->GetTransform().GetMatrix(Transform::Space::World)) != IntersectType::None)
 			{
 				p_nodes.push_back(node);
@@ -953,6 +983,11 @@ void Octree::RaycastNode(std::weak_ptr<Node> &p_node, Math::RayHit &p_hit, const
 			continue;
 		}
 
+		if (!nodePtr->IsActive())
+		{
+			continue;
+		}
+
 		if (p_ignoreNodes)
 		{
 			// Check if the node is in the ignore list
@@ -1027,6 +1062,11 @@ void Octree::RaycastNodes(std::vector<std::weak_ptr<Node>> &p_nodes, const Math:
 			continue;
 		}
 
+		if (!nodePtr->IsActive())
+		{
+			continue;
+		}
+
 		RayHit nodeHit = nodePtr->GetBounds()->Raycast(p_ray, nodePtr->GetTransform().GetMatrix(Transform::Space::World));
 
 		if (!nodeHit.didHit || nodeHit.distance > p_maxLength)
@@ -1057,6 +1097,11 @@ void Octree::AddAllNodeElements(std::vector<std::weak_ptr<Node>> &p_nodes,
 		}
 
 		if (!LayerUtility::IsAnyLayerEnabled(p_layerMask, nodePtr->GetCollisionLayerMask()))
+		{
+			continue;
+		}
+
+		if (!nodePtr->IsActive())
 		{
 			continue;
 		}

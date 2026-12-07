@@ -12,5 +12,5 @@ struct FSInput
 [shader("fragment")]
 float4 main(FSInput input) : SV_TARGET
 {
-    return textureArr[pc.sampler].Sample(input.uv) * input.color;
+    return textureArr[pc.sampler].Sample(input.uv) * input.color * pc.color;
 }

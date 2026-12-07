@@ -2,7 +2,7 @@
  * @file Context.cpp
  * @brief Vulkan::Context implementation: instance, surface, device and allocator, in that order.
  */
-#include "Graphics/Vulkan/Core/Context.hpp"
+#include "Graphics/Vulkan/Context/Context.hpp"
 
 #include <exception>
 #include <print>

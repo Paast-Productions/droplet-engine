@@ -1,9 +1,15 @@
 ﻿#language slang 2026
 
+module post_process;
+
 namespace PostProcess
 {
-// helper enum for pp
-public enum Effect {
+// ============================================================================================
+// TYPEDEFS
+// ============================================================================================
+    
+public enum Effect 
+{
     Grayscale,
     Contrast,
     Invert,
@@ -15,13 +21,17 @@ public enum Effect {
     Noise
 }
 
-// parameters for the post-processing
+// parameters used for post-processing (update as needed)
 public struct Parameters
 {
     Effect effect;
     float amount;
     float time;
 };
+
+// ============================================================================================
+// EFFECTS
+// ============================================================================================
 
 // remove chrominance and leave only the 'brightness' of the color
 // TODO: account for different colour scales than sRGB

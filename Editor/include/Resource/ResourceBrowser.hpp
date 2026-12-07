@@ -2,6 +2,7 @@
 
 #include <optional>
 #include <string>
+#include <vector>
 
 #include <EditorWindow.hpp>
 #include <ResourceManager.hpp>
@@ -100,6 +101,16 @@ namespace Droplet::Editor::Resource
         /// @param p_entry The meta entry to draw settings for.
         void DrawResourceSettings(MetaEntry &p_entry) const;
 
+        void DrawMaterialProperties();
+
+        void DrawCreationPopups();
+
+        /// @brief Changes the current directory and records it in the browser's back/forward history.
+        void NavigateToDirectory(const std::filesystem::path &p_path);
+
+        bool CreateFolder(const std::string &p_name, std::string &p_outError);
+        bool CreateMaterial(const std::string &p_name, std::string &p_outError);
+
         /// @brief Opens a file explorer window and attempts to register all selected assets. Successfully registering
         /// an asset will queue a register popup that will prompt the user to modify the settings for the resources in
         /// that asset.
@@ -112,9 +123,26 @@ namespace Droplet::Editor::Resource
 	    
 	    BrowserNode m_rootBrowserNode {}; // The root node in the resource browser hierarchy
 	    std::filesystem::path m_currentBrowserPath; // The current directory of the resource browser
+		std::vector<std::filesystem::path> m_directoryHistory{ std::filesystem::path{} };
+		std::size_t m_directoryHistoryIndex = 0;
+		bool m_browserTreeDirty = false;
+
+		bool m_openAddFolderPopup = false;
+		bool m_openAddMaterialPopup = false;
+		std::string m_newFolderName = "New Folder";
+		std::string m_newMaterialName = "New Material";
+		std::string m_creationError;
+		bool m_showCreationError = false;
+		std::string m_asyncCreationError;
 	    
 		GUID m_selectedResourceGuid = C_INVALID_GUID; // The GUID of the currently selected resource in the resource browser.
 	    MetaEntry m_inspectedEntry {}; // The current entry being inspected
+		StaticResourceHandle<MaterialResource> m_inspectedMaterialHandle {};
+		GUID m_inspectedMaterialGuid = C_INVALID_GUID;
+		MaterialResource::Properties m_inspectedMaterialProperties {};
+		MaterialResource::Properties m_originalMaterialProperties {};
+		bool m_inspectedMaterialLoaded = false;
+		std::string m_materialSaveError;
 
 		PreviewCamera m_previewCamera {}; // The camera used for rendering previews of resources in the resource browser
 		StaticResourceHandle<IStaticResource> m_previewResourceHandle {}; // The handle of the resource currently being inspected
