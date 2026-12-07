@@ -91,6 +91,7 @@ namespace Droplet
             {
                 SDL_Window *window = m_suspendedLockWindow;
                 m_suspendedLockWindow = nullptr;
+            	m_skipNextMotion = true; // don't jump when re-entering
                 LockCursor(true, m_lockedCursorX, m_lockedCursorY, window);
             }
             break;
