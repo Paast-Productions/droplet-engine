@@ -27,16 +27,20 @@ namespace Droplet::Graphics::Render
     /// One draw of a view. Every handle is valid: an object that cannot be drawn is not in the list
     struct DrawItem
     {
-        glm::mat4 model{ 1.0f }; ///< object to world
-        PipelineHandle pipeline; ///< the object's shader (or the default one), for the view's attachment formats
-        MeshHandle mesh;         ///< the object's mesh, or the placeholder cube
+        glm::mat4 model{1.0f}; ///< object to world
+        glm::vec4 color{1.0f};
+        float effectStrength{0.0f};
+        PipelineHandle pipeline;  ///< the object's shader (or the default one), for the view's attachment formats
+        MeshHandle mesh;          ///< the object's mesh, or the placeholder cube
         ImageBinding texture;    ///< an image texture or a render target/history
     };
 
     /// @brief A run of PreparedFrame's packed dynamic geometry, drawn with one call
     struct DynamicDrawItem
     {
-        glm::mat4 model{ 1.0f };
+        glm::mat4 model{1.0f};
+        glm::vec4 color{1.0f};
+        float effectStrength{0.0f};
         PipelineHandle pipeline;
         ImageBinding texture;
         std::uint32_t vertexByteOffset = 0; ///< where the run's vertex layout starts in dynamicVertexData
@@ -48,9 +52,10 @@ namespace Droplet::Graphics::Render
     /// @brief Data needed to draw one piece of text
     struct TextDrawItem
     {
-        glm::mat4 model{ 1.0f };
-        glm::vec4 color{ 1.0f };
-
+        glm::mat4 model{1.0f};
+        glm::vec4 color{1.0f};
+        float effectStrength{0.0f};
+        
         PipelineHandle pipeline;
         TextureHandle fontTexture;
 

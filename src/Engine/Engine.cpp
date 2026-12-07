@@ -363,6 +363,7 @@ Engine::Engine(EngineConfig p_config)
     resManInstance.RegisterAssetScanner({".slang"}, IO::SlangFormat::ScanAssetResources);
     resManInstance.RegisterAssetScanner({".ogg"}, IO::AudioFormat::ScanAssetResources);
 	resManInstance.RegisterAssetScanner({".slug"}, IO::FontFormat::ScanAssetResources);
+    resManInstance.RegisterAssetScanner({".material"}, IO::MaterialFormat::ScanAssetResources);
 	
     // Register resources
     resManInstance.RegisterResourceType<Texture2DResource>();
@@ -370,6 +371,7 @@ Engine::Engine(EngineConfig p_config)
     resManInstance.RegisterResourceType<SkinnedMeshResource>();
     resManInstance.RegisterResourceType<AnimationResource>();
     resManInstance.RegisterResourceType<ShaderResource>();
+    resManInstance.RegisterResourceType<MaterialResource>();
     resManInstance.RegisterResourceType<FontResource>();
     // Don't register SoundResource for now /Arvid
 
