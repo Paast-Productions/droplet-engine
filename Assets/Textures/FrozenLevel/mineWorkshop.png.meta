@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "mineWorkshop",
+            "guid": 8775339531769399717,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "mineWorkshop",
+            "type": 1
+        }
+    ]
+}

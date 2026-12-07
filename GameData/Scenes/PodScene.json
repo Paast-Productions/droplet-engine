@@ -16,7 +16,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 151,
+                    "id": 197,
                     "name": "Interior",
                     "prefab": "Pod Interior.json",
                     "transform": {
@@ -90,7 +90,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 162,
+                    "id": 208,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -128,7 +128,7 @@
                         {
                             "active": true,
                             "data": {
-                                "busName": "Master",
+                                "busName": "Pod",
                                 "looping": false,
                                 "pitch": 1.0,
                                 "soundGuid": 2954954615848765804,
@@ -141,7 +141,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 163,
+                    "id": 209,
                     "name": "PodTransitionSound",
                     "transform": {
                         "position": [
@@ -169,7 +169,7 @@
                     "active": true,
                     "data": {
                         "hasTransitionPeriod": false,
-                        "player": 164,
+                        "player": 210,
                         "reach": 1.0,
                         "targetSceneName": ""
                     },
@@ -178,7 +178,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 150,
+            "id": 196,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -250,7 +250,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 165,
+                    "id": 211,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -308,7 +308,7 @@
                 {
                     "active": true,
                     "data": {
-                        "busName": "Master",
+                        "busName": "Pod",
                         "looping": false,
                         "pitch": 1.0,
                         "soundGuid": 10509046783078981096,
@@ -321,7 +321,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 164,
+            "id": 210,
             "name": "Player",
             "transform": {
                 "position": [
