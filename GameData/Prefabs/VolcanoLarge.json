@@ -21,6 +21,7 @@
                         "tesName": "",
                         "textureDisplayName": "Geyser",
                         "textureGUID": 1546286907408242686,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -30,7 +31,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2546,
+            "id": 1700,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -71,6 +72,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -93,7 +95,8 @@
                         "obbOffZ0": 0.0,
                         "obbRotX0": 0.0,
                         "obbRotY0": -0.0,
-                        "obbRotZ0": 0.0
+                        "obbRotZ0": 0.0,
+                        "scaleTriggersWithNode": true
                     },
                     "id": 5,
                     "type": "TriggerComponent"
@@ -106,7 +109,8 @@
                             0.0,
                             0.0,
                             1.0
-                        ]
+                        ],
+                        "zone": 1
                     },
                     "id": 4,
                     "type": "HazardComponent"
@@ -114,7 +118,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "",
+                        "data": "{\"overlayGracePeriod\":0.10000000149012,\"outsideTemp\":150,\"damageScaling\":5,\"useRandomTiming\":true,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"activeTimeMin\":4,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"activeTime\":5,\"inactiveTime\":15}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -122,7 +126,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2547,
+            "id": 1701,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -137,9 +141,9 @@
                     0.0
                 ],
                 "scale": [
-                    7.0,
-                    28.0,
-                    7.0
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             }
         },
@@ -166,6 +170,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -175,7 +180,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2549,
+                    "id": 1703,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -216,6 +221,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -225,7 +231,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2550,
+                    "id": 1704,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -266,6 +272,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -275,7 +282,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2551,
+                    "id": 1705,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -316,6 +323,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -325,7 +333,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2552,
+                    "id": 1706,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -366,6 +374,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -375,7 +384,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2553,
+                    "id": 1707,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -416,6 +425,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -425,7 +435,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2554,
+                    "id": 1708,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -466,6 +476,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -475,7 +486,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2555,
+                    "id": 1709,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -516,6 +527,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -525,7 +537,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2556,
+                    "id": 1710,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -566,6 +578,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -575,7 +588,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2557,
+                    "id": 1711,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -616,6 +629,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -625,7 +639,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2558,
+                    "id": 1712,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -666,6 +680,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -675,7 +690,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2559,
+                    "id": 1713,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -716,6 +731,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -725,7 +741,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2560,
+                    "id": 1714,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -766,6 +782,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -775,7 +792,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2561,
+                    "id": 1715,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -816,6 +833,7 @@
                                 "tesName": "",
                                 "textureDisplayName": "White",
                                 "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
                                 "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
@@ -825,7 +843,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 2562,
+                    "id": 1716,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -852,7 +870,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"grav\":{\"z\":0,\"x\":0,\"y\":0.25},\"velRange\":{\"min\":{\"z\":-0.5,\"x\":-0.5,\"y\":2},\"max\":{\"z\":0.5,\"x\":0.5,\"y\":8}},\"space\":0,\"lifetimeRange\":{\"min\":3,\"max\":6},\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}},\"sizeRange\":{\"min\":5,\"max\":18}}",
+                        "data": "{\"spawnBox\":{\"min\":{\"z\":0,\"y\":0,\"x\":0},\"max\":{\"z\":0,\"y\":0,\"x\":0}},\"sizeRange\":{\"min\":5,\"max\":18},\"lifetimeRange\":{\"min\":3,\"max\":6},\"velRange\":{\"min\":{\"z\":-0.5,\"y\":2,\"x\":-0.5},\"max\":{\"z\":0.5,\"y\":8,\"x\":0.5}},\"space\":0,\"grav\":{\"z\":0,\"y\":0.25,\"x\":0}}",
                         "filepath": "HazardEffect.lua"
                     },
                     "id": 1,
@@ -860,7 +878,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2548,
+            "id": 1702,
             "name": "Heat ParticleSystem",
             "transform": {
                 "position": [
@@ -885,13 +903,13 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 2545,
+    "id": 1699,
     "name": "VolcanoLarge",
     "transform": {
         "position": [
-            17.357681274414063,
-            -4.116806983947754,
-            62.475738525390625
+            28.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,

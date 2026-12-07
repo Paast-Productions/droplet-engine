@@ -1016,7 +1016,7 @@
                         "targetId": 4563909038217115424
                     },
                     "id": 1,
-                    "type": "CameraComponent"
+                    "type": "MeshComponent"
                 }
             ],
             "drawLayer": 1,
@@ -1024,9 +1024,9 @@
             "name": "NoiseCamera",
             "transform": {
                 "position": [
+                    9.536744300930877e-07,
                     0.0,
-                    0.0,
-                    0.0
+                    2.8422939777374268
                 ],
                 "rotation": [
                     1.0,
@@ -1050,19 +1050,25 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "innerAngle": 20.0,
-                        "intensity": 1.0,
-                        "outerAngle": 30.0,
-                        "range": 20.0,
-                        "type": 1
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "HeatShield",
+                        "meshGUID": 3717523151806974554,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "heatShield",
+                        "textureGUID": 4875714363145127266,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
                     },
                     "id": 1,
-                    "type": "LightComponent"
+                    "type": "MeshComponent"
                 }
             ],
             "drawLayer": 1,
@@ -1070,13 +1076,13 @@
             "name": "HeadLight",
             "transform": {
                 "position": [
-                    -0.6514110565185547,
-                    0.5728607177734375,
-                    1.1481094360351563
+                    0.09844494611024857,
+                    1.5007613897323608,
+                    1.9073488601861754e-06
                 ],
                 "rotation": [
-                    0.9966879487037659,
-                    0.08132098615169525,
+                    1.0,
+                    0.0,
                     0.0,
                     0.0
                 ],
@@ -1230,130 +1236,29 @@
                 ],
                 "targetId": 1342695458802743552
             },
-            "id": 9,
-            "type": "CameraComponent"
+            "id": 1,
+            "type": "MeshComponent"
         },
         {
             "active": true,
             "data": {
-                "data": "",
-                "filepath": "DroneControl.lua"
-            },
-            "id": 3,
-            "type": "ScriptComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "health": 100.0,
-                "hullIntegrity": 100.0,
-                "maxHealth": 100.0,
-                "maxHullIntegrity": 100.0
-            },
-            "id": 4,
-            "type": "HealthComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "busName": "Master",
-                "looping": false,
-                "pitch": 1.0,
-                "soundGuid": 10719051070911821420,
-                "startTimeSeconds": 0.0,
-                "stereoPan": 0.0,
-                "volumeDb": 0.0
-            },
-            "id": 10,
-            "type": "AudioPlayerComponent"
-        },
-        {
-            "active": true,
-            "data": {},
-            "id": 5,
-            "type": "PlayerComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "data": "",
-                "filepath": "SuctionInteraction.lua"
-            },
-            "id": 8,
-            "type": "ScriptComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "data": "",
-                "filepath": "Death.lua"
-            },
-            "id": 17,
-            "type": "ScriptComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "busName": "Water",
-                "looping": true,
-                "pitch": 0.8600000143051147,
-                "soundGuid": 5649831997769777985,
-                "startTimeSeconds": 0.0,
-                "stereoPan": 0.0,
-                "volumeDb": -9.729999542236328
-            },
-            "id": 12,
-            "type": "AudioPlayerComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "data": "",
-                "filepath": "DroneAudioController.lua"
-            },
-            "id": 13,
-            "type": "ScriptComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "busName": "Water",
-                "looping": true,
-                "pitch": 0.800000011920929,
-                "soundGuid": 8694620601437719986,
-                "startTimeSeconds": 0.0,
-                "stereoPan": 0.0,
-                "volumeDb": -3.4100000858306885
-            },
-            "id": 14,
-            "type": "AudioPlayerComponent"
-        },
-        {
-            "active": true,
-            "data": null,
-            "id": 16,
-            "type": "AudioListenerComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "friction": 1.0,
-                "h": 0.10000000149011612,
-                "halfExtentsX": 0.0,
-                "halfExtentsY": 0.0,
-                "halfExtentsZ": 0.0,
-                "layer": 1,
-                "mass": 80.0,
+                "friction": 0.20000000298023224,
+                "h": 0.0,
+                "halfExtentsX": 2.0,
+                "halfExtentsY": 1.8250000476837158,
+                "halfExtentsZ": 2.34100341796875,
+                "layer": 0,
+                "mass": 1.0,
                 "meshGUID": 0,
-                "motionType": 2,
+                "motionType": 0,
                 "offsetX": 0.0,
-                "offsetY": 0.0,
-                "offsetZ": 0.0,
-                "r": 1.0,
+                "offsetY": 0.17500001192092896,
+                "offsetZ": 0.34100353717803955,
+                "r": 0.0,
                 "restitution": 0.0,
-                "shapeType": 7
+                "shapeType": 1
             },
-            "id": 15,
+            "id": 2,
             "type": "PhysicsComponent"
         },
         {
@@ -1362,50 +1267,8 @@
                 "data": "{\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012}",
                 "filepath": "TempControl.lua"
             },
-            "id": 18,
+            "id": 3,
             "type": "ScriptComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "busName": "WaterSFX",
-                "looping": false,
-                "pitch": 1.0,
-                "soundGuid": 2864208152884035373,
-                "startTimeSeconds": 0.0,
-                "stereoPan": -0.257999986410141,
-                "volumeDb": 3.1700000762939453
-            },
-            "id": 19,
-            "type": "AudioPlayerComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "busName": "WaterSFX",
-                "looping": false,
-                "pitch": 1.0,
-                "soundGuid": 6432343425258581869,
-                "startTimeSeconds": 0.0,
-                "stereoPan": 0.0,
-                "volumeDb": -3.619999885559082
-            },
-            "id": 20,
-            "type": "AudioPlayerComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "busName": "Master",
-                "looping": false,
-                "pitch": 1.0,
-                "soundGuid": 1853965128819197757,
-                "startTimeSeconds": 0.0,
-                "stereoPan": 0.0,
-                "volumeDb": -12.0
-            },
-            "id": 21,
-            "type": "AudioPlayerComponent"
         }
     ],
     "drawLayer": 1,
@@ -1418,15 +1281,15 @@
             103.53649139404297
         ],
         "rotation": [
-            1.0,
+            0.7071067094802856,
             0.0,
-            0.0,
+            -0.7071068286895752,
             0.0
         ],
         "scale": [
-            1.0,
-            1.0000039339065552,
-            1.0000039339065552
+            0.2999703586101532,
+            0.30000001192092896,
+            0.2999703586101532
         ]
     },
     "worldSpace": false
