@@ -42,5 +42,7 @@ float4 fMain(VertexOutput input) : SV_Target
     float diffuse = max(dot(normal, toLight), 0.0);
 
     float3 albedo = textureArr[pc.sampler].Sample(input.uv).rgb;
-    return float4(albedo * (0.25 + 0.75 * diffuse), 1.0);
+    const float lighting = 0.25 + 0.75 * diffuse;
+    const float effectStrength = saturate(pc.effectStrength);
+    return float4(albedo * lerp(1.0, lighting, effectStrength), 1.0) * pc.color;
 }

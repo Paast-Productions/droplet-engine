@@ -20,7 +20,8 @@ float4 main(FSInput vertIn) : SV_TARGET
     float3 camToFrag = normalize(camera.position.xyz - vertIn.wPos.xyz);
 
     float viewDotNormal = (dot(vertIn.fragNormal.xyz, camToFrag));
-    color.xyz *= saturate((viewDotNormal + 1.0.rrr) / 2.0);
-    return float4(color);
+    const float viewLighting = saturate((viewDotNormal + 1.0) / 2.0);
+    color.xyz *= lerp(float3(1.0), viewLighting.xxx, saturate(pc.effectStrength));
+    return float4(color) * pc.color;
     //return float4(uv, 0.0, 1.0);
 }

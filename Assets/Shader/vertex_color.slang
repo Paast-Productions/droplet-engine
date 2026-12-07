@@ -28,5 +28,5 @@ VertexOutput vMain(VertexInput input)
 [shader("fragment")]
 float4 fMain(VertexOutput input) : SV_Target
 {
-    return input.color;
+    return input.color * pc.color;
 }

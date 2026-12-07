@@ -192,7 +192,9 @@ namespace Droplet::Graphics::Vulkan
         const auto writeStream = [this](Buffer& stream, const void* data, vk::DeviceSize byteSize, bool isIndex)
         {
             if (byteSize == 0)
+            {
                 return;
+            }
             if (!stream || stream.GetSize() < byteSize)
             {
                 const vk::DeviceSize capacity = std::max<vk::DeviceSize>(byteSize * 2, 64 * 1024);
@@ -221,6 +223,7 @@ namespace Droplet::Graphics::Vulkan
         for (std::size_t viewIndex = 0; viewIndex < frame.views.size(); ++viewIndex)
         {
             const Render::DrawList& view = frame.views[viewIndex];
+            
             const Common::ViewBuffer uniforms
             {
                 .view = view.view,
@@ -232,6 +235,7 @@ namespace Droplet::Graphics::Vulkan
                 .lightCount = lightCount,
                 .lightBuffer = lightBuffer
             };
+            
             buffer.Write(&uniforms, sizeof(uniforms), viewIndex * m_viewUniformStride);
         }
     }
@@ -281,11 +285,13 @@ namespace Droplet::Graphics::Vulkan
     {
         ZoneScoped
         using Droplet::Common::VertexFormat;
+        
         const auto formatAt = [&mesh](std::uint32_t location) -> std::optional<VertexFormat>
         {
             const auto attribute = std::ranges::find(mesh.attributes, location, &Common::VertexAttribute::location);
             return attribute != mesh.attributes.end() ? std::optional{attribute->format} : std::nullopt;
         };
+        
         const bool fits = std::ranges::all_of(
             mesh.attributes,
             [&mesh](const Common::VertexAttribute& attribute)
@@ -293,17 +299,30 @@ namespace Droplet::Graphics::Vulkan
                 return attribute.offset + FormatBytes(attribute.format) <= mesh.vertexStride;
             }
         );
+        
         if (!fits || formatAt(0) != VertexFormat::Float3)
+        {
             return MeshInterface::None;
+        }
+        
         if (formatAt(1) == VertexFormat::Float3 && formatAt(2) == VertexFormat::Float2)
+        {
             return MeshInterface::Scene;
+        }
+        
         // particles: centre, colour, size (width, height), rotation; must precede VertexColor, which also matches colour at 1
         if (mesh.topology == Common::MeshTopology::Points &&
             formatAt(1) == VertexFormat::Float4 && formatAt(2) == VertexFormat::Float2 && formatAt(3) ==
             VertexFormat::Float1)
+        {
             return MeshInterface::Particle;
+        }
+        
         if (formatAt(1) == VertexFormat::Float4 || formatAt(1) == VertexFormat::UNorm8x4)
+        {
             return MeshInterface::VertexColor;
+        }
+        
         return MeshInterface::None;
     }
 
@@ -379,12 +398,16 @@ namespace Droplet::Graphics::Vulkan
         if (const Render::TextureHandle* textureHandle = std::get_if<Render::TextureHandle>(&binding))
         {
             if (const GpuTexture* texture = m_gpu->Find(*textureHandle))
+            {
                 return texture->slot.Index();
+            }
         }
         else if (const Render::TargetHandle* targetHandle = std::get_if<Render::TargetHandle>(&binding))
         {
             if (const GpuRenderTarget* target = m_gpu->Find(*targetHandle))
+            {
                 return target->slot.Index();
+            }
         }
 
         // stale handle: the placeholder texture, so the missing image is obvious
@@ -443,15 +466,21 @@ namespace Droplet::Graphics::Vulkan
             {}
         );
 
-        // every draw pushes its world matrix and texture id as an index
-        const auto push = [&](const glm::mat4& world, const Render::ImageBinding& texture)
+        // every draw pushes its world matrix, colour and effect strength, and its texture as an index
+        const auto push = [&](
+            const glm::mat4& world,
+            const Render::ImageBinding& texture,
+            const glm::vec4& color,
+            float effectStrength)
         {
             const Common::PushConstantData pushConstants
             {
                 .world = world,
-                .textureID = TextureIndexOf(texture)
+                .color = color,
+                .textureID = TextureIndexOf(texture),
+                .effectStrength = effectStrength
             };
-            
+
             // push to layout
             cmd.pushConstants<Common::PushConstantData>(
                 *m_pipelineLayout,
@@ -460,15 +489,18 @@ namespace Droplet::Graphics::Vulkan
                 pushConstants
             );
         };
-
         Render::PipelineHandle boundPipeline{};
         const auto bindPipeline = [&](Render::PipelineHandle handle)
         {
             if (handle == boundPipeline)
+            {
                 return true;
+            }
             const GraphicsPipeline* pipeline = pipelines.Find(handle);
             if (!pipeline)
+            {
                 return false;
+            }
             pipeline->Bind(cmd);
             boundPipeline = handle;
             return true;
@@ -493,7 +525,7 @@ namespace Droplet::Graphics::Vulkan
                 {
                     continue;
                 }
-                push(item.model, item.texture);
+                push(item.model, item.texture, item.color, item.effectStrength);
 
                 // don't rebind if we're already using this mesh
                 if (mesh != boundMesh)
@@ -528,15 +560,21 @@ namespace Droplet::Graphics::Vulkan
             const Buffer& vertexStream = m_dynamicVertexBuffers[m_frameSlot];
             const Buffer& indexStream = m_dynamicIndexBuffers[m_frameSlot];
             if (indexStream)
+            {
                 cmd.bindIndexBuffer(indexStream.Get(), 0, vk::IndexType::eUint32);
+            }
             std::uint32_t boundVertexOffset = ~0u;
             for (const Render::DynamicDrawItem& item : list.dynamicItems)
             {
                 if (!vertexStream || (item.indexed && !indexStream))
+                {
                     break; // nothing was written this frame: a list kept past its frame
+                }
                 if (!bindPipeline(item.pipeline))
+                {
                     continue;
-                push(item.model, item.texture);
+                }
+                push(item.model, item.texture, item.color, item.effectStrength);
 
                 if (item.vertexByteOffset != boundVertexOffset)
                 {
@@ -544,9 +582,13 @@ namespace Droplet::Graphics::Vulkan
                     boundVertexOffset = item.vertexByteOffset;
                 }
                 if (item.indexed)
+                {
                     cmd.drawIndexed(item.count, 1, item.first, 0, 0);
+                }
                 else
+                {
                     cmd.draw(item.count, 1, item.first, 0);
+                }
             }
         }
         

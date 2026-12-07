@@ -14,7 +14,9 @@ layout(set = 2, binding = 0) Sampler2D texture[];
 [shader("fragment")]
 float4 main(FSInput vertIn) : SV_TARGET
 {
-    float4 color = texture[pc.sampler].Sample(float2(vertIn.fragTexCoord.x + camera.time, 1.0 - vertIn.fragTexCoord.y + camera.time)).rgba;
+    const float scroll = camera.time * pc.effectStrength;
+    const float2 uv = float2(vertIn.fragTexCoord.x + scroll, 1.0 - vertIn.fragTexCoord.y + scroll);
+    float4 color = texture[pc.sampler].Sample(uv).rgba * pc.color;
 
     clip(color.w - 0.5);
 

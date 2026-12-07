@@ -17,12 +17,15 @@ float4 main(FSInput vertIn) : SV_TARGET
     // Basic shading calculations
     float3 color = texture[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y)).rgb;
 
-    float3 greyscale = dot(color, float3(0.299, 0.587, 0.114));
+    float3 greyscale = dot(color, float3(0.299, 0.587, 0.114)).xxx;
 
     float3 camToFrag = normalize(camera.position.xyz - vertIn.wPos.xyz);
 
     float viewDotNormal = abs(dot(vertIn.fragNormal.xyz, camToFrag));
-    greyscale *= saturate((viewDotNormal + 1.0.rrr) / 2.0);
+    const float viewLighting = saturate((viewDotNormal + 1.0) / 2.0);
+    const float3 litColor = color * viewLighting;
+    greyscale *= viewLighting;
+    const float3 result = lerp(litColor, greyscale, saturate(pc.effectStrength));
 
-    return float4(greyscale, 1.0);
+    return float4(result, 1.0) * pc.color;
 }

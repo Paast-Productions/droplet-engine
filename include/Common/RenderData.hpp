@@ -5,6 +5,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <vector>
 #include <utility>
 
@@ -17,12 +18,18 @@ namespace Droplet::Common
     struct PushConstantData
     {
         glm::mat4 world{};
+        glm::vec4 color{ 1.0f };
+        float effectStrength{ 0.0f };
         std::uint32_t textureID{ 0 };
-        std::uint32_t reserved[3]{}; ///< free: a material index, a light list
+        std::uint32_t reserved[2]{}; ///< free: a material index, a light list
     };
 
     // must match the shaders' push constants
-    static_assert(sizeof(PushConstantData) == 80, "the push constants game shaders declare");
+    static_assert(sizeof(PushConstantData) == 96, "the push constants game shaders declare");
+    static_assert(offsetof(PushConstantData, color) == 64);
+    static_assert(offsetof(PushConstantData, effectStrength) == 80);
+    static_assert(offsetof(PushConstantData, textureID) == 84);
+    
 
     /// @brief The view's data at set 0, binding 0 of the scene shaders, one per camera per frame
     /// @note See Modules/View.md.slang
@@ -32,7 +39,7 @@ namespace Droplet::Common
         glm::mat4 proj{}; ///< projection matrix
         glm::vec4 position{}; ///< camera position in world space, w = 1
         glm::vec4 forward{}; ///< camera's forward direction in world space, w = 0
-        glm::vec4 clearColor{}; ///< colour the view's image clears to
+        glm::vec4 clearColor{1.0f}; ///< colour the view's image clears to
         float time { 0.0f }; ///< seconds since start, not delta
         std::uint32_t lightCount{ 0 }; ///< number of lights drawn
         std::uint32_t lightBuffer{ 0 }; ///< storage buffer table index of this frame's lights
@@ -146,7 +153,9 @@ namespace Droplet::Common
         TextureData texData{};
 
         glm::mat4 transform{};
-
+        glm::vec4 color{1.0f}; ///< Per-draw tint passed in the `color` push constant.
+        float effectStrength{0.0f}; ///< Per-draw value available to shaders; interpretation is shader-defined.
+        
         // Settings
         bool transparent{ false };
 

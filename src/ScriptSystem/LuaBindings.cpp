@@ -32,6 +32,7 @@
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/TextComponent.hpp>
+#include <SceneSystem/Components/UIElementComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 
@@ -109,6 +110,38 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		"GetID", &Scene::Node::GetID,
 		"GetTransform", static_cast<Scene::Transform & (Scene::Node:: *)()>(&Scene::Node::GetTransform),
 		"GetParent", &Scene::Node::GetParent,
+		"RemoveChild",
+		[](Scene::Node& p_node, Scene::Node* p_child, sol::optional<bool> p_keepWorldPos, sol::optional<bool> p_makeRoot)
+		{
+			if (!p_child) return;
+
+			p_node.RemoveChild(
+				p_child->shared_from_this(),
+				p_keepWorldPos.value_or(false),
+				p_makeRoot.value_or(true)
+			);
+		},
+		"Destroy",
+		[] (Scene::Node &p_node)
+		{
+			p_node.Destroy();
+		},
+		"GetChildren", 
+		[](Scene::Node &node)
+		{
+			auto childrenShared = node.GetChildren();
+			std::vector<Scene::Node *> children;
+			children.reserve(childrenShared.size());
+
+			for (auto &child : childrenShared)
+			{
+				children.push_back(child.get());
+			}
+			return sol::as_table(std::move(children));
+		},
+		"IsActive", &Scene::Node::IsActive,
+		"IsActiveSelf", &Scene::Node::IsActiveSelf,
+		"SetActiveSelf", &Scene::Node::SetActiveSelf,
 		"GetScene",
 		[](Scene::Node &p_node) -> Scene::Scene *
 		{
@@ -188,6 +221,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::TextComponent>();
+		},
+		"GetUIElementComponent",
+		[](Scene::Node& node)
+		{
+			return node.GetUIElementComponent();
 		}
 	);
 
@@ -196,6 +234,8 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 
 	classDef.functions =
 	{
+		{"RemoveChild", "void", { { "child", "Node", false }, { "keepWorldPos", "bool", true }, { "makeRoot", "bool", true } }},
+		{"Destroy", "void", {}},
 		{"GetPlayerData","PlayerData",{}},
 		{"GetName", "string", {}},
 		{"GetID", "integer", {}},
@@ -208,7 +248,8 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetPlayerComponent", "PlayerComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
 		{"GetAudioBehaviour", "AudioBehaviour", {}},
-		{"GetTextComponent", "TextComponent", {}}
+		{"GetTextComponent", "TextComponent", {}},
+		{"GetUIElementComponent", "UIElementComponent", {}},
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);
@@ -2018,6 +2059,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 	p_luaState.new_enum<Key>(
 		"Key",
 		{
+			{"Any", Key::KeyAny},
 			{"A", Key::KeyA},
 			{"B", Key::KeyB},
 			{"C", Key::KeyC},
@@ -2089,6 +2131,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 	p_luaState.new_enum<Mouse>(
 		"Mouse",
 		{
+			{"Any", Mouse::Any},
 			{"LMB", Mouse::LMB},
 			{"RMB", Mouse::RMB}
 		}
@@ -2114,6 +2157,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 	keyDef.properties =
 	{
+		{ "Any", "Key"},
 		{ "A", "Key" },
 		{ "B", "Key" },
 		{ "C", "Key" },
@@ -2184,6 +2228,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 	mouseDef.properties =
 	{
+		{ "Any", "Mouse"},
 		{ "LMB", "Mouse" },
 		{ "RMB", "Mouse" }
 	};

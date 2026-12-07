@@ -17,8 +17,9 @@ namespace Droplet::Graphics::Vulkan
         uint32_t firstInstance = 0;
 
         uint32_t bufferIndex{0};
-        uint32_t padding{0};       
+        float effectStrength{0.0f};
     };
+    static_assert(sizeof(TextPushConstants) == 96);
     
     class TextPass
     {

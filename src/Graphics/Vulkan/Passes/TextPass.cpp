@@ -248,7 +248,8 @@ void Droplet::Graphics::Vulkan::TextPass::Record(vk::CommandBuffer p_cmd, vk::Ex
 			.color = item.color,
 			.textureId = fontTexture->slot.Index(),
 			.firstInstance = item.firstInstance,
-			.bufferIndex = m_glyphBuffer
+			.bufferIndex = m_glyphBuffer,
+			.effectStrength = item.effectStrength
 		};
 		
 		p_cmd.pushConstants(

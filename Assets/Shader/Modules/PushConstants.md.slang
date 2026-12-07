@@ -9,10 +9,10 @@ module push_constants;
 public struct PushConstants
 {
     float4x4 world;
-    uint32_t sampler;     // texture table index at set 2
-    uint32_t reserved0;   // free: a material index, a light list
+    float4 color;           // per-draw tint
+    float effectStrength;   // per draw, what it does is up to the shader
+    uint32_t sampler;       // texture table index at set 2
+    uint32_t reserved0;     // free: a material index, a light list
     uint32_t reserved1;
-    uint32_t reserved2;
 };
-
 [[vk::push_constant]] public PushConstants pc;
