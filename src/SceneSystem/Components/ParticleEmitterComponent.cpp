@@ -534,7 +534,6 @@ void ParticleEmitterComponent::SpawnParticle()
 		return;
 
 	glm::vec3 localPosition(0.0f);
-	//glm::vec3 scale = 
 	glm::vec3 direction = RandomUnitSphere();
 
 	switch (m_emissionShape)
