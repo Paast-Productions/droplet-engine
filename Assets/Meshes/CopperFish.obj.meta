@@ -1,8 +1,8 @@
 {
     "resources": [
         {
-            "displayName": "Cube",
-            "guid": 851616054661727496,
+            "displayName": "CopperFish",
+            "guid": 2035614468309008187,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_normals": true,
