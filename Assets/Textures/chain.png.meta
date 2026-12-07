@@ -5,7 +5,13 @@
             "guid": 1145391030251767110,
             "loadFlags": 3,
             "loadSettings": {
-                "generate_mipmaps": true
+                "filter": 0,
+                "generate_mipmaps": true,
+                "max_anisotropy": 8.0,
+                "mip_filter": 0,
+                "mip_lod_bias": 0.0,
+                "wrap_u": 0,
+                "wrap_v": 0
             },
             "sourceName": "chain",
             "type": 1
