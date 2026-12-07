@@ -71,30 +71,42 @@ void CollectibleTypeComponent::RenderUIImpl()
     {
         "Wood",
         "Stone",
-        "Iron",
+        "Steel",
         "Metal",
-        "Eel",
         "Copper",
         "Tin",
-        "Bronze",
         "Lead",
+        "Goo",
         "Broken Engine Part",
-        "Repaired Engine Part"
+        "Repaired Engine Part",
+        "Antenna1",
+        "Antenna2",
+        "Hull1",
+        "Hull2",
+        "Jets",
+        "Heater",
+        "HeatSink"
     };
 
     Game::ItemId itemIds[] =
     {
         Game::Items::Wood,
         Game::Items::Stone,
-        Game::Items::Iron,
+        Game::Items::Steel,
         Game::Items::Metal,
-        Game::Items::Eel,
         Game::Items::Copper,
         Game::Items::Tin,
-        Game::Items::Bronze,
         Game::Items::Lead,
+        Game::Items::Goo,
         Game::Items::BrokenEnginePart,
-        Game::Items::RepairedEnginePart
+        Game::Items::RepairedEnginePart,
+        Game::Items::Antenna1,
+        Game::Items::Antenna2,
+        Game::Items::Hull1,
+        Game::Items::Hull2,
+        Game::Items::Jets,
+        Game::Items::Heater,
+        Game::Items::HeatSink
     };
 
     int currentItem = -1;

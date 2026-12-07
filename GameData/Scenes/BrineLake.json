@@ -1,13 +1,21 @@
 {
+    "gravity": [
+        0.0,
+        -9.8100004196167,
+        0.0
+    ],
     "name": "BrineLake",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
     "roots": [
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1,
+            "id": 267,
             "name": "BrinePoolSurface",
-            "prefab": "GameData\\Prefabs\\BrinePoolSurface.json",
+            "prefab": "BrinePoolSurface.json",
             "transform": {
                 "position": [
                     0.0,
@@ -47,16 +55,39 @@
                         "tesName": "",
                         "textureDisplayName": "DeepSeaFloor",
                         "textureGUID": 12438710227993555912,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
                     },
                     "id": 1,
                     "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "h": 0.0,
+                        "halfExtentsX": 0.0,
+                        "halfExtentsY": 0.0,
+                        "halfExtentsZ": 0.0,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 18225382335867298609,
+                        "motionType": 0,
+                        "offsetX": 0.0,
+                        "offsetY": 0.0,
+                        "offsetZ": 0.0,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 4
+                    },
+                    "id": 2,
+                    "type": "PhysicsComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 5,
+            "id": 272,
             "name": "BrineLake",
             "transform": {
                 "position": [
@@ -74,6 +105,83 @@
                     1.0,
                     5.482769966125488,
                     1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "BranchPile3",
+                        "meshGUID": 10451524908450325952,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "DeadWood",
+                        "textureGUID": 10237492024983445003,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 273,
+            "name": "Mesh Node",
+            "transform": {
+                "position": [
+                    -0.15974286198616028,
+                    -0.5180189609527588,
+                    0.15499785542488098
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.1449999809265137
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 33,
+            "drawLayer": 1,
+            "id": 274,
+            "name": "Drone",
+            "prefab": "Drone.json",
+            "transform": {
+                "position": [
+                    -1.2361750602722168,
+                    5.093593597412109,
+                    7.568753719329834
+                ],
+                "rotation": [
+                    0.027991656213998795,
+                    0.0,
+                    0.9996081590652466,
+                    0.0
+                ],
+                "scale": [
+                    1.0000039339065552,
+                    1.0,
+                    1.0000039339065552
                 ]
             }
         }

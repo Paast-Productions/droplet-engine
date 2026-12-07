@@ -1,0 +1,73 @@
+{
+    "active": true,
+    "children": [],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "fs": 13680123319807966343,
+                "fsName": "Base.FS",
+                "gs": 0,
+                "gsName": "",
+                "meshDisplayName": "stalagmite",
+                "meshGUID": 1518041753389223745,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "stalagmite_ver1",
+                "textureGUID": 8963906149117397721,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "friction": 0.20000000298023224,
+                "h": 0.0,
+                "halfExtentsX": 1.0403525829315186,
+                "halfExtentsY": 2.5,
+                "halfExtentsZ": 0.9603040218353271,
+                "layer": 0,
+                "mass": 1.0,
+                "meshGUID": 0,
+                "motionType": 0,
+                "offsetX": -0.04035252332687378,
+                "offsetY": 2.5,
+                "offsetZ": 0.03969600796699524,
+                "r": 0.0,
+                "restitution": 0.0,
+                "shapeType": 1
+            },
+            "id": 2,
+            "type": "PhysicsComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 117,
+    "name": "Stalagmite",
+    "transform": {
+        "position": [
+            3.4007155895233154,
+            -5.079869747161865,
+            -29.749570846557617
+        ],
+        "rotation": [
+            -0.03578575700521469,
+            0.0,
+            0.0,
+            0.9993594884872437
+        ],
+        "scale": [
+            1.0000017881393433,
+            1.0000017881393433,
+            1.0
+        ]
+    }
+}

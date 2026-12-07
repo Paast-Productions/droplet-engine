@@ -360,8 +360,9 @@ void ScriptManager::LoadScript(const std::string &p_scriptFile)
 
 	if (scriptPath.empty())
 	{
-		throw std::runtime_error(
-			"Could not find script: " + p_scriptFile);
+		//throw std::runtime_error(
+			//"Could not find script: " + p_scriptFile);
+		return;
 	}
 
 	sol::load_result loadResult;

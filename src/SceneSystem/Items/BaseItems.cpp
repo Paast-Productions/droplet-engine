@@ -6,14 +6,14 @@ namespace Droplet::Game
 {
     void RegisterBaseItems(ItemRegistry &p_registry)
     {
+        // Materials
         Items::Wood = p_registry.Register({ "resource:wood", "Wood", 16 });
         Items::Stone = p_registry.Register({ "resource:stone", "Stone", 16 });
-        Items::Iron = p_registry.Register({ "resource:iron", "Iron", 16 });
+        Items::Steel = p_registry.Register({ "resource:steel", "Steel", 16 });
         Items::Metal = p_registry.Register({ "resource:metal", "Metal", 16 });
-        Items::Eel = p_registry.Register({ "resource:eel", "Eel", 16 });
         Items::Copper = p_registry.Register({ "resource:copper", "Copper", 16 });
         Items::Tin = p_registry.Register({ "resource:tin", "Tin", 16 });
-        Items::Bronze = p_registry.Register({ "resource:bronze", "Bronze", 16 });
+        Items::Goo = p_registry.Register({ "resource:goo", "Goo", 16 });
         Items::BrokenEnginePart = p_registry.Register({ "upgrade:broken_engine_part", "Broken Engine Part", 1 });
 		Items::RepairedEnginePart = p_registry.Register({ "upgrade:repaired_engine_part", "Repaired Engine Part", 1 });
 
@@ -26,12 +26,11 @@ namespace Droplet::Game
 
         assert(Items::Wood);
         assert(Items::Stone);
-        assert(Items::Iron);
+        assert(Items::Steel);
         assert(Items::Metal);
-        assert(Items::Eel);
         assert(Items::Copper);
         assert(Items::Tin);
-        assert(Items::Bronze);
+        assert(Items::Goo);
 		assert(Items::BrokenEnginePart);
 		assert(Items::RepairedEnginePart);
 

@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "BrinedEffect",
+            "guid": 5493692209266135476,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "BrinedEffect",
+            "type": 1
+        }
+    ]
+}

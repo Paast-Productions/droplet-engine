@@ -9,8 +9,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "seamine.001",
@@ -19,8 +19,8 @@
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
-                        "textureDisplayName": "seaMine_base",
-                        "textureGUID": 7680149582958023238,
+                        "textureDisplayName": "darkgray",
+                        "textureGUID": 6369285276594466263,
                         "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 564,
+            "id": 159,
             "name": "MineMesh",
             "transform": {
                 "position": [
@@ -66,7 +66,7 @@
                         "aabbOffX0": 0.0,
                         "aabbOffY0": 0.0,
                         "aabbOffZ0": 0.0,
-                        "collisionLayerMask": 65535,
+                        "collisionLayerMask": 32,
                         "numAabb": 1,
                         "numObb": 0,
                         "numSphere": 0
@@ -102,7 +102,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 565,
+            "id": 160,
             "name": "MineTrigger",
             "transform": {
                 "position": [
@@ -153,7 +153,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 566,
+            "id": 161,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -178,13 +178,13 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 563,
+    "id": 158,
     "name": "Mine",
     "transform": {
         "position": [
-            54.11556625366211,
-            8.879311561584473,
-            -7.619503021240234
+            30.898109436035156,
+            -6.4520063400268555,
+            7.814117431640625
         ],
         "rotation": [
             1.0,

@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "SeafloorQ3",
+            "guid": 7416128535034322433,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "SeafloorQ3",
+            "type": 3
+        }
+    ]
+}

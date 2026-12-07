@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Jets",
+            "guid": 6211029303465773105,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Jets",
+            "type": 3
+        }
+    ]
+}

@@ -9,8 +9,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "metal_fish",
@@ -21,6 +21,7 @@
                         "tesName": "",
                         "textureDisplayName": "metal_fish_base",
                         "textureGUID": 10717291864087825473,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -30,7 +31,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 3409,
+            "id": 255,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -45,9 +46,9 @@
                     -1.0
                 ],
                 "scale": [
-                    1.0,
-                    1.0,
-                    1.0
+                    5.0,
+                    5.0,
+                    5.0
                 ]
             }
         }
@@ -75,13 +76,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 3408,
+    "id": 254,
     "name": "Fish_Metal",
     "transform": {
         "position": [
-            -33.1705207824707,
-            -11.953865051269531,
-            38.833065032958984
+            -6.108759880065918,
+            15.049015045166016,
+            -27.441314697265625
         ],
         "rotation": [
             1.9861630562445498e-08,
@@ -90,9 +91,9 @@
             1.0
         ],
         "scale": [
-            5.0,
-            5.0,
-            5.0
+            1.0,
+            1.0,
+            1.0
         ]
     }
 }

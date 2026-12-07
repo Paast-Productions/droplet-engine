@@ -9,8 +9,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 9231716951358039710,
-                        "fsName": "BrineFS",
+                        "fs": 8831448997838766551,
+                        "fsName": "BrineLayer1.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "BrinePoolLayer1",
@@ -21,6 +21,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": true,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -30,7 +31,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 2,
+            "id": 1561,
             "name": "Layer 1",
             "transform": {
                 "position": [
@@ -59,8 +60,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 9231716951358039710,
-                        "fsName": "BrineFS",
+                        "fs": 7015514721383411364,
+                        "fsName": "BrineLayer2.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "BrinePoolLayer2",
@@ -71,6 +72,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": true,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -80,7 +82,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 3,
+            "id": 1562,
             "name": "Layer 2",
             "transform": {
                 "position": [
@@ -109,8 +111,8 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 9231716951358039710,
-                        "fsName": "BrineFS",
+                        "fs": 4183954732194342676,
+                        "fsName": "BrineLayer3.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "BrinePoolLayer3",
@@ -121,6 +123,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": true,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -130,7 +133,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 4,
+            "id": 1563,
             "name": "Layer 3",
             "transform": {
                 "position": [
@@ -150,18 +153,135 @@
                     1.0
                 ]
             }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 256,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "collisionLayerMask": 65535,
+                        "numAabb": 0,
+                        "numObb": 1,
+                        "numSphere": 0,
+                        "obbExtX0": 0.5,
+                        "obbExtY0": 0.5,
+                        "obbExtZ0": 0.5,
+                        "obbOffX0": 0.0,
+                        "obbOffY0": 0.0,
+                        "obbOffZ0": 0.0,
+                        "obbRotX0": 0.0,
+                        "obbRotY0": -0.0,
+                        "obbRotZ0": 0.0,
+                        "scaleTriggersWithNode": true
+                    },
+                    "id": 7,
+                    "type": "TriggerComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "damage": 1.0,
+                        "direction": [
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "zone": 3
+                    },
+                    "id": 5,
+                    "type": "HazardComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "Brine.lua"
+                    },
+                    "id": 6,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 1564,
+            "name": "BrineHazard",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.6941176652908325,
+                            0.9607843160629272,
+                            0.929411768913269
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 1.0,
+                        "outerAngle": 30.0,
+                        "range": 60.0,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1565,
+            "name": "Glow",
+            "transform": {
+                "position": [
+                    -0.06668710708618164,
+                    19.977964401245117,
+                    0.010361194610595703
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    -3.725290298461914e-08,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0000008344650269
+                ]
+            }
         }
     ],
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 1,
+    "id": 1560,
     "name": "BrinePoolSurface",
     "transform": {
         "position": [
-            0.0,
-            -0.45479828119277954,
-            0.22049742937088013
+            151.67218017578125,
+            -63.825889587402344,
+            240.0719757080078
         ],
         "rotation": [
             1.0,
@@ -170,9 +290,9 @@
             0.0
         ],
         "scale": [
-            10.454999923706055,
+            28.123340606689453,
             0.47999998927116394,
-            10.609000205993652
+            29.756515502929688
         ]
     }
 }

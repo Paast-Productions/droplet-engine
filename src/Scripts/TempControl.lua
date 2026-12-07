@@ -11,7 +11,7 @@ local temperatureThawScaling = 0.1
 -- Temperature recovery configuration
 local defaultOutsideTemp = 5.0
 local outsideTempRecoveryRate = 50.0
-local droneTempRecoveryRate = 10.0
+local droneTempRecoveryRate = 70
 
 -- Ambient temperature fluctuation
 local ambientTempVariation = 3.0
