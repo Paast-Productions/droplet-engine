@@ -285,11 +285,13 @@ void UIElementComponent::RenderUIImpl()
 #endif
 }
 
-Droplet::Common::RenderData Droplet::Scene::UIElementComponent::GetRenderDataImpl()
+Droplet::Common::RenderData UIElementComponent::GetRenderDataImpl()
 {
 	Common::RenderData renderData{};
 	renderData.dynamicMesh = m_UIMesh;
-	renderData.texData.GUID = m_texture.GetGUID();
+	const bool usePressed = m_pressed && (m_texturePressed.GetGUID() != C_INVALID_GUID);
+	renderData.texData.GUID = usePressed ? m_texturePressed.GetGUID() : m_texture.GetGUID();
+	renderData.texPressData.GUID = m_texturePressed.GetGUID();
 	renderData.vsData.guid = C_INVALID_GUID;
 	renderData.gsData.guid = C_INVALID_GUID;
 	renderData.fsData.guid = C_INVALID_GUID;
