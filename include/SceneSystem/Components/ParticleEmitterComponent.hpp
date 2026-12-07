@@ -288,7 +288,7 @@ namespace Droplet::Scene
 		float EvaluateCurve(const ScalarCurve &curve, float normalizedTime) const;
 		glm::vec4 EvaluateColorOverLifetime(float normalizedTime) const;
 		glm::vec4 TileUVRect(const Particle &p_particle) const;
-		float RandomFloat(float min, float max);
+		float RandomFloat(float min = 0.0f, float max = 1.0f);
 		void RollEmissionRate();
 		glm::vec4 RandomStartColor();
 		glm::vec3 RandomUnitSphere();

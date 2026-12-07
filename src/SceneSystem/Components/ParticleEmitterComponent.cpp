@@ -534,12 +534,13 @@ void ParticleEmitterComponent::SpawnParticle()
 		return;
 
 	glm::vec3 localPosition(0.0f);
+	//glm::vec3 scale = 
 	glm::vec3 direction = RandomUnitSphere();
 
 	switch (m_emissionShape)
 	{
 	case EmissionShape::Sphere:
-		localPosition = RandomUnitSphere() * std::sqrt(RandomFloat(0.0f, m_shapeRadius));
+		localPosition = RandomUnitSphere() * std::sqrt(RandomFloat()) * m_shapeRadius;
 		direction = glm::normalize(localPosition);
 		break;
 
@@ -549,7 +550,7 @@ void ParticleEmitterComponent::SpawnParticle()
 		break;
 
 	case EmissionShape::Hemisphere:
-		localPosition = RandomUnitSphere() * std::sqrt(RandomFloat(0.0f, m_shapeRadius));
+		localPosition = RandomUnitSphere() * std::sqrt(RandomFloat()) * m_shapeRadius;
 		localPosition.z = std::abs(localPosition.z);
 		direction = glm::normalize(localPosition);
 		break;
@@ -575,7 +576,7 @@ void ParticleEmitterComponent::SpawnParticle()
 
 	case EmissionShape::Circle:
 		direction = RandomUnitSphere();
-		localPosition = glm::normalize(glm::vec3(direction.x, direction.y, 0.0f)) * std::sqrt(RandomFloat(0.0f, m_shapeRadius));
+		localPosition = glm::normalize(glm::vec3(direction.x, direction.y, 0.0f)) * std::sqrt(RandomFloat()) * m_shapeRadius;
 		break;
 
 	case EmissionShape::CircleShell:
