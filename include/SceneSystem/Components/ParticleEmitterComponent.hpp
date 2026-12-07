@@ -19,15 +19,15 @@ namespace Droplet::Scene
 	public:
 		enum class EmissionShape
 		{
-			Point,
-			Sphere,
-			SphereShell,
-			Hemisphere,
-			HemisphereShell,
-			Box,
-			Cone,
-			Circle,
-			CircleShell
+			Point = 0,
+			Sphere = 1,
+			SphereShell = 6,
+			Hemisphere = 2,
+			HemisphereShell = 7,
+			Box = 3,
+			Cone = 4,
+			Circle = 5,
+			CircleShell = 8
 		};
 
 		enum class SimulationSpace
