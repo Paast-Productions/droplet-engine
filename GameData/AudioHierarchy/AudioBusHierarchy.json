@@ -15,7 +15,31 @@
                 {
                     "active": false,
                     "children": [],
-                    "effects": [],
+                    "effects": [
+                        {
+                            "data": {
+                                "frequency": 776.8179931640625,
+                                "resonance": 0.699999988079071
+                            },
+                            "slot": 0,
+                            "type": "LowPassEffect"
+                        },
+                        {
+                            "data": {
+                                "dampingHz": 1710.0,
+                                "decayTimeSeconds": 15.0,
+                                "dryMix": 1.0,
+                                "freeze": false,
+                                "lowCutHz": 80.0,
+                                "modulation": 1.0,
+                                "preDelayMs": 0.0,
+                                "roomSize": 1.0,
+                                "wetMix": 0.49000000953674316
+                            },
+                            "slot": 1,
+                            "type": "ReverbEffect"
+                        }
+                    ],
                     "name": "WaterSFX",
                     "volume": 0.0
                 },

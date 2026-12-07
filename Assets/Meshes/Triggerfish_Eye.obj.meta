@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Eye",
+            "guid": 7961923086477388643,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Icosphere",
+            "type": 3
+        }
+    ]
+}

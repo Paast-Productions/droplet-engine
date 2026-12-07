@@ -2,6 +2,7 @@
 --
 -- Member Variables
 --
+local suctionSystem = require("SuctionSystem")
 
 local trans = nil
 local ffi = require("ffi")
@@ -230,8 +231,9 @@ function OnStart()
     tracy.ZoneBeginN("Fih OnStart")
     jit.on()
     jit.flush()
-    
-	print("New Fih")
+
+    suctionSystem.RegisterCollectible(self)
+
 	trans = self:GetTransform()
 	orbitPoint = trans:GetPosition(TransformSpace.World)
 	NewTargetPoint()
@@ -340,4 +342,8 @@ function RenderUI()
     end
 
     tracy.ZoneEnd()
+end
+
+function OnDestroy()
+    suctionSystem.UnregisterCollectible(self)
 end

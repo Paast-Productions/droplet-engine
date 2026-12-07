@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "HeatShieldPile",
+            "guid": 4798290222338299927,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "HeatShieldPile",
+            "type": 3
+        }
+    ]
+}

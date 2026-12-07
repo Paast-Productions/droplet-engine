@@ -1,0 +1,73 @@
+{
+    "active": true,
+    "children": [],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "fs": 5121821445021654134,
+                "fsName": "Light.FS",
+                "gs": 0,
+                "gsName": "",
+                "meshDisplayName": "Rock",
+                "meshGUID": 4011034188648480238,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "RockV2_base",
+                "textureGUID": 2617992142281023542,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "BaseVS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "friction": 0.20000000298023224,
+                "h": 0.0,
+                "halfExtentsX": 1.399999976158142,
+                "halfExtentsY": 1.2000000476837158,
+                "halfExtentsZ": 1.600000023841858,
+                "layer": 0,
+                "mass": 1.0,
+                "meshGUID": 0,
+                "motionType": 0,
+                "offsetX": -0.023419499397277832,
+                "offsetY": -0.021669983863830566,
+                "offsetZ": 0.21133100986480713,
+                "r": 0.0,
+                "restitution": 0.0,
+                "shapeType": 1
+            },
+            "id": 2,
+            "type": "PhysicsComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 63,
+    "name": "Stone",
+    "transform": {
+        "position": [
+            22.421354293823242,
+            8.22991943359375,
+            120.15435028076172
+        ],
+        "rotation": [
+            0.8310875296592712,
+            0.0,
+            -0.5561416149139404,
+            0.0
+        ],
+        "scale": [
+            1.6056565046310425,
+            1.729470133781433,
+            1.8014211654663086
+        ]
+    }
+}

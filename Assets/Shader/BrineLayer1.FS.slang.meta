@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "BrineLayer1.FS",
+            "guid": 8831448997838766551,
+            "loadFlags": 3,
+            "loadSettings": {
+                "shader_type": 1
+            },
+            "sourceName": "BrineLayer1.FS",
+            "type": 6
+        }
+    ]
+}

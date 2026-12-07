@@ -1,0 +1,1015 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    0.0
+                                ],
+                                "innerAngle": 20.0,
+                                "intensity": 3.700000047683716,
+                                "outerAngle": 30.0,
+                                "range": 21.200000762939453,
+                                "type": 1
+                            },
+                            "id": 1,
+                            "type": "LightComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 3364,
+                    "name": "light",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.9999998807907104,
+                            8.564133895561099e-05,
+                            0.0006355224759317935,
+                            5.1215817364891336e-08
+                        ],
+                        "scale": [
+                            1.0000001192092896,
+                            1.0,
+                            1.0000001192092896
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Eye",
+                        "meshGUID": 7961923086477388643,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Triggerfish_Eye",
+                        "textureGUID": 8294426000355613468,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 6846475175127286139,
+                        "vsName": "wavy.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 3363,
+            "name": "Eye",
+            "transform": {
+                "position": [
+                    -0.006195068359375,
+                    0.14459609985351563,
+                    0.27718353271484375
+                ],
+                "rotation": [
+                    -0.9999998807907104,
+                    8.564130985178053e-05,
+                    0.0006355223013088107,
+                    5.121580315403662e-08
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": false,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "innerAngle": 20.0,
+                                "intensity": 3.700000047683716,
+                                "outerAngle": 30.0,
+                                "range": 21.200000762939453,
+                                "type": 1
+                            },
+                            "id": 1,
+                            "type": "LightComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 3366,
+                    "name": "light",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            0.9999998807907104,
+                            8.564133895561099e-05,
+                            0.0006355224759317935,
+                            5.1215817364891336e-08
+                        ],
+                        "scale": [
+                            1.0000001192092896,
+                            1.0,
+                            1.0000001192092896
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Eye",
+                        "meshGUID": 7961923086477388643,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Triggerfish_Eye_Red",
+                        "textureGUID": 4689320745080630303,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 3365,
+            "name": "EyeRed",
+            "transform": {
+                "position": [
+                    -0.006791114807128906,
+                    0.14452362060546875,
+                    0.2763824462890625
+                ],
+                "rotation": [
+                    -0.9999998807907104,
+                    8.564130985178053e-05,
+                    0.0006355223013088107,
+                    5.121580315403662e-08
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Eye",
+                        "meshGUID": 7961923086477388643,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Triggerfish_Body",
+                        "textureGUID": 3873217729032528248,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 14984259795497788457,
+                        "vsName": "ocean.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "acceleration": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "angularVelocityRange": [
+                            0.0,
+                            0.0
+                        ],
+                        "billboardOffset": [
+                            0.0,
+                            0.0
+                        ],
+                        "bursts": [],
+                        "colorOverLifetime": [
+                            {
+                                "color": [
+                                    0.02976098656654358,
+                                    0.41436463594436646,
+                                    0.2677477300167084,
+                                    1.0
+                                ],
+                                "time": 0.0
+                            },
+                            {
+                                "color": [
+                                    0.004273382946848869,
+                                    0.3867403268814087,
+                                    0.22825947403907776,
+                                    1.0
+                                ],
+                                "time": 1.0
+                            }
+                        ],
+                        "coneAngle": 25.0,
+                        "debugDraw": false,
+                        "direction": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "directionMode": 2,
+                        "directionSpread": 0.0,
+                        "duration": 5.0,
+                        "emissionRate": 2.75,
+                        "emissionRateOverDistance": 0.7749999761581421,
+                        "emissionRateRange": [
+                            5.0,
+                            15.0
+                        ],
+                        "emissionShape": 1,
+                        "fsDisplayName": "Base.FS",
+                        "fsGUID": 13680123319807966343,
+                        "gravityModifier": 0.0,
+                        "gsDisplayName": "Particle.GS",
+                        "gsGUID": 698209572438075209,
+                        "heightRange": [
+                            0.10000000149011612,
+                            0.10000000149011612
+                        ],
+                        "inheritVelocity": 0.0,
+                        "lifetimeRange": [
+                            1.0,
+                            7.150000095367432
+                        ],
+                        "looping": true,
+                        "maxParticles": 1000,
+                        "orbitPoints": [],
+                        "particleSheet": false,
+                        "playOnAwake": true,
+                        "randomSeed": 220246503,
+                        "randomSeedEachPlay": false,
+                        "randomizeEmissionRate": false,
+                        "rotationOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        0.0
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        0.0
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "rotationRange": [
+                            0.0,
+                            360.0
+                        ],
+                        "shapeBoxSize": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "shapeRadius": 0.05000000074505806,
+                        "sheetColumns": 1,
+                        "sheetRows": 1,
+                        "simulationSpace": 1,
+                        "sizeOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        0.19607847929000854
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        0.19607847929000854
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        0.19607847929000854
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        0.07843142747879028
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        0.07843142747879028
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        0.07843142747879028
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "speedRange": [
+                            1.0,
+                            4.0
+                        ],
+                        "startColorMode": 1,
+                        "startColorRange": [
+                            [
+                                0.2059219479560852,
+                                0.37745100259780884,
+                                0.012951754964888096,
+                                1.0
+                            ],
+                            [
+                                0.25940394401550293,
+                                0.47058820724487305,
+                                0.013840842992067337,
+                                1.0
+                            ]
+                        ],
+                        "startDelay": 0.0,
+                        "targetPoint": [
+                            0.0,
+                            5.0,
+                            0.0
+                        ],
+                        "textureDisplayName": "dirt_01",
+                        "textureGUID": 0,
+                        "tileIndex": 0,
+                        "tileRange": [
+                            0,
+                            0
+                        ],
+                        "tileSelection": 0,
+                        "timeScale": 1.0,
+                        "transparent": true,
+                        "turbulenceFrequency": 1.0,
+                        "turbulenceStrength": 0.0,
+                        "updateRate": 0.0,
+                        "velocityOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        0.03921573981642723
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        0.03921573981642723
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        0.03921573981642723
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        0.11764705181121826
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        0.11764705181121826
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        0.11764705181121826
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "vsDisplayName": "Particle.VS",
+                        "vsGUID": 697027261207849031,
+                        "widthRange": [
+                            0.10000000149011612,
+                            0.10000000149011612
+                        ]
+                    },
+                    "id": 2,
+                    "type": "ParticleEmitterComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "amount": 1,
+                        "collectibleType": 0,
+                        "itemId": 7
+                    },
+                    "id": 3,
+                    "type": "CollectibleTypeComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "CollectibleItem.lua"
+                    },
+                    "id": 4,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 3367,
+            "name": "Goo",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.10728073120117188,
+                    -0.03331184387207031
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    2.016335964202881,
+                    2.016335964202881,
+                    2.016335964202881
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Body",
+                        "meshGUID": 6981312471415030874,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Triggerfish_Body",
+                        "textureGUID": 3873217729032528248,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 6846475175127286139,
+                        "vsName": "wavy.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 3368,
+            "name": "Body",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 32,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "collisionLayerMask": 64544,
+                        "numAabb": 0,
+                        "numObb": 0,
+                        "numSphere": 1,
+                        "scaleTriggersWithNode": true,
+                        "sphereOffX0": 0.0,
+                        "sphereOffY0": 0.0,
+                        "sphereOffZ0": 0.0,
+                        "sphereRadZ0": 3.4000000953674316
+                    },
+                    "id": 1,
+                    "type": "TriggerComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "Triggerfish_ExplosionTrigger.lua"
+                    },
+                    "id": 3,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 3369,
+            "name": "ExplosionTrigger",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "Triggerfish.lua"
+            },
+            "id": 2,
+            "type": "ScriptComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "attenuationCurve": 2,
+                "busName": "WaterSFX",
+                "doppler": false,
+                "looping": false,
+                "maxDistance": 100.0,
+                "minDistance": 1.0,
+                "pitch": 1.0800000429153442,
+                "soundGuid": 6940461806380101442,
+                "startTimeSeconds": 0.7,
+                "volumeDb": -7.360000133514404
+            },
+            "id": 3,
+            "type": "AudioEmitterComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "attenuationCurve": 2,
+                "busName": "WaterSFX",
+                "doppler": false,
+                "looping": false,
+                "maxDistance": 100.0,
+                "minDistance": 1.0,
+                "pitch": 1.0,
+                "soundGuid": 8362240538652570999,
+                "startTimeSeconds": 0.0,
+                "volumeDb": 0.0
+            },
+            "id": 4,
+            "type": "AudioEmitterComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "acceleration": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "angularVelocityRange": [
+                    0.0,
+                    0.0
+                ],
+                "billboardOffset": [
+                    0.0,
+                    0.0
+                ],
+                "bursts": [
+                    {
+                        "count": 257,
+                        "time": 0.0
+                    }
+                ],
+                "colorOverLifetime": [
+                    {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "time": 0.0
+                    },
+                    {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "time": 1.0
+                    }
+                ],
+                "coneAngle": 25.0,
+                "debugDraw": false,
+                "direction": [
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "directionMode": 0,
+                "directionSpread": 0.0,
+                "duration": 5.800000190734863,
+                "emissionRate": 10.75,
+                "emissionRateOverDistance": 0.0,
+                "emissionRateRange": [
+                    5.0,
+                    15.0
+                ],
+                "emissionShape": 0,
+                "fsDisplayName": "BrineLayer2.FS",
+                "fsGUID": 7015514721383411364,
+                "gravityModifier": 0.0,
+                "gsDisplayName": "Particle.GS",
+                "gsGUID": 698209572438075209,
+                "heightRange": [
+                    0.10000000149011612,
+                    0.10000000149011612
+                ],
+                "inheritVelocity": 0.4699999988079071,
+                "lifetimeRange": [
+                    1.0,
+                    3.2249999046325684
+                ],
+                "looping": false,
+                "maxParticles": 1000,
+                "orbitPoints": [],
+                "particleSheet": false,
+                "playOnAwake": false,
+                "randomSeed": 220246503,
+                "randomSeedEachPlay": false,
+                "randomizeEmissionRate": false,
+                "rotationOverLifetime": {
+                    "points": [
+                        {
+                            "controlPoint1": [
+                                0.0,
+                                0.6078431606292725
+                            ],
+                            "controlPoint2": [
+                                0.0,
+                                0.6078431606292725
+                            ],
+                            "position": [
+                                0.0,
+                                0.6078431606292725
+                            ]
+                        },
+                        {
+                            "controlPoint1": [
+                                1.0,
+                                0.05882355198264122
+                            ],
+                            "controlPoint2": [
+                                1.0,
+                                0.05882355198264122
+                            ],
+                            "position": [
+                                1.0,
+                                0.05882355198264122
+                            ]
+                        }
+                    ],
+                    "type": 0
+                },
+                "rotationRange": [
+                    0.0,
+                    360.0
+                ],
+                "shapeBoxSize": [
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "shapeRadius": 1.0,
+                "sheetColumns": 1,
+                "sheetRows": 1,
+                "simulationSpace": 1,
+                "sizeOverLifetime": {
+                    "points": [
+                        {
+                            "controlPoint1": [
+                                0.0,
+                                2.0
+                            ],
+                            "controlPoint2": [
+                                0.0,
+                                2.0
+                            ],
+                            "position": [
+                                0.0,
+                                2.0
+                            ]
+                        },
+                        {
+                            "controlPoint1": [
+                                -0.02660546451807022,
+                                1.1960784196853638
+                            ],
+                            "controlPoint2": [
+                                0.17339447140693665,
+                                1.1960784196853638
+                            ],
+                            "position": [
+                                0.0733945295214653,
+                                1.1960784196853638
+                            ]
+                        },
+                        {
+                            "controlPoint1": [
+                                0.07431194186210632,
+                                0.5882353186607361
+                            ],
+                            "controlPoint2": [
+                                0.27431192994117737,
+                                0.5882353186607361
+                            ],
+                            "position": [
+                                0.17431193590164185,
+                                0.5882353186607361
+                            ]
+                        },
+                        {
+                            "controlPoint1": [
+                                0.32813456654548645,
+                                0.27450981736183167
+                            ],
+                            "controlPoint2": [
+                                0.5281344652175903,
+                                0.27450981736183167
+                            ],
+                            "position": [
+                                0.428134560585022,
+                                0.27450981736183167
+                            ]
+                        },
+                        {
+                            "controlPoint1": [
+                                1.0,
+                                0.0
+                            ],
+                            "controlPoint2": [
+                                1.0,
+                                0.0
+                            ],
+                            "position": [
+                                1.0,
+                                0.0
+                            ]
+                        }
+                    ],
+                    "type": 0
+                },
+                "speedRange": [
+                    5.0,
+                    5.0
+                ],
+                "startColorMode": 1,
+                "startColorRange": [
+                    [
+                        0.15196079015731812,
+                        0.020112458616495132,
+                        0.020112458616495132,
+                        1.0
+                    ],
+                    [
+                        0.2598039507865906,
+                        0.21268264949321747,
+                        0.21268264949321747,
+                        1.0
+                    ]
+                ],
+                "startDelay": 0.0,
+                "targetPoint": [
+                    0.0,
+                    5.0,
+                    0.0
+                ],
+                "textureDisplayName": "fire_01",
+                "textureGUID": 2107883906777878600,
+                "tileIndex": 0,
+                "tileRange": [
+                    0,
+                    0
+                ],
+                "tileSelection": 0,
+                "timeScale": 1.0,
+                "transparent": true,
+                "turbulenceFrequency": 1.0,
+                "turbulenceStrength": 0.0,
+                "updateRate": 0.0,
+                "velocityOverLifetime": {
+                    "points": [
+                        {
+                            "controlPoint1": [
+                                0.0,
+                                2.0
+                            ],
+                            "controlPoint2": [
+                                0.0,
+                                2.0
+                            ],
+                            "position": [
+                                0.0,
+                                2.0
+                            ]
+                        },
+                        {
+                            "controlPoint1": [
+                                -0.060244638472795486,
+                                1.372549057006836
+                            ],
+                            "controlPoint2": [
+                                0.1397552490234375,
+                                1.372549057006836
+                            ],
+                            "position": [
+                                0.039755359292030334,
+                                1.372549057006836
+                            ]
+                        },
+                        {
+                            "controlPoint1": [
+                                0.003975532948970795,
+                                0.9215686321258545
+                            ],
+                            "controlPoint2": [
+                                0.20397555828094482,
+                                0.9215686321258545
+                            ],
+                            "position": [
+                                0.10397553443908691,
+                                0.9215686321258545
+                            ]
+                        },
+                        {
+                            "controlPoint1": [
+                                0.10183586180210114,
+                                0.5294118523597717
+                            ],
+                            "controlPoint2": [
+                                0.30183589458465576,
+                                0.5294118523597717
+                            ],
+                            "position": [
+                                0.20183585584163666,
+                                0.5294118523597717
+                            ]
+                        },
+                        {
+                            "controlPoint1": [
+                                0.2455657422542572,
+                                0.13725492358207703
+                            ],
+                            "controlPoint2": [
+                                0.44556573033332825,
+                                0.13725492358207703
+                            ],
+                            "position": [
+                                0.3455657362937927,
+                                0.13725492358207703
+                            ]
+                        },
+                        {
+                            "controlPoint1": [
+                                1.0,
+                                0.0
+                            ],
+                            "controlPoint2": [
+                                1.0,
+                                0.0
+                            ],
+                            "position": [
+                                1.0,
+                                0.0
+                            ]
+                        }
+                    ],
+                    "type": 0
+                },
+                "vsDisplayName": "Particle.VS",
+                "vsGUID": 697027261207849031,
+                "widthRange": [
+                    0.10000000149011612,
+                    0.10000000149011612
+                ]
+            },
+            "id": 5,
+            "type": "ParticleEmitterComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 3362,
+    "name": "Triggerfish",
+    "transform": {
+        "position": [
+            193.2237091064453,
+            1.184251308441162,
+            47.78641128540039
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            3.0,
+            3.0,
+            3.0
+        ]
+    }
+}

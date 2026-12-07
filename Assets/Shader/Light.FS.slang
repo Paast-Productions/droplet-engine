@@ -60,12 +60,14 @@ float4 main(FSInput vertIn) : SV_TARGET
         }
         
         float diffuse = saturate(dot(N,L));
+    
+        float attenuation = saturate(
+            1.0 - distanceToLight / max(range, 0.0001)
+        );
+
+        attenuation *= attenuation;
         
-        float attenuation = 1.0 / max(distanceToLight * distanceToLight, 0.01);
-        
-        float rangeFade = saturate(1.0 - distanceToLight / max(range, 0.0001));
-        
-        float3 lighting = diffuse * lightColor * intensity * attenuation * rangeFade; 
+        float3 lighting = diffuse * lightColor * intensity * attenuation; 
         
         totalLighting += lighting * coneAttenuation;
     }
