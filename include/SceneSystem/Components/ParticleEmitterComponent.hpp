@@ -5,6 +5,7 @@
 #include <Resource/Types/Texture2DResource.hpp>
 #include <Resource/Types/ShaderResource.hpp>
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
+#include <SceneSystem/Serialization/SceneSerializer.hpp>
 
 #include <glm/glm.hpp>
 #include <algorithm>
@@ -20,10 +21,13 @@ namespace Droplet::Scene
 		{
 			Point,
 			Sphere,
+			SphereShell,
 			Hemisphere,
+			HemisphereShell,
 			Box,
 			Cone,
-			Circle
+			Circle,
+			CircleShell
 		};
 
 		enum class SimulationSpace
@@ -44,13 +48,29 @@ namespace Droplet::Scene
 			Shape,
 			Fixed,
 			TowardsPoint,		///< Every particle is aimed at the emitter's target point
-			RandomPointInShape	///< Every particle is aimed at a random point inside the emission shape
+			RandomPointInShape,	///< Every particle is aimed at a random point inside the emission shape
+			Random
+		};
+
+		/// @brief How a particle picks its tile when the texture is a particle sheet
+		enum class TileSelection
+		{
+			Fixed,			///< Every particle uses the tile index
+			Random,			///< Each particle picks a random tile from the tile range when it spawns
+			OverLifetime	///< Each particle steps through the tile range from birth to death
 		};
 
 		struct FloatRange
 		{
 			float min = 1.0f;
 			float max = 1.0f;
+		};
+
+		/// @brief Inclusive range of tile indices, row-major from the top-left tile
+		struct TileRange
+		{
+			uint32_t min = 0;
+			uint32_t max = 0;
 		};
 
 		struct ColorRange
@@ -97,6 +117,7 @@ namespace Droplet::Scene
 			float angularVelocity = 0.0f;
 			float age = 0.0f;
 			float lifetime = 1.0f;
+			float tileRoll = 0.0f;	///< Random in [0, 1], chosen at spawn to pick a tile from the tile range
 		};
 
 		using ScalarCurve = Droplet::Math::Curves::Curve<glm::vec2>;
@@ -117,6 +138,9 @@ namespace Droplet::Scene
 		[[nodiscard]] bool IsPaused() const { return m_paused; }
 
 		[[nodiscard]] const std::vector<Particle> &GetParticles() const { return m_particles; }
+
+		void AddVelocity(const glm::vec3 &velocity);
+		void AddVelocityTowardsPoint(const glm::vec3 &point, float strength);
 
 		[[nodiscard]] float GetDuration() const { return m_duration; }
 		[[nodiscard]] bool GetLooping() const { return m_looping; }
@@ -145,8 +169,8 @@ namespace Droplet::Scene
 		void SetInheritVelocity(float inheritVelocity);
 		void SetLifetimeRange(const FloatRange &range);
 		void SetSpeedRange(const FloatRange &range);
-		void SetWidthRange(const FloatRange &range);
-		void SetHeightRange(const FloatRange &range);
+		void SetSizeRange(const FloatRange &range);
+		void SetAspectRange(const FloatRange &range);
 		void SetRotationRange(const FloatRange &range);
 		void SetBillboardOffset(const glm::vec2 &offset);
 		void SetAngularVelocityRange(const FloatRange &range);
@@ -167,6 +191,7 @@ namespace Droplet::Scene
 		void SetDirectionSpread(float angleDegrees) { m_directionSpread = std::clamp(angleDegrees, 0.0f, 180.0f); }
 		[[nodiscard]] float GetDirectionSpread() const { return m_directionSpread; }
 		void SetTargetPoint(const glm::vec3 &point) { m_targetPoint = point; }
+		void SetTargetWorldMatrix(const glm::mat4 &matrix) { m_targetWorldMatrix = matrix; }
 		[[nodiscard]] const glm::vec3 &GetTargetPoint() const { return m_targetPoint; }
 
 		void SetAcceleration(const glm::vec3 &acceleration) { m_acceleration = acceleration; }
@@ -189,20 +214,23 @@ namespace Droplet::Scene
 
 		[[nodiscard]] FloatRange GetLifetimeRange() const { return m_lifetimeRange; }
 		[[nodiscard]] FloatRange GetSpeedRange() const { return m_speedRange; }
-		[[nodiscard]] FloatRange GetWidthRange() const { return m_widthRange; }
-		[[nodiscard]] FloatRange GetHeightRange() const { return m_heightRange; }
+		[[nodiscard]] FloatRange GetSizeRange() const { return m_sizeRange; }
+		[[nodiscard]] FloatRange GetAspectRange() const { return m_aspectRange; }
 		[[nodiscard]] FloatRange GetRotationRange() const { return m_rotationRange; }
 		[[nodiscard]] glm::vec2 GetBillboardOffset() const { return m_billboardOffset; }
 		[[nodiscard]] FloatRange GetAngularVelocityRange() const { return m_angularVelocityRange; }
 		[[nodiscard]] ColorRange GetStartColorRange() const { return m_startColorRange; }
 		[[nodiscard]] StartColorMode GetStartColorMode() const { return m_startColorMode; }
 
+		[[nodiscard]] std::weak_ptr<Node> GetSortingTarget() const { return m_sortingTargetRef.GetTarget(); }
+		[[nodiscard]] int GetSortingIterations() const { return m_sortingIterations; }
+
+		void SetSortingTarget(std::weak_ptr<Node> target) { m_sortingTargetRef.SetTarget(target.lock()); }
+		void SetSortingIterations(int iterations) { m_sortingIterations = std::max(0, iterations); }
+
 		void SetShapeRadius(float radius);
 		void SetShapeBoxSize(const glm::vec3 &size);
 		void SetConeAngle(float angleDegrees);
-
-		void SetDebugDraw(bool debugDraw) { m_debugDraw = debugDraw; }
-		[[nodiscard]] bool GetDebugDraw() const { return m_debugDraw; }
 
 		void AddBurst(float time, uint32_t count);
 		void ClearBursts();
@@ -218,11 +246,30 @@ namespace Droplet::Scene
 		void SetTextureGUID(GUID guid);
 		[[nodiscard]] GUID GetTextureGUID() const { return m_texture.GetGUID(); }
 
+		static constexpr uint32_t MaxSheetDimension = 256;
+		void SetParticleSheet(bool particleSheet) { m_particleSheet = particleSheet; }
+		[[nodiscard]] bool GetParticleSheet() const { return m_particleSheet; }
+		void SetSheetColumns(uint32_t columns) { m_sheetColumns = std::clamp(columns, 1u, MaxSheetDimension); }
+		[[nodiscard]] uint32_t GetSheetColumns() const { return m_sheetColumns; }
+		void SetSheetRows(uint32_t rows) { m_sheetRows = std::clamp(rows, 1u, MaxSheetDimension); }
+		[[nodiscard]] uint32_t GetSheetRows() const { return m_sheetRows; }
+		void SetTileSelection(TileSelection selection) { m_tileSelection = selection; }
+		[[nodiscard]] TileSelection GetTileSelection() const { return m_tileSelection; }
+		void SetTileIndex(uint32_t index) { m_tileIndex = index; }
+		[[nodiscard]] uint32_t GetTileIndex() const { return m_tileIndex; }
+		void SetTileRange(const TileRange &range) { m_tileRange = range; }
+		[[nodiscard]] TileRange GetTileRange() const { return m_tileRange; }
+
 		void SetVSGUID(GUID guid);
 		void SetGSGUID(GUID guid);
 		void SetFSGUID(GUID guid);
 
 		void GenerateParticleMesh();
+
+		/// @brief Sorts the particles along a given axis using bubble sort, for better transparency rendering.
+		/// @param p_vec The axis to sort along, in world space. Does not need to be normalized.
+		/// @param p_iterations The number of bubble sort iterations to perform. More iterations = better sorting, but slower.
+		void SortAlongVector(const glm::vec3 &p_vec, int p_iterations);
 
 	protected:
 		void StartImpl() override;
@@ -233,12 +280,14 @@ namespace Droplet::Scene
 		[[nodiscard]] Droplet::Common::RenderData GetRenderDataImpl() override;
 		nlohmann::json SerializeImpl() override;
 		void DeserializeImpl(nlohmann::json p_compJson) override;
+		void ResolveReferences(SerializationContext &p_context) override;
 
 	private:
 		static ScalarCurve MakeDefaultCurve(float value);
 
 		float EvaluateCurve(const ScalarCurve &curve, float normalizedTime) const;
 		glm::vec4 EvaluateColorOverLifetime(float normalizedTime) const;
+		glm::vec4 TileUVRect(const Particle &p_particle) const;
 		float RandomFloat(float min, float max);
 		void RollEmissionRate();
 		glm::vec4 RandomStartColor();
@@ -263,11 +312,10 @@ namespace Droplet::Scene
 
 		bool m_playing = false;
 		bool m_paused = false;
-		bool m_playOnAwake = true;
+		bool m_playOnAwake = false;
 		bool m_looping = true;
 		bool m_transparent = true;
 		glm::vec2 m_billboardOffset = glm::vec2(0.0f);
-		bool m_debugDraw = false;
 		bool m_uiSelected = false;
 		float m_duration = 5.0f;
 		float m_startDelay = 0.0f;
@@ -293,6 +341,7 @@ namespace Droplet::Scene
 		glm::vec3 m_shapeBoxSize = glm::vec3(1.0f);
 		glm::vec3 m_direction = glm::vec3(0.0f, 1.0f, 0.0f);
 		glm::vec3 m_targetPoint = glm::vec3(0.0f, 5.0f, 0.0f);
+		glm::mat4 m_targetWorldMatrix{ 1.0f };
 		glm::vec3 m_acceleration = glm::vec3(0.0f);
 		glm::vec3 m_emitterVelocity = glm::vec3(0.0f);
 		glm::vec3 m_lastOwnerPosition = glm::vec3(0.0f);
@@ -301,15 +350,20 @@ namespace Droplet::Scene
 		uint32_t m_randomSeed = 0xD20B1E7u;
 		bool m_randomSeedEachPlay = false;
 
+		bool m_regenMesh = false;
+
+		SceneReference<Node> m_sortingTargetRef;
+		int m_sortingIterations = 10;
+
 		EmissionShape m_emissionShape = EmissionShape::Point;
 		SimulationSpace m_simulationSpace = SimulationSpace::World;
 		StartColorMode m_startColorMode = StartColorMode::Lerp;
 		DirectionMode m_directionMode = DirectionMode::Shape;
 		FloatRange m_lifetimeRange{ 1.0f, 2.0f };
 		FloatRange m_speedRange{ 5.0f, 5.0f };
-		FloatRange m_widthRange{ 0.1f, 0.1f };
-		FloatRange m_heightRange{ 0.1f, 0.1f };
-		FloatRange m_rotationRange{ 0.0f, 360.0f };
+		FloatRange m_sizeRange{ 0.1f, 0.1f };
+		FloatRange m_aspectRange{ 1.0f, 1.0f };
+		FloatRange m_rotationRange{ 0.0f, 0.0f };
 		FloatRange m_angularVelocityRange{ 0.0f, 0.0f };
 		ColorRange m_startColorRange{};
 
@@ -326,6 +380,12 @@ namespace Droplet::Scene
 
 		StaticResourceHandle<Texture2DResource> m_texture{};
 		std::string m_textureDisplayName = "None";
+		bool m_particleSheet = false;
+		uint32_t m_sheetColumns = 1;
+		uint32_t m_sheetRows = 1;
+		TileSelection m_tileSelection = TileSelection::Fixed;
+		uint32_t m_tileIndex = 0;
+		TileRange m_tileRange{ 0, 0 };
 
 		StaticResourceHandle<ShaderResource> m_vs{};
 		std::string m_vsDisplayName = "None";

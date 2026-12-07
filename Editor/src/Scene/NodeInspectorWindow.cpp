@@ -8,6 +8,8 @@
 #include <TransformSnapping.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
+#include <SceneSystem/Components/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <Editor/DragDropFields.hpp>
 #include <cmath>
 
@@ -15,6 +17,11 @@ using namespace Droplet::Editor;
 
 void NodeInspectorWindow::SetCurrentNode(std::weak_ptr<Droplet::Scene::Node> p_nodeToInspect)
 {
+	if (!m_isLocked)
+	{
+		m_editorContext->GetInteractionState().SelectNode(p_nodeToInspect);
+	}
+
 	m_currentNode = p_nodeToInspect;
 }
 
@@ -22,6 +29,7 @@ void NodeInspectorWindow::InitImpl()
 {
 	// Initialization for the node inspector window
 	SetName("Node Inspector");
+	ToggleToolbar(true);
 }
 
 void NodeInspectorWindow::CloseImpl()
@@ -29,18 +37,127 @@ void NodeInspectorWindow::CloseImpl()
 	// Cleanup for the node inspector window
 }
 
+void NodeInspectorWindow::RenderToolbar()
+{
+	// Unlocking is always allowed, locking needs a node to lock onto
+	const bool canToggleLock = m_isLocked || !m_currentNode.expired();
+
+	if (!canToggleLock)
+	{
+		ImGui::BeginDisabled();
+	}
+
+	bool wasLocked = m_isLocked;
+	if (wasLocked)
+	{
+		ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+	}
+
+	if (ImGui::Button(m_isLocked ? ICON_LC_LOCK : ICON_LC_LOCK_OPEN))
+	{
+		m_isLocked = !m_isLocked;
+	}
+
+	if (wasLocked)
+	{
+		ImGui::PopStyleColor();
+	}
+
+	if (ImGui::IsItemHovered())
+	{
+		ImGui::SetTooltip(m_isLocked ? "Unlock inspector" : "Lock inspector to the current node");
+	}
+
+	if (!canToggleLock)
+	{
+		ImGui::EndDisabled();
+	}
+
+	std::weak_ptr<Droplet::Scene::Node> nodeToInspect = {};
+
+	if (auto nodeShared = m_currentNode.lock(); nodeShared && ImGui::BeginMenu("Advanced"))
+	{
+		auto node = nodeShared.get();
+
+		if (ImGui::BeginMenu("Parent"))
+		{
+			auto parent = node->GetParent().lock();
+
+			if (parent)
+			{
+				if (ImGui::Button((parent->GetName() + "##Parent").c_str()))
+				{
+					nodeToInspect = parent;
+				}
+			}
+			else
+			{
+				ImGui::Text("No parent");
+			}
+
+			ImGui::EndMenu();
+		}
+
+		if (ImGui::BeginMenu("Children"))
+		{
+			auto children = node->GetChildren();
+
+			if (!children.empty())
+			{
+				int i = 0;
+				for (const auto &child : children)
+				{
+					if (ImGui::Button((child->GetName() + "##" + std::to_string(i++)).c_str()))
+					{
+						nodeToInspect = child;
+					}
+				}
+			}
+			else
+			{
+				ImGui::Text("No children");
+			}
+
+			ImGui::EndMenu();
+		}
+		
+		ImGui::EndMenu();
+	}
+
+	if (!nodeToInspect.expired())
+	{
+		SetCurrentNode(nodeToInspect);
+	}
+}
+
 void NodeInspectorWindow::RenderImpl()
 {
 	const auto &selectedNodes = m_editorContext->GetInteractionState().GetSelectedNodes();
 
+	// A locked inspector keeps its node until that node is destroyed
+	if (m_isLocked && m_currentNode.expired())
+	{
+		m_isLocked = false;
+	}
+
+	if (!m_isLocked)
+	{
+		if (selectedNodes.empty())
+		{
+			m_currentNode.reset();
+		}
+		else
+		{
+			m_currentNode = selectedNodes.back().lock();
+		}
+	}
+
 	// No selected node
-	if (selectedNodes.empty())
+	if (m_currentNode.expired())
 	{
 		ImGui::Text("Select a node");
 		return;
 	}
-
-	m_currentNode = selectedNodes.back().lock();
 
 	// Push ID
 	uintptr_t nodeNumber = (uintptr_t)(m_currentNode.lock().get());
@@ -345,11 +462,6 @@ void NodeInspectorWindow::RenderImpl()
 	}
 
 	ImGui::PopID();
-}
-
-void NodeInspectorWindow::RenderToolbar()
-{
-	// Toolbar will render here
 }
 
 bool NodeInspectorWindow::DragFloat3Snapped(const char *p_label, glm::vec3 &p_value, float p_speed, float p_snapIncrement, bool p_relative, int *p_changedAxis)

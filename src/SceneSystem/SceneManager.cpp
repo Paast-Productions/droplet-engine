@@ -12,6 +12,8 @@
 #include <Time.hpp>
 #include <Common/Camera.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/LightComponent.hpp>
+#include <Graphics/Debug/DebugDraw.hpp>
 
 using namespace Droplet::Scene;
 
@@ -340,7 +342,7 @@ std::vector<Droplet::Common::CameraRenderData> SceneManager::GetRenderData()
     ZoneScoped;
 
 	using namespace Droplet::Graphics;
-using namespace Droplet::Common;
+    using namespace Droplet::Common;
 
     std::vector<CameraRenderData> renderViews{};
     
@@ -383,6 +385,39 @@ using namespace Droplet::Common;
     return renderViews;
 }
 
+std::vector<Droplet::Common::LightData> SceneManager::GetLightData()
+{
+    ZoneScoped;
+
+    using namespace Droplet::Common;
+    std::vector<LightData> lightData;
+
+    for (auto it = m_activeScenes.begin(); it != m_activeScenes.end();)
+    {
+
+        auto scene = it->lock();
+        if (!scene)
+        {
+            it = m_activeScenes.erase(it);
+            continue;
+        }
+
+        if (!scene->IsActive())
+        {
+            it = m_activeScenes.erase(it);
+            continue;
+        }
+        
+        const auto &sceneLights = scene->GetLights();
+        
+        lightData.insert(lightData.end(), sceneLights.begin(), sceneLights.end());
+
+        ++it;
+    }
+
+    return lightData;
+}
+
 void SceneManager::PostRender()
 {
     ZoneScoped;
@@ -415,7 +450,7 @@ void SceneManager::SerializeToFile(std::shared_ptr<Scene> p_scene, const std::st
     Droplet::Core::JsonIO::Write(p_filePath, json);
 }
 
-void SceneManager::LoadFromFile(const std::string &p_filePath)
+std::weak_ptr<Scene> SceneManager::LoadFromFile(const std::string &p_filePath)
 {
     ZoneScoped;
 
@@ -429,6 +464,8 @@ void SceneManager::LoadFromFile(const std::string &p_filePath)
     }
 
     m_scenes[name] = scene;
+
+	return scene;
 }
 
 void SceneManager::LoadFromFileAsync(const std::string &p_filePath, std::function<void(std::shared_ptr<Scene>)> p_onLoaded)
@@ -672,12 +709,27 @@ std::weak_ptr<CameraComponent> SceneManager::GetMainCamera() const
 		}
 
 		const auto &cameraStack = scene->GetCameraStack();
+
+        // overlay cameras in another camera's view get tracked
+        std::unordered_set<const Node*> overlays;
+        for (const auto& cameraWeak : cameraStack)
+        {
+            if (const auto camera = cameraWeak.lock())
+            {
+                for (const std::weak_ptr<Node>& overlay :
+                     camera->GetOverlayCameras())
+                {
+                    overlays.insert(overlay.lock().get());
+                }
+            }
+        }
+        
 		for (const auto &cameraWeak : cameraStack)
 		{
 			auto camera = cameraWeak.lock();
-			if (!camera)
+            if (!camera || overlays.contains(camera->GetOwner().get()))
 			{
-				continue;
+                continue; // skip overlay cameras
 			}
 
 			if (!mainCamera || camera->GetPriority() < mainCamera->GetPriority())

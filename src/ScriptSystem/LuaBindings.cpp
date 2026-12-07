@@ -6,8 +6,12 @@
 #include <GameInput.hpp>
 #include <SDL3/SDL_scancode.h>
 #include <SDL3/SDL_video.h>
+#ifdef _EDITOR
 #include <ImGui/imgui.h>
 #include <ImGui/imgui_stdlib.h>
+#include <Editor/NodeSlot.hpp>
+#include <Editor/ComponentSlot.hpp>
+#endif
 #include <DebugDrawBindings.hpp>
 #include <BoundsBindings.hpp>
 #include <SceneBindings.hpp>
@@ -15,18 +19,20 @@
 #include <OctreeBindings.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <tracy/public/tracy/TracyLua.hpp>
-#include <Scene.hpp>
 #include <Component.hpp>
-#include <HealthComponent.hpp>
-#include <DamageComponent.hpp>
-#include <PlayerComponent.hpp>
-#include <CameraComponent.hpp>
-#include <MeshComponent.hpp>
-#include <PhysicsComponent.hpp>
-#include <Behaviour.hpp>
+#include <SceneSystem/Components/HealthComponent.hpp>
+#include <SceneSystem/Components/DamageComponent.hpp>
+#include <SceneSystem/Components/PlayerComponent.hpp>
+#include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/MeshComponent.hpp>
+#include <SceneSystem/Components/PhysicsComponent.hpp>
+#include <SceneSystem/Behaviour.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
-#include <TextComponent.hpp>
+#include <SceneSystem/Components/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/AudioEmitterComponent.hpp>
+#include <SceneSystem/Components/TextComponent.hpp>
+#include <SceneSystem/Components/UIElementComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 
@@ -35,8 +41,6 @@
 #include <tuple>
 #include <algorithm>
 #include <vector>
-
-#include "AudioBehaviour.hpp"
 
 using namespace Droplet::Script;
 using namespace Droplet::Script::Bindings;
@@ -143,14 +147,13 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			return node.GetComponent<Scene::PlayerComponent>();
 		},
 		"GetPlayerBehaviour",
-		[](Scene::Node &node) -> Scene::PlayerBehaviour*
+		[](Scene::Node& node) -> std::shared_ptr<Scene::PlayerBehaviour>
 		{
-			auto playerComponent = node.GetComponent<Scene::PlayerComponent>();
-			if (playerComponent)
-			{
-				return playerComponent->GetPlayerBehaviourLua().get();
-			}
-			return nullptr;
+			auto scene = node.GetScene();
+			if (!scene)
+				return nullptr;
+
+			return scene->GetBehaviour<Scene::PlayerBehaviour>();
 		},
 		"GetAudioBehaviour",
 		[](Scene::Node &node, const std::string &p_name) -> Scene::AudioBehaviour*
@@ -186,6 +189,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::TextComponent>();
+		},
+		"GetUIElementComponent",
+		[](Scene::Node& node)
+		{
+			return node.GetUIElementComponent();
 		}
 	);
 
@@ -206,7 +214,8 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetPlayerComponent", "PlayerComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
 		{"GetAudioBehaviour", "AudioBehaviour", {}},
-		{"GetTextComponent", "TextComponent", {}}
+		{"GetTextComponent", "TextComponent", {}},
+		{"GetUIElementComponent", "UIElementComponent", {}},
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);
@@ -869,6 +878,11 @@ void LuaBindings::RegisterGLM(sol::state_view p_luaState)
 		glm.set_function("V3Refract",
 			[](glm::vec3 p_vec1, glm::vec3 p_vec2, float p_float) {
 				return glm::refract(p_vec1, p_vec2, p_float);
+			});
+
+		glm.set_function("V3Rotate",
+			[](glm::vec3 p_vec, glm::quat p_quat) {
+				return p_quat * p_vec;
 			});
 	}
 
@@ -1605,6 +1619,15 @@ void LuaBindings::RegisterGLM(sol::state_view p_luaState)
 				{ "float", "number" }
 			}
 		},
+		{
+			"V3Rotate",
+			"Vec3",
+			true,
+			{
+				{ "vec", "Vec3" },
+				{ "quat", "Quat" }
+			}
+		},
 
 		{
 			"V4Abs",
@@ -2002,6 +2025,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 	p_luaState.new_enum<Key>(
 		"Key",
 		{
+			{"Any", Key::KeyAny},
 			{"A", Key::KeyA},
 			{"B", Key::KeyB},
 			{"C", Key::KeyC},
@@ -2073,6 +2097,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 	p_luaState.new_enum<Mouse>(
 		"Mouse",
 		{
+			{"Any", Mouse::Any},
 			{"LMB", Mouse::LMB},
 			{"RMB", Mouse::RMB}
 		}
@@ -2098,6 +2123,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 	keyDef.properties =
 	{
+		{ "Any", "Key"},
 		{ "A", "Key" },
 		{ "B", "Key" },
 		{ "C", "Key" },
@@ -2168,6 +2194,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 	mouseDef.properties =
 	{
+		{ "Any", "Mouse"},
 		{ "LMB", "Mouse" },
 		{ "RMB", "Mouse" }
 	};
@@ -2309,6 +2336,36 @@ void LuaBindings::RegisterImGui(sol::state_view p_luaState)
 
 	{
 		sol::table imgui = p_luaState.create_table("ImGui");
+
+		imgui.set_function(
+			"NodeSlot",
+			[](const std::string &p_label,
+				std::shared_ptr<Droplet::Scene::Node> p_node)
+			{
+				std::weak_ptr<Droplet::Scene::Node> node = std::move(p_node);
+				const bool changed = Droplet::Editor::NodeSlot(
+					p_label.c_str(),
+					node,
+					ImVec2(0.0f, 0.0f));
+				return std::make_tuple(changed, node.lock());
+			}
+		);
+
+		imgui.set_function(
+			"ComponentSlot",
+			[](const std::string &p_label,
+				std::shared_ptr<Droplet::Scene::Component> p_component,
+				sol::optional<std::string> p_componentType)
+			{
+				std::weak_ptr<Droplet::Scene::Component> component = std::move(p_component);
+				const bool changed = Droplet::Editor::ComponentSlotByType(
+					p_label.c_str(),
+					component,
+					p_componentType.value_or("Component"),
+					ImVec2(0.0f, 0.0f));
+				return std::make_tuple(changed, component.lock());
+			}
+		);
 
 		imgui.set_function(
 			"Begin",
@@ -2761,6 +2818,22 @@ void LuaBindings::RegisterImGui(sol::state_view p_luaState)
 				ImGui::Dummy(p_size);
 			}
 		);
+
+		LuaClassDefinition imguiDef;
+		imguiDef.name = "ImGui";
+		imguiDef.functions =
+		{
+			{ "NodeSlot", "tuple<boolean, Node | nil>", true, {
+				{ "label", "string" },
+				{ "node", "Node | nil" }
+			} },
+			{ "ComponentSlot", "tuple<boolean, Component | nil>", true, {
+				{ "label", "string" },
+				{ "component", "Component | nil" },
+				{ "componentType", "string", true }
+			} }
+		};
+		LuaBindings::PushLuaClassDefinition(imguiDef);
 	}
 #endif
 }

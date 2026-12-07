@@ -4,6 +4,7 @@
 #include "resource/io/GliFormat.hpp"
 #include "resource/io/SlangFormat.hpp"
 #include "resource/io/FontFormat.hpp"
+#include "resource/io/MaterialFormat.hpp"
 
 #include "resource/types/Texture2DResource.hpp"
 #include "resource/types/Texture3DResource.hpp"
@@ -15,6 +16,7 @@
 #include "resource/types/FontResource.hpp"
 
 #include <json/json.hpp>
+#include <iostream>
 
 namespace Droplet
 {
@@ -73,17 +75,37 @@ namespace Droplet
     //     }
     // };
     
-    // TODO: (RESOURCES) Implement material traits
-    // template<>
-    // struct ResourceLoaderTraits<MaterialResource>
-    // {
-    //     static std::unique_ptr<MaterialResource> LoadCPU(
-    //          const std::filesystem::path& p_assetPath
-    //          const nlohmann::json &p_loadSettings)
-    //     {
-    //         
-    //     }
-    // };
+    /// @brief Resource traits for MaterialResource.
+    template<>
+    struct ResourceTraits<MaterialResource>
+    {
+        static StaticResourceType GetType()
+        {
+            return StaticResourceType::Material;
+        }
+
+        static std::unique_ptr<MaterialResource> LoadCPU(
+            const std::filesystem::path &p_assetPath,
+            const std::string &p_sourceName,
+            const nlohmann::json &p_loadSettings)
+        {
+            try
+            {
+                return IO::MaterialFormat::LoadMaterial(p_assetPath, p_sourceName, p_loadSettings);
+            }
+            catch (const std::exception &exception)
+            {
+                std::cerr << "[ResourceTraits] Failed to load material '" << p_assetPath << "': "
+                          << exception.what() << '\n';
+                return nullptr;
+            }
+        }
+
+        static std::unique_ptr<MaterialResource> CreateFallback()
+        {
+            return MaterialResource::CreateFallback();
+        }
+    };
     
     // --- Meshes and Animations ---
     

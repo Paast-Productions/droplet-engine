@@ -9,7 +9,7 @@
 #include <cassert>
 #include <vector>
 
-#include "Graphics/Vulkan/Core/Context.hpp"
+#include "Graphics/Vulkan/Context/Context.hpp"
 #include "Graphics/Vulkan/Core/VulkanUtils.hpp"
 
 using namespace Droplet::Graphics::Vulkan;

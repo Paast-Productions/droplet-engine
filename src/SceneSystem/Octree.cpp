@@ -67,7 +67,8 @@ void Octree::Update()
 			}
 		}
 
-		RemoveFromTreeNode(node, m_root);
+		const auto placement = m_placements.find(nodePtr.get());
+		RemoveFromTreeNode(nodePtr.get(), placement != m_placements.end() ? &placement->second.fatBounds : nullptr, m_root);
 		
 		glm::vec3 corners[8];
 		nodeBounds.GetCorners(corners);
@@ -89,12 +90,12 @@ void Octree::AddNode(const std::weak_ptr<Node> &p_node)
 		return;
 	}
 
-	if (std::find_if(m_containedNodes.begin(), m_containedNodes.end(), [&p_node](const std::weak_ptr<Node> &n) { return n.lock() == p_node.lock(); }) != m_containedNodes.end())
+	auto nodePtr = p_node.lock();
+	if (m_containedSet.contains(nodePtr.get()))
 	{
 		return; // Node is already in the octree
 	}
-		
-	auto nodePtr = p_node.lock();
+
 	Math::OBB nodeBounds = nodePtr->GetBounds()->GetTransformedOBB(nodePtr->GetTransform().GetMatrix(Transform::Space::World));
 
 	glm::vec3 corners[8];
@@ -103,7 +104,8 @@ void Octree::AddNode(const std::weak_ptr<Node> &p_node)
 
 	fatBounds.extents += m_fatAabbMargin; // Add a margin to the fat AABB to reduce reinsertion frequency
 	
-	m_containedNodes.push_back(p_node);
+	m_containedNodes.push_back({ p_node, nodePtr.get() });
+	m_containedSet.insert(nodePtr.get());
 	m_placements[nodePtr.get()].fatBounds = fatBounds;
 	AddToTreeNode(p_node, m_root, fatBounds);
 }
@@ -116,11 +118,17 @@ void Octree::RemoveNode(const Node *p_node)
 {
 	ZoneScoped;
 
-	RemoveFromTreeNode(p_node, m_root);
+	if (p_node == nullptr || !m_containedSet.contains(p_node))
+	{
+		return;
+	}
+
+	const auto placement = m_placements.find(const_cast<Node *>(p_node));
+	RemoveFromTreeNode(p_node, placement != m_placements.end() ? &placement->second.fatBounds : nullptr, m_root);
 
 	// Remove the node from the contained nodes list
-	m_containedNodes.erase(std::remove_if(m_containedNodes.begin(), m_containedNodes.end(),
-		[&p_node](const std::weak_ptr<Node> &n) { return n.lock().get() == p_node; }), m_containedNodes.end());
+	m_containedSet.erase(p_node);
+	std::erase_if(m_containedNodes, [p_node](const ContainedNode &n) { return n.raw == p_node; });
 }
 
 void Octree::GetNodesFromCulling(const Frustum &p_frustum, std::vector<std::weak_ptr<Node>> &p_outNodes, CollisionLayer p_layerMask)
@@ -192,6 +200,11 @@ void Octree::CollectIntersected(std::vector<std::weak_ptr<Node>> &p_nodes, const
 			continue;
 		}
 
+		if (!nodePtr->IsActive())
+		{
+			continue;
+		}
+
 		if (octantContained)
 		{
 			p_nodes.push_back(node);
@@ -259,6 +272,11 @@ void Octree::CollectContained(std::vector<std::weak_ptr<Node>> &p_nodes, const F
 			continue;
 		}
 
+		if (!nodePtr->IsActive())
+		{
+			continue;
+		}
+
 		const NodeBounds *bounds = nodePtr->GetBounds();
 
 		assert(bounds != nullptr && "Node bounds are null. This should never happen.");
@@ -278,13 +296,30 @@ void Octree::CollectContained(std::vector<std::weak_ptr<Node>> &p_nodes, const F
 	}
 }
 
+// Octants containing the ray origin report distance 0. Raycast would return the exit point instead,
+// which can exceed a max length and wrongly prune an octant that still holds nodes in range.
+static RayHit RaycastOctant(const Ray &p_ray, const AABB &p_octant)
+{
+	if (Contains(p_octant, p_ray.pos))
+	{
+		return RayHit{
+			.point = p_ray.pos,
+			.normal = -p_ray.dir,
+			.distance = 0.0f,
+			.didHit = true
+		};
+	}
+
+	return Raycast(p_ray, p_octant);
+}
+
 std::weak_ptr<Node> Octree::GetNodeFromRaycast(const Ray &p_ray, RayHit *p_hit, 
-	std::vector<std::weak_ptr<Node>> *p_ignoreNodes, CollisionLayer p_layerMask)
+	std::vector<std::weak_ptr<Node>> *p_ignoreNodes, CollisionLayer p_layerMask, float p_maxLength)
 {
 	RayHit hit{};
 	std::weak_ptr<Node> node{};
 
-	RaycastNode(node, hit, p_ray, m_root, p_layerMask, p_ignoreNodes);
+	RaycastNode(node, hit, p_ray, m_root, p_layerMask, p_ignoreNodes, p_maxLength);
 
 	if (p_hit != nullptr)
 	{
@@ -294,10 +329,10 @@ std::weak_ptr<Node> Octree::GetNodeFromRaycast(const Ray &p_ray, RayHit *p_hit,
 	return node;
 }
 
-std::vector<std::weak_ptr<Node>> Octree::GetNodesFromRaycast(const Ray &p_ray, CollisionLayer p_layerMask)
+std::vector<std::weak_ptr<Node>> Octree::GetNodesFromRaycast(const Ray &p_ray, CollisionLayer p_layerMask, float p_maxLength)
 {
 	std::vector<std::weak_ptr<Node>> nodes{};
-	RaycastNodes(nodes, p_ray, m_root, p_layerMask);
+	RaycastNodes(nodes, p_ray, m_root, p_layerMask, p_maxLength);
 	return nodes;
 }
 
@@ -390,6 +425,11 @@ void Octree::CheckIntersecting(std::vector<std::weak_ptr<Node>>& p_nodes, const 
 		{
 			continue;
 		}
+
+		if (!nodePtr->IsActive())
+		{
+			continue;
+		}
 			
 		const NodeBounds *bounds = nodePtr->GetBounds();
 			
@@ -448,6 +488,11 @@ void Octree::CheckIntersecting(std::vector<std::weak_ptr<Node>> &p_nodes, const 
 		{
 			continue;
 		}
+
+		if (!nodePtr->IsActive())
+		{
+			continue;
+		}
 			
 		const NodeBounds *bounds = nodePtr->GetBounds();
 			
@@ -503,6 +548,11 @@ void Octree::CheckIntersecting(std::vector<std::weak_ptr<Node>>& p_nodes, const 
 		}
 
 		if (!LayerUtility::IsAnyLayerEnabled(p_layerMask, nodePtr->GetCollisionLayerMask()))
+		{
+			continue;
+		}
+
+		if (!nodePtr->IsActive())
 		{
 			continue;
 		}
@@ -591,22 +641,30 @@ void Octree::CollectDirtyNodes(std::vector<std::weak_ptr<Node>> &p_dirtyNodes)
 	p_dirtyNodes.clear();
 	p_dirtyNodes.reserve(m_containedNodes.size());
 
-	for (int i = 0; i < m_containedNodes.size(); i++)
-	{
-		std::weak_ptr<Node> &node = m_containedNodes[i];
-		if (node.expired())
+	std::erase_if(m_containedNodes, [this](const ContainedNode &n)
 		{
-			m_containedNodes.erase(m_containedNodes.begin() + i);
-			i--;
+			if (!n.node.expired())
+			{
+				return false;
+			}
+
+			m_containedSet.erase(n.raw);
+			return true;
+		});
+
+	for (const ContainedNode &entry : m_containedNodes)
+	{
+		auto nodePtr = entry.node.lock();
+		if (nodePtr == nullptr)
+		{
 			continue;
 		}
 
-		auto nodePtr = node.lock();
 		Transform &t = nodePtr->GetTransform();
 
-		if (nodePtr != nullptr && (t.HasBeenChanged() || t.HasPhysicsChanged()))
+		if (t.HasBeenChanged() || t.HasPhysicsChanged())
 		{
-			p_dirtyNodes.push_back(node);
+			p_dirtyNodes.push_back(entry.node);
 			t.ResetPhysicsDirty();
 			continue;
 		}
@@ -615,7 +673,7 @@ void Octree::CollectDirtyNodes(std::vector<std::weak_ptr<Node>> &p_dirtyNodes)
 
 		if (meshComp != nullptr && !m_placements[nodePtr.get()].hasUpdated && meshComp->GetMeshResource().IsReady())
 		{
-			p_dirtyNodes.push_back(node);
+			p_dirtyNodes.push_back(entry.node);
 			m_placements[nodePtr.get()].hasUpdated = true;
 			m_placements[nodePtr.get()].meshGuid = meshComp->GetMeshResource().GetGUID();
 			continue;
@@ -625,9 +683,18 @@ void Octree::CollectDirtyNodes(std::vector<std::weak_ptr<Node>> &p_dirtyNodes)
 
 void Octree::FindUniqueNodes(const std::vector<std::weak_ptr<Node>> &p_inNodes, std::vector<std::weak_ptr<Node>> &p_outNodes)
 {
-	// std::ranges::sort(p_inNodes.begin(), p_inNodes.end());
-	// p_inNodes.erase(std::ranges::unique(p_inNodes).begin(), p_inNodes.end());
-	// This for loop does the same thing as the commented code above, except this works for weak_ptr.
+	// Hash set of Nodes already present in the output, so each input is checked in O(1) while keeping first-occurrence order.
+	std::unordered_set<const Node *> seen;
+	seen.reserve(p_inNodes.size() + p_outNodes.size());
+
+	for (const std::weak_ptr<Node> &existing : p_outNodes)
+	{
+		if (auto existingPtr = existing.lock())
+		{
+			seen.insert(existingPtr.get());
+		}
+	}
+
 	for (const std::weak_ptr<Node> &node : p_inNodes)
 	{
 		auto nodePtr = node.lock();
@@ -635,15 +702,8 @@ void Octree::FindUniqueNodes(const std::vector<std::weak_ptr<Node>> &p_inNodes, 
 		{
 			continue;
 		}
-			
-		bool exists = std::ranges::any_of(
-			p_outNodes,
-			[&nodePtr](const std::weak_ptr<Node> &existing)
-			{
-				return existing.lock() == nodePtr;
-			});
-			
-		if (!exists)
+
+		if (seen.insert(nodePtr.get()).second)
 		{
 			p_outNodes.push_back(node);
 		}
@@ -748,40 +808,7 @@ void Octree::AddToTreeNode(const std::weak_ptr<Node> &p_node, const std::unique_
 	}
 }
 
-void Octree::RemoveFromTreeNode(const std::weak_ptr<Node> &p_node, const std::unique_ptr<TreeNode> &p_treeNode)
-{
-	ZoneScoped;
-
-	auto nodePtr = p_node.lock();
-	if (nodePtr == nullptr || p_treeNode == nullptr)
-	{
-		return;
-	}
-
-	// Remove target Node from local storage if present
-	auto it = std::ranges::remove_if(
-		p_treeNode->nodes,
-		[&p_node](const std::weak_ptr<Node> &node)
-		{
-			return node.lock() == p_node.lock();
-		}).begin();
-	p_treeNode->nodes.erase(it, p_treeNode->nodes.end());
-
-	// Recurse down if subdivided
-	if (p_treeNode->isSubdivided)
-	{
-		for (std::unique_ptr<TreeNode> &child : p_treeNode->children)
-		{
-			if (child != nullptr)
-			{
-				RemoveFromTreeNode(p_node, child);
-			}
-		}
-
-		TryMerge(p_treeNode);
-	}
-}
-void Octree::RemoveFromTreeNode(const Node *p_node, const std::unique_ptr<TreeNode> &p_treeNode)
+void Octree::RemoveFromTreeNode(const Node *p_node, const Math::AABB *p_placementBounds, const std::unique_ptr<TreeNode> &p_treeNode)
 {
 	ZoneScoped;
 
@@ -791,23 +818,25 @@ void Octree::RemoveFromTreeNode(const Node *p_node, const std::unique_ptr<TreeNo
 	}
 
 	// Remove target Node from local storage if present
-	auto it = std::ranges::remove_if(
-		p_treeNode->nodes,
-		[&p_node](const std::weak_ptr<Node> &node)
-		{
-			return node.lock().get() == p_node;
-		}).begin();
-	p_treeNode->nodes.erase(it, p_treeNode->nodes.end());
+	std::erase_if(p_treeNode->nodes, [p_node](const std::weak_ptr<Node> &node) { return node.lock().get() == p_node; });
 
-	// Recurse down if subdivided
+	// Recurse down if subdivided. Insertion only routes a Node into children that intersect its placement bounds,
+	// so children that do not intersect them cannot contain it.
 	if (p_treeNode->isSubdivided)
 	{
 		for (std::unique_ptr<TreeNode> &child : p_treeNode->children)
 		{
-			if (child != nullptr)
+			if (child == nullptr)
 			{
-				RemoveFromTreeNode(p_node, child);
+				continue;
 			}
+
+			if (p_placementBounds != nullptr && Intersects(*p_placementBounds, child->octant) == IntersectType::None)
+			{
+				continue;
+			}
+
+			RemoveFromTreeNode(p_node, p_placementBounds, child);
 		}
 
 		TryMerge(p_treeNode);
@@ -860,6 +889,11 @@ void Octree::CheckIntersection(std::vector<std::weak_ptr<Node>> &p_nodes, const 
 				continue;
 			}
 
+			if (!nodePtr->IsActive())
+			{
+				continue;
+			}
+
 			if (nodePtr->GetBounds()->Intersect(p_frustum, nodePtr->GetTransform().GetMatrix(Transform::Space::World)) != IntersectType::None)
 			{
 				p_nodes.push_back(node);
@@ -885,7 +919,7 @@ void Octree::CheckIntersection(std::vector<std::weak_ptr<Node>> &p_nodes, const 
 }
 
 void Octree::RaycastNode(std::weak_ptr<Node> &p_node, Math::RayHit &p_hit, const Math::Ray &p_ray, 
-	const std::unique_ptr<TreeNode> &p_treeNode, CollisionLayer p_layerMask, std::vector<std::weak_ptr<Node>> *p_ignoreNodes)
+	const std::unique_ptr<TreeNode> &p_treeNode, CollisionLayer p_layerMask, std::vector<std::weak_ptr<Node>> *p_ignoreNodes, float p_maxLength)
 {
 	if (p_treeNode == nullptr)
 	{
@@ -906,26 +940,13 @@ void Octree::RaycastNode(std::weak_ptr<Node> &p_node, Math::RayHit &p_hit, const
 				continue;
 			}
 
-			if (Contains(child->octant, p_ray.pos))
+			RayHit octantHit = RaycastOctant(p_ray, child->octant);
+			if (!octantHit.didHit || octantHit.distance > p_maxLength)
 			{
-				RayHit defaultHit = {
-					.point = p_ray.pos,
-					.normal = -p_ray.dir,
-					.distance = 0.0f,
-					.didHit = true
-				};
-				octantHits.emplace_back(defaultHit, &child);
+				continue;
 			}
-			else
-			{
-				RayHit octantHit = Raycast(p_ray, child->octant);
-				if (!octantHit.didHit)
-				{
-					continue;
-				}
 
-				octantHits.emplace_back(octantHit, &child);
-			}
+			octantHits.emplace_back(octantHit, &child);
 		}
 
 		// Sort the octant hits by distance to ensure we check the closest octants first
@@ -934,28 +955,15 @@ void Octree::RaycastNode(std::weak_ptr<Node> &p_node, Math::RayHit &p_hit, const
 				return a.first.distance < b.first.distance;
 			});
 
-		for (int i = 0; i < octantHits.size(); ++i)
+		for (const auto &[octantHit, child] : octantHits)
 		{
-			const RayHit &octantHit = octantHits[i].first;
-
-			RaycastNode(p_node, p_hit, p_ray, *octantHits[i].second, p_layerMask, p_ignoreNodes);
-
-			if (!p_hit.didHit)
+			// Octants are sorted by entry distance, so once one starts past the closest hit or max length, the rest do too
+			if (octantHit.distance > std::min(p_maxLength, p_hit.distance))
 			{
-				continue;
+				break;
 			}
 
-			if (i < octantHits.size() - 1)
-			{
-				// If we hit a node, and the hit distance is less than the next octant's distance, we can stop checking further octants
-
-				const RayHit &nextOctantHit = octantHits[i + 1].first;
-
-				if (p_hit.distance < nextOctantHit.distance)
-				{
-					break;
-				}
-			}
+			RaycastNode(p_node, p_hit, p_ray, *child, p_layerMask, p_ignoreNodes, p_maxLength);
 		}
 
 		return;
@@ -971,6 +979,11 @@ void Octree::RaycastNode(std::weak_ptr<Node> &p_node, Math::RayHit &p_hit, const
 		}
 
 		if (!LayerUtility::IsAnyLayerEnabled(p_layerMask, nodePtr->GetCollisionLayerMask()))
+		{
+			continue;
+		}
+
+		if (!nodePtr->IsActive())
 		{
 			continue;
 		}
@@ -991,7 +1004,7 @@ void Octree::RaycastNode(std::weak_ptr<Node> &p_node, Math::RayHit &p_hit, const
 
 		RayHit nodeHit = nodePtr->GetBounds()->Raycast(p_ray, nodePtr->GetTransform().GetMatrix(Transform::Space::World));
 
-		if (!nodeHit.didHit)
+		if (!nodeHit.didHit || nodeHit.distance > p_maxLength)
 		{
 			continue;
 		}
@@ -1005,15 +1018,15 @@ void Octree::RaycastNode(std::weak_ptr<Node> &p_node, Math::RayHit &p_hit, const
 }
 
 void Octree::RaycastNodes(std::vector<std::weak_ptr<Node>> &p_nodes, const Math::Ray &p_ray, 
-	const std::unique_ptr<TreeNode> &p_treeNode, CollisionLayer p_layerMask)
+	const std::unique_ptr<TreeNode> &p_treeNode, CollisionLayer p_layerMask, float p_maxLength)
 {
 	if (p_treeNode == nullptr)
 	{
 		return;
 	}
 
-	RayHit octantHit = Raycast(p_ray, p_treeNode->octant);
-	if (!octantHit.didHit)
+	RayHit octantHit = RaycastOctant(p_ray, p_treeNode->octant);
+	if (!octantHit.didHit || octantHit.distance > p_maxLength)
 	{
 		return;
 	}
@@ -1029,7 +1042,7 @@ void Octree::RaycastNodes(std::vector<std::weak_ptr<Node>> &p_nodes, const Math:
 				continue;
 			}
 
-			RaycastNodes(p_nodes, p_ray, child, p_layerMask);
+			RaycastNodes(p_nodes, p_ray, child, p_layerMask, p_maxLength);
 		}
 
 		return;
@@ -1049,9 +1062,14 @@ void Octree::RaycastNodes(std::vector<std::weak_ptr<Node>> &p_nodes, const Math:
 			continue;
 		}
 
+		if (!nodePtr->IsActive())
+		{
+			continue;
+		}
+
 		RayHit nodeHit = nodePtr->GetBounds()->Raycast(p_ray, nodePtr->GetTransform().GetMatrix(Transform::Space::World));
 
-		if (!nodeHit.didHit)
+		if (!nodeHit.didHit || nodeHit.distance > p_maxLength)
 		{
 			continue;
 		}
@@ -1079,6 +1097,11 @@ void Octree::AddAllNodeElements(std::vector<std::weak_ptr<Node>> &p_nodes,
 		}
 
 		if (!LayerUtility::IsAnyLayerEnabled(p_layerMask, nodePtr->GetCollisionLayerMask()))
+		{
+			continue;
+		}
+
+		if (!nodePtr->IsActive())
 		{
 			continue;
 		}

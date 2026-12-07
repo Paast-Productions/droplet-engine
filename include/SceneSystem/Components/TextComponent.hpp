@@ -67,6 +67,7 @@ namespace Droplet::Scene
 		
 		StaticResourceHandle<FontResource> m_font{};
 		bool m_textIsDirty = true; // Used to decide whether the text layout should be updated.
+		std::uint64_t m_fontRevision = 0; // The font revision the layout was built from
 		
 		glm::vec4 m_textColor = {1, 1, 1, 1};
 		float m_emSize = 0.5f;

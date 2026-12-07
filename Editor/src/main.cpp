@@ -31,6 +31,9 @@ const glm::vec2 C_INITSIZE = { 1280, 720 };
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 {
+	try
+	{
+		
 	// TODO: (DEBUG) Check if Tracy is enabled and if so, sleep for a few seconds to allow the profiler to connect before starting the engine
 	ZoneScopedN("Editor"); // NOTE: Scoped Tracy calls should almost always be on the first line of their scope
 
@@ -404,8 +407,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 							"    - F:             Focus view & pivot on selection\n"
 							"    - MMB:           Pan along view plane\n"
 							"    - Alt + LMB:     Rotate around pivot\n"
-							"    - Scroll:        Move along view normal at constant rate\n"
-							"    - Alt + Scroll:  Zoom towards pivot\n"
+							"    - Scroll:		  Zoom towards pivot\n"
+							"    - Alt + Scroll:  Move along view normal at constant rate\n"
 
 							"Nodes:\n"
 							"    - LMB:           Select node\n"
@@ -658,4 +661,15 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 	}
 
 	return 0;
+	}
+	catch (const std::runtime_error &e)
+	{
+		std::cerr << e.what() << "\n";
+		return -1;
+	}
+	catch (...)
+	{
+		std::cerr << "Unknown error caused program to exit!";
+		return -2;
+	}
 }

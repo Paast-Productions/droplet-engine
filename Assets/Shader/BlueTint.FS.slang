@@ -1,13 +1,13 @@
-struct PushConstants
+import "Modules/PushConstants.md.slang"; // Push Constants
+
+struct ViewProjection
 {
-    float4x4 world;
-    float4 cameraDir;
-    float4 cameraPos;
-    float32_t time;
-    uint32_t sampler;
+    float4x4 view;
+    float4x4 proj;
+    float4 clearColor;
 };
 
-[[vk::push_constant]] PushConstants pc;
+[[vk::binding(0, 0)]] ConstantBuffer<ViewProjection> viewProjection;
 
 struct FSInput 
 {
@@ -22,7 +22,7 @@ layout(set = 2, binding = 0) Sampler2D texture[];
 [shader("fragment")]
 float4 main(FSInput vertIn) : SV_TARGET
 {
-    float4 color = texture[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, -vertIn.fragTexCoord.y));
+    float4 color = texture[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y)) * pc.color;
 
     clip(color.w - 0.5);
 
@@ -31,7 +31,11 @@ float4 main(FSInput vertIn) : SV_TARGET
     float viewDotNormal = (dot(vertIn.fragNormal.xyz, camToFrag));
     color.xyz *= saturate((viewDotNormal + 1.0.rrr) / 2.0);
 
-    float4 blueTintColour = lerp(color, float4(0.00f, 0.00f, 0.3f, 1.0), saturate(length(pc.cameraPos.xyz - vertIn.wPos.xyz) / 50));
+    const float tintRange = max(pc.effectStrength, 0.0f);
+    const float tintAmount = tintRange > 0.0f
+        ? saturate(length(pc.cameraPos.xyz - vertIn.wPos.xyz) / tintRange)
+        : 0.0f;
+    float4 blueTintColour = lerp(color, viewProjection.clearColor * pc.color, tintAmount);
 
     return blueTintColour;
 }

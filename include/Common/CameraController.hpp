@@ -1,4 +1,5 @@
 #pragma once
+#include "Common/Camera.hpp"
 
 namespace Droplet::Common
 {

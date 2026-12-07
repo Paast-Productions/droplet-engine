@@ -175,6 +175,7 @@ void SkeletonComponent::BuildSkeleton(const SkinnedMeshResource *p_mesh)
     }
 
     m_builtFrom = p_mesh;
+    m_builtRevision = ResourceManager::GetInstance().GetRevision(m_skinnedMesh.GetGUID());
 }
 
 void SkeletonComponent::SyncWithResource()
@@ -187,7 +188,8 @@ void SkeletonComponent::SyncWithResource()
     if (m_skinnedMesh.IsReady())
     {
         const SkinnedMeshResource *mesh = m_skinnedMesh.Get();
-        if (mesh != m_builtFrom)
+        // A reloaded mesh is a new object (and may reuse the old address), so its revision decides too
+        if (mesh != m_builtFrom || ResourceManager::GetInstance().GetRevision(m_skinnedMesh.GetGUID()) != m_builtRevision)
         {
             BuildSkeleton(mesh);
         }
@@ -233,6 +235,12 @@ void SkeletonComponent::DrawDebugSkeleton() const
 
 void SkeletonComponent::StartImpl()
 {
+    SyncWithResource();
+}
+
+void SkeletonComponent::UpdateImpl()
+{
+    // Rebuilds the skeleton when the skinned mesh is reloaded
     SyncWithResource();
 }
 

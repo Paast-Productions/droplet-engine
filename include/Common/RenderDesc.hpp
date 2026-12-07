@@ -35,7 +35,9 @@ namespace Droplet::Common
         Contrast,    ///< amount: contrast factor (1 = unchanged)
         Invert,
         Blur,        ///< amount: radius in pixels
-        AutoExposure ///< amount: brightness the average is brought to, relative to mid grey (1 = 0.18)
+        AutoExposure,///< amount: brightness the average is brought to, relative to mid grey (1 = 0.18)
+        Noise,
+        Unknown
     };
 
     inline const char* ToString(PostEffect effect)
@@ -47,8 +49,20 @@ namespace Droplet::Common
         case PostEffect::Invert: return "Invert";
         case PostEffect::Blur: return "Blur";
         case PostEffect::AutoExposure: return "AutoExposure";
+        case PostEffect::Noise: return "Noise";
         }
         return "UNKNOWN";
+    }
+    
+    inline const PostEffect ToEnum(const std::string& p_effect)
+    {
+        if (p_effect == "Grayscale") return PostEffect::Grayscale;
+        if (p_effect == "Contrast") return PostEffect::Contrast;
+        if (p_effect == "Invert") return PostEffect::Invert;
+        if (p_effect == "Blur") return PostEffect::Blur;
+        if (p_effect == "AutoExposure") return PostEffect::AutoExposure;
+        if (p_effect == "Noise") return PostEffect::Noise;
+        return PostEffect::Unknown;
     }
 
     /// @brief One effect of a camera's chain, as the renderer receives it.
@@ -69,20 +83,32 @@ namespace Droplet::Common
         glm::vec2 uv;
     };
 
-    /// @brief How to blend texture's texels when sampling
+    /// @brief How a texture's texels and mip levels are blended when sampling
     enum class TextureFilter
     {
-        Linear,  ///< smooth; mip levels are blended too
-        Nearest  ///< blocky (pixel art); the nearest mip level is used
+        Linear,  ///< smooth
+        Nearest  ///< blocky (pixel art)
+    };
+
+    /// @brief What happens to texture coordinates outside [0, 1]
+    enum class TextureWrap
+    {
+        Repeat,
+        MirroredRepeat,
+        ClampToEdge,
+        ClampToBorder ///< transparent black
     };
 
     /// @brief How a texture is sampled; chosen per texture, like its pixels
     struct TextureSampling
     {
         bool generateMips = true;                     ///< a full mip chain is built when the texture is uploaded
-        TextureFilter filter = TextureFilter::Linear; ///< @copydoc Common::TextureFilter
+        TextureFilter filter = TextureFilter::Linear; ///< texel filtering (magnification and minification)
+        TextureFilter mipFilter = TextureFilter::Linear; ///< blending between mip levels
+        TextureWrap wrapU = TextureWrap::ClampToEdge;
+        TextureWrap wrapV = TextureWrap::ClampToEdge;
         float maxAnisotropy = 1.0f;                   ///< 1: off; clamped to what the device supports
-        bool repeat = true;                           ///< false: clamp to the edge
+        float mipLodBias = 0.0f;                      ///< added to the mip level selected when sampling
 
         friend bool operator==(const TextureSampling&, const TextureSampling&) = default;
     };

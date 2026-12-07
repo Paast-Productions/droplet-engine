@@ -2,11 +2,16 @@
 #include <Editor/ResourceSlot.hpp>
 
 #include <ImGui/imgui.h>
+#include <algorithm>
+#include <cctype>
 #include <string>
+#include <unordered_map>
 #include <Editor/DragDropFields.hpp>
+#include <Editor/ImGuiUtils.hpp>
 #include <Resource/GuidUtils.hpp>
 #include <Resource/IStaticResource.hpp>
 #include <Resource/Meta/MetaData.hpp>
+#include <resource/ResourceManager.hpp>
 
 namespace Droplet
 {
@@ -24,6 +29,7 @@ namespace Droplet
         using namespace Droplet::Editor;
 
         bool changed = false;
+        static std::unordered_map<ImGuiID, std::string> searchFilters;
 
         PushID(p_label);
         TableNextRow();
@@ -44,21 +50,92 @@ namespace Droplet
             OpenPopup("pick");
         }
 
+        const ImGuiID popupID = GetID("pick");
+        std::string &searchFilter = searchFilters[popupID];
+        SetNextWindowSize(ImVec2(320.0f, 400.0f), ImGuiCond_Appearing);
         if (BeginPopup("pick"))
         {
+            SearchBar(searchFilter, ImVec2(100.0f, 0.0f), true);
+
+            std::string lowerSearch = searchFilter;
+            std::transform(lowerSearch.begin(), lowerSearch.end(), lowerSearch.begin(),
+                [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+            const auto matchesSearch = [&lowerSearch](const std::string &name)
+            {
+                std::string lowerName = name;
+                std::transform(lowerName.begin(), lowerName.end(), lowerName.begin(),
+                    [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+                return lowerName.find(lowerSearch) != std::string::npos;
+            };
+
+            std::vector<const MetaEntry *> resources =
+                ResourceManager::GetInstance().GetRegisteredResources(p_expectedType);
+            std::sort(resources.begin(), resources.end(), [](const MetaEntry *left, const MetaEntry *right)
+            {
+                if (left->displayName != right->displayName)
+                {
+                    return left->displayName < right->displayName;
+                }
+                return left->guid < right->guid;
+            });
+            const auto matchesSlot = [p_expectedType, p_expectedShader](const MetaEntry *entry)
+            {
+                return entry && entry->type == p_expectedType &&
+                    (p_expectedType != StaticResourceType::Shader ||
+                        entry->loadSettings.value(
+                            MetaLoadSettings::C_SHADER_TYPE.key,
+                            MetaLoadSettings::C_SHADER_TYPE.defaultValue) == p_expectedShader);
+            };
+
+            BeginChild("ResourceList", ImVec2(0.0f, 300.0f), true);
+            bool hasVisibleChoice = false;
+			PushID("choices");
             for (const ResourceSlotChoice &choice : p_choices)
             {
+                if (!matchesSearch(choice.displayName))
+                {
+                    continue;
+                }
+
+				PushID(choice.guid);
                 if (Selectable(choice.displayName.c_str(), choice.guid == p_current))
                 {
                     p_outGUID = choice.guid;
                     p_outDisplayName = choice.displayName;
+                    CloseCurrentPopup();
                     changed = true;
                 }
+                PopID();
+                hasVisibleChoice = true;
             }
-            if (p_choices.empty())
+            PopID();
+
+            PushID("entries");
+            for (const MetaEntry *entry : resources)
             {
-                TextDisabled("Drop a resource here");
+                if (!matchesSlot(entry) || !matchesSearch(entry->displayName))
+                {
+                    continue;
+                }
+
+                PushID(entry->guid);
+                if (Selectable(entry->displayName.c_str(), entry->guid == p_current))
+                {
+                    p_outGUID = entry->guid;
+                    p_outDisplayName = entry->displayName;
+                    CloseCurrentPopup();
+                    changed = true;
+                }
+                PopID();
+                hasVisibleChoice = true;
             }
+            PopID();
+
+            if (!hasVisibleChoice)
+            {
+                TextDisabled(searchFilter.empty() ? "No accepted resources available" : "No matching resources");
+            }
+            EndChild();
             EndPopup();
         }
 

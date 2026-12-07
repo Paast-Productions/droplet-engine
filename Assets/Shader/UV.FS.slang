@@ -1,13 +1,4 @@
-struct PushConstants
-{
-    float4x4 world;
-    float4 cameraDir;
-    float4 cameraPos;
-    float32_t time;
-    uint32_t sampler;
-};
-
-[[vk::push_constant]] PushConstants pc;
+import "Modules/PushConstants.md.slang"; // Push Constants
 
 struct FSInput 
 {
@@ -23,5 +14,5 @@ layout(set = 2, binding = 0) Sampler2D textureArr[];
 float4 main(FSInput vertIn) : SV_TARGET
 {
     float4 color = float4(vertIn.fragTexCoord, 0.0, 1.0);
-    return color;
+    return color * pc.color;
 }

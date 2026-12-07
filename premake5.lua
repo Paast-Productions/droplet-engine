@@ -33,25 +33,29 @@ workspace "DropletEngine"
     filter "configurations:release"
         runtime "Release"
         defines { "NDEBUG" }
+        symbols "Off"
         optimize "On"
     filter "configurations:deploy"
         runtime "Release"
         defines { "NDEBUG", "DEPLOY" }
 		optimize "Full"
+        linktimeoptimization "On"
 		symbols "Off"
     filter {}
 
     if _OPTIONS["game"] then
-        defines { "_GAME" }
+        defines { "_GAME", "IMGUI_DISABLE" }
     else
         defines { "_EDITOR" }
     end
 
     filter "system:linux"
-        buildoptions { "-fopenmp" }
+        buildoptions { "-fopenmp", "-pipe" }
         linkoptions { "-fopenmp" }
     filter "system:windows"
         buildoptions { "/openmp" }
+    filter { "system:windows", "configurations:debug" }
+        linkoptions { "/DEBUG:FASTLINK" }
     filter {}
 
 -- [[ PATHS ]] --

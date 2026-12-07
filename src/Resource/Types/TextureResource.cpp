@@ -53,4 +53,15 @@ namespace Droplet
     {
         return m_pixelData;
     }
+
+    void TextureResource::SetSamplerSettings(const SamplerSettings &p_settings)
+    {
+        m_samplerSettings = p_settings;
+    }
+
+    const TextureResource::SamplerSettings &TextureResource::GetSamplerSettings() const
+    {
+        return m_samplerSettings;
+    }
 }
+

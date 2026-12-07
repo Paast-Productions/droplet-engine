@@ -69,7 +69,7 @@ namespace Droplet::Graphics::Vulkan
     /// @brief Size of an effect's step buffer in bytes.
     inline constexpr std::uint64_t STEP_BUFFER_SIZE{16};
 
-    /// @brief One pass of an effect.
+    /// @brief One pass of an effect
     struct EffectStep
     {
         PostProcess::Effect effect{PostProcess::Effect::Passthrough}; ///< the shader code it runs
