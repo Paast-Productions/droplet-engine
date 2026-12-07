@@ -2148,8 +2148,11 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 		"MouseReleased", &GameInput::MouseReleased,
 		"GetCursorX", &GameInput::GetCursorX,
 		"GetCursorY", &GameInput::GetCursorY,
-		"GetDeltaMouseX", &GameInput::GetDeltaMouseX,
-		"GetDeltaMouseY", &GameInput::GetDeltaMouseY
+		// scripts only see mouse movement while the game owns the mouse (locked, no menu open)
+		"GetDeltaMouseX", [](const GameInput& p_input) { return p_input.GameOwnsMouse() ? p_input.GetDeltaMouseX() : 0.0f; },
+		"GetDeltaMouseY", [](const GameInput& p_input) { return p_input.GameOwnsMouse() ? p_input.GetDeltaMouseY() : 0.0f; },
+		"IsCursorLocked", &GameInput::GameOwnsMouse,
+		"SetCursorLocked", &GameInput::SetGameCursorLocked
 	);
 
 	LuaClassDefinition keyDef;
@@ -2252,7 +2255,9 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 		{ "GetCursorX", "number", {} },
 		{ "GetCursorY", "number", {} },
 		{ "GetDeltaMouseX", "number", {} },
-		{ "GetDeltaMouseY", "number", {} }
+		{ "GetDeltaMouseY", "number", {} },
+		{ "IsCursorLocked", "boolean", {} },
+		{ "SetCursorLocked", "nil", {{ "locked", "boolean" }} }
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(inputDef);
