@@ -5,7 +5,13 @@
             "guid": 3067039457033091561,
             "loadFlags": 3,
             "loadSettings": {
-                "generate_mipmaps": true
+                "filter": 0,
+                "generate_mipmaps": true,
+                "max_anisotropy": 8.0,
+                "mip_filter": 0,
+                "mip_lod_bias": 5.0,
+                "wrap_u": 2,
+                "wrap_v": 2
             },
             "sourceName": "Ronny",
             "type": 1

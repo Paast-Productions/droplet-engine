@@ -1,4 +1,14 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/GpuBuffers.md.slang";
+
+struct ViewProjection
+{
+    float4x4 view;
+    float4x4 proj;
+    float4 clearColor;
+};
+
+[[vk::binding(0, 0)]] ConstantBuffer<ViewProjection> viewProjection;
 
 struct FSInput 
 {
@@ -17,22 +27,21 @@ struct LightData
     float4 directionAndCos;
     float outerCos;
     uint32_t type;
+    uint32_t[2] padding;
 }
-
-layout(set = 1, binding = 0) StructuredBuffer<LightData> lights;
 
 [shader("fragment")]
 float4 main(FSInput vertIn) : SV_TARGET
 {
-    float4 color = texture[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y));
+    float4 color = texture[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y)) * pc.color;
 
     clip(color.w - 0.5);
 
-       float3 totalLighting = float3(0.0, 0.0, 0.0);
+    float3 totalLighting = float3(0.0, 0.0, 0.0);
 
     for (int i = 0; i < pc.lightCount; i++)
     {
-        LightData light = lights[i];
+        LightData light = LoadElement<LightData>(pc.lightBuffer, i);
 
 
         float3 lightPos = light.positionAndRange.xyz;
@@ -62,7 +71,7 @@ float4 main(FSInput vertIn) : SV_TARGET
 
         float diffuse = saturate(dot(N,L));
     
-        float attenuation = saturate(
+        float attenuation = saturate(   
             1.0 - distanceToLight / max(range, 0.0001)
         );
 
@@ -74,8 +83,13 @@ float4 main(FSInput vertIn) : SV_TARGET
     }
 
     color.xyz *= totalLighting;
-    float4 blueTintColour = lerp(color, pc.clearColor, saturate(pow(length(pc.cameraPos.xyz - vertIn.wPos.xyz) / 150, 1.75)));
-    //float4 blueTintColour = lerp(color, pc.clearColor, saturate(length(pc.cameraPos.xyz - vertIn.wPos.xyz) / 50));
+
+    const float tintRange = max(pc.effectStrength, 0.0f);
+    const float tintAmount = tintRange > 0.0f
+        ? saturate(length(pc.cameraPos.xyz - vertIn.wPos.xyz) / tintRange)
+        : 0.0f;
+
+    float4 blueTintColour = lerp(color, viewProjection.clearColor, tintAmount);
 
     return blueTintColour;
 }
