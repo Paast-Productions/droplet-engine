@@ -53,7 +53,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 812,
+                    "id": 2,
                     "name": "Logo",
                     "transform": {
                         "position": [
@@ -102,7 +102,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 813,
+                    "id": 3,
                     "name": "PressAnyKey",
                     "transform": {
                         "position": [
@@ -157,7 +157,7 @@
                                     1920,
                                     1080
                                 ],
-                                "targetId": 2448646827145088378
+                                "targetId": 2046014786211432022
                             },
                             "id": 1,
                             "type": "CameraComponent"
@@ -200,14 +200,14 @@
                             "active": false,
                             "data": {
                                 "data": "",
-                                "filepath": "MainMenu.lua"
+                                "filepath": "MainMenuScripts/MainMenu.lua"
                             },
                             "id": 3,
                             "type": "ScriptComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 814,
+                    "id": 4,
                     "name": "CameraOrthographic",
                     "transform": {
                         "position": [
@@ -270,7 +270,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 815,
+                    "id": 5,
                     "name": "TempBackground",
                     "transform": {
                         "position": [
@@ -296,7 +296,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 811,
+            "id": 1,
             "name": "Foreground",
             "transform": {
                 "position": [
@@ -348,7 +348,7 @@
                                 "debugDraw": false,
                                 "drawLayerMask": 65535,
                                 "overlayCameras": [
-                                    814
+                                    4
                                 ],
                                 "postEffects": [],
                                 "priority": -2,
@@ -356,14 +356,14 @@
                                     1920,
                                     1080
                                 ],
-                                "targetId": 3435214702533648013
+                                "targetId": 4854158552313599737
                             },
                             "id": 1,
                             "type": "CameraComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 817,
+                    "id": 7,
                     "name": "CameraPerspective",
                     "transform": {
                         "position": [
@@ -441,7 +441,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 820,
+                                    "id": 10,
                                     "name": "DroneHatPropeller",
                                     "transform": {
                                         "position": [
@@ -502,7 +502,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 819,
+                            "id": 9,
                             "name": "DroneHat",
                             "transform": {
                                 "position": [
@@ -767,7 +767,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 821,
+                            "id": 11,
                             "name": "New Node",
                             "transform": {
                                 "position": [
@@ -828,7 +828,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 818,
+                    "id": 8,
                     "name": "Drone",
                     "transform": {
                         "position": [
@@ -891,7 +891,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 822,
+                    "id": 12,
                     "name": "Lab",
                     "transform": {
                         "position": [
@@ -954,7 +954,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 823,
+                    "id": 13,
                     "name": "Ground",
                     "transform": {
                         "position": [
@@ -989,7 +989,7 @@
                                     "data": {
                                         "alignment": 0,
                                         "anchor": 0,
-                                        "displayText": "New Game",
+                                        "displayText": "Play",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
                                         "lineHeight": 1.0,
@@ -1006,7 +1006,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 825,
+                            "id": 15,
                             "name": "NewGame",
                             "transform": {
                                 "position": [
@@ -1038,7 +1038,7 @@
                                     "data": {
                                         "alignment": 0,
                                         "anchor": 0,
-                                        "displayText": "Load Game",
+                                        "displayText": "-------",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
                                         "lineHeight": 1.0,
@@ -1055,7 +1055,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 826,
+                            "id": 16,
                             "name": "LoadGame",
                             "transform": {
                                 "position": [
@@ -1104,7 +1104,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 827,
+                            "id": 17,
                             "name": "Credits",
                             "transform": {
                                 "position": [
@@ -1153,7 +1153,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 828,
+                            "id": 18,
                             "name": "Quit",
                             "transform": {
                                 "position": [
@@ -1216,7 +1216,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 829,
+                            "id": 19,
                             "name": "D.R.O.N.E.",
                             "transform": {
                                 "position": [
@@ -1279,7 +1279,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 830,
+                            "id": 20,
                             "name": "Logo",
                             "transform": {
                                 "position": [
@@ -1305,7 +1305,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 824,
+                    "id": 14,
                     "name": "UI",
                     "transform": {
                         "position": [
@@ -1368,7 +1368,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 831,
+                    "id": 21,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1431,7 +1431,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 832,
+                    "id": 22,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1477,7 +1477,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 833,
+                    "id": 23,
                     "name": "Light",
                     "transform": {
                         "position": [
@@ -1540,7 +1540,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 834,
+                    "id": 24,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1603,7 +1603,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 835,
+                    "id": 25,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1669,7 +1669,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 837,
+                            "id": 27,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -1732,7 +1732,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 838,
+                            "id": 28,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -1795,7 +1795,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 839,
+                            "id": 29,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1858,7 +1858,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 840,
+                            "id": 30,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1921,7 +1921,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 841,
+                            "id": 31,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1984,7 +1984,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 842,
+                            "id": 32,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2047,7 +2047,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 843,
+                            "id": 33,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2110,7 +2110,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 844,
+                            "id": 34,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2173,7 +2173,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 845,
+                            "id": 35,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2236,7 +2236,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 846,
+                            "id": 36,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2299,7 +2299,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 847,
+                            "id": 37,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -2362,7 +2362,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 848,
+                            "id": 38,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2425,7 +2425,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 849,
+                            "id": 39,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2488,7 +2488,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 850,
+                            "id": 40,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2551,7 +2551,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 851,
+                            "id": 41,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2614,7 +2614,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 852,
+                            "id": 42,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2677,7 +2677,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 853,
+                            "id": 43,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2740,7 +2740,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 854,
+                            "id": 44,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -2803,7 +2803,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 855,
+                            "id": 45,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2866,7 +2866,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 856,
+                            "id": 46,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2929,7 +2929,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 857,
+                            "id": 47,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2992,7 +2992,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 858,
+                            "id": 48,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3055,7 +3055,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 859,
+                            "id": 49,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3118,7 +3118,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 860,
+                            "id": 50,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3181,7 +3181,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 861,
+                            "id": 51,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3244,7 +3244,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 862,
+                            "id": 52,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3307,7 +3307,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 863,
+                            "id": 53,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -3370,7 +3370,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 864,
+                            "id": 54,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3433,7 +3433,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 865,
+                            "id": 55,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3496,7 +3496,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 866,
+                            "id": 56,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3559,7 +3559,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 867,
+                            "id": 57,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3622,7 +3622,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 868,
+                            "id": 58,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3685,7 +3685,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 869,
+                            "id": 59,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3748,7 +3748,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 870,
+                            "id": 60,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -3811,7 +3811,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 871,
+                            "id": 61,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3874,7 +3874,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 872,
+                            "id": 62,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3937,7 +3937,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 873,
+                            "id": 63,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4000,7 +4000,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 874,
+                            "id": 64,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4063,7 +4063,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 875,
+                            "id": 65,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4126,7 +4126,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 876,
+                            "id": 66,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4189,7 +4189,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 877,
+                            "id": 67,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4252,7 +4252,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 878,
+                            "id": 68,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4315,7 +4315,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 879,
+                            "id": 69,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -4378,7 +4378,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 880,
+                            "id": 70,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4441,7 +4441,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 881,
+                            "id": 71,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -4504,7 +4504,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 882,
+                            "id": 72,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4567,7 +4567,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 883,
+                            "id": 73,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4630,7 +4630,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 884,
+                            "id": 74,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4693,7 +4693,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 885,
+                            "id": 75,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4756,7 +4756,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 886,
+                            "id": 76,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4819,7 +4819,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 887,
+                            "id": 77,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4882,7 +4882,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 888,
+                            "id": 78,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4945,7 +4945,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 889,
+                            "id": 79,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -5008,7 +5008,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 890,
+                            "id": 80,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -5071,7 +5071,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 891,
+                            "id": 81,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -5134,7 +5134,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 892,
+                            "id": 82,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -5197,7 +5197,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 893,
+                            "id": 83,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -5260,7 +5260,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 894,
+                            "id": 84,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -5323,7 +5323,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 895,
+                            "id": 85,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -5386,7 +5386,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 896,
+                            "id": 86,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -5412,7 +5412,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 836,
+                    "id": 26,
                     "name": "Kelp",
                     "transform": {
                         "position": [
@@ -5680,7 +5680,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 898,
+                            "id": 88,
                             "name": "Particles",
                             "transform": {
                                 "position": [
@@ -5741,7 +5741,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 897,
+                    "id": 87,
                     "name": "VolcanoMedium",
                     "transform": {
                         "position": [
@@ -6009,7 +6009,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 900,
+                            "id": 90,
                             "name": "Particles",
                             "transform": {
                                 "position": [
@@ -6070,7 +6070,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 899,
+                    "id": 89,
                     "name": "VolcanoMedium",
                     "transform": {
                         "position": [
@@ -6096,7 +6096,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 816,
+            "id": 6,
             "name": "Background",
             "transform": {
                 "position": [
