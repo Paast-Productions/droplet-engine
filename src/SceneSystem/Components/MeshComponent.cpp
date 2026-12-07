@@ -27,33 +27,40 @@ using namespace Droplet::Scene;
 #ifdef _EDITOR
 namespace
 {
-    /// @brief Target of every camera in the scene as a texture choice
-    std::vector<ResourceSlotChoice> CameraChoices(const std::vector<std::shared_ptr<Node>> &p_roots) 
-    {
-        std::vector<ResourceSlotChoice> choices;
-        const auto addCameras = [&choices](const std::shared_ptr<Node> &p_node) 
-        {
-            for (const auto &camera : p_node->GetComponents<CameraComponent>())
-            {
-                if (camera->GetTarget().id != C_INVALID_GUID)
-                {
-                    choices.push_back( {"Camera: " + p_node->GetName(), camera->GetTarget().id});
-                }
-            }
-        };
+    /// @brief Target of every camera in the acitve scenes as a texture choice
+	std::vector<ResourceSlotChoice> CameraChoices(const std::vector<std::weak_ptr<Droplet::Scene::Scene>> &p_scenes)
+	{
+		std::vector<ResourceSlotChoice> choices;
+		for (const auto &weakScene : p_scenes)
+		{
+			if (const auto scene = weakScene.lock())
+			{
 
-        for (const auto &root : p_roots) 
-        {
-            if (!root)
-                continue;
-            addCameras(root);
-            for (const auto &child : root->GetChildren(true))
-            {
-                addCameras(child);
-            }
-        }
-        return choices;
-    }
+				const auto addCameras = [&choices](const std::shared_ptr<Node> &p_node)
+					{
+						for (const auto &camera : p_node->GetComponents<CameraComponent>())
+						{
+							if (camera->GetTarget().id != C_INVALID_GUID)
+							{
+								choices.push_back({ "Camera: " + p_node->GetName(), camera->GetTarget().id });
+							}
+						}
+					};
+
+				for (const auto &root : scene->GetRoots())
+				{
+					if (!root)
+						continue;
+					addCameras(root);
+					for (const auto &child : root->GetChildren(true))
+					{
+						addCameras(child);
+					}
+				}
+			}
+		}
+		return choices;
+	}
 }
 #endif
 
@@ -259,8 +266,9 @@ void MeshComponent::RenderUIImpl()
 		}
 
 		const auto scene = GetOwner()->GetScene();
+		auto sceneManager = scene->GetSceneManager();
 		const std::vector<ResourceSlotChoice> cameraChoices = scene
-			? CameraChoices(scene->GetRoots())
+			? CameraChoices(sceneManager->GetActiveScenes())
 			: std::vector<ResourceSlotChoice>{};
 
 		if (BeginTable("MaterialOverrideProps", 2, ImGuiTableFlags_SizingStretchProp))
