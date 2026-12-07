@@ -1,0 +1,12 @@
+{
+    "resources": [
+        {
+            "displayName": "Base",
+            "guid": 7126385393904317515,
+            "loadFlags": 1,
+            "loadSettings": {},
+            "sourceName": "Base",
+            "type": 7
+        }
+    ]
+}

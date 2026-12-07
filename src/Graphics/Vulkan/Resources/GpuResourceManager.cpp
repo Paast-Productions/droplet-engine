@@ -2,7 +2,7 @@
 /// @brief Vulkan::GpuResourceManager implementation: creation, upload and eviction.
 #include "Graphics/Vulkan/Resources/GpuResourceManager.hpp"
 
-#include "Graphics/Vulkan/Core/Context.hpp"
+#include "Graphics/Vulkan/Context/Context.hpp"
 
 #include <algorithm>
 #include <array>
@@ -36,6 +36,28 @@ namespace Droplet::Graphics::Vulkan
             case Common::PixelFormat::RGBA32_FLOAT: return vk::Format::eR32G32B32A32Sfloat;
             }
             throw std::invalid_argument("Unknown or unsupported PixelFormat");
+        }
+
+        vk::Filter ToVk(Common::TextureFilter filter)
+        {
+            return filter == Common::TextureFilter::Nearest ? vk::Filter::eNearest : vk::Filter::eLinear;
+        }
+
+        vk::SamplerMipmapMode ToVkMipmapMode(Common::TextureFilter mipFilter)
+        {
+            return mipFilter == Common::TextureFilter::Nearest ? vk::SamplerMipmapMode::eNearest : vk::SamplerMipmapMode::eLinear;
+        }
+
+        vk::SamplerAddressMode ToVk(Common::TextureWrap wrap)
+        {
+            switch (wrap)
+            {
+            case Common::TextureWrap::Repeat: return vk::SamplerAddressMode::eRepeat;
+            case Common::TextureWrap::MirroredRepeat: return vk::SamplerAddressMode::eMirroredRepeat;
+            case Common::TextureWrap::ClampToEdge: return vk::SamplerAddressMode::eClampToEdge;
+            case Common::TextureWrap::ClampToBorder: return vk::SamplerAddressMode::eClampToBorder;
+            }
+            throw std::invalid_argument("Unknown TextureWrap");
         }
 
         /// @brief A cube of edge 2 * halfExtent around the origin: four vertices per face with the face's normal,
@@ -116,7 +138,9 @@ namespace Droplet::Graphics::Vulkan
 
                 Residency& residency = resource->residency;
                 if (residency.lastUsedFrame == frameIndex)
+                {
                     residency.lastUsedRetireValues = frameRetireValues;
+                }
 
                 if (!residency.pinned && frameIndex - residency.lastUsedFrame >= idleFrames)
                 {
@@ -156,7 +180,8 @@ namespace Droplet::Graphics::Vulkan
         constexpr std::array<std::uint8_t, 4> MAGENTA{ 255, 0, 255, 255 };
         const std::vector<std::byte> checker = MakeChecker(64, 8, BLUE, MAGENTA);
         m_placeholderTexture = CreateTexture(64, 64, Common::PixelFormat::RGBA8_SRGB, checker,
-                                             Common::TextureSampling{ .filter = Common::TextureFilter::Nearest });
+                                             Common::TextureSampling{ .filter = Common::TextureFilter::Nearest,
+                                                                      .mipFilter = Common::TextureFilter::Nearest });
 
         // objects that have no texture at all
         constexpr std::array<std::byte, 4> whitePixel{
@@ -173,29 +198,30 @@ namespace Droplet::Graphics::Vulkan
     vk::Sampler GpuResourceManager::GetOrCreateSampler(const Common::TextureSampling& sampling)
     {
         // generateMips does not change the sampler: maxLod is unclamped, so it works with any number of levels
-        const auto sameFilteringAs = [&sampling](const CachedSampler& cached)
+        Common::TextureSampling key = sampling;
+        key.generateMips = true;
+        if (const auto cachedIt = std::ranges::find_if(m_samplers, [&key](const CachedSampler& cached)
+            {
+                return cached.sampling == key;
+            }); cachedIt != m_samplers.end())
         {
-            return cached.sampling.filter == sampling.filter && cached.sampling.repeat == sampling.repeat
-                && cached.sampling.maxAnisotropy == sampling.maxAnisotropy;
-        };
-        if (const auto cachedIt = std::ranges::find_if(m_samplers, sameFilteringAs); cachedIt != m_samplers.end())
             return *cachedIt->sampler;
+        }
 
-        const bool nearest = sampling.filter == Common::TextureFilter::Nearest;
-        const vk::Filter filter = nearest ? vk::Filter::eNearest : vk::Filter::eLinear;
-        const vk::SamplerAddressMode addressMode =
-            sampling.repeat ? vk::SamplerAddressMode::eRepeat : vk::SamplerAddressMode::eClampToEdge;
+        const vk::SamplerAddressMode addressU = ToVk(sampling.wrapU);
+        const vk::SamplerAddressMode addressV = ToVk(sampling.wrapV);
         const float anisotropy = std::clamp(sampling.maxAnisotropy, 1.0f, m_context->GetMaxSamplerAnisotropy());
 
         m_samplers.push_back({
-            .sampling = sampling,
+            .sampling = key,
             .sampler = vk::raii::Sampler(m_context->GetDevice(), vk::SamplerCreateInfo{
-                .magFilter = filter,
-                .minFilter = filter,
-                .mipmapMode = nearest ? vk::SamplerMipmapMode::eNearest : vk::SamplerMipmapMode::eLinear,
-                .addressModeU = addressMode,
-                .addressModeV = addressMode,
-                .addressModeW = addressMode,
+                .magFilter = ToVk(sampling.filter),
+                .minFilter = ToVk(sampling.filter),
+                .mipmapMode = ToVkMipmapMode(sampling.mipFilter),
+                .addressModeU = addressU,
+                .addressModeV = addressV,
+                .addressModeW = addressU,
+                .mipLodBias = sampling.mipLodBias,
                 .anisotropyEnable = anisotropy > 1.0f ? vk::True : vk::False,
                 .maxAnisotropy = anisotropy,
                 .maxLod = vk::LodClampNone,
@@ -226,14 +252,18 @@ namespace Droplet::Graphics::Vulkan
     void GpuResourceManager::Pin(Render::TextureHandle handle)
     {
         if (GpuTexture* texture = m_textures.Get(handle))
+        {
             texture->residency.pinned = true;
+        }
     }
 
     Render::MeshHandle GpuResourceManager::CreateMesh(
         std::span<const std::byte> vertexData, std::uint32_t vertexStride, std::span<const std::uint32_t> indices)
     {
         if (vertexData.empty() || vertexStride == 0 || vertexData.size() % vertexStride != 0)
+        {
             throw std::invalid_argument("Mesh has no vertices, or its data is not whole vertices");
+        }
 
         GpuMesh gpu;
         gpu.vertexCount = static_cast<std::uint32_t>(vertexData.size() / vertexStride);
@@ -283,10 +313,14 @@ namespace Droplet::Graphics::Vulkan
     {
         const auto cachedMesh = m_meshLookup.find(id);
         if (cachedMesh == m_meshLookup.end())
+        {
             return {};
+        }
         GpuMesh* existing = m_meshes.Get(cachedMesh->second);
         if (!existing)
+        {
             return {};
+        }
         MarkUsed(existing->residency);
         return cachedMesh->second;
     }
@@ -295,10 +329,14 @@ namespace Droplet::Graphics::Vulkan
     {
         const auto cachedTexture = m_textureLookup.find(id);
         if (cachedTexture == m_textureLookup.end())
+        {
             return {};
+        }
         GpuTexture* existing = m_textures.Get(cachedTexture->second);
         if (!existing)
+        {
             return {};
+        }
         MarkUsed(existing->residency);
         return cachedTexture->second;
     }
@@ -325,7 +363,9 @@ namespace Droplet::Graphics::Vulkan
             if (GpuMesh* resident = m_meshes.Get(residentIt->second))
             {
                 if (resident->residency.revision >= upload.revision)
+                {
                     return residentIt->second;
+                }
 
                 // an older revision: it leaves the pool now and is destroyed once the GPU is past its last use (uploads
                 // run before anything is resolved this frame, so this frame does not use it)
@@ -348,7 +388,9 @@ namespace Droplet::Graphics::Vulkan
             if (GpuTexture* resident = m_textures.Get(residentIt->second))
             {
                 if (resident->residency.revision >= upload.revision)
+                {
                     return residentIt->second;
+                }
 
                 // as for meshes; DrawPass retires the old texture's material set when it hears of the release
                 const QueueTimelineValues retireValues = resident->residency.lastUsedRetireValues;
@@ -403,12 +445,16 @@ namespace Droplet::Graphics::Vulkan
         for (const auto& [id, handle] : m_meshLookup)
         {
             if (const GpuMesh* mesh = m_meshes.Get(handle))
+            {
                 resident.meshes.push_back({ .id = id, .revision = mesh->residency.revision });
+            }
         }
         for (const auto& [id, handle] : m_textureLookup)
         {
             if (const GpuTexture* texture = m_textures.Get(handle))
+            {
                 resident.textures.push_back({ .id = id, .revision = texture->residency.revision });
+            }
         }
     }
 
@@ -419,7 +465,9 @@ namespace Droplet::Graphics::Vulkan
             if (GpuMesh* resident = m_meshes.Get(residentIt->second))
             {
                 if (resident->residency.revision >= mesh.revision)
+                {
                     return residentIt->second;
+                }
 
                 // an older revision, not used yet this frame: destroyed once the GPU is past its last use
                 const QueueTimelineValues retireValues = resident->residency.lastUsedRetireValues;
@@ -455,10 +503,14 @@ namespace Droplet::Graphics::Vulkan
     {
         const auto residentIt = m_dynamicMeshLookup.find(id);
         if (residentIt == m_dynamicMeshLookup.end())
+        {
             return {};
+        }
         GpuMesh* resident = m_meshes.Get(residentIt->second);
         if (!resident)
+        {
             return {};
+        }
         MarkUsed(resident->residency);
         return residentIt->second;
     }
@@ -490,10 +542,14 @@ namespace Droplet::Graphics::Vulkan
     {
         const auto cachedTarget = m_targetLookup.find(id);
         if (cachedTarget == m_targetLookup.end())
+        {
             return {};
+        }
         GpuRenderTarget* existing = m_targets.Get(cachedTarget->second);
         if (!existing)
+        {
             return {};
+        }
         MarkUsed(existing->residency);
         return cachedTarget->second;
     }
