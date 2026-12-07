@@ -38,9 +38,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     clip(color.w - 0.5);
     
     const float tintRange = max(pc.effectStrength, 0.0f);
-    const float tintAmount = tintRange > 0.0f
-        ? saturate(length(pc.cameraPos.xyz - vertIn.wPos.xyz) / tintRange)
-        : 0.0f;
+    const float tintAmount = tintRange > 0.0f ? saturate(pow(length(pc.cameraPos.xyz - vertIn.wPos.xyz) / tintRange, 1.0)) : 0.0f;
 
     if (tintAmount < 1.0f)
     {
