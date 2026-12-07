@@ -20,10 +20,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 13680123319807966343,
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Plane",
                                 "meshGUID": 10065599574837318982,
                                 "tcs": 0,
@@ -42,7 +53,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 622,
+                    "id": 182,
                     "name": "Logo",
                     "transform": {
                         "position": [
@@ -61,7 +72,8 @@
                             10.000000953674316,
                             10.000000953674316
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": false,
@@ -71,9 +83,13 @@
                         {
                             "active": true,
                             "data": {
+                                "alignment": 0,
+                                "anchor": 0,
                                 "displayText": "Press any button to start",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     1.0,
                                     1.0,
@@ -86,7 +102,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 623,
+                    "id": 183,
                     "name": "PressAnyKey",
                     "transform": {
                         "position": [
@@ -105,7 +121,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -133,13 +150,14 @@
                                 ],
                                 "debugDraw": false,
                                 "drawLayerMask": 65535,
+                                "overlayCameras": [],
                                 "postEffects": [],
                                 "priority": -1,
                                 "resolution": [
                                     1920,
                                     1080
                                 ],
-                                "targetId": 1873093491717540447
+                                "targetId": 8063034074316205787
                             },
                             "id": 1,
                             "type": "CameraComponent"
@@ -147,10 +165,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 13680123319807966343,
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Cube",
                                 "meshGUID": 17470227938033865898,
                                 "tcs": 0,
@@ -178,7 +207,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 624,
+                    "id": 184,
                     "name": "CameraOrthographic",
                     "transform": {
                         "position": [
@@ -197,20 +226,32 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
-                    "active": true,
+                    "active": false,
                     "children": [],
                     "collisionLayerMask": 1,
                     "components": [
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 13680123319807966343,
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Plane",
                                 "meshGUID": 10065599574837318982,
                                 "tcs": 0,
@@ -229,7 +270,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 625,
+                    "id": 185,
                     "name": "Background",
                     "transform": {
                         "position": [
@@ -248,13 +289,14 @@
                             1.0000001192092896,
                             10.80000114440918
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 621,
+            "id": 181,
             "name": "FirstScene",
             "transform": {
                 "position": [
@@ -273,7 +315,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -304,20 +347,23 @@
                                 ],
                                 "debugDraw": false,
                                 "drawLayerMask": 65535,
+                                "overlayCameras": [
+                                    184
+                                ],
                                 "postEffects": [],
                                 "priority": -2,
                                 "resolution": [
                                     1920,
                                     1080
                                 ],
-                                "targetId": 3077730737253473209
+                                "targetId": 8755464689948209675
                             },
                             "id": 1,
                             "type": "CameraComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 627,
+                    "id": 187,
                     "name": "CameraPerspective",
                     "transform": {
                         "position": [
@@ -336,7 +382,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -352,10 +399,21 @@
                                         {
                                             "active": true,
                                             "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
                                                 "fs": 5121821445021654134,
                                                 "fsName": "Light.FS",
                                                 "gs": 0,
                                                 "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
                                                 "meshDisplayName": "DroneHatPropeller",
                                                 "meshGUID": 1009707168330389059,
                                                 "tcs": 0,
@@ -383,7 +441,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 630,
+                                    "id": 190,
                                     "name": "DroneHatPropeller",
                                     "transform": {
                                         "position": [
@@ -402,7 +460,8 @@
                                             1.0,
                                             1.0
                                         ]
-                                    }
+                                    },
+                                    "worldSpace": false
                                 }
                             ],
                             "collisionLayerMask": 1,
@@ -410,10 +469,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "DroneHat",
                                         "meshGUID": 7579230180171768502,
                                         "tcs": 0,
@@ -432,7 +502,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 629,
+                            "id": 189,
                             "name": "DroneHat",
                             "transform": {
                                 "position": [
@@ -451,7 +521,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -469,6 +540,10 @@
                                         "angularVelocityRange": [
                                             0.0,
                                             0.0
+                                        ],
+                                        "aspectRange": [
+                                            1.0,
+                                            1.0
                                         ],
                                         "billboardOffset": [
                                             0.0,
@@ -496,7 +571,6 @@
                                             }
                                         ],
                                         "coneAngle": 25.0,
-                                        "debugDraw": false,
                                         "direction": [
                                             0.0,
                                             1.0,
@@ -517,10 +591,6 @@
                                         "gravityModifier": 0.0,
                                         "gsDisplayName": "Particle.GS",
                                         "gsGUID": 698209572438075209,
-                                        "heightRange": [
-                                            0.10000000149011612,
-                                            0.10000000149011612
-                                        ],
                                         "inheritVelocity": 0.0,
                                         "lifetimeRange": [
                                             1.0,
@@ -613,6 +683,11 @@
                                             ],
                                             "type": 0
                                         },
+                                        "sizeRange": [
+                                            0.10000000149011612,
+                                            0.10000000149011612
+                                        ],
+                                        "sortIterations": 10,
                                         "speedRange": [
                                             5.0,
                                             5.0
@@ -685,18 +760,14 @@
                                             "type": 0
                                         },
                                         "vsDisplayName": "Particle.VS",
-                                        "vsGUID": 697027261207849031,
-                                        "widthRange": [
-                                            0.10000000149011612,
-                                            0.10000000149011612
-                                        ]
+                                        "vsGUID": 697027261207849031
                                     },
                                     "id": 1,
                                     "type": "ParticleEmitterComponent"
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 631,
+                            "id": 191,
                             "name": "New Node",
                             "transform": {
                                 "position": [
@@ -715,7 +786,8 @@
                                     1.0000015497207642,
                                     1.0000011920928955
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -723,10 +795,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Drone",
                                 "meshGUID": 11502053657790986835,
                                 "tcs": 0,
@@ -745,7 +828,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 628,
+                    "id": 188,
                     "name": "Drone",
                     "transform": {
                         "position": [
@@ -754,17 +837,18 @@
                             7.0
                         ],
                         "rotation": [
-                            -0.52070552110672,
-                            -0.09838823974132538,
-                            -0.8333030343055725,
-                            0.15745411813259125
+                            -0.5207054615020752,
+                            -0.09838822484016418,
+                            -0.833302915096283,
+                            0.15745410323143005
                         ],
                         "scale": [
                             1.0,
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -774,10 +858,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Cylinder.004",
                                 "meshGUID": 17990721949996262870,
                                 "tcs": 0,
@@ -796,7 +891,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 632,
+                    "id": 192,
                     "name": "Lab",
                     "transform": {
                         "position": [
@@ -815,7 +910,8 @@
                             0.5,
                             0.4999999403953552
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -825,10 +921,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Seafloor",
                                 "meshGUID": 783955779018406974,
                                 "tcs": 0,
@@ -847,7 +954,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 633,
+                    "id": 193,
                     "name": "Ground",
                     "transform": {
                         "position": [
@@ -866,7 +973,8 @@
                             3.0,
                             5.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -879,9 +987,13 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "alignment": 0,
+                                        "anchor": 0,
                                         "displayText": "New Game",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
                                         "textColor": [
                                             1.0,
                                             1.0,
@@ -894,7 +1006,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 635,
+                            "id": 195,
                             "name": "NewGame",
                             "transform": {
                                 "position": [
@@ -913,7 +1025,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -923,9 +1036,13 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "alignment": 0,
+                                        "anchor": 0,
                                         "displayText": "Load Game",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
                                         "textColor": [
                                             1.0,
                                             1.0,
@@ -938,7 +1055,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 636,
+                            "id": 196,
                             "name": "LoadGame",
                             "transform": {
                                 "position": [
@@ -957,7 +1074,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -967,9 +1085,13 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "alignment": 0,
+                                        "anchor": 0,
                                         "displayText": "Credits",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
                                         "textColor": [
                                             1.0,
                                             1.0,
@@ -982,7 +1104,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 637,
+                            "id": 197,
                             "name": "Credits",
                             "transform": {
                                 "position": [
@@ -1001,7 +1123,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1011,9 +1134,13 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "alignment": 0,
+                                        "anchor": 0,
                                         "displayText": "Quit",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
                                         "textColor": [
                                             1.0,
                                             1.0,
@@ -1026,7 +1153,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 638,
+                            "id": 198,
                             "name": "Quit",
                             "transform": {
                                 "position": [
@@ -1045,7 +1172,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1055,10 +1183,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 13680123319807966343,
                                         "fsName": "Base.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "Plane",
                                         "meshGUID": 10065599574837318982,
                                         "tcs": 0,
@@ -1077,7 +1216,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 639,
+                            "id": 199,
                             "name": "D.R.O.N.E.",
                             "transform": {
                                 "position": [
@@ -1096,7 +1235,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1106,10 +1246,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 13680123319807966343,
                                         "fsName": "Base.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "Plane",
                                         "meshGUID": 10065599574837318982,
                                         "tcs": 0,
@@ -1128,7 +1279,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 640,
+                            "id": 200,
                             "name": "Logo",
                             "transform": {
                                 "position": [
@@ -1147,13 +1298,14 @@
                                     1.999999761581421,
                                     1.999999761581421
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 634,
+                    "id": 194,
                     "name": "UI",
                     "transform": {
                         "position": [
@@ -1172,7 +1324,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -1182,10 +1335,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Rock",
                                 "meshGUID": 4011034188648480238,
                                 "tcs": 0,
@@ -1204,7 +1368,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 641,
+                    "id": 201,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1223,7 +1387,8 @@
                             5.0,
                             5.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -1233,10 +1398,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Rock",
                                 "meshGUID": 4011034188648480238,
                                 "tcs": 0,
@@ -1255,7 +1431,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 642,
+                    "id": 202,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1274,7 +1450,8 @@
                             5.0,
                             5.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -1300,7 +1477,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 643,
+                    "id": 203,
                     "name": "Light",
                     "transform": {
                         "position": [
@@ -1319,7 +1496,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -1329,10 +1507,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Rock",
                                 "meshGUID": 4011034188648480238,
                                 "tcs": 0,
@@ -1351,7 +1540,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 644,
+                    "id": 204,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1370,7 +1559,8 @@
                             5.0,
                             5.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -1380,10 +1570,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Rock",
                                 "meshGUID": 4011034188648480238,
                                 "tcs": 0,
@@ -1402,7 +1603,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 645,
+                    "id": 205,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1421,7 +1622,8 @@
                             8.0,
                             8.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -1434,10 +1636,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "LargeKelp",
                                         "meshGUID": 4412153412144208407,
                                         "tcs": 0,
@@ -1456,7 +1669,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 647,
+                            "id": 207,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -1475,7 +1688,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1485,10 +1699,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "SmallKelp",
                                         "meshGUID": 3377220498417546825,
                                         "tcs": 0,
@@ -1507,7 +1732,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 648,
+                            "id": 208,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -1526,7 +1751,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1536,10 +1762,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -1558,7 +1795,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 649,
+                            "id": 209,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1577,7 +1814,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1587,10 +1825,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -1609,7 +1858,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 650,
+                            "id": 210,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1628,7 +1877,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1638,10 +1888,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -1660,7 +1921,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 651,
+                            "id": 211,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1679,7 +1940,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1689,10 +1951,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -1711,7 +1984,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 652,
+                            "id": 212,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1730,7 +2003,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1740,10 +2014,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "TallKelp",
                                         "meshGUID": 4337836062518405061,
                                         "tcs": 0,
@@ -1762,7 +2047,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 653,
+                            "id": 213,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -1781,7 +2066,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1791,10 +2077,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -1813,7 +2110,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 654,
+                            "id": 214,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1832,7 +2129,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1842,10 +2140,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -1864,7 +2173,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 655,
+                            "id": 215,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1883,7 +2192,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1893,10 +2203,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -1915,7 +2236,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 656,
+                            "id": 216,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1934,7 +2255,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1944,10 +2266,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "SmallKelp",
                                         "meshGUID": 3377220498417546825,
                                         "tcs": 0,
@@ -1966,7 +2299,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 657,
+                            "id": 217,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -1985,7 +2318,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1995,10 +2329,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "TallKelp",
                                         "meshGUID": 4337836062518405061,
                                         "tcs": 0,
@@ -2017,7 +2362,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 658,
+                            "id": 218,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2036,7 +2381,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2046,10 +2392,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "LargeKelp",
                                         "meshGUID": 4412153412144208407,
                                         "tcs": 0,
@@ -2068,7 +2425,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 659,
+                            "id": 219,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2087,7 +2444,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2097,10 +2455,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "TallKelp",
                                         "meshGUID": 4337836062518405061,
                                         "tcs": 0,
@@ -2119,7 +2488,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 660,
+                            "id": 220,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2138,7 +2507,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2148,10 +2518,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -2170,7 +2551,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 661,
+                            "id": 221,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2189,7 +2570,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2199,10 +2581,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "LargeKelp",
                                         "meshGUID": 4412153412144208407,
                                         "tcs": 0,
@@ -2221,7 +2614,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 662,
+                            "id": 222,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2240,7 +2633,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2250,10 +2644,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "LargeKelp",
                                         "meshGUID": 4412153412144208407,
                                         "tcs": 0,
@@ -2272,7 +2677,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 663,
+                            "id": 223,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2291,7 +2696,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2301,10 +2707,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "SmallKelp",
                                         "meshGUID": 3377220498417546825,
                                         "tcs": 0,
@@ -2323,7 +2740,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 664,
+                            "id": 224,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -2342,7 +2759,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2352,10 +2770,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -2374,7 +2803,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 665,
+                            "id": 225,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2393,7 +2822,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2403,10 +2833,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -2425,7 +2866,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 666,
+                            "id": 226,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2444,7 +2885,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2454,10 +2896,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -2476,7 +2929,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 667,
+                            "id": 227,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2495,7 +2948,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2505,10 +2959,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -2527,7 +2992,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 668,
+                            "id": 228,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2546,7 +3011,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2556,10 +3022,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "TallKelp",
                                         "meshGUID": 4337836062518405061,
                                         "tcs": 0,
@@ -2578,7 +3055,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 669,
+                            "id": 229,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2597,7 +3074,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2607,10 +3085,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -2629,7 +3118,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 670,
+                            "id": 230,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2648,7 +3137,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2658,10 +3148,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -2680,7 +3181,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 671,
+                            "id": 231,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2699,7 +3200,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2709,10 +3211,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -2731,7 +3244,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 672,
+                            "id": 232,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2750,7 +3263,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2760,10 +3274,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "SmallKelp",
                                         "meshGUID": 3377220498417546825,
                                         "tcs": 0,
@@ -2782,7 +3307,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 673,
+                            "id": 233,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -2801,7 +3326,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2811,10 +3337,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "TallKelp",
                                         "meshGUID": 4337836062518405061,
                                         "tcs": 0,
@@ -2833,7 +3370,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 674,
+                            "id": 234,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2852,7 +3389,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2862,10 +3400,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "LargeKelp",
                                         "meshGUID": 4412153412144208407,
                                         "tcs": 0,
@@ -2884,7 +3433,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 675,
+                            "id": 235,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2903,7 +3452,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2913,10 +3463,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "TallKelp",
                                         "meshGUID": 4337836062518405061,
                                         "tcs": 0,
@@ -2935,7 +3496,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 676,
+                            "id": 236,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2954,7 +3515,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2964,10 +3526,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -2986,7 +3559,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 677,
+                            "id": 237,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3005,7 +3578,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3015,10 +3589,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "LargeKelp",
                                         "meshGUID": 4412153412144208407,
                                         "tcs": 0,
@@ -3037,7 +3622,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 678,
+                            "id": 238,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3056,7 +3641,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3066,10 +3652,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "LargeKelp",
                                         "meshGUID": 4412153412144208407,
                                         "tcs": 0,
@@ -3088,7 +3685,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 679,
+                            "id": 239,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3107,7 +3704,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3117,10 +3715,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "SmallKelp",
                                         "meshGUID": 3377220498417546825,
                                         "tcs": 0,
@@ -3139,7 +3748,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 680,
+                            "id": 240,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -3158,7 +3767,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3168,10 +3778,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -3190,7 +3811,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 681,
+                            "id": 241,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3209,7 +3830,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3219,10 +3841,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -3241,7 +3874,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 682,
+                            "id": 242,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3260,7 +3893,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3270,10 +3904,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -3292,7 +3937,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 683,
+                            "id": 243,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3311,7 +3956,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3321,10 +3967,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -3343,7 +4000,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 684,
+                            "id": 244,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3362,7 +4019,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3372,10 +4030,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "TallKelp",
                                         "meshGUID": 4337836062518405061,
                                         "tcs": 0,
@@ -3394,7 +4063,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 685,
+                            "id": 245,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3413,7 +4082,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3423,10 +4093,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -3445,7 +4126,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 686,
+                            "id": 246,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3464,7 +4145,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3474,10 +4156,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -3496,7 +4189,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 687,
+                            "id": 247,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3515,7 +4208,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3525,10 +4219,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -3547,7 +4252,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 688,
+                            "id": 248,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3566,7 +4271,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3576,10 +4282,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "SmallKelp",
                                         "meshGUID": 3377220498417546825,
                                         "tcs": 0,
@@ -3598,7 +4315,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 689,
+                            "id": 249,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -3617,7 +4334,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3627,10 +4345,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "TallKelp",
                                         "meshGUID": 4337836062518405061,
                                         "tcs": 0,
@@ -3649,7 +4378,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 690,
+                            "id": 250,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3668,7 +4397,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3678,10 +4408,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "LargeKelp",
                                         "meshGUID": 4412153412144208407,
                                         "tcs": 0,
@@ -3700,7 +4441,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 691,
+                            "id": 251,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3719,7 +4460,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3729,10 +4471,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "TallKelp",
                                         "meshGUID": 4337836062518405061,
                                         "tcs": 0,
@@ -3751,7 +4504,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 692,
+                            "id": 252,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3770,7 +4523,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3780,10 +4534,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -3802,7 +4567,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 693,
+                            "id": 253,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3821,7 +4586,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3831,10 +4597,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -3853,7 +4630,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 694,
+                            "id": 254,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3872,7 +4649,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3882,10 +4660,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -3904,7 +4693,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 695,
+                            "id": 255,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3923,7 +4712,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3933,10 +4723,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -3955,7 +4756,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 696,
+                            "id": 256,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3974,7 +4775,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3984,10 +4786,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -4006,7 +4819,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 697,
+                            "id": 257,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4025,7 +4838,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4035,10 +4849,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "TallKelp",
                                         "meshGUID": 4337836062518405061,
                                         "tcs": 0,
@@ -4057,7 +4882,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 698,
+                            "id": 258,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4076,7 +4901,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4086,10 +4912,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -4108,7 +4945,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 699,
+                            "id": 259,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4127,7 +4964,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4137,10 +4975,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -4159,7 +5008,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 700,
+                            "id": 260,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4178,7 +5027,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4188,10 +5038,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -4210,7 +5071,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 701,
+                            "id": 261,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4229,7 +5090,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4239,10 +5101,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "SmallKelp",
                                         "meshGUID": 3377220498417546825,
                                         "tcs": 0,
@@ -4261,7 +5134,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 702,
+                            "id": 262,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -4280,7 +5153,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4290,10 +5164,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "TallKelp",
                                         "meshGUID": 4337836062518405061,
                                         "tcs": 0,
@@ -4312,7 +5197,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 703,
+                            "id": 263,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4331,7 +5216,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4341,10 +5227,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "LargeKelp",
                                         "meshGUID": 4412153412144208407,
                                         "tcs": 0,
@@ -4363,7 +5260,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 704,
+                            "id": 264,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -4382,7 +5279,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4392,10 +5290,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "TallKelp",
                                         "meshGUID": 4337836062518405061,
                                         "tcs": 0,
@@ -4414,7 +5323,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 705,
+                            "id": 265,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4433,7 +5342,8 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4443,10 +5353,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "VeryTallKelp",
                                         "meshGUID": 220951642492553788,
                                         "tcs": 0,
@@ -4465,7 +5386,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 706,
+                            "id": 266,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4484,13 +5405,14 @@
                                     1.5,
                                     1.5
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 646,
+                    "id": 206,
                     "name": "Kelp",
                     "transform": {
                         "position": [
@@ -4509,7 +5431,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -4530,6 +5453,10 @@
                                         "angularVelocityRange": [
                                             0.0,
                                             0.0
+                                        ],
+                                        "aspectRange": [
+                                            1.0,
+                                            1.0
                                         ],
                                         "billboardOffset": [
                                             0.0,
@@ -4557,7 +5484,6 @@
                                             }
                                         ],
                                         "coneAngle": 25.0,
-                                        "debugDraw": false,
                                         "direction": [
                                             0.0,
                                             1.0,
@@ -4578,10 +5504,6 @@
                                         "gravityModifier": 0.0,
                                         "gsDisplayName": "Particle.GS",
                                         "gsGUID": 698209572438075209,
-                                        "heightRange": [
-                                            0.10000000149011612,
-                                            0.10000000149011612
-                                        ],
                                         "inheritVelocity": 0.0,
                                         "lifetimeRange": [
                                             2.0,
@@ -4674,6 +5596,11 @@
                                             ],
                                             "type": 0
                                         },
+                                        "sizeRange": [
+                                            0.10000000149011612,
+                                            0.10000000149011612
+                                        ],
+                                        "sortIterations": 10,
                                         "speedRange": [
                                             5.0,
                                             5.0
@@ -4746,18 +5673,14 @@
                                             "type": 0
                                         },
                                         "vsDisplayName": "Particle.VS",
-                                        "vsGUID": 697027261207849031,
-                                        "widthRange": [
-                                            0.10000000149011612,
-                                            0.10000000149011612
-                                        ]
+                                        "vsGUID": 697027261207849031
                                     },
                                     "id": 1,
                                     "type": "ParticleEmitterComponent"
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 708,
+                            "id": 268,
                             "name": "Particles",
                             "transform": {
                                 "position": [
@@ -4776,7 +5699,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -4784,10 +5708,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Geyser",
                                 "meshGUID": 15770750368057616550,
                                 "tcs": 0,
@@ -4806,7 +5741,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 707,
+                    "id": 267,
                     "name": "VolcanoMedium",
                     "transform": {
                         "position": [
@@ -4825,7 +5760,8 @@
                             2.0,
                             2.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -4846,6 +5782,10 @@
                                         "angularVelocityRange": [
                                             0.0,
                                             0.0
+                                        ],
+                                        "aspectRange": [
+                                            1.0,
+                                            1.0
                                         ],
                                         "billboardOffset": [
                                             0.0,
@@ -4873,7 +5813,6 @@
                                             }
                                         ],
                                         "coneAngle": 25.0,
-                                        "debugDraw": false,
                                         "direction": [
                                             0.0,
                                             1.0,
@@ -4894,10 +5833,6 @@
                                         "gravityModifier": 0.0,
                                         "gsDisplayName": "Particle.GS",
                                         "gsGUID": 698209572438075209,
-                                        "heightRange": [
-                                            0.10000000149011612,
-                                            0.10000000149011612
-                                        ],
                                         "inheritVelocity": 0.0,
                                         "lifetimeRange": [
                                             2.0,
@@ -4990,6 +5925,11 @@
                                             ],
                                             "type": 0
                                         },
+                                        "sizeRange": [
+                                            0.10000000149011612,
+                                            0.10000000149011612
+                                        ],
+                                        "sortIterations": 10,
                                         "speedRange": [
                                             5.0,
                                             5.0
@@ -5062,18 +6002,14 @@
                                             "type": 0
                                         },
                                         "vsDisplayName": "Particle.VS",
-                                        "vsGUID": 697027261207849031,
-                                        "widthRange": [
-                                            0.10000000149011612,
-                                            0.10000000149011612
-                                        ]
+                                        "vsGUID": 697027261207849031
                                     },
                                     "id": 1,
                                     "type": "ParticleEmitterComponent"
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 710,
+                            "id": 270,
                             "name": "Particles",
                             "transform": {
                                 "position": [
@@ -5092,7 +6028,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -5100,10 +6037,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Geyser",
                                 "meshGUID": 15770750368057616550,
                                 "tcs": 0,
@@ -5122,7 +6070,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 709,
+                    "id": 269,
                     "name": "VolcanoMedium",
                     "transform": {
                         "position": [
@@ -5141,13 +6089,14 @@
                             3.0,
                             3.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 626,
+            "id": 186,
             "name": "SecondScene",
             "transform": {
                 "position": [
@@ -5166,7 +6115,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "version": 1
