@@ -51,10 +51,7 @@ function ApplyCheckmark(selectedUpgrade, marked)
                 if child2:GetName() == selectedUpgrade then
                     for _, mark in ipairs(child2:GetChildren()) do
                         if mark:GetName() == "Mark" then
-                            print("name", mark:GetName())
-                            print("SetActive", mark:IsActiveSelf())
                             mark:SetActiveSelf(marked)
-                            print("SetActive2", mark:IsActiveSelf())
                         end
                     end
                 end
@@ -349,8 +346,6 @@ function UpdateInventoryDisplay()
             SetAmountText(node, countInventory, 0, true)
         end
     end
-
-    --SetUpgradeButtonColor(0, 0, 0, 0)
 end
 
 function UpdateSelectedTab()

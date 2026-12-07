@@ -1,4 +1,9 @@
 {
+    "gravity": [
+        0.0,
+        -9.8100004196167,
+        0.0
+    ],
     "name": "InsideBoatScene",
     "octreeExt": 100.0,
     "octreeMaxDepth": 6,
@@ -37,7 +42,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 595,
+                    "id": 257,
                     "name": "Pipes",
                     "transform": {
                         "position": [
@@ -114,7 +119,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 597,
+                            "id": 259,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -123,10 +128,10 @@
                                     -0.03041219711303711
                                 ],
                                 "rotation": [
-                                    0.9999703764915466,
-                                    0.007710580248385668,
-                                    -3.711029261665999e-09,
-                                    1.890672729487619e-09
+                                    0.9999702572822571,
+                                    0.007710579317063093,
+                                    -3.711028817576789e-09,
+                                    1.890672507443014e-09
                                 ],
                                 "scale": [
                                     1.0000537633895874,
@@ -187,7 +192,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 598,
+                            "id": 260,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -196,10 +201,10 @@
                                     -0.00011396408081054688
                                 ],
                                 "rotation": [
-                                    0.9999703764915466,
-                                    0.007710583508014679,
-                                    -3.711132734451894e-09,
-                                    1.8918748789786832e-09
+                                    0.9999702572822571,
+                                    0.007710582576692104,
+                                    -3.7111322903626842e-09,
+                                    1.8918746569340783e-09
                                 ],
                                 "scale": [
                                     1.0,
@@ -252,7 +257,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 599,
+                            "id": 261,
                             "name": "InteractionNode",
                             "transform": {
                                 "position": [
@@ -303,7 +308,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 600,
+                            "id": 262,
                             "name": "Ladderhatch",
                             "transform": {
                                 "position": [
@@ -328,7 +333,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 596,
+                    "id": 258,
                     "name": "Ladder",
                     "transform": {
                         "position": [
@@ -353,9 +358,9 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 601,
+                    "id": 263,
                     "name": "BoatBridgeLight",
-                    "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\BoatBridgeLight.json",
+                    "prefab": "BoatBridgeLight.json",
                     "transform": {
                         "position": [
                             -1.3516198160701265e-09,
@@ -379,9 +384,9 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 603,
+                    "id": 265,
                     "name": "BoatBridgeLight",
-                    "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\BoatBridgeLight.json",
+                    "prefab": "BoatBridgeLight.json",
                     "transform": {
                         "position": [
                             0.0,
@@ -405,9 +410,9 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 605,
+                    "id": 267,
                     "name": "BoatBridgeLight",
-                    "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\BoatBridgeLight.json",
+                    "prefab": "BoatBridgeLight.json",
                     "transform": {
                         "position": [
                             0.0,
@@ -477,7 +482,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 594,
+            "id": 256,
             "name": "BoatInside",
             "transform": {
                 "position": [
@@ -534,7 +539,7 @@
                                 }
                             ],
                             "drawLayer": 32,
-                            "id": 609,
+                            "id": 271,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -559,7 +564,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 608,
+                    "id": 270,
                     "name": "Body",
                     "transform": {
                         "position": [
@@ -613,7 +618,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 611,
+                            "id": 273,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -688,7 +693,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 612,
+                            "id": 274,
                             "name": "Camera",
                             "transform": {
                                 "position": [
@@ -713,7 +718,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 610,
+                    "id": 272,
                     "name": "Head",
                     "transform": {
                         "position": [
@@ -799,7 +804,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 607,
+            "id": 269,
             "name": "BasePlayer",
             "transform": {
                 "position": [
@@ -862,7 +867,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 614,
+                    "id": 276,
                     "name": "wheel",
                     "transform": {
                         "position": [
@@ -913,7 +918,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 615,
+                    "id": 277,
                     "name": "enginePart1",
                     "transform": {
                         "position": [
@@ -964,7 +969,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 616,
+                    "id": 278,
                     "name": "Postit",
                     "transform": {
                         "position": [
@@ -989,9 +994,9 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 617,
+                    "id": 279,
                     "name": "BlackParticleSystem",
-                    "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\BlackParticleSystem.json",
+                    "prefab": "BlackParticleSystem.json",
                     "transform": {
                         "position": [
                             -0.1888667345046997,
@@ -1015,9 +1020,9 @@
                     "active": false,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 625,
+                    "id": 287,
                     "name": "WhiteParticleSystem",
-                    "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\WhiteParticleSystem.json",
+                    "prefab": "WhiteParticleSystem.json",
                     "transform": {
                         "position": [
                             -0.16809773445129395,
@@ -1067,7 +1072,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 633,
+                    "id": 295,
                     "name": "EnginePart2",
                     "transform": {
                         "position": [
@@ -1187,7 +1192,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 613,
+            "id": 275,
             "name": "engine",
             "transform": {
                 "position": [
@@ -1238,7 +1243,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 634,
+            "id": 296,
             "name": "Postit",
             "transform": {
                 "position": [
@@ -1314,7 +1319,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 636,
+                    "id": 298,
                     "name": "Crate Mesh",
                     "transform": {
                         "position": [
@@ -1342,9 +1347,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 638,
+                            "id": 300,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.03775334358215332,
@@ -1368,9 +1373,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 639,
+                            "id": 301,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.03775334358215332,
@@ -1394,9 +1399,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 640,
+                            "id": 302,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.03775334358215332,
@@ -1420,9 +1425,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 641,
+                            "id": 303,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.03775334358215332,
@@ -1446,9 +1451,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 642,
+                            "id": 304,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.03775334358215332,
@@ -1472,9 +1477,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 643,
+                            "id": 305,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.03775334358215332,
@@ -1498,9 +1503,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 644,
+                            "id": 306,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.03775334358215332,
@@ -1524,9 +1529,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 645,
+                            "id": 307,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.1601104736328125,
@@ -1550,9 +1555,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 646,
+                            "id": 308,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.24932074546813965,
@@ -1576,9 +1581,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 647,
+                            "id": 309,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.10405826568603516,
@@ -1602,9 +1607,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 648,
+                            "id": 310,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.10405826568603516,
@@ -1628,9 +1633,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 649,
+                            "id": 311,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.10405826568603516,
@@ -1654,9 +1659,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 650,
+                            "id": 312,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.10405826568603516,
@@ -1680,9 +1685,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 651,
+                            "id": 313,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.10405826568603516,
@@ -1706,9 +1711,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 652,
+                            "id": 314,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.10405826568603516,
@@ -1732,9 +1737,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 653,
+                            "id": 315,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.10405826568603516,
@@ -1758,9 +1763,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 654,
+                            "id": 316,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.1601104736328125,
@@ -1784,9 +1789,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 655,
+                            "id": 317,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.1601104736328125,
@@ -1810,9 +1815,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 656,
+                            "id": 318,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.1601104736328125,
@@ -1836,9 +1841,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 657,
+                            "id": 319,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.1601104736328125,
@@ -1862,9 +1867,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 658,
+                            "id": 320,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.1601104736328125,
@@ -1888,9 +1893,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 659,
+                            "id": 321,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.1601104736328125,
@@ -1914,9 +1919,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 660,
+                            "id": 322,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -1940,9 +1945,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 661,
+                            "id": 323,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -1966,9 +1971,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 662,
+                            "id": 324,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -1992,9 +1997,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 663,
+                            "id": 325,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -2018,9 +2023,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 664,
+                            "id": 326,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -2044,9 +2049,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 665,
+                            "id": 327,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -2070,9 +2075,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 666,
+                            "id": 328,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -2096,217 +2101,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 667,
+                            "id": 329,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    -0.24932074546813965,
-                                    0.7982883453369141,
-                                    -0.063720703125
-                                ],
-                                "rotation": [
-                                    0.5772697329521179,
-                                    0.5503585934638977,
-                                    0.5665916800498962,
-                                    -0.20697566866874695
-                                ],
-                                "scale": [
-                                    0.9999882578849792,
-                                    0.9999896287918091,
-                                    1.000001311302185
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 668,
-                            "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 669,
-                            "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 670,
-                            "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 671,
-                            "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 672,
-                            "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 673,
-                            "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 674,
-                            "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            }
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 675,
-                            "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.24932074546813965,
@@ -2330,9 +2127,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 676,
+                            "id": 330,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -2356,9 +2153,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 677,
+                            "id": 331,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -2382,9 +2179,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 678,
+                            "id": 332,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -2408,9 +2205,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 679,
+                            "id": 333,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -2434,9 +2231,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 680,
+                            "id": 334,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -2460,9 +2257,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 681,
+                            "id": 335,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -2486,9 +2283,9 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 682,
+                            "id": 336,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     0.11061406135559082,
@@ -2512,9 +2309,217 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 683,
+                            "id": 337,
                             "name": "Cog",
-                            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Cog.json",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    -0.24932074546813965,
+                                    0.7982883453369141,
+                                    -0.063720703125
+                                ],
+                                "rotation": [
+                                    0.5772697329521179,
+                                    0.5503585934638977,
+                                    0.5665916800498962,
+                                    -0.20697566866874695
+                                ],
+                                "scale": [
+                                    0.9999882578849792,
+                                    0.9999896287918091,
+                                    1.000001311302185
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 338,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 339,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 340,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 341,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 342,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 343,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 344,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 345,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
                             "transform": {
                                 "position": [
                                     -0.24932074546813965,
@@ -2538,7 +2543,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 637,
+                    "id": 299,
                     "name": "Contents",
                     "transform": {
                         "position": [
@@ -2563,7 +2568,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 635,
+            "id": 297,
             "name": "Crate",
             "transform": {
                 "position": [
@@ -2614,7 +2619,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 684,
+            "id": 346,
             "name": "Boots",
             "transform": {
                 "position": [
@@ -2687,7 +2692,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 685,
+            "id": 347,
             "name": "Desk",
             "transform": {
                 "position": [
@@ -2760,7 +2765,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 686,
+            "id": 348,
             "name": "Chair",
             "transform": {
                 "position": [
@@ -2833,7 +2838,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 687,
+            "id": 349,
             "name": "Bed",
             "transform": {
                 "position": [
@@ -2884,7 +2889,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 688,
+            "id": 350,
             "name": "NoteBoard",
             "transform": {
                 "position": [
@@ -2909,7 +2914,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 689,
+            "id": 351,
             "name": "UpgradeTable",
             "prefab": "GameData\\Prefabs\\UpgradeTable.json",
             "transform": {
@@ -2935,9 +2940,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 693,
+            "id": 355,
             "name": "Bookshelf",
-            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Bookshelf.json",
+            "prefab": "Bookshelf.json",
             "transform": {
                 "position": [
                     -2.6089391708374023,
@@ -2987,7 +2992,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 698,
+            "id": 360,
             "name": "Coat",
             "transform": {
                 "position": [

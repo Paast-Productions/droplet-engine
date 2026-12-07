@@ -62,7 +62,6 @@ end
 
 function UpgradeRecipes.RegisterRecipes(pb, itemRegistry)
     for upgradeName, _ in pairs(UpgradeRecipes.potentialUpgrades) do
-        print("upgradename", upgradeName)
         UpgradeRecipes.potentialUpgrades[upgradeName] = false
     end
 
@@ -107,6 +106,7 @@ function UpgradeRecipes.IsUpgradeOwned(upgradeName)
 end
 
 function UpgradeRecipes.IsUpgradeCrafted(upgradeName)
+    print("upgradeName", upgradeName)
     return UpgradeRecipes.completedUpgrades[upgradeName] == true
 end
 

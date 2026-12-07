@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 690,
+            "id": 352,
             "name": "ToolBox",
             "transform": {
                 "position": [
@@ -82,7 +82,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 691,
+            "id": 353,
             "name": "InteractableNode",
             "transform": {
                 "position": [
@@ -111,7 +111,7 @@
                 {
                     "active": true,
                     "data": {
-                        "displayText": "Upgrade Here!",
+                        "displayText": "Craft Here!",
                         "emSize": 0.5,
                         "fontGUID": 4747963063066069149,
                         "textColor": [
@@ -126,11 +126,11 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 692,
+            "id": 354,
             "name": "UpgradeText",
             "transform": {
                 "position": [
-                    -0.5688480734825134,
+                    -0.49201229214668274,
                     0.7854950428009033,
                     0.5890759825706482
                 ],
@@ -142,8 +142,8 @@
                 ],
                 "scale": [
                     0.3020244240760803,
-                    0.3019729554653168,
-                    0.30197301506996155
+                    0.3019699454307556,
+                    0.3019700050354004
                 ]
             }
         }
@@ -197,7 +197,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 689,
+    "id": 351,
     "name": "UpgradeTable",
     "transform": {
         "position": [
