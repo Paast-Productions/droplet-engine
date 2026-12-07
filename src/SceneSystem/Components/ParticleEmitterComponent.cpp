@@ -716,6 +716,8 @@ void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 	deltaTime = m_updateAccumulator;
 	m_updateAccumulator = 0.0f;
 
+	deltaTime *= m_timeScale;
+
 	const glm::vec3 displacement = UpdateOwnerMotion(deltaTime);
 	UpdateParticles(deltaTime);
 
