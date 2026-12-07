@@ -587,7 +587,15 @@ void HierarchyWindow::DrawSceneWindow()
     }
     hasPreviousScene = true;
 
-    ImGui::InputText("Scene name", fileName, sizeof(fileName));
+    const bool editingPrefab = m_editorContext->IsEditingPrefab();
+    if (editingPrefab)
+    {
+        ImGui::TextDisabled("Editing prefab");
+    }
+    else
+    {
+        ImGui::InputText("Scene name", fileName, sizeof(fileName));
+    }
 
     static std::vector<std::string> sceneFiles;
     static std::string selectedScene;
@@ -600,11 +608,17 @@ void HierarchyWindow::DrawSceneWindow()
         hasScannedScenes = true;
     }
 
-    if (ImGui::Button("Save Scene"))
+    if (ImGui::Button(editingPrefab ? "Save Prefab" : "Save Scene"))
     {
-        activeScene->SetName(fileName);
-        std::string path = (scenesDirectory).string() + std::string(fileName) + ".json";
-        m_editorContext->SaveScene(path);
+        if (activeScene)
+        {
+            if (!editingPrefab)
+            {
+                activeScene->SetName(fileName);
+            }
+            const std::string path = (scenesDirectory).string() + std::string(fileName) + ".json";
+            m_editorContext->SaveScene(path);
+        }
     }
 
 	ImGui::SameLine();

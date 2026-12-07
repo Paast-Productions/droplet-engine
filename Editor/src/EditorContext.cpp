@@ -1,7 +1,37 @@
 #include <EditorContext.hpp>
 #include <SceneSystem/Node.hpp>
+#include <algorithm>
+#include <filesystem>
+#include <string_view>
 
 using namespace Droplet::Editor;
+
+namespace
+{
+	std::string NormalizePrefabRelativePath(std::string p_path)
+	{
+		std::replace(p_path.begin(), p_path.end(), '\\', '/');
+
+		constexpr std::string_view gameDataPrefix = "GameData/Prefabs/";
+		const std::size_t gameDataPrefixPosition = p_path.find(gameDataPrefix);
+		if (gameDataPrefixPosition != std::string::npos)
+		{
+			p_path.erase(0, gameDataPrefixPosition + gameDataPrefix.size());
+		}
+		else if (p_path.starts_with("Prefabs/"))
+		{
+			p_path.erase(0, std::string_view("Prefabs/").size());
+		}
+
+		return std::filesystem::path(p_path).lexically_normal().generic_string();
+	}
+
+	std::filesystem::path GetPrefabFilePath(const std::string &p_prefabPath)
+	{
+		return std::filesystem::path(ROOT_PATH) / "GameData" / "Prefabs" /
+			NormalizePrefabRelativePath(p_prefabPath);
+	}
+}
 
 EditorContext::EditorContext(Droplet::Engine &p_engine)
 	: m_engine(p_engine),
@@ -36,17 +66,34 @@ EditorContext::EditorContext(Droplet::Engine &p_engine)
 
 void EditorContext::SetActiveScene(std::string p_sceneName)
 {
+	auto &sceneManager = m_engine.GetSceneManager();
+	auto newScene = sceneManager.GetScene(p_sceneName);
+	const auto prefabEditScene = m_prefabEditScene.lock();
+	if (!m_prefabEditPath.empty() && (!prefabEditScene || newScene != prefabEditScene))
+	{
+		if (prefabEditScene && sceneManager.GetScene(prefabEditScene->GetName()) == prefabEditScene)
+		{
+			sceneManager.UnloadScene(prefabEditScene->GetName());
+		}
+
+		m_prefabEditScene.reset();
+		m_prefabEditPath.clear();
+	}
+
 	m_interactionState.ClearNodeSelection();
 
-	auto newScene = m_engine.GetSceneManager().GetScene(p_sceneName);
-	m_engine.GetSceneManager().ActivateScene(p_sceneName); // TODO: (SCENE) Set active is not set active??
+	newScene = sceneManager.GetScene(p_sceneName);
+	sceneManager.ActivateScene(p_sceneName); // TODO: (SCENE) Set active is not set active??
 
 	if (!newScene)
 	{
 		throw std::runtime_error("Could not load scene: " + p_sceneName);
 	}
 
-	EditorConfig::StoreString("Editor.MainScene", p_sceneName);
+	if (newScene != m_prefabEditScene.lock())
+	{
+		EditorConfig::StoreString("Editor.MainScene", p_sceneName);
+	}
 	m_selectedScene = newScene;
 }
 
@@ -55,8 +102,99 @@ std::weak_ptr<Droplet::Scene::Scene> EditorContext::CreateNewScene(std::string p
 	return m_engine.GetSceneManager().LoadScene(p_sceneName);
 }
 
+void EditorContext::OpenPrefabForEditing(const std::string &p_prefabPath)
+{
+	const std::string relativePrefabPath = NormalizePrefabRelativePath(p_prefabPath);
+	if (relativePrefabPath.empty() || relativePrefabPath == ".")
+	{
+		throw std::invalid_argument("Cannot open a prefab without a valid file path.");
+	}
+
+	auto &sceneManager = m_engine.GetSceneManager();
+	if (auto activeScene = GetActiveScene().lock(); activeScene && activeScene->IsActive())
+	{
+		sceneManager.DeactivateScene(activeScene->GetName());
+	}
+
+	std::string editSceneName;
+	if (auto existingEditScene = m_prefabEditScene.lock();
+		existingEditScene && sceneManager.GetScene(existingEditScene->GetName()) == existingEditScene)
+	{
+		editSceneName = existingEditScene->GetName();
+	}
+
+	if (editSceneName.empty())
+	{
+		for (std::size_t index = 0;; ++index)
+		{
+			editSceneName = "__PrefabEditor_" + std::to_string(index);
+			if (!sceneManager.GetScene(editSceneName))
+			{
+				break;
+			}
+		}
+	}
+
+	auto editScene = CreateNewScene(editSceneName).lock();
+	if (!editScene)
+	{
+		throw std::runtime_error("Could not create a temporary prefab-edit scene.");
+	}
+
+	const auto prefabNode = editScene->LoadNodeFromFile(relativePrefabPath);
+	m_prefabEditScene = editScene;
+	m_prefabEditPath = prefabNode->GetPrefabPath();
+	SetActiveScene(editSceneName);
+}
+
+void EditorContext::SavePrefab(Droplet::Scene::Node &p_node)
+{
+	if (!p_node.IsPrefab())
+	{
+		throw std::invalid_argument("Cannot overwrite a prefab file from a non-prefab node.");
+	}
+
+	SaveNode(GetPrefabFilePath(p_node.GetPrefabPath()).string(), p_node);
+}
+
+bool EditorContext::IsEditingPrefab() const
+{
+	const auto scene = m_selectedScene.lock();
+	const auto prefabEditScene = m_prefabEditScene.lock();
+	return !m_prefabEditPath.empty() &&
+		scene &&
+		scene == prefabEditScene &&
+		scene->IsActive();
+}
+
 void EditorContext::SaveScene(const std::string &p_filepath)
 {
+	if (IsEditingPrefab())
+	{
+		const auto scene = m_selectedScene.lock();
+		if (!scene || scene->GetRoots().size() != 1)
+		{
+			throw std::runtime_error("The temporary prefab-edit scene must contain exactly one root node.");
+		}
+
+		SaveNode(GetPrefabFilePath(m_prefabEditPath).string(), *scene->GetRoots().front());
+		return;
+	}
+
+	std::string relativePath = std::filesystem::path(p_filepath).lexically_relative(ROOT_PATH "/GameData/Scenes").generic_string();
+
+	ViewOverlayUI::QueueOverlay([=]() {
+		ImGui::SetNextWindowBgAlpha(0.5f);
+		ImGui::BeginChild("SceneSavedWindow", ImVec2(0, 0),
+			ImGuiChildFlags_AutoResizeX | ImGuiChildFlags_AutoResizeY | ImGuiChildFlags_AlwaysAutoResize,
+			ImGuiWindowFlags_NoResize
+		);
+		ImGui::SetWindowFontScale(1.75f);
+		ImGui::Text("Saved to '%s'", relativePath.c_str());
+		ImGui::EndChild();
+
+	}, 3.0f);
+
 	m_engine.GetSceneManager().SerializeToFile(GetActiveScene().lock(), p_filepath);
 }
 
@@ -67,6 +205,20 @@ void EditorContext::LoadFromFile( const std::string &p_filepath)
 
 void EditorContext::SaveNode(const std::string &p_filepath, Droplet::Scene::Node &p_node)
 {
+	std::string relativePath = std::filesystem::path(p_filepath).lexically_relative(ROOT_PATH "/GameData/Prefabs").generic_string();
+
+	ViewOverlayUI::QueueOverlay([=]() {
+		ImGui::SetNextWindowBgAlpha(0.5f);
+		ImGui::BeginChild("PrefabSavedWindow", ImVec2(0, 0),
+			ImGuiChildFlags_AutoResizeX | ImGuiChildFlags_AutoResizeY | ImGuiChildFlags_AlwaysAutoResize,
+			ImGuiWindowFlags_NoResize
+		);
+		ImGui::SetWindowFontScale(1.75f);
+		ImGui::Text("Saved to '%s'", relativePath.c_str());
+		ImGui::EndChild();
+
+		}, 3.0f);
+
 	m_engine.GetSceneManager().SerializeNodeToFile(p_node, p_filepath);
 }
 

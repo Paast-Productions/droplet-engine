@@ -201,12 +201,36 @@ void NodeInspectorWindow::RenderImpl()
 	{
 		std::string prefabPath = m_currentNode.lock()->GetPrefabPath();
 
-		float undoPrefabButtonPosX = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - iconButtonWidth;
+		float savePrefabButtonPosX = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - iconButtonWidth * 2;
+		float undoPrefabButtonPosX = savePrefabButtonPosX + iconButtonWidth;
 
-		ImGui::TextColored(ImVec4(0.7f, 0.7f, 0.1f, 1.0f), "Prefab: %s", prefabPath.c_str());
+		std::string prefabName = std::format("Prefab: {}", prefabPath);
+		float textWidth = ImGui::CalcTextSize(prefabName.c_str()).x;
+		float textPosX = ImGui::GetCursorPosX();
+
+		if (textPosX + textWidth > savePrefabButtonPosX)
+		{
+			// Text is too long, show as much as possible, then add ellipsis
+
+			std::string newDisplayName = prefabName;
+			while (ImGui::CalcTextSize((newDisplayName + "...").c_str()).x > savePrefabButtonPosX - textPosX && !newDisplayName.empty())
+			{
+				newDisplayName.pop_back();
+			}
+			prefabName = newDisplayName + "...";
+		}
+
+		ImGui::TextColored(ImVec4(0.7f, 0.7f, 0.1f, 1.0f), prefabName.c_str());
 
 		ImGui::SameLine();
+		ImGui::SetCursorPosX(savePrefabButtonPosX);
 
+		if (ImGui::Button(ICON_LC_SAVE))
+		{
+			m_editorContext->SavePrefab(*m_currentNode.lock());
+		}
+
+		ImGui::SameLine();
 		ImGui::SetCursorPosX(undoPrefabButtonPosX);
 
 		// Make red
