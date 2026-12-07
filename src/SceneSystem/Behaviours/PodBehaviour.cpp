@@ -98,10 +98,10 @@ void PodBehaviour::PreUpdateImpl()
 				}
 
 				// Deactivate the current scene (the pod scene)
-				if (auto podScene = m_podScene.lock())
+				/*if (auto podScene = m_podScene.lock())
 				{
 					GetSceneManager()->DeactivateScene(podScene->GetName());
-				}
+				}*/
 			}
 
 			// Clear the target scene and reset the transition timer

@@ -8,6 +8,7 @@ MovementModifiers.speedMultiplier = 1.0
 MovementModifiers.handlingMultiplier = 1.0
 MovementModifiers.gravityMultiplier = 1.0
 MovementModifiers.isBrined = false
+MovementModifiers.CameraLock = false
 
 function MovementModifiers.SetHasControl(hasControl)
     MovementModifiers.hasControl = hasControl
@@ -73,6 +74,14 @@ end
 
 function MovementModifiers.GetBrined()
     return MovementModifiers.isBrined
+end
+
+function MovementModifiers.SetCameraLock(lock)
+    MovementModifiers.CameraLock = lock
+end
+
+function MovementModifiers.GetCameraLock()
+    return MovementModifiers.CameraLock
 end
 
 return MovementModifiers

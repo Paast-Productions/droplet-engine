@@ -23,6 +23,11 @@ namespace Droplet::Scene
 		std::weak_ptr<PodComponent> GetPodInScene(std::weak_ptr<Scene> p_scene) const;
 		std::weak_ptr<PodComponent> GetPodInScene(const std::string &p_sceneName);
 
+        std::shared_ptr<PodComponent> GetPodInSceneShared(const std::string &p_sceneName)
+        {
+            return GetPodInScene(p_sceneName).lock();
+        }
+
 		void BeginTransition(const std::string &p_targetSceneName, std::weak_ptr<Scene> p_currentScene);
 
     protected:

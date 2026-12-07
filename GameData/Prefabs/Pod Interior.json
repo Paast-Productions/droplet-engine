@@ -34,7 +34,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 297,
+                    "id": 320,
                     "name": "Button Up",
                     "transform": {
                         "position": [
@@ -85,7 +85,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 298,
+                    "id": 321,
                     "name": "Button Down",
                     "transform": {
                         "position": [
@@ -134,7 +134,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 296,
+            "id": 319,
             "name": "Dive Panel",
             "transform": {
                 "position": [
@@ -191,7 +191,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 301,
+                            "id": 324,
                             "name": "Drone Monitor Screen",
                             "transform": {
                                 "position": [
@@ -240,7 +240,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 300,
+                    "id": 323,
                     "name": "Drone Monitor",
                     "transform": {
                         "position": [
@@ -257,7 +257,7 @@
                         "scale": [
                             1.0,
                             1.0,
-                            1.0
+                            1.3329999446868896
                         ]
                     }
                 },
@@ -291,7 +291,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 302,
+                    "id": 325,
                     "name": "Keyboard",
                     "transform": {
                         "position": [
@@ -342,7 +342,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 303,
+                    "id": 326,
                     "name": "Joystick",
                     "transform": {
                         "position": [
@@ -367,7 +367,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 299,
+            "id": 322,
             "name": "Drone Control",
             "transform": {
                 "position": [
@@ -415,7 +415,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 307,
+                    "id": 328,
                     "name": "PointLight",
                     "transform": {
                         "position": [
@@ -464,7 +464,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 306,
+            "id": 327,
             "name": "Pod Lamp",
             "transform": {
                 "position": [
@@ -535,7 +535,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 295,
+    "id": 318,
     "name": "Pod Interior",
     "transform": {
         "position": [

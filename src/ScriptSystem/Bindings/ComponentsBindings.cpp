@@ -23,6 +23,7 @@
 #include <Component.hpp>
 #include <SceneSystem/Components/LadderComponent.hpp>
 #include <SceneSystem/Node.hpp>
+#include <SceneSystem/Behaviours/PodBehaviour.hpp>
 
 using namespace Droplet::Scene;
 using namespace Droplet::Script;
@@ -47,6 +48,7 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	RegisterParticleEmitterComponent(p_luaState);
     RegisterPodComponent(p_luaState);
 	RegisterNavComponent(p_luaState);
+    RegisterPodBehaviour(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
@@ -1098,7 +1100,9 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<Scene::PodComponent>(
         "PodComponent",
-        "GetTargetSceneName", &Scene::PodComponent::GetTargetSceneName
+        "GetTargetSceneName", &Scene::PodComponent::GetTargetSceneName,
+        "GetPlayerNode", &Scene::PodComponent::GetPlayerNodeShared,
+        "GetDroneNode", &Scene::PodComponent::GetDroneNodeShared
     );
 
     LuaClassDefinition classDef;
@@ -1106,7 +1110,9 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
 
     classDef.functions =
     {
-        { "GetTargetSceneName", "string",{} }
+        { "GetTargetSceneName", "string", {} },
+        { "GetPlayerNode", "Node", {} },
+        { "GetDroneNode", "Node", {} }
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
@@ -1119,4 +1125,22 @@ void Droplet::Script::Bindings::RegisterNavComponent(sol::state_view p_luaState)
         "GetTargetSceneName", &Scene::NavComponent::GetTargetSceneName,
         "SetTargetSceneName", &Scene::NavComponent::SetTargetSceneName
     );
+}
+
+void Bindings::RegisterPodBehaviour(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::PodBehaviour>(
+        "PodBehaviour",
+        "GetPodInScene", &Scene::PodBehaviour::GetPodInSceneShared
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "PodBehaviour";
+
+    classDef.functions = 
+    {
+        { "GetPodInScene", "PodComponent", {} }
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
 }
