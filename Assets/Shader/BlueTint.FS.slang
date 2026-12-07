@@ -1,4 +1,5 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/GpuBuffers.md.slang";
 
 struct ViewProjection
 {

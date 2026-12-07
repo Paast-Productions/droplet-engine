@@ -1,4 +1,5 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/GpuBuffers.md.slang";
 
 struct FSInput
 {
@@ -16,6 +17,7 @@ struct LightData
     float4 directionAndCos;
     float outerCos;
     uint32_t type;
+    uint2 padding;
 }
 
 layout(set = 1, binding = 0) StructuredBuffer<LightData> lights;
@@ -149,47 +151,48 @@ float4 main(FSInput vertIn) : SV_TARGET
 
     for (int i = 0; i < pc.lightCount; i++)
     {
-        LightData light = lights[i];
+        LightData light = LoadElement<LightData>(pc.lightBuffer, i);
 
         float3 lightPos = light.positionAndRange.xyz;
         float3 lightColor = light.colorAndIntensity.xyz;
-
+        
         float intensity = light.colorAndIntensity.w;
         float range = light.positionAndRange.w;
-
+        
         float3 toLight = lightPos - vertIn.wPos.xyz;
         float distanceToLight = length(toLight);
-
+        
         float3 L = toLight / max(distanceToLight, 0.0001);
         float3 N = normalize(vertIn.fragNormal.xyz);
 
         float coneAttenuation = 1.0;
 
-        if (light.type == 1)
+        if(light.type == 1)
         {
             float theta = dot(light.directionAndCos.xyz, -L);
 
             coneAttenuation = smoothstep(
-                light.outerCos,
+                light.outerCos, 
                 light.directionAndCos.w,
                 theta
             );
         }
-
-        float diffuse = saturate(dot(N, L));
-
+        
+        float diffuse = saturate(dot(N,L));
+    
         float attenuation = saturate(
             1.0 - distanceToLight / max(range, 0.0001)
         );
 
         attenuation *= attenuation;
-
-        float3 lighting = diffuse * lightColor * intensity * attenuation;
-
+        
+        float3 lighting = diffuse * lightColor * intensity * attenuation; 
+        
         totalLighting += lighting * coneAttenuation;
     }
 
-    color.xyz *= totalLighting;
+    const float3 lighting = 0.1 + totalLighting;
+    color.xyz *= lerp(float3(1.0), lighting, saturate(pc.effectStrength));
 
     return float4(saturate(color), alpha);
 }
