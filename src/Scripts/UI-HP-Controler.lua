@@ -1,7 +1,10 @@
 
 local playerBehaviour
 local uiElement
-local playerComponent
+local healthComponent
+
+local maxHealth
+
 
 local size = Vec2.new(0.0,0.0)
 local scale = Vec2.new(0.0,0.0)
@@ -9,13 +12,7 @@ local scale = Vec2.new(0.0,0.0)
 -- Called when script starts
 function OnStart()
 
-    playerComponent = self:GetPlayerComponent()
-    if not playerComponent then
-        print("GetPlayerComponent returned nil (UI-HP-Controler)")
-        return
-    end
-
-    playerBehaviour = playerComponent:GetPlayerBehaviour()
+    playerBehaviour = self:GetPlayerBehaviour()
     if not playerBehaviour then
         print("GetPlayerBehaviour returned nil (UI-HP-Controler)")
         return
@@ -27,13 +24,25 @@ function OnStart()
         return
     end
 
+    local player = playerBehaviour:GetPlayerNode()
+    if not player then
+        print("GetPlayerNode returned nil (UI-HP-Controler)")
+        return
+    end
+
+    healthComponent = player:GetHealthComponent()
+    
+
     size = uiElement:GetSize()
     scale = uiElement:GetScale()
+    maxHealth = playerBehaviour:GetMaxHealth()
 end
 
 -- Called every frame
 function OnUpdate(dt)
-    
+
+    local currentHealh = playerBehaviour:GetHealthComponent()
+
 end
 
 -- Called to render variables in the script
