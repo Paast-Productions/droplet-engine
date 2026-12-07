@@ -33,7 +33,6 @@ workspace "DropletEngine"
     filter "configurations:release"
         runtime "Release"
         defines { "NDEBUG" }
-        symbols "Off"
         optimize "On"
     filter "configurations:deploy"
         runtime "Release"
