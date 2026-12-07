@@ -166,6 +166,7 @@ void Droplet::Scene::UIElementComponent::StartImpl()
 
 void UIElementComponent::UpdateImpl()
 {
+	UpdateInteraction();
 	if (m_quadDirty)
 	{
 		BuildUIQuad();

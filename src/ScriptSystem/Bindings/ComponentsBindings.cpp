@@ -930,6 +930,7 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<UIElementComponent>(
         "UIElementComponent",
+        "UpdateInteraction", &UIElementComponent::UpdateInteraction,
         "GetSize", &UIElementComponent::GetSize,
         "SetSize", &UIElementComponent::SetSize,
         "GetScale", &UIElementComponent::GetScale,
@@ -942,6 +943,7 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
 
     classDef.functions =
     {
+        {"UpdateInteraction", "bool", {} },
         {"GetSize", "vec2", {}},
         {"SetSize", "void", {{"size","ImVec2"}}},
         {"GetScale", "vec2", {}},
