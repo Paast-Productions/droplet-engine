@@ -77,6 +77,7 @@ void EditorContext::SetActiveScene(std::string p_sceneName)
 		}
 
 		m_prefabEditScene.reset();
+		m_prefabEditPreviousScene.reset();
 		m_prefabEditPath.clear();
 	}
 
@@ -111,7 +112,13 @@ void EditorContext::OpenPrefabForEditing(const std::string &p_prefabPath)
 	}
 
 	auto &sceneManager = m_engine.GetSceneManager();
-	if (auto activeScene = GetActiveScene().lock(); activeScene && activeScene->IsActive())
+	auto activeScene = GetActiveScene().lock();
+	if (!IsEditingPrefab())
+	{
+		m_prefabEditPreviousScene = activeScene;
+	}
+
+	if (activeScene && activeScene->IsActive())
 	{
 		sceneManager.DeactivateScene(activeScene->GetName());
 	}
@@ -147,6 +154,28 @@ void EditorContext::OpenPrefabForEditing(const std::string &p_prefabPath)
 	SetActiveScene(editSceneName);
 }
 
+void EditorContext::ClosePrefabEditing()
+{
+	if (!IsEditingPrefab())
+	{
+		return;
+	}
+
+	const auto previousScene = m_prefabEditPreviousScene.lock();
+	if (!previousScene)
+	{
+		throw std::runtime_error("Cannot close prefab editing because the previous scene is no longer loaded.");
+	}
+
+	auto &sceneManager = m_engine.GetSceneManager();
+	if (sceneManager.GetScene(previousScene->GetName()) != previousScene)
+	{
+		throw std::runtime_error("Cannot close prefab editing because the previous scene is no longer loaded.");
+	}
+
+	SetActiveScene(previousScene->GetName());
+}
+
 void EditorContext::SavePrefab(Droplet::Scene::Node &p_node)
 {
 	if (!p_node.IsPrefab())
@@ -165,6 +194,12 @@ bool EditorContext::IsEditingPrefab() const
 		scene &&
 		scene == prefabEditScene &&
 		scene->IsActive();
+}
+
+bool EditorContext::IsPrefabEditPreviousScene(const std::string &p_sceneName) const
+{
+	const auto previousScene = m_prefabEditPreviousScene.lock();
+	return IsEditingPrefab() && previousScene && previousScene->GetName() == p_sceneName;
 }
 
 void EditorContext::SaveScene(const std::string &p_filepath)

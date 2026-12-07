@@ -591,6 +591,11 @@ void HierarchyWindow::DrawSceneWindow()
     if (editingPrefab)
     {
         ImGui::TextDisabled("Editing prefab");
+        ImGui::SameLine();
+        if (ImGui::Button("Close Prefab"))
+        {
+            m_editorContext->ClosePrefabEditing();
+        }
     }
     else
     {
@@ -667,12 +672,15 @@ void HierarchyWindow::DrawSceneWindow()
                     ImGui::EndDisabled();
                 }
 
-				ImGui::BeginDisabled(isActiveScene);
+                const bool isPrefabEditPreviousScene = m_editorContext->IsPrefabEditPreviousScene(sceneName);
+                ImGui::BeginDisabled(isActiveScene || isPrefabEditPreviousScene);
                 if (ImGui::Button("Unload Scene"))
                 {
                     m_editorContext->GetEngine().GetSceneManager().UnloadScene(sceneName);
                 }
+                ImGui::EndDisabled();
 
+                ImGui::BeginDisabled(isActiveScene);
                 if (ImGui::Checkbox("Active", &isSceneActive))
                 {
                     if (isSceneActive)
