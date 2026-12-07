@@ -68,6 +68,7 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	RegisterParticleEmitterComponent(p_luaState);
     RegisterPodComponent(p_luaState);
 	RegisterNavComponent(p_luaState);
+    RegisterPodBehaviour(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)

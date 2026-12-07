@@ -20,10 +20,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Crate",
                                 "meshGUID": 2748477329771002648,
                                 "tcs": 0,
@@ -64,7 +75,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1417,
+                    "id": 106,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -83,7 +94,8 @@
                             0.9999858140945435,
                             0.9999671578407288
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -91,10 +103,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Ship",
                         "meshGUID": 14144947830466232061,
                         "tcs": 0,
@@ -135,7 +158,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1416,
+            "id": 105,
             "name": "ShipWreck",
             "transform": {
                 "position": [
@@ -154,7 +177,8 @@
                     2.0,
                     2.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -167,10 +191,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "SeaFloorQ1",
                                 "meshGUID": 2371054348802638231,
                                 "tcs": 0,
@@ -211,7 +246,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1419,
+                    "id": 108,
                     "name": "FloorQ1",
                     "transform": {
                         "position": [
@@ -230,7 +265,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -240,10 +276,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "SeaFloorQ2",
                                 "meshGUID": 8437074231676978794,
                                 "tcs": 0,
@@ -284,7 +331,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1420,
+                    "id": 109,
                     "name": "FloorQ2",
                     "transform": {
                         "position": [
@@ -303,7 +350,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -313,10 +361,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "SeafloorQ3",
                                 "meshGUID": 7416128535034322433,
                                 "tcs": 0,
@@ -357,7 +416,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1421,
+                    "id": 110,
                     "name": "FloorQ3",
                     "transform": {
                         "position": [
@@ -376,7 +435,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -386,10 +446,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "SeafloorQ4",
                                 "meshGUID": 322592945097018110,
                                 "tcs": 0,
@@ -430,7 +501,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1422,
+                    "id": 111,
                     "name": "FloorQ4",
                     "transform": {
                         "position": [
@@ -449,13 +520,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1418,
+            "id": 107,
             "name": "SeaFloor",
             "transform": {
                 "position": [
@@ -474,7 +546,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -483,7 +556,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1424,
+                    "id": 113,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -503,7 +576,8 @@
                             1.0,
                             29.756515502929688
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -516,10 +590,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 8831448997838766551,
                                         "fsName": "BrineLayer1.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "BrinePoolLayer1",
                                         "meshGUID": 1592583097579035018,
                                         "tcs": 0,
@@ -538,7 +623,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1431,
+                            "id": 120,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -557,7 +642,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -567,10 +653,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 7015514721383411364,
                                         "fsName": "BrineLayer2.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "BrinePoolLayer2",
                                         "meshGUID": 5606252760067024058,
                                         "tcs": 0,
@@ -589,7 +686,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1432,
+                            "id": 121,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -608,7 +705,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -618,10 +716,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 4183954732194342676,
                                         "fsName": "BrineLayer3.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "BrinePoolLayer3",
                                         "meshGUID": 9785540404026015327,
                                         "tcs": 0,
@@ -640,7 +749,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1433,
+                            "id": 122,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -659,7 +768,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -712,7 +822,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1434,
+                            "id": 123,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -731,7 +841,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -757,7 +868,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1435,
+                            "id": 124,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -776,7 +887,8 @@
                                     1.0,
                                     1.0000009536743164
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -802,7 +914,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1436,
+                            "id": 125,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -821,7 +933,8 @@
                                     1.0,
                                     1.0000009536743164
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -847,7 +960,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1437,
+                            "id": 126,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -866,13 +979,14 @@
                                     1.0,
                                     1.0000009536743164
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1430,
+                    "id": 119,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -891,13 +1005,14 @@
                             0.47999998927116394,
                             42.895652770996094
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1438,
+                    "id": 127,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -917,13 +1032,14 @@
                             1.0,
                             23.595420837402344
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1444,
+                    "id": 133,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -943,13 +1059,14 @@
                             0.47999998927116394,
                             11.14804744720459
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1450,
+                    "id": 139,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -969,13 +1086,14 @@
                             0.47999998927116394,
                             17.952470779418945
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1456,
+                    "id": 145,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -995,13 +1113,14 @@
                             0.47999998927116394,
                             18.7455997467041
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1462,
+                    "id": 151,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1021,13 +1140,14 @@
                             0.47999998927116394,
                             16.205812454223633
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1468,
+                    "id": 157,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1047,13 +1167,14 @@
                             1.0,
                             12.473920822143555
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1474,
+                    "id": 163,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1073,13 +1194,14 @@
                             0.47999998927116394,
                             38.76068878173828
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1480,
+                    "id": 169,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1099,13 +1221,14 @@
                             0.47999998927116394,
                             41.53206253051758
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1486,
+                    "id": 175,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1125,13 +1248,14 @@
                             0.47999998927116394,
                             12.770867347717285
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1492,
+                    "id": 181,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1151,13 +1275,14 @@
                             1.0,
                             14.529680252075195
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1498,
+                    "id": 187,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1177,13 +1302,14 @@
                             1.0,
                             14.273197174072266
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1504,
+                    "id": 193,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1203,13 +1329,14 @@
                             1.0,
                             19.48627281188965
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1510,
+                    "id": 199,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1229,13 +1356,14 @@
                             0.47999998927116394,
                             26.196928024291992
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1516,
+                    "id": 205,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1255,13 +1383,14 @@
                             0.47999998927116394,
                             22.504474639892578
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1522,
+                    "id": 211,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1281,13 +1410,14 @@
                             0.47999998927116394,
                             15.860045433044434
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1528,
+                    "id": 217,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1307,13 +1437,14 @@
                             0.47999998927116394,
                             19.782886505126953
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1534,
+                    "id": 223,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1333,13 +1464,14 @@
                             0.47999998927116394,
                             25.950109481811523
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1540,
+                    "id": 229,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1359,13 +1491,14 @@
                             0.47999998927116394,
                             14.861982345581055
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1546,
+                    "id": 235,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1385,7 +1518,8 @@
                             1.0,
                             15.594346046447754
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -1398,10 +1532,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 8831448997838766551,
                                         "fsName": "BrineLayer1.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "BrinePoolLayer1",
                                         "meshGUID": 1592583097579035018,
                                         "tcs": 0,
@@ -1420,7 +1565,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1553,
+                            "id": 242,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -1439,7 +1584,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1449,10 +1595,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 7015514721383411364,
                                         "fsName": "BrineLayer2.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "BrinePoolLayer2",
                                         "meshGUID": 5606252760067024058,
                                         "tcs": 0,
@@ -1471,7 +1628,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1554,
+                            "id": 243,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -1490,7 +1647,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1500,10 +1658,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 4183954732194342676,
                                         "fsName": "BrineLayer3.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "BrinePoolLayer3",
                                         "meshGUID": 9785540404026015327,
                                         "tcs": 0,
@@ -1522,7 +1691,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1555,
+                            "id": 244,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -1541,7 +1710,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1594,7 +1764,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1556,
+                            "id": 245,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -1613,7 +1783,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1639,7 +1810,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1557,
+                            "id": 246,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1658,7 +1829,8 @@
                                     0.9999265670776367,
                                     0.06003086641430855
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1684,7 +1856,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1558,
+                            "id": 247,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1703,7 +1875,8 @@
                                     0.9999521374702454,
                                     0.07080709934234619
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1729,7 +1902,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1559,
+                            "id": 248,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1748,7 +1921,8 @@
                                     0.9999378323554993,
                                     1.0000008344650269
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1774,7 +1948,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1560,
+                            "id": 249,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1793,7 +1967,8 @@
                                     0.9999147057533264,
                                     1.0000008344650269
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1819,7 +1994,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1561,
+                            "id": 250,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1838,7 +2013,8 @@
                                     0.9999204277992249,
                                     1.0000008344650269
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1864,7 +2040,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1562,
+                            "id": 251,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1883,7 +2059,8 @@
                                     0.9999998807907104,
                                     0.039708212018013
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1909,7 +2086,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1563,
+                            "id": 252,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1928,7 +2105,8 @@
                                     0.999904453754425,
                                     1.0000008344650269
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1954,7 +2132,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1564,
+                            "id": 253,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1973,13 +2151,14 @@
                                     2.0832691192626953,
                                     0.01606098748743534
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1552,
+                    "id": 241,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -1998,13 +2177,14 @@
                             0.47999998927116394,
                             62.26272201538086
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1565,
+                    "id": 254,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -2024,13 +2204,14 @@
                             0.47999998927116394,
                             74.7527847290039
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1571,
+                    "id": 260,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -2050,7 +2231,8 @@
                             1.0,
                             107.44497680664063
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -2063,10 +2245,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 8831448997838766551,
                                         "fsName": "BrineLayer1.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "BrinePoolLayer1",
                                         "meshGUID": 1592583097579035018,
                                         "tcs": 0,
@@ -2085,7 +2278,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1578,
+                            "id": 267,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -2104,7 +2297,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2114,10 +2308,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 7015514721383411364,
                                         "fsName": "BrineLayer2.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "BrinePoolLayer2",
                                         "meshGUID": 5606252760067024058,
                                         "tcs": 0,
@@ -2136,7 +2341,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1579,
+                            "id": 268,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -2155,7 +2360,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2165,10 +2371,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 4183954732194342676,
                                         "fsName": "BrineLayer3.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "BrinePoolLayer3",
                                         "meshGUID": 9785540404026015327,
                                         "tcs": 0,
@@ -2187,7 +2404,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1580,
+                            "id": 269,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -2206,7 +2423,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2259,7 +2477,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1581,
+                            "id": 270,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -2278,7 +2496,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2304,7 +2523,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1582,
+                            "id": 271,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2323,7 +2542,8 @@
                                     0.9999890327453613,
                                     1.000000238418579
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2349,7 +2569,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1583,
+                            "id": 272,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2368,13 +2588,14 @@
                                     0.9999896287918091,
                                     1.000000238418579
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1577,
+                    "id": 266,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -2393,7 +2614,8 @@
                             0.47999998927116394,
                             134.1540069580078
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -2406,10 +2628,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 8831448997838766551,
                                         "fsName": "BrineLayer1.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "BrinePoolLayer1",
                                         "meshGUID": 1592583097579035018,
                                         "tcs": 0,
@@ -2428,7 +2661,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1585,
+                            "id": 274,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -2447,7 +2680,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2457,10 +2691,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 7015514721383411364,
                                         "fsName": "BrineLayer2.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "BrinePoolLayer2",
                                         "meshGUID": 5606252760067024058,
                                         "tcs": 0,
@@ -2479,7 +2724,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1586,
+                            "id": 275,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -2498,7 +2743,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2508,10 +2754,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 4183954732194342676,
                                         "fsName": "BrineLayer3.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "BrinePoolLayer3",
                                         "meshGUID": 9785540404026015327,
                                         "tcs": 0,
@@ -2530,7 +2787,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1587,
+                            "id": 276,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -2549,7 +2806,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2602,7 +2860,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1588,
+                            "id": 277,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -2621,7 +2879,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2647,7 +2906,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1589,
+                            "id": 278,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2666,7 +2925,8 @@
                                     1.0,
                                     1.0000008344650269
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2692,7 +2952,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1590,
+                            "id": 279,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2711,13 +2971,14 @@
                                     1.0,
                                     1.0000008344650269
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1584,
+                    "id": 273,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -2736,13 +2997,14 @@
                             0.47999998927116394,
                             54.81371307373047
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1423,
+            "id": 112,
             "name": "BrinePools",
             "transform": {
                 "position": [
@@ -2761,7 +3023,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -2771,10 +3034,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "WhaleCorpse",
                         "meshGUID": 5563225762931916081,
                         "tcs": 0,
@@ -2815,7 +3089,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1591,
+            "id": 280,
             "name": "WhaleCorpse",
             "transform": {
                 "position": [
@@ -2834,7 +3108,8 @@
                     5.0,
                     4.999871253967285
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -2847,10 +3122,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Pod_Exterior",
                                 "meshGUID": 7445482948709711179,
                                 "tcs": 0,
@@ -2891,7 +3177,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1593,
+                    "id": 282,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -2910,7 +3196,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -2923,10 +3210,21 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "Pod_Door",
                                         "meshGUID": 10773550875263732350,
                                         "tcs": 0,
@@ -2967,7 +3265,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1595,
+                            "id": 284,
                             "name": "Door",
                             "transform": {
                                 "position": [
@@ -2986,13 +3284,14 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1594,
+                    "id": 283,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -3011,7 +3310,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3019,7 +3319,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1596,
+                    "id": 285,
                     "name": "InteractionButton",
                     "transform": {
                         "position": [
@@ -3038,7 +3338,8 @@
                             3.0,
                             3.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3048,10 +3349,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5327152176202975995,
                                 "fsName": "Chain.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "chain.001",
                                 "meshGUID": 7700901020418319947,
                                 "tcs": 0,
@@ -3070,7 +3382,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1597,
+                    "id": 286,
                     "name": "Chain",
                     "transform": {
                         "position": [
@@ -3089,7 +3401,8 @@
                             315.495849609375,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -3097,7 +3410,8 @@
                 {
                     "active": true,
                     "data": {
-                        "button": 1596,
+                        "button": 285,
+                        "drone": 287,
                         "hasTransitionPeriod": false,
                         "reach": 1.0,
                         "targetSceneName": "BoatScene"
@@ -3107,7 +3421,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1592,
+            "id": 281,
             "name": "DivesitePod",
             "transform": {
                 "position": [
@@ -3126,7 +3440,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -3139,10 +3454,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Drone",
                                 "meshGUID": 11502053657790986835,
                                 "tcs": 0,
@@ -3161,7 +3487,7 @@
                         }
                     ],
                     "drawLayer": 64,
-                    "id": 1599,
+                    "id": 288,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -3180,7 +3506,8 @@
                             0.5,
                             0.5
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3190,10 +3517,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 10241900047444207644,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Plane",
                                 "meshGUID": 10065599574837318982,
                                 "tcs": 0,
@@ -3221,7 +3559,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1600,
+                    "id": 289,
                     "name": "currenthealth",
                     "transform": {
                         "position": [
@@ -3240,7 +3578,8 @@
                             0.9999234080314636,
                             0.20565082132816315
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3250,10 +3589,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Plane",
                                 "meshGUID": 10065599574837318982,
                                 "tcs": 0,
@@ -3272,7 +3622,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1601,
+                    "id": 290,
                     "name": "Healthbar",
                     "transform": {
                         "position": [
@@ -3291,7 +3641,8 @@
                             0.9999194741249084,
                             0.20565082132816315
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3301,10 +3652,21 @@
                         {
                             "active": false,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Plane",
                                 "meshGUID": 10065599574837318982,
                                 "tcs": 0,
@@ -3346,7 +3708,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1602,
+                    "id": 291,
                     "name": "Freeze UI Level 1",
                     "transform": {
                         "position": [
@@ -3365,7 +3727,8 @@
                             0.460999995470047,
                             5.578161239624023
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3375,10 +3738,21 @@
                         {
                             "active": false,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Plane",
                                 "meshGUID": 10065599574837318982,
                                 "tcs": 0,
@@ -3420,7 +3794,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1603,
+                    "id": 292,
                     "name": "Freeze UI Level 2",
                     "transform": {
                         "position": [
@@ -3439,7 +3813,8 @@
                             0.46063581109046936,
                             5.578000068664551
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3465,7 +3840,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1604,
+                    "id": 293,
                     "name": "Headlight",
                     "transform": {
                         "position": [
@@ -3484,7 +3859,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3510,7 +3886,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1605,
+                    "id": 294,
                     "name": "Headlight",
                     "transform": {
                         "position": [
@@ -3529,7 +3905,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3539,10 +3916,21 @@
                         {
                             "active": false,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Plane",
                                 "meshGUID": 10065599574837318982,
                                 "tcs": 0,
@@ -3584,7 +3972,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1606,
+                    "id": 295,
                     "name": "Freeze UI Level 3",
                     "transform": {
                         "position": [
@@ -3603,7 +3991,8 @@
                             0.46063581109046936,
                             5.578000068664551
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3613,10 +4002,21 @@
                         {
                             "active": false,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Plane",
                                 "meshGUID": 10065599574837318982,
                                 "tcs": 0,
@@ -3658,7 +4058,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1607,
+                    "id": 296,
                     "name": "Freeze UI Level 4",
                     "transform": {
                         "position": [
@@ -3677,7 +4077,8 @@
                             0.46063581109046936,
                             5.578000068664551
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3687,10 +4088,21 @@
                         {
                             "active": false,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Plane",
                                 "meshGUID": 10065599574837318982,
                                 "tcs": 0,
@@ -3732,7 +4144,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1608,
+                    "id": 297,
                     "name": "Freeze UI Level 5",
                     "transform": {
                         "position": [
@@ -3751,7 +4163,8 @@
                             0.46063581109046936,
                             5.578000068664551
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3769,6 +4182,10 @@
                                 "angularVelocityRange": [
                                     0.0,
                                     0.0
+                                ],
+                                "aspectRange": [
+                                    1.0,
+                                    1.0
                                 ],
                                 "billboardOffset": [
                                     0.0,
@@ -3814,7 +4231,6 @@
                                     }
                                 ],
                                 "coneAngle": 25.0,
-                                "debugDraw": false,
                                 "direction": [
                                     0.0,
                                     1.0,
@@ -3835,10 +4251,6 @@
                                 "gravityModifier": 0.0,
                                 "gsDisplayName": "Particle.GS",
                                 "gsGUID": 698209572438075209,
-                                "heightRange": [
-                                    0.10000000149011612,
-                                    0.10000000149011612
-                                ],
                                 "inheritVelocity": 0.0,
                                 "lifetimeRange": [
                                     0.10000000149011612,
@@ -3849,7 +4261,7 @@
                                 "orbitPoints": [],
                                 "particleSheet": false,
                                 "playOnAwake": true,
-                                "randomSeed": 1022551028,
+                                "randomSeed": 1113013881,
                                 "randomSeedEachPlay": true,
                                 "randomizeEmissionRate": true,
                                 "rotationOverLifetime": {
@@ -3931,6 +4343,11 @@
                                     ],
                                     "type": 0
                                 },
+                                "sizeRange": [
+                                    0.10000000149011612,
+                                    0.10000000149011612
+                                ],
+                                "sortIterations": 10,
                                 "speedRange": [
                                     5.0,
                                     10.0
@@ -4003,18 +4420,14 @@
                                     "type": 0
                                 },
                                 "vsDisplayName": "Particle.VS",
-                                "vsGUID": 697027261207849031,
-                                "widthRange": [
-                                    0.10000000149011612,
-                                    0.10000000149011612
-                                ]
+                                "vsGUID": 697027261207849031
                             },
                             "id": 4,
                             "type": "ParticleEmitterComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1609,
+                    "id": 298,
                     "name": "Suction Particles",
                     "transform": {
                         "position": [
@@ -4033,7 +4446,8 @@
                             1.0,
                             0.9999573826789856
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -4043,10 +4457,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Cube",
                                 "meshGUID": 15104664662864096133,
                                 "tcs": 0,
@@ -4065,7 +4490,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1610,
+                    "id": 299,
                     "name": "Rör",
                     "transform": {
                         "position": [
@@ -4084,7 +4509,8 @@
                             0.30000001192092896,
                             1.190000057220459
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -4102,6 +4528,10 @@
                                 "angularVelocityRange": [
                                     0.0,
                                     0.0
+                                ],
+                                "aspectRange": [
+                                    1.0,
+                                    1.0
                                 ],
                                 "billboardOffset": [
                                     0.0,
@@ -4129,7 +4559,6 @@
                                     }
                                 ],
                                 "coneAngle": 25.0,
-                                "debugDraw": false,
                                 "direction": [
                                     0.0,
                                     1.0,
@@ -4150,10 +4579,6 @@
                                 "gravityModifier": 0.0,
                                 "gsDisplayName": "ParticleLit.GS",
                                 "gsGUID": 834325056240172494,
-                                "heightRange": [
-                                    0.10000000149011612,
-                                    0.10000000149011612
-                                ],
                                 "inheritVelocity": 0.0,
                                 "lifetimeRange": [
                                     5.0,
@@ -4246,6 +4671,11 @@
                                     ],
                                     "type": 0
                                 },
+                                "sizeRange": [
+                                    0.10000000149011612,
+                                    0.10000000149011612
+                                ],
+                                "sortIterations": 10,
                                 "speedRange": [
                                     0.009999999776482582,
                                     0.05000000074505806
@@ -4318,18 +4748,14 @@
                                     "type": 0
                                 },
                                 "vsDisplayName": "Particle.VS",
-                                "vsGUID": 697027261207849031,
-                                "widthRange": [
-                                    0.10000000149011612,
-                                    0.10000000149011612
-                                ]
+                                "vsGUID": 697027261207849031
                             },
                             "id": 1,
                             "type": "ParticleEmitterComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1611,
+                    "id": 300,
                     "name": "WaterParticles",
                     "transform": {
                         "position": [
@@ -4348,7 +4774,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 33,
@@ -4374,13 +4801,14 @@
                         ],
                         "debugDraw": false,
                         "drawLayerMask": 65471,
+                        "overlayCameras": [],
                         "postEffects": [],
                         "priority": 0,
                         "resolution": [
                             1920,
                             1080
                         ],
-                        "targetId": 8353240613360224910
+                        "targetId": 2383474906086909683
                     },
                     "id": 9,
                     "type": "CameraComponent"
@@ -4511,7 +4939,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
+                        "data": "{\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5}",
                         "filepath": "TempControl.lua"
                     },
                     "id": 18,
@@ -4561,7 +4989,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1598,
+            "id": 287,
             "name": "Drone",
             "transform": {
                 "position": [
@@ -4580,13 +5008,14 @@
                     1.0000039339065552,
                     1.0000039339065552
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1612,
+            "id": 301,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -4606,7 +5035,8 @@
                     3.0,
                     3.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -4616,10 +5046,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Cliff",
                         "meshGUID": 1853809533185066739,
                         "tcs": 0,
@@ -4660,7 +5101,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1620,
+            "id": 309,
             "name": "Cliff",
             "transform": {
                 "position": [
@@ -4679,13 +5120,14 @@
                     50.0,
                     50.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1621,
+            "id": 310,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -4705,13 +5147,14 @@
                     3.0,
                     3.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1629,
+            "id": 318,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -4731,7 +5174,8 @@
                     3.0,
                     3.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -4763,7 +5207,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1639,
+                            "id": 328,
                             "name": "Light",
                             "transform": {
                                 "position": [
@@ -4782,7 +5226,8 @@
                                     0.9999995231628418,
                                     0.9999995231628418
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -4790,10 +5235,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Antenna",
                                 "meshGUID": 992418745260032311,
                                 "tcs": 0,
@@ -4812,7 +5268,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1638,
+                    "id": 327,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -4831,7 +5287,8 @@
                             0.9996980428695679,
                             0.9996980428695679
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -4857,7 +5314,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1637,
+            "id": 326,
             "name": "RepairPart",
             "transform": {
                 "position": [
@@ -4876,7 +5333,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -4889,10 +5347,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Gunpowder",
                                 "meshGUID": 2208644655644570476,
                                 "tcs": 0,
@@ -4911,7 +5380,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1641,
+                    "id": 330,
                     "name": "Gunpowder",
                     "transform": {
                         "position": [
@@ -4930,7 +5399,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -4938,10 +5408,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Bottle",
                         "meshGUID": 6673055508455939510,
                         "tcs": 0,
@@ -4979,7 +5460,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1640,
+            "id": 329,
             "name": "Bottle",
             "transform": {
                 "position": [
@@ -4998,7 +5479,8 @@
                     0.7999998927116394,
                     0.8000002503395081
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -5011,10 +5493,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.007",
                                 "meshGUID": 10562645623992225370,
                                 "tcs": 0,
@@ -5033,7 +5526,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1643,
+                    "id": 332,
                     "name": "TreeWood.007",
                     "transform": {
                         "position": [
@@ -5052,7 +5545,8 @@
                             1.9999998807907104,
                             1.999998688697815
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5062,10 +5556,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.013",
                                 "meshGUID": 17704031147384533744,
                                 "tcs": 0,
@@ -5084,7 +5589,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1644,
+                    "id": 333,
                     "name": "TreeWood.013",
                     "transform": {
                         "position": [
@@ -5103,7 +5608,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5113,10 +5619,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.012",
                                 "meshGUID": 4550408989709111704,
                                 "tcs": 0,
@@ -5135,7 +5652,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1645,
+                    "id": 334,
                     "name": "TreeWood.012",
                     "transform": {
                         "position": [
@@ -5154,7 +5671,8 @@
                             3.000000476837158,
                             3.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5164,10 +5682,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.006",
                                 "meshGUID": 8139119681306046748,
                                 "tcs": 0,
@@ -5186,7 +5715,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1646,
+                    "id": 335,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -5205,7 +5734,8 @@
                             5.0,
                             5.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5215,10 +5745,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.006",
                                 "meshGUID": 8139119681306046748,
                                 "tcs": 0,
@@ -5237,7 +5778,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1647,
+                    "id": 336,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -5256,7 +5797,8 @@
                             3.0,
                             3.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5266,10 +5808,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.011",
                                 "meshGUID": 6388777188232247644,
                                 "tcs": 0,
@@ -5288,7 +5841,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1648,
+                    "id": 337,
                     "name": "TreeWood.011",
                     "transform": {
                         "position": [
@@ -5307,7 +5860,8 @@
                             3.0000007152557373,
                             1.9999995231628418
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5317,10 +5871,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.011",
                                 "meshGUID": 6388777188232247644,
                                 "tcs": 0,
@@ -5339,7 +5904,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1649,
+                    "id": 338,
                     "name": "TreeWood.011",
                     "transform": {
                         "position": [
@@ -5358,7 +5923,8 @@
                             3.9999992847442627,
                             4.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5368,10 +5934,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.004",
                                 "meshGUID": 12646923881351855112,
                                 "tcs": 0,
@@ -5390,7 +5967,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1650,
+                    "id": 339,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -5409,7 +5986,8 @@
                             3.000000476837158,
                             3.000000238418579
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5419,10 +5997,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.002",
                                 "meshGUID": 10509101722458571585,
                                 "tcs": 0,
@@ -5441,7 +6030,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1651,
+                    "id": 340,
                     "name": "TreeWood.002",
                     "transform": {
                         "position": [
@@ -5460,7 +6049,8 @@
                             0.9999997615814209,
                             0.9999996423721313
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5470,10 +6060,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.013",
                                 "meshGUID": 17704031147384533744,
                                 "tcs": 0,
@@ -5492,7 +6093,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1652,
+                    "id": 341,
                     "name": "TreeWood.013",
                     "transform": {
                         "position": [
@@ -5511,7 +6112,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5521,10 +6123,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.018",
                                 "meshGUID": 3774912928602977704,
                                 "tcs": 0,
@@ -5543,7 +6156,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1653,
+                    "id": 342,
                     "name": "TreeWood.018",
                     "transform": {
                         "position": [
@@ -5562,7 +6175,8 @@
                             3.000000476837158,
                             3.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5572,10 +6186,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.018",
                                 "meshGUID": 3774912928602977704,
                                 "tcs": 0,
@@ -5594,7 +6219,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1654,
+                    "id": 343,
                     "name": "TreeWood.018",
                     "transform": {
                         "position": [
@@ -5613,7 +6238,8 @@
                             1.9999996423721313,
                             2.000006675720215
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5623,10 +6249,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "BranchPile3",
                                 "meshGUID": 10451524908450325952,
                                 "tcs": 0,
@@ -5645,7 +6282,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1655,
+                    "id": 344,
                     "name": "BranchPile3",
                     "transform": {
                         "position": [
@@ -5664,7 +6301,8 @@
                             1.5000001192092896,
                             1.5000039339065552
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5674,10 +6312,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "BranchPile5",
                                 "meshGUID": 1518103806932240556,
                                 "tcs": 0,
@@ -5696,7 +6345,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1656,
+                    "id": 345,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -5715,7 +6364,8 @@
                             2.0,
                             2.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5725,10 +6375,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "BranchPile4",
                                 "meshGUID": 5447359581123963605,
                                 "tcs": 0,
@@ -5747,7 +6408,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1657,
+                    "id": 346,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -5766,7 +6427,8 @@
                             2.0,
                             2.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5776,10 +6438,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "BranchPile3",
                                 "meshGUID": 10451524908450325952,
                                 "tcs": 0,
@@ -5798,7 +6471,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1658,
+                    "id": 347,
                     "name": "BranchPile3",
                     "transform": {
                         "position": [
@@ -5817,7 +6490,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5827,10 +6501,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "BranchPile4",
                                 "meshGUID": 5447359581123963605,
                                 "tcs": 0,
@@ -5849,7 +6534,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1659,
+                    "id": 348,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -5868,7 +6553,8 @@
                             2.0,
                             1.9999992847442627
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5878,10 +6564,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "BranchPile1",
                                 "meshGUID": 15052482557139274676,
                                 "tcs": 0,
@@ -5900,7 +6597,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1660,
+                    "id": 349,
                     "name": "BranchPile1",
                     "transform": {
                         "position": [
@@ -5919,7 +6616,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5929,10 +6627,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "BranchPile5",
                                 "meshGUID": 1518103806932240556,
                                 "tcs": 0,
@@ -5951,7 +6660,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1661,
+                    "id": 350,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -5970,7 +6679,8 @@
                             2.0,
                             2.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5980,10 +6690,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "BranchPile3",
                                 "meshGUID": 10451524908450325952,
                                 "tcs": 0,
@@ -6002,7 +6723,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1662,
+                    "id": 351,
                     "name": "BranchPile3",
                     "transform": {
                         "position": [
@@ -6021,7 +6742,8 @@
                             1.5,
                             1.5
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6031,10 +6753,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "BranchPile1",
                                 "meshGUID": 15052482557139274676,
                                 "tcs": 0,
@@ -6053,7 +6786,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1663,
+                    "id": 352,
                     "name": "BranchPile1",
                     "transform": {
                         "position": [
@@ -6072,7 +6805,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6082,10 +6816,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.016",
                                 "meshGUID": 10326199942291223728,
                                 "tcs": 0,
@@ -6104,7 +6849,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1664,
+                    "id": 353,
                     "name": "TreeWood.016",
                     "transform": {
                         "position": [
@@ -6123,7 +6868,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6133,10 +6879,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.015",
                                 "meshGUID": 9922452242221834211,
                                 "tcs": 0,
@@ -6155,7 +6912,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1665,
+                    "id": 354,
                     "name": "TreeWood.015",
                     "transform": {
                         "position": [
@@ -6174,7 +6931,8 @@
                             3.0,
                             3.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6184,10 +6942,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.004",
                                 "meshGUID": 12646923881351855112,
                                 "tcs": 0,
@@ -6206,7 +6975,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1666,
+                    "id": 355,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -6225,7 +6994,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6235,10 +7005,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.004",
                                 "meshGUID": 12646923881351855112,
                                 "tcs": 0,
@@ -6257,7 +7038,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1667,
+                    "id": 356,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -6276,7 +7057,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6286,10 +7068,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.002",
                                 "meshGUID": 10509101722458571585,
                                 "tcs": 0,
@@ -6308,7 +7101,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1668,
+                    "id": 357,
                     "name": "TreeWood.002",
                     "transform": {
                         "position": [
@@ -6327,7 +7120,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6337,10 +7131,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.000",
                                 "meshGUID": 8002510688743085214,
                                 "tcs": 0,
@@ -6359,7 +7164,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1669,
+                    "id": 358,
                     "name": "TreeWood.000",
                     "transform": {
                         "position": [
@@ -6378,7 +7183,8 @@
                             1.5,
                             1.5
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6388,10 +7194,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.001",
                                 "meshGUID": 2889835616689073882,
                                 "tcs": 0,
@@ -6410,7 +7227,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1670,
+                    "id": 359,
                     "name": "TreeWood.001",
                     "transform": {
                         "position": [
@@ -6429,7 +7246,8 @@
                             1.0,
                             1.000002145767212
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6439,10 +7257,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.007",
                                 "meshGUID": 10562645623992225370,
                                 "tcs": 0,
@@ -6461,7 +7290,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1671,
+                    "id": 360,
                     "name": "TreeWood.007",
                     "transform": {
                         "position": [
@@ -6480,7 +7309,8 @@
                             2.0,
                             2.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6490,10 +7320,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.004",
                                 "meshGUID": 12646923881351855112,
                                 "tcs": 0,
@@ -6512,7 +7353,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1672,
+                    "id": 361,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -6531,7 +7372,8 @@
                             2.0,
                             1.9999608993530273
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6541,10 +7383,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.013",
                                 "meshGUID": 17704031147384533744,
                                 "tcs": 0,
@@ -6563,7 +7416,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1673,
+                    "id": 362,
                     "name": "TreeWood.013",
                     "transform": {
                         "position": [
@@ -6582,7 +7435,8 @@
                             1.9999979734420776,
                             2.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6592,10 +7446,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.006",
                                 "meshGUID": 8139119681306046748,
                                 "tcs": 0,
@@ -6614,7 +7479,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1674,
+                    "id": 363,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -6633,7 +7498,8 @@
                             10.0,
                             10.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6643,10 +7509,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "BranchPile4",
                                 "meshGUID": 5447359581123963605,
                                 "tcs": 0,
@@ -6665,7 +7542,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1675,
+                    "id": 364,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -6684,7 +7561,8 @@
                             2.0,
                             2.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6694,10 +7572,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "BranchPile5",
                                 "meshGUID": 1518103806932240556,
                                 "tcs": 0,
@@ -6716,7 +7605,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1676,
+                    "id": 365,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -6735,7 +7624,8 @@
                             5.0,
                             5.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6745,10 +7635,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.005",
                                 "meshGUID": 15389983073210095573,
                                 "tcs": 0,
@@ -6767,7 +7668,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1677,
+                    "id": 366,
                     "name": "TreeWood.005",
                     "transform": {
                         "position": [
@@ -6786,7 +7687,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6796,10 +7698,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "TreeWood.006",
                                 "meshGUID": 8139119681306046748,
                                 "tcs": 0,
@@ -6818,7 +7731,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1678,
+                    "id": 367,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -6837,7 +7750,8 @@
                             1.999999761581421,
                             2.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -6847,10 +7761,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "BranchPile1",
                                 "meshGUID": 15052482557139274676,
                                 "tcs": 0,
@@ -6869,7 +7794,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1679,
+                    "id": 368,
                     "name": "BranchPile1",
                     "transform": {
                         "position": [
@@ -6888,13 +7813,14 @@
                             1.2000000476837158,
                             1.2000000476837158
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1642,
+            "id": 331,
             "name": "Foliage",
             "transform": {
                 "position": [
@@ -6913,7 +7839,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "version": 1

@@ -16,7 +16,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 3733,
+                    "id": 389,
                     "name": "Interior",
                     "prefab": "Interior.json",
                     "transform": {
@@ -102,7 +102,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3744,
+                    "id": 403,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -154,7 +154,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3745,
+                    "id": 404,
                     "name": "PodTransitionSound",
                     "transform": {
                         "position": [
@@ -183,7 +183,7 @@
                     "active": true,
                     "data": {
                         "hasTransitionPeriod": false,
-                        "player": 3746,
+                        "player": 405,
                         "reach": 1.0,
                         "targetSceneName": ""
                     },
@@ -192,7 +192,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 3732,
+            "id": 388,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -250,7 +250,7 @@
                                     1280,
                                     720
                                 ],
-                                "targetId": 962919479332657737
+                                "targetId": 8589265494050348550
                             },
                             "id": 1,
                             "type": "CameraComponent"
@@ -266,7 +266,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3747,
+                    "id": 406,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -335,10 +335,19 @@
                     },
                     "id": 7,
                     "type": "AudioPlayerComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "PlayerInteraction.lua"
+                    },
+                    "id": 8,
+                    "type": "ScriptComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 3746,
+            "id": 405,
             "name": "Player",
             "transform": {
                 "position": [
