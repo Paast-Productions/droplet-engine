@@ -9,11 +9,11 @@
 
 namespace Droplet::Graphics::Text
 {
-	enum class TextAlignment
+	enum class TextAlignment : uint16_t
 	{
-		Left,
-		Center,
-		Right
+		Left = 0,
+		Center = 1,
+		Right = 2
 	};
 	
 	struct TextLayoutResult

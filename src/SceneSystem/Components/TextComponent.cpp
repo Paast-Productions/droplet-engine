@@ -343,6 +343,10 @@ nlohmann::json Droplet::Scene::TextComponent::SerializeImpl()
 			m_textColor.a
 		}},
 		{"emSize", m_emSize},
+		{"spacing", m_characterSpacingModifier},
+		{"lineHeight", m_lineHeightModifier},
+		{"alignment", m_alignment},
+		{"anchor", m_anchorX},
 		{"displayText", m_text}
 	};
 	
@@ -371,6 +375,26 @@ void Droplet::Scene::TextComponent::DeserializeImpl(const nlohmann::json p_compJ
 	if (p_compJson.contains("emSize"))
 	{
 		m_emSize = p_compJson["emSize"].get<float>();
+	}
+	
+	if (p_compJson.contains("spacing"))
+	{
+		m_characterSpacingModifier = p_compJson["spacing"].get<float>();
+	}
+	
+	if (p_compJson.contains("lineHeight"))
+	{
+		m_lineHeightModifier = p_compJson["lineHeight"].get<float>();
+	}
+	
+	if (p_compJson.contains("alignment"))
+	{
+		m_alignment = p_compJson["alignment"].get<Graphics::Text::TextAlignment>();
+	}
+	
+	if (p_compJson.contains("anchor"))
+	{
+		m_anchorX = p_compJson["anchor"].get<Graphics::Text::TextAlignment>();
 	}
 	
 	if (p_compJson.contains("displayText"))
