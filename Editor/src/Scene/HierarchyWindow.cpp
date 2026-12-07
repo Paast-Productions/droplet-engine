@@ -208,6 +208,12 @@ void HierarchyWindow::RenderImpl()
 
     ImGui::SeparatorText(scene->GetName().c_str());
 
+    if (m_editorContext->IsEditingPrefab() && ImGui::Button("Close Prefab"))
+    {
+        m_editorContext->ClosePrefabEditing();
+        return;
+    }
+
     //ImGui::BeginDisabled(EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode));
 
     // Reserve a thin strip on the left for dropping nodes as roots.
@@ -591,11 +597,6 @@ void HierarchyWindow::DrawSceneWindow()
     if (editingPrefab)
     {
         ImGui::TextDisabled("Editing prefab");
-        ImGui::SameLine();
-        if (ImGui::Button("Close Prefab"))
-        {
-            m_editorContext->ClosePrefabEditing();
-        }
     }
     else
     {
