@@ -195,7 +195,7 @@ void Droplet::Scene::TextComponent::RenderUIImpl()
 			m_fontDisplayName = newName;
 		}
 		
-		PropertyRow("Size", "Font size in world units. 1 em corresponds " "to the configured size.");
+		PropertyRow("Size", "Font size in world units. 1 em corresponds " "to this value.");
 		SetNextItemWidth(-FLT_MIN);
 		
 		if (DragFloat("##emSize", &m_emSize, 0.02f, 0.1f, 100.0f, "%.2f"))
