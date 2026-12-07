@@ -6,10 +6,21 @@
         {
             "active": true,
             "data": {
-                "fs": 13680123319807966343,
-                "fsName": "Base.FS",
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrength": 1.0,
+                "effectStrengthOverrideEnabled": true,
+                "fs": 5121821445021654134,
+                "fsName": "Light.FS",
                 "gs": 0,
                 "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
                 "meshDisplayName": "TallKelp",
                 "meshGUID": 4337836062518405061,
                 "tcs": 0,
@@ -28,7 +39,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 563,
+    "id": 18709,
     "name": "TallKelp",
     "transform": {
         "position": [
@@ -47,5 +58,6 @@
             1.5,
             1.5
         ]
-    }
+    },
+    "worldSpace": false
 }
