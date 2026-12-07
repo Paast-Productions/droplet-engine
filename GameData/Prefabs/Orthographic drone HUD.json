@@ -1,0 +1,241 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "aspectRatio": [
+                                    1.0,
+                                    0.19148936867713928
+                                ],
+                                "pivotpoint": 3,
+                                "pressed": false,
+                                "scale": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "size": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "textureDisplatyName": "grayBackground",
+                                "textureGUID": 4904896953919705794,
+                                "transparency": false
+                            },
+                            "id": 1,
+                            "type": "UIElementComponent"
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 27,
+                    "name": "background",
+                    "transform": {
+                        "position": [
+                            0.02868497557938099,
+                            0.9225578904151917,
+                            0.7655859589576721
+                        ],
+                        "rotation": [
+                            -1.910685676922942e-15,
+                            -4.371139183945161e-08,
+                            1.0,
+                            4.371139183945161e-08
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "aspectRatio": [
+                                    1.0,
+                                    0.11946902424097061
+                                ],
+                                "pivotpoint": 3,
+                                "pressed": false,
+                                "scale": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "size": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "textureDisplatyName": "redForeground",
+                                "textureGUID": 2923343392765954527,
+                                "transparency": false
+                            },
+                            "id": 1,
+                            "type": "UIElementComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": "UI-HP-Controler.lua"
+                            },
+                            "id": 2,
+                            "type": "ScriptComponent"
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 28,
+                    "name": "hp",
+                    "transform": {
+                        "position": [
+                            0.007889986969530582,
+                            0.916826605796814,
+                            0.7429011464118958
+                        ],
+                        "rotation": [
+                            -1.9110755238369156e-15,
+                            -4.371321438156883e-08,
+                            1.0,
+                            4.371142026116104e-08
+                        ],
+                        "scale": [
+                            0.9505466222763062,
+                            0.909696102142334,
+                            0.909696102142334
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 8,
+            "id": 26,
+            "name": "HP bar",
+            "transform": {
+                "position": [
+                    28.86809730529785,
+                    -28.895959854125977,
+                    37.458213806152344
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    15.227296829223633,
+                    15.227296829223633,
+                    15.227296829223633
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "autoRender": true,
+                "camera": {
+                    "fov": 45.0,
+                    "orthographic": true,
+                    "orthographicHeight": 4.0,
+                    "planes": [
+                        0.10000000149011612,
+                        100.0
+                    ]
+                },
+                "clearColor": [
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "debugDraw": false,
+                "drawLayerMask": 8,
+                "overlayCameras": [],
+                "postEffects": [],
+                "priority": 1,
+                "resolution": [
+                    1920,
+                    1080
+                ],
+                "targetId": 579380902474637802
+            },
+            "id": 1,
+            "type": "CameraComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrength": 1.0,
+                "effectStrengthOverrideEnabled": true,
+                "fs": 0,
+                "fsName": "",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
+                "meshDisplayName": "Sphere",
+                "meshGUID": 4479448817565862415,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "",
+                "textureGUID": 0,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 0,
+                "vsName": ""
+            },
+            "id": 2,
+            "type": "MeshComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 25,
+    "name": "Orthographic drone HUD",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            0.10000002384185791,
+            0.10000002384185791,
+            0.10000002384185791
+        ]
+    },
+    "worldSpace": false
+}
