@@ -1737,7 +1737,7 @@ void ParticleEmitterComponent::RenderUIImpl()
 
 	if (CollapsingHeader("Shape"))
 	{
-		const char *shapeNames[] = { "Point", "Sphere", "SphereShell", "Hemisphere", "HemisphereShell", "Box", "Cone", "Circle", "CircleShell" };
+		const char *shapeNames[] = { "Point", "Sphere", "Hemisphere", "Box", "Cone", "Circle", "SphereShell", "HemisphereShell", "CircleShell" };
 		int shape = static_cast<int>(m_emissionShape);
 		if (Combo("Emission Shape", &shape, shapeNames, IM_ARRAYSIZE(shapeNames)))
 			SetEmissionShape(static_cast<EmissionShape>(shape));
