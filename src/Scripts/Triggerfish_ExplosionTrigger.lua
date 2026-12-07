@@ -6,6 +6,7 @@ local explosionDamage = 50
 local explosionTimer = 0.0
 local explosionTimeout = 0.3
 local hasExploded = false
+local hasEmitted = false
 
 function GetPlayer()
     if player ~=nil then
@@ -21,15 +22,16 @@ end
 
 -- Called every frame
 function OnUpdate(dt)
-    -- Let the explosion linger for 0.3s
+    if hasEmitted == false then
+        self:GetAudioEmitter("Triggerfish_Explosion"):Play()
+        self:GetParticleEmitterComponent():Emit(1000)
+        hasEmitted = true
+    end
 
+    -- Let the explosion linger for 0.3s
     explosionTimer = explosionTimer + dt
     if explosionTimer >= explosionTimeout then
         hasExploded = true
-    end
-
-    if hasExploded == true then
-        self:SetActiveSelf(false)
     end
 end
 
@@ -43,7 +45,6 @@ function OnTrigger()
     -- Damage the player once
     if hasExploded == false then
         GetPlayer()
-        print("OnTrigger")
         if player ~= nil then
             player:GetHealthComponent():TakeDamage(explosionDamage)
             print("Damaged player")
