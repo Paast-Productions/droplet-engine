@@ -278,8 +278,8 @@ void Droplet::Scene::TextComponent::RenderUIImpl()
 		
 		PropertyRow("Anchor X", "Where the node's local X origin lies " "relative to the complete text block.");
 		
-		const int anchorIndex =	m_anchorX == Graphics::Text::TextAnchorX::Left ? 0 :
-								m_anchorX == Graphics::Text::TextAnchorX::Center ? 1 : 2;
+		const int anchorIndex =	m_anchorX == Graphics::Text::TextAlignment::Left ? 0 :
+								m_anchorX == Graphics::Text::TextAlignment::Center ? 1 : 2;
 		
 		const bool narrow = GetContentRegionAvail().x < 190.0f;
 		
@@ -299,9 +299,9 @@ void Droplet::Scene::TextComponent::RenderUIImpl()
 		if (newAnchor != anchorIndex)
 		{
 			constexpr std::array values {
-				Graphics::Text::TextAnchorX::Left,
-				Graphics::Text::TextAnchorX::Center,
-				Graphics::Text::TextAnchorX::Right,
+				Graphics::Text::TextAlignment::Left,
+				Graphics::Text::TextAlignment::Center,
+				Graphics::Text::TextAlignment::Right,
 			};
 			m_anchorX = values[newAnchor];
 			m_textIsDirty = true;

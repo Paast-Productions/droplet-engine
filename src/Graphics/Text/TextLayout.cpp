@@ -1,7 +1,7 @@
 #include "Text/TextLayout.hpp"
 
 Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayout(const FontResource &p_font,
-	const std::string_view &p_text, float p_emSize, TextAlignment p_alignment, TextAnchorX p_anchorX,
+	const std::string_view &p_text, float p_emSize, TextAlignment p_alignment, TextAlignment p_anchorX,
 	float p_characterSpacingModifier, float p_lineHeightModifier)
 {
 	ZoneScopedN("Text / Layout")
@@ -103,15 +103,15 @@ Droplet::Graphics::Text::TextLayoutResult Droplet::Graphics::Text::BuildTextLayo
 	float anchorOffset = 0.0f;
 	switch (p_anchorX)
 	{
-	case TextAnchorX::Left:
+	case TextAlignment::Left:
 		anchorOffset = 0.0f;
 		break;
 		
-	case TextAnchorX::Center:
+	case TextAlignment::Center:
 		anchorOffset = -blockWidth * 0.5f;
 		break;
 		
-	case TextAnchorX::Right:
+	case TextAlignment::Right:
 		anchorOffset = -blockWidth;
 		break;
 	}
