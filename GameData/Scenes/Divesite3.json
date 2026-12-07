@@ -20,21 +20,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "Crate",
                                 "meshGUID": 2748477329771002648,
                                 "tcs": 0,
@@ -45,8 +38,8 @@
                                 "textureGUID": 16648360746863494130,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
@@ -75,7 +68,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1202,
+                    "id": 2,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -103,21 +96,14 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Ship",
                         "meshGUID": 14144947830466232061,
                         "tcs": 0,
@@ -128,8 +114,8 @@
                         "textureGUID": 10947916968924601967,
                         "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
@@ -158,7 +144,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1201,
+            "id": 1,
             "name": "ShipWreck",
             "transform": {
                 "position": [
@@ -191,21 +177,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "SeaFloorQ1",
                                 "meshGUID": 2371054348802638231,
                                 "tcs": 0,
@@ -216,8 +195,8 @@
                                 "textureGUID": 12438710227993555912,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
@@ -246,7 +225,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1204,
+                    "id": 4,
                     "name": "FloorQ1",
                     "transform": {
                         "position": [
@@ -276,21 +255,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "SeaFloorQ2",
                                 "meshGUID": 8437074231676978794,
                                 "tcs": 0,
@@ -301,8 +273,8 @@
                                 "textureGUID": 12438710227993555912,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
@@ -331,7 +303,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1205,
+                    "id": 5,
                     "name": "FloorQ2",
                     "transform": {
                         "position": [
@@ -361,21 +333,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "SeafloorQ3",
                                 "meshGUID": 7416128535034322433,
                                 "tcs": 0,
@@ -386,8 +351,8 @@
                                 "textureGUID": 12438710227993555912,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
@@ -416,7 +381,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1206,
+                    "id": 6,
                     "name": "FloorQ3",
                     "transform": {
                         "position": [
@@ -446,21 +411,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "SeafloorQ4",
                                 "meshGUID": 322592945097018110,
                                 "tcs": 0,
@@ -471,8 +429,8 @@
                                 "textureGUID": 12438710227993555912,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
@@ -501,7 +459,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1207,
+                    "id": 7,
                     "name": "FloorQ4",
                     "transform": {
                         "position": [
@@ -527,7 +485,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1203,
+            "id": 3,
             "name": "SeaFloor",
             "transform": {
                 "position": [
@@ -556,7 +514,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1209,
+                    "id": 9,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -590,15 +548,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 8831448997838766551,
                                         "fsName": "BrineLayer1.FS",
                                         "gs": 0,
@@ -623,7 +574,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1216,
+                            "id": 16,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -653,15 +604,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 7015514721383411364,
                                         "fsName": "BrineLayer2.FS",
                                         "gs": 0,
@@ -686,7 +630,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1217,
+                            "id": 17,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -716,15 +660,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 4183954732194342676,
                                         "fsName": "BrineLayer3.FS",
                                         "gs": 0,
@@ -749,7 +686,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1218,
+                            "id": 18,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -779,7 +716,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "collisionLayerMask": 65535,
+                                        "collisionLayerMask": 32,
                                         "numAabb": 0,
                                         "numObb": 1,
                                         "numSphere": 0,
@@ -822,7 +759,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1219,
+                            "id": 19,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -868,7 +805,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1220,
+                            "id": 20,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -914,7 +851,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1221,
+                            "id": 21,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -960,7 +897,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1222,
+                            "id": 22,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -986,7 +923,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1215,
+                    "id": 15,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -1012,7 +949,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1223,
+                    "id": 23,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1039,7 +976,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1229,
+                    "id": 29,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1066,7 +1003,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1235,
+                    "id": 35,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1093,7 +1030,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1241,
+                    "id": 41,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1120,7 +1057,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1247,
+                    "id": 47,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1147,7 +1084,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1253,
+                    "id": 53,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1174,7 +1111,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1259,
+                    "id": 59,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1201,7 +1138,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1265,
+                    "id": 65,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1228,7 +1165,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1271,
+                    "id": 71,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1255,7 +1192,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1277,
+                    "id": 77,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1282,7 +1219,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1283,
+                    "id": 83,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1309,7 +1246,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1289,
+                    "id": 89,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1336,7 +1273,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1295,
+                    "id": 95,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1363,7 +1300,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1301,
+                    "id": 101,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1390,7 +1327,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1307,
+                    "id": 107,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1417,7 +1354,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1313,
+                    "id": 113,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1444,7 +1381,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1319,
+                    "id": 119,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1471,7 +1408,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1325,
+                    "id": 125,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1498,7 +1435,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1331,
+                    "id": 131,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1532,15 +1469,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 8831448997838766551,
                                         "fsName": "BrineLayer1.FS",
                                         "gs": 0,
@@ -1565,7 +1495,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1338,
+                            "id": 138,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -1595,15 +1525,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 7015514721383411364,
                                         "fsName": "BrineLayer2.FS",
                                         "gs": 0,
@@ -1628,7 +1551,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1339,
+                            "id": 139,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -1658,15 +1581,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 4183954732194342676,
                                         "fsName": "BrineLayer3.FS",
                                         "gs": 0,
@@ -1691,7 +1607,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1340,
+                            "id": 140,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -1721,7 +1637,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "collisionLayerMask": 65535,
+                                        "collisionLayerMask": 32,
                                         "numAabb": 0,
                                         "numObb": 1,
                                         "numSphere": 0,
@@ -1764,7 +1680,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1341,
+                            "id": 141,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -1810,7 +1726,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1342,
+                            "id": 142,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1856,7 +1772,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1343,
+                            "id": 143,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1902,7 +1818,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1344,
+                            "id": 144,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1948,7 +1864,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1345,
+                            "id": 145,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1994,7 +1910,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1346,
+                            "id": 146,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2040,7 +1956,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1347,
+                            "id": 147,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2086,7 +2002,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1348,
+                            "id": 148,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2132,7 +2048,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1349,
+                            "id": 149,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2158,7 +2074,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1337,
+                    "id": 137,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -2184,7 +2100,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1350,
+                    "id": 150,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -2211,7 +2127,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1356,
+                    "id": 156,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -2245,15 +2161,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 8831448997838766551,
                                         "fsName": "BrineLayer1.FS",
                                         "gs": 0,
@@ -2278,7 +2187,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1363,
+                            "id": 163,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -2308,15 +2217,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 7015514721383411364,
                                         "fsName": "BrineLayer2.FS",
                                         "gs": 0,
@@ -2341,7 +2243,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1364,
+                            "id": 164,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -2371,15 +2273,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 4183954732194342676,
                                         "fsName": "BrineLayer3.FS",
                                         "gs": 0,
@@ -2404,7 +2299,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1365,
+                            "id": 165,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -2434,7 +2329,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "collisionLayerMask": 65535,
+                                        "collisionLayerMask": 32,
                                         "numAabb": 0,
                                         "numObb": 1,
                                         "numSphere": 0,
@@ -2477,7 +2372,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1366,
+                            "id": 166,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -2523,7 +2418,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1367,
+                            "id": 167,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2569,7 +2464,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1368,
+                            "id": 168,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2595,7 +2490,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1362,
+                    "id": 162,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -2628,15 +2523,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 8831448997838766551,
                                         "fsName": "BrineLayer1.FS",
                                         "gs": 0,
@@ -2661,7 +2549,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1370,
+                            "id": 170,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -2691,15 +2579,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 7015514721383411364,
                                         "fsName": "BrineLayer2.FS",
                                         "gs": 0,
@@ -2724,7 +2605,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1371,
+                            "id": 171,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -2754,15 +2635,8 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 4183954732194342676,
                                         "fsName": "BrineLayer3.FS",
                                         "gs": 0,
@@ -2787,7 +2661,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1372,
+                            "id": 172,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -2817,7 +2691,7 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "collisionLayerMask": 65535,
+                                        "collisionLayerMask": 32,
                                         "numAabb": 0,
                                         "numObb": 1,
                                         "numSphere": 0,
@@ -2860,7 +2734,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 1373,
+                            "id": 173,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -2906,7 +2780,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1374,
+                            "id": 174,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2952,7 +2826,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1375,
+                            "id": 175,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2978,7 +2852,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1369,
+                    "id": 169,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -3004,7 +2878,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1208,
+            "id": 8,
             "name": "BrinePools",
             "transform": {
                 "position": [
@@ -3034,21 +2908,14 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "WhaleCorpse",
                         "meshGUID": 5563225762931916081,
                         "tcs": 0,
@@ -3059,8 +2926,8 @@
                         "textureGUID": 4243065985766476043,
                         "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
@@ -3089,7 +2956,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1376,
+            "id": 176,
             "name": "WhaleCorpse",
             "transform": {
                 "position": [
@@ -3122,21 +2989,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "Pod_Exterior",
                                 "meshGUID": 7445482948709711179,
                                 "tcs": 0,
@@ -3147,8 +3007,8 @@
                                 "textureGUID": 7599848563937726273,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
@@ -3177,7 +3037,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1378,
+                    "id": 178,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -3210,21 +3070,14 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
-                                        "fs": 5121821445021654134,
-                                        "fsName": "Light.FS",
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
+                                        "fs": 0,
+                                        "fsName": "",
                                         "gs": 0,
                                         "gsName": "",
-                                        "materialDisplayName": "",
-                                        "materialGUID": 0,
+                                        "materialDisplayName": "Underwater",
+                                        "materialGUID": 8102858456146739519,
                                         "meshDisplayName": "Pod_Door",
                                         "meshGUID": 10773550875263732350,
                                         "tcs": 0,
@@ -3235,8 +3088,8 @@
                                         "textureGUID": 4743341834037859640,
                                         "textureIsRenderTarget": false,
                                         "transparent": false,
-                                        "vs": 7809030845991192100,
-                                        "vsName": "Base.VS"
+                                        "vs": 0,
+                                        "vsName": ""
                                     },
                                     "id": 1,
                                     "type": "MeshComponent"
@@ -3265,7 +3118,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1380,
+                            "id": 180,
                             "name": "Door",
                             "transform": {
                                 "position": [
@@ -3291,7 +3144,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1379,
+                    "id": 179,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -3319,7 +3172,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1381,
+                    "id": 181,
                     "name": "InteractionButton",
                     "transform": {
                         "position": [
@@ -3349,21 +3202,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5327152176202975995,
                                 "fsName": "Chain.FS",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "chain.001",
                                 "meshGUID": 7700901020418319947,
                                 "tcs": 0,
@@ -3374,15 +3220,15 @@
                                 "textureGUID": 1145391030251767110,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1382,
+                    "id": 182,
                     "name": "Chain",
                     "transform": {
                         "position": [
@@ -3410,7 +3256,7 @@
                 {
                     "active": true,
                     "data": {
-                        "button": 1381,
+                        "button": 181,
                         "hasTransitionPeriod": false,
                         "reach": 1.0,
                         "targetSceneName": "BoatScene"
@@ -3420,7 +3266,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1377,
+            "id": 177,
             "name": "DivesitePod",
             "transform": {
                 "position": [
@@ -3453,15 +3299,8 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
@@ -3486,7 +3325,7 @@
                         }
                     ],
                     "drawLayer": 64,
-                    "id": 1384,
+                    "id": 200,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -3516,15 +3355,8 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 10241900047444207644,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
@@ -3558,7 +3390,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1385,
+                    "id": 201,
                     "name": "currenthealth",
                     "transform": {
                         "position": [
@@ -3588,15 +3420,8 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
@@ -3621,7 +3446,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1386,
+                    "id": 202,
                     "name": "Healthbar",
                     "transform": {
                         "position": [
@@ -3651,15 +3476,8 @@
                         {
                             "active": false,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
@@ -3707,7 +3525,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1387,
+                    "id": 203,
                     "name": "Freeze UI Level 1",
                     "transform": {
                         "position": [
@@ -3737,15 +3555,8 @@
                         {
                             "active": false,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
@@ -3793,7 +3604,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1388,
+                    "id": 204,
                     "name": "Freeze UI Level 2",
                     "transform": {
                         "position": [
@@ -3839,7 +3650,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1389,
+                    "id": 205,
                     "name": "Headlight",
                     "transform": {
                         "position": [
@@ -3885,7 +3696,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1390,
+                    "id": 206,
                     "name": "Headlight",
                     "transform": {
                         "position": [
@@ -3915,15 +3726,8 @@
                         {
                             "active": false,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
@@ -3971,7 +3775,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1391,
+                    "id": 207,
                     "name": "Freeze UI Level 3",
                     "transform": {
                         "position": [
@@ -4001,15 +3805,8 @@
                         {
                             "active": false,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
@@ -4057,7 +3854,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1392,
+                    "id": 208,
                     "name": "Freeze UI Level 4",
                     "transform": {
                         "position": [
@@ -4087,15 +3884,8 @@
                         {
                             "active": false,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
@@ -4143,7 +3933,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1393,
+                    "id": 209,
                     "name": "Freeze UI Level 5",
                     "transform": {
                         "position": [
@@ -4260,7 +4050,7 @@
                                 "orbitPoints": [],
                                 "particleSheet": false,
                                 "playOnAwake": true,
-                                "randomSeed": 494430809,
+                                "randomSeed": 1458415007,
                                 "randomSeedEachPlay": true,
                                 "randomizeEmissionRate": true,
                                 "rotationOverLifetime": {
@@ -4426,13 +4216,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1394,
+                    "id": 210,
                     "name": "Suction Particles",
                     "transform": {
                         "position": [
-                            0.0,
+                            -1.52587890625e-05,
                             9.5367431640625e-07,
-                            7.9999542236328125
+                            7.9999847412109375
                         ],
                         "rotation": [
                             -0.00348300370387733,
@@ -4456,15 +4246,8 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
@@ -4489,7 +4272,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1395,
+                    "id": 211,
                     "name": "Rör",
                     "transform": {
                         "position": [
@@ -4586,7 +4369,7 @@
                                 "looping": true,
                                 "maxParticles": 1000,
                                 "orbitPoints": [],
-                                "particleSheet": false,
+                                "particleSheet": true,
                                 "playOnAwake": true,
                                 "randomSeed": 220246503,
                                 "randomSeedEachPlay": false,
@@ -4634,8 +4417,8 @@
                                     50.0
                                 ],
                                 "shapeRadius": 20.0,
-                                "sheetColumns": 1,
-                                "sheetRows": 1,
+                                "sheetColumns": 4,
+                                "sheetRows": 2,
                                 "simulationSpace": 1,
                                 "sizeOverLifetime": {
                                     "points": [
@@ -4672,25 +4455,26 @@
                                 },
                                 "sizeRange": [
                                     0.10000000149011612,
-                                    0.10000000149011612
+                                    0.20000000298023224
                                 ],
                                 "sortIterations": 10,
+                                "sortingTarget": 199,
                                 "speedRange": [
                                     0.009999999776482582,
                                     0.05000000074505806
                                 ],
-                                "startColorMode": 1,
+                                "startColorMode": 0,
                                 "startColorRange": [
                                     [
-                                        0.21078431606292725,
-                                        0.21078431606292725,
-                                        0.21078431606292725,
-                                        1.0
+                                        0.7176470756530762,
+                                        0.7137255072593689,
+                                        0.6705882549285889,
+                                        0.4627451002597809
                                     ],
                                     [
-                                        0.28921568393707275,
-                                        0.2509371340274811,
-                                        0.21691176295280457,
+                                        0.7137255072593689,
+                                        0.6745098233222961,
+                                        0.6470588445663452,
                                         1.0
                                     ]
                                 ],
@@ -4700,14 +4484,14 @@
                                     5.0,
                                     0.0
                                 ],
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
+                                "textureDisplayName": "SmokeSheet",
+                                "textureGUID": 7132820057701276054,
                                 "tileIndex": 0,
                                 "tileRange": [
                                     0,
                                     0
                                 ],
-                                "tileSelection": 0,
+                                "tileSelection": 1,
                                 "timeScale": 1.0,
                                 "transparent": true,
                                 "turbulenceFrequency": 1.0,
@@ -4754,7 +4538,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1396,
+                    "id": 212,
                     "name": "WaterParticles",
                     "transform": {
                         "position": [
@@ -4793,9 +4577,9 @@
                             ]
                         },
                         "clearColor": [
-                            0.0,
-                            0.0,
-                            0.0,
+                            0.003921568859368563,
+                            0.01568627543747425,
+                            0.0117647061124444,
                             1.0
                         ],
                         "debugDraw": false,
@@ -4807,7 +4591,7 @@
                             1920,
                             1080
                         ],
-                        "targetId": 2228550912339877336
+                        "targetId": 751889250475344615
                     },
                     "id": 9,
                     "type": "CameraComponent"
@@ -4988,13 +4772,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1383,
+            "id": 199,
             "name": "Drone",
             "transform": {
                 "position": [
-                    127.96759796142578,
+                    138.50985717773438,
                     8.097890853881836,
-                    157.6092529296875
+                    156.5570526123047
                 ],
                 "rotation": [
                     1.0,
@@ -5014,7 +4798,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1397,
+            "id": 213,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -5045,21 +4829,14 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Cliff",
                         "meshGUID": 1853809533185066739,
                         "tcs": 0,
@@ -5070,8 +4847,8 @@
                         "textureGUID": 6549766117831394611,
                         "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
@@ -5100,7 +4877,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1405,
+            "id": 221,
             "name": "Cliff",
             "transform": {
                 "position": [
@@ -5126,7 +4903,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1406,
+            "id": 222,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -5153,7 +4930,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1414,
+            "id": 230,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -5206,7 +4983,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1424,
+                            "id": 240,
                             "name": "Light",
                             "transform": {
                                 "position": [
@@ -5234,21 +5011,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "Antenna",
                                 "meshGUID": 992418745260032311,
                                 "tcs": 0,
@@ -5259,15 +5029,15 @@
                                 "textureGUID": 8540693626504590003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1423,
+                    "id": 239,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -5313,7 +5083,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1422,
+            "id": 238,
             "name": "RepairPart",
             "transform": {
                 "position": [
@@ -5346,21 +5116,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "Gunpowder",
                                 "meshGUID": 2208644655644570476,
                                 "tcs": 0,
@@ -5371,15 +5134,15 @@
                                 "textureGUID": 2118047617152696706,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1426,
+                    "id": 242,
                     "name": "Gunpowder",
                     "transform": {
                         "position": [
@@ -5407,21 +5170,14 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Bottle",
                         "meshGUID": 6673055508455939510,
                         "tcs": 0,
@@ -5432,8 +5188,8 @@
                         "textureGUID": 5869256413193916620,
                         "textureIsRenderTarget": false,
                         "transparent": true,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
@@ -5459,7 +5215,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1425,
+            "id": 241,
             "name": "Bottle",
             "transform": {
                 "position": [
@@ -5492,21 +5248,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.007",
                                 "meshGUID": 10562645623992225370,
                                 "tcs": 0,
@@ -5517,15 +5266,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1428,
+                    "id": 244,
                     "name": "TreeWood.007",
                     "transform": {
                         "position": [
@@ -5555,21 +5304,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.013",
                                 "meshGUID": 17704031147384533744,
                                 "tcs": 0,
@@ -5580,15 +5322,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1429,
+                    "id": 245,
                     "name": "TreeWood.013",
                     "transform": {
                         "position": [
@@ -5618,21 +5360,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.012",
                                 "meshGUID": 4550408989709111704,
                                 "tcs": 0,
@@ -5643,15 +5378,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1430,
+                    "id": 246,
                     "name": "TreeWood.012",
                     "transform": {
                         "position": [
@@ -5681,21 +5416,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.006",
                                 "meshGUID": 8139119681306046748,
                                 "tcs": 0,
@@ -5706,15 +5434,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1431,
+                    "id": 247,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -5744,21 +5472,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.006",
                                 "meshGUID": 8139119681306046748,
                                 "tcs": 0,
@@ -5769,15 +5490,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1432,
+                    "id": 248,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -5807,21 +5528,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.011",
                                 "meshGUID": 6388777188232247644,
                                 "tcs": 0,
@@ -5832,15 +5546,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1433,
+                    "id": 249,
                     "name": "TreeWood.011",
                     "transform": {
                         "position": [
@@ -5870,21 +5584,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.011",
                                 "meshGUID": 6388777188232247644,
                                 "tcs": 0,
@@ -5895,15 +5602,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1434,
+                    "id": 250,
                     "name": "TreeWood.011",
                     "transform": {
                         "position": [
@@ -5933,21 +5640,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.004",
                                 "meshGUID": 12646923881351855112,
                                 "tcs": 0,
@@ -5958,15 +5658,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1435,
+                    "id": 251,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -5996,21 +5696,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.002",
                                 "meshGUID": 10509101722458571585,
                                 "tcs": 0,
@@ -6021,15 +5714,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1436,
+                    "id": 252,
                     "name": "TreeWood.002",
                     "transform": {
                         "position": [
@@ -6059,21 +5752,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.013",
                                 "meshGUID": 17704031147384533744,
                                 "tcs": 0,
@@ -6084,15 +5770,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1437,
+                    "id": 253,
                     "name": "TreeWood.013",
                     "transform": {
                         "position": [
@@ -6122,21 +5808,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.018",
                                 "meshGUID": 3774912928602977704,
                                 "tcs": 0,
@@ -6147,15 +5826,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1438,
+                    "id": 254,
                     "name": "TreeWood.018",
                     "transform": {
                         "position": [
@@ -6185,21 +5864,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.018",
                                 "meshGUID": 3774912928602977704,
                                 "tcs": 0,
@@ -6210,15 +5882,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1439,
+                    "id": 255,
                     "name": "TreeWood.018",
                     "transform": {
                         "position": [
@@ -6248,21 +5920,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile3",
                                 "meshGUID": 10451524908450325952,
                                 "tcs": 0,
@@ -6273,15 +5938,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1440,
+                    "id": 256,
                     "name": "BranchPile3",
                     "transform": {
                         "position": [
@@ -6311,21 +5976,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile5",
                                 "meshGUID": 1518103806932240556,
                                 "tcs": 0,
@@ -6336,15 +5994,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1441,
+                    "id": 257,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -6374,21 +6032,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile4",
                                 "meshGUID": 5447359581123963605,
                                 "tcs": 0,
@@ -6399,15 +6050,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1442,
+                    "id": 258,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -6437,21 +6088,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile3",
                                 "meshGUID": 10451524908450325952,
                                 "tcs": 0,
@@ -6462,15 +6106,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1443,
+                    "id": 259,
                     "name": "BranchPile3",
                     "transform": {
                         "position": [
@@ -6500,21 +6144,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile4",
                                 "meshGUID": 5447359581123963605,
                                 "tcs": 0,
@@ -6525,15 +6162,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1444,
+                    "id": 260,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -6563,21 +6200,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile1",
                                 "meshGUID": 15052482557139274676,
                                 "tcs": 0,
@@ -6588,15 +6218,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1445,
+                    "id": 261,
                     "name": "BranchPile1",
                     "transform": {
                         "position": [
@@ -6626,21 +6256,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile5",
                                 "meshGUID": 1518103806932240556,
                                 "tcs": 0,
@@ -6651,15 +6274,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1446,
+                    "id": 262,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -6689,21 +6312,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile3",
                                 "meshGUID": 10451524908450325952,
                                 "tcs": 0,
@@ -6714,15 +6330,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1447,
+                    "id": 263,
                     "name": "BranchPile3",
                     "transform": {
                         "position": [
@@ -6752,21 +6368,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile1",
                                 "meshGUID": 15052482557139274676,
                                 "tcs": 0,
@@ -6777,15 +6386,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1448,
+                    "id": 264,
                     "name": "BranchPile1",
                     "transform": {
                         "position": [
@@ -6815,21 +6424,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.016",
                                 "meshGUID": 10326199942291223728,
                                 "tcs": 0,
@@ -6840,15 +6442,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1449,
+                    "id": 265,
                     "name": "TreeWood.016",
                     "transform": {
                         "position": [
@@ -6878,21 +6480,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.015",
                                 "meshGUID": 9922452242221834211,
                                 "tcs": 0,
@@ -6903,15 +6498,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1450,
+                    "id": 266,
                     "name": "TreeWood.015",
                     "transform": {
                         "position": [
@@ -6941,21 +6536,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.004",
                                 "meshGUID": 12646923881351855112,
                                 "tcs": 0,
@@ -6966,15 +6554,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1451,
+                    "id": 267,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -7004,21 +6592,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.004",
                                 "meshGUID": 12646923881351855112,
                                 "tcs": 0,
@@ -7029,15 +6610,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1452,
+                    "id": 268,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -7067,21 +6648,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.002",
                                 "meshGUID": 10509101722458571585,
                                 "tcs": 0,
@@ -7092,15 +6666,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1453,
+                    "id": 269,
                     "name": "TreeWood.002",
                     "transform": {
                         "position": [
@@ -7130,21 +6704,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.000",
                                 "meshGUID": 8002510688743085214,
                                 "tcs": 0,
@@ -7155,15 +6722,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1454,
+                    "id": 270,
                     "name": "TreeWood.000",
                     "transform": {
                         "position": [
@@ -7193,21 +6760,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.001",
                                 "meshGUID": 2889835616689073882,
                                 "tcs": 0,
@@ -7218,15 +6778,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1455,
+                    "id": 271,
                     "name": "TreeWood.001",
                     "transform": {
                         "position": [
@@ -7256,21 +6816,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.007",
                                 "meshGUID": 10562645623992225370,
                                 "tcs": 0,
@@ -7281,15 +6834,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1456,
+                    "id": 272,
                     "name": "TreeWood.007",
                     "transform": {
                         "position": [
@@ -7319,21 +6872,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.004",
                                 "meshGUID": 12646923881351855112,
                                 "tcs": 0,
@@ -7344,15 +6890,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1457,
+                    "id": 273,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -7382,21 +6928,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.013",
                                 "meshGUID": 17704031147384533744,
                                 "tcs": 0,
@@ -7407,15 +6946,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1458,
+                    "id": 274,
                     "name": "TreeWood.013",
                     "transform": {
                         "position": [
@@ -7445,21 +6984,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.006",
                                 "meshGUID": 8139119681306046748,
                                 "tcs": 0,
@@ -7470,15 +7002,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1459,
+                    "id": 275,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -7508,21 +7040,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile4",
                                 "meshGUID": 5447359581123963605,
                                 "tcs": 0,
@@ -7533,15 +7058,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1460,
+                    "id": 276,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -7571,21 +7096,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile5",
                                 "meshGUID": 1518103806932240556,
                                 "tcs": 0,
@@ -7596,15 +7114,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1461,
+                    "id": 277,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -7634,21 +7152,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.005",
                                 "meshGUID": 15389983073210095573,
                                 "tcs": 0,
@@ -7659,15 +7170,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1462,
+                    "id": 278,
                     "name": "TreeWood.005",
                     "transform": {
                         "position": [
@@ -7697,21 +7208,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "TreeWood.006",
                                 "meshGUID": 8139119681306046748,
                                 "tcs": 0,
@@ -7722,15 +7226,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1463,
+                    "id": 279,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -7760,21 +7264,14 @@
                         {
                             "active": true,
                             "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile1",
                                 "meshGUID": 15052482557139274676,
                                 "tcs": 0,
@@ -7785,15 +7282,15 @@
                                 "textureGUID": 10237492024983445003,
                                 "textureIsRenderTarget": false,
                                 "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
+                                "vs": 0,
+                                "vsName": ""
                             },
                             "id": 1,
                             "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1464,
+                    "id": 280,
                     "name": "BranchPile1",
                     "transform": {
                         "position": [
@@ -7819,7 +7316,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1427,
+            "id": 243,
             "name": "Foliage",
             "transform": {
                 "position": [
@@ -7845,7 +7342,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1465,
+            "id": 281,
             "name": "EdvinDivesite3",
             "prefab": "EdvinDivesite3.json",
             "transform": {
@@ -7853,216 +7350,6 @@
                     0.0,
                     0.0,
                     0.0
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [
-                {
-                    "active": true,
-                    "children": [
-                        {
-                            "active": true,
-                            "children": [],
-                            "collisionLayerMask": 1,
-                            "components": [],
-                            "drawLayer": 1,
-                            "id": 1476,
-                            "name": "Zone",
-                            "transform": {
-                                "position": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "rotation": [
-                                    1.0,
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "scale": [
-                                    15.0,
-                                    15.0,
-                                    15.0
-                                ]
-                            },
-                            "worldSpace": false
-                        }
-                    ],
-                    "collisionLayerMask": 1,
-                    "components": [],
-                    "drawLayer": 1,
-                    "id": 1475,
-                    "name": "Range_0",
-                    "transform": {
-                        "position": [
-                            1.6977005004882813,
-                            -2.9399032592773438,
-                            5.556549072265625
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [
-                        {
-                            "active": true,
-                            "children": [],
-                            "collisionLayerMask": 1,
-                            "components": [],
-                            "drawLayer": 1,
-                            "id": 1478,
-                            "name": "Zone",
-                            "transform": {
-                                "position": [
-                                    15.952869415283203,
-                                    0.0,
-                                    0.0
-                                ],
-                                "rotation": [
-                                    1.0,
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "scale": [
-                                    80.0,
-                                    80.0,
-                                    80.0
-                                ]
-                            },
-                            "worldSpace": false
-                        }
-                    ],
-                    "collisionLayerMask": 1,
-                    "components": [],
-                    "drawLayer": 1,
-                    "id": 1477,
-                    "name": "Range_1",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [
-                        {
-                            "active": true,
-                            "children": [],
-                            "collisionLayerMask": 1,
-                            "components": [],
-                            "drawLayer": 1,
-                            "id": 1480,
-                            "name": "Zone",
-                            "transform": {
-                                "position": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "rotation": [
-                                    1.0,
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "scale": [
-                                    400.0,
-                                    400.0,
-                                    400.0
-                                ]
-                            },
-                            "worldSpace": false
-                        }
-                    ],
-                    "collisionLayerMask": 1,
-                    "components": [],
-                    "drawLayer": 1,
-                    "id": 1479,
-                    "name": "Range_2",
-                    "transform": {
-                        "position": [
-                            -127.32386016845703,
-                            -118.62198638916016,
-                            -157.38772583007813
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                }
-            ],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "data": "{\"sampleCount\":128,\"previewRange\":0,\"showLockedAreas\":true,\"fadeDistance\":5,\"maxNoise\":1,\"drawAreas\":true}",
-                        "filepath": "RangeLimit.lua"
-                    },
-                    "id": 1,
-                    "type": "ScriptComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1474,
-            "name": "PlayableArea",
-            "transform": {
-                "position": [
-                    127.32386016845703,
-                    2.9399032592773438,
-                    157.38772583007813
                 ],
                 "rotation": [
                     1.0,

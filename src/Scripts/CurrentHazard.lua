@@ -31,8 +31,10 @@ function OnTrigger(dt, node)
         velocity = GLM.V3MulF(direction, currentStrength)
         physicsComponent:SetVelocity(velocity)
         
-        if not audio:IsPlaying() then
-			audio:Play()
+		if audio ~= nil then
+			if not audio:IsPlaying() then
+				audio:Play()
+			end
 		end
     end
 
@@ -49,8 +51,10 @@ function OnTriggerExit(dt, node)
 
 	if hazardComp ~= nil and physicsComponent ~= nil then
 		physicsComponent:SetVelocity(Vec3.new(0.0, 0.0, 0.0))
-		if audio:IsPlaying() then
-			audio:Stop()
+		if audio ~= nil then
+			if audio:IsPlaying() then
+				audio:Stop()
+			end
 		end
 	end
 end

@@ -190,7 +190,7 @@ void MeshComponent::RenderUIImpl()
 
 	const MaterialResource *material = m_material.Get();
 	const MaterialResource::Properties *materialProperties =
-		material ? &material->GetProperties() : nullptr;
+		m_material.IsValid() ? &material->GetProperties() : nullptr;
 
 	GUID newGUID = C_INVALID_GUID;
 	std::string newName;
@@ -229,7 +229,7 @@ void MeshComponent::RenderUIImpl()
 		EndTable();
 	}
 
-	if (TreeNode("Material Overrides"))
+	if (TreeNodeEx("Material Overrides", ImGuiTreeNodeFlags_DefaultOpen))
 	{
 		bool overrideColor = m_colorOverride.has_value();
 		if (Checkbox("Override Color", &overrideColor))
@@ -253,13 +253,14 @@ void MeshComponent::RenderUIImpl()
 		{
 			if (overrideEffectStrength)
 			{
-				m_effectStrengthOverride = materialProperties ? materialProperties->effectStrength : 0.0f;
+				m_effectStrengthOverride = materialProperties ? materialProperties->effectStrength : 1.0f;
 			}
 			else
 			{
 				m_effectStrengthOverride.reset();
 			}
 		}
+
 		if (m_effectStrengthOverride)
 		{
 			DragFloat("Effect Strength", &*m_effectStrengthOverride, 0.01f);
@@ -559,6 +560,7 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	{
 		m_transparent = p_compJson["transparent"].get<bool>();
 	}
+
 	const bool hasColorOverride = p_compJson.value("colorOverrideEnabled", p_compJson.contains("color"));
 	if (hasColorOverride)
 	{
@@ -579,11 +581,12 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	}
 	else
 	{
-		//m_colorOverride.reset();
+		m_colorOverride.reset();
 	}
 
 	const bool hasEffectStrengthOverride =
 		p_compJson.value("effectStrengthOverrideEnabled", p_compJson.contains("effectStrength"));
+
 	if (hasEffectStrengthOverride)
 	{
 		if (!p_compJson.contains("effectStrength"))
@@ -594,7 +597,7 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	}
 	else
 	{
-		//m_effectStrengthOverride.reset();
+		m_effectStrengthOverride.reset();
 	}
 }
 

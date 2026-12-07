@@ -6,10 +6,14 @@
         {
             "active": true,
             "data": {
-                "fs": 5121821445021654134,
-                "fsName": "Light.FS",
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 0,
+                "fsName": "",
                 "gs": 0,
                 "gsName": "",
+                "materialDisplayName": "Underwater",
+                "materialGUID": 8102858456146739519,
                 "meshDisplayName": "Ribcage",
                 "meshGUID": 1815136682044988145,
                 "tcs": 0,
@@ -20,8 +24,8 @@
                 "textureGUID": 7164848427476581689,
                 "textureIsRenderTarget": false,
                 "transparent": false,
-                "vs": 7809030845991192100,
-                "vsName": "Base.VS"
+                "vs": 0,
+                "vsName": ""
             },
             "id": 1,
             "type": "MeshComponent"
@@ -50,24 +54,25 @@
         }
     ],
     "drawLayer": 1,
-    "id": 574,
+    "id": 291,
     "name": "Ribcage",
     "transform": {
         "position": [
-            56.51034164428711,
-            -24.228296279907227,
-            100.8227310180664
+            247.01467895507813,
+            4.129447937011719,
+            83.4373550415039
         ],
         "rotation": [
-            0.04055844247341156,
-            0.9437028169631958,
-            -0.14311231672763824,
-            -0.29546383023262024
+            0.4945894181728363,
+            -0.035884447395801544,
+            0.8415721654891968,
+            0.2141258269548416
         ],
         "scale": [
-            3.603001832962036,
-            3.6030189990997314,
-            3.6029913425445557
+            5.008191108703613,
+            5.008195877075195,
+            5.008182525634766
         ]
-    }
+    },
+    "worldSpace": false
 }
