@@ -2,6 +2,7 @@
 
 #include "MetaUtils.hpp"
 
+#include <algorithm>
 #include <iostream>
 #include <filesystem>
 #include <stdexcept>
@@ -20,6 +21,28 @@ namespace fs = std::filesystem;
 
 namespace Droplet::IO::GliFormat
 {
+    /// @brief Reads an enum setting stored as its index. Out of range values fall back to the default.
+    template<typename T>
+    [[nodiscard]] static T ReadEnumSetting(const nlohmann::json &p_loadSettings, const MetaLoadSettings::Setting<T> &p_setting, int p_count)
+    {
+        const int index = p_loadSettings.value(p_setting.key, static_cast<int>(p_setting.defaultValue));
+        return (index >= 0 && index < p_count) ? static_cast<T>(index) : p_setting.defaultValue;
+    }
+
+    /// @brief Reads how a texture is sampled from its load settings.
+    [[nodiscard]] static TextureResource::SamplerSettings ReadSamplerSettings(const nlohmann::json &p_loadSettings)
+    {
+        TextureResource::SamplerSettings settings;
+        settings.filter = ReadEnumSetting(p_loadSettings, MetaLoadSettings::C_TEXTURE_FILTER, 2);
+        settings.mipFilter = ReadEnumSetting(p_loadSettings, MetaLoadSettings::C_TEXTURE_MIP_FILTER, 2);
+        settings.wrapU = ReadEnumSetting(p_loadSettings, MetaLoadSettings::C_TEXTURE_WRAP_U, 4);
+        settings.wrapV = ReadEnumSetting(p_loadSettings, MetaLoadSettings::C_TEXTURE_WRAP_V, 4);
+        settings.maxAnisotropy = std::clamp(p_loadSettings.value(MetaLoadSettings::C_TEXTURE_MAX_ANISOTROPY.key,
+            MetaLoadSettings::C_TEXTURE_MAX_ANISOTROPY.defaultValue), 1.0f, 16.0f);
+        settings.mipLodBias = std::clamp(p_loadSettings.value(MetaLoadSettings::C_TEXTURE_MIP_LOD_BIAS.key,
+            MetaLoadSettings::C_TEXTURE_MIP_LOD_BIAS.defaultValue), -4.0f, 4.0f);
+        return settings;
+    }
     /// @brief Converts a gli::format to our custom ResourceTexture::TextureFormat.
     /// @param p_format The GLI format.
     /// @return The equivalent format of gli::texture as TextureFormat.
@@ -183,6 +206,7 @@ namespace Droplet::IO::GliFormat
         
 		resource->SetMipLevels(static_cast<int>(texture2d.levels()));
 		resource->SetGenerateMipmaps(generateMipMaps);
+		resource->SetSamplerSettings(ReadSamplerSettings(p_loadSettings));
         
 		resource->SetPixelData(texture2d.data(), texture2d.size());
 		resource->SetFormat(format, static_cast<int>(texture2d.size()));

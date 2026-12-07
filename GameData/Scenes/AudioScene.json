@@ -1,9 +1,13 @@
 {
     "name": "AudioScene",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
     "roots": [
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -20,6 +24,8 @@
                         "tesName": "",
                         "textureDisplayName": "Seaflorr_base",
                         "textureGUID": 6101051464888118377,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
                     },
@@ -52,6 +58,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -68,6 +75,8 @@
                         "tesName": "",
                         "textureDisplayName": "Seaflorr_base",
                         "textureGUID": 6101051464888118377,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -100,6 +109,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -116,6 +126,8 @@
                         "tesName": "",
                         "textureDisplayName": "Seaflorr_base",
                         "textureGUID": 6101051464888118377,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -148,6 +160,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -164,6 +177,8 @@
                         "tesName": "",
                         "textureDisplayName": "underwater_lab2_base",
                         "textureGUID": 17525405162226008434,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -196,6 +211,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -212,6 +228,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -244,6 +262,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -260,6 +279,8 @@
                         "tesName": "",
                         "textureDisplayName": "Seaflorr_base",
                         "textureGUID": 6101051464888118377,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -292,6 +313,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -308,6 +330,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -340,6 +364,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -356,6 +381,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -388,6 +415,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -404,6 +432,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -436,6 +466,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -452,6 +483,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -484,6 +517,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -500,6 +534,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -532,6 +568,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -548,6 +585,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -580,6 +619,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -596,6 +636,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -628,6 +670,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -644,6 +687,8 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -676,6 +721,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -692,6 +738,8 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -724,6 +772,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -740,6 +789,8 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -772,6 +823,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -788,6 +840,8 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -820,6 +874,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -836,6 +891,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -868,6 +925,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -884,6 +942,8 @@
                         "tesName": "",
                         "textureDisplayName": "Seagrass_2",
                         "textureGUID": 3979492177554091074,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -916,6 +976,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -932,6 +993,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -964,6 +1027,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -980,6 +1044,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -1012,6 +1078,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -1028,6 +1095,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -1060,6 +1129,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -1076,6 +1146,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -1108,6 +1180,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -1124,6 +1197,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -1156,6 +1231,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -1172,6 +1248,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -1204,6 +1282,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -1220,6 +1299,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -1252,6 +1333,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -1268,6 +1350,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -1300,6 +1384,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -1316,6 +1401,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -1348,6 +1435,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -1364,6 +1452,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -1396,6 +1486,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -1412,6 +1503,8 @@
                         "tesName": "",
                         "textureDisplayName": "RockV2_base",
                         "textureGUID": 2617992142281023542,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -1444,6 +1537,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -1460,6 +1554,8 @@
                         "tesName": "",
                         "textureDisplayName": "kelp_base",
                         "textureGUID": 14395557324987730134,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "BaseVS"
                     },
@@ -1491,7 +1587,60 @@
         },
         {
             "active": true,
-            "children": [],
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Cube",
+                                "meshGUID": 15104664662864096133,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "White",
+                                "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 34,
+                    "name": "Child",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.5946388244628906,
+                            -0.1046600341796875
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -1508,6 +1657,8 @@
                         "tesName": "",
                         "textureDisplayName": "No need to be upset",
                         "textureGUID": 15632834734540059112,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 6846475175127286139,
                         "vsName": "wavy.VS"
                     },
@@ -1518,7 +1669,7 @@
                     "active": true,
                     "data": {
                         "attenuationCurve": 0,
-                        "busName": "WaterBus",
+                        "busName": "Master",
                         "doppler": false,
                         "looping": true,
                         "maxDistance": 100.0,
@@ -1534,6 +1685,7 @@
                 {
                     "active": true,
                     "data": {
+                        "data": "",
                         "filepath": "Engine_Side/No-need-to-be-upset.lua"
                     },
                     "id": 3,
@@ -1565,6 +1717,7 @@
         {
             "active": true,
             "children": [],
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -1584,17 +1737,28 @@
                         "autoRender": true,
                         "camera": {
                             "fov": 45.0,
+                            "orthographic": false,
+                            "orthographicHeight": 10.0,
                             "planes": [
                                 0.10000000149011612,
                                 100.0
                             ]
                         },
+                        "clearColor": [
+                            0.0,
+                            0.0,
+                            0.30000001192092896,
+                            1.0
+                        ],
+                        "debugDraw": false,
                         "drawLayerMask": 65535,
+                        "postEffects": [],
                         "priority": 0,
                         "resolution": [
                             256,
                             256
-                        ]
+                        ],
+                        "targetId": 6243347932010111966
                     },
                     "id": 3,
                     "type": "CameraComponent"
@@ -1620,6 +1784,8 @@
                         "tesName": "",
                         "textureDisplayName": "BaseFish",
                         "textureGUID": 7280437410301382172,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
                     },
@@ -1629,6 +1795,7 @@
                 {
                     "active": true,
                     "data": {
+                        "data": "",
                         "filepath": "Engine_Side/DroneMovement.lua"
                     },
                     "id": 6,
@@ -1637,6 +1804,7 @@
                 {
                     "active": true,
                     "data": {
+                        "data": "",
                         "filepath": "Engine_Side/DroneControl2.lua"
                     },
                     "id": 7,
@@ -1658,7 +1826,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 33,
+            "id": 35,
             "name": "Player Node",
             "transform": {
                 "position": [

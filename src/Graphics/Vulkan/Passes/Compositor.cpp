@@ -9,7 +9,7 @@
 #include <array>
 #include <cassert>
 
-#include "Graphics/Vulkan/Core/Context.hpp"
+#include "Graphics/Vulkan/Context/Context.hpp"
 #include "Graphics/Vulkan/Core/VulkanUtils.hpp"
 
 namespace

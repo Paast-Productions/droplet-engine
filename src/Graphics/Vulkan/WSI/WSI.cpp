@@ -6,7 +6,7 @@
  */
 #include "Graphics/Vulkan/WSI/WSI.hpp"
 
-#include "Graphics/Vulkan/Core/Context.hpp"
+#include "Graphics/Vulkan/Context/Context.hpp"
 
 // stl
 #include <exception>

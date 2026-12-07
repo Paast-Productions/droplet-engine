@@ -48,9 +48,9 @@ float4 main(FSInput input) : SV_TARGET
                 theta
             );
         }
-        float3 norm = normalize(N + normalize(toLight) * 0.5);
+        float3 norm = normalize(N + normalize(toLight) * 0.25);
 
-        float diffuse = saturate(dot(norm, L));
+        float diffuse = saturate(0.25 + saturate(dot(norm, L)));
         float attenuation = saturate(1.0 - distanceToLight / max(range, 0.0001));
         attenuation *= attenuation;
 
@@ -58,6 +58,6 @@ float4 main(FSInput input) : SV_TARGET
         totalLighting += lighting * coneAttenuation;
     }
 
-    color.xyz *= totalLighting;
-    return color;
+    color.xyz *= lerp(float3(1.0), totalLighting, saturate(pc.effectStrength));
+    return color * pc.color;
 }
