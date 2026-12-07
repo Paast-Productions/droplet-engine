@@ -33,8 +33,13 @@ namespace Droplet
                 m_prevMouseX = m_lockedCursorX;
                 m_prevMouseY = m_lockedCursorY;
 			}
-
-            // no warp because it pulls the mouse back from the OS
+			
+			// lock to centre of screeen
+			if (SDL_GetWindowFlags(m_cursorLockWindow) & SDL_WINDOW_INPUT_FOCUS)
+			{
+				SDL_WarpMouseInWindow(m_cursorLockWindow, m_lockedCursorX, m_lockedCursorY);
+			}
+			
 			m_firstLockFrame = false;
 		}
     }
