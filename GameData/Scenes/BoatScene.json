@@ -39,7 +39,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 106,
+                            "id": 458,
                             "name": "Spotlight",
                             "transform": {
                                 "position": [
@@ -84,7 +84,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 107,
+                            "id": 459,
                             "name": "PointLight",
                             "transform": {
                                 "position": [
@@ -133,7 +133,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 105,
+                    "id": 457,
                     "name": "BoatSpotlight",
                     "transform": {
                         "position": [
@@ -181,7 +181,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 109,
+                            "id": 461,
                             "name": "Pointlight",
                             "transform": {
                                 "position": [
@@ -230,7 +230,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 108,
+                    "id": 460,
                     "name": "BoatBridgeLight",
                     "transform": {
                         "position": [
@@ -301,7 +301,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 104,
+            "id": 456,
             "name": "Boat",
             "transform": {
                 "position": [
@@ -373,7 +373,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 111,
+                    "id": 463,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -441,7 +441,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 112,
+                    "id": 464,
                     "name": "Lantern",
                     "transform": {
                         "position": [
@@ -533,7 +533,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 110,
+            "id": 462,
             "name": "Player",
             "transform": {
                 "position": [
@@ -609,7 +609,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 114,
+                    "id": 466,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -634,7 +634,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 115,
+                    "id": 467,
                     "name": "Pod Interior",
                     "prefab": "Pod Interior.json",
                     "transform": {
@@ -662,7 +662,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 8,
-                    "id": 126,
+                    "id": 478,
                     "name": "Interaction Button",
                     "transform": {
                         "position": [
@@ -736,7 +736,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"curvePower\":0.75,\"openAngle\":140.72099304199,\"closedAngle\":0,\"state\":true}",
+                                "data": "{\"curvePower\":0.75,\"closedAngle\":0,\"openAngle\":140.72099304199,\"state\":true}",
                                 "filepath": "PodDoor.lua"
                             },
                             "id": 3,
@@ -744,7 +744,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 127,
+                    "id": 479,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -772,10 +772,10 @@
                     "active": true,
                     "data": {
                         "bufferTime": 0.5,
-                        "button": 126,
-                        "door": 127,
+                        "button": 478,
+                        "door": 479,
                         "hasTransitionPeriod": true,
-                        "player": 110,
+                        "player": 462,
                         "reach": 1.0,
                         "targetSceneName": "Divesite1",
                         "timeToCloseDoor": 0.5,
@@ -786,7 +786,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 113,
+            "id": 465,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -840,7 +840,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 145,
+                    "id": 481,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -891,7 +891,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 146,
+                    "id": 482,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -942,7 +942,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 147,
+                    "id": 483,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -993,7 +993,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 148,
+                    "id": 484,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1044,7 +1044,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 149,
+                    "id": 485,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1095,7 +1095,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 150,
+                    "id": 486,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1146,7 +1146,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 151,
+                    "id": 487,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1197,7 +1197,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 152,
+                    "id": 488,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1248,7 +1248,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 153,
+                    "id": 489,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1299,7 +1299,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 154,
+                    "id": 490,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1350,7 +1350,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 155,
+                    "id": 491,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1401,7 +1401,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 156,
+                    "id": 492,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1452,7 +1452,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 157,
+                    "id": 493,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1503,7 +1503,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 158,
+                    "id": 494,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1554,7 +1554,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 159,
+                    "id": 495,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1605,7 +1605,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 160,
+                    "id": 496,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1656,7 +1656,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 161,
+                    "id": 497,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1707,7 +1707,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 162,
+                    "id": 498,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1758,7 +1758,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 163,
+                    "id": 499,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1809,7 +1809,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 164,
+                    "id": 500,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1860,7 +1860,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 165,
+                    "id": 501,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1911,7 +1911,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 166,
+                    "id": 502,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1962,7 +1962,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 167,
+                    "id": 503,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2013,7 +2013,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 168,
+                    "id": 504,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2064,7 +2064,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 169,
+                    "id": 505,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2115,7 +2115,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 170,
+                    "id": 506,
                     "name": "SeaAmbiance",
                     "transform": {
                         "position": [
@@ -2140,7 +2140,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 144,
+            "id": 480,
             "name": "Sea",
             "transform": {
                 "position": [
@@ -2194,7 +2194,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 172,
+                    "id": 508,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -2219,7 +2219,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 171,
+            "id": 507,
             "name": "Fish",
             "transform": {
                 "position": [
@@ -2302,7 +2302,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 173,
+            "id": 509,
             "name": "Portrait",
             "transform": {
                 "position": [
@@ -2353,7 +2353,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 174,
+            "id": 510,
             "name": "Crane",
             "transform": {
                 "position": [
@@ -2418,7 +2418,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 175,
+            "id": 511,
             "name": "HatchInteractable",
             "transform": {
                 "position": [
@@ -2468,7 +2468,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 176,
+            "id": 512,
             "name": "Invisible Wall",
             "transform": {
                 "position": [
@@ -2518,7 +2518,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 177,
+            "id": 513,
             "name": "Invisible Wall",
             "transform": {
                 "position": [
@@ -2543,7 +2543,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 178,
+            "id": 514,
             "name": "RonnyCutoutWide",
             "prefab": "RonnyCutoutWide.json",
             "transform": {
@@ -2562,79 +2562,6 @@
                     0.27287977933883667,
                     0.44320911169052124,
                     3.3146259784698486
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 33,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Drone",
-                        "meshGUID": 11502053657790986835,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "Drone",
-                        "textureGUID": 1365390299680718017,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "friction": 0.20000000298023224,
-                        "h": 0.0,
-                        "halfExtentsX": 2.0,
-                        "halfExtentsY": 1.8250000476837158,
-                        "halfExtentsZ": 2.34100341796875,
-                        "layer": 0,
-                        "mass": 1.0,
-                        "meshGUID": 0,
-                        "motionType": 0,
-                        "offsetX": 0.0,
-                        "offsetY": 0.17500001192092896,
-                        "offsetZ": 0.34100353717803955,
-                        "r": 0.0,
-                        "restitution": 0.0,
-                        "shapeType": 1
-                    },
-                    "id": 2,
-                    "type": "PhysicsComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 186,
-            "name": "Drone",
-            "transform": {
-                "position": [
-                    2.1045727729797363,
-                    0.4780691862106323,
-                    3.490811586380005
-                ],
-                "rotation": [
-                    0.7071067094802856,
-                    0.0,
-                    -0.7071068286895752,
-                    0.0
-                ],
-                "scale": [
-                    0.2999703586101532,
-                    0.30000001192092896,
-                    0.2999703586101532
                 ]
             }
         },
@@ -2681,7 +2608,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 187,
+            "id": 522,
             "name": "Skybox",
             "transform": {
                 "position": [
@@ -2732,7 +2659,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 188,
+            "id": 523,
             "name": "Steering Wheel",
             "transform": {
                 "position": [
@@ -2783,7 +2710,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 189,
+            "id": 524,
             "name": "Radio",
             "transform": {
                 "position": [
@@ -2830,7 +2757,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 191,
+                    "id": 526,
                     "name": "2",
                     "transform": {
                         "position": [
@@ -2874,7 +2801,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 192,
+                    "id": 527,
                     "name": "3",
                     "transform": {
                         "position": [
@@ -2918,7 +2845,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 193,
+                    "id": 528,
                     "name": "0",
                     "transform": {
                         "position": [
@@ -2962,7 +2889,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 194,
+                    "id": 529,
                     "name": "1",
                     "transform": {
                         "position": [
@@ -3006,7 +2933,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 195,
+                    "id": 530,
                     "name": "NAME",
                     "transform": {
                         "position": [
@@ -3053,7 +2980,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 190,
+            "id": 525,
             "name": "New Node",
             "transform": {
                 "position": [
@@ -3071,6 +2998,32 @@
                     0.033191755414009094,
                     1.0,
                     1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 531,
+            "name": "ModularDrone",
+            "prefab": "GameData\\Prefabs\\ModularDrone.json",
+            "transform": {
+                "position": [
+                    2.0403847694396973,
+                    0.4569403827190399,
+                    1.773859977722168
+                ],
+                "rotation": [
+                    0.7071067094802856,
+                    0.0,
+                    -0.7071068286895752,
+                    0.0
+                ],
+                "scale": [
+                    0.29997801780700684,
+                    0.30000001192092896,
+                    0.29997801780700684
                 ]
             }
         }

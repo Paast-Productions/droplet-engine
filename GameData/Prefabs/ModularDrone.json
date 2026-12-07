@@ -31,23 +31,23 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 87,
+            "id": 532,
             "name": "Hull",
             "transform": {
                 "position": [
+                    -0.06748771667480469,
                     0.0,
-                    0.0,
-                    0.0
+                    9.298324584960938e-05
                 ],
                 "rotation": [
                     1.0,
                     0.0,
-                    0.0,
+                    1.4956924587750109e-12,
                     0.0
                 ],
                 "scale": [
                     1.0,
-                    1.0,
+                    1.000000238418579,
                     1.0
                 ]
             }
@@ -82,7 +82,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 88,
+            "id": 533,
             "name": "Frame",
             "transform": {
                 "position": [
@@ -115,14 +115,14 @@
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
-                        "meshDisplayName": "HeatShield",
-                        "meshGUID": 3717523151806974554,
+                        "meshDisplayName": "Jets",
+                        "meshGUID": 7478006997961377213,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
-                        "textureDisplayName": "heatShield",
-                        "textureGUID": 4875714363145127266,
+                        "textureDisplayName": "drone_withjets",
+                        "textureGUID": 7329274323634437531,
                         "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
@@ -133,8 +133,8 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 89,
-            "name": "HeatShield",
+            "id": 534,
+            "name": "Jets",
             "transform": {
                 "position": [
                     0.0,
@@ -169,48 +169,31 @@
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
-                                "meshDisplayName": "HeaterGlass",
-                                "meshGUID": 5309812194543911176,
+                                "meshDisplayName": "HeatShield",
+                                "meshGUID": 3717523151806974554,
                                 "tcs": 0,
                                 "tcsName": "",
                                 "tes": 0,
                                 "tesName": "",
-                                "textureDisplayName": "heater",
-                                "textureGUID": 8784862394630778150,
+                                "textureDisplayName": "heatShield",
+                                "textureGUID": 4875714363145127266,
                                 "textureIsRenderTarget": false,
-                                "transparent": true,
+                                "transparent": false,
                                 "vs": 7809030845991192100,
                                 "vsName": "Base.VS"
                             },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "color": [
-                                    0.9264705777168274,
-                                    0.5003688931465149,
-                                    0.26794981956481934
-                                ],
-                                "innerAngle": 20.0,
-                                "intensity": 0.10000000149011612,
-                                "outerAngle": 30.0,
-                                "range": 2.0,
-                                "type": 0
-                            },
                             "id": 2,
-                            "type": "LightComponent"
+                            "type": "MeshComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 96,
-                    "name": "HeaterGlass",
+                    "id": 536,
+                    "name": "HeatUpgrade",
                     "transform": {
                         "position": [
                             0.0,
                             0.0,
-                            0.0
+                            -4.76837158203125e-07
                         ],
                         "rotation": [
                             1.0,
@@ -224,6 +207,228 @@
                             1.0
                         ]
                     }
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "HeaterGlass",
+                                        "meshGUID": 5309812194543911176,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "heater",
+                                        "textureGUID": 8784862394630778150,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": true,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            0.9264705777168274,
+                                            0.5003688931465149,
+                                            0.26794981956481934
+                                        ],
+                                        "innerAngle": 20.0,
+                                        "intensity": 0.10000000149011612,
+                                        "outerAngle": 30.0,
+                                        "range": 2.0,
+                                        "type": 0
+                                    },
+                                    "id": 2,
+                                    "type": "LightComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 538,
+                            "name": "HeaterGlass",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Heater",
+                                "meshGUID": 8880141286548241035,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "heater",
+                                "textureGUID": 8784862394630778150,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 2,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 537,
+                    "name": "Heater",
+                    "transform": {
+                        "position": [
+                            -0.22662830352783203,
+                            0.0,
+                            0.00019359588623046875
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            2.7569058147491887e-12,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.000000238418579,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Antenna",
+                                "meshGUID": 8054418197663732805,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "antenna",
+                                "textureGUID": 8540693626504590003,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 2,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 539,
+                    "name": "Antenna",
+                    "transform": {
+                        "position": [
+                            0.3006472587585449,
+                            -0.3778231143951416,
+                            0.32542943954467773
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.1999996900558472,
+                            1.2000000476837158,
+                            1.1999996900558472
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Antenna",
+                                "meshGUID": 992418745260032311,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "antenna",
+                                "textureGUID": 8540693626504590003,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 2,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 540,
+                    "name": "Antenna",
+                    "transform": {
+                        "position": [
+                            0.825620174407959,
+                            -0.46424734592437744,
+                            -3.201718807220459
+                        ],
+                        "rotation": [
+                            0.7071067094802856,
+                            0.0,
+                            0.7071068286895752,
+                            0.0
+                        ],
+                        "scale": [
+                            1.2380000352859497,
+                            1.2379086017608643,
+                            1.2380000352859497
+                        ]
+                    }
                 }
             ],
             "collisionLayerMask": 1,
@@ -231,132 +436,16 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Heater",
-                        "meshGUID": 8880141286548241035,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "heater",
-                        "textureGUID": 8784862394630778150,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "data": "",
+                        "filepath": "DroneUpgradeVisuals.lua"
                     },
-                    "id": 2,
-                    "type": "MeshComponent"
+                    "id": 1,
+                    "type": "ScriptComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 90,
-            "name": "Heater",
-            "transform": {
-                "position": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Antenna",
-                        "meshGUID": 8054418197663732805,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "antenna",
-                        "textureGUID": 2823838507094557192,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 2,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 91,
-            "name": "Antenna",
-            "transform": {
-                "position": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "Jets",
-                        "meshGUID": 6211029303465773105,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "drone_withjets",
-                        "textureGUID": 7329274323634437531,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 2,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 93,
-            "name": "Jets",
+            "id": 535,
+            "name": "Upgradeables",
             "transform": {
                 "position": [
                     0.0,
@@ -380,24 +469,24 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 86,
+    "id": 531,
     "name": "ModularDrone",
     "transform": {
         "position": [
-            0.4106033146381378,
-            1.0599126815795898,
-            1.6671971082687378
+            2.0403847694396973,
+            0.4569403827190399,
+            1.773859977722168
         ],
         "rotation": [
-            1.0,
+            0.7071067094802856,
             0.0,
-            0.0,
+            -0.7071068286895752,
             0.0
         ],
         "scale": [
+            0.29997801780700684,
             0.30000001192092896,
-            0.30000001192092896,
-            0.30000001192092896
+            0.29997801780700684
         ]
     }
 }
