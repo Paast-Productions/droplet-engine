@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "CopperFish",
+            "guid": 2035614468309008187,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Cube",
+            "type": 3
+        }
+    ]
+}
