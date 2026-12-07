@@ -106,7 +106,6 @@ function UpgradeRecipes.IsUpgradeOwned(upgradeName)
 end
 
 function UpgradeRecipes.IsUpgradeCrafted(upgradeName)
-    print("upgradeName", upgradeName)
     return UpgradeRecipes.completedUpgrades[upgradeName] == true
 end
 

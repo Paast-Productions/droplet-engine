@@ -22,24 +22,11 @@ local availableTabs = {
     "RangeUpgrade",
     "RangeUpgrade2",
     "PressureUpgrade",
-    "PressureUpgrade2"
+    "PressureUpgrade2",
+    "Bomba"
 }
 
 function ApplyUpgrade(selectedUpgrade)
-    if selectedUpgrade == "HeatUpgrade" then
-        print("Heatt Upgradeeee")
-    elseif selectedUpgrade == "FreezeUpgrade" then
-        print("Upgrade Freezeeeee")
-    elseif selectedUpgrade == "RangeUpgrade" then
-        print("Upgrade Rangeeeeee")
-    elseif selectedUpgrade == "RangeUpgrade2" then
-        print("Upgrade Rangeeeeeeee222")
-    elseif selectedUpgrade == "PressureUpgrade" then
-        print("Upgrade Presssssure")
-    elseif selectedUpgrade == "PressureUpgrade2" then
-        print("Upgrade Pressssure222")
-    end
-
     upgradeRecipes.SetUpgradeCrafted(selectedUpgrade, true)
     ApplyCheckmark(selectedUpgrade, true)
 end
