@@ -184,21 +184,21 @@ namespace Droplet::Graphics::Vulkan
         throw std::runtime_error("ShaderLibrary: unknown shader GUID");
     }
 
-    PipelineLibrary::PipelineLibrary(const vk::raii::Device& device, const ShaderLibrary& shaders)
+    PipelineLibrary::PipelineLibrary(const vk::raii::Device& device, const ShaderLibrary& p_shaders)
         : m_device(device),
-          m_shaders(shaders),
+          m_shaders(p_shaders),
           m_vkCache(device, vk::PipelineCacheCreateInfo{})
     {
     }
 
-    Render::PipelineHandle PipelineLibrary::GetOrCreate(const GraphicsPipelineDesc& desc)
+    Render::PipelineHandle PipelineLibrary::GetOrCreate(const GraphicsPipelineDesc& p_desc)
     {
-        const std::uint64_t key = desc.Hash();
+        const std::uint64_t key = p_desc.Hash();
         std::vector<Render::PipelineHandle>& candidates = m_lookup[key];
-        const Revisions revisions = RevisionsOf(desc.shaders);
+        const Revisions revisions = RevisionsOf(p_desc.shaders);
         for (const Render::PipelineHandle candidate : candidates)
         {
-            if (const Entry* entry = m_pipelines.Get(candidate); entry && entry->desc == desc && entry->revisions == revisions)
+            if (const Entry* entry = m_pipelines.Get(candidate); entry && entry->desc == p_desc && entry->revisions == revisions)
                 return candidate;
         }
 
@@ -208,17 +208,17 @@ namespace Droplet::Graphics::Vulkan
             return id != C_INVALID_GUID ? &m_shaders.Get(id, stageBit) : nullptr;
         };
         const GraphicsPipeline::Stages stages{
-            .vertex = stage(desc.shaders.vertex, vk::ShaderStageFlagBits::eVertex),
-            .tessControl = stage(desc.shaders.tessControl, vk::ShaderStageFlagBits::eTessellationControl),
-            .tessEvaluation = stage(desc.shaders.tessEvaluation, vk::ShaderStageFlagBits::eTessellationEvaluation),
-            .geometry = stage(desc.shaders.geometry, vk::ShaderStageFlagBits::eGeometry),
-            .fragment = stage(desc.shaders.fragment, vk::ShaderStageFlagBits::eFragment),
+            .vertex = stage(p_desc.shaders.vertex, vk::ShaderStageFlagBits::eVertex),
+            .tessControl = stage(p_desc.shaders.tessControl, vk::ShaderStageFlagBits::eTessellationControl),
+            .tessEvaluation = stage(p_desc.shaders.tessEvaluation, vk::ShaderStageFlagBits::eTessellationEvaluation),
+            .geometry = stage(p_desc.shaders.geometry, vk::ShaderStageFlagBits::eGeometry),
+            .fragment = stage(p_desc.shaders.fragment, vk::ShaderStageFlagBits::eFragment),
         };
 
         const Render::PipelineHandle handle = m_pipelines.Add(Entry{
-            .desc = desc,
+            .desc = p_desc,
             .revisions = revisions,
-            .pipeline = GraphicsPipeline(m_device, desc, stages, &m_vkCache)});
+            .pipeline = GraphicsPipeline(m_device, p_desc, stages, &m_vkCache)});
         candidates.push_back(handle);
         return handle;
     }

@@ -42,7 +42,7 @@ namespace Droplet::Graphics::Vulkan
         explicit ShaderLibrary(const vk::raii::Device& device, bool geometryShaders, bool tessellationShaders);
         ~ShaderLibrary();
 
-        ShaderLibrary(const ShaderLibrary&) = delete;
+        ShaderLibrary(const ShaderLibrary&)            = delete;
         ShaderLibrary& operator=(const ShaderLibrary&) = delete;
 
         /**
@@ -68,10 +68,13 @@ namespace Droplet::Graphics::Vulkan
          * @param defaultShaders The group production names (RenderWorld)
          * @returns It once all stages are created, else the built-in default; invalid if not even that compiles
          */
-        [[nodiscard]] ShaderGroup ResolveDefault(const ShaderGroup &defaultShaders);
+        [[nodiscard]] ShaderGroup ResolveDefault(const ShaderGroup& defaultShaders);
 
-        /// @brief `shaders` if all stages are created, else `fallback`
-        [[nodiscard]] ShaderGroup Resolve(const ShaderGroup &shaders, const ShaderGroup &fallback) const;
+        /// @brief resolves a shader group 
+        /// @param shaders desired group to create
+        /// @param fallback group to fall back to if `shaders` fails
+        /// @returns `shaders` if all stages are created, else `fallback`
+        [[nodiscard]] ShaderGroup Resolve(const ShaderGroup& shaders, const ShaderGroup& fallback) const;
 
         /// @brief Adds the created shaders and the failed ones, with their revisions, to `resident`.
         void AppendResident(Bridge::ResidentResources& resident) const;
@@ -79,14 +82,28 @@ namespace Droplet::Graphics::Vulkan
         /// Adds or replaces (hot reload) the shader for this GUID and stage.
         const Shader& Set(GUID id, const ShaderCreateInfo& info);
 
-        /// @brief True if `id` has `stage` created
+        /// @brief true if `id` has `stage` created
         [[nodiscard]] bool IsReady(GUID id, vk::ShaderStageFlagBits stage) const { return Find(id, stage) != nullptr; }
+
         /// @brief True if `id` was tried and failed (tried again only for a newer revision)
         [[nodiscard]] bool HasFailed(GUID id) const { return m_failed.contains(id); }
+
         /// @brief The revision of the created shader for `id`; 0 for built-in and unknown shaders
         [[nodiscard]] std::uint64_t Revision(GUID id) const;
-
+        
+        /**
+         * @param id the GUID for the shader
+         * @param stage stage the shader belongs to
+         * @returns const ptr to the shader if it exists, nullptr if not
+         */
         [[nodiscard]] const Shader* Find(GUID id, vk::ShaderStageFlagBits stage) const;
+
+        /**
+         * @param id the GUID for the shader
+         * @param stage stage the shader belongs to
+         * @returns const reference to the shader if it exists
+         * @throws std::runtime_error if shader doesn't exist
+         */
         [[nodiscard]] const Shader& Get(GUID id, vk::ShaderStageFlagBits stage) const; ///< throws if missing
 
         /// The Slang compiler, for shaders outside the library (the compositor's).
@@ -94,6 +111,7 @@ namespace Droplet::Graphics::Vulkan
 
     private:
         using ShaderIDStagePair = std::pair<GUID, vk::ShaderStageFlagBits>;
+
         /// Helper struct to hash a GUID + ShaderStageFlagBits into an unordered map.
         struct StageKeyHash
         {
@@ -102,19 +120,39 @@ namespace Droplet::Graphics::Vulkan
                 return std::hash<GUID>{}(key.first) ^ (static_cast<std::size_t>(key.second) << 1);
             }
         };
+
         using ShaderStageTable = std::unordered_map<ShaderIDStagePair, std::unique_ptr<Shader>, StageKeyHash>;
 
-        const vk::raii::Device& m_device; ///< unowned reference to device; must outlive this
-        std::unique_ptr<IO::ShaderCompiler> m_compiler; ///< owned instance of slang ShaderCompiler
-        bool m_geometryShaders;                         ///< the device has the geometry stage
-        bool m_tessellationShaders;                     ///< the device has the tessellation stages
-        ShaderStageTable m_shaders;                     ///< hashes shader groups to stage bits
-        std::unordered_map<GUID, std::uint64_t> m_failed; ///< assets that did not compile, at this revision
+        const vk::raii::Device& m_device;                    ///< unowned reference to device; must outlive this
+        std::unique_ptr<IO::ShaderCompiler> m_compiler;      ///< owned instance of slang ShaderCompiler
+        bool m_geometryShaders;                              ///< the device has the geometry stage
+        bool m_tessellationShaders;                          ///< the device has the tessellation stages
+        ShaderStageTable m_shaders;                          ///< hashes shader groups to stage bits
+        std::unordered_map<GUID, std::uint64_t> m_failed;    ///< assets that did not compile, at this revision
         std::unordered_map<GUID, std::uint64_t> m_revisions; ///< revision each compiled asset was compiled from
-        std::unordered_map<GUID, std::uint64_t> m_ignored; ///< newest ignored revision per asset (reported once)
+        std::unordered_map<GUID, std::uint64_t> m_ignored;   ///< newest ignored revision per asset (reported once)
 
         GUID m_builtInDefault{ C_INVALID_GUID }; ///< the renderer's own default shader
         Common::ShaderDesc m_builtInResource;
+    };
+
+    /**
+     * @brief key for pipelines that are looked up every frame, allowing full description to only build on a miss
+     */
+    struct PipelineKey
+    {
+        ShaderGroup shaders{};
+        std::uint64_t vertexLayout{ 0 }; ///< 0, pass's own vertex layout, else a hash of mesh's own layout
+        vk::Format colorFormat{ vk::Format::eUndefined };
+        vk::Format depthFormat{ vk::Format::eUndefined };
+        bool transparent{ false };
+
+        friend bool operator==(const PipelineKey&, const PipelineKey&) = default;
+    };
+
+    struct PipelineKeyHash
+    {
+        [[nodiscard]] std::size_t operator()(const PipelineKey& key) const noexcept;
     };
 
     /**
@@ -127,10 +165,12 @@ namespace Droplet::Graphics::Vulkan
     class PipelineLibrary
     {
     public:
-        PipelineLibrary(const vk::raii::Device& device, const ShaderLibrary& shaders);
+        PipelineLibrary(const vk::raii::Device& device, const ShaderLibrary& p_shaders);
 
-        /// @brief The pipeline for `desc`, built the first time. @throws std::runtime_error if a shader is missing
-        Render::PipelineHandle GetOrCreate(const GraphicsPipelineDesc& desc);
+        /// @brief The pipeline for desc, built the first time
+        /// @returns invalid handle if desc
+        /// @throws std::runtime_error if a shader is missing
+        Render::PipelineHandle GetOrCreate(const GraphicsPipelineDesc& p_desc);
 
         /// @brief Moves the pipelines whose shader revisions changed out of the cache into `deletions`, to be destroyed
         ///        once the GPU is past `retireValues`. Call before requesting this frame's pipelines.
@@ -144,6 +184,7 @@ namespace Droplet::Graphics::Vulkan
     private:
         using Revisions = std::array<std::uint64_t, 5>; ///< per GraphicsPipelineDesc::ShaderGroup stage
 
+        /// an entry in the library
         struct Entry
         {
             GraphicsPipelineDesc desc;
@@ -151,12 +192,32 @@ namespace Droplet::Graphics::Vulkan
             GraphicsPipeline pipeline;
         };
 
+        /// What a key found, and the shader revisions it was found with
+        /// @note RetireStale drops it when they change
+        struct KeyEntry
+        {
+            Render::PipelineHandle handle; ///< invalid, the description did not compile
+            Revisions revisions;
+        };
+
+        /// A description that could not be built, with the shader revisions it was tried with
+        struct Failure
+        {
+            GraphicsPipelineDesc desc;
+            Revisions revisions;
+        };
+
         [[nodiscard]] Revisions RevisionsOf(const ShaderGroup& shaders) const;
 
+    private:
         const vk::raii::Device& m_device;
         const ShaderLibrary& m_shaders;
-        vk::raii::PipelineCache m_vkCache{nullptr}; ///< Driver-side cache; can be persisted to disk later
+        vk::raii::PipelineCache m_vkCache{ nullptr }; ///< Driver-side cache TODO: can be persisted to disk later
         HandlePool<Render::PipelineTag, Entry> m_pipelines;
         std::unordered_map<std::uint64_t, std::vector<Render::PipelineHandle>> m_lookup; ///< by desc.Hash()
+
+
+        std::unordered_map<PipelineKey, KeyEntry, PipelineKeyHash> m_byKey;
+        std::unordered_map<std::uint64_t, std::vector<Failure>> m_failures; ///< by desc.Hash(); not tried again
     };
 }

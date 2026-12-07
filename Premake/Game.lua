@@ -108,7 +108,7 @@ project "Game"
     }
 
     filter "configurations:debug"
-		links { AddQuotation("Slangd"), AddQuotation("zlibstaticd"), AddQuotation("assimp-mtd") }
+		links { AddQuotation("Slangd"), AddQuotation("spirv-cross-cored"), AddQuotation("zlibstaticd"), AddQuotation("assimp-mtd") }
     filter "configurations:release or deploy"
-		links { AddQuotation("Slang"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt") }
+		links { AddQuotation("Slang"), AddQuotation("spirv-cross-core"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt") }
     filter {}

@@ -11,7 +11,7 @@ namespace Droplet
     class ShaderResource : public IStaticResource
     {
     public:
-        enum class ShaderType
+        enum class ShaderType : uint8_t
         {
             Vertex,
             Fragment,
@@ -39,7 +39,7 @@ namespace Droplet
         void ReleaseRam();
 
     private:
-        ShaderType m_type = ShaderType::Vertex;
         Slang::ComPtr<slang::IBlob> m_byteCode = nullptr;
+        ShaderType m_type = ShaderType::Vertex;
     };
 }

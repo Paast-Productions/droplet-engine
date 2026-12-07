@@ -3,7 +3,11 @@
 #include <vulkan/vulkan_raii.hpp>
 
 #include <cstdint>
+#include <optional>
 #include <string>
+#include <vector>
+
+#include "Resource/IO/SpirvReflection.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {
@@ -28,6 +32,9 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] vk::ShaderStageFlagBits Stage() const { return m_stage; }
         [[nodiscard]] const std::string& EntryPoint() const { return m_entryPoint; }
 
+        /// What the shader reads and writes through locations, from its SPIR-V. Returns nullopt if it could not be read
+        [[nodiscard]] const std::optional<IO::ShaderInterface>& Interface() const { return m_interface; }
+
         /// pName points into this object: the Shader must outlive the pipeline creation call.
         [[nodiscard]] vk::PipelineShaderStageCreateInfo StageInfo() const
         {
@@ -42,5 +49,6 @@ namespace Droplet::Graphics::Vulkan
         vk::raii::ShaderModule m_module{nullptr};
         vk::ShaderStageFlagBits m_stage{};
         std::string m_entryPoint;
+        std::optional<IO::ShaderInterface> m_interface;
     };
 }
