@@ -3,6 +3,8 @@
 #include <Resource/ResourceManager.hpp>
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
 
+#include "CameraComponent.hpp"
+
 
 namespace Droplet::Scene
 {
@@ -62,21 +64,44 @@ namespace Droplet::Scene
 		
 		void CropImage();
 		void AdjustScaleToTextureSize(StaticResourceHandle<Texture2DResource> p_texture);
-	protected:
-		void StartImpl() override;
-		void UpdateImpl() override;
-		void QueueRenderImpl() override;
-		void RenderUIImpl() override;
 
+		///@brief Check if a point is inside a rectangle defined by min and max points.
+		bool UpdateInteraction();
+
+		///@brief Find the camera component in the parent hierarchy of the UI element's owner node.
+		std::shared_ptr<CameraComponent> FindingCamera();
+
+
+		///@brief calulating the buttons raycasting, if the mouse is inside the button's rectangle, it will return true.
+		bool Raycast();
+
+
+		///@brief Adjust the scale of the UI element based on the size of the provided texture.
+		void SetPressedGUID(GUID p_guid);
+
+		///@brief Get the cursor position normalized to the game view rectangle.
+		glm::vec2 GetCursorNormalize();
+		
+		
+	protected:
+		/// @brief Calls BuildUIQuad to build the dynamic mesh. 
+		void StartImpl() override;
+		/// @brief Updates the UI element's state. 
+		void UpdateImpl() override;
+		/// @brief Queues the UI element for rendering.
+		void QueueRenderImpl() override;
+		/// @brief Renders the UI element.
+		void RenderUIImpl() override;
+		///@brief Get the render data for the UI element.
 		[[nodiscard]] Droplet::Common::RenderData GetRenderDataImpl() override;
 
-	
-
+		///@brief Serialize the UI element's state to JSON.
 		nlohmann::json SerializeImpl() override;
+		///@brief Deserialize the UI element's state from JSON.
 		void DeserializeImpl(const nlohmann::json p_compJson) override;
 
 	private:
-
+		///@brief Build the dynamic mesh for the UI element.
 		void BuildUIQuad();
 
 		bool m_quadDirty = true;
@@ -100,6 +125,9 @@ namespace Droplet::Scene
 		std::shared_ptr<const Common::DynamicMeshData> m_UIMesh{};
 
 		StaticResourceHandle<Texture2DResource> m_texture{};
+		StaticResourceHandle<Texture2DResource> m_texturePressed{};
+		
 		std::string m_textureDisplayName;
+		std::string m_texturePressedName;
 	};
 }

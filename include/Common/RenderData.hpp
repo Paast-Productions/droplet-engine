@@ -149,6 +149,7 @@ namespace Droplet::Common
 
         MeshData meshData{};
         TextureData texData{};
+        TextureData texPressData{};
 
         glm::mat4 transform{};
         glm::vec4 color{1.0f}; ///< Per-draw tint passed in the `color` push constant.
