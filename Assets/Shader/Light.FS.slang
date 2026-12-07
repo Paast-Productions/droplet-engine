@@ -24,7 +24,7 @@ struct LightData
 [shader("fragment")]
 float4 main(FSInput vertIn) : SV_TARGET
 {
-    float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, -vertIn.fragTexCoord.y)) * pc.color;
+    float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y)) * pc.color;
     
     clip(color.w - 0.5);
 

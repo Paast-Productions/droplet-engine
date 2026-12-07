@@ -2966,71 +2966,10 @@
                 }
             ],
             "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "meshDisplayName": "UpgradeTable",
-                        "meshGUID": 8302473273848247889,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "UpgradeTable",
-                        "textureGUID": 772515943135333057,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "friction": 0.20000000298023224,
-                        "h": 0.0,
-                        "halfExtentsX": 0.800000011920929,
-                        "halfExtentsY": 0.4368405044078827,
-                        "halfExtentsZ": 0.800000011920929,
-                        "layer": 0,
-                        "mass": 1.0,
-                        "meshGUID": 0,
-                        "motionType": 0,
-                        "offsetX": 0.0,
-                        "offsetY": 0.3368404805660248,
-                        "offsetZ": 0.0,
-                        "r": 0.0,
-                        "restitution": 0.0,
-                        "shapeType": 1
-                    },
-                    "id": 2,
-                    "type": "PhysicsComponent"
-                },
-                {
-                    "active": true,
-                    "data": null,
-                    "id": 3,
-                    "type": "InteractableComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "UpgradeBench.lua"
-                    },
-                    "id": 4,
-                    "type": "ScriptComponent"
-                }
-            ],
             "drawLayer": 1,
             "id": 241,
             "name": "UpgradeTable",
+            "prefab": "GameData\\Prefabs\\UpgradeTable.json",
             "transform": {
                 "position": [
                     0.0,

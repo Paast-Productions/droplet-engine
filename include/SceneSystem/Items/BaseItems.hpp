@@ -18,17 +18,13 @@ namespace Droplet::Game
         static inline ItemId Goo = InvalidItemId;
         static inline ItemId BrokenEnginePart = InvalidItemId;
 		static inline ItemId RepairedEnginePart = InvalidItemId;
-        
-        //Drone upgrades
-        static inline ItemId Antenna1 = InvalidItemId;
-        static inline ItemId Antenna2 = InvalidItemId;
-        static inline ItemId Hull1 = InvalidItemId;
-        static inline ItemId Hull2 = InvalidItemId;
-        static inline ItemId Jets = InvalidItemId;
-        static inline ItemId Heater = InvalidItemId;
-        static inline ItemId HeatSink = InvalidItemId;
 
-        // Objective Items
+		static inline ItemId FreezeUpgrade = InvalidItemId;
+        static inline ItemId HeatUpgrade = InvalidItemId;
+		static inline ItemId RangeUpgrade = InvalidItemId;
+        static inline ItemId RangeUpgrade2 = InvalidItemId;
+        static inline ItemId PressureUpgrade = InvalidItemId;
+        static inline ItemId PressureUpgrade2 = InvalidItemId;
     };
 
     /// Registers the built-in items and fills the Items:: cache. Call once at startup.

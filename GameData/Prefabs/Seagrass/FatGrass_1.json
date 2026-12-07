@@ -6,10 +6,21 @@
         {
             "active": true,
             "data": {
-                "fs": 13680123319807966343,
-                "fsName": "Base.FS",
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrength": 1.0,
+                "effectStrengthOverrideEnabled": true,
+                "fs": 5121821445021654134,
+                "fsName": "Light.FS",
                 "gs": 0,
                 "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
                 "meshDisplayName": "FatGrass",
                 "meshGUID": 3897229123891091484,
                 "tcs": 0,
@@ -28,7 +39,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1311,
+    "id": 18782,
     "name": "FatGrass_1",
     "transform": {
         "position": [
@@ -47,5 +58,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }

@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "WoodFish",
+            "guid": 6336747157072107903,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "WoodFish",
+            "type": 1
+        }
+    ]
+}
