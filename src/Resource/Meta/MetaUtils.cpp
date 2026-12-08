@@ -3,6 +3,7 @@
 #include "resource/types/ShaderResource.hpp"
 
 #include <fstream>
+#include <type_traits>
 
 #include "Core/StringUtils.hpp"
 #include <tracy/public/tracy/Tracy.hpp>
@@ -130,6 +131,44 @@ namespace Droplet::MetaUtils
         return MetaLoadSettings::C_SHADER_TYPE.defaultValue;
     }
 
+    namespace
+    {
+        /// @brief The JSON form of a setting value. Enums are stored as their index.
+        template<typename T>
+        nlohmann::json ToSettingJson(const T &p_value)
+        {
+            if constexpr (std::is_enum_v<T>)
+            {
+                return static_cast<int>(p_value);
+            }
+            else
+            {
+                return p_value;
+            }
+        }
+
+        template<typename T>
+        void AddDefaultSetting(nlohmann::json &p_settings, const MetaLoadSettings::Setting<T> &p_setting)
+        {
+            p_settings[p_setting.key] = ToSettingJson(p_setting.defaultValue);
+        }
+
+        template<typename T>
+        MetaLoadSettings::Descriptor MakeDescriptor(const MetaLoadSettings::Setting<T> &p_setting, MetaLoadSettings::Type p_type,
+            float p_minVal = 0.0f, float p_maxVal = 0.0f, std::vector<std::string> p_enumOptions = {})
+        {
+            return {
+                p_setting.key,
+                p_setting.displayName,
+                p_type,
+                p_minVal,
+                p_maxVal,
+                std::move(p_enumOptions),
+                ToSettingJson(p_setting.defaultValue)
+            };
+        }
+    }
+
     MetaEntry GenerateDefaultMetaEntry(StaticResourceType p_type, const std::string &p_name, const std::string &p_relAssetPath, const json &p_explicitLoadSettings)
     {
         MetaEntry entry;
@@ -145,7 +184,13 @@ namespace Droplet::MetaUtils
         case StaticResourceType::Texture2D:
         case StaticResourceType::Texture3D:
             entry.loadFlags = ResourceLoadFlag::LoadBoth;
-            entry.loadSettings[MetaLoadSettings::C_GENERATE_MIPMAPS.key] = MetaLoadSettings::C_GENERATE_MIPMAPS.defaultValue;
+            AddDefaultSetting(entry.loadSettings, MetaLoadSettings::C_GENERATE_MIPMAPS);
+            AddDefaultSetting(entry.loadSettings, MetaLoadSettings::C_TEXTURE_FILTER);
+            AddDefaultSetting(entry.loadSettings, MetaLoadSettings::C_TEXTURE_MIP_FILTER);
+            AddDefaultSetting(entry.loadSettings, MetaLoadSettings::C_TEXTURE_WRAP_U);
+            AddDefaultSetting(entry.loadSettings, MetaLoadSettings::C_TEXTURE_WRAP_V);
+            AddDefaultSetting(entry.loadSettings, MetaLoadSettings::C_TEXTURE_MAX_ANISOTROPY);
+            AddDefaultSetting(entry.loadSettings, MetaLoadSettings::C_TEXTURE_MIP_LOD_BIAS);
             break;
         case StaticResourceType::Mesh:
         case StaticResourceType::SkinnedMesh:
@@ -176,61 +221,44 @@ namespace Droplet::MetaUtils
 
     std::vector<MetaLoadSettings::Descriptor> GetSettingsSchema(StaticResourceType p_type)
     {
+        using Type = MetaLoadSettings::Type;
+
         switch (p_type)
         {
         case StaticResourceType::Texture2D:
         case StaticResourceType::Texture3D:
             return {
-                {
-                    MetaLoadSettings::C_GENERATE_MIPMAPS.key, 
-                    MetaLoadSettings::C_GENERATE_MIPMAPS.displayName,
-                    MetaLoadSettings::Type::Bool
-                }
+                MakeDescriptor(MetaLoadSettings::C_GENERATE_MIPMAPS, Type::Bool),
+                MakeDescriptor(MetaLoadSettings::C_TEXTURE_FILTER, Type::Enum, 0.0f, 0.0f,
+                    {"Linear", "Nearest"}),
+                MakeDescriptor(MetaLoadSettings::C_TEXTURE_MIP_FILTER, Type::Enum, 0.0f, 0.0f,
+                    {"Linear", "Nearest"}),
+                MakeDescriptor(MetaLoadSettings::C_TEXTURE_WRAP_U, Type::Enum, 0.0f, 0.0f,
+                    {"Repeat", "Mirrored Repeat", "Clamp to Edge", "Clamp to Border"}),
+                MakeDescriptor(MetaLoadSettings::C_TEXTURE_WRAP_V, Type::Enum, 0.0f, 0.0f,
+                    {"Repeat", "Mirrored Repeat", "Clamp to Edge", "Clamp to Border"}),
+                MakeDescriptor(MetaLoadSettings::C_TEXTURE_MAX_ANISOTROPY, Type::Float, 1.0f, 16.0f),
+                MakeDescriptor(MetaLoadSettings::C_TEXTURE_MIP_LOD_BIAS, Type::Float, -4.0f, 4.0f)
             };
         case StaticResourceType::Mesh:
         case StaticResourceType::SkinnedMesh:
             return {
-                {
-                    MetaLoadSettings::C_GENERATE_NORMALS.key, 
-                    MetaLoadSettings::C_GENERATE_NORMALS.displayName,
-                    MetaLoadSettings::Type::Bool
-                },
-                {
-                    MetaLoadSettings::C_JOIN_IDENTICAL_VERTICES.key, 
-                    MetaLoadSettings::C_JOIN_IDENTICAL_VERTICES.displayName,
-                    MetaLoadSettings::Type::Bool
-                },
-                {
-                    MetaLoadSettings::C_TRIANGULATE.key, 
-                    MetaLoadSettings::C_TRIANGULATE.displayName,
-                    MetaLoadSettings::Type::Bool
-                }
+                MakeDescriptor(MetaLoadSettings::C_GENERATE_NORMALS, Type::Bool),
+                MakeDescriptor(MetaLoadSettings::C_JOIN_IDENTICAL_VERTICES, Type::Bool),
+                MakeDescriptor(MetaLoadSettings::C_TRIANGULATE, Type::Bool)
             };
         case StaticResourceType::Animation:
             return {};
         case StaticResourceType::Shader:
             return {
-                {
-                    MetaLoadSettings::C_SHADER_TYPE.key,
-                    MetaLoadSettings::C_SHADER_TYPE.displayName,
-                    MetaLoadSettings::Type::Enum,
-                    0.0f,
-                    0.0f,
-                    {"Vertex", "Fragment", "Geometry", "Compute", "TesselationControl", "TesselationEvaluation", "Mesh", "Task"}
-                }
+                MakeDescriptor(MetaLoadSettings::C_SHADER_TYPE, Type::Enum, 0.0f, 0.0f,
+                    {"Vertex", "Fragment", "Geometry", "Compute", "TesselationControl", "TesselationEvaluation", "Mesh", "Task"})
             };
         case StaticResourceType::Material:
             return {};
         case StaticResourceType::Sound:
             return {
-                {
-                    MetaLoadSettings::C_SOUND_TYPE.key,
-                    MetaLoadSettings::C_SOUND_TYPE.displayName,
-                    MetaLoadSettings::Type::Enum,
-                    0.0f,
-                    0.0f,
-                    { "Resident", "Streaming"}
-                }
+                MakeDescriptor(MetaLoadSettings::C_SOUND_TYPE, Type::Enum, 0.0f, 0.0f, {"Resident", "Streaming"})
             };
 
         default: 
@@ -238,3 +266,4 @@ namespace Droplet::MetaUtils
         }
     }
 }
+

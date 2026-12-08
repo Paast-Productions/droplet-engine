@@ -8,9 +8,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1,
+            "id": 18706,
             "name": "SmallKelp",
-            "prefab": "Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\GameData\\Prefabs\\SmallKelp.json",
+            "prefab": "GameData\\Prefabs\\SmallKelp.json",
             "transform": {
                 "position": [
                     0.0,
@@ -28,15 +28,16 @@
                     1.5,
                     1.5
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 2,
+            "id": 18707,
             "name": "Kelp",
-            "prefab": "Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\GameData\\Prefabs\\Kelp.json",
+            "prefab": "GameData\\Prefabs\\Kelp.json",
             "transform": {
                 "position": [
                     5.0,
@@ -54,15 +55,16 @@
                     1.5,
                     1.5
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 3,
+            "id": 18708,
             "name": "LargeKelp",
-            "prefab": "Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\GameData\\Prefabs\\LargeKelp.json",
+            "prefab": "GameData\\Prefabs\\LargeKelp.json",
             "transform": {
                 "position": [
                     10.0,
@@ -80,15 +82,16 @@
                     1.5,
                     1.5
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 4,
+            "id": 18709,
             "name": "TallKelp",
-            "prefab": "Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\GameData\\Prefabs\\TallKelp.json",
+            "prefab": "GameData\\Prefabs\\TallKelp.json",
             "transform": {
                 "position": [
                     15.0,
@@ -106,15 +109,16 @@
                     1.5,
                     1.5
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 5,
+            "id": 18710,
             "name": "VeryTallKelp",
-            "prefab": "Build\\Target\\debug\\Editor\\Build\\Target\\debug\\Editor\\GameData\\Prefabs\\VeryTallKelp.json",
+            "prefab": "GameData\\Prefabs\\VeryTallKelp.json",
             "transform": {
                 "position": [
                     20.0,
@@ -132,13 +136,14 @@
                     1.5,
                     1.5
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 6,
+            "id": 18711,
             "name": "KelpBundle_1",
             "prefab": "GameData\\Prefabs\\KelpBundle_1.json",
             "transform": {
@@ -158,13 +163,14 @@
                     1.0,
                     3.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 36,
+            "id": 18741,
             "name": "KelpBundle_2",
             "prefab": "GameData\\Prefabs\\KelpBundle_2.json",
             "transform": {
@@ -184,7 +190,8 @@
                     1.0,
                     3.0
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "version": 1

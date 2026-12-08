@@ -23,4 +23,5 @@ namespace Droplet::Script::Bindings
 	void RegisterParticleEmitterComponent(sol::state_view p_luaState);
 	void RegisterPodComponent(sol::state_view p_luaState);
 	void RegisterNavComponent(sol::state_view p_luaState);
+	void RegisterUIElementComponent(sol::state_view p_luaState);
 }

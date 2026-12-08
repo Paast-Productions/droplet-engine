@@ -83,11 +83,19 @@ namespace Droplet
 
     bool GameInput::KeyPressed(const Key p_key)
     {
+    	if (p_key == Key::KeyAny)
+    	{
+			return CheckAnyKey();
+    	}
         return m_currentKeys.contains(p_key) && !m_previousKeys.contains(p_key);
     }
 
     bool GameInput::KeyHeld(const Key p_key)
     {
+    	if (p_key == Key::KeyAny)
+    	{
+    		return CheckAnyKey();
+    	}
         return m_currentKeys.contains(p_key);
     }
 
@@ -108,12 +116,19 @@ namespace Droplet
 
     bool GameInput::MousePressed(const Mouse p_mouse)
     {
-        return m_currentMouse[static_cast<std::size_t>(p_mouse)] &&
-            !m_previousMouse[static_cast<std::size_t>(p_mouse)];
+    	if (p_mouse == Mouse::Any)
+    	{
+    		return CheckAnyMouse();
+    	}
+        return m_currentMouse[static_cast<std::size_t>(p_mouse)] && !m_previousMouse[static_cast<std::size_t>(p_mouse)];
     }
 
     bool GameInput::MouseHeld(const Mouse p_mouse)
     {
+    	if (p_mouse == Mouse::Any)
+    	{
+    		return CheckAnyMouse();
+    	}
         return m_currentMouse[static_cast<std::size_t>(p_mouse)];
     }
 
@@ -185,6 +200,32 @@ namespace Droplet
 
         SDL_SetWindowRelativeMouseMode(m_cursorLockWindow, true);
 		SDL_WarpMouseInWindow(m_cursorLockWindow, m_lockedCursorX, m_lockedCursorY);
+    }
+
+    bool GameInput::CheckAnyKey()
+    {
+    	for (const Key key : m_currentKeys)
+    	{
+    		if (!m_previousKeys.contains(key))
+    		{
+    			return true;				
+    		}
+    	}
+    		
+    	return false;
+    }
+
+    bool GameInput::CheckAnyMouse()
+    {
+    	for (std::size_t i = 0; i < m_currentMouse.size(); i++)
+    	{
+    		if (m_currentMouse[i] && !m_previousMouse[i])
+    		{
+    			return true;
+    		}
+    	}
+    		
+    	return false;
     }
 
     void GameInput::SetCursorPosition(SDL_Window *&p_window, bool p_relativeMouse, float p_x, float p_y)
