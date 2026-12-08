@@ -753,6 +753,7 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
         "AddItem", &Scene::PlayerBehaviour::AddItem,
         "RemoveItem", &Scene::PlayerBehaviour::RemoveItem,
         "CountItem", &Scene::PlayerBehaviour::CountItem,
+        "CountAllItems", &Scene::PlayerBehaviour::CountAllItems,
         "GetUniqueID", & Scene::PlayerBehaviour::GetUniqueID,
 
         "SetDroneInventorySize", &Scene::PlayerBehaviour::SetDroneInventorySize,
@@ -791,6 +792,7 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
         { "AddItem", "number", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" },{ "count", "number" }} },
         { "RemoveItem", "boolean", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" },{ "count", "number" }} },
         { "CountItem", "number", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" }} },
+        {"CountAllItems", "number", {{"inventory","InvetoryType"}}},
 		{ "GetPressureResistance", "float", {} },
         { "SetPressureResistance", "void", { { "amount", "number" } } },
         { "GetPressureLevel", "float", {} },

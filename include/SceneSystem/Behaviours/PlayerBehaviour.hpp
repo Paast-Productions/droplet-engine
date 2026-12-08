@@ -256,6 +256,7 @@ namespace Droplet::Scene
             InventoryType p_inv,
             Droplet::Game::ItemId p_id) const;
 
+        [[nodiscard]] std::uint32_t CountAllItems(InventoryType p_inv) const;
         /// @brief Gets the size of the player's inventory.
         /// @return The number of slots in the player's inventory.
         [[nodiscard]] std::uint32_t GetPlayerInventorySize() const
