@@ -1,4 +1,5 @@
--- This script should sit on the Triggerfish's base node. It needs to have a child node named "Goo".
+-- This script should sit on the Triggerfish's base node.
+-- Required child nodes: "Eye", "EyeRed", "Goo".
 
 --
 -- Dependencies & State
@@ -28,8 +29,6 @@ local bodyNode = nil
 local gooNode = nil
 
 local playerNode = nil
-
-local audioEmitterIdle = nil
 
 -- Eye Settings
 local eyeTrackSpeed = 8.0      -- How fast the eye snaps onto the player
@@ -643,7 +642,6 @@ function OnStart()
 
     scene = self:GetScene()
     trans = self:GetTransform()
-    -- audioEmitterIdle = self:GetAudioEmitter("Triggerfish_Idle")
 
     GetChildNodes() -- Acquire all necessary child nodes
 
