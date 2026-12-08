@@ -42,7 +42,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 44542,
+            "id": 5767,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -88,7 +88,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 44541,
+    "id": 5766,
     "name": "WoodFish",
     "transform": {
         "position": [
