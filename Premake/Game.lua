@@ -85,7 +85,8 @@ project "Game"
     files 
     {
         "../Game/include/**.hpp",
-        "../Game/src/**.cpp"
+        "../Game/src/**.cpp",
+        "../src/Debug/TracyTrackedAlloc.cpp"
     }
 
     links 

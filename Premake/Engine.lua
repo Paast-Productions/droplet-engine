@@ -73,6 +73,10 @@ project "Engine"
         "../include/**.inl",
         "../src/**.cpp",
     }
+    
+    removefiles {
+        "../src/Debug/TracyTrackedAlloc.cpp"
+    }
 
     --pchheader "%{prj.location}/EnginePCH.hpp"
     --pchsource "%{prj.location}/EnginePCH.cpp"

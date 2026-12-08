@@ -110,6 +110,38 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		"GetID", &Scene::Node::GetID,
 		"GetTransform", static_cast<Scene::Transform & (Scene::Node:: *)()>(&Scene::Node::GetTransform),
 		"GetParent", &Scene::Node::GetParent,
+		"RemoveChild",
+		[](Scene::Node& p_node, Scene::Node* p_child, sol::optional<bool> p_keepWorldPos, sol::optional<bool> p_makeRoot)
+		{
+			if (!p_child) return;
+
+			p_node.RemoveChild(
+				p_child->shared_from_this(),
+				p_keepWorldPos.value_or(false),
+				p_makeRoot.value_or(true)
+			);
+		},
+		"Destroy",
+		[] (Scene::Node &p_node)
+		{
+			p_node.Destroy();
+		},
+		"GetChildren", 
+		[](Scene::Node &node)
+		{
+			auto childrenShared = node.GetChildren();
+			std::vector<Scene::Node *> children;
+			children.reserve(childrenShared.size());
+
+			for (auto &child : childrenShared)
+			{
+				children.push_back(child.get());
+			}
+			return sol::as_table(std::move(children));
+		},
+		"IsActive", &Scene::Node::IsActive,
+		"IsActiveSelf", &Scene::Node::IsActiveSelf,
+		"SetActiveSelf", &Scene::Node::SetActiveSelf,
 		"GetScene",
 		[](Scene::Node &p_node) -> Scene::Scene *
 		{
@@ -202,6 +234,8 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 
 	classDef.functions =
 	{
+		{"RemoveChild", "void", { { "child", "Node", false }, { "keepWorldPos", "bool", true }, { "makeRoot", "bool", true } }},
+		{"Destroy", "void", {}},
 		{"GetPlayerData","PlayerData",{}},
 		{"GetName", "string", {}},
 		{"GetID", "integer", {}},
@@ -2114,8 +2148,11 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 		"MouseReleased", &GameInput::MouseReleased,
 		"GetCursorX", &GameInput::GetCursorX,
 		"GetCursorY", &GameInput::GetCursorY,
-		"GetDeltaMouseX", &GameInput::GetDeltaMouseX,
-		"GetDeltaMouseY", &GameInput::GetDeltaMouseY
+		// scripts only see mouse movement while the game owns the mouse (locked, no menu open)
+		"GetDeltaMouseX", [](const GameInput& p_input) { return p_input.GameOwnsMouse() ? p_input.GetDeltaMouseX() : 0.0f; },
+		"GetDeltaMouseY", [](const GameInput& p_input) { return p_input.GameOwnsMouse() ? p_input.GetDeltaMouseY() : 0.0f; },
+		"IsCursorLocked", &GameInput::GameOwnsMouse,
+		"SetCursorLocked", &GameInput::SetGameCursorLocked
 	);
 
 	LuaClassDefinition keyDef;
@@ -2218,7 +2255,9 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 		{ "GetCursorX", "number", {} },
 		{ "GetCursorY", "number", {} },
 		{ "GetDeltaMouseX", "number", {} },
-		{ "GetDeltaMouseY", "number", {} }
+		{ "GetDeltaMouseY", "number", {} },
+		{ "IsCursorLocked", "boolean", {} },
+		{ "SetCursorLocked", "nil", {{ "locked", "boolean" }} }
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(inputDef);

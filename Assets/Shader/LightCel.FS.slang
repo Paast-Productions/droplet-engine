@@ -1,5 +1,6 @@
 import "Modules/PushConstants.md.slang";
 import "Modules/GpuBuffers.md.slang";
+import "Modules/View.md.slang"; // the view's camera, time and lights
 
 struct FSInput 
 {
@@ -31,9 +32,9 @@ float4 main(FSInput vertIn) : SV_TARGET
     const float effectStrength = pc.effectStrength;
     float3 totalLighting = float3(0.0, 0.0, 0.0);
 
-    for (int i = 0; i < pc.lightCount; i++)
+    for (int i = 0; i < camera.lightCount; i++)
     {
-        LightData light = LoadElement<LightData>(pc.lightBuffer, i);
+        LightData light = LoadElement<LightData>(camera.lightBuffer, i);
 
         float3 lightPos = light.positionAndRange.xyz;
         float3 lightColor = light.colorAndIntensity.xyz;

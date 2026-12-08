@@ -19,15 +19,15 @@ namespace Droplet::Scene
 	public:
 		enum class EmissionShape
 		{
-			Point,
-			Sphere,
-			SphereShell,
-			Hemisphere,
-			HemisphereShell,
-			Box,
-			Cone,
-			Circle,
-			CircleShell
+			Point = 0,
+			Sphere = 1,
+			SphereShell = 6,
+			Hemisphere = 2,
+			HemisphereShell = 7,
+			Box = 3,
+			Cone = 4,
+			Circle = 5,
+			CircleShell = 8
 		};
 
 		enum class SimulationSpace
@@ -288,7 +288,7 @@ namespace Droplet::Scene
 		float EvaluateCurve(const ScalarCurve &curve, float normalizedTime) const;
 		glm::vec4 EvaluateColorOverLifetime(float normalizedTime) const;
 		glm::vec4 TileUVRect(const Particle &p_particle) const;
-		float RandomFloat(float min, float max);
+		float RandomFloat(float min = 0.0f, float max = 1.0f);
 		void RollEmissionRate();
 		glm::vec4 RandomStartColor();
 		glm::vec3 RandomUnitSphere();
