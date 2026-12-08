@@ -1,7 +1,8 @@
 function OnStart()
     local pb = self:GetPlayerBehaviour()
+    local itemRegistry = pb:GetItemRegistry()
     if pb ~= nil then
-        local resourceName = "resource:" .. string.lower("Range Upgrade 2")
+        local resourceName = "upgrade:" .. string.lower("range2")
         local item = itemRegistry:Find(resourceName)
 
         if item == nil then
