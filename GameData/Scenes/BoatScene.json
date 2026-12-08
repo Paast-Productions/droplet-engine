@@ -88,7 +88,35 @@
             "children": [
                 {
                     "active": true,
-                    "children": [],
+                    "children": [
+                        {
+                            "active": false,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 68,
+                            "name": "PauseMenu",
+                            "prefab": "PauseMenu.json",
+                            "transform": {
+                                "position": [
+                                    5.7937934450080775e-09,
+                                    -0.0654902458190918,
+                                    1.881809115409851
+                                ],
+                                "rotation": [
+                                    -4.371138828673793e-08,
+                                    0.0,
+                                    1.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
                     "collisionLayerMask": 1,
                     "components": [
                         {
