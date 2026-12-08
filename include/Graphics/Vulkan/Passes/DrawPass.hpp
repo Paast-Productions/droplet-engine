@@ -38,9 +38,10 @@ namespace Droplet::Graphics::Vulkan
 
     /**
      * @brief The scene shader interface and the draw loop
-     * @details Push constants: Graphics::PushConstantData (vertex and fragment). Set 0: the view's
-     *          Graphics::Vulkan::ViewProjectionBuffer. Set 1: storage buffers. Set 2: the texture table, indexed by
-     *          PushConstantData::textureID
+     * @details Push constants: Common::PushConstantData (per draw). 
+     * - Set 0: the view's ViewBuffer data
+     * - Set 1: storage buffers
+     * - Set 2: the texture table
      */
     class DrawPass
     {
@@ -101,7 +102,7 @@ namespace Droplet::Graphics::Vulkan
             const Common::DynamicMeshData& mesh,
             vk::Format colorFormat, vk::Format depthFormat, bool transparent) const;
 
-        /// @brief Writes every view's ViewProjectionBuffer and the frame's packed dynamic geometry. @pre the GPU is done with `frameSlot`'s last frame
+        /// @brief Writes every view's ViewBuffer and the frame's packed dynamic geometry. @pre the GPU is done with `frameSlot`'s last frame
         void BeginFrame(std::uint32_t frameSlot, const Render::PreparedFrame& frame);
 
         /// @brief Records `view`'s draws inside an open dynamic-rendering scope; sets viewport (Y flipped) and scissor.
@@ -133,15 +134,12 @@ namespace Droplet::Graphics::Vulkan
         
         PerFrameBuffers * m_perFrame{nullptr};
         Render::StorageBufferHandle m_lights{};
-        std::uint32_t m_lightBuffer{0}; // this frame's table index into lights
-        std::uint32_t m_lightCount{0};
         
         // == Dynamic geometry == rewritten every frame, a vertex and an index buffer per frame slot
         std::vector<Buffer> m_dynamicVertexBuffers;
         std::vector<Buffer> m_dynamicIndexBuffers;
         
-        vk::DeviceSize m_viewUniformStride = 0; ///< sizeof(ViewProjectionBuffer), aligned for dynamic offsets
+        vk::DeviceSize m_viewUniformStride = 0; ///< sizeof(ViewBuffer), aligned for dynamic offsets
         std::uint32_t m_frameSlot = 0;
-        float m_time = 0.0f; ///< the frame's PreparedFrame::time
     };
 }

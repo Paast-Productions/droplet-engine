@@ -62,6 +62,23 @@ namespace Droplet::Editor
 		/// @brief Creates a fresh new scene
 		/// @param p_sceneName scene name
 		std::weak_ptr<Droplet::Scene::Scene> CreateNewScene(std::string p_sceneName);
+
+		/// @brief Opens a prefab in an isolated temporary scene for editing.
+		/// @param p_prefabPath Absolute path or path relative to GameData/Prefabs.
+		void OpenPrefabForEditing(const std::string &p_prefabPath);
+
+		/// @brief Closes prefab-edit mode and returns to the scene active before the prefab was opened.
+		void ClosePrefabEditing();
+
+		/// @brief Saves changes to a node's existing prefab file.
+		/// @param p_node The prefab node to overwrite.
+		void SavePrefab(Droplet::Scene::Node &p_node);
+
+		/// @brief Checks whether the active scene is the temporary prefab-edit scene.
+		[[nodiscard]] bool IsEditingPrefab() const;
+
+		/// @brief Checks whether a scene is the one to restore when closing prefab editing.
+		[[nodiscard]] bool IsPrefabEditPreviousScene(const std::string &p_sceneName) const;
 		
 		/// @brief Serializes the scene
 		/// @param filepath filepath
@@ -113,6 +130,9 @@ namespace Droplet::Editor
 		Scene::EditorCamera m_editorCamera;
 		Scene::EditorCameraController m_editorCameraController;
 		std::weak_ptr<Droplet::Scene::Scene> m_selectedScene;
+		std::weak_ptr<Droplet::Scene::Scene> m_prefabEditScene;
+		std::weak_ptr<Droplet::Scene::Scene> m_prefabEditPreviousScene;
+		std::string m_prefabEditPath;
 
 		std::weak_ptr<Droplet::Scene::CameraComponent> m_gameCamera{};
 

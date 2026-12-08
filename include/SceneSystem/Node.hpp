@@ -44,6 +44,7 @@ namespace Droplet::Scene
 	class AudioEmitterComponent;
 	class AudioPlayerComponent;
 	class UIElementComponent;
+	class UIButtonComponent;
 	/// @brief Represents a game object in a scene hierarchy.
 	///
 	/// A Node can contain child Nodes and Components and has a local
@@ -444,6 +445,8 @@ namespace Droplet::Scene
 		[[nodiscard]] std::shared_ptr<HazardComponent> GetHazardComponent();
 
 		[[nodiscard]] std::shared_ptr<UIElementComponent> GetUIElementComponent();
+
+		[[nodiscard]] std::shared_ptr<UIButtonComponent> GetUIButtonComponent();
 
 		[[nodiscard]] bool IsPrefab() const
 		{
