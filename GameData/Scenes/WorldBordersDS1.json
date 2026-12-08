@@ -1,0 +1,1017 @@
+{
+    "gravity": [
+        0.0,
+        -9.8100004196167,
+        0.0
+    ],
+    "name": "WorldBordersDS1",
+    "octreeExt": 400.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
+    "roots": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 15104664662864096133,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 6944,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    6.0,
+                                    80.0,
+                                    158.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 6945,
+                            "name": "Current",
+                            "prefab": "Current.json",
+                            "transform": {
+                                "position": [
+                                    7.099999904632568,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 11,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "friction": 0.20000000298023224,
+                                "h": 0.0,
+                                "halfExtentsX": 6.0,
+                                "halfExtentsY": 80.0,
+                                "halfExtentsZ": 158.0,
+                                "layer": 0,
+                                "mass": 1.0,
+                                "meshGUID": 0,
+                                "motionType": 0,
+                                "offsetX": 0.0,
+                                "offsetY": 0.0,
+                                "offsetZ": 0.0,
+                                "r": 0.0,
+                                "restitution": 0.0,
+                                "shapeType": 1
+                            },
+                            "id": 2,
+                            "type": "PhysicsComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 6943,
+                    "name": "WestWall",
+                    "transform": {
+                        "position": [
+                            -128.0200653076172,
+                            68.0,
+                            -75.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 15104664662864096133,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 6947,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    6.0,
+                                    80.0,
+                                    153.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 11,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "friction": 0.20000000298023224,
+                                "h": 0.0,
+                                "halfExtentsX": 6.0,
+                                "halfExtentsY": 80.0,
+                                "halfExtentsZ": 153.0,
+                                "layer": 0,
+                                "mass": 1.0,
+                                "meshGUID": 0,
+                                "motionType": 0,
+                                "offsetX": 0.0,
+                                "offsetY": 0.0,
+                                "offsetZ": 0.0,
+                                "r": 0.0,
+                                "restitution": 0.0,
+                                "shapeType": 1
+                            },
+                            "id": 2,
+                            "type": "PhysicsComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 6946,
+                    "name": "EastWall",
+                    "transform": {
+                        "position": [
+                            240.0,
+                            68.0,
+                            -80.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 15104664662864096133,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 6949,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    178.0,
+                                    40.0,
+                                    6.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 11,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "friction": 0.20000000298023224,
+                                "h": 0.0,
+                                "halfExtentsX": 178.0,
+                                "halfExtentsY": 40.0,
+                                "halfExtentsZ": 6.0,
+                                "layer": 0,
+                                "mass": 1.0,
+                                "meshGUID": 0,
+                                "motionType": 0,
+                                "offsetX": 0.0,
+                                "offsetY": 0.0,
+                                "offsetZ": 0.0,
+                                "r": 0.0,
+                                "restitution": 0.0,
+                                "shapeType": 1
+                            },
+                            "id": 2,
+                            "type": "PhysicsComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 6948,
+                    "name": "NorthWall",
+                    "transform": {
+                        "position": [
+                            56.0,
+                            108.0,
+                            -230.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 15104664662864096133,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 6951,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    184.0,
+                                    6.0,
+                                    240.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 11,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "friction": 0.20000000298023224,
+                                "h": 0.0,
+                                "halfExtentsX": 184.0,
+                                "halfExtentsY": 6.0,
+                                "halfExtentsZ": 240.0,
+                                "layer": 0,
+                                "mass": 1.0,
+                                "meshGUID": 0,
+                                "motionType": 0,
+                                "offsetX": 0.0,
+                                "offsetY": 0.0,
+                                "offsetZ": 0.0,
+                                "r": 0.0,
+                                "restitution": 0.0,
+                                "shapeType": 1
+                            },
+                            "id": 2,
+                            "type": "PhysicsComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 6950,
+                    "name": "Roof",
+                    "transform": {
+                        "position": [
+                            56.0,
+                            155.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 15104664662864096133,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 6953,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    6.0,
+                                    200.0,
+                                    81.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 6954,
+                            "name": "Current",
+                            "prefab": "Current.json",
+                            "transform": {
+                                "position": [
+                                    7.099999904632568,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 11,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "friction": 0.20000000298023224,
+                                "h": 0.0,
+                                "halfExtentsX": 6.0,
+                                "halfExtentsY": 200.0,
+                                "halfExtentsZ": 81.0,
+                                "layer": 0,
+                                "mass": 1.0,
+                                "meshGUID": 0,
+                                "motionType": 0,
+                                "offsetX": 0.0,
+                                "offsetY": 0.0,
+                                "offsetZ": 0.0,
+                                "r": 0.0,
+                                "restitution": 0.0,
+                                "shapeType": 1
+                            },
+                            "id": 2,
+                            "type": "PhysicsComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 6952,
+                    "name": "WestCliffWall",
+                    "transform": {
+                        "position": [
+                            -128.0200653076172,
+                            -52.0,
+                            164.20001220703125
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 15104664662864096133,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 6956,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    6.0,
+                                    200.0,
+                                    86.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 11,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "friction": 0.20000000298023224,
+                                "h": 0.0,
+                                "halfExtentsX": 6.0,
+                                "halfExtentsY": 200.0,
+                                "halfExtentsZ": 86.0,
+                                "layer": 0,
+                                "mass": 1.0,
+                                "meshGUID": 0,
+                                "motionType": 0,
+                                "offsetX": 0.0,
+                                "offsetY": 0.0,
+                                "offsetZ": 0.0,
+                                "r": 0.0,
+                                "restitution": 0.0,
+                                "shapeType": 1
+                            },
+                            "id": 2,
+                            "type": "PhysicsComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 6955,
+                    "name": "EastCliffWall",
+                    "transform": {
+                        "position": [
+                            240.0,
+                            -52.0,
+                            159.20001220703125
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 15104664662864096133,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 6958,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    178.0,
+                                    6.0,
+                                    80.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 11,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "friction": 0.20000000298023224,
+                                "h": 0.0,
+                                "halfExtentsX": 178.0,
+                                "halfExtentsY": 6.0,
+                                "halfExtentsZ": 80.0,
+                                "layer": 0,
+                                "mass": 1.0,
+                                "meshGUID": 0,
+                                "motionType": 0,
+                                "offsetX": 0.0,
+                                "offsetY": 0.0,
+                                "offsetZ": 0.0,
+                                "r": 0.0,
+                                "restitution": 0.0,
+                                "shapeType": 1
+                            },
+                            "id": 2,
+                            "type": "PhysicsComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 6957,
+                    "name": "CliffBottom",
+                    "transform": {
+                        "position": [
+                            56.0,
+                            -215.0,
+                            165.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 15104664662864096133,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 6960,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    178.0,
+                                    178.0,
+                                    6.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 11,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "friction": 0.20000000298023224,
+                                "h": 0.0,
+                                "halfExtentsX": 178.0,
+                                "halfExtentsY": 178.0,
+                                "halfExtentsZ": 6.0,
+                                "layer": 0,
+                                "mass": 1.0,
+                                "meshGUID": 0,
+                                "motionType": 0,
+                                "offsetX": 0.0,
+                                "offsetY": 0.0,
+                                "offsetZ": 0.0,
+                                "r": 0.0,
+                                "restitution": 0.0,
+                                "shapeType": 1
+                            },
+                            "id": 2,
+                            "type": "PhysicsComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 6959,
+                    "name": "SouthWall",
+                    "transform": {
+                        "position": [
+                            56.0,
+                            -30.0,
+                            190.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 6942,
+            "name": "WorldBorders",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    140.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "version": 1
+}

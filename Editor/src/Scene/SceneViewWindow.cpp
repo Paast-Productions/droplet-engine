@@ -395,6 +395,13 @@ void SceneViewWindow::RenderToolbar()
 			EditorConfig::StoreBool("Editor.UseEditorCameraInPlayMode", m_useEditorCameraInPlayMode);
 		}
 
+		Droplet::Common::DrawLayer drawLayerMask = m_editorContext->GetEditorCamera().GetDrawLayerMask();
+
+		if (Droplet::Common::DrawLayerUtility::SetLayerMaskUI("Draw Layer Mask", drawLayerMask))
+		{
+			m_editorContext->GetEditorCamera().SetDrawLayerMask(drawLayerMask);
+		}
+
 		ImGui::Text(
 			"Info:\n"
 			"    Editor Camera rotates & zooms relative to a pivot point\n"

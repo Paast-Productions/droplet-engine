@@ -16,6 +16,9 @@ namespace Droplet::Game
         Items::Goo = p_registry.Register({ "resource:goo", "Goo", 16 });
         Items::BrokenEnginePart = p_registry.Register({ "upgrade:broken_engine_part", "Broken Engine Part", 1 });
 		Items::RepairedEnginePart = p_registry.Register({ "upgrade:repaired_engine_part", "Repaired Engine Part", 1 });
+		Items::ExplosiveShell = p_registry.Register({ "resource:explosive_shell", "Explosive Shell", 1 });
+		Items::Gunpowder = p_registry.Register({ "resource:gunpowder", "Gunpowder", 1 });
+		Items::Bomb = p_registry.Register({ "upgrade:bomb", "Bomb", 1 });
 
 		Items::FreezeUpgrade = p_registry.Register({ "upgrade:freeze", "Freeze Upgrade", 1 });
 		Items::HeatUpgrade = p_registry.Register({ "upgrade:heat", "Heat Upgrade", 1 });
@@ -33,6 +36,9 @@ namespace Droplet::Game
         assert(Items::Goo);
 		assert(Items::BrokenEnginePart);
 		assert(Items::RepairedEnginePart);
+		assert(Items::ExplosiveShell);
+		assert(Items::Gunpowder);
+		assert(Items::Bomb);
 
 		assert(Items::FreezeUpgrade);
         assert(Items::HeatUpgrade);

@@ -28,6 +28,7 @@ namespace Droplet::Editor
 		/// @brief Constructor that holds a reference to the rendering pipeline
 		/// @param p_engine The renderer of the rendering pipeline
 		EditorContext(Droplet::Engine &p_engine);
+		~EditorContext();
 
 		/// @brief Get the engine.
 		/// @return A reference to the engine that this context is associated with.
