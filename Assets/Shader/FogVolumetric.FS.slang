@@ -1,4 +1,5 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang";
 
 struct FSInput 
 {
@@ -105,7 +106,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     float3 sphereCenter = float3(-14.899, -183.459, -206.901);
     float sphereRadius = 80;
 
-    float3 rayOrigin = pc.cameraPos.xyz;
+    float3 rayOrigin = camera.position.xyz;
     float3 rayDir = normalize(vertIn.wPos.xyz - rayOrigin);
 
     float2 hit = RaySphereIntersection(
@@ -140,7 +141,7 @@ float4 main(FSInput vertIn) : SV_TARGET
 
         float3 samplePos = rayOrigin + rayDir * t;
 
-        float3 animatedPos = samplePos  * noiseScale + float3(pc.time * 0.05, 0.0, pc.time * 0.04);
+        float3 animatedPos = samplePos  * noiseScale + float3(camera.time * 0.05, 0.0, camera.time * 0.04);
         
         float noise = FractalNoise(animatedPos);
 
