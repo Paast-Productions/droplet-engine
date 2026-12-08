@@ -14,7 +14,7 @@ layout(set = 2, binding = 0) Sampler2D textureArr[];
 [shader("fragment")]
 float4 main(FSInput vertIn) : SV_TARGET
 {
-    float2 uv = float2(vertIn.fragTexCoord.x, fract(vertIn.wPos.y));
+    float2 uv = float2(vertIn.fragTexCoord.x, vertIn.wPos.y);
     
     float4 color = textureArr[pc.sampler].Sample(uv);
     
