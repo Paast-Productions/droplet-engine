@@ -323,31 +323,16 @@ void MeshComponent::RenderUIImpl()
 			newGUID = C_INVALID_GUID;
 			newName.clear();
 			if (ResourceSlot(
-				"Tessellation Control Shader",
-				m_shaderData.tcs.GetGUID(),
-				m_tcsDisplayName,
+				"Fragment Shader",
+				m_shaderData.fs.GetGUID(),
+				m_fsDisplayName,
 				newGUID,
 				newName,
 				Droplet::StaticResourceType::Shader,
-				Droplet::ShaderResource::ShaderType::TessellationControl))
+				Droplet::ShaderResource::ShaderType::Fragment))
 			{
-				SetTCSGUID(newGUID);
-				m_tcsDisplayName = newName;
-			}
-
-			newGUID = C_INVALID_GUID;
-			newName.clear();
-			if (ResourceSlot(
-				"Tessellation Evaluation Shader",
-				m_shaderData.tes.GetGUID(),
-				m_tesDisplayName,
-				newGUID,
-				newName,
-				Droplet::StaticResourceType::Shader,
-				Droplet::ShaderResource::ShaderType::TessellationEvaluation))
-			{
-				SetTESGUID(newGUID);
-				m_tesDisplayName = newName;
+				SetFSGUID(newGUID);
+				m_fsDisplayName = newName;
 			}
 
 			newGUID = C_INVALID_GUID;
@@ -363,21 +348,6 @@ void MeshComponent::RenderUIImpl()
 			{
 				SetGSGUID(newGUID);
 				m_gsDisplayName = newName;
-			}
-
-			newGUID = C_INVALID_GUID;
-			newName.clear();
-			if (ResourceSlot(
-				"Fragment Shader",
-				m_shaderData.fs.GetGUID(),
-				m_fsDisplayName,
-				newGUID,
-				newName,
-				Droplet::StaticResourceType::Shader,
-				Droplet::ShaderResource::ShaderType::Fragment))
-			{
-				SetFSGUID(newGUID);
-				m_fsDisplayName = newName;
 			}
 
 			EndTable();

@@ -125,11 +125,12 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		"GetID", &Scene::Node::GetID,
 		"GetTransform", static_cast<Scene::Transform & (Scene::Node:: *)()>(&Scene::Node::GetTransform),
 		"GetParent",
-		[](Scene::Node &node) -> Scene::Node *
+		[](Scene::Node &p_node) -> Scene::Node *
 		{
-			auto parentShared = node.GetParent().lock();
-			if (parentShared)
-				return parentShared.get();
+			if (const auto parent = p_node.GetParent().lock())
+			{
+				return parent.get();
+			}
 			return nullptr;
 		},
 		"RemoveChild",
