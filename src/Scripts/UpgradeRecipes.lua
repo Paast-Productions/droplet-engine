@@ -8,7 +8,7 @@ UpgradeRecipes.potentialUpgrades =
     RangeUpgrade2 = false,
     PressureUpgrade = false,
     PressureUpgrade2 = false,
-    BombUpgrade = false
+    BombUpgrade = true
 }
 
 UpgradeRecipes.completedUpgrades = 
@@ -74,9 +74,6 @@ function UpgradeRecipes.GetRecipes(upgrade)
 end
 
 function UpgradeRecipes.RegisterRecipes(pb, itemRegistry)
-    for upgradeName, _ in pairs(UpgradeRecipes.potentialUpgrades) do
-        UpgradeRecipes.potentialUpgrades[upgradeName] = false
-    end
 
     local upgradeItems = {
         HeatUpgrade = "upgrade:heat",
@@ -107,12 +104,29 @@ function UpgradeRecipes.SetUpgradeOwned(upgradeName, owned)
     UpgradeRecipes.potentialUpgrades[upgradeName] = owned
 end
 
-function UpgradeRecipes.SetUpgradeCrafted(upgradeName, owned)
+function UpgradeRecipes.SetUpgradeCrafted(pb, upgradeName, owned)
     if UpgradeRecipes.completedUpgrades[upgradeName] == nil then
         print("Unkown uprade: ".. tostring(upgradeName))
         return
     end
     UpgradeRecipes.completedUpgrades[upgradeName] = owned
+
+    if upgradeName == "HeatUpgrade" then
+        pb:SetHeatResistance(100)
+    elseif upgradeName == "FreezeUpgrade" then
+        pb:SetFreezeResistance(150)
+    elseif upgradeName == "RangeUpgrade" then
+        --pb:SetDroneMaxRange()
+    elseif upgradeName == "RangeUpgrade2" then
+        --pb:SetDroneMaxRange()
+    elseif upgradeName == "PressureUpgrade" then
+        --pb:SetPressureResistance()
+    elseif upgradeName == "PressureUpgrade2" then
+        --pb:SetPressureResistance()
+    elseif upgradeName == "BombUpgrade" then
+
+    end
+
 end
 
 function UpgradeRecipes.IsUpgradeOwned(upgradeName)

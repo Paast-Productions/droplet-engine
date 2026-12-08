@@ -29,7 +29,7 @@ local availableTabs = {
 }
 
 function ApplyUpgrade(selectedUpgrade)
-    upgradeRecipes.SetUpgradeCrafted(selectedUpgrade, true)
+    upgradeRecipes.SetUpgradeCrafted(pb, selectedUpgrade, true)
     ApplyCheckmark(selectedUpgrade, true)
 end
 
