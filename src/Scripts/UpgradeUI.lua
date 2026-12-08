@@ -2,6 +2,7 @@
 local upgradeRecipes = require("UpgradeRecipes")
 local pb = nil
 local itemRegistry = nil
+local isStarted = false
 
 local selectedUpgrade = nil
 local selectedIndex = 1
@@ -381,7 +382,9 @@ function OnStart()
         print("PlayerBehaviour is unavailable!")
         return
     end
+end
 
+function StartUI()
     itemRegistry = pb:GetItemRegistry()
 
     if itemRegistry == nil then
@@ -411,6 +414,11 @@ function OnStart()
 end
 
 function OnUpdate(dt)
+
+    if not isStarted then
+        StartUI()
+        isStarted = true
+    end
     
     if Input:KeyPressed(Key.S) or Input:KeyPressed(Key.ArrowDown) then
         selectedIndex = selectedIndex + 1
@@ -446,6 +454,7 @@ function OnUpdate(dt)
             return
         end
 
+        isStarted = false
         ladder:BeginTransition()
     end
 end
