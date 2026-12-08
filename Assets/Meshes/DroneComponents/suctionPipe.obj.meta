@@ -1,0 +1,28 @@
+{
+    "resources": [
+        {
+            "displayName": "Cylinder",
+            "guid": 8650813231381227152,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Cylinder",
+            "type": 3
+        },
+        {
+            "displayName": "SuctionPipe",
+            "guid": 117350798693239604,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "SuctionPipe",
+            "type": 3
+        }
+    ]
+}

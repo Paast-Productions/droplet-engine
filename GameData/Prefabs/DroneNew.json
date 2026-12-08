@@ -11,12 +11,12 @@
                     "data": {
                         "colorOverrideEnabled": false,
                         "effectStrengthOverrideEnabled": false,
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Drone",
                         "meshGUID": 11502053657790986835,
                         "tcs": 0,
@@ -35,7 +35,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 833,
+            "id": 6401,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -100,7 +100,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 834,
+            "id": 6402,
             "name": "currenthealth",
             "transform": {
                 "position": [
@@ -156,7 +156,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 835,
+            "id": 6403,
             "name": "Healthbar",
             "transform": {
                 "position": [
@@ -235,7 +235,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 836,
+            "id": 6404,
             "name": "Freeze UI Level 1",
             "transform": {
                 "position": [
@@ -314,7 +314,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 837,
+            "id": 6405,
             "name": "Freeze UI Level 2",
             "transform": {
                 "position": [
@@ -393,7 +393,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 838,
+            "id": 6406,
             "name": "Freeze UI Level 3",
             "transform": {
                 "position": [
@@ -472,7 +472,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 839,
+            "id": 6407,
             "name": "Freeze UI Level 4",
             "transform": {
                 "position": [
@@ -551,7 +551,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 840,
+            "id": 6408,
             "name": "Freeze UI Level 5",
             "transform": {
                 "position": [
@@ -569,6 +569,574 @@
                     2.513000011444092,
                     0.46063581109046936,
                     5.578000068664551
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Cube",
+                        "meshGUID": 15104664662864096133,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "White",
+                        "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 6409,
+            "name": "Rör",
+            "transform": {
+                "position": [
+                    -1.3077392578125,
+                    -0.8650856018066406,
+                    0.16401100158691406
+                ],
+                "rotation": [
+                    0.9961947202682495,
+                    0.0,
+                    0.08715573698282242,
+                    0.0
+                ],
+                "scale": [
+                    0.30000001192092896,
+                    0.30000001192092896,
+                    1.190000057220459
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "ShowBrinedEffect.lua"
+                    },
+                    "id": 4,
+                    "type": "ScriptComponent"
+                },
+                {
+                    "active": false,
+                    "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 13112886787923826438,
+                        "fsName": "Transparent.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Plane",
+                        "meshGUID": 10065599574837318982,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "BrinedEffect",
+                        "textureGUID": 5493692209266135476,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "busName": "Master",
+                        "looping": true,
+                        "pitch": 1.0,
+                        "soundGuid": 8694620601437719986,
+                        "startTimeSeconds": 0.0,
+                        "stereoPan": 0.0,
+                        "volumeDb": -21.079999923706055
+                    },
+                    "id": 5,
+                    "type": "AudioPlayerComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 6410,
+            "name": "Brine UI",
+            "transform": {
+                "position": [
+                    -0.024000000208616257,
+                    -0.01600000075995922,
+                    1.0770000219345093
+                ],
+                "rotation": [
+                    2.3991785269572574e-07,
+                    3.0173507070685446e-07,
+                    -0.7071068286895752,
+                    0.7071068286895752
+                ],
+                "scale": [
+                    3.757999897003174,
+                    0.38260573148727417,
+                    2.0856597423553467
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 8,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 1,
+                                "anchor": 1,
+                                "displayText": "!!                 !!",
+                                "emSize": 0.125,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 0.8999999761581421,
+                                "textColor": [
+                                    1.0,
+                                    0.3093922734260559,
+                                    0.3093922734260559,
+                                    1.0
+                                ]
+                            },
+                            "id": 2,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 16,
+                    "id": 6412,
+                    "name": "ConnectionLostText",
+                    "transform": {
+                        "position": [
+                            0.0007476806640625,
+                            0.13957345485687256,
+                            1.4761810302734375
+                        ],
+                        "rotation": [
+                            1.910685253406468e-15,
+                            -4.371138828673793e-08,
+                            1.0,
+                            -4.371138828673793e-08
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 8,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 1,
+                                "anchor": 1,
+                                "displayText": "Retrieving Drone...",
+                                "emSize": 0.10000000149011612,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
+                                "textColor": [
+                                    0.6464087963104248,
+                                    0.6464087963104248,
+                                    0.6464087963104248,
+                                    1.0
+                                ]
+                            },
+                            "id": 2,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 16,
+                    "id": 6413,
+                    "name": "RetrievingDroneText",
+                    "transform": {
+                        "position": [
+                            0.0007781982421875,
+                            -0.019510328769683838,
+                            1.4761276245117188
+                        ],
+                        "rotation": [
+                            -4.1635695424702135e-07,
+                            -4.371148065729358e-08,
+                            1.0,
+                            -4.371134565417378e-08
+                        ],
+                        "scale": [
+                            0.6799983978271484,
+                            0.6800000071525574,
+                            0.6799975633621216
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 8,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    0.14215683937072754,
+                                    0.14215683937072754,
+                                    0.14215683937072754,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 1781302864085332600,
+                                "fsName": "Color.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "Plane",
+                                "meshGUID": 10065599574837318982,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "White",
+                                "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 16,
+                    "id": 6414,
+                    "name": "DeathBackground",
+                    "transform": {
+                        "position": [
+                            0.0003509521484375,
+                            -8.165836334228516e-06,
+                            1.5000076293945313
+                        ],
+                        "rotation": [
+                            0.7068625092506409,
+                            -0.70735102891922,
+                            1.8709078730694273e-09,
+                            -1.869459920200711e-09
+                        ],
+                        "scale": [
+                            1.7777754068374634,
+                            0.11111097037792206,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 8,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 1,
+                                "anchor": 1,
+                                "displayText": "Connection Lost",
+                                "emSize": 0.125,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 0.8999999761581421,
+                                "textColor": [
+                                    1.0,
+                                    0.3093922734260559,
+                                    0.3093922734260559,
+                                    1.0
+                                ]
+                            },
+                            "id": 2,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 16,
+                    "id": 6415,
+                    "name": "ConnectionLost1Text",
+                    "transform": {
+                        "position": [
+                            0.000762939453125,
+                            0.13957339525222778,
+                            1.4761734008789063
+                        ],
+                        "rotation": [
+                            -7.823111047855491e-08,
+                            -4.3711398944878965e-08,
+                            1.0,
+                            -4.371139183945161e-08
+                        ],
+                        "scale": [
+                            0.9999998211860657,
+                            1.0,
+                            1.000000238418579
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 8,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 45.0,
+                            "orthographic": true,
+                            "orthographicHeight": 1.0,
+                            "planes": [
+                                1.0,
+                                2.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.03921568766236305,
+                            0.03921568766236305,
+                            0.03921568766236305,
+                            1.0
+                        ],
+                        "debugDraw": false,
+                        "drawLayerMask": 16,
+                        "overlayCameras": [],
+                        "postEffects": [
+                            {
+                                "amount": 0.20000000298023224,
+                                "effect": "Noise"
+                            }
+                        ],
+                        "priority": 1,
+                        "resolution": [
+                            1920,
+                            1080
+                        ],
+                        "targetId": 436935593522933012
+                    },
+                    "id": 1,
+                    "type": "CameraComponent"
+                }
+            ],
+            "drawLayer": 16,
+            "id": 6411,
+            "name": "DeathScreen",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.27823716402053833,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    4.097842420947018e-08,
+                    0.0
+                ],
+                "scale": [
+                    0.9999943375587463,
+                    0.9999998807907104,
+                    0.999994158744812
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.9529411792755127,
+                            0.9019607901573181,
+                            0.7176470756530762
+                        ],
+                        "innerAngle": 30.0,
+                        "intensity": 0.800000011920929,
+                        "outerAngle": 50.0,
+                        "range": 150.0,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 6416,
+            "name": "Headlight",
+            "transform": {
+                "position": [
+                    0.5076370239257813,
+                    0.2271728515625,
+                    0.871429443359375
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    7.4505820180093e-08,
+                    0.0
+                ],
+                "scale": [
+                    0.9999942779541016,
+                    0.9999998807907104,
+                    0.9999945163726807
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.9545454382896423,
+                            0.9011316299438477,
+                            0.7195248007774353
+                        ],
+                        "innerAngle": 30.0,
+                        "intensity": 0.800000011920929,
+                        "outerAngle": 50.0,
+                        "range": 150.0,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 6417,
+            "name": "Headlight",
+            "transform": {
+                "position": [
+                    -0.4803009033203125,
+                    0.22738265991210938,
+                    0.876739501953125
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    7.4505820180093e-08,
+                    0.0
+                ],
+                "scale": [
+                    0.9999942779541016,
+                    0.9999998807907104,
+                    0.9999945163726807
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "SuctionPipe",
+                        "meshGUID": 117350798693239604,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "suctionPipe",
+                        "textureGUID": 6962073236459721391,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 6418,
+            "name": "SuctionPipe",
+            "transform": {
+                "position": [
+                    0.051422119140625,
+                    -0.2213115692138672,
+                    -0.22722625732421875
+                ],
+                "rotation": [
+                    0.9984639286994934,
+                    -0.0554056353867054,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.5,
+                    0.5000000596046448,
+                    0.4999937415122986
                 ]
             },
             "worldSpace": false
@@ -660,8 +1228,8 @@
                         "gsGUID": 698209572438075209,
                         "inheritVelocity": 0.0,
                         "lifetimeRange": [
-                            0.10000000149011612,
-                            0.4000000059604645
+                            0.20000000298023224,
+                            0.6000000238418579
                         ],
                         "looping": true,
                         "maxParticles": 10000,
@@ -776,9 +1344,9 @@
                         ],
                         "startDelay": 0.0,
                         "targetPoint": [
-                            1.0,
-                            -1.0,
-                            6.0
+                            1.100000023841858,
+                            -0.699999988079071,
+                            7.0
                         ],
                         "textureDisplayName": "Particle2",
                         "textureGUID": 4458026237732665319,
@@ -834,7 +1402,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 841,
+            "id": 6419,
             "name": "Suction Particles",
             "transform": {
                 "position": [
@@ -864,499 +1432,40 @@
                 {
                     "active": true,
                     "data": {
-                        "colorOverrideEnabled": false,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Cube",
-                        "meshGUID": 15104664662864096133,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "White",
-                        "textureGUID": 13855953862202670664,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 842,
-            "name": "Rör",
-            "transform": {
-                "position": [
-                    -1.3077392578125,
-                    -0.8650856018066406,
-                    0.16401100158691406
-                ],
-                "rotation": [
-                    0.9961947202682495,
-                    0.0,
-                    0.08715573698282242,
-                    0.0
-                ],
-                "scale": [
-                    0.30000001192092896,
-                    0.30000001192092896,
-                    1.190000057220459
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 64,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "ShowBrinedEffect.lua"
-                    },
-                    "id": 4,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": false,
-                    "data": {
-                        "colorOverrideEnabled": false,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 13112886787923826438,
-                        "fsName": "Transparent.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Plane",
-                        "meshGUID": 10065599574837318982,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "BrinedEffect",
-                        "textureGUID": 5493692209266135476,
-                        "textureIsRenderTarget": false,
-                        "transparent": true,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "busName": "Master",
-                        "looping": true,
-                        "pitch": 1.0,
-                        "soundGuid": 8694620601437719986,
-                        "startTimeSeconds": 0.0,
-                        "stereoPan": 0.0,
-                        "volumeDb": -21.079999923706055
-                    },
-                    "id": 5,
-                    "type": "AudioPlayerComponent"
-                }
-            ],
-            "drawLayer": 2,
-            "id": 843,
-            "name": "Brine UI",
-            "transform": {
-                "position": [
-                    -0.024000000208616257,
-                    -0.01600000075995922,
-                    1.0770000219345093
-                ],
-                "rotation": [
-                    2.3991785269572574e-07,
-                    3.0173507070685446e-07,
-                    -0.7071068286895752,
-                    0.7071068286895752
-                ],
-                "scale": [
-                    3.757999897003174,
-                    0.38260573148727417,
-                    2.0856597423553467
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": false,
-            "children": [
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 8,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "alignment": 1,
-                                "anchor": 1,
-                                "displayText": "!!                 !!",
-                                "emSize": 0.125,
-                                "fontGUID": 4747963063066069149,
-                                "lineHeight": 1.0,
-                                "spacing": 0.8999999761581421,
-                                "textColor": [
-                                    1.0,
-                                    0.3093922734260559,
-                                    0.3093922734260559,
-                                    1.0
-                                ]
-                            },
-                            "id": 2,
-                            "type": "TextComponent"
-                        }
-                    ],
-                    "drawLayer": 16,
-                    "id": 845,
-                    "name": "ConnectionLostText",
-                    "transform": {
-                        "position": [
-                            0.0007476806640625,
-                            0.13957345485687256,
-                            1.4761810302734375
-                        ],
-                        "rotation": [
-                            1.910685253406468e-15,
-                            -4.371138828673793e-08,
-                            1.0,
-                            -4.371138828673793e-08
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 8,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "alignment": 1,
-                                "anchor": 1,
-                                "displayText": "Retrieving Drone...",
-                                "emSize": 0.10000000149011612,
-                                "fontGUID": 4747963063066069149,
-                                "lineHeight": 1.0,
-                                "spacing": 1.0,
-                                "textColor": [
-                                    0.6464087963104248,
-                                    0.6464087963104248,
-                                    0.6464087963104248,
-                                    1.0
-                                ]
-                            },
-                            "id": 2,
-                            "type": "TextComponent"
-                        }
-                    ],
-                    "drawLayer": 16,
-                    "id": 846,
-                    "name": "RetrievingDroneText",
-                    "transform": {
-                        "position": [
-                            0.0007781982421875,
-                            -0.019510328769683838,
-                            1.4761276245117188
-                        ],
-                        "rotation": [
-                            -4.1635695424702135e-07,
-                            -4.371148065729358e-08,
-                            1.0,
-                            -4.371134565417378e-08
-                        ],
-                        "scale": [
-                            0.6799983978271484,
-                            0.6800000071525574,
-                            0.6799975633621216
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 8,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "color": [
-                                    0.14215683937072754,
-                                    0.14215683937072754,
-                                    0.14215683937072754,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 1781302864085332600,
-                                "fsName": "Color.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
-                                "meshDisplayName": "Plane",
-                                "meshGUID": 10065599574837318982,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 0,
-                                "vsName": ""
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 16,
-                    "id": 847,
-                    "name": "DeathBackground",
-                    "transform": {
-                        "position": [
-                            0.0003509521484375,
-                            -8.165836334228516e-06,
-                            1.5000076293945313
-                        ],
-                        "rotation": [
-                            0.7068625092506409,
-                            -0.70735102891922,
-                            1.8709078730694273e-09,
-                            -1.869459920200711e-09
-                        ],
-                        "scale": [
-                            1.7777754068374634,
-                            0.11111097037792206,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 8,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "alignment": 1,
-                                "anchor": 1,
-                                "displayText": "Connection Lost",
-                                "emSize": 0.125,
-                                "fontGUID": 4747963063066069149,
-                                "lineHeight": 1.0,
-                                "spacing": 0.8999999761581421,
-                                "textColor": [
-                                    1.0,
-                                    0.3093922734260559,
-                                    0.3093922734260559,
-                                    1.0
-                                ]
-                            },
-                            "id": 2,
-                            "type": "TextComponent"
-                        }
-                    ],
-                    "drawLayer": 16,
-                    "id": 848,
-                    "name": "ConnectionLost1Text",
-                    "transform": {
-                        "position": [
-                            0.000762939453125,
-                            0.13957339525222778,
-                            1.4761734008789063
-                        ],
-                        "rotation": [
-                            -7.823111047855491e-08,
-                            -4.3711398944878965e-08,
-                            1.0,
-                            -4.371139183945161e-08
-                        ],
-                        "scale": [
-                            0.9999998211860657,
-                            1.0,
-                            1.000000238418579
-                        ]
-                    },
-                    "worldSpace": false
-                }
-            ],
-            "collisionLayerMask": 8,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "autoRender": true,
-                        "camera": {
-                            "fov": 45.0,
-                            "orthographic": true,
-                            "orthographicHeight": 1.0,
-                            "planes": [
-                                1.0,
-                                2.0
-                            ]
-                        },
-                        "clearColor": [
-                            0.03921568766236305,
-                            0.03921568766236305,
-                            0.03921568766236305,
-                            1.0
-                        ],
-                        "debugDraw": false,
-                        "drawLayerMask": 16,
-                        "overlayCameras": [],
-                        "postEffects": [
-                            {
-                                "amount": 0.20000000298023224,
-                                "effect": "Noise"
-                            }
-                        ],
-                        "priority": 1,
-                        "resolution": [
-                            1920,
-                            1080
-                        ],
-                        "targetId": 436935593522933012
-                    },
-                    "id": 1,
-                    "type": "CameraComponent"
-                }
-            ],
-            "drawLayer": 16,
-            "id": 844,
-            "name": "DeathScreen",
-            "transform": {
-                "position": [
-                    0.0,
-                    0.27823716402053833,
-                    0.0
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    4.097842420947018e-08,
-                    0.0
-                ],
-                "scale": [
-                    0.9999943375587463,
-                    0.9999998807907104,
-                    0.999994158744812
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
                         "color": [
-                            0.9529411792755127,
-                            0.9019607901573181,
-                            0.7176470756530762
+                            1.0,
+                            1.0,
+                            1.0
                         ],
-                        "innerAngle": 30.0,
-                        "intensity": 0.800000011920929,
-                        "outerAngle": 50.0,
-                        "range": 150.0,
-                        "type": 1
+                        "innerAngle": 20.0,
+                        "intensity": 0.5,
+                        "outerAngle": 30.0,
+                        "range": 20.0,
+                        "type": 0
                     },
                     "id": 1,
                     "type": "LightComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 849,
-            "name": "Headlight",
+            "id": 6420,
+            "name": "DroneAmbienceLight",
             "transform": {
                 "position": [
-                    0.5076370239257813,
-                    0.2271728515625,
-                    0.871429443359375
+                    0.0,
+                    0.6414375305175781,
+                    2.3915863037109375
                 ],
                 "rotation": [
                     1.0,
                     0.0,
-                    7.4505820180093e-08,
-                    0.0
-                ],
-                "scale": [
-                    0.9999942779541016,
-                    0.9999998807907104,
-                    0.9999945163726807
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "color": [
-                            0.9545454382896423,
-                            0.9011316299438477,
-                            0.7195248007774353
-                        ],
-                        "innerAngle": 30.0,
-                        "intensity": 0.800000011920929,
-                        "outerAngle": 50.0,
-                        "range": 150.0,
-                        "type": 1
-                    },
-                    "id": 1,
-                    "type": "LightComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 850,
-            "name": "Headlight",
-            "transform": {
-                "position": [
-                    -0.4803009033203125,
-                    0.22738265991210938,
-                    0.876739501953125
-                ],
-                "rotation": [
-                    1.0,
                     0.0,
-                    7.4505820180093e-08,
                     0.0
                 ],
                 "scale": [
-                    0.9999942779541016,
-                    0.9999998807907104,
-                    0.9999945163726807
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             },
             "worldSpace": false
@@ -1386,7 +1495,7 @@
                 "debugDraw": false,
                 "drawLayerMask": 65287,
                 "overlayCameras": [
-                    844
+                    6411
                 ],
                 "postEffects": [
                     {
@@ -1399,7 +1508,7 @@
                     1920,
                     1080
                 ],
-                "targetId": 1863160315121882803
+                "targetId": 2951517694545849701
             },
             "id": 9,
             "type": "CameraComponent"
@@ -1544,7 +1653,7 @@
                 "pitch": 1.0,
                 "soundGuid": 2864208152884035373,
                 "startTimeSeconds": 0.0,
-                "stereoPan": -0.257999986410141,
+                "stereoPan": 0.3330000042915344,
                 "volumeDb": 3.1700000762939453
             },
             "id": 19,
@@ -1555,11 +1664,11 @@
             "data": {
                 "busName": "WaterSFX",
                 "looping": false,
-                "pitch": 1.0,
+                "pitch": 0.5699999928474426,
                 "soundGuid": 6432343425258581869,
                 "startTimeSeconds": 0.0,
-                "stereoPan": 0.0,
-                "volumeDb": -3.619999885559082
+                "stereoPan": 0.3140000104904175,
+                "volumeDb": -9.220000267028809
             },
             "id": 20,
             "type": "AudioPlayerComponent"
@@ -1583,11 +1692,11 @@
             "data": {
                 "busName": "Master",
                 "looping": true,
-                "pitch": 1.0,
+                "pitch": 0.4000000059604645,
                 "soundGuid": 7945008565781159975,
                 "startTimeSeconds": 0.0,
-                "stereoPan": 0.0,
-                "volumeDb": -3.9100000858306885
+                "stereoPan": 0.4059999883174896,
+                "volumeDb": -6.690000057220459
             },
             "id": 22,
             "type": "AudioPlayerComponent"
@@ -1608,7 +1717,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 832,
+    "id": 6400,
     "name": "DroneNew",
     "transform": {
         "position": [
