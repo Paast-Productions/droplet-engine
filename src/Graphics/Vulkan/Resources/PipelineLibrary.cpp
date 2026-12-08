@@ -23,6 +23,8 @@ namespace Droplet::Graphics::Vulkan
       m_tessellationShaders(tessellationShaders)
     {
     }
+    
+    ShaderLibrary::~ShaderLibrary() = default;
 
     bool ShaderLibrary::Upload(const Bridge::ShaderUpload& upload)
     {

@@ -785,6 +785,7 @@ Render::PreparedFrame Vulkan::Prepare(
             .fragment = world.defaultFragmentShader
         }
     );
+    const auto targetHandles = CreateTargets(world, plans, gpu);
     
     const auto packedStreamed = PackStreamedMeshes(world, plans, frame);
 
@@ -796,7 +797,6 @@ Render::PreparedFrame Vulkan::Prepare(
         .vertexColorReady = PrepareVertexColorShader(world, context) // fallback
     };
 
-    const auto targetHandles = CreateTargets(world, plans, gpu);
     const Render::TargetHandle presented = ResolveTarget(world.presentedId, targetHandles);
     bool presentedFound                  = false;
 

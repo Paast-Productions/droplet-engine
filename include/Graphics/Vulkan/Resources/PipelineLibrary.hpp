@@ -40,7 +40,7 @@ namespace Droplet::Graphics::Vulkan
     {
     public:
         explicit ShaderLibrary(const vk::raii::Device& device, bool geometryShaders, bool tessellationShaders);
-        ~ShaderLibrary() = default;
+        ~ShaderLibrary();
 
         ShaderLibrary(const ShaderLibrary&)            = delete;
         ShaderLibrary& operator=(const ShaderLibrary&) = delete;
