@@ -197,6 +197,10 @@ namespace Droplet::Scene
 		/// @return A vector of the velocity
 		glm::vec3 GetVelocity() const;
 		
+		/// @brief Get the velocity of the player physics body
+		/// @return A vector of the velocity
+		glm::vec3 GetPlayerVelocity() const;
+		
 		/// @brief Get the friction
 		/// @return Friction number
 		float GetFriction() const;

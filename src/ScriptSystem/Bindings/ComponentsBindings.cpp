@@ -527,6 +527,7 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
         
         "SetVelocity", &PhysicsComponent::SetVelocity,
         "SetPlayerVelocity", &PhysicsComponent::SetPlayerVelocity,
+        "GetPlayerVelocity", &PhysicsComponent::GetPlayerVelocity,
         "GetVelocity", &PhysicsComponent::GetVelocity,
         "AddVelocity", &PhysicsComponent::AddVelocity,
         "AddForce", &PhysicsComponent::AddForce
@@ -594,6 +595,8 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
             {"velocity", "Vec3"}
         }},
                 
+        {"GetPlayerVelocity", "Vec3", {}},
+
         {"GetVelocity", "Vec3", {}},
 
         {"AddVelocity", "void", {
