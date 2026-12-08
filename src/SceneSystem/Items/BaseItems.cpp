@@ -11,7 +11,7 @@ namespace Droplet::Game
         Items::Metal = p_registry.Register({ "resource:metal", "Metal", 20 });
         Items::Copper = p_registry.Register({ "resource:copper", "Copper", 20 });
         Items::Tin = p_registry.Register({ "resource:tin", "Tin", 20 });
-		Items::Eye = p_registry.Register({ "resource:eye", "Eye", 20 });
+		Items::Goo = p_registry.Register({ "resource:goo", "Goo", 20 });
 		Items::ExplosiveShell = p_registry.Register({ "resource:explosiveshell", "ExplosiveShell", 20 });
 		Items::Gunpowder = p_registry.Register({ "resource:gunpowder", "Gunpowder", 20 });
 
@@ -34,7 +34,7 @@ namespace Droplet::Game
         assert(Items::Metal);
         assert(Items::Copper);
         assert(Items::Tin);
-        assert(Items::Eye);
+        assert(Items::Goo);
         //assert(Items::Stone);
         //assert(Items::Steel);
         //assert(Items::Goo);
