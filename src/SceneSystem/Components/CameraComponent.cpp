@@ -65,7 +65,7 @@ namespace
     /// The renderer's built-in effects, in the order the inspector lists them
     constexpr PostEffect C_POST_EFFECTS[] = {
         PostEffect::Grayscale, PostEffect::Contrast, PostEffect::Invert, PostEffect::Blur, PostEffect::AutoExposure,
-        PostEffect::Noise
+        PostEffect::Noise, PostEffect::Crt
     };
 
     /// What an effect's amount means; nullptr if the effect has no amount
@@ -77,6 +77,7 @@ namespace
         case PostEffect::Blur: return "Radius (px)";
         case PostEffect::AutoExposure: return "Brightness"; // 1 = mid grey
         case PostEffect::Noise: return "Noise";
+        case PostEffect::Crt: return "Crt";
         default: return nullptr;
         }
     }
