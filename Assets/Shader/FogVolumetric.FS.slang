@@ -16,7 +16,8 @@ float Hash31(float3 p)
     p += dot(p, p.xyz + 33.33);
     return frac((p.x + p.y) * p.z);
 }
-
+// Takes a position in 3D space and takes eight corners where the sampleposition
+// exist and interpolate a value between thems
 float ValueNoise(float3 p)
 {
     float3 i = floor(p);
@@ -44,6 +45,8 @@ float ValueNoise(float3 p)
 
     return lerp(y0, y1, u.z);
 }
+// Runs the Noise three times to get more "levels" of detail
+// This results in more detailing in some areas
 
 float FractalNoise(float3 p)
 {
@@ -67,6 +70,9 @@ float FractalNoise(float3 p)
     return noise / totalAmplitude;
 }
 
+
+// Checks how the ray hits the sphere. By calculating orthogonal projection
+// the position of the two intersection points can be calculated with pythagoras
 float2 RaySphereIntersection(
     float3 rayOrigin,
     float3 rayDir,
@@ -92,6 +98,9 @@ float2 RaySphereIntersection(
 [shader("fragment")]
 float4 main(FSInput vertIn) : SV_TARGET
 {
+    // Hardcoded position and radius for now since we don't want to
+    // add extra technical debt on adding this position dynamically
+    // through pushconstants
     // -14.168 -192.878 -208.775
     float3 sphereCenter = float3(-14.899, -183.459, -206.901);
     float sphereRadius = 80;
@@ -121,6 +130,10 @@ float4 main(FSInput vertIn) : SV_TARGET
     float noiseScale = 0.25;
     float fogDensity = 0.50;
 
+    // Since this is a pixel shader, check from every pixel
+    // how much fog each ray hits and calculate the new transmittance from each hit
+    // If no fog is ever hit, the transmittance will be 1 and therefore alpha = 0 resulting in
+    // full transparency.
     for (int i = 0; i < steps; i++)
     {
         float t = tEntry + (i + 0.5) * stepSize;
@@ -136,10 +149,12 @@ float4 main(FSInput vertIn) : SV_TARGET
 
         float normalizedDistance = length(samplePos - sphereCenter) / sphereRadius;
 
-        float edgeFade = 1.0 - smoothstep(0.4, 1.0, normalizedDistance);
-
+        // reduce the density when located close to the edge
+        float edgeFade = 1.0 - smoothstep(0.3, 1.0, normalizedDistance);
         density *= edgeFade * fogDensity;
 
+        // Beer-Laberts law, further steps will affect less so that fog is more based on the noise
+        // instead of samples.
         transmittance *= exp(-density * stepSize);
 
         if(transmittance < 0.01)
@@ -147,7 +162,6 @@ float4 main(FSInput vertIn) : SV_TARGET
             break;
         }
     }
-
 
     float alpha = 1.0 - transmittance;
 

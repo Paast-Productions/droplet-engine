@@ -17,6 +17,9 @@ float Hash31(float3 p)
     return frac((p.x + p.y) * p.z);
 }
 
+// Takes a position in 3D space and takes eight corners where the sampleposition
+// exist and interpolate a value between them
+
 float ValueNoise(float3 p)
 {
     float3 i = floor(p);
@@ -44,6 +47,9 @@ float ValueNoise(float3 p)
 
     return lerp(y0, y1, u.z);
 }
+
+// Runs the Noise three times to get more "levels" of detail
+// This results in more detailing in some areas
 
 float FractalNoise(float3 p)
 {
@@ -74,16 +80,13 @@ float4 main(FSInput vertIn) : SV_TARGET
     
     float3 pos = vertIn.wPos.xyz;
     
-    float3 animatedPos = pos * 0.12 + float3(pc.time * 0.02, pc.time * 0.01, pc.time * 0.02);
-    //float noise = ValueNoise(animatedPos);
+    // move input pos with time to create a moving cloud
+    float3 animatedPos = pos * 0.12 + float3(pc.time * 0.1, pc.time * 0.01, pc.time * 0.05);
     float3 normal = normalize(vertIn.fragNormal.xyz);
     float3 viewDir = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
-    
-    //float3 camToFrag = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
-    //float viewDotNormal = dot(normal, viewDir);
-    //float fresnel = pow(abs(viewDotNormal),3);
-    //fresnel = fresnel * fresnel;
 
+    // Create a warp value that distort the position to create more of a depth feel
+    // instead of solely relying on texture based density
     float3 warp = float3(
         FractalNoise(animatedPos + float3(1.7, 0.0, 0.0)),
         FractalNoise(animatedPos + float3(0.0, 4.2, 0.0)),
@@ -92,15 +95,21 @@ float4 main(FSInput vertIn) : SV_TARGET
 
     float warpStrength = 1.5;
 
-    //float fracNoise = FractalNoise(animatedPos + (warp - 0.5) * warpStrength);
+    // Create the noise to base our density on
     float macroNoise = FractalNoise(animatedPos + (warp - 0.5) * warpStrength);
     float detailNoise = FractalNoise(animatedPos * 2.0 + float3(3.1, 1.7, 5.2));
 
+    // Calculate density of the fog
+    // soft transition between the two values in smoothstep function,
+    // lower the first threshold will return 0 and above the second threshold
+    // returns 1, meaning that higher first value will lead to more gaps and lower second value
+    // leads to more of the cloud fully filled
     float macroDensity = smoothstep(0.45, 0.75, macroNoise);
     float detailDensity = smoothstep(0.15, 0.80, detailNoise);
-    //float density = smoothstep(0.0, 0.85, fracNoise);
     float density = macroDensity * lerp(0.75, 1.0, detailDensity);
     
+    // Create a stronger fog at the center by doing "diffuse" calculations
+    // with normal and view vector
     float edgeFade = pow(abs(dot(normal, viewDir)), 3.0);
 
     float edgeBreakup = FractalNoise(animatedPos * 1.5 + float3(5.7, 1.3, 8.1));
@@ -108,10 +117,17 @@ float4 main(FSInput vertIn) : SV_TARGET
     
     float alpha = density * 0.28 * edgeFade * edgeBreakup;
 
-    float3 fogColorA = float3(0.35, 0.04, 0.30);
-    float3 fogColorB = float3(0.48, 0.10, 0.38);
+    // interpolate between two colors to create more variations and more
+    // cloud like feeling
+    float3 fogColorA = float3(0.45, 0.04, 0.40);
+    float3 fogColorB = float3(0.58, 0.10, 0.48);
     float3 fogColor = lerp(fogColorA, fogColorB, density);
     
+    // The color is barely visible, multiply with this value to make it brighter
+    float brightness = 4.0;
+
+    fogColor *= brightness;
+
     return float4(fogColor, alpha);
     
 }
