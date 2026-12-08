@@ -30,7 +30,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 564,
+            "id": 5203,
             "name": "WhaleMouthHoleWall",
             "transform": {
                 "position": [
@@ -59,7 +59,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 566,
+                    "id": 5205,
                     "name": "Ribcage",
                     "prefab": "Ribcage.json",
                     "transform": {
@@ -86,7 +86,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 567,
+                    "id": 5206,
                     "name": "Ribcage",
                     "prefab": "Ribcage.json",
                     "transform": {
@@ -113,7 +113,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 568,
+                    "id": 5207,
                     "name": "Ribcage",
                     "prefab": "Ribcage.json",
                     "transform": {
@@ -140,7 +140,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 569,
+                    "id": 5208,
                     "name": "Ribcage",
                     "prefab": "Ribcage.json",
                     "transform": {
@@ -184,8 +184,8 @@
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile2",
                                 "meshGUID": 5486279339984072568,
                                 "tcs": 0,
@@ -204,7 +204,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 570,
+                    "id": 5209,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -247,8 +247,8 @@
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile4",
                                 "meshGUID": 5447359581123963605,
                                 "tcs": 0,
@@ -267,7 +267,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 571,
+                    "id": 5210,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -310,8 +310,8 @@
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
                                 "meshDisplayName": "BranchPile1",
                                 "meshGUID": 15052482557139274676,
                                 "tcs": 0,
@@ -330,7 +330,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 572,
+                    "id": 5211,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -356,9 +356,9 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 573,
+                    "id": 5212,
                     "name": "Ribcage",
-                    "prefab": "GameData\\Prefabs\\Ribcage.json",
+                    "prefab": "Ribcage.json",
                     "transform": {
                         "position": [
                             247.01467895507813,
@@ -383,7 +383,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 565,
+            "id": 5204,
             "name": "Decor",
             "transform": {
                 "position": [
@@ -409,7 +409,7 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 563,
+    "id": 5202,
     "name": "EdvinDivesite3",
     "transform": {
         "position": [
