@@ -19,6 +19,16 @@ namespace Droplet::Scene
 		std::weak_ptr<Node> GetPlayerNode() const { return m_playerNode.GetTarget(); }
 		std::weak_ptr<Node> GetDroneNode() const { return m_droneNode.GetTarget(); }
 
+		std::shared_ptr<Node> GetPlayerNodeShared() const
+		{
+			return GetPlayerNode().lock();
+		}
+
+		std::shared_ptr<Node> GetDroneNodeShared() const
+		{
+			return GetDroneNode().lock();
+		}
+
 		[[nodiscard]] std::string GetTargetSceneName() const { return m_targetSceneName; }
 		void SetTargetSceneName(const std::string &p_newTargetScene) { m_targetSceneName = p_newTargetScene; }
 

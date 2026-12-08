@@ -23,7 +23,18 @@ namespace Droplet::Scene
 		std::weak_ptr<PodComponent> GetPodInScene(std::weak_ptr<Scene> p_scene) const;
 		std::weak_ptr<PodComponent> GetPodInScene(const std::string &p_sceneName);
 
+        std::shared_ptr<PodComponent> GetPodInSceneShared(const std::string &p_sceneName)
+        {
+            return GetPodInScene(p_sceneName).lock();
+        }
+
 		void BeginTransition(const std::string &p_targetSceneName, std::weak_ptr<Scene> p_currentScene);
+
+        bool IsTransitioningToBoat() { return m_transitioningToBoat; };
+        void SetTransitioningToBoat(bool p_value) { m_transitioningToBoat = p_value; };
+
+        float GetTransitionTime() { return m_transitionTime; };
+        float GetTransitionTimer() { return m_transitionTimer; };
 
     protected:
         
@@ -42,5 +53,7 @@ namespace Droplet::Scene
 		float m_transitionTimer = 0.0f;
 
         void LoadPodScene();
+
+        bool m_transitioningToBoat = false;
     };
 }

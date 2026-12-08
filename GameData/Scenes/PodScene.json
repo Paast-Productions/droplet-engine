@@ -16,9 +16,9 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 197,
+                    "id": 368,
                     "name": "Interior",
-                    "prefab": "Pod Interior.json",
+                    "prefab": "Interior.json",
                     "transform": {
                         "position": [
                             0.0,
@@ -36,7 +36,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -46,10 +47,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Pod_Door",
                                 "meshGUID": 10773550875263732350,
                                 "tcs": 0,
@@ -90,7 +102,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 208,
+                    "id": 380,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -109,7 +121,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -141,7 +154,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 209,
+                    "id": 381,
                     "name": "PodTransitionSound",
                     "transform": {
                         "position": [
@@ -160,7 +173,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -168,8 +182,9 @@
                 {
                     "active": true,
                     "data": {
+                        "button": 369,
                         "hasTransitionPeriod": false,
-                        "player": 210,
+                        "player": 382,
                         "reach": 1.0,
                         "targetSceneName": ""
                     },
@@ -178,7 +193,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 196,
+            "id": 367,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -197,7 +212,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -228,13 +244,14 @@
                                 ],
                                 "debugDraw": false,
                                 "drawLayerMask": 65535,
+                                "overlayCameras": [],
                                 "postEffects": [],
-                                "priority": 0,
+                                "priority": -1,
                                 "resolution": [
                                     1280,
                                     720
                                 ],
-                                "targetId": 2004229085854941956
+                                "targetId": 2503704897794008716
                             },
                             "id": 1,
                             "type": "CameraComponent"
@@ -250,7 +267,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 211,
+                    "id": 383,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -269,7 +286,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -318,10 +336,19 @@
                     },
                     "id": 7,
                     "type": "AudioPlayerComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "PlayerInteraction.lua"
+                    },
+                    "id": 8,
+                    "type": "ScriptComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 210,
+            "id": 382,
             "name": "Player",
             "transform": {
                 "position": [
@@ -340,7 +367,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "version": 1
