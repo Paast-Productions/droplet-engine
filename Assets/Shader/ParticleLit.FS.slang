@@ -1,4 +1,6 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/GpuBuffers.md.slang"; // lights, through the storage buffer table (set 1)
+import "Modules/View.md.slang"; // the view's camera, time and lights
 
 layout(set = 2, binding = 0) Sampler2D textureArr[];
 
@@ -17,9 +19,8 @@ struct LightData
     float4 directionAndCos;
     float outerCos;
     uint32_t type;
+    uint2 padding; // the C++ struct is 64 bytes
 }
-
-layout(set = 1, binding = 0) StructuredBuffer<LightData> lights;
 
 [shader("fragment")]
 float4 main(FSInput input) : SV_TARGET
@@ -28,9 +29,9 @@ float4 main(FSInput input) : SV_TARGET
     const float3 N = normalize(input.normal);
     float3 totalLighting = float3(0.0, 0.0, 0.0);
     
-    for (int i = 0; i < pc.lightCount; i++)
+    for (int i = 0; i < camera.lightCount; i++)
     {
-        LightData light = lights[i];
+        LightData light = LoadElement<LightData>(camera.lightBuffer, i);
         float3 lightPos = light.positionAndRange.xyz;
         float3 lightColor = light.colorAndIntensity.xyz;
         float intensity = light.colorAndIntensity.w;

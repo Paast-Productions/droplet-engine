@@ -539,7 +539,7 @@ void ParticleEmitterComponent::SpawnParticle()
 	switch (m_emissionShape)
 	{
 	case EmissionShape::Sphere:
-		localPosition = RandomUnitSphere() * std::sqrt(RandomFloat(0.0f, m_shapeRadius));
+		localPosition = RandomUnitSphere() * std::sqrt(RandomFloat()) * m_shapeRadius;
 		direction = glm::normalize(localPosition);
 		break;
 
@@ -549,7 +549,7 @@ void ParticleEmitterComponent::SpawnParticle()
 		break;
 
 	case EmissionShape::Hemisphere:
-		localPosition = RandomUnitSphere() * std::sqrt(RandomFloat(0.0f, m_shapeRadius));
+		localPosition = RandomUnitSphere() * std::sqrt(RandomFloat()) * m_shapeRadius;
 		localPosition.z = std::abs(localPosition.z);
 		direction = glm::normalize(localPosition);
 		break;
@@ -575,7 +575,7 @@ void ParticleEmitterComponent::SpawnParticle()
 
 	case EmissionShape::Circle:
 		direction = RandomUnitSphere();
-		localPosition = glm::normalize(glm::vec3(direction.x, direction.y, 0.0f)) * std::sqrt(RandomFloat(0.0f, m_shapeRadius));
+		localPosition = glm::normalize(glm::vec3(direction.x, direction.y, 0.0f)) * std::sqrt(RandomFloat()) * m_shapeRadius;
 		break;
 
 	case EmissionShape::CircleShell:
@@ -715,6 +715,8 @@ void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 	// Simulate the accumulated time in one step so motion, emission and particle ageing stay consistent
 	deltaTime = m_updateAccumulator;
 	m_updateAccumulator = 0.0f;
+
+	deltaTime *= m_timeScale;
 
 	const glm::vec3 displacement = UpdateOwnerMotion(deltaTime);
 	UpdateParticles(deltaTime);
@@ -1737,7 +1739,7 @@ void ParticleEmitterComponent::RenderUIImpl()
 
 	if (CollapsingHeader("Shape"))
 	{
-		const char *shapeNames[] = { "Point", "Sphere", "SphereShell", "Hemisphere", "HemisphereShell", "Box", "Cone", "Circle", "CircleShell" };
+		const char *shapeNames[] = { "Point", "Sphere", "Hemisphere", "Box", "Cone", "Circle", "SphereShell", "HemisphereShell", "CircleShell" };
 		int shape = static_cast<int>(m_emissionShape);
 		if (Combo("Emission Shape", &shape, shapeNames, IM_ARRAYSIZE(shapeNames)))
 			SetEmissionShape(static_cast<EmissionShape>(shape));

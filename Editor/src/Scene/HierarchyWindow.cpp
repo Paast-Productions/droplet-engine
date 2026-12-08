@@ -214,6 +214,12 @@ void HierarchyWindow::RenderImpl()
 
     ImGui::SeparatorText(scene->GetName().c_str());
 
+    if (m_editorContext->IsEditingPrefab() && ImGui::Button("Close Prefab"))
+    {
+        m_editorContext->ClosePrefabEditing();
+        return;
+    }
+
     //ImGui::BeginDisabled(EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode));
 
     // Reserve a thin strip on the left for dropping nodes as roots.
@@ -593,7 +599,15 @@ void HierarchyWindow::DrawSceneWindow()
     }
     hasPreviousScene = true;
 
-    ImGui::InputText("Scene name", fileName, sizeof(fileName));
+    const bool editingPrefab = m_editorContext->IsEditingPrefab();
+    if (editingPrefab)
+    {
+        ImGui::TextDisabled("Editing prefab");
+    }
+    else
+    {
+        ImGui::InputText("Scene name", fileName, sizeof(fileName));
+    }
 
     static std::vector<std::string> sceneFiles;
     static std::string selectedScene;
@@ -606,11 +620,17 @@ void HierarchyWindow::DrawSceneWindow()
         hasScannedScenes = true;
     }
 
-    if (ImGui::Button("Save Scene"))
+    if (ImGui::Button(editingPrefab ? "Save Prefab" : "Save Scene"))
     {
-        activeScene->SetName(fileName);
-        std::string path = (scenesDirectory).string() + std::string(fileName) + ".json";
-        m_editorContext->SaveScene(path);
+        if (activeScene)
+        {
+            if (!editingPrefab)
+            {
+                activeScene->SetName(fileName);
+            }
+            const std::string path = (scenesDirectory).string() + std::string(fileName) + ".json";
+            m_editorContext->SaveScene(path);
+        }
     }
 
 	ImGui::SameLine();
@@ -659,12 +679,15 @@ void HierarchyWindow::DrawSceneWindow()
                     ImGui::EndDisabled();
                 }
 
-				ImGui::BeginDisabled(isActiveScene);
+                const bool isPrefabEditPreviousScene = m_editorContext->IsPrefabEditPreviousScene(sceneName);
+                ImGui::BeginDisabled(isActiveScene || isPrefabEditPreviousScene);
                 if (ImGui::Button("Unload Scene"))
                 {
                     m_editorContext->GetEngine().GetSceneManager().UnloadScene(sceneName);
                 }
+                ImGui::EndDisabled();
 
+                ImGui::BeginDisabled(isActiveScene);
                 if (ImGui::Checkbox("Active", &isSceneActive))
                 {
                     if (isSceneActive)

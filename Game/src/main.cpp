@@ -75,7 +75,9 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
     bool mouseLock = true;
     bool fullscreen = true;
 
-    Droplet::GameInput::Get().LockCursor(mouseLock, windowSize.x / 2, windowSize.y / 2, engine.GetWindow());
+    // game gets control of the cursor
+    Droplet::GameInput::Get().SetGameCursorControl(true);
+    Droplet::GameInput::Get().SetGameCursorLocked(true);
 
     FrameMark;
 
@@ -120,12 +122,6 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
         {
             SDL_SetWindowFullscreen(wnd, fullscreen);
             fullscreen = !fullscreen;
-        }
-
-        if (Droplet::GameInput::Get().KeyPressed(Droplet::Key::KeyTab))
-        {
-            Droplet::GameInput::Get().LockCursor(mouseLock, windowSize.x / 2, windowSize.y / 2, engine.GetWindow());
-            mouseLock = !mouseLock;
         }
     }
 
