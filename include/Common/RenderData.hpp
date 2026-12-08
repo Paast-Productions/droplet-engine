@@ -202,6 +202,12 @@ namespace Droplet::Common
 
     /// Ensure alignment for the sake of the structured buffer
     static_assert(sizeof(LightData) == 64);
+    
+    /// properties for a material
+    struct alignas(16) MaterialData
+    {
+        // TODO: fill in
+    };
 
 #ifdef _EDITOR
     // == ImGui ==

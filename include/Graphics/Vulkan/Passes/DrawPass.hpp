@@ -1,6 +1,7 @@
 /// @file DrawPass.hpp
 /// @brief Vulkan::DrawPass: the scene pass. Draws one view's draw list with pipelines from the PipelineLibrary.
 #pragma once
+
 #include <vulkan/vulkan_raii.hpp>
 
 #include <cstdint>
@@ -14,9 +15,11 @@
 #include "Graphics/Vulkan/Resources/DeletionQueue.hpp"
 #include "Graphics/Vulkan/Resources/GpuResourceManager.hpp"
 #include "Graphics/Vulkan/Abstraction/GraphicsPipeline.hpp"
+#include "Graphics/Vulkan/Passes/FrameStorage.hpp"
 #include "Graphics/Vulkan/Resources/PipelineLibrary.hpp"
 #include "Graphics/Vulkan/Resources/TextureTable.hpp"
 #include "Graphics/Vulkan/Resources/StorageBufferTable.hpp"
+#include "Graphics/Vulkan/Resources/PerFrameBuffers.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {
