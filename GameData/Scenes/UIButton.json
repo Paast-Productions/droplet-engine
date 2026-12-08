@@ -40,10 +40,19 @@
                                     },
                                     "id": 2,
                                     "type": "UIButtonComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": "UIPressed.lua"
+                                    },
+                                    "id": 3,
+                                    "type": "ScriptComponent"
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3,
+                            "id": 9,
                             "name": "UI node",
                             "transform": {
                                 "position": [
@@ -100,14 +109,14 @@
                                     "active": true,
                                     "data": {
                                         "data": "",
-                                        "filepath": ""
+                                        "filepath": "UIPressed.lua"
                                     },
                                     "id": 3,
                                     "type": "ScriptComponent"
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 4,
+                            "id": 10,
                             "name": "UI node",
                             "transform": {
                                 "position": [
@@ -168,7 +177,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2,
+                    "id": 8,
                     "name": "UI prop canvas",
                     "transform": {
                         "position": [
@@ -221,14 +230,14 @@
                             1920,
                             1080
                         ],
-                        "targetId": 3457790816908491182
+                        "targetId": 1451878488206886803
                     },
                     "id": 1,
                     "type": "CameraComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 1,
+            "id": 7,
             "name": "Camera Node",
             "transform": {
                 "position": [
@@ -291,7 +300,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5,
+            "id": 11,
             "name": "cameraMesh",
             "transform": {
                 "position": [
@@ -354,7 +363,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6,
+            "id": 12,
             "name": "Output",
             "transform": {
                 "position": [
