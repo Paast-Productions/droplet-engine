@@ -590,7 +590,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 
 					Droplet::Math::Frustum frustum = editorCamera.GetFrustum();
 
-					auto visibleComponents = activeScene->GetNodesIntersectingFrustum(frustum);
+					auto visibleComponents = activeScene->GetNodesIntersectingFrustum(frustum, editorCamera.GetDrawLayerMask());
 
 					std::vector<std::weak_ptr<Droplet::Scene::Component>> componentsToRender;
 
