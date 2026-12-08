@@ -7,8 +7,8 @@
 #include <SceneSystem/Scene.hpp>
 #include <SceneSystem/SceneResourceLoad.hpp>
 #include <Core/Transform.hpp>
-#include <iostream>
 
+#include <algorithm>
 #include <cmath>
 
 #ifdef _EDITOR
@@ -25,8 +25,8 @@ bool UIButtonComponent::UpdateInteraction()
 
 	if (hit && GameInput::Get().MousePressed(Mouse::LMB))
 	{
-		m_pressed = true;
 		std::cout << "hello world" << std::endl;
+		m_pressed = true;
 	}
 
 	if (GameInput::Get().MouseReleased(Mouse::LMB))
@@ -39,32 +39,39 @@ bool UIButtonComponent::UpdateInteraction()
 
 glm::vec2 UIButtonComponent::GetCursorNormalize()
 {
+	const glm::vec2 mousePos = { GameInput::Get().GetCursorX(), GameInput::Get().GetCursorY() };
+
 	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
 	{
 		const glm::vec4 gameViewRect = GameInput::Get().GetGameViewRect();
-		const glm::vec2 mousePos = { GameInput::Get().GetCursorX(), GameInput::Get().GetCursorY() };
+		const float width = gameViewRect.z - gameViewRect.x;
+		const float height = gameViewRect.w - gameViewRect.y;
 
-		const float normX = (gameViewRect.z - gameViewRect.x > 0.0f) ? ((mousePos.x - gameViewRect.x) / (gameViewRect.z - gameViewRect.x)) : 0.0f;
-		const float normY = (gameViewRect.w - gameViewRect.y > 0.0f) ? ((mousePos.y - gameViewRect.y) / (gameViewRect.w - gameViewRect.y)) : 0.0f;
-
-		return m_cursor = { normX, normY };
-	}
-	else
-	{
-		int width = 0;
-		int height = 0;
-		if (SDL_Window* window = GameInput::Get().GetMainWindow())
-		{
-			SDL_GetWindowSizeInPixels(window, &width, &height);
-		}
-
-		if (width <= 0 || height <= 0)
+		if (width <= 0.0f || height <= 0.0f)
 		{
 			return m_cursor = { 0.0f, 0.0f };
 		}
 
-		return m_cursor = { GameInput::Get().GetCursorX() / width, GameInput::Get().GetCursorY() / height };
+		const float normX = std::clamp((mousePos.x - gameViewRect.x) / width, 0.0f, 1.0f);
+		const float normY = std::clamp((mousePos.y - gameViewRect.y) / height, 0.0f, 1.0f);
+		return m_cursor = { normX, normY };
 	}
+
+	int winWidth = 0;
+	int winHeight = 0;
+	if (SDL_Window* window = GameInput::Get().GetMainWindow())
+	{
+		SDL_GetWindowSizeInPixels(window, &winWidth, &winHeight);
+	}
+
+	if (winWidth <= 0 || winHeight <= 0)
+	{
+		return m_cursor = { 0.0f, 0.0f };
+	}
+
+	const float normX = std::clamp(mousePos.x / static_cast<float>(winWidth), 0.0f, 1.0f);
+	const float normY = std::clamp(mousePos.y / static_cast<float>(winHeight), 0.0f, 1.0f);
+	return m_cursor = { normX, normY };
 }
 
 std::shared_ptr<CameraComponent> UIButtonComponent::FindingCamera()
@@ -129,56 +136,23 @@ bool UIButtonComponent::Raycast()
 	}
 
 	const glm::vec3 hitPoint = rayOrigin + rayDir * t;
-
-	const glm::mat4 worldMat = transform.GetMatrix(Transform::Space::World);
-	const glm::mat4 invWorldMat = glm::inverse(worldMat);
+	const glm::mat4 invWorldMat = glm::inverse(transform.GetMatrix(Transform::Space::World));
 	const glm::vec3 localHit = glm::vec3(invWorldMat * glm::vec4(hitPoint, 1.0f));
 
 	const glm::vec3 center = m_bounds.GetLocalOBB().GetCenter();
 	const glm::vec3 extents = m_bounds.GetLocalOBB().GetExtents();
-	const float halfW = extents.x;
-	const float halfH = extents.y;
 
 	const float diffX = std::abs(localHit.x - center.x);
 	const float diffY = std::abs(localHit.y - center.y);
-	const float limitX = halfW - 0.01f;
-	const float limitY = halfH - 0.3f;
+	const float limitX = std::max(0.0f, extents.x - 0.01f);
+	const float limitY = std::max(0.0f, extents.y - 0.3f);
 
-	const bool insideX = diffX <= limitX;
-	const bool insideY = diffY <= limitY;
-	const bool result = insideX && insideY;
-
-	if (GameInput::Get().MousePressed(Mouse::LMB))
-	{
-		std::cout << "=== UIButton Raycast Debug ===" << std::endl;
-		std::cout << "cursor norm: (" << cursor.x << ", " << cursor.y << ")" << std::endl;
-		std::cout << "rayOrigin:   (" << rayOrigin.x << ", " << rayOrigin.y << ", " << rayOrigin.z << ")" << std::endl;
-		std::cout << "rayDir:      (" << rayDir.x << ", " << rayDir.y << ", " << rayDir.z << ")" << std::endl;
-		std::cout << "planeOrigin: (" << planeOrigin.x << ", " << planeOrigin.y << ", " << planeOrigin.z << ")" << std::endl;
-		std::cout << "normal:      (" << normal.x << ", " << normal.y << ", " << normal.z << ")" << std::endl;
-		std::cout << "denom:       " << denom << ", t: " << t << std::endl;
-		std::cout << "hitPoint:    (" << hitPoint.x << ", " << hitPoint.y << ", " << hitPoint.z << ")" << std::endl;
-		std::cout << "localHit:    (" << localHit.x << ", " << localHit.y << ", " << localHit.z << ")" << std::endl;
-		std::cout << "bounds c:    (" << center.x << ", " << center.y << ", " << center.z << ")" << std::endl;
-		std::cout << "bounds ext:  (" << extents.x << ", " << extents.y << ", " << extents.z << ")" << std::endl;
-		std::cout << "diffX / limX: " << diffX << " / " << limitX << " -> insideX: " << insideX << std::endl;
-		std::cout << "diffY / limY: " << diffY << " / " << limitY << " -> insideY: " << insideY << std::endl;
-		std::cout << "RESULT:      " << (result ? "TRUE" : "FALSE") << std::endl;
-		std::cout << "==============================" << std::endl;
-	}
-
-	return result;
+	return (diffX <= limitX) && (diffY <= limitY);
 }
 
 void UIButtonComponent::StartImpl()
 {
 	UIElementComponent::StartImpl();
-
-	//m_pressed = false;
-	//if (m_texturePressedName.empty())
-	//{
-	//	m_texturePressedName = "None (drop resource here)";
-	//}
 }
 
 void UIButtonComponent::UpdateImpl()
