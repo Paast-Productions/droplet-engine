@@ -1,13 +1,13 @@
 {
     "resources": [
         {
-            "displayName": "Triggerfish_Body",
-            "guid": 3873217729032528248,
+            "displayName": "SantaHat",
+            "guid": 526232598460953106,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_mipmaps": true
             },
-            "sourceName": "Triggerfish_Body",
+            "sourceName": "SantaHat",
             "type": 1
         }
     ]

@@ -24,6 +24,7 @@
 #include <ImGui/imgui_stdlib.h>
 #include <Math/Curves.hpp>
 #include <Editor/ImGuiCurve.hpp>
+#include <Core/Layer.hpp>
 
 using namespace Droplet::Editor;
 
@@ -589,6 +590,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 					auto &renderables = activeScene->GetRenderables();
 
 					Droplet::Math::Frustum frustum = editorCamera.GetFrustum();
+					Droplet::Common::DrawLayer drawLayerMask = editorCamera.GetDrawLayerMask();
 
 					auto visibleComponents = activeScene->GetNodesIntersectingFrustum(frustum);
 
@@ -598,6 +600,12 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 					for (const auto &[node, component] : renderables)
 					{
 						if (!node || !component)
+						{
+							continue;
+						}
+
+						// Check if the node's draw layer is in the editor camera's draw layer mask
+						if (!Droplet::Core::LayerUtility::IsLayerEnabled(node->GetDrawLayer(), drawLayerMask))
 						{
 							continue;
 						}

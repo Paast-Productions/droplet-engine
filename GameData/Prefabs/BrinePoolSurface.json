@@ -9,10 +9,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 8831448997838766551,
                         "fsName": "BrineLayer1.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "BrinePoolLayer1",
                         "meshGUID": 1592583097579035018,
                         "tcs": 0,
@@ -31,7 +35,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 1145,
+            "id": 19,
             "name": "Layer 1",
             "transform": {
                 "position": [
@@ -50,7 +54,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -60,10 +65,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 7015514721383411364,
                         "fsName": "BrineLayer2.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "BrinePoolLayer2",
                         "meshGUID": 5606252760067024058,
                         "tcs": 0,
@@ -82,7 +91,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 1146,
+            "id": 20,
             "name": "Layer 2",
             "transform": {
                 "position": [
@@ -101,7 +110,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -111,10 +121,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 4183954732194342676,
                         "fsName": "BrineLayer3.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "BrinePoolLayer3",
                         "meshGUID": 9785540404026015327,
                         "tcs": 0,
@@ -133,7 +147,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 1147,
+            "id": 21,
             "name": "Layer 3",
             "transform": {
                 "position": [
@@ -152,7 +166,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -162,7 +177,7 @@
                 {
                     "active": true,
                     "data": {
-                        "collisionLayerMask": 65535,
+                        "collisionLayerMask": 32,
                         "numAabb": 0,
                         "numObb": 1,
                         "numSphere": 0,
@@ -205,7 +220,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 1148,
+            "id": 22,
             "name": "BrineHazard",
             "transform": {
                 "position": [
@@ -224,7 +239,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -250,7 +266,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1149,
+            "id": 23,
             "name": "Glow",
             "transform": {
                 "position": [
@@ -269,13 +285,14 @@
                     1.0,
                     1.0000008344650269
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 1144,
+    "id": 18,
     "name": "BrinePoolSurface",
     "transform": {
         "position": [
@@ -294,5 +311,6 @@
             1.0,
             29.756515502929688
         ]
-    }
+    },
+    "worldSpace": false
 }
