@@ -42,7 +42,6 @@ namespace Droplet::Game
 		assert(Items::RepairedEnginePart);
 		assert(Items::ExplosiveShell);
 		assert(Items::Gunpowder);
-		assert(Items::Bomb);
 
 		assert(Items::FreezeUpgrade);
         assert(Items::HeatUpgrade);
