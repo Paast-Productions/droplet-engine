@@ -281,18 +281,6 @@ std::vector<std::weak_ptr<Node>> CameraComponent::GetOverlayCameras() const
     return nodes;
 }
 
-void CameraComponent::ResolveReferences(SerializationContext& p_context)
-{
-    for (SceneReference<Node>& reference : m_overlayCameras)
-    {
-        // a saved id that hasn't been resolved yet
-        if (!reference.GetTarget() && reference.serializedID.nodeID != 0)
-        {
-            reference.ResolveReferences(p_context);
-        }
-    }
-}
-
 void CameraComponent::StartImpl()
 {
     // store target id case meshes refer to it
@@ -936,6 +924,18 @@ void CameraComponent::DeserializeImpl(nlohmann::json p_compJson)
     }
 
     m_dirty = true;
+}
+
+void CameraComponent::ResolveReferences(SerializationContext &p_context)
+{
+    for (SceneReference<Node> &reference : m_overlayCameras)
+    {
+        // a saved id that hasn't been resolved yet
+        if (!reference.GetTarget() && reference.serializedID.nodeID != 0)
+        {
+            reference.ResolveReferences(p_context);
+        }
+    }
 }
 
 std::vector<GUID> CameraComponent::GetOverlayTargets() const
