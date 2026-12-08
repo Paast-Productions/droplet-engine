@@ -57,7 +57,7 @@ function OnUpdate(dt)
 
     if Input:KeyPressed(Key.Tab) then
         showFullInventory = (not showFullInventory)
-        SwitchMode()
+        --SwitchMode()
     end
 end
 

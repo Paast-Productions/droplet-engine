@@ -35,7 +35,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 15,
+                    "id": 38,
                     "name": "background",
                     "transform": {
                         "position": [
@@ -97,7 +97,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 16,
+                    "id": 39,
                     "name": "hp",
                     "transform": {
                         "position": [
@@ -123,12 +123,12 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 8,
-            "id": 14,
+            "id": 37,
             "name": "HP bar",
             "transform": {
                 "position": [
-                    28.86809730529785,
-                    -28.895959854125977,
+                    32.113094329833984,
+                    -28.895963668823242,
                     37.458213806152344
                 ],
                 "rotation": [
@@ -141,6 +141,568 @@
                     15.227296829223633,
                     15.227296829223633,
                     15.227296829223633
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "-100°C",
+                                "emSize": 2.2200000286102295,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
+                                "textColor": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": "UI-Temperature-Controler.lua"
+                            },
+                            "id": 2,
+                            "type": "ScriptComponent"
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 41,
+                    "name": "temperatureText",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.910685465164705e-15,
+                            4.371138828673793e-08,
+                            -1.0,
+                            -4.371138828673793e-08
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "aspectRatio": [
+                                    1.0,
+                                    0.19148936867713928
+                                ],
+                                "pivotpoint": 3,
+                                "pressed": false,
+                                "scale": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "size": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "textureDisplatyName": "grayBackground",
+                                "textureGUID": 4904896953919705794,
+                                "transparency": false
+                            },
+                            "id": 1,
+                            "type": "UIElementComponent"
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 42,
+                    "name": "Background",
+                    "transform": {
+                        "position": [
+                            0.4454078674316406,
+                            0.9093837738037109,
+                            0.029056549072265625
+                        ],
+                        "rotation": [
+                            -1.910793250107243e-15,
+                            -4.371333872654759e-08,
+                            1.0,
+                            4.371165474026384e-08
+                        ],
+                        "scale": [
+                            9.728934288024902,
+                            16.334945678710938,
+                            8.96313762664795
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 40,
+            "name": "TemperatureElement",
+            "transform": {
+                "position": [
+                    32.061119079589844,
+                    -12.240486145019531,
+                    48.884395599365234
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": false,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "alignment": 0,
+                                        "anchor": 0,
+                                        "displayText": "Full",
+                                        "emSize": 0.5,
+                                        "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
+                                        "textColor": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent"
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 45,
+                            "name": "FullInventoryText",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.910685465164705e-15,
+                                    4.371138828673793e-08,
+                                    -1.0,
+                                    -4.371138828673793e-08
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "aspectRatio": [
+                                            1.0,
+                                            0.19148936867713928
+                                        ],
+                                        "pivotpoint": 3,
+                                        "pressed": false,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "grayBackground",
+                                        "textureGUID": 4904896953919705794,
+                                        "transparency": false
+                                    },
+                                    "id": 1,
+                                    "type": "UIElementComponent"
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 46,
+                            "name": "Background",
+                            "transform": {
+                                "position": [
+                                    0.2195281982421875,
+                                    0.17450332641601563,
+                                    0.06995010375976563
+                                ],
+                                "rotation": [
+                                    -1.9107038881313078e-15,
+                                    -4.371149486814829e-08,
+                                    1.0,
+                                    4.371160144955866e-08
+                                ],
+                                "scale": [
+                                    2.1700000762939453,
+                                    4.849222183227539,
+                                    2.1700000762939453
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": ""
+                            },
+                            "id": 1,
+                            "type": "ScriptComponent"
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 44,
+                    "name": "FullInventory",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "alignment": 0,
+                                        "anchor": 0,
+                                        "displayText": "Items: 00x",
+                                        "emSize": 0.5,
+                                        "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
+                                        "textColor": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": "UI-compactedInventory-Controler.lua"
+                                    },
+                                    "id": 2,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 48,
+                            "name": "CompactedText",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.910685465164705e-15,
+                                    4.371138828673793e-08,
+                                    -1.0,
+                                    -4.371138828673793e-08
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "aspectRatio": [
+                                            1.0,
+                                            0.19148936867713928
+                                        ],
+                                        "pivotpoint": 3,
+                                        "pressed": false,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "grayBackground",
+                                        "textureGUID": 4904896953919705794,
+                                        "transparency": false
+                                    },
+                                    "id": 1,
+                                    "type": "UIElementComponent"
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 49,
+                            "name": "Background",
+                            "transform": {
+                                "position": [
+                                    0.20279312133789063,
+                                    0.1510624885559082,
+                                    0.18660354614257813
+                                ],
+                                "rotation": [
+                                    -1.9106949942853616e-15,
+                                    -4.3711459341011505e-08,
+                                    1.0,
+                                    4.371146999915254e-08
+                                ],
+                                "scale": [
+                                    4.333883285522461,
+                                    4.614475250244141,
+                                    1.8100000619888306
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "alignment": 0,
+                                        "anchor": 0,
+                                        "displayText": "Tab",
+                                        "emSize": 0.30000001192092896,
+                                        "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
+                                        "textColor": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent"
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 50,
+                            "name": "TabText",
+                            "transform": {
+                                "position": [
+                                    -3.360121726989746,
+                                    0.06302070617675781,
+                                    -0.15167999267578125
+                                ],
+                                "rotation": [
+                                    -1.910685465164705e-15,
+                                    -4.371138828673793e-08,
+                                    1.0,
+                                    4.371138828673793e-08
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "aspectRatio": [
+                                            1.0,
+                                            0.19148936867713928
+                                        ],
+                                        "pivotpoint": 3,
+                                        "pressed": false,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "grayBackground",
+                                        "textureGUID": 4904896953919705794,
+                                        "transparency": false
+                                    },
+                                    "id": 1,
+                                    "type": "UIElementComponent"
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 51,
+                            "name": "Tab background",
+                            "transform": {
+                                "position": [
+                                    -3.3048877716064453,
+                                    0.1961517333984375,
+                                    -0.1369037628173828
+                                ],
+                                "rotation": [
+                                    -1.9107528042840117e-15,
+                                    -4.371141315573368e-08,
+                                    1.0,
+                                    4.371262107838447e-08
+                                ],
+                                "scale": [
+                                    0.6234506368637085,
+                                    2.5091941356658936,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 8,
+                    "id": 47,
+                    "name": "CompactedInventory",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "UI-Inventory-Switch.lua"
+                    },
+                    "id": 1,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 8,
+            "id": 43,
+            "name": "InventoryelElement",
+            "transform": {
+                "position": [
+                    32.394264221191406,
+                    16.134706497192383,
+                    47.24691390991211
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    2.4700002670288086,
+                    2.4700002670288086,
+                    2.4700002670288086
                 ]
             },
             "worldSpace": false
@@ -176,7 +738,7 @@
                     1920,
                     1080
                 ],
-                "targetId": 2777687744259074619
+                "targetId": 8757127440533230384
             },
             "id": 1,
             "type": "CameraComponent"
@@ -217,7 +779,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 13,
+    "id": 36,
     "name": "Orthographic drone HUD",
     "transform": {
         "position": [

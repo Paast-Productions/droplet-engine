@@ -46,7 +46,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 38,
+                            "id": 598,
                             "name": "background",
                             "transform": {
                                 "position": [
@@ -108,7 +108,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 39,
+                            "id": 599,
                             "name": "hp",
                             "transform": {
                                 "position": [
@@ -134,7 +134,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 8,
-                    "id": 37,
+                    "id": 597,
                     "name": "HP bar",
                     "transform": {
                         "position": [
@@ -195,7 +195,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 41,
+                            "id": 601,
                             "name": "temperatureText",
                             "transform": {
                                 "position": [
@@ -248,7 +248,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 42,
+                            "id": 602,
                             "name": "Background",
                             "transform": {
                                 "position": [
@@ -274,7 +274,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 40,
+                    "id": 600,
                     "name": "TemperatureElement",
                     "transform": {
                         "position": [
@@ -329,7 +329,7 @@
                                         }
                                     ],
                                     "drawLayer": 8,
-                                    "id": 45,
+                                    "id": 605,
                                     "name": "FullInventoryText",
                                     "transform": {
                                         "position": [
@@ -382,7 +382,7 @@
                                         }
                                     ],
                                     "drawLayer": 8,
-                                    "id": 46,
+                                    "id": 606,
                                     "name": "Background",
                                     "transform": {
                                         "position": [
@@ -418,7 +418,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 44,
+                            "id": 604,
                             "name": "FullInventory",
                             "transform": {
                                 "position": [
@@ -467,10 +467,19 @@
                                             },
                                             "id": 1,
                                             "type": "TextComponent"
+                                        },
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "data": "",
+                                                "filepath": "UI-compactedInventory-Controler.lua"
+                                            },
+                                            "id": 2,
+                                            "type": "ScriptComponent"
                                         }
                                     ],
                                     "drawLayer": 8,
-                                    "id": 48,
+                                    "id": 608,
                                     "name": "CompactedText",
                                     "transform": {
                                         "position": [
@@ -523,7 +532,7 @@
                                         }
                                     ],
                                     "drawLayer": 8,
-                                    "id": 49,
+                                    "id": 609,
                                     "name": "Background",
                                     "transform": {
                                         "position": [
@@ -546,7 +555,7 @@
                                     "worldSpace": false
                                 },
                                 {
-                                    "active": true,
+                                    "active": false,
                                     "children": [],
                                     "collisionLayerMask": 1,
                                     "components": [
@@ -572,7 +581,7 @@
                                         }
                                     ],
                                     "drawLayer": 8,
-                                    "id": 50,
+                                    "id": 610,
                                     "name": "TabText",
                                     "transform": {
                                         "position": [
@@ -595,7 +604,7 @@
                                     "worldSpace": false
                                 },
                                 {
-                                    "active": true,
+                                    "active": false,
                                     "children": [],
                                     "collisionLayerMask": 1,
                                     "components": [
@@ -625,7 +634,7 @@
                                         }
                                     ],
                                     "drawLayer": 8,
-                                    "id": 51,
+                                    "id": 611,
                                     "name": "Tab background",
                                     "transform": {
                                         "position": [
@@ -651,7 +660,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 8,
-                            "id": 47,
+                            "id": 607,
                             "name": "CompactedInventory",
                             "transform": {
                                 "position": [
@@ -687,7 +696,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 43,
+                    "id": 603,
                     "name": "InventoryelElement",
                     "transform": {
                         "position": [
@@ -740,7 +749,7 @@
                             1920,
                             1080
                         ],
-                        "targetId": 8724250413118602133
+                        "targetId": 8007442436286903692
                     },
                     "id": 1,
                     "type": "CameraComponent"
@@ -781,7 +790,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 36,
+            "id": 596,
             "name": "Orthographic drone HUD",
             "transform": {
                 "position": [
@@ -844,7 +853,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 52,
+            "id": 612,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -893,7 +902,7 @@
                         "debugDraw": false,
                         "drawLayerMask": 65535,
                         "overlayCameras": [
-                            36
+                            596
                         ],
                         "postEffects": [],
                         "priority": 0,
@@ -901,7 +910,7 @@
                             1920,
                             1080
                         ],
-                        "targetId": 2696960937486779985
+                        "targetId": 4893639847626121905
                     },
                     "id": 1,
                     "type": "CameraComponent"
@@ -957,7 +966,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":70}",
+                        "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":70,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
                         "filepath": "TempControl.lua"
                     },
                     "id": 7,
@@ -965,7 +974,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 53,
+            "id": 613,
             "name": "TestPlayer",
             "transform": {
                 "position": [
@@ -1028,7 +1037,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 54,
+            "id": 614,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -1091,7 +1100,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 55,
+            "id": 615,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -1154,7 +1163,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 56,
+            "id": 616,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -1217,7 +1226,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 57,
+            "id": 617,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -1280,7 +1289,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 58,
+            "id": 618,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -1343,7 +1352,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 59,
+            "id": 619,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -1456,7 +1465,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 60,
+            "id": 620,
             "name": "Freeze",
             "transform": {
                 "position": [
@@ -1522,7 +1531,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 62,
+                    "id": 622,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -1621,7 +1630,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"inactiveTimeMax\":20,\"inactiveTimeMin\":12,\"overlayGracePeriod\":0.10000000149012,\"activeTimeMax\":7,\"outsideTemp\":150,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058}",
+                                "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"outsideTemp\":150,\"temperatureScaling\":0.050000000745058,\"damageScaling\":5,\"overlayGracePeriod\":0.10000000149012,\"temperatureChangeRate\":2}",
                                 "filepath": "Heat.lua"
                             },
                             "id": 6,
@@ -1629,7 +1638,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 63,
+                    "id": 623,
                     "name": "Heat",
                     "transform": {
                         "position": [
@@ -1695,7 +1704,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 65,
+                            "id": 625,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1758,7 +1767,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 66,
+                            "id": 626,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1821,7 +1830,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 67,
+                            "id": 627,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1884,7 +1893,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 68,
+                            "id": 628,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1947,7 +1956,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 69,
+                            "id": 629,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -2010,7 +2019,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 70,
+                            "id": 630,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -2038,7 +2047,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"velRange\":{\"min\":{\"x\":-0.20000000298023,\"y\":0.5,\"z\":-0.20000000298023},\"max\":{\"x\":0.20000000298023,\"y\":1.5,\"z\":0.20000000298023}},\"spawnBox\":{\"min\":{\"x\":0,\"y\":0,\"z\":0},\"max\":{\"x\":0,\"y\":0,\"z\":0}},\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"grav\":{\"x\":0,\"y\":0.075000002980232,\"z\":0},\"space\":0}",
+                                "data": "{\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232},\"velRange\":{\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5},\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5}},\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"space\":0,\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}}}",
                                 "filepath": "HazardEffect.lua"
                             },
                             "id": 1,
@@ -2046,7 +2055,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 64,
+                    "id": 624,
                     "name": "Heat ParticleSystem",
                     "transform": {
                         "position": [
@@ -2072,7 +2081,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 61,
+            "id": 621,
             "name": "VolcanoSmall",
             "transform": {
                 "position": [
