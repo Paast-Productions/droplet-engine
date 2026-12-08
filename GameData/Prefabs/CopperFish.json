@@ -42,7 +42,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 38436,
+            "id": 5761,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -57,9 +57,9 @@
                     1.0
                 ],
                 "scale": [
-                    2.0,
-                    2.0,
-                    2.0
+                    2.5,
+                    2.5,
+                    2.5
                 ]
             },
             "worldSpace": false
@@ -88,7 +88,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 38435,
+    "id": 5760,
     "name": "CopperFish",
     "transform": {
         "position": [
