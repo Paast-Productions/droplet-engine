@@ -90,6 +90,19 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 		"SetFOV", &Common::Camera::SetFOV
 	);
 
+    p_luaState.new_usertype<Common::RenderTargetDesc>(
+        "RenderTargetDesc",
+        "id", &Common::RenderTargetDesc::id,
+        "extent", &Common::RenderTargetDesc::extent,
+        "format", &Common::RenderTargetDesc::format
+    );
+
+    p_luaState.new_usertype<Common::Extent2D>(
+        "Extent2D",
+        "width", &Common::Extent2D::width,
+        "height", &Common::Extent2D::height
+    );
+
 	p_luaState.new_usertype<Scene::CameraComponent>(
 		"CameraComponent",
 		"GetCamera",
@@ -121,7 +134,9 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 		
 		"AddEffect", &Scene::CameraComponent::AddEffect,
         "RemoveEffect", &Scene::CameraComponent::RemoveEffect,
-        "SetEffectAmount", &Scene::CameraComponent::SetEffectAmount
+        "SetEffectAmount", &Scene::CameraComponent::SetEffectAmount,
+
+        "GetTarget", &Scene::CameraComponent::GetTarget
 	);
 
     LuaClassDefinition classDef;
@@ -390,7 +405,9 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
 
         // Inherited Component functionality.
         "SetActiveSelf", &Scene::Component::SetActiveSelf,
-        "IsActive", &Scene::Component::IsActive
+        "IsActive", &Scene::Component::IsActive,
+
+        "SetTextureTarget", &Scene::MeshComponent::SetTextureTarget
     );
 
     LuaClassDefinition classDef;
@@ -421,7 +438,8 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
         {"GetBounds", "NodeBounds", {}},
 
         {"SetActiveSelf", "void", {{"active", "boolean"}}},
-        {"IsActive", "boolean", {}}
+        {"IsActive", "boolean", {}},
+        {"SetTextureTarget", "void", {{"guid", "GUID"}, {"displayName", "string"}}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
@@ -1176,15 +1194,23 @@ void Bindings::RegisterPodBehaviour(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<Scene::PodBehaviour>(
         "PodBehaviour",
-        "GetPodInScene", &Scene::PodBehaviour::GetPodInSceneShared
+        "GetPodInScene", &Scene::PodBehaviour::GetPodInSceneShared,
+        "IsTransitioningToBoat", &Scene::PodBehaviour::IsTransitioningToBoat,
+        "SetTransitioningToBoat", &Scene::PodBehaviour::SetTransitioningToBoat,
+        "GetTransitionTime", &Scene::PodBehaviour::GetTransitionTime,
+        "GetTransitionTimer", &Scene::PodBehaviour::GetTransitionTimer
     );
 
     LuaClassDefinition classDef;
     classDef.name = "PodBehaviour";
 
-    classDef.functions = 
+    classDef.functions =
     {
-        { "GetPodInScene", "PodComponent", {} }
+        { "GetPodInScene", "PodComponent", {} },
+        { "IsTransitioningToBoat", "bool", {} },
+        { "SetTransitioningToBoat", "void", {{"value", "bool"}} },
+        { "GetTransitionTime", "float", {} },
+        { "GetTransitationTimer", "float", {} }
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

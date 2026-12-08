@@ -98,10 +98,14 @@ void PodBehaviour::PreUpdateImpl()
 				}
 
 				// Deactivate the current scene (the pod scene)
-				/*if (auto podScene = m_podScene.lock())
+				if (m_transitioningToBoat)
 				{
-					GetSceneManager()->DeactivateScene(podScene->GetName());
-				}*/
+					if (auto podScene = m_podScene.lock())
+					{
+						m_transitioningToBoat = false;
+						GetSceneManager()->DeactivateScene(podScene->GetName());
+					}
+				}
 			}
 
 			// Clear the target scene and reset the transition timer
@@ -275,6 +279,7 @@ std::weak_ptr<PodComponent> PodBehaviour::GetPodInScene(const std::string &p_sce
 	{
 		GetSceneManager()->LoadFromFile(ROOT_PATH "/GameData/Scenes/InsideBoatScene.json");
 		GetSceneManager()->GetScene("PodScene")->GetBehaviour<PlayerBehaviour>()->TransferDroneInventoryToPlayer();
+		m_transitioningToBoat = true;
 	}
 	auto scene = GetSceneManager()->GetScene(p_sceneName);
 

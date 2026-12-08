@@ -15,6 +15,7 @@ end
 
 function OnTrigger(dt, node)
     PodTransitionSystem.SetBackInPodScene(true)
+    print("divepod trigger")
 end
 
 function RenderUI()

@@ -476,6 +476,10 @@ end
 function OnUpdate(dt)
     tracy.ZoneBeginN("Drone_movement OnUpdate")
 
+    if (MovementModifiers.GetDroneLock()) then
+        return
+    end
+
     if trans == nil then
         trans = self:GetTransform()
         if trans == nil then

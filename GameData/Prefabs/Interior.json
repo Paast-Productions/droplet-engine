@@ -45,7 +45,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2345,
+                    "id": 55,
                     "name": "Button Up",
                     "transform": {
                         "position": [
@@ -108,7 +108,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2346,
+                    "id": 56,
                     "name": "Button Down",
                     "transform": {
                         "position": [
@@ -169,7 +169,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2344,
+            "id": 54,
             "name": "Dive Panel",
             "transform": {
                 "position": [
@@ -226,9 +226,9 @@
                                         "tcsName": "",
                                         "tes": 0,
                                         "tesName": "",
-                                        "textureDisplayName": "Camera: Drone",
-                                        "textureGUID": 2383474906086909683,
-                                        "textureIsRenderTarget": true,
+                                        "textureDisplayName": "Black",
+                                        "textureGUID": 12198342428369187073,
+                                        "textureIsRenderTarget": false,
                                         "transparent": false,
                                         "vs": 7809030845991192100,
                                         "vsName": "Base.VS"
@@ -238,8 +238,8 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2349,
-                            "name": "Drone Monitor Screen",
+                            "id": 59,
+                            "name": "MonitorScreen",
                             "transform": {
                                 "position": [
                                     0.0,
@@ -261,53 +261,34 @@
                             "worldSpace": false
                         },
                         {
-                            "active": false,
+                            "active": true,
                             "children": [],
                             "collisionLayerMask": 1,
                             "components": [
                                 {
                                     "active": true,
-                                    "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
-                                        "fs": 5121821445021654134,
-                                        "fsName": "Light.FS",
-                                        "gs": 0,
-                                        "gsName": "",
-                                        "materialDisplayName": "",
-                                        "materialGUID": 0,
-                                        "meshDisplayName": "Drone_Camera_Monitor_Screen",
-                                        "meshGUID": 14897551395876017893,
-                                        "tcs": 0,
-                                        "tcsName": "",
-                                        "tes": 0,
-                                        "tesName": "",
-                                        "textureDisplayName": "Camera: Drone",
-                                        "textureGUID": 7982204998266496045,
-                                        "textureIsRenderTarget": true,
-                                        "transparent": false,
-                                        "vs": 7809030845991192100,
-                                        "vsName": "Base.VS"
-                                    },
+                                    "data": null,
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "InteractableComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": "PodMonitor.lua"
+                                    },
+                                    "id": 2,
+                                    "type": "ScriptComponent"
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2350,
-                            "name": "Drone Monitor Screen",
+                            "id": 60,
+                            "name": "InteractNode",
                             "transform": {
                                 "position": [
-                                    0.0,
-                                    0.0,
-                                    0.0
+                                    0.8144307136535645,
+                                    1.238334059715271,
+                                    0.00035953521728515625
                                 ],
                                 "rotation": [
                                     1.0,
@@ -316,72 +297,9 @@
                                     0.0
                                 ],
                                 "scale": [
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": false,
-                            "children": [],
-                            "collisionLayerMask": 1,
-                            "components": [
-                                {
-                                    "active": true,
-                                    "data": {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "colorOverrideEnabled": true,
-                                        "effectStrength": 1.0,
-                                        "effectStrengthOverrideEnabled": true,
-                                        "fs": 5121821445021654134,
-                                        "fsName": "Light.FS",
-                                        "gs": 0,
-                                        "gsName": "",
-                                        "materialDisplayName": "",
-                                        "materialGUID": 0,
-                                        "meshDisplayName": "Drone_Camera_Monitor_Screen",
-                                        "meshGUID": 14897551395876017893,
-                                        "tcs": 0,
-                                        "tcsName": "",
-                                        "tes": 0,
-                                        "tesName": "",
-                                        "textureDisplayName": "Camera: Drone",
-                                        "textureGUID": 7982204998266496045,
-                                        "textureIsRenderTarget": true,
-                                        "transparent": false,
-                                        "vs": 7809030845991192100,
-                                        "vsName": "Base.VS"
-                                    },
-                                    "id": 1,
-                                    "type": "MeshComponent"
-                                }
-                            ],
-                            "drawLayer": 1,
-                            "id": 2351,
-                            "name": "Drone Monitor Screen",
-                            "transform": {
-                                "position": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "rotation": [
-                                    1.0,
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "scale": [
-                                    1.0,
-                                    1.0,
-                                    1.0
+                                    0.10114385187625885,
+                                    0.9053475260734558,
+                                    0.5144502520561218
                                 ]
                             },
                             "worldSpace": false
@@ -425,7 +343,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2348,
+                    "id": 58,
                     "name": "Drone Monitor",
                     "transform": {
                         "position": [
@@ -488,7 +406,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2352,
+                    "id": 61,
                     "name": "Keyboard",
                     "transform": {
                         "position": [
@@ -551,7 +469,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2353,
+                    "id": 62,
                     "name": "Joystick",
                     "transform": {
                         "position": [
@@ -577,7 +495,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2347,
+            "id": 57,
             "name": "Drone Control",
             "transform": {
                 "position": [
@@ -626,7 +544,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2355,
+                    "id": 64,
                     "name": "PointLight",
                     "transform": {
                         "position": [
@@ -687,7 +605,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2354,
+            "id": 63,
             "name": "Pod Lamp",
             "transform": {
                 "position": [
@@ -705,50 +623,6 @@
                     1.0,
                     1.0,
                     1.0
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": null,
-                    "id": 1,
-                    "type": "InteractableComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "PodMonitor.lua"
-                    },
-                    "id": 2,
-                    "type": "ScriptComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 2356,
-            "name": "InteractNode",
-            "transform": {
-                "position": [
-                    0.8144307136535645,
-                    1.238334059715271,
-                    0.0004792213439941406
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    0.10114385187625885,
-                    0.9053475260734558,
-                    0.6857621669769287
                 ]
             },
             "worldSpace": false
@@ -814,7 +688,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 2343,
+    "id": 53,
     "name": "Interior",
     "transform": {
         "position": [

@@ -16,9 +16,9 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 389,
+                    "id": 53,
                     "name": "Interior",
-                    "prefab": "Interior.json",
+                    "prefab": "GameData\\Prefabs\\Interior.json",
                     "transform": {
                         "position": [
                             0.0,
@@ -102,7 +102,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 403,
+                    "id": 65,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -154,7 +154,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 404,
+                    "id": 66,
                     "name": "PodTransitionSound",
                     "transform": {
                         "position": [
@@ -183,7 +183,7 @@
                     "active": true,
                     "data": {
                         "hasTransitionPeriod": false,
-                        "player": 405,
+                        "player": 67,
                         "reach": 1.0,
                         "targetSceneName": ""
                     },
@@ -192,7 +192,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 388,
+            "id": 52,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -250,7 +250,7 @@
                                     1280,
                                     720
                                 ],
-                                "targetId": 8589265494050348550
+                                "targetId": 2503704897794008716
                             },
                             "id": 1,
                             "type": "CameraComponent"
@@ -266,7 +266,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 406,
+                    "id": 68,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -347,7 +347,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 405,
+            "id": 67,
             "name": "Player",
             "transform": {
                 "position": [

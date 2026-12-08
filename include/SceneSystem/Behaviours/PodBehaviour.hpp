@@ -30,6 +30,12 @@ namespace Droplet::Scene
 
 		void BeginTransition(const std::string &p_targetSceneName, std::weak_ptr<Scene> p_currentScene);
 
+        bool IsTransitioningToBoat() { return m_transitioningToBoat; };
+        void SetTransitioningToBoat(bool p_value) { m_transitioningToBoat = p_value; };
+
+        float GetTransitionTime() { return m_transitionTime; };
+        float GetTransitionTimer() { return m_transitionTimer; };
+
     protected:
         
 		void StartImpl() override;
@@ -47,5 +53,7 @@ namespace Droplet::Scene
 		float m_transitionTimer = 0.0f;
 
         void LoadPodScene();
+
+        bool m_transitioningToBoat = false;
     };
 }
