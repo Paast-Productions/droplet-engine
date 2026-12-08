@@ -45,7 +45,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 127,
+            "id": 694,
             "name": "SeafloorMain",
             "transform": {
                 "position": [
@@ -108,7 +108,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 128,
+            "id": 695,
             "name": "Seafloor",
             "transform": {
                 "position": [
@@ -171,7 +171,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 129,
+            "id": 696,
             "name": "Seafloor",
             "transform": {
                 "position": [
@@ -234,7 +234,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 130,
+            "id": 697,
             "name": "UnderWaterLab",
             "transform": {
                 "position": [
@@ -297,7 +297,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 131,
+            "id": 698,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -360,7 +360,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 132,
+            "id": 699,
             "name": "Seafloor",
             "transform": {
                 "position": [
@@ -423,7 +423,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 133,
+            "id": 700,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -486,7 +486,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 134,
+            "id": 701,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -549,7 +549,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 135,
+            "id": 702,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -612,7 +612,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 136,
+            "id": 703,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -675,7 +675,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 137,
+            "id": 704,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -738,7 +738,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 138,
+            "id": 705,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -801,7 +801,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 139,
+            "id": 706,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -864,7 +864,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 140,
+            "id": 707,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -927,7 +927,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 141,
+            "id": 708,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -990,7 +990,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 142,
+            "id": 709,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -1053,7 +1053,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 143,
+            "id": 710,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -1116,7 +1116,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 144,
+            "id": 711,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -1179,7 +1179,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 145,
+            "id": 712,
             "name": "BigSeaGrass2",
             "transform": {
                 "position": [
@@ -1242,7 +1242,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 146,
+            "id": 713,
             "name": "kelp",
             "transform": {
                 "position": [
@@ -1305,7 +1305,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 147,
+            "id": 714,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -1368,7 +1368,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 148,
+            "id": 715,
             "name": "kelp2",
             "transform": {
                 "position": [
@@ -1431,7 +1431,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 149,
+            "id": 716,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1494,7 +1494,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 150,
+            "id": 717,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1557,7 +1557,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 151,
+            "id": 718,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1620,7 +1620,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 152,
+            "id": 719,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1683,7 +1683,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 153,
+            "id": 720,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1746,7 +1746,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 154,
+            "id": 721,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1809,7 +1809,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 155,
+            "id": 722,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1872,7 +1872,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 156,
+            "id": 723,
             "name": "Stone",
             "transform": {
                 "position": [
@@ -1935,7 +1935,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 157,
+            "id": 724,
             "name": "kelp3",
             "transform": {
                 "position": [
@@ -1996,7 +1996,7 @@
                             1920,
                             1080
                         ],
-                        "targetId": 8597159067328994861
+                        "targetId": 6700740277392018249
                     },
                     "id": 3,
                     "type": "CameraComponent"
@@ -2086,7 +2086,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 158,
+            "id": 725,
             "name": "Player Node",
             "transform": {
                 "position": [
@@ -2112,7 +2112,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 159,
+            "id": 726,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -2176,7 +2176,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 167,
+            "id": 734,
             "name": "Obstacle",
             "transform": {
                 "position": [
@@ -2239,7 +2239,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 168,
+            "id": 735,
             "name": "Obstacle",
             "transform": {
                 "position": [
@@ -2257,6 +2257,298 @@
                     0.9999998211860657,
                     2.3552942276000977,
                     2.1110000610351563
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 736,
+            "name": "Triggerfish_Patrol",
+            "prefab": "Triggerfish_Patrol.json",
+            "transform": {
+                "position": [
+                    -8.061656951904297,
+                    21.894132614135742,
+                    -24.607492446899414
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "acceleration": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "angularVelocityRange": [
+                            0.0,
+                            0.0
+                        ],
+                        "aspectRange": [
+                            1.0,
+                            1.0
+                        ],
+                        "billboardOffset": [
+                            0.0,
+                            0.0
+                        ],
+                        "bursts": [],
+                        "colorOverLifetime": [
+                            {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "time": 0.0
+                            },
+                            {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "time": 1.0
+                            }
+                        ],
+                        "coneAngle": 25.0,
+                        "direction": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "directionMode": 2,
+                        "directionSpread": 0.0,
+                        "duration": 5.0,
+                        "emissionRate": 10.0,
+                        "emissionRateOverDistance": 0.0,
+                        "emissionRateRange": [
+                            5.0,
+                            15.0
+                        ],
+                        "emissionShape": 0,
+                        "fsDisplayName": "Particle.FS",
+                        "fsGUID": 1836046263311467133,
+                        "gravityModifier": 0.0,
+                        "gsDisplayName": "Particle.GS",
+                        "gsGUID": 698209572438075209,
+                        "inheritVelocity": 0.0,
+                        "lifetimeRange": [
+                            1.0,
+                            2.0
+                        ],
+                        "looping": true,
+                        "maxParticles": 1000,
+                        "orbitPoints": [],
+                        "particleSheet": false,
+                        "playOnAwake": true,
+                        "randomSeed": 220246503,
+                        "randomSeedEachPlay": false,
+                        "randomizeEmissionRate": false,
+                        "rotationOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        0.0
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        0.0
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "rotationRange": [
+                            0.0,
+                            0.0
+                        ],
+                        "shapeBoxSize": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "shapeRadius": 1.0,
+                        "sheetColumns": 1,
+                        "sheetRows": 1,
+                        "simulationSpace": 1,
+                        "sizeOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        1.0
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        1.0
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "sizeRange": [
+                            0.10000000149011612,
+                            0.10000000149011612
+                        ],
+                        "sortIterations": 10,
+                        "speedRange": [
+                            5.0,
+                            5.0
+                        ],
+                        "startColorMode": 1,
+                        "startColorRange": [
+                            [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ],
+                            [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        ],
+                        "startDelay": 0.0,
+                        "targetPoint": [
+                            0.0,
+                            5.0,
+                            0.0
+                        ],
+                        "textureDisplayName": "White",
+                        "textureGUID": 13855953862202670664,
+                        "tileIndex": 0,
+                        "tileRange": [
+                            0,
+                            0
+                        ],
+                        "tileSelection": 0,
+                        "timeScale": 1.0,
+                        "transparent": true,
+                        "turbulenceFrequency": 1.0,
+                        "turbulenceStrength": 0.0,
+                        "updateRate": 0.0,
+                        "velocityOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        1.0
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        1.0
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        1.0
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "vsDisplayName": "Particle.VS",
+                        "vsGUID": 697027261207849031
+                    },
+                    "id": 1,
+                    "type": "ParticleEmitterComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 745,
+            "name": "Empty Node",
+            "transform": {
+                "position": [
+                    -8.180567741394043,
+                    27.147605895996094,
+                    -24.90793228149414
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             },
             "worldSpace": false
