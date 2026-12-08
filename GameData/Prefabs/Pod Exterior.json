@@ -1,14 +1,26 @@
 {
     "active": true,
     "children": [],
+    "collisionLayerMask": 1,
     "components": [
         {
             "active": true,
             "data": {
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrength": 1.0,
+                "effectStrengthOverrideEnabled": true,
                 "fs": 13680123319807966343,
                 "fsName": "Base.FS",
                 "gs": 0,
                 "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
                 "meshDisplayName": "Pod_Exterior",
                 "meshGUID": 7445482948709711179,
                 "tcs": 0,
@@ -17,6 +29,8 @@
                 "tesName": "",
                 "textureDisplayName": "White",
                 "textureGUID": 13855953862202670664,
+                "textureIsRenderTarget": false,
+                "transparent": false,
                 "vs": 7809030845991192100,
                 "vsName": "Base.VS"
             },
@@ -26,17 +40,20 @@
         {
             "active": true,
             "data": {
+                "friction": 0.20000000298023224,
                 "h": 0.0,
                 "halfExtentsX": 0.0,
                 "halfExtentsY": 0.0,
                 "halfExtentsZ": 0.0,
                 "layer": 0,
+                "mass": 1.0,
                 "meshGUID": 7445482948709711179,
                 "motionType": 0,
                 "offsetX": 0.0,
                 "offsetY": 0.0,
                 "offsetZ": 0.0,
                 "r": 0.0,
+                "restitution": 0.0,
                 "shapeType": 4
             },
             "id": 2,
@@ -44,7 +61,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 3,
+    "id": 9,
     "name": "Pod Exterior",
     "transform": {
         "position": [
@@ -63,5 +80,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }

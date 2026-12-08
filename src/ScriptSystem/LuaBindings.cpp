@@ -33,6 +33,7 @@
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/TextComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 
@@ -226,6 +227,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node& node)
 		{
 			return node.GetUIElementComponent();
+		},
+		"GetUIButtonComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetUIButtonComponent();
 		}
 	);
 
@@ -250,6 +256,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetAudioBehaviour", "AudioBehaviour", {}},
 		{"GetTextComponent", "TextComponent", {}},
 		{"GetUIElementComponent", "UIElementComponent", {}},
+		{"GetUIButtonComponent", "UIButtonComponent",{} }
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);

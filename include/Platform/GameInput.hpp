@@ -209,6 +209,14 @@ namespace Droplet
 
 		void SetMainWindow(SDL_Window *p_window) { m_mainWindow = p_window; }
 		[[nodiscard]] SDL_Window *GetMainWindow() const { return m_mainWindow; }
+		
+		void SetGameViewRectOverride(const std::function <glm::vec4(void)>& p_callback)
+		{
+			m_hasGameViewRectOverride = true;
+			m_getGameViewRectCallback = p_callback;
+		}
+	
+		glm::vec4 GetGameViewRect();
 
 	private:
 		/// @brief Checks if any key has been inputted
@@ -248,5 +256,8 @@ namespace Droplet
 		// game cursor
 		bool m_gameCursorLocked = true; ///< game requests SetGameCursorLocked
 		bool m_gameControlsCursor = false; ///< for game builds, request locks and releases cursor
+		
+		bool m_hasGameViewRectOverride = false;
+		std::function < glm::vec4(void)> m_getGameViewRectCallback;
 	};
 }
