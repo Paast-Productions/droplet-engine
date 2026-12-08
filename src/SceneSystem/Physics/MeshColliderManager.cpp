@@ -5,6 +5,31 @@
 
 using namespace Droplet;
 
+MeshColliderManager::MeshColliderManager()
+{
+    ResourceManager::GetInstance().RegisterReloadCallback([this](GUID p_guid)
+    {
+        OnMeshReloaded(p_guid);
+    });
+}
+
+void MeshColliderManager::OnMeshReloaded(const GUID p_guid)
+{
+    ResourceManager &resourceManager = ResourceManager::GetInstance();
+
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
+    auto cacheIt = m_shapeSettings.find(p_guid);
+    if (cacheIt == m_shapeSettings.end() || resourceManager.GetState(p_guid) != ResourceState::Ready)
+    {
+        return; // Not cached, or the reload failed and the old shape stays
+    }
+
+    if (const MeshResource *mesh = resourceManager.GetResource<MeshResource>(p_guid))
+    {
+        cacheIt->second.meshShapeSettings = CreateMeshShapeSettings(mesh);
+    }
+}
+
 JPH::MeshShapeSettings MeshColliderManager::GetMeshSettings(const GUID p_guid)
 {
     std::lock_guard<std::recursive_mutex> lock(m_mutex);

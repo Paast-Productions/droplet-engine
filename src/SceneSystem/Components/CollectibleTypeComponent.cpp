@@ -100,13 +100,12 @@ void CollectibleTypeComponent::RenderUIImpl()
         Game::Items::Goo,
         Game::Items::BrokenEnginePart,
         Game::Items::RepairedEnginePart,
-        Game::Items::Antenna1,
-        Game::Items::Antenna2,
-        Game::Items::Hull1,
-        Game::Items::Hull2,
-        Game::Items::Jets,
-        Game::Items::Heater,
-        Game::Items::HeatSink
+        Game::Items::RangeUpgrade,
+        Game::Items::RangeUpgrade2,
+        Game::Items::PressureUpgrade,
+        Game::Items::PressureUpgrade2,
+        Game::Items::FreezeUpgrade,
+        Game::Items::HeatUpgrade
     };
 
     int currentItem = -1;

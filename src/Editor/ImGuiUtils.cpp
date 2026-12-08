@@ -88,6 +88,7 @@ void ImGui::SearchBar(std::string &p_outFilter, ImVec2 p_minMax, bool p_focusOnA
 {
 	if (p_minMax.y <= 0.0)
 		p_minMax.y = std::numeric_limits<float>::max();
+	if (p_minMax.y <= p_minMax.x) p_minMax.y = p_minMax.x + 1;
 
 	ImVec2 currSize = ImGui::GetContentRegionMax();
 	float padding = ImGui::GetStyle().WindowPadding.x;

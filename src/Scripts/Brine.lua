@@ -12,10 +12,9 @@ function OnStart()
 end
 
 function OnTriggerEnter(dt, node)
-    local health = node:GetHealthComponent()
     local player = node:GetPlayerComponent()
 
-    if health == nil or player == nil then
+    if player == nil then
         return
     end
 
@@ -30,10 +29,11 @@ function OnTriggerEnter(dt, node)
 end
 
 function OnTrigger(dt, node)
+    local hazard = self:GetHazardComponent()
     local health = node:GetHealthComponent()
     local player = node:GetPlayerComponent()
 
-    if health == nil or player == nil then
+    if health == nil or player == nil or hazard == nil then
         return
     end
 
@@ -47,7 +47,8 @@ function OnTrigger(dt, node)
     MovementModifiers.SetHandling(brineConfig.handlingMultiplier)
     --MovementModifiers.SetPulseClogged(true)
 
-    health:TakeDamage(damagePerSecond * dt)
+    local damageMult = hazard:GetDamage()
+    health:TakeDamage(damagePerSecond * damageMult * dt)
 end
 
 function OnTriggerExit(dt, node)
