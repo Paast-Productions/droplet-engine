@@ -1,6 +1,7 @@
 // Values that are quick to receive in the shader but have limited space, 128-256 bytes
 // pc.sampler is used for finding the texture in the Sampler2D array
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang"; // the view's camera, time and lights
 
 //Definition of shader input values, must match vertex shader otherwise incorrect data will be read
 struct FSInput 
@@ -21,7 +22,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     // Basic shading calculations
     float3 color = texture[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y)).rgb;
 
-    float3 camToFrag = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
+    float3 camToFrag = normalize(camera.position.xyz - vertIn.wPos.xyz);
 
     float viewDotNormal = abs(dot(vertIn.fragNormal.xyz, camToFrag));
     const float viewLighting = saturate((viewDotNormal + 1.0) / 2.0);

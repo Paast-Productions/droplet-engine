@@ -41,10 +41,6 @@ namespace Droplet::Editor
 		/// @brief Deletes the selected file and makes a popup window appear
 		void DeleteSelectedFile();
 
-		/// @brief Opens the json file to the standard application, only works on windows
-		/// @param p_path the file to open
-		void OpenJson(const std::filesystem::path &p_path);
-
 		/// @brief Searches through the directories to find all the json files, calls when being asked to refresh or when deleting a file
 		/// @param p_sceneFiles the files
 		void RefreshScannedFiles(std::vector < std::string> &p_sceneFiles);
