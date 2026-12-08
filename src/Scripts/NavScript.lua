@@ -25,7 +25,7 @@ function SelectedScene()
     elseif diveSite == 2 then
         Nav:SetTargetSceneName("Divesite2")
     elseif diveSite == 3 then
-        Nav:SetTargetSceneName("Dive3")
+        Nav:SetTargetSceneName("Divesite3")
     end
     local Children = self:GetChildren()
             for index, value in ipairs(Children) do

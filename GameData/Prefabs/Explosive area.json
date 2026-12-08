@@ -1,0 +1,154 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "SeaMine",
+                        "meshGUID": 3372102626026040085,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "superMine",
+                        "textureGUID": 6372566356883416320,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 56,
+            "name": "SeaMine",
+            "transform": {
+                "position": [
+                    -1.1577452421188354,
+                    0.38911867141723633,
+                    0.0986960381269455
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.13432738184928894,
+                    0.13432738184928894,
+                    0.14341430366039276
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 256,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrength": 1.0,
+                "effectStrengthOverrideEnabled": true,
+                "fs": 0,
+                "fsName": "",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
+                "meshDisplayName": "Cube",
+                "meshGUID": 17470227938033865898,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "",
+                "textureGUID": 0,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 0,
+                "vsName": ""
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "aabbExtX0": 0.5,
+                "aabbExtY0": 0.5,
+                "aabbExtZ0": 0.5,
+                "aabbOffX0": 0.0,
+                "aabbOffY0": 0.0,
+                "aabbOffZ0": 0.0,
+                "collisionLayerMask": 64544,
+                "numAabb": 1,
+                "numObb": 0,
+                "numSphere": 0,
+                "scaleTriggersWithNode": true
+            },
+            "id": 2,
+            "type": "TriggerComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "Explosive.lua"
+            },
+            "id": 3,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 55,
+    "name": "Explosive area",
+    "transform": {
+        "position": [
+            18.7632999420166,
+            10.793002128601074,
+            1.0387599468231201
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            7.444498538970947,
+            7.444498538970947,
+            6.972805500030518
+        ]
+    },
+    "worldSpace": false
+}
