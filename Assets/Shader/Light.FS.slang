@@ -73,7 +73,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     }
 
     const float3 lighting = 0.1 + totalLighting;
-    color.xyz *= lerp(float3(1.0), lighting, saturate(pc.effectStrength));
+    color.xyz *= lighting;
 
     return color;
 }

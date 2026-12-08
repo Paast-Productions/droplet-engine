@@ -130,8 +130,9 @@ bool LayerUtility::SetLayerMaskUI(const char *label, Layer &p_layerMask)
 
 	float availWidth = GetContentRegionAvail().x;
 	float iconButtonWidth = GetFrameHeight(); // Assuming square button
+	float padding = GetStyle().ItemSpacing.x * 2;
 
-	SetNextItemWidth(availWidth - iconButtonWidth - GetStyle().ItemSpacing.x);
+	SetNextItemWidth(availWidth - iconButtonWidth - padding);
 
 	// Dropdown for selecting layers
 	if (BeginCombo("##LayerMaskCombo", comboDisplay.c_str(), ImGuiComboFlags_HeightLarge))
@@ -205,8 +206,9 @@ bool LayerUtility::SetLayerUI(const char *label, Layer &p_layer)
 
 	float availWidth = GetContentRegionAvail().x;
 	float iconButtonWidth = GetFrameHeight(); // Assuming square button
+	float padding = GetStyle().ItemSpacing.x * 2;
 
-	SetNextItemWidth(availWidth - iconButtonWidth - GetStyle().ItemSpacing.x);
+	SetNextItemWidth(availWidth - iconButtonWidth - padding);
 
 	// Dropdown for selecting layers
 	if (BeginCombo("##LayerCombo", GetLayerName(p_layer).c_str(), ImGuiComboFlags_HeightLarge))

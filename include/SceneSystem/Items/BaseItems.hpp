@@ -21,6 +21,9 @@ namespace Droplet::Game
 
         static inline ItemId BrokenEnginePart = InvalidItemId;
 		static inline ItemId RepairedEnginePart = InvalidItemId;
+		static inline ItemId ExplosiveShell = InvalidItemId;
+		static inline ItemId Gunpowder = InvalidItemId;
+		static inline ItemId Bomb = InvalidItemId;
 
 		static inline ItemId FreezeUpgrade = InvalidItemId;
         static inline ItemId HeatUpgrade = InvalidItemId;
