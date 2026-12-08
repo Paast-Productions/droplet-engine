@@ -28,7 +28,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 575,
+                    "id": 1161,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -89,7 +89,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 574,
+            "id": 1160,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -138,7 +138,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 577,
+                    "id": 1163,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -199,7 +199,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 576,
+            "id": 1162,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -262,7 +262,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 578,
+            "id": 1164,
             "name": "Body",
             "transform": {
                 "position": [
@@ -675,7 +675,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 580,
+                    "id": 1166,
                     "name": "Detonator",
                     "transform": {
                         "position": [
@@ -982,7 +982,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 579,
+            "id": 1165,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -1035,13 +1035,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 573,
+    "id": 1159,
     "name": "Triggerfish",
     "transform": {
         "position": [
-            -9.274553298950195,
-            16.349775314331055,
-            -24.607492446899414
+            -228.9961700439453,
+            -71.61481475830078,
+            -246.39585876464844
         ],
         "rotation": [
             1.0,
@@ -1050,9 +1050,9 @@
             0.0
         ],
         "scale": [
-            1.0,
-            1.0,
-            1.0
+            2.0,
+            2.0,
+            2.0
         ]
     },
     "worldSpace": false
