@@ -7,12 +7,17 @@
 #include <resource/types/MeshResource.hpp>
 #include <resource/types/Texture2DResource.hpp>
 
+#include <glm/vec4.hpp>
+
+#include <cstdint>
+#include <optional>
 #include <string>
 #include <string_view>
-#include <cstdint>
 
 namespace Droplet::Scene
 {
+    class CameraComponent; // forward declare
+    
     /// @brief Component that attaches a mesh to a Node.
     /// 
     /// an example of a MeshComponent could be a 3D model of a character, an object, or an environment element.
@@ -38,12 +43,24 @@ namespace Droplet::Scene
         /// @return GUID of the assigned mesh resource, or the invalid GUID if none is assigned.
         [[nodiscard]] GUID GetMeshGUID() const { return m_mesh.GetGUID(); }
 
-        // Texture
+        /// @brief Sets the material resource using its GUID.
+        void SetMaterialGUID(GUID p_guid);
+        [[nodiscard]] GUID GetMaterialGUID() const { return m_material.GetGUID(); }
+        [[nodiscard]] const StaticResourceHandle<MaterialResource> &GetMaterialResource() const { return m_material; }
 
-        /// @brief Sets the 2D texture resource using its GUID.
+        // Material overrides
+
+        /// @brief Sets the 2D texture resource using its GUID. Sets m_textureIsTarget to false
         /// @param p_guid GUID identifying the texture resource to load.
         void SetTextureGUID(GUID p_guid);
 
+        /// @brief Shows a camera's render target as a texture
+        /// @note this needs to be done because lua can't handle GUIDs
+        void ShowCamera(const CameraComponent& p_camera, const std::string& p_displayName);
+        /// @brief Puts back a texture replaced by ShowCamera
+        void StopShowingCamera();
+
+        GUID m_textureBeforeCamera = C_INVALID_GUID; ///< the texture ShowCamera replaced
         /// @brief Gets the GUID of the assigned 2D texture resource.
         /// @return GUID of the assigned texture resource, or the invalid GUID if none is assigned.
         [[nodiscard]] GUID GetTextureGUID() const { return m_textureIsTarget ? m_textureTarget : m_2dTexture.GetGUID(); }
@@ -51,6 +68,8 @@ namespace Droplet::Scene
         /// @brief Shows a camera's output (its target id) instead of a texture resource
         void SetTextureTarget(GUID p_targetId, const std::string &p_displayName);
         [[nodiscard]] bool IsTextureRenderTarget() const { return m_textureIsTarget; }
+        
+        
         
         void SetVSGUID(GUID p_guid);
         [[nodiscard]] GUID GetVSGUID() const { return m_shaderData.vs.GetGUID(); }
@@ -75,10 +94,10 @@ namespace Droplet::Scene
         /// @return The bounding box provided by the component.
         [[nodiscard]] const NodeBounds *GetBounds() const override { return &m_bounds; }
 
-        /// @brief Determines whether a mesh, texture or shader resource fits one of the component's slots.
+        /// @brief Determines whether a mesh, material, texture or shader resource fits one of the component's slots.
         [[nodiscard]] bool CanApplyResource(const Droplet::MetaEntry &p_entry) const override;
 
-        /// @brief Applies a mesh, texture or shader resource to the slot it fits.
+        /// @brief Applies a mesh, material, texture or shader resource to the slot it fits.
         bool TryApplyResource(const Droplet::MetaEntry &p_entry) override;
 
     protected:
@@ -92,18 +111,23 @@ namespace Droplet::Scene
         void DeserializeImpl(nlohmann::json p_compJson) override;
 
     private:
+        void UpdateMaterialResources();
+
         // Settings
 		bool m_transparent = false;
+        std::optional<glm::vec4> m_colorOverride = glm::vec4(1.0f);
+        std::optional<float> m_effectStrengthOverride = 1.0f;
 
         // Resource handles
         StaticResourceHandle<MeshResource> m_mesh {};
+        StaticResourceHandle<MaterialResource> m_material {};
+
         // A texture that is not a resource
         GUID m_textureTarget = C_INVALID_GUID; ///< a camera's target id, when m_textureIsTarget
         bool m_textureIsTarget = false;
 
-        StaticResourceHandle<Texture2DResource> m_2dTexture {}; // HACK: (RENDERING) Until Material class is implemented
+        StaticResourceHandle<Texture2DResource> m_2dTexture {};
 
-        // TODO: (RENDERING) REWRITE AS MATERIAL
         struct ShaderResources
         {
             StaticResourceHandle<ShaderResource> vs {};
@@ -113,9 +137,14 @@ namespace Droplet::Scene
             StaticResourceHandle<ShaderResource> fs {};
         } m_shaderData;
 
+        StaticResourceHandle<Texture2DResource> m_materialTexture {};
+        ShaderResources m_materialShaderData {};
+        MaterialResource::Properties m_materialDependencyGuids {};
+
         // Display Names
 
 		std::string m_meshDisplayName;
+        std::string m_materialDisplayName;
 		std::string m_textureDisplayName;
 
         std::string m_vsDisplayName;

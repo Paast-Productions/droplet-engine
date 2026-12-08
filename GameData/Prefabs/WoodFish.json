@@ -1,0 +1,112 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "WoodFish",
+                        "meshGUID": 6481581784789812350,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WoodFish",
+                        "textureGUID": 6336747157072107903,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 5767,
+            "name": "Mesh",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    -6.182696665746334e-08,
+                    0.7071068286895752,
+                    6.182696665746334e-08,
+                    0.7071068286895752
+                ],
+                "scale": [
+                    0.800000011920929,
+                    0.8000062704086304,
+                    0.8000012636184692
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "amount": 1,
+                "collectibleType": 0,
+                "itemId": 1
+            },
+            "id": 2,
+            "type": "CollectibleTypeComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "Engine_Side/Fih.lua"
+            },
+            "id": 1,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 5766,
+    "name": "WoodFish",
+    "transform": {
+        "position": [
+            -1.7838134765625,
+            4.887494087219238,
+            -0.752960205078125
+        ],
+        "rotation": [
+            -4.371138828673793e-08,
+            0.0,
+            0.0,
+            1.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "worldSpace": false
+}

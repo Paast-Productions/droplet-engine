@@ -54,6 +54,7 @@ project "Engine"
         "json",
         "tracy",
         "VulkanMemoryAllocator",
+        "SPIRV-Cross",
         "Jolt",
         "Assimp",
         "SDL",
@@ -71,6 +72,10 @@ project "Engine"
         "../include/**.hpp",
         "../include/**.inl",
         "../src/**.cpp",
+    }
+    
+    removefiles {
+        "../src/Debug/TracyTrackedAlloc.cpp"
     }
 
     --pchheader "%{prj.location}/EnginePCH.hpp"

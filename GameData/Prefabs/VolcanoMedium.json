@@ -9,10 +9,21 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Geyser",
                         "meshGUID": 15770750368057616550,
                         "tcs": 0,
@@ -21,6 +32,7 @@
                         "tesName": "",
                         "textureDisplayName": "Geyser",
                         "textureGUID": 1546286907408242686,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -30,7 +42,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2482,
+            "id": 1490,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -49,7 +61,8 @@
                     2.0,
                     2.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -59,10 +72,21 @@
                 {
                     "active": false,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 4700928726894490275,
                         "fsName": "Screen.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Cube",
                         "meshGUID": 17470227938033865898,
                         "tcs": 0,
@@ -71,6 +95,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -93,7 +118,8 @@
                         "obbOffZ0": 0.0,
                         "obbRotX0": 0.0,
                         "obbRotY0": -0.0,
-                        "obbRotZ0": 0.0
+                        "obbRotZ0": 0.0,
+                        "scaleTriggersWithNode": true
                     },
                     "id": 5,
                     "type": "TriggerComponent"
@@ -106,7 +132,8 @@
                             0.0,
                             0.0,
                             1.0
-                        ]
+                        ],
+                        "zone": 1
                     },
                     "id": 4,
                     "type": "HazardComponent"
@@ -114,7 +141,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "",
+                        "data": "{\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"outsideTemp\":150,\"damageScaling\":5}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -122,7 +149,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2483,
+            "id": 1491,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -137,435 +164,262 @@
                     0.0
                 ],
                 "scale": [
-                    2.0,
-                    8.0,
-                    2.0
+                    1.0,
+                    1.0,
+                    1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
-            "children": [
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 64,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Particle",
-                                "meshGUID": 1127962353778719569,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 4,
-                    "id": 2485,
-                    "name": "Heat Particle",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 64,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Particle",
-                                "meshGUID": 1127962353778719569,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 4,
-                    "id": 2486,
-                    "name": "Heat Particle",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 64,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Particle",
-                                "meshGUID": 1127962353778719569,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 4,
-                    "id": 2487,
-                    "name": "Heat Particle",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 64,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Particle",
-                                "meshGUID": 1127962353778719569,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 4,
-                    "id": 2488,
-                    "name": "Heat Particle",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 64,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Particle",
-                                "meshGUID": 1127962353778719569,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 4,
-                    "id": 2489,
-                    "name": "Heat Particle",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 64,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Particle",
-                                "meshGUID": 1127962353778719569,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 4,
-                    "id": 2490,
-                    "name": "Heat Particle",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 64,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Particle",
-                                "meshGUID": 1127962353778719569,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 4,
-                    "id": 2491,
-                    "name": "Heat Particle",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0000009536743164,
-                            1.0000003576278687,
-                            1.0000016689300537
-                        ]
-                    }
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 64,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Particle",
-                                "meshGUID": 1127962353778719569,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 4,
-                    "id": 2492,
-                    "name": "Heat Particle",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0000009536743164,
-                            1.0000003576278687,
-                            1.0000016689300537
-                        ]
-                    }
-                }
-            ],
+            "children": [],
             "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"grav\":{\"z\":0,\"x\":0,\"y\":0.08500000089407},\"velRange\":{\"min\":{\"z\":-0.30000001192093,\"x\":-0.30000001192093,\"y\":0.89999997615814},\"max\":{\"z\":0.30000001192093,\"x\":0.30000001192093,\"y\":2.5}},\"space\":0,\"lifetimeRange\":{\"min\":2.5,\"max\":5.5},\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}},\"sizeRange\":{\"min\":1,\"max\":3}}",
-                        "filepath": "HazardEffect.lua"
+                        "acceleration": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "angularVelocityRange": [
+                            0.0,
+                            0.0
+                        ],
+                        "aspectRange": [
+                            1.0,
+                            1.0
+                        ],
+                        "billboardOffset": [
+                            0.0,
+                            0.0
+                        ],
+                        "bursts": [],
+                        "colorOverLifetime": [
+                            {
+                                "color": [
+                                    0.3137255012989044,
+                                    0.3137255012989044,
+                                    0.3137255012989044,
+                                    1.0
+                                ],
+                                "time": 0.0
+                            },
+                            {
+                                "color": [
+                                    0.03921568766236305,
+                                    0.03921568766236305,
+                                    0.03921568766236305,
+                                    1.0
+                                ],
+                                "time": 1.0
+                            }
+                        ],
+                        "coneAngle": 25.0,
+                        "direction": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "directionMode": 1,
+                        "directionSpread": 14.0,
+                        "duration": 5.0,
+                        "emissionRate": 10.0,
+                        "emissionRateOverDistance": 0.0,
+                        "emissionRateRange": [
+                            5.0,
+                            15.0
+                        ],
+                        "emissionShape": 0,
+                        "fsDisplayName": "Particle.FS",
+                        "fsGUID": 1836046263311467133,
+                        "gravityModifier": 0.0,
+                        "gsDisplayName": "Particle.GS",
+                        "gsGUID": 698209572438075209,
+                        "inheritVelocity": 0.0,
+                        "lifetimeRange": [
+                            4.0,
+                            6.0
+                        ],
+                        "looping": true,
+                        "maxParticles": 1000,
+                        "orbitPoints": [],
+                        "particleSheet": false,
+                        "playOnAwake": true,
+                        "randomSeed": 220246503,
+                        "randomSeedEachPlay": false,
+                        "randomizeEmissionRate": false,
+                        "rotationOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        0.0
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        0.0
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "rotationRange": [
+                            0.0,
+                            0.0
+                        ],
+                        "shapeBoxSize": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "shapeRadius": 1.0,
+                        "sheetColumns": 1,
+                        "sheetRows": 1,
+                        "simulationSpace": 1,
+                        "sizeOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        1.0
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        1.4901961088180542
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        1.4901961088180542
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        1.4901961088180542
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "sizeRange": [
+                            0.30000001192092896,
+                            0.6000000238418579
+                        ],
+                        "sortIterations": 10,
+                        "speedRange": [
+                            4.0,
+                            4.0
+                        ],
+                        "startColorMode": 1,
+                        "startColorRange": [
+                            [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ],
+                            [
+                                1.0,
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        ],
+                        "startDelay": 0.0,
+                        "targetPoint": [
+                            0.0,
+                            5.0,
+                            0.0
+                        ],
+                        "textureDisplayName": "Particle3",
+                        "textureGUID": 4163730993792720461,
+                        "tileIndex": 0,
+                        "tileRange": [
+                            0,
+                            0
+                        ],
+                        "tileSelection": 0,
+                        "timeScale": 1.0,
+                        "transparent": true,
+                        "turbulenceFrequency": 1.0,
+                        "turbulenceStrength": 0.0,
+                        "updateRate": 0.0,
+                        "velocityOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        1.0
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        1.0
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        0.8627451062202454
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        0.8627451062202454
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        0.8627451062202454
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "vsDisplayName": "Particle.VS",
+                        "vsGUID": 697027261207849031
                     },
                     "id": 1,
-                    "type": "ScriptComponent"
+                    "type": "ParticleEmitterComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 2484,
-            "name": "Heat ParticleSystem",
+            "id": 1512,
+            "name": "Particles",
             "transform": {
                 "position": [
                     0.0,
-                    2.0745980739593506,
+                    0.0,
                     0.0
                 ],
                 "rotation": [
@@ -575,23 +429,70 @@
                     0.0
                 ],
                 "scale": [
-                    0.9999991059303284,
-                    0.9999997019767761,
-                    0.9999983906745911
+                    1.0,
+                    1.0,
+                    1.0
                 ]
-            }
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 0.6399999856948853,
+                        "outerAngle": 30.0,
+                        "range": 20.0,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1513,
+            "name": "Light",
+            "transform": {
+                "position": [
+                    0.0,
+                    2.140000104904175,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 2481,
+    "id": 1489,
     "name": "VolcanoMedium",
     "transform": {
         "position": [
-            -2.551513671875,
-            -8.823455810546875,
-            -10.491171836853027
+            12.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,
@@ -604,5 +505,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }

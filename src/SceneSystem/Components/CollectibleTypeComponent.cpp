@@ -70,43 +70,41 @@ void CollectibleTypeComponent::RenderUIImpl()
     const char *itemNames[] =
     {
         "Wood",
-        "Stone",
-        "Steel",
         "Metal",
         "Copper",
         "Tin",
-        "Lead",
         "Goo",
+        "ExplosiveShell",
+        "Gunpowder",
         "Broken Engine Part",
         "Repaired Engine Part",
-        "Antenna1",
-        "Antenna2",
-        "Hull1",
-        "Hull2",
-        "Jets",
-        "Heater",
-        "HeatSink"
+        "RangeUpgrade",
+        "RangeUpgrade2",
+        "PressureUpgrade",
+        "PressureUpgrade2",
+        "FreezeUpgrade",
+        "HeatUpgrade",
+        "BombUpgrade"
     };
 
     Game::ItemId itemIds[] =
     {
         Game::Items::Wood,
-        Game::Items::Stone,
-        Game::Items::Steel,
         Game::Items::Metal,
         Game::Items::Copper,
         Game::Items::Tin,
-        Game::Items::Lead,
         Game::Items::Goo,
+        Game::Items::ExplosiveShell,
+		Game::Items::Gunpowder,
         Game::Items::BrokenEnginePart,
         Game::Items::RepairedEnginePart,
-        Game::Items::Antenna1,
-        Game::Items::Antenna2,
-        Game::Items::Hull1,
-        Game::Items::Hull2,
-        Game::Items::Jets,
-        Game::Items::Heater,
-        Game::Items::HeatSink
+        Game::Items::RangeUpgrade,
+        Game::Items::RangeUpgrade2,
+        Game::Items::PressureUpgrade,
+        Game::Items::PressureUpgrade2,
+        Game::Items::FreezeUpgrade,
+        Game::Items::HeatUpgrade,
+        Game::Items::BombUpgrade
     };
 
     int currentItem = -1;

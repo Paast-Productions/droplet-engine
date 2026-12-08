@@ -1,5 +1,13 @@
 {
+    "gravity": [
+        0.0,
+        -9.8100004196167,
+        0.0
+    ],
     "name": "pressure",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
     "roots": [
         {
             "active": true,
@@ -12,8 +20,8 @@
                         "damage": 0.5,
                         "direction": [
                             0.0,
-                            -1.0,
-                            0.0
+                            0.0,
+                            1.0
                         ],
                         "zone": 1
                     },
@@ -35,7 +43,8 @@
                         "obbOffZ0": 0.0,
                         "obbRotX0": 0.0,
                         "obbRotY0": -0.0,
-                        "obbRotZ0": 0.0
+                        "obbRotZ0": 0.0,
+                        "scaleTriggersWithNode": true
                     },
                     "id": 2,
                     "type": "TriggerComponent"
@@ -43,10 +52,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Cube",
                         "meshGUID": 0,
                         "tcs": 0,
@@ -55,6 +75,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -73,7 +94,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1,
+            "id": 39,
             "name": "pressure hazzard",
             "transform": {
                 "position": [
@@ -92,7 +113,8 @@
                     20.0,
                     20.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -102,10 +124,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Cube",
                         "meshGUID": 17470227938033865898,
                         "tcs": 0,
@@ -114,6 +147,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -123,7 +157,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2,
+            "id": 40,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -142,7 +176,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -152,10 +187,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Cube",
                         "meshGUID": 17470227938033865898,
                         "tcs": 0,
@@ -164,6 +210,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -173,7 +220,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 4,
+            "id": 41,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -192,7 +239,8 @@
                     5.893373966217041,
                     4.785155773162842
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -202,10 +250,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Seafloor",
                         "meshGUID": 783955779018406974,
                         "tcs": 0,
@@ -214,6 +273,7 @@
                         "tesName": "",
                         "textureDisplayName": "White",
                         "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -223,7 +283,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5,
+            "id": 42,
             "name": "Seafloor",
             "transform": {
                 "position": [
@@ -242,7 +302,62 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 32,
+            "drawLayer": 1,
+            "id": 43,
+            "name": "Drone",
+            "prefab": "Drone.json",
+            "transform": {
+                "position": [
+                    -4.492437362670898,
+                    1.9567177295684814,
+                    2.780050754547119
+                ],
+                "rotation": [
+                    0.02799168787896633,
+                    0.0,
+                    0.9996081590652466,
+                    0.0
+                ],
+                "scale": [
+                    1.0000039339065552,
+                    1.0,
+                    1.0000039339065552
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 256,
+            "drawLayer": 1,
+            "id": 55,
+            "name": "Explosive area",
+            "prefab": "GameData\\Prefabs\\Explosive area.json",
+            "transform": {
+                "position": [
+                    18.7632999420166,
+                    10.793002128601074,
+                    1.0387599468231201
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    7.444498538970947,
+                    7.444498538970947,
+                    6.972805500030518
+                ]
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -252,106 +367,46 @@
                 {
                     "active": true,
                     "data": {
-                        "health": 100.0,
-                        "hullIntegrity": 100.0,
-                        "maxHealth": 100.0,
-                        "maxHullIntegrity": 100.0
-                    },
-                    "id": 1,
-                    "type": "HealthComponent"
-                },
-                {
-                    "active": true,
-                    "data": {},
-                    "id": 3,
-                    "type": "PlayerComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "meshDisplayName": "Drone",
-                        "meshGUID": 11502053657790986835,
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Gunpowder",
+                        "meshGUID": 2208644655644570476,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
-                        "textureDisplayName": "White",
-                        "textureGUID": 13855953862202670664,
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
-                    "id": 5,
+                    "id": 1,
                     "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "DroneControl.lua"
-                    },
-                    "id": 7,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "autoRender": true,
-                        "camera": {
-                            "fov": 45.0,
-                            "planes": [
-                                0.10000000149011612,
-                                100.0
-                            ]
-                        },
-                        "clearColor": [
-                            0.0,
-                            0.0,
-                            0.30000001192092896,
-                            1.0
-                        ],
-                        "drawLayerMask": 65535,
-                        "priority": 0,
-                        "resolution": [
-                            256,
-                            256
-                        ]
-                    },
-                    "id": 2,
-                    "type": "CameraComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "h": 0.10000000149011612,
-                        "halfExtentsX": 0.0,
-                        "halfExtentsY": 0.0,
-                        "halfExtentsZ": 0.0,
-                        "layer": 1,
-                        "meshGUID": 0,
-                        "motionType": 2,
-                        "offsetX": 0.0,
-                        "offsetY": 0.0,
-                        "offsetZ": 0.0,
-                        "r": 1.0,
-                        "shapeType": 7
-                    },
-                    "id": 8,
-                    "type": "PhysicsComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 6,
-            "name": "drone",
+            "id": 57,
+            "name": "Gunpowder",
             "transform": {
                 "position": [
-                    0.0,
-                    0.0,
-                    0.0
+                    -15.34808349609375,
+                    -33.277957916259766,
+                    17.11025619506836
                 ],
                 "rotation": [
                     1.0,
@@ -364,7 +419,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "version": 1

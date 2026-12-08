@@ -1,4 +1,6 @@
-import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/PushConstants.md.slang";
+import "Modules/View.md.slang"; // the view's camera, time and lights
+import "Modules/GpuBuffers.md.slang";
 
 struct FSInput 
 {
@@ -17,23 +19,21 @@ struct LightData
     float4 directionAndCos;
     float outerCos;
     uint32_t type;
+    uint2 padding;
 }
-
-layout(set = 1, binding = 0) StructuredBuffer<LightData> lights;
 
 [shader("fragment")]
 float4 main(FSInput vertIn) : SV_TARGET
 {
-    float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y));
+    float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y)) * pc.color;
     
     clip(color.w - 0.5);
 
     float3 totalLighting = float3(0.0, 0.0, 0.0);
 
-    for (int i = 0; i < pc.lightCount; i++)
+    for (int i = 0; i < camera.lightCount; i++)
     {
-        LightData light = lights[i];
-
+        LightData light = LoadElement<LightData>(camera.lightBuffer, i);
 
         float3 lightPos = light.positionAndRange.xyz;
         float3 lightColor = light.colorAndIntensity.xyz;
@@ -73,7 +73,8 @@ float4 main(FSInput vertIn) : SV_TARGET
         totalLighting += lighting * coneAttenuation;
     }
 
-    color.xyz *= totalLighting;
+    const float3 lighting = 0.1 + totalLighting;
+    color.xyz *= lighting;
 
     return color;
 }

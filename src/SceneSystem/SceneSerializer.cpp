@@ -115,6 +115,8 @@ std::shared_ptr<Node> Droplet::Scene::SceneSerializer::DeserializeLonsesomeNode(
 
     auto node = p_scene.AddNode(p_json["name"]);
 
+	bool isWorldSpace = p_json.value("worldSpace", false);
+
     if (p_json.contains("drawLayer"))
     {
         uint16_t drawLayerValue = p_json["drawLayer"];
@@ -131,30 +133,33 @@ std::shared_ptr<Node> Droplet::Scene::SceneSerializer::DeserializeLonsesomeNode(
     {
         node->SetActiveSelf(p_json["active"]);
     }
-    
-    DeserializeTransform(p_json["transform"], node->GetTransform());
+
+    DeserializeTransform(p_json["transform"], node->GetTransform(), isWorldSpace);
     if (p_overridePosition.has_value())
     {
         node->GetTransform().SetPosition(*p_overridePosition);
     }
 
-    SerializationContext nullContext;
     std::shared_ptr<Droplet::Scene::Scene> scenePtr = p_scene.shared_from_this();
+
+    SerializationContext context;
 
     for (const auto componentJson : p_json["components"])
     {
-        DeserializeComponent(componentJson, node, p_json["id"], nullContext);
+        DeserializeComponent(componentJson, node, p_json["id"], context);
     }
     for (const auto childJson : p_json["children"])
     {
-        DeserializeNode(childJson, node, scenePtr, nullContext);
+        DeserializeNode(childJson, node, scenePtr, context);
     }
+
+    context.ResolveAllReferences();
 
     return node;
 }
 
 
-nlohmann::json SceneSerializer::SerializeNode(const Node &p_node, bool p_undoPrefab, bool p_undoPrefabRecursively)
+nlohmann::json SceneSerializer::SerializeNode(const Node &p_node, bool p_undoPrefab, bool p_undoPrefabRecursively, bool p_worldSpace)
 {
     nlohmann::json json;
 
@@ -163,7 +168,8 @@ nlohmann::json SceneSerializer::SerializeNode(const Node &p_node, bool p_undoPre
     json["active"] = p_node.IsActiveSelf();
     json["drawLayer"] = static_cast<uint16_t>(p_node.GetDrawLayer());
     json["collisionLayerMask"] = static_cast<uint16_t>(p_node.GetCollisionLayerMask());
-    json["transform"] = SerializeTransform(p_node.GetTransform());
+    json["transform"] = SerializeTransform(p_node.GetTransform(), p_worldSpace);
+	json["worldSpace"] = p_worldSpace;
 
     if (p_node.IsPrefab() && !p_undoPrefab)
     {
@@ -227,7 +233,7 @@ void SceneSerializer::DeserializeNode(const nlohmann::json& p_json, std::shared_
             node->SetActiveSelf(p_json["active"]);
         }
 	    
-	    DeserializeTransform(p_json["transform"], node->GetTransform());
+	    DeserializeTransform(p_json["transform"], node->GetTransform(), false);
 	}
     else
     {
@@ -251,7 +257,7 @@ void SceneSerializer::DeserializeNode(const nlohmann::json& p_json, std::shared_
             node->SetCollisionLayerMask(static_cast<CollisionLayer>(collisionLayerMaskValue));
         }
         
-        DeserializeTransform(p_json["transform"], node->GetTransform());
+        DeserializeTransform(p_json["transform"], node->GetTransform(), false);
 
         if (p_json.contains("children"))
         {
@@ -297,23 +303,29 @@ void Droplet::Scene::SceneSerializer::DeserializeComponent(const nlohmann::json 
     sharedComponent->Deserialize(p_json);
 
     std::uint64_t ID = p_json["id"];
-    p_context.RegisterCopmonent(p_serializedNodeID, ID, sharedComponent);
+    p_context.RegisterComponent(p_serializedNodeID, ID, sharedComponent);
 }
 
-nlohmann::json SceneSerializer::SerializeTransform( const Transform &p_transform)
+nlohmann::json SceneSerializer::SerializeTransform( const Transform &p_transform, bool p_worldSpace)
 {
     nlohmann::json json;
+
+	Transform::Space space = p_worldSpace ? Transform::Space::World : Transform::Space::Local;
+
+	glm::vec3 position = p_transform.GetPosition(space);
+	glm::quat rotation = p_transform.GetRotation(space);
+	glm::vec3 scale = p_transform.GetScale();
     
-    json["position"] = { p_transform.GetPosition().x, p_transform.GetPosition().y, p_transform.GetPosition().z };
+    json["position"] = { position.x, position.y, position.z };
 
-    json["rotation"] = { p_transform.GetRotation().w , p_transform.GetRotation().x, p_transform.GetRotation().y, p_transform.GetRotation().z };
+    json["rotation"] = { rotation.w , rotation.x, rotation.y, rotation.z };
 
-    json["scale"] = { p_transform.GetScale().x, p_transform.GetScale().y, p_transform.GetScale().z };
+    json["scale"] = { scale.x, scale.y, scale.z };
 
     return json;
 }
 
-void SceneSerializer::DeserializeTransform(const nlohmann::json& p_json, Transform& p_transform)
+void SceneSerializer::DeserializeTransform(const nlohmann::json& p_json, Transform& p_transform, bool p_isWorldSpace)
 {
     if (!p_json.contains("scale"))
     {
@@ -337,7 +349,9 @@ void SceneSerializer::DeserializeTransform(const nlohmann::json& p_json, Transfo
 
     glm::vec3 scale = glm::vec3(p_json["scale"][0], p_json["scale"][1], p_json["scale"][2]);
 
-    p_transform.SetPosition(position);
-    p_transform.SetRotation(rotation);
+	Transform::Space space = p_isWorldSpace ? Transform::Space::World : Transform::Space::Local;
+
+    p_transform.SetPosition(position, space);
+    p_transform.SetRotation(rotation, space);
     p_transform.SetScale(scale);
 }

@@ -1,4 +1,6 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang"; // the view's camera, time and lights
+import "Modules/GpuBuffers.md.slang";
 
 struct FSInput
 {
@@ -16,6 +18,7 @@ struct LightData
     float4 directionAndCos;
     float outerCos;
     uint32_t type;
+    uint2 padding;
 }
 
 layout(set = 1, binding = 0) StructuredBuffer<LightData> lights;
@@ -119,7 +122,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     // Two offset flows, each advancing along its own direction and resetting when its cell wraps.
     // Their weights sum to 1 and go to 0 at the wrap, so direction changes are seamless.
     // The offsets depend only on time, so both noise samples below share them.
-    float tt = pc.time * DIRECTION_RATE;
+    float tt = camera.time * DIRECTION_RATE;
     float ph1 = frac(tt);
     float ph2 = frac(tt + 0.5);
     float w1 = 1.0 - abs(2.0 * ph1 - 1.0);
@@ -133,7 +136,7 @@ float4 main(FSInput vertIn) : SV_TARGET
 
     // Thicken the view at grazing angles.
     float3 normal = normalize(vertIn.fragNormal.xyz);
-    float3 camToFrag = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
+    float3 camToFrag = normalize(camera.position.xyz - vertIn.wPos.xyz);
     float facing = abs(dot(normal, camToFrag));
     float grazing = 1.0 - facing;
     grazing = grazing * grazing * grazing;
@@ -142,51 +145,64 @@ float4 main(FSInput vertIn) : SV_TARGET
 
     float3 color = BASE_COLOR * (0.8 + 0.4 * n1);
 
-    float3 totalLighting = float3(0.0, 0.0, 0.0);
+    const float tintRange = max(pc.effectStrength, 0.0f);
+    const float tintAmount = tintRange > 0.0f ? saturate(pow(length(camera.position.xyz - vertIn.wPos.xyz) / tintRange, 1.0)) : 0.0f;
 
-    for (int i = 0; i < pc.lightCount; i++)
+    if (tintAmount < 1.0f)
     {
-        LightData light = lights[i];
+        float3 totalLighting = float3(0.0, 0.0, 0.0);
 
-        float3 lightPos = light.positionAndRange.xyz;
-        float3 lightColor = light.colorAndIntensity.xyz;
-
-        float intensity = light.colorAndIntensity.w;
-        float range = light.positionAndRange.w;
-
-        float3 toLight = lightPos - vertIn.wPos.xyz;
-        float distanceToLight = length(toLight);
-
-        float3 L = toLight / max(distanceToLight, 0.0001);
-        float3 N = normalize(vertIn.fragNormal.xyz);
-
-        float coneAttenuation = 1.0;
-
-        if (light.type == 1)
+        for (int i = 0; i < camera.lightCount; i++)
         {
-            float theta = dot(light.directionAndCos.xyz, -L);
+            LightData light = LoadElement<LightData>(camera.lightBuffer, i);
 
-            coneAttenuation = smoothstep(
-                light.outerCos,
-                light.directionAndCos.w,
-                theta
+            float3 lightPos = light.positionAndRange.xyz;
+            float3 lightColor = light.colorAndIntensity.xyz;
+
+            float intensity = light.colorAndIntensity.w;
+            float range = light.positionAndRange.w;
+
+            float3 toLight = lightPos - vertIn.wPos.xyz;
+            float distanceToLight = length(toLight);
+
+            float3 L = toLight / max(distanceToLight, 0.0001);
+            float3 N = normalize(vertIn.fragNormal.xyz);
+
+            float coneAttenuation = 1.0;
+
+            if (light.type == 1)
+            {
+                float theta = dot(light.directionAndCos.xyz, -L);
+
+                coneAttenuation = smoothstep(
+                    light.outerCos,
+                    light.directionAndCos.w,
+                    theta
+                );
+            }
+
+            float diffuse = saturate(dot(N, L));
+
+            float attenuation = saturate(
+                1.0 - distanceToLight / max(range, 0.0001)
             );
+
+            attenuation *= attenuation;
+
+            float3 lighting = diffuse * lightColor * intensity * attenuation;
+
+            totalLighting += lighting * coneAttenuation;
         }
 
-        float diffuse = saturate(dot(N, L));
+        const float3 lighting = 0.25 + totalLighting;
+        color.xyz *= lighting;
 
-        float attenuation = saturate(
-            1.0 - distanceToLight / max(range, 0.0001)
-        );
-
-        attenuation *= attenuation;
-
-        float3 lighting = diffuse * lightColor * intensity * attenuation;
-
-        totalLighting += lighting * coneAttenuation;
+        color = lerp(color, camera.clearColor.xyz, tintAmount);
     }
-
-    color.xyz *= totalLighting;
+    else
+    {
+        color = camera.clearColor.xyz;
+    }
 
     return float4(saturate(color), alpha);
 }

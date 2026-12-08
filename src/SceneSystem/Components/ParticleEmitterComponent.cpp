@@ -2,6 +2,7 @@
 
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Scene.hpp>
+#include <SceneSystem/Serialization/SerializationContext.hpp>
 #include <Time.hpp>
 #include <resource/ResourceManager.hpp>
 #include <SceneSystem/SceneResourceLoad.hpp>
@@ -14,6 +15,7 @@
 #include <cmath>
 #include <algorithm>
 #include <cstddef>
+#include <NodeSlot.hpp>
 
 using namespace Droplet;
 using namespace Droplet::Math;
@@ -67,6 +69,26 @@ ParticleEmitterComponent::ScalarCurve ParticleEmitterComponent::MakeDefaultCurve
 		{ glm::vec2(1.0f, value), glm::vec2(1.0f, value), glm::vec2(1.0f, value) }
 	};
 	return curve;
+}
+
+void ParticleEmitterComponent::SortAlongVector(const glm::vec3 &p_vec, int p_iterations)
+{
+	for (int iter = 0; iter < p_iterations; ++iter)
+	{
+		bool swapped = false;
+		for (std::size_t i = 1; i < m_particles.size(); ++i)
+		{
+			const float dotPrev = glm::dot(m_particles[i - 1].position, p_vec);
+			const float dotCurr = glm::dot(m_particles[i].position, p_vec);
+			if (dotPrev < dotCurr)
+			{
+				std::swap(m_particles[i - 1], m_particles[i]);
+				swapped = true;
+			}
+		}
+		if (!swapped)
+			break;
+	}
 }
 
 void ParticleEmitterComponent::StartImpl()
@@ -133,6 +155,23 @@ void ParticleEmitterComponent::Emit(uint32_t count)
 		SpawnParticle();
 }
 
+void ParticleEmitterComponent::AddVelocity(const glm::vec3 &velocity)
+{
+	for (Particle &particle : m_particles)
+	{
+		particle.velocity += velocity;
+	}
+}
+
+void ParticleEmitterComponent::AddVelocityTowardsPoint(const glm::vec3 &point, float strength)
+{
+	for (Particle &particle : m_particles)
+	{
+		glm::vec3 direction = glm::normalize(point - particle.position);
+		particle.velocity += direction * strength;
+	}
+}
+
 void ParticleEmitterComponent::SetDuration(float duration) { m_duration = std::max(0.001f, duration); }
 void ParticleEmitterComponent::SetLooping(bool looping) { m_looping = looping; }
 void ParticleEmitterComponent::SetPlayOnAwake(bool playOnAwake) { m_playOnAwake = playOnAwake; }
@@ -162,8 +201,8 @@ void ParticleEmitterComponent::SetEmissionRateRange(const FloatRange &range)
 void ParticleEmitterComponent::SetInheritVelocity(float inheritVelocity) { m_inheritVelocity = std::max(0.0f, inheritVelocity); }
 void ParticleEmitterComponent::SetLifetimeRange(const FloatRange &range) { m_lifetimeRange = { std::max(0.001f, range.min), std::max(0.001f, range.max) }; }
 void ParticleEmitterComponent::SetSpeedRange(const FloatRange &range) { m_speedRange = range; }
-void ParticleEmitterComponent::SetWidthRange(const FloatRange &range) { m_widthRange = { std::max(0.0f, range.min), std::max(0.0f, range.max) }; }
-void ParticleEmitterComponent::SetHeightRange(const FloatRange &range) { m_heightRange = { std::max(0.0f, range.min), std::max(0.0f, range.max) }; }
+void ParticleEmitterComponent::SetSizeRange(const FloatRange &range) { m_sizeRange = { std::max(0.0f, range.min), std::max(0.0f, range.max) }; }
+void ParticleEmitterComponent::SetAspectRange(const FloatRange &range) { m_aspectRange = { std::max(0.0f, range.min), std::max(0.0f, range.max) }; }
 void ParticleEmitterComponent::SetRotationRange(const FloatRange &range) { m_rotationRange = range; }
 void ParticleEmitterComponent::SetBillboardOffset(const glm::vec2 &offset) { m_billboardOffset = offset; }
 void ParticleEmitterComponent::SetAngularVelocityRange(const FloatRange &range) { m_angularVelocityRange = range; }
@@ -424,9 +463,13 @@ glm::vec3 ParticleEmitterComponent::RandomDirectionForEmission()
 	switch (m_emissionShape)
 	{
 	case EmissionShape::Sphere:
+	case EmissionShape::SphereShell:
 	case EmissionShape::Hemisphere:
+	case EmissionShape::HemisphereShell:
 	case EmissionShape::Circle:
+	case EmissionShape::CircleShell:
 		return RandomUnitSphere();
+
 	case EmissionShape::Cone:
 	{
 		const float coneAngle = glm::radians(m_coneAngle);
@@ -435,8 +478,10 @@ glm::vec3 ParticleEmitterComponent::RandomDirectionForEmission()
 		const float planar = std::sin(std::acos(z));
 		return glm::normalize(glm::vec3(planar * std::cos(angle), planar * std::sin(angle), z));
 	}
+
 	case EmissionShape::Box:
 		return RandomUnitSphere();
+
 	default:
 		return RandomUnitSphere();
 	}
@@ -448,27 +493,35 @@ glm::vec3 ParticleEmitterComponent::RandomPointInEmissionVolume()
 	switch (m_emissionShape)
 	{
 	case EmissionShape::Sphere:
+	case EmissionShape::SphereShell:
 		return RandomUnitSphere() * (m_shapeRadius * std::cbrt(RandomFloat(0.0f, 1.0f)));
+
 	case EmissionShape::Hemisphere:
+	case EmissionShape::HemisphereShell:
 	{
 		glm::vec3 point = RandomUnitSphere() * (m_shapeRadius * std::cbrt(RandomFloat(0.0f, 1.0f)));
 		point.z = std::abs(point.z);
 		return point;
 	}
+
 	case EmissionShape::Box:
 		return {
 			RandomFloat(-m_shapeBoxSize.x, m_shapeBoxSize.x) * 0.5f,
 			RandomFloat(-m_shapeBoxSize.y, m_shapeBoxSize.y) * 0.5f,
 			RandomFloat(-m_shapeBoxSize.z, m_shapeBoxSize.z) * 0.5f
 		};
+
 	case EmissionShape::Cone:
 		return RandomDirectionForEmission() * RandomFloat(0.0f, m_shapeRadius);
+
 	case EmissionShape::Circle:
+	case EmissionShape::CircleShell:
 	{
 		const float angle = RandomFloat(0.0f, glm::two_pi<float>());
 		const float distance = m_shapeRadius * std::sqrt(RandomFloat(0.0f, 1.0f));
 		return { distance * std::cos(angle), distance * std::sin(angle), 0.0f };
 	}
+
 	case EmissionShape::Point:
 	default:
 		return glm::vec3(0.0f);
@@ -482,17 +535,31 @@ void ParticleEmitterComponent::SpawnParticle()
 
 	glm::vec3 localPosition(0.0f);
 	glm::vec3 direction = RandomUnitSphere();
+
 	switch (m_emissionShape)
 	{
 	case EmissionShape::Sphere:
-		localPosition = RandomUnitSphere() * m_shapeRadius;
+		localPosition = RandomUnitSphere() * std::sqrt(RandomFloat()) * m_shapeRadius;
 		direction = glm::normalize(localPosition);
 		break;
+
+	case EmissionShape::SphereShell:
+		localPosition = glm::normalize(RandomUnitSphere()) * m_shapeRadius;
+		direction = glm::normalize(localPosition);
+		break;
+
 	case EmissionShape::Hemisphere:
-		localPosition = RandomUnitSphere() * m_shapeRadius;
+		localPosition = RandomUnitSphere() * std::sqrt(RandomFloat()) * m_shapeRadius;
 		localPosition.z = std::abs(localPosition.z);
 		direction = glm::normalize(localPosition);
 		break;
+
+	case EmissionShape::HemisphereShell:
+		localPosition = glm::normalize(RandomUnitSphere()) * m_shapeRadius;
+		localPosition.z = std::abs(localPosition.z);
+		direction = glm::normalize(localPosition);
+		break;
+
 	case EmissionShape::Box:
 		localPosition = {
 			RandomFloat(-m_shapeBoxSize.x, m_shapeBoxSize.x) * 0.5f,
@@ -500,14 +567,22 @@ void ParticleEmitterComponent::SpawnParticle()
 			RandomFloat(-m_shapeBoxSize.z, m_shapeBoxSize.z) * 0.5f
 		};
 		break;
+
 	case EmissionShape::Cone:
 		localPosition = glm::vec3(0.0f);
 		direction = RandomDirectionForEmission();
 		break;
+
 	case EmissionShape::Circle:
 		direction = RandomUnitSphere();
-		localPosition = glm::normalize(glm::vec3(direction.x, direction.y, 0.0f)) * RandomFloat(0.0f, m_shapeRadius);
+		localPosition = glm::normalize(glm::vec3(direction.x, direction.y, 0.0f)) * std::sqrt(RandomFloat()) * m_shapeRadius;
 		break;
+
+	case EmissionShape::CircleShell:
+		direction = RandomUnitSphere();
+		localPosition = glm::normalize(glm::vec3(direction.x, direction.y, 0.0f)) * m_shapeRadius;
+		break;
+
 	case EmissionShape::Point:
 	default:
 		break;
@@ -515,6 +590,8 @@ void ParticleEmitterComponent::SpawnParticle()
 
 	if (m_directionMode == DirectionMode::Fixed)
 		direction = RandomDirectionInCone(NormalizeOr(m_direction, glm::vec3(0.0f, 1.0f, 0.0f)), m_directionSpread);
+	else if (m_directionMode == DirectionMode::Random)
+		direction = NormalizeOr(RandomUnitSphere(), glm::vec3(0.0f, 1.0f, 0.0f));
 
 	const bool aimed = m_directionMode == DirectionMode::TowardsPoint || m_directionMode == DirectionMode::RandomPointInShape;
 	glm::vec3 targetLocal = m_targetPoint;
@@ -551,7 +628,16 @@ void ParticleEmitterComponent::SpawnParticle()
 	particle.velocity = worldDirection * speed;
 	if (m_simulationSpace == SimulationSpace::World)
 		particle.velocity += m_emitterVelocity * m_inheritVelocity;
-	particle.baseSize = glm::vec2(RandomFloat(m_widthRange.min, m_widthRange.max), RandomFloat(m_heightRange.min, m_heightRange.max));
+	float size = RandomFloat(m_sizeRange.min, m_sizeRange.max);
+	float aspect = 1.0f;
+	// Randomize aspect, avoiding bias towards aspects above 1.0 (ex: range 0.5-1.0 should be the same as 1.0-2.0)
+	if (m_aspectRange.min > 0.0f && m_aspectRange.max > 0.0f)
+	{
+		const float logMin = std::log(m_aspectRange.min);
+		const float logMax = std::log(m_aspectRange.max);
+		aspect = std::exp(RandomFloat(logMin, logMax));
+	}
+	particle.baseSize = glm::vec2(size * aspect, size);
 	particle.size = particle.baseSize;
 	particle.rotation = glm::radians(RandomFloat(m_rotationRange.min, m_rotationRange.max));
 	particle.angularVelocity = glm::radians(RandomFloat(m_angularVelocityRange.min, m_angularVelocityRange.max));
@@ -619,12 +705,10 @@ float ParticleEmitterComponent::EvaluateCurve(const ScalarCurve &curve, float no
 
 void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 {
-	m_updateAccumulator += deltaTime * m_timeScale;
+	m_updateAccumulator += deltaTime;
 	const float updateInterval = m_updateRate > 0.0f ? 1.0f / m_updateRate : 0.0f;
 	if (m_updateAccumulator < updateInterval)
 	{
-		if (m_debugDraw)
-			DrawDebugParticles();
 		return;
 	}
 
@@ -632,11 +716,10 @@ void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 	deltaTime = m_updateAccumulator;
 	m_updateAccumulator = 0.0f;
 
+	deltaTime *= m_timeScale;
+
 	const glm::vec3 displacement = UpdateOwnerMotion(deltaTime);
 	UpdateParticles(deltaTime);
-
-	if (m_debugDraw)
-		DrawDebugParticles();
 
 	if (!m_playing)
 		return;
@@ -670,6 +753,11 @@ void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 	uint32_t toEmit = static_cast<uint32_t>(m_emissionAccumulator);
 	m_emissionAccumulator -= static_cast<float>(toEmit);
 	Emit(toEmit);
+
+	if (auto sortingTarget = m_sortingTargetRef.GetTarget(); sortingTarget && m_sortingIterations > 0)
+	{
+		SortAlongVector(sortingTarget->GetTransform().GetForward(Transform::Space::World), m_sortingIterations);
+	}
 }
 
 glm::vec3 ParticleEmitterComponent::UpdateOwnerMotion(float deltaTime)
@@ -767,7 +855,8 @@ void ParticleEmitterComponent::UpdateParticles(float deltaTime)
 	}
 	m_particles.resize(writeIndex);
 
-	GenerateParticleMesh();
+	m_regenMesh = true;
+	//GenerateParticleMesh();
 }
 
 void ParticleEmitterComponent::ResetBurstTriggers()
@@ -815,33 +904,6 @@ void ParticleEmitterComponent::EditorUpdateImpl()
 	m_uiSelected = false;
 }
 
-void ParticleEmitterComponent::DrawDebugParticles()
-{
-	ZoneScoped;
-
-	using Droplet::Graphics::Debug::DebugDraw;
-
-	Transform &transform = GetTransform();
-	glm::mat4 worldMatrix = transform.GetMatrix(Transform::Space::World);
-
-	for (const Particle &particle : m_particles)
-	{
-		const float radius = std::max(0.001f, std::max(particle.size.x, particle.size.y) * 0.5f);
-
-		glm::vec3 pos = particle.position;
-		if (m_simulationSpace == SimulationSpace::Local)
-		{
-			pos = glm::vec3(worldMatrix * glm::vec4(pos, 1.0f));
-		}
-
-		DebugDraw::DrawSphere(
-			Sphere(pos, radius),
-			particle.color,
-			0
-		);
-	}
-}
-
 void ParticleEmitterComponent::DrawDebugEmitter() const
 {
 	ZoneScoped;
@@ -879,10 +941,12 @@ void ParticleEmitterComponent::DrawDebugEmitter() const
 		break;
 
 	case EmissionShape::Sphere:
+	case EmissionShape::SphereShell:
 		DebugDraw::DrawWireSphere(Sphere(position, radius), color, 24, false);
 		break;
 
 	case EmissionShape::Hemisphere:
+	case EmissionShape::HemisphereShell:
 	{
 		DebugDraw::DrawCircle(position, forward, radius, color, 24, false, true);
 		DebugDraw::DrawArc(position, -up, right * radius, radius, 180.0f, color, 12, false, true);
@@ -928,6 +992,7 @@ void ParticleEmitterComponent::DrawDebugEmitter() const
 	}
 
 	case EmissionShape::Circle:
+	case EmissionShape::CircleShell:
 		DebugDraw::DrawCircle(position, forward, radius, color, 24, false, true);
 		break;
 	}
@@ -998,7 +1063,15 @@ void ParticleEmitterComponent::DrawDebugEmitter() const
 void ParticleEmitterComponent::QueueRenderImpl()
 {
 	if (GetOwner() && GetOwner()->GetScene())
+	{
+		if (m_regenMesh)
+		{
+			GenerateParticleMesh();
+			m_regenMesh = false;
+		}
+
 		GetOwner()->GetScene()->QueueRenderable(shared_from_this());
+	}
 }
 
 RenderData ParticleEmitterComponent::GetRenderDataImpl()
@@ -1075,6 +1148,12 @@ void ParticleEmitterComponent::UpdateBounds(glm::vec3 p_min, glm::vec3 p_max)
 nlohmann::json ParticleEmitterComponent::SerializeImpl()
 {
 	nlohmann::json json;
+
+	if (m_sortingTargetRef.GetTarget())
+	{
+		json["sortingTarget"] = m_sortingTargetRef.GetTarget()->GetID();
+	}
+	json["sortIterations"] = m_sortingIterations;
 	json["duration"] = m_duration;
 	json["looping"] = m_looping;
 	json["playOnAwake"] = m_playOnAwake;
@@ -1096,7 +1175,6 @@ nlohmann::json ParticleEmitterComponent::SerializeImpl()
 	json["coneAngle"] = m_coneAngle;
 	json["transparent"] = m_transparent;
 	json["billboardOffset"] = { m_billboardOffset.x, m_billboardOffset.y };
-	json["debugDraw"] = m_debugDraw;
 	json["textureGUID"] = GetTextureGUID();
 	json["textureDisplayName"] = m_textureDisplayName;
 	json["particleSheet"] = m_particleSheet;
@@ -1114,8 +1192,8 @@ nlohmann::json ParticleEmitterComponent::SerializeImpl()
 
 	json["lifetimeRange"] = { m_lifetimeRange.min, m_lifetimeRange.max };
 	json["speedRange"] = { m_speedRange.min, m_speedRange.max };
-	json["widthRange"] = { m_widthRange.min, m_widthRange.max };
-	json["heightRange"] = { m_heightRange.min, m_heightRange.max };
+	json["sizeRange"] = { m_sizeRange.min, m_sizeRange.max };
+	json["aspectRange"] = { m_aspectRange.min, m_aspectRange.max };
 	json["rotationRange"] = { m_rotationRange.min, m_rotationRange.max };
 	json["angularVelocityRange"] = { m_angularVelocityRange.min, m_angularVelocityRange.max };
 	json["startColorRange"] = {
@@ -1160,6 +1238,15 @@ nlohmann::json ParticleEmitterComponent::SerializeImpl()
 
 void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 {
+	if (p_compJson.contains("sortingTarget"))
+	{
+		SceneObjectID sortingTargetID;
+		sortingTargetID.nodeID = p_compJson["sortingTarget"].get<uint64_t>();
+		m_sortingTargetRef.SetSerializedID(sortingTargetID);
+	}
+
+	if (p_compJson.contains("sortIterations")) m_sortingIterations = p_compJson["sortIterations"].get<int>();
+
 	if (p_compJson.contains("duration")) SetDuration(p_compJson["duration"].get<float>());
 	if (p_compJson.contains("looping")) SetLooping(p_compJson["looping"].get<bool>());
 	if (p_compJson.contains("playOnAwake")) SetPlayOnAwake(p_compJson["playOnAwake"].get<bool>());
@@ -1196,7 +1283,6 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 		const auto &v = p_compJson["billboardOffset"];
 		SetBillboardOffset(glm::vec2(v[0].get<float>(), v[1].get<float>()));
 	}
-	if (p_compJson.contains("debugDraw")) SetDebugDraw(p_compJson["debugDraw"].get<bool>());
 	if (p_compJson.contains("textureGUID")) SetTextureGUID(p_compJson["textureGUID"].get<GUID>());
 	if (p_compJson.contains("textureDisplayName")) m_textureDisplayName = p_compJson["textureDisplayName"].get<std::string>();
 	if (p_compJson.contains("particleSheet")) SetParticleSheet(p_compJson["particleSheet"].get<bool>());
@@ -1227,22 +1313,15 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 		const auto &v = p_compJson["speedRange"];
 		SetSpeedRange({ v[0].get<float>(), v[1].get<float>() });
 	}
-	if (p_compJson.contains("widthRange"))
-	{
-		const auto &v = p_compJson["widthRange"];
-		SetWidthRange({ v[0].get<float>(), v[1].get<float>() });
-	}
-	if (p_compJson.contains("heightRange"))
-	{
-		const auto &v = p_compJson["heightRange"];
-		SetHeightRange({ v[0].get<float>(), v[1].get<float>() });
-	}
-	// Scenes saved before width/height existed have a single uniform size range
-	if (p_compJson.contains("sizeRange") && !p_compJson.contains("widthRange") && !p_compJson.contains("heightRange"))
+	if (p_compJson.contains("sizeRange"))
 	{
 		const auto &v = p_compJson["sizeRange"];
-		SetWidthRange({ v[0].get<float>(), v[1].get<float>() });
-		SetHeightRange({ v[0].get<float>(), v[1].get<float>() });
+		SetSizeRange({ v[0].get<float>(), v[1].get<float>() });
+	}
+	if (p_compJson.contains("aspectRange"))
+	{
+		const auto &v = p_compJson["aspectRange"];
+		SetAspectRange({ v[0].get<float>(), v[1].get<float>() });
 	}
 	if (p_compJson.contains("rotationRange"))
 	{
@@ -1324,6 +1403,15 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 		}
 }
 
+void ParticleEmitterComponent::ResolveReferences(SerializationContext &p_context)
+{
+	auto sortingTarget = p_context.FindNode(m_sortingTargetRef.serializedID.nodeID);
+	if (sortingTarget)
+	{
+		m_sortingTargetRef.SetTarget(sortingTarget);
+	}
+}
+
 void ParticleEmitterComponent::RenderUIImpl()
 {
 #ifdef _EDITOR
@@ -1334,8 +1422,9 @@ void ParticleEmitterComponent::RenderUIImpl()
 	PushID(this);
 	PushItemWidth(GetFontSize() * 12.0f);
 
-	auto ResetOnRightClick = [](auto &&reset) {
-		if (ImGui::BeginPopupContextItem())
+	auto ResetOnRightClick = [](int lineNumber, auto &&reset) {
+		std::string popupID = "ResetPopup" + std::to_string(lineNumber);
+		if (ImGui::BeginPopupContextItem(popupID.c_str()))
 		{
 			if (ImGui::MenuItem("Reset"))
 				reset();
@@ -1343,7 +1432,8 @@ void ParticleEmitterComponent::RenderUIImpl()
 		}
 	};
 
-	auto RenderRange = [&ResetOnRightClick](const char *label, const char *tooltip, FloatRange &range, float speed, float minLimit, float maxLimit, FloatRange defaults) {
+	int iter = 0;
+	auto RenderRange = [&ResetOnRightClick, &iter](const char *label, const char *tooltip, FloatRange &range, float speed, float minLimit, float maxLimit, FloatRange defaults) {
 		float values[2] = { range.min, range.max };
 		if (ImGui::DragFloat2(label, values, speed, minLimit, maxLimit))
 		{
@@ -1356,7 +1446,7 @@ void ParticleEmitterComponent::RenderUIImpl()
 			range.max = values[1];
 		}
 		ImGui::SetItemTooltip("%s", tooltip);
-		ResetOnRightClick([&] { range = defaults; });
+		ResetOnRightClick(__LINE__ + (iter++) * 1000, [&] { range = defaults; });
 	};
 
 	if (Button(m_playing ? "Pause" : "Play"))
@@ -1505,60 +1595,60 @@ void ParticleEmitterComponent::RenderUIImpl()
 	{
 		Checkbox("Looping", &m_looping);
 		SetItemTooltip("Restart the emitter automatically when its duration ends.");
-		ResetOnRightClick([&] { SetLooping(true); });
+		ResetOnRightClick(__LINE__, [&] { SetLooping(true); });
 		Checkbox("Play On Awake", &m_playOnAwake);
 		SetItemTooltip("Start emitting as soon as the scene loads.");
-		ResetOnRightClick([&] { SetPlayOnAwake(true); });
+		ResetOnRightClick(__LINE__, [&] { SetPlayOnAwake(true); });
 		DragFloat("Duration", &m_duration, 0.05f, 0.001f, 3600.0f);
 		SetItemTooltip("Length of one emission cycle, in seconds. Bursts are timed within it.");
-		ResetOnRightClick([&] { SetDuration(5.0f); });
+		ResetOnRightClick(__LINE__, [&] { SetDuration(5.0f); });
 		DragFloat("Start Delay", &m_startDelay, 0.025f, 0.0f, 60.0f);
 		SetItemTooltip("Seconds to wait after playing before the first particle is emitted.");
-		ResetOnRightClick([&] { SetStartDelay(0.0f); });
+		ResetOnRightClick(__LINE__, [&] { SetStartDelay(0.0f); });
 		float timeScale = m_timeScale;
 		if (DragFloat("Time Scale", &timeScale, 0.005f, 0.0f))
 			SetTimeScale(timeScale);
 		SetItemTooltip("Speed multiplier for the simulation. 0 freezes it, 2 runs at double speed.");
-		ResetOnRightClick([&] { SetTimeScale(1.0f); });
+		ResetOnRightClick(__LINE__, [&] { SetTimeScale(1.0f); });
 		float updateRate = m_updateRate;
 		if (DragFloat("Update Rate (Hz)", &updateRate, 0.25f, 0.0f, 1000.0f))
 			SetUpdateRate(updateRate);
 		SetItemTooltip("Simulation updates per second, capped to once per frame. 0: every frame.");
-		ResetOnRightClick([&] { SetUpdateRate(0.0f); });
+		ResetOnRightClick(__LINE__, [&] { SetUpdateRate(0.0f); });
 
 		int maxParticles = static_cast<int>(m_maxParticles);
 		if (DragInt("Max Particles", &maxParticles, 0.5f, 1, 1000000))
 			SetMaxParticles(static_cast<uint32_t>(maxParticles));
 		SetItemTooltip("Maximum number of particles alive at once.");
-		ResetOnRightClick([&] { SetMaxParticles(1000u); });
+		ResetOnRightClick(__LINE__, [&] { SetMaxParticles(1000u); });
 
 		int seed = static_cast<int>(m_randomSeed & 0x7FFFFFFFu);
 		if (DragInt("Random Seed", &seed, 0.5f, 0, 0x7FFFFFFF))
 			SetRandomSeed(static_cast<uint32_t>(seed));
 		SetItemTooltip("Seed for all random values. The same seed gives the same result.");
-		ResetOnRightClick([&] { SetRandomSeed(0xD20B1E7u); });
+		ResetOnRightClick(__LINE__, [&] { SetRandomSeed(0xD20B1E7u); });
 		SameLine();
 		if (Button("Reroll"))
 			SetRandomSeed(static_cast<uint32_t>(m_random()) & 0x7FFFFFFFu);
 		SetItemTooltip("Pick a new random seed.");
 		Checkbox("Random Seed Each Play", &m_randomSeedEachPlay);
 		SetItemTooltip("Use a new random seed every time the emitter plays. Turn off to replay the same result from the seed above.");
-		ResetOnRightClick([&] { SetRandomSeedEachPlay(false); });
+		ResetOnRightClick(__LINE__, [&] { SetRandomSeedEachPlay(false); });
 
 		const char *spaceNames[] = { "Local", "World" };
 		int space = static_cast<int>(m_simulationSpace);
 		if (Combo("Simulation Space", &space, spaceNames, IM_ARRAYSIZE(spaceNames)))
 			m_simulationSpace = static_cast<SimulationSpace>(space);
 		SetItemTooltip("Local: particles move with the emitter. World: particles stay where they were emitted.");
-		ResetOnRightClick([&] { SetSimulationSpace(SimulationSpace::World); });
+		ResetOnRightClick(__LINE__, [&] { SetSimulationSpace(SimulationSpace::World); });
 	}
 
-	if (CollapsingHeader("Emission", ImGuiTreeNodeFlags_DefaultOpen))
+	if (CollapsingHeader("Emission"))
 	{
 		if (Checkbox("Randomize Emission Rate", &m_randomizeEmissionRate))
 			RollEmissionRate();
 		SetItemTooltip("Roll the emission rate from a range instead of using a fixed value.");
-		ResetOnRightClick([&] { SetRandomizeEmissionRate(false); });
+		ResetOnRightClick(__LINE__, [&] { SetRandomizeEmissionRate(false); });
 		if (m_randomizeEmissionRate)
 		{
 			const FloatRange before = m_emissionRateRange;
@@ -1571,11 +1661,11 @@ void ParticleEmitterComponent::RenderUIImpl()
 		{
 			DragFloat("Emission Rate", &m_emissionRate, 0.25f, 0.0f, 100000.0f);
 			SetItemTooltip("Particles emitted per second.");
-			ResetOnRightClick([&] { SetEmissionRate(10.0f); });
+			ResetOnRightClick(__LINE__, [&] { SetEmissionRate(10.0f); });
 		}
 		DragFloat("Emission Rate Over Distance", &m_emissionRateOverDistance, 0.025f, 0.0f, 100000.0f);
 		SetItemTooltip("Extra particles emitted per world unit the emitter travels, on top of the rate.");
-		ResetOnRightClick([&] { SetEmissionRateOverDistance(0.0f); });
+		ResetOnRightClick(__LINE__, [&] { SetEmissionRateOverDistance(0.0f); });
 		TextDisabled("Particles per world unit the emitter travels.");
 
 		if (TreeNodeEx(("Bursts (" + std::to_string(m_bursts.size()) + ")###Bursts").c_str(), ImGuiTreeNodeFlags_DefaultOpen))
@@ -1592,11 +1682,11 @@ void ParticleEmitterComponent::RenderUIImpl()
 					if (DragFloat("Time", &time, 0.025f, 0.0f, m_duration))
 						m_bursts[i].time = std::max(0.0f, time);
 					SetItemTooltip("Time in the emission cycle, in seconds, when this burst fires.");
-					ResetOnRightClick([&] { m_bursts[i].time = 0.0f; });
+					ResetOnRightClick(__LINE__, [&] { m_bursts[i].time = 0.0f; });
 					if (DragInt("Count", &count, 0.5f, 1, 1000000))
 						m_bursts[i].count = static_cast<uint32_t>(std::max(1, count));
 					SetItemTooltip("Number of particles emitted by this burst.");
-					ResetOnRightClick([&] { m_bursts[i].count = 30u; });
+					ResetOnRightClick(__LINE__, [&] { m_bursts[i].count = 30u; });
 					if (Button("Remove"))
 						removeIndex = i;
 					SetItemTooltip("Remove this burst.");
@@ -1612,7 +1702,8 @@ void ParticleEmitterComponent::RenderUIImpl()
 			TreePop();
 		}
 	}
-	if (CollapsingHeader("Start Values", ImGuiTreeNodeFlags_DefaultOpen))
+
+	if (CollapsingHeader("Start Values"))
 	{
 		RenderRange("Lifetime", "Range particle lifetimes are picked from, in seconds.", m_lifetimeRange, 0.025f, 0.001f, 3600.0f, { 1.0f, 2.0f });
 		RenderRange("Speed", "Range initial particle speeds are picked from, in units per second.", m_speedRange, 0.025f, -1000.0f, 1000.0f, { 5.0f, 5.0f });
@@ -1622,75 +1713,78 @@ void ParticleEmitterComponent::RenderUIImpl()
 			if (DragFloat("Inherit Velocity", &inheritVelocity, 0.005f, 0.0f, 100.0f))
 				SetInheritVelocity(inheritVelocity);
 			SetItemTooltip("Fraction of the emitter's velocity that new particles inherit. World space only.");
-			ResetOnRightClick([&] { SetInheritVelocity(0.0f); });
+			ResetOnRightClick(__LINE__, [&] { SetInheritVelocity(0.0f); });
 		}
 		else
 		{
 			TextDisabled("Inherit Velocity requires World simulation space.");
 		}
-		RenderRange("Width", "Range particle widths are picked from, in world units.", m_widthRange, 0.005f, 0.0f, 1000.0f, { 0.1f, 0.1f });
-		RenderRange("Height", "Range particle heights are picked from, in world units.", m_heightRange, 0.005f, 0.0f, 1000.0f, { 0.1f, 0.1f });
-		RenderRange("Rotation", "Range initial particle rotations are picked from, in degrees.", m_rotationRange, 0.5f, -3600.0f, 3600.0f, { 0.0f, 360.0f });
+		RenderRange("Size", "Range particle sizes are picked from, in world units.", m_sizeRange, 0.005f, 0.0f, 1000.0f, { 0.1f, 0.1f });
+		RenderRange("Aspect", "Range particle aspect ratios are picked from.", m_aspectRange, 0.005f, 0.0f, 1000.0f, { 1.0f, 1.0f });
+		RenderRange("Rotation", "Range initial particle rotations are picked from, in degrees.", m_rotationRange, 0.5f, -3600.0f, 3600.0f, { 0.0f, 0.0f });
 		RenderRange("Angular Velocity", "Range particle spin speeds are picked from, in degrees per second.", m_angularVelocityRange, 0.5f, -3600.0f, 3600.0f, { 0.0f, 0.0f });
 		ColorEdit4("Start Color Min", &m_startColorRange.min.r);
 		SetItemTooltip("Lower colour bound. Each particle's starting colour is picked between Min and Max.");
-		ResetOnRightClick([&] { m_startColorRange.min = glm::vec4(1.0f); });
+		ResetOnRightClick(__LINE__, [&] { m_startColorRange.min = glm::vec4(1.0f); });
 		ColorEdit4("Start Color Max", &m_startColorRange.max.r);
 		SetItemTooltip("Upper colour bound. Each particle's starting colour is picked between Min and Max.");
-		ResetOnRightClick([&] { m_startColorRange.max = glm::vec4(1.0f); });
+		ResetOnRightClick(__LINE__, [&] { m_startColorRange.max = glm::vec4(1.0f); });
 		const char *startColorModeNames[] = { "Random Per Component", "Lerp", "Spherical Lerp" };
 		int startColorMode = static_cast<int>(m_startColorMode);
 		if (Combo("Start Color Mode", &startColorMode, startColorModeNames, IM_ARRAYSIZE(startColorModeNames)))
 			m_startColorMode = static_cast<StartColorMode>(startColorMode);
 		SetItemTooltip("How colours are picked between Min and Max. Random Per Component picks each channel independently; Lerp blends linearly; Spherical Lerp blends along the colour direction.");
-		ResetOnRightClick([&] { SetStartColorMode(StartColorMode::Lerp); });
+		ResetOnRightClick(__LINE__, [&] { SetStartColorMode(StartColorMode::Lerp); });
 	}
 
-
-	if (CollapsingHeader("Shape", ImGuiTreeNodeFlags_DefaultOpen))
+	if (CollapsingHeader("Shape"))
 	{
-		const char *shapeNames[] = { "Point", "Sphere", "Hemisphere", "Box", "Cone", "Circle" };
+		const char *shapeNames[] = { "Point", "Sphere", "Hemisphere", "Box", "Cone", "Circle", "SphereShell", "HemisphereShell", "CircleShell" };
 		int shape = static_cast<int>(m_emissionShape);
 		if (Combo("Emission Shape", &shape, shapeNames, IM_ARRAYSIZE(shapeNames)))
 			SetEmissionShape(static_cast<EmissionShape>(shape));
 		SetItemTooltip("Region particles spawn in. The Shape direction mode uses its directions.");
-		ResetOnRightClick([&] { SetEmissionShape(EmissionShape::Point); });
+		ResetOnRightClick(__LINE__, [&] { SetEmissionShape(EmissionShape::Point); });
 
-		if (m_emissionShape == EmissionShape::Sphere || m_emissionShape == EmissionShape::Hemisphere ||
-			m_emissionShape == EmissionShape::Cone || m_emissionShape == EmissionShape::Circle)
+		if (m_emissionShape == EmissionShape::Sphere ||  m_emissionShape == EmissionShape::SphereShell || 
+			m_emissionShape == EmissionShape::Hemisphere || m_emissionShape == EmissionShape::HemisphereShell || 
+			m_emissionShape == EmissionShape::Cone || 
+			m_emissionShape == EmissionShape::Circle || m_emissionShape == EmissionShape::CircleShell)
 		{
 			float radius = m_shapeRadius;
 			if (DragFloat("Radius", &radius, 0.025f, 0.0f, 1000.0f))
 				SetShapeRadius(radius);
 			SetItemTooltip("Radius of the shape, in world units.");
-			ResetOnRightClick([&] { SetShapeRadius(1.0f); });
+			ResetOnRightClick(__LINE__, [&] { SetShapeRadius(1.0f); });
 		}
+
 		if (m_emissionShape == EmissionShape::Box)
 		{
 			glm::vec3 boxSize = m_shapeBoxSize;
 			if (DragFloat3("Box Size", &boxSize.x, 0.025f, 0.0f, 1000.0f))
 				SetShapeBoxSize(boxSize);
 			SetItemTooltip("Full width, height and depth of the box, in world units.");
-			ResetOnRightClick([&] { SetShapeBoxSize(glm::vec3(1.0f)); });
+			ResetOnRightClick(__LINE__, [&] { SetShapeBoxSize(glm::vec3(1.0f)); });
 		}
+
 		if (m_emissionShape == EmissionShape::Cone)
 		{
 			float angle = m_coneAngle;
 			if (DragFloat("Cone Angle", &angle, 0.25f, 0.0f, 180.0f))
 				SetConeAngle(angle);
 			SetItemTooltip("Half-angle of the cone, in degrees, measured from its axis to its edge.");
-			ResetOnRightClick([&] { SetConeAngle(25.0f); });
+			ResetOnRightClick(__LINE__, [&] { SetConeAngle(25.0f); });
 		}
 	}
 
 	if (CollapsingHeader("Direction"))
 	{
-		const char *directionNames[] = { "Shape", "Fixed", "Towards Point", "Random Point In Shape" };
+		const char *directionNames[] = { "Shape", "Fixed", "Towards Point", "Random Point In Shape", "Random" };
 		int directionMode = static_cast<int>(m_directionMode);
 		if (Combo("Direction Mode", &directionMode, directionNames, IM_ARRAYSIZE(directionNames)))
 			SetDirectionMode(static_cast<DirectionMode>(directionMode));
 		SetItemTooltip("Shape: use the shape's own directions. Fixed: one direction with spread. Towards Point: aim at a point. Random Point In Shape: aim each particle at a random point inside the shape.");
-		ResetOnRightClick([&] { SetDirectionMode(DirectionMode::Shape); });
+		ResetOnRightClick(__LINE__, [&] { SetDirectionMode(DirectionMode::Shape); });
 
 		if (m_directionMode == DirectionMode::Fixed)
 		{
@@ -1698,12 +1792,12 @@ void ParticleEmitterComponent::RenderUIImpl()
 			if (DragFloat3("Direction", &direction.x, 0.005f))
 				SetDirection(direction);
 			SetItemTooltip("Base travel direction, in emitter-local space.");
-			ResetOnRightClick([&] { SetDirection(glm::vec3(0.0f, 1.0f, 0.0f)); });
+			ResetOnRightClick(__LINE__, [&] { SetDirection(glm::vec3(0.0f, 1.0f, 0.0f)); });
 			float spread = m_directionSpread;
 			if (DragFloat("Spread", &spread, 0.25f, 0.0f, 180.0f))
 				SetDirectionSpread(spread);
 			SetItemTooltip("Random angle, in degrees, that particles may deviate from the base direction.");
-			ResetOnRightClick([&] { SetDirectionSpread(0.0f); });
+			ResetOnRightClick(__LINE__, [&] { SetDirectionSpread(0.0f); });
 		}
 		else if (m_directionMode == DirectionMode::TowardsPoint)
 		{
@@ -1711,12 +1805,16 @@ void ParticleEmitterComponent::RenderUIImpl()
 			if (DragFloat3("Target Point", &target.x, 0.025f))
 				SetTargetPoint(target);
 			SetItemTooltip("Point, in emitter-local space, that particles are aimed at.");
-			ResetOnRightClick([&] { SetTargetPoint(glm::vec3(0.0f, 5.0f, 0.0f)); });
+			ResetOnRightClick(__LINE__, [&] { SetTargetPoint(glm::vec3(0.0f, 5.0f, 0.0f)); });
 			TextDisabled("Particles are aimed at this point in emitter-local space.");
 		}
 		else if (m_directionMode == DirectionMode::RandomPointInShape)
 		{
 			TextDisabled("Each particle is aimed at a random point inside the emission shape.");
+		}
+		else if (m_directionMode == DirectionMode::Random)
+		{
+			TextDisabled("Each particle is given a random direction.");
 		}
 		else
 		{
@@ -1728,24 +1826,24 @@ void ParticleEmitterComponent::RenderUIImpl()
 	{
 		DragFloat("Gravity Modifier", &m_gravityModifier, 0.025f, -10.0f, 10.0f);
 		SetItemTooltip("Scales gravity. 0 disables it, negative values pull particles upward.");
-		ResetOnRightClick([&] { SetGravityModifier(0.0f); });
+		ResetOnRightClick(__LINE__, [&] { SetGravityModifier(0.0f); });
 
 		glm::vec3 acceleration = m_acceleration;
 		if (DragFloat3("Acceleration", &acceleration.x, 0.025f, -100.0f, 100.0f))
 			SetAcceleration(acceleration);
 		SetItemTooltip("Constant acceleration added to every particle's velocity each second.");
-		ResetOnRightClick([&] { SetAcceleration(glm::vec3(0.0f)); });
+		ResetOnRightClick(__LINE__, [&] { SetAcceleration(glm::vec3(0.0f)); });
 
 		float turbulenceStrength = m_turbulenceStrength;
 		if (DragFloat("Turbulence Strength", &turbulenceStrength, 0.025f, 0.0f, 100.0f))
 			SetTurbulenceStrength(turbulenceStrength);
 		SetItemTooltip("Strength of a noise-based force that pushes particles around.");
-		ResetOnRightClick([&] { SetTurbulenceStrength(0.0f); });
+		ResetOnRightClick(__LINE__, [&] { SetTurbulenceStrength(0.0f); });
 		float turbulenceFrequency = m_turbulenceFrequency;
 		if (DragFloat("Turbulence Frequency", &turbulenceFrequency, 0.025f, 0.0f, 100.0f))
 			SetTurbulenceFrequency(turbulenceFrequency);
 		SetItemTooltip("How quickly the turbulence changes across space and time.");
-		ResetOnRightClick([&] { SetTurbulenceFrequency(1.0f); });
+		ResetOnRightClick(__LINE__, [&] { SetTurbulenceFrequency(1.0f); });
 	}
 
 	if (CollapsingHeader("Orbit Points"))
@@ -1761,31 +1859,31 @@ void ParticleEmitterComponent::RenderUIImpl()
 				OrbitPoint &orbit = m_orbitPoints[i];
 				DragFloat3("Position", &orbit.position.x, 0.025f);
 				SetItemTooltip("Centre of the orbit point, in emitter-local space.");
-				ResetOnRightClick([&] { orbit.position = glm::vec3(0.0f); });
+				ResetOnRightClick(__LINE__, [&] { orbit.position = glm::vec3(0.0f); });
 				Checkbox("Gravity Only", &orbit.gravityOnly);
 				SetItemTooltip("Attract particles like a gravity well instead of orbiting them in a ring.");
-				ResetOnRightClick([&] { orbit.gravityOnly = false; });
+				ResetOnRightClick(__LINE__, [&] { orbit.gravityOnly = false; });
 				if (orbit.gravityOnly)
 				{
 					DragFloat("Softening", &orbit.softening, 0.005f, 0.01f, 1000.0f);
 					SetItemTooltip("Softens the pull near the centre. Higher values give a gentler pull.");
-					ResetOnRightClick([&] { orbit.softening = 0.5f; });
+					ResetOnRightClick(__LINE__, [&] { orbit.softening = 0.5f; });
 				}
 				else
 				{
 					DragFloat3("Axis", &orbit.axis.x, 0.005f, -1.0f, 1.0f);
 					SetItemTooltip("Rotation axis of the orbit ring.");
-					ResetOnRightClick([&] { orbit.axis = glm::vec3(0.0f, 1.0f, 0.0f); });
+					ResetOnRightClick(__LINE__, [&] { orbit.axis = glm::vec3(0.0f, 1.0f, 0.0f); });
 					DragFloat("Radius", &orbit.radius, 0.025f, 0.0f, 1000.0f);
 					SetItemTooltip("Radius of the orbit ring, in world units.");
-					ResetOnRightClick([&] { orbit.radius = 1.0f; });
+					ResetOnRightClick(__LINE__, [&] { orbit.radius = 1.0f; });
 					DragFloat("Angular Speed", &orbit.angularSpeed, 0.025f, -100.0f, 100.0f);
 					SetItemTooltip("How fast particles circle the ring. Negative values reverse the direction.");
-					ResetOnRightClick([&] { orbit.angularSpeed = 1.0f; });
+					ResetOnRightClick(__LINE__, [&] { orbit.angularSpeed = 1.0f; });
 				}
 				DragFloat("Strength", &orbit.strength, 0.05f, 0.0f, 100.0f);
 				SetItemTooltip("How strongly particles are pulled toward the orbit or gravity well.");
-				ResetOnRightClick([&] { orbit.strength = 5.0f; });
+				ResetOnRightClick(__LINE__, [&] { orbit.strength = 5.0f; });
 				if (Button("Remove"))
 					removeIndex = i;
 				SetItemTooltip("Remove this orbit point.");
@@ -1853,29 +1951,29 @@ void ParticleEmitterComponent::RenderUIImpl()
 
 			if (ImGui::Combo("Curve Type", &curveType, curveTypeNames, IM_ARRAYSIZE(curveTypeNames)))
 				curve.type = static_cast<Curves::CurveType>(curveType);
-			ResetOnRightClick([&] { curve.type = Curves::CurveType::Linear; });
+			ResetOnRightClick(__LINE__, [&] { curve.type = Curves::CurveType::Linear; });
 
 			if (ImGui::DragInt("Height", &height, 0.5f, 1))
 				storage->SetInt(heightID, height);
-			ResetOnRightClick([&] { storage->SetInt(heightID, 150); });
+			ResetOnRightClick(__LINE__, [&] { storage->SetInt(heightID, 150); });
 
 			if (ImGui::DragFloat("Min Value", &minValue, 0.005f))
 			{
 				minValue = std::min(minValue, maxValue);
 				storage->SetFloat(minValueID, minValue);
 			}
-			ResetOnRightClick([&] { storage->SetFloat(minValueID, 0.0f); });
+			ResetOnRightClick(__LINE__, [&] { storage->SetFloat(minValueID, 0.0f); });
 
 			if (ImGui::DragFloat("Max Value", &maxValue, 0.005f))
 			{
 				maxValue = std::max(maxValue, minValue);
 				storage->SetFloat(maxValueID, maxValue);
 			}
-			ResetOnRightClick([&] { storage->SetFloat(maxValueID, 2.0f); });
+			ResetOnRightClick(__LINE__, [&] { storage->SetFloat(maxValueID, 2.0f); });
 
 			if (ImGui::DragFloat("Line Thickness", &lineThickness, 0.05f, 1))
 				storage->SetFloat(lineThicknessID, lineThickness);
-			ResetOnRightClick([&] { storage->SetFloat(lineThicknessID, 3.0f); });
+			ResetOnRightClick(__LINE__, [&] { storage->SetFloat(lineThicknessID, 3.0f); });
 
 			ImGui::EndPopup();
 		}
@@ -1884,19 +1982,19 @@ void ParticleEmitterComponent::RenderUIImpl()
 		SetItemTooltip("%s", tooltip);
 	};
 
-	if (CollapsingHeader("Over Lifetime", ImGuiTreeNodeFlags_DefaultOpen))
+	if (CollapsingHeader("Over Lifetime"))
 	{
-		if (TreeNodeEx("Size", ImGuiTreeNodeFlags_DefaultOpen))
+		if (TreeNodeEx("Size"))
 		{
 			RenderCurve("##Size Over Lifetime", "Multiplier for particle size, from birth (left) to death (right).", m_sizeOverLifetime);
 			TreePop();
 		}
-		if (TreeNodeEx("Velocity", ImGuiTreeNodeFlags_DefaultOpen))
+		if (TreeNodeEx("Velocity"))
 		{
 			RenderCurve("##Velocity Over Lifetime", "Multiplier for particle velocity, from birth (left) to death (right).", m_velocityOverLifetime);
 			TreePop();
 		}
-		if (TreeNodeEx("Rotation", ImGuiTreeNodeFlags_DefaultOpen))
+		if (TreeNodeEx("Rotation"))
 		{
 			RenderCurve("##Rotation Over Lifetime", "Extra spin added to each particle, from birth (left) to death (right).", m_rotationOverLifetime);
 			TreePop();
@@ -1918,13 +2016,13 @@ void ParticleEmitterComponent::RenderUIImpl()
 	{
 		Checkbox("Transparent", &m_transparent);
 		SetItemTooltip("Render with alpha blending so semi-transparent particles blend with what is behind them.");
-		ResetOnRightClick([&] { m_transparent = true; });
+		ResetOnRightClick(__LINE__, [&] { m_transparent = true; });
 
 		glm::vec2 billboardOffset = m_billboardOffset;
 		if (DragFloat2("Billboard Offset", &billboardOffset.x, 0.005f))
 			SetBillboardOffset(billboardOffset);
 		SetItemTooltip("Moves each billboard in the camera plane, in world units, relative to its particle.");
-		ResetOnRightClick([&] { SetBillboardOffset(glm::vec2(0.0f)); });
+		ResetOnRightClick(__LINE__, [&] { SetBillboardOffset(glm::vec2(0.0f)); });
 		TextDisabled("Shifts each billboard in the camera plane, relative to its particle.");
 
 		GUID newGUID = C_INVALID_GUID;
@@ -1955,7 +2053,19 @@ void ParticleEmitterComponent::RenderUIImpl()
 
 		Checkbox("Particle Sheet", &m_particleSheet);
 		SetItemTooltip("The texture is a grid of tiles. Each particle shows one tile instead of the whole texture.");
-		ResetOnRightClick([&] { SetParticleSheet(false); });
+		ResetOnRightClick(__LINE__, [&] { SetParticleSheet(false); });
+
+		std::weak_ptr<Node> sortingTarget = m_sortingTargetRef.GetTarget();
+		if (Editor::NodeSlot("Sorting Target", sortingTarget))
+		{
+			m_sortingTargetRef.SetTarget(sortingTarget.lock());
+		}
+
+		if (!sortingTarget.expired())
+		{
+			ImGui::DragInt("Sorting Iterations", &m_sortingIterations, 0.25f);
+			m_sortingIterations = std::max(0, m_sortingIterations);
+		}
 
 		if (m_particleSheet)
 		{
@@ -1963,13 +2073,13 @@ void ParticleEmitterComponent::RenderUIImpl()
 			if (DragInt("Sheet Columns", &columns, 0.25f, 1, static_cast<int>(MaxSheetDimension)))
 				SetSheetColumns(static_cast<uint32_t>(columns));
 			SetItemTooltip("Number of tile columns in the texture.");
-			ResetOnRightClick([&] { SetSheetColumns(1); });
+			ResetOnRightClick(__LINE__, [&] { SetSheetColumns(1); });
 
 			int rows = static_cast<int>(m_sheetRows);
 			if (DragInt("Sheet Rows", &rows, 0.25f, 1, static_cast<int>(MaxSheetDimension)))
 				SetSheetRows(static_cast<uint32_t>(rows));
 			SetItemTooltip("Number of tile rows in the texture.");
-			ResetOnRightClick([&] { SetSheetRows(1); });
+			ResetOnRightClick(__LINE__, [&] { SetSheetRows(1); });
 
 			const uint32_t tileCount = m_sheetColumns * m_sheetRows;
 			const char *selectionNames[] = { "Fixed", "Random", "Over Lifetime" };
@@ -1977,7 +2087,7 @@ void ParticleEmitterComponent::RenderUIImpl()
 			if (Combo("Tile Selection", &selection, selectionNames, IM_ARRAYSIZE(selectionNames)))
 				SetTileSelection(static_cast<TileSelection>(selection));
 			SetItemTooltip("Fixed: every particle shows one tile. Random: each particle picks a tile from the range when it spawns. Over Lifetime: particles play through the range from birth to death.");
-			ResetOnRightClick([&] { SetTileSelection(TileSelection::Fixed); });
+			ResetOnRightClick(__LINE__, [&] { SetTileSelection(TileSelection::Fixed); });
 
 			if (m_tileSelection == TileSelection::Fixed)
 			{
@@ -1985,7 +2095,7 @@ void ParticleEmitterComponent::RenderUIImpl()
 				if (DragInt("Tile", &tile, 0.25f, 0, static_cast<int>(tileCount) - 1))
 					SetTileIndex(static_cast<uint32_t>(std::max(0, tile)));
 				SetItemTooltip("Tile to show, counted from 0 at the top-left, left to right, then top to bottom.");
-				ResetOnRightClick([&] { SetTileIndex(0); });
+				ResetOnRightClick(__LINE__, [&] { SetTileIndex(0); });
 			}
 			else
 			{
@@ -2000,7 +2110,7 @@ void ParticleEmitterComponent::RenderUIImpl()
 					SetTileRange({ static_cast<uint32_t>(std::max(0, range[0])), static_cast<uint32_t>(std::max(0, range[1])) });
 				}
 				SetItemTooltip("First and last tile of the range, counted from 0 at the top-left, left to right, then top to bottom.");
-				ResetOnRightClick([&] { SetTileRange({ 0, 0 }); });
+				ResetOnRightClick(__LINE__, [&] { SetTileRange({ 0, 0 }); });
 			}
 		}
 	}
@@ -2009,7 +2119,8 @@ void ParticleEmitterComponent::RenderUIImpl()
 	{
 		Checkbox("Debug Draw", &m_debugDraw);
 		SetItemTooltip("Show the emission shape, direction cone and orbit rings in the viewport.");
-		ResetOnRightClick([&] { m_debugDraw = false; });
+		ResetOnRightClick(__LINE__,[&] { m_debugDraw = false; });
+
 		TextDisabled("Shows the emission shape, fixed direction cone and orbit rings in the viewport.");
 		SeparatorText("Info");
 		Text("Number of particles: %zu", m_particles.size());
@@ -2043,6 +2154,15 @@ void ParticleEmitterComponent::GenerateParticleMesh()
 	glm::vec3 min = glm::vec3(std::numeric_limits<float>::max());
 	glm::vec3 max = glm::vec3(std::numeric_limits<float>::lowest());
 
+	Transform &transform = GetTransform();
+	glm::mat4 worldMatrix{1.0f}, invWorldMatrix{1.0f};
+
+	if (m_simulationSpace == SimulationSpace::World)
+	{
+		worldMatrix = transform.GetMatrix(Transform::Space::World);
+		invWorldMatrix = glm::inverse(worldMatrix);
+	}
+
 	std::uint32_t index = 0;
 	for (const Particle &p : m_particles)
 	{
@@ -2052,10 +2172,6 @@ void ParticleEmitterComponent::GenerateParticleMesh()
 
 		if (m_simulationSpace == SimulationSpace::World)
 		{
-			Transform &transform = GetTransform();
-			glm::mat4 worldMatrix = transform.GetMatrix(Transform::Space::World);
-			glm::mat4 invWorldMatrix = glm::inverse(worldMatrix);
-
 			// Undo the world transform to get the local position for rendering
 			pos = glm::vec3(invWorldMatrix * glm::vec4(pos, 1.0f));
 		}

@@ -39,7 +39,6 @@ function OnTrigger(dt, node)
     -- local health = node:GetHealthComponent()
     local playerComponent = node:GetPlayerComponent()
     if playerComponent == nil then
-        print("playercomp fel") 
         return
     end
 

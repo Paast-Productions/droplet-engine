@@ -1,4 +1,5 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang"; // the view's camera, time and lights
 
 struct FSInput 
 {
@@ -13,11 +14,13 @@ layout(set = 2, binding = 0) Sampler2D texture[];
 [shader("fragment")]
 float4 main(FSInput vertIn) : SV_TARGET
 {
-    float4 color = texture[pc.sampler].Sample(float2(vertIn.fragTexCoord.x + pc.time, 1.0 - vertIn.fragTexCoord.y + pc.time)).rgba;
+    const float scroll = camera.time * pc.effectStrength;
+    const float2 uv = float2(vertIn.fragTexCoord.x + scroll, 1.0 - vertIn.fragTexCoord.y + scroll);
+    float4 color = texture[pc.sampler].Sample(uv).rgba * pc.color;
 
     clip(color.w - 0.5);
 
-    float3 camToFrag = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
+    float3 camToFrag = normalize(camera.position.xyz - vertIn.wPos.xyz);
 
     float viewDotNormal = abs(dot(vertIn.fragNormal.xyz, camToFrag));
     color.xyz *= saturate((viewDotNormal + 1.0.rrr) / 2.0);

@@ -33,8 +33,13 @@ namespace Droplet
                 m_prevMouseX = m_lockedCursorX;
                 m_prevMouseY = m_lockedCursorY;
 			}
-
-            SDL_WarpMouseInWindow(m_cursorLockWindow, m_lockedCursorX, m_lockedCursorY);
+			
+			// lock to centre of screeen
+			if (SDL_GetWindowFlags(m_cursorLockWindow) & SDL_WINDOW_INPUT_FOCUS)
+			{
+				SDL_WarpMouseInWindow(m_cursorLockWindow, m_lockedCursorX, m_lockedCursorY);
+			}
+			
 			m_firstLockFrame = false;
 		}
     }
@@ -60,9 +65,41 @@ namespace Droplet
 		case SDL_EVENT_MOUSE_MOTION:
             m_mouseX = p_event.motion.x;
             m_mouseY = p_event.motion.y;
+            if (m_skipNextMotion)
+            {
+                m_skipNextMotion = false; // skip delta
+                break;
+            }
             m_deltaMouseX += p_event.motion.xrel;
 			m_deltaMouseY += p_event.motion.yrel;
 			break;
+
+        case SDL_EVENT_WINDOW_FOCUS_LOST:
+            // release keys and buttons on tab out
+            m_currentKeys.clear();
+            m_currentMouse.fill(false);
+            m_deltaMouseX = 0.0f;
+            m_deltaMouseY = 0.0f;
+
+            // give mouse to OS
+            if (m_cursorLockWindow && p_event.window.windowID == SDL_GetWindowID(m_cursorLockWindow))
+            {
+                SDL_SetWindowRelativeMouseMode(m_cursorLockWindow, false);
+                m_suspendedLockWindow = m_cursorLockWindow;
+                m_cursorLockWindow = nullptr;
+            }
+            break;
+
+        case SDL_EVENT_WINDOW_FOCUS_GAINED:
+            // restore mouse settings when regaining focus
+            if (m_suspendedLockWindow && p_event.window.windowID == SDL_GetWindowID(m_suspendedLockWindow))
+            {
+                SDL_Window *window = m_suspendedLockWindow;
+                m_suspendedLockWindow = nullptr;
+            	m_skipNextMotion = true; // don't jump when re-entering
+                LockCursor(true, m_lockedCursorX, m_lockedCursorY, window);
+            }
+            break;
 
 		case SDL_EVENT_MOUSE_BUTTON_DOWN:
             m_currentMouse[static_cast<std::size_t>(p_event.button.button)] = true;
@@ -83,11 +120,19 @@ namespace Droplet
 
     bool GameInput::KeyPressed(const Key p_key)
     {
+    	if (p_key == Key::KeyAny)
+    	{
+			return CheckAnyKey();
+    	}
         return m_currentKeys.contains(p_key) && !m_previousKeys.contains(p_key);
     }
 
     bool GameInput::KeyHeld(const Key p_key)
     {
+    	if (p_key == Key::KeyAny)
+    	{
+    		return CheckAnyKey();
+    	}
         return m_currentKeys.contains(p_key);
     }
 
@@ -108,12 +153,19 @@ namespace Droplet
 
     bool GameInput::MousePressed(const Mouse p_mouse)
     {
-        return m_currentMouse[static_cast<std::size_t>(p_mouse)] &&
-            !m_previousMouse[static_cast<std::size_t>(p_mouse)];
+    	if (p_mouse == Mouse::Any)
+    	{
+    		return CheckAnyMouse();
+    	}
+        return m_currentMouse[static_cast<std::size_t>(p_mouse)] && !m_previousMouse[static_cast<std::size_t>(p_mouse)];
     }
 
     bool GameInput::MouseHeld(const Mouse p_mouse)
     {
+    	if (p_mouse == Mouse::Any)
+    	{
+    		return CheckAnyMouse();
+    	}
         return m_currentMouse[static_cast<std::size_t>(p_mouse)];
     }
 
@@ -170,9 +222,14 @@ namespace Droplet
     {
 		if (!p_lock)
 		{
-			SDL_SetWindowRelativeMouseMode(m_cursorLockWindow, false);
+			// unlock if window has focus
+			if (m_cursorLockWindow)
+			{
+				SDL_SetWindowRelativeMouseMode(m_cursorLockWindow, false);
+			}
 
 			m_cursorLockWindow = nullptr;
+			m_suspendedLockWindow = nullptr; // unlocked on purpose, don't relock when window gets focus
             m_firstLockFrame = false;
 			return;
 		}
@@ -185,6 +242,54 @@ namespace Droplet
 
         SDL_SetWindowRelativeMouseMode(m_cursorLockWindow, true);
 		SDL_WarpMouseInWindow(m_cursorLockWindow, m_lockedCursorX, m_lockedCursorY);
+    }
+
+    void GameInput::SetGameCursorLocked(bool p_locked)
+    {
+        m_gameCursorLocked = p_locked;
+        if (!m_gameControlsCursor || m_mainWindow == nullptr)
+        {
+            return;
+        }
+
+        // unfocused: lock once the window gets focus
+        if (p_locked && (SDL_GetWindowFlags(m_mainWindow) & SDL_WINDOW_INPUT_FOCUS) == 0)
+        {
+            m_suspendedLockWindow = m_mainWindow;
+            return;
+        }
+
+        // centred in the window
+        int width = 0;
+        int height = 0;
+        SDL_GetWindowSize(m_mainWindow, &width, &height);
+        LockCursor(p_locked, static_cast<float>(width) * 0.5f, static_cast<float>(height) * 0.5f, m_mainWindow);
+    }
+
+    bool GameInput::CheckAnyKey()
+    {
+    	for (const Key key : m_currentKeys)
+    	{
+    		if (!m_previousKeys.contains(key))
+    		{
+    			return true;				
+    		}
+    	}
+    		
+    	return false;
+    }
+
+    bool GameInput::CheckAnyMouse()
+    {
+    	for (std::size_t i = 0; i < m_currentMouse.size(); i++)
+    	{
+    		if (m_currentMouse[i] && !m_previousMouse[i])
+    		{
+    			return true;
+    		}
+    	}
+    		
+    	return false;
     }
 
     void GameInput::SetCursorPosition(SDL_Window *&p_window, bool p_relativeMouse, float p_x, float p_y)
@@ -209,5 +314,20 @@ namespace Droplet
             m_mouseX = localX;
             m_mouseY = localY;
         }
+    }
+	
+	glm::vec4 GameInput::GetGameViewRect()
+    {
+    	if (!m_hasGameViewRectOverride)
+    	{
+    		int width = 0;
+    		int height = 0;
+    		if (SDL_Window *window = GameInput::Get().GetMainWindow())
+    		{
+    			SDL_GetWindowSizeInPixels(window, &width, &height);
+    		}
+    		return glm::vec4(0, 0, width, height);
+    	}
+    	return m_getGameViewRectCallback();
     }
 }

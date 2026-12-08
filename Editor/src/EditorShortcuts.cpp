@@ -124,18 +124,6 @@ void Editor::EditorShortcuts::ProcessSceneViewKeyShortcuts(EditorContext &p_edit
 				std::string relativePath = scene->GetName() + ".json";
 				std::string path = ROOT_PATH "/GameData/Scenes/" + relativePath;
 				p_editorContext.SaveScene(path);
-
-				ViewOverlayUI::QueueOverlay([=]() {
-					ImGui::SetNextWindowBgAlpha(0.5f);
-					ImGui::BeginChild("SceneSavedWindow", ImVec2(0, 0),
-						ImGuiChildFlags_AutoResizeX | ImGuiChildFlags_AutoResizeY | ImGuiChildFlags_AlwaysAutoResize,
-						ImGuiWindowFlags_NoResize
-					);
-					ImGui::SetWindowFontScale(1.75f);
-					ImGui::Text("Saved to '%s'", relativePath.c_str());
-					ImGui::EndChild();
-
-				}, 3.0f);
 			}
 		}
 	}
@@ -154,7 +142,7 @@ void Droplet::Editor::EditorShortcuts::CopySelectedNodes(EditorContext &p_editor
 		{
 			continue;
 		}
-		nlohmann::json nodeJson = serializer.SerializeNode(*node.lock(), true);
+		nlohmann::json nodeJson = serializer.SerializeNode(*node.lock(), true, false, true);
 
 		if (node.lock()->IsPrefab())
 		{
@@ -180,7 +168,7 @@ void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext
 
 	bool keepTransformOnCopy = EditorConfig::LoadBool("KeepTransformOnCopy", true);
 
-	glm::vec3 objectPos{};
+	std::optional<glm::vec3> objectPos = std::nullopt;
 	if (!keepTransformOnCopy)
 	{
 		objectPos = p_editorContext.GetEditorCamera().GetPosition() + 

@@ -13,17 +13,16 @@
 #include "Graphics/Render/RenderWorld.hpp"
 #include "Graphics/Vulkan/Resources/DeletionQueue.hpp"
 #include "Graphics/Vulkan/Resources/GpuResourceManager.hpp"
-#include "Graphics/Vulkan/Resources/GraphicsPipeline.hpp"
+#include "Graphics/Vulkan/Abstraction/GraphicsPipeline.hpp"
 #include "Graphics/Vulkan/Resources/PipelineLibrary.hpp"
 #include "Graphics/Vulkan/Resources/TextureTable.hpp"
+#include "Graphics/Vulkan/Resources/StorageBufferTable.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {
     class Context;
     class RenderDevice;
-
-    static_assert(sizeof(Common::PushConstantData) == 124, "the push constants game shaders declare");
-
+    
     enum class DrawFilter
     {
         All,
@@ -39,9 +38,10 @@ namespace Droplet::Graphics::Vulkan
 
     /**
      * @brief The scene shader interface and the draw loop
-     * @details Push constants: Graphics::PushConstantData (vertex and fragment). Set 0: the view's
-     *          Graphics::Vulkan::ViewProjectionBuffer. Set 1: reserved. Set 2: the texture table, indexed by
-     *          PushConstantData::textureID
+     * @details Push constants: Common::PushConstantData (per draw). 
+     * - Set 0: the view's ViewBuffer data
+     * - Set 1: storage buffers
+     * - Set 2: the texture table
      */
     class DrawPass
     {
@@ -102,7 +102,7 @@ namespace Droplet::Graphics::Vulkan
             const Common::DynamicMeshData& mesh,
             vk::Format colorFormat, vk::Format depthFormat, bool transparent) const;
 
-        /// @brief Writes every view's ViewProjectionBuffer and the frame's packed dynamic geometry. @pre the GPU is done with `frameSlot`'s last frame
+        /// @brief Writes every view's ViewBuffer and the frame's packed dynamic geometry. @pre the GPU is done with `frameSlot`'s last frame
         void BeginFrame(std::uint32_t frameSlot, const Render::PreparedFrame& frame);
 
         /// @brief Records `view`'s draws inside an open dynamic-rendering scope; sets viewport (Y flipped) and scissor.
@@ -122,10 +122,9 @@ namespace Droplet::Graphics::Vulkan
         const Context* m_context; ///< Not owned, outlives this.
         GpuResourceManager* m_gpu; ///< the device's; not owned
         TextureTable* m_textures;  ///< the device's; not owned
+        StorageBufferTable* m_storageBuffers;  ///< the device's; not owned
 
         vk::raii::DescriptorSetLayout m_viewSetLayout{nullptr};
-        vk::raii::DescriptorSetLayout m_lightSetLayout{nullptr}; ///< replaced the reservedSetLayout
-        //vk::raii::DescriptorSetLayout m_reservedSetLayout{nullptr}; ///< set 1: empty for now
         vk::raii::PipelineLayout m_pipelineLayout{nullptr};
 
         // == Per-view uniforms == a buffer and a set per frame slot; the pool is declared before the sets
@@ -133,18 +132,14 @@ namespace Droplet::Graphics::Vulkan
         std::vector<vk::raii::DescriptorSet> m_viewSets;
         std::vector<Buffer> m_viewBuffers;
         
-        // == Per-Frame lighting
-        vk::raii::DescriptorPool m_lightPool{nullptr};
-        std::vector<vk::raii::DescriptorSet> m_lightSets;
-        std::vector<Buffer> m_lightBuffers;
-
+        PerFrameBuffers * m_perFrame{nullptr};
+        Render::StorageBufferHandle m_lights{};
+        
         // == Dynamic geometry == rewritten every frame, a vertex and an index buffer per frame slot
         std::vector<Buffer> m_dynamicVertexBuffers;
         std::vector<Buffer> m_dynamicIndexBuffers;
         
-        vk::DeviceSize m_viewUniformStride = 0; ///< sizeof(ViewProjectionBuffer), aligned for dynamic offsets
+        vk::DeviceSize m_viewUniformStride = 0; ///< sizeof(ViewBuffer), aligned for dynamic offsets
         std::uint32_t m_frameSlot = 0;
-        std::uint32_t m_lightCount = 0;
-        float m_time = 0.0f; ///< the frame's PreparedFrame::time
     };
 }

@@ -15,6 +15,8 @@ namespace Droplet
 	/// @brief Customized keycodes using SDL_Scancode
 	enum class Key : std::uint32_t
 	{
+		KeyAny = SDL_SCANCODE_UNKNOWN,
+		
 		KeyA = SDL_SCANCODE_A,
 		KeyB = SDL_SCANCODE_B,
 		KeyC = SDL_SCANCODE_C,
@@ -87,6 +89,7 @@ namespace Droplet
 	/// @brief Customized mouse codes using ...
 	enum class Mouse : std::uint8_t
 	{
+		Any = 0,
 		LMB = SDL_BUTTON_LEFT,
 		MMB = SDL_BUTTON_MIDDLE, 
 		RMB = SDL_BUTTON_RIGHT,
@@ -194,10 +197,35 @@ namespace Droplet
 		/// @param p_lock A boolean indicating whether to lock (true) or unlock (false) the cursor.
 		void LockCursor(bool p_lock, float p_x, float p_y, SDL_Window *p_window = nullptr);
 
+		/// @returns True if the cursor is locked to a window, false otherwise
+		[[nodiscard]] bool IsCursorLocked() const { return m_cursorLockWindow != nullptr; }
+
+		/// Set from game. Locked for mouse look, released for menus. Applied only in Game builds
+		void SetGameCursorLocked(bool p_locked);
+		/// Allows game to control cursor, called on Game build startup. SetGameCursorLocked can lock and release
+		void SetGameCursorControl(bool p_controls) { m_gameControlsCursor = p_controls; }
+
+		[[nodiscard]] bool GameOwnsMouse() const { return IsCursorLocked() && m_gameCursorLocked; }
+
 		void SetMainWindow(SDL_Window *p_window) { m_mainWindow = p_window; }
 		[[nodiscard]] SDL_Window *GetMainWindow() const { return m_mainWindow; }
+		
+		void SetGameViewRectOverride(const std::function <glm::vec4(void)>& p_callback)
+		{
+			m_hasGameViewRectOverride = true;
+			m_getGameViewRectCallback = p_callback;
+		}
+	
+		glm::vec4 GetGameViewRect();
 
 	private:
+		/// @brief Checks if any key has been inputted
+		/// @return True if any key has been inputted
+		bool CheckAnyKey();
+		/// @brief Checks if any mouse button has been inputted
+		/// @return True if any mouse button has been inputted
+		bool CheckAnyMouse();
+		
 		// Keyboard variables
 		std::unordered_set<Key> m_currentKeys{};
 		std::unordered_set<Key> m_previousKeys{};
@@ -220,5 +248,16 @@ namespace Droplet
 		bool m_firstLockFrame = false;
 		float m_lockedCursorX = 0.0f;
 		float m_lockedCursorY = 0.0f;
+
+		// focus loss
+		SDL_Window *m_suspendedLockWindow = nullptr; ///< locks when window loses and gains focus
+		bool m_skipNextMotion = false; ///< set to block movements when focus is gained/lost
+
+		// game cursor
+		bool m_gameCursorLocked = true; ///< game requests SetGameCursorLocked
+		bool m_gameControlsCursor = false; ///< for game builds, request locks and releases cursor
+		
+		bool m_hasGameViewRectOverride = false;
+		std::function < glm::vec4(void)> m_getGameViewRectCallback;
 	};
 }

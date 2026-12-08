@@ -18,6 +18,7 @@
 #include <ImGuiUtils.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <Scene/ResourceDropTarget.hpp>
+#include <Common/DisplayedTargets.hpp>
 
 using namespace Droplet;
 using namespace Droplet::Editor;
@@ -393,6 +394,13 @@ void SceneViewWindow::RenderToolbar()
 		if (ImGui::Checkbox("Use Editor Camera in Play Mode", &m_useEditorCameraInPlayMode))
 		{
 			EditorConfig::StoreBool("Editor.UseEditorCameraInPlayMode", m_useEditorCameraInPlayMode);
+		}
+
+		Droplet::Common::DrawLayer drawLayerMask = m_editorContext->GetEditorCamera().GetDrawLayerMask();
+
+		if (Droplet::Common::DrawLayerUtility::SetLayerMaskUI("Draw Layer Mask", drawLayerMask))
+		{
+			m_editorContext->GetEditorCamera().SetDrawLayerMask(drawLayerMask);
 		}
 
 		ImGui::Text(
@@ -1103,6 +1111,7 @@ void SceneViewWindow::RenderGameView()
 
 	ImVec2 camSize, camViewPos, camViewRectMin, camViewRectMax;
 
+	bool gameViewHovered = false;
 	std::shared_ptr<DCamera> camera = m_editorContext->GetGameCamera().lock();
 
 	if (m_cameraLookToggled)
@@ -1187,6 +1196,7 @@ void SceneViewWindow::RenderGameView()
 
 			// Render the camera view texture to the scene view window
 			ImGui::Image(camViewTexture, camSize, ImVec2(0, 0), ImVec2(1, 1));
+			gameViewHovered = ImGui::IsItemHovered();
 		}
 	}
 
@@ -1225,6 +1235,15 @@ void SceneViewWindow::RenderGameView()
 	RenderOverlayQueue();
 
 	ImGui::EndChild();
+
+	// the play controls are drawn over the view, so the cursor over them is not over the view
+	if (camera && gameViewHovered && !m_hoveringPlayButton)
+	{
+		Common::DisplayedTargets::Show(camera->GetTarget().id, {
+			.min = { camViewRectMin.x, camViewRectMin.y },
+			.max = { camViewRectMax.x, camViewRectMax.y }
+			});
+	}
 }
 
 void SceneViewWindow::RenderPlayControls(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewSize)

@@ -43,7 +43,8 @@ namespace Droplet::Scene
 	class HazardComponent;
 	class AudioEmitterComponent;
 	class AudioPlayerComponent;
-
+	class UIElementComponent;
+	class UIButtonComponent;
 	/// @brief Represents a game object in a scene hierarchy.
 	///
 	/// A Node can contain child Nodes and Components and has a local
@@ -72,6 +73,8 @@ namespace Droplet::Scene
 
 		/// @brief Called when the Node is constructed.
 		void Construct();
+		
+		void Destroy();
 
 		/// @brief Starts the Node, its Components, and its children.
 		///
@@ -195,7 +198,7 @@ namespace Droplet::Scene
 		/// @param p_keepWorldPos If true, the child's world position is preserved when reparenting.
 		/// @throws std::invalid_argument if p_child is nullptr.
 		/// @throws std::runtime_error if the Node is not a child of this Node.
-		void RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos = false); // TODO: (SCENE) Make weak pointer
+		void RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos = false, bool p_makeRoot = true); // TODO: (SCENE) Make weak pointer
  
 
 		/// @brief Gets the parent Node.
@@ -440,6 +443,10 @@ namespace Droplet::Scene
 		/// @brief Gets the HazardComponent attached to this Node.
 		/// @return The HazardComponent, or nullptr if none is attached.
 		[[nodiscard]] std::shared_ptr<HazardComponent> GetHazardComponent();
+
+		[[nodiscard]] std::shared_ptr<UIElementComponent> GetUIElementComponent();
+
+		[[nodiscard]] std::shared_ptr<UIButtonComponent> GetUIButtonComponent();
 
 		[[nodiscard]] bool IsPrefab() const
 		{

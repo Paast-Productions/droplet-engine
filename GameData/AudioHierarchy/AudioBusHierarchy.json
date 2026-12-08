@@ -58,7 +58,23 @@
         {
             "active": false,
             "children": [],
-            "effects": [],
+            "effects": [
+                {
+                    "data": {
+                        "dampingHz": 4062.0,
+                        "decayTimeSeconds": 1.9600000381469727,
+                        "dryMix": 1.0,
+                        "freeze": false,
+                        "lowCutHz": 80.0,
+                        "modulation": 0.30000001192092896,
+                        "preDelayMs": 10.0,
+                        "roomSize": 0.25,
+                        "wetMix": 0.5199999809265137
+                    },
+                    "slot": 0,
+                    "type": "ReverbEffect"
+                }
+            ],
             "name": "Pod",
             "volume": 0.0
         },
@@ -68,14 +84,46 @@
                 {
                     "active": false,
                     "children": [],
-                    "effects": [],
+                    "effects": [
+                        {
+                            "data": {
+                                "dampingHz": 5624.0,
+                                "decayTimeSeconds": 1.7300000190734863,
+                                "dryMix": 1.0,
+                                "freeze": false,
+                                "lowCutHz": 80.0,
+                                "modulation": 0.800000011920929,
+                                "preDelayMs": 20.0,
+                                "roomSize": 0.3499999940395355,
+                                "wetMix": 0.20000000298023224
+                            },
+                            "slot": 0,
+                            "type": "ReverbEffect"
+                        }
+                    ],
                     "name": "LowerDeck",
                     "volume": 0.0
                 },
                 {
                     "active": false,
                     "children": [],
-                    "effects": [],
+                    "effects": [
+                        {
+                            "data": {
+                                "dampingHz": 1434.0,
+                                "decayTimeSeconds": 4.25,
+                                "dryMix": 1.0,
+                                "freeze": false,
+                                "lowCutHz": 115.0,
+                                "modulation": 0.6899999976158142,
+                                "preDelayMs": 0.0,
+                                "roomSize": 0.27000001072883606,
+                                "wetMix": 0.15000000596046448
+                            },
+                            "slot": 0,
+                            "type": "ReverbEffect"
+                        }
+                    ],
                     "name": "UpperDeck",
                     "volume": 0.0
                 }
