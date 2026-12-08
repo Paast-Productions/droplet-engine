@@ -28,7 +28,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 688,
+                    "id": 414,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -82,7 +82,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 687,
+            "id": 413,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -131,7 +131,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 690,
+                    "id": 416,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -185,7 +185,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 689,
+            "id": 415,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -496,7 +496,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 691,
+            "id": 417,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -527,14 +527,13 @@
                     "active": true,
                     "data": {
                         "colorOverrideEnabled": false,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 3658838734074951198,
+                        "fsName": "BlueTint.FS",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Body",
                         "meshGUID": 6981312471415030874,
                         "tcs": 0,
@@ -553,7 +552,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 692,
+            "id": 418,
             "name": "Body",
             "transform": {
                 "position": [
@@ -607,7 +606,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 693,
+            "id": 419,
             "name": "ExplosionTrigger",
             "transform": {
                 "position": [
@@ -1016,13 +1015,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 686,
+    "id": 412,
     "name": "Triggerfish",
     "transform": {
         "position": [
-            -62.67823791503906,
-            -33.08203125,
-            76.45484161376953
+            -201.95187377929688,
+            -57.33295822143555,
+            -193.8157501220703
         ],
         "rotation": [
             1.0,
