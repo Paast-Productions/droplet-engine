@@ -28,7 +28,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 119,
+                    "id": 35,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -89,7 +89,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 118,
+            "id": 34,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -138,7 +138,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 121,
+                    "id": 37,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -199,7 +199,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 120,
+            "id": 36,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -244,14 +244,14 @@
                         "gsName": "",
                         "materialDisplayName": "",
                         "materialGUID": 0,
-                        "meshDisplayName": "Body",
-                        "meshGUID": 6981312471415030874,
+                        "meshDisplayName": "TriggerFish",
+                        "meshGUID": 1261705618152263802,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
-                        "textureDisplayName": "Triggerfish_Body",
-                        "textureGUID": 3873217729032528248,
+                        "textureDisplayName": "TriggerFishBody",
+                        "textureGUID": 4860300579776990008,
                         "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 6846475175127286139,
@@ -262,7 +262,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 122,
+            "id": 38,
             "name": "Body",
             "transform": {
                 "position": [
@@ -675,7 +675,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 124,
+                    "id": 40,
                     "name": "Detonator",
                     "transform": {
                         "position": [
@@ -982,7 +982,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 123,
+            "id": 39,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -1035,7 +1035,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 117,
+    "id": 33,
     "name": "Triggerfish",
     "transform": {
         "position": [
