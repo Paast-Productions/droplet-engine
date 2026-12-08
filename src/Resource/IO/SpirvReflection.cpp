@@ -1,6 +1,6 @@
 /**
  * @file SpirvReflection.cpp
- * @brief Implementation of SpirvReflection
+ * @brief Implementation of SpirvReflection using the spirv_cross library. Lets the renderer know what inputs/outputs a shader has and what type it is, among other things.
  */
 #include "Resource/IO/SpirvReflection.hpp"
 

@@ -20,7 +20,7 @@ using namespace Droplet::Graphics;
 
 namespace
 {
-    /// @brief Target handle for `targetId`, or an invalid handle if the world has no description for it.
+    /// @brief TargetHandle for `targetId`, or an invalid handle if the world has no description for it.
     Render::TargetHandle ResolveTarget(
         GUID targetId,
         const std::unordered_map<GUID, Render::TargetHandle>& targetHandles)
@@ -73,9 +73,9 @@ namespace
 
     /**
      * @brief Packs every streamed dynamic mesh a drawn camera shows into `frame`, once
-     * @details Vertices are grouped by stride (one vertex buffer offset per stride); indices are made relative to the
+     * @details Vertices are grouped by stride (one vertex buffer offset per stride). Indices are made relative to the
      *          start of their group's vertices. Malformed meshes are left out
-     * @returns Where each packed mesh ended up
+     * @returns Where each packed mesh ended up on the map
      */
     std::unordered_map<const Common::DynamicMeshData*, PackedDynamicDraw> PackStreamedMeshes(
         const Render::RenderWorld& world,
@@ -84,12 +84,15 @@ namespace
     {
         std::vector<const Common::DynamicMeshData*> meshes;
         std::vector<std::uint32_t> strides;
+
+        // look at the dynamic meshes each camera draws and store their strides
         for (std::size_t cameraIndex = 0; cameraIndex < world.cameras.size(); ++cameraIndex)
         {
             if (!plans[cameraIndex].drawn)
             {
                 continue;
             }
+
             for (const Common::RenderData& object : world.cameras[cameraIndex].renderData)
             {
                 const Common::DynamicMeshData* mesh = object.dynamicMesh.get();
@@ -97,7 +100,9 @@ namespace
                 {
                     continue;
                 }
+
                 meshes.push_back(mesh);
+
                 if (std::ranges::find(strides, mesh->vertexStride) == strides.end())
                 {
                     strides.push_back(mesh->vertexStride);
@@ -105,10 +110,12 @@ namespace
             }
         }
 
-        std::unordered_map<const Common::DynamicMeshData*, PackedDynamicDraw> packed;
+
+        std::unordered_map<const Common::DynamicMeshData*, PackedDynamicDraw> packed; // avoid duplicate work
+        
         for (const std::uint32_t stride : strides)
         {
-            frame.dynamicVertexData.resize((frame.dynamicVertexData.size() + 15) / 16 * 16);
+            frame.dynamicVertexData.resize((frame.dynamicVertexData.size() + 15) / 16 * 16); // pack tightly, ensure alignment
             const auto groupStart       = static_cast<std::uint32_t>(frame.dynamicVertexData.size());
             std::uint32_t groupVertices = 0;
 
@@ -136,9 +143,11 @@ namespace
                     mesh->vertexData.begin(),
                     mesh->vertexData.end()
                 );
+
                 PackedDynamicDraw& result = packed[mesh];
                 result.packed             = true;
                 result.vertexByteOffset   = groupStart;
+
                 if (mesh->indices.empty())
                 {
                     result.first = groupVertices;
@@ -168,6 +177,7 @@ namespace
             return mesh.id;
         }
         std::uint64_t key = mesh.vertexStride;
+        // hash vertex attributes into a unique key
         for (const Common::VertexAttribute& attribute : mesh.attributes)
         {
             key = key * 1099511628211ull ^ (attribute.location << 16 | static_cast<std::uint32_t>(attribute.format) << 8
@@ -176,8 +186,8 @@ namespace
         return key;
     }
 
-    /// @brief Orders a view's dynamic items (opaque, blended, no depth test) and merges neighbours that share all state
-    ///        and follow each other in the packed geometry: one draw call each
+    /// @brief Orders a view's dynamic items in order: opaque, then blended, then no depth test. Merges neighbours that share all state
+    ///        and follow each other in the packed geometry. One draw call each
     void BatchDynamicItems(
         std::vector<std::pair<std::uint32_t, Render::DynamicDrawItem>>& rankedItems,
         std::vector<Render::DynamicDrawItem>& items)
@@ -202,7 +212,7 @@ namespace
         }
     }
 
-    /// @brief What a dynamic mesh's pipeline depends on: stride, attributes, topology and depth test, hashed (never 0)
+    /// @brief What a dynamic mesh's pipeline depends on: stride, attributes, topology and depth test, hashed. Never 0.
     std::uint64_t LayoutKey(const Common::DynamicMeshData& mesh)
     {
         std::uint64_t key = 14695981039346656037ull ^ mesh.vertexStride;
@@ -488,7 +498,7 @@ namespace
 
         frame.glyphInstances.insert(frame.glyphInstances.end(), instances.begin(), instances.end());
 
-        // looked up by a small key; the description is only built the first time
+        // looked up by a small key. The description is only built the first time
         const Vulkan::PipelineKey textKey{
             .shaders = Vulkan::ShaderGroup{
                 .vertex   = Vulkan::TextPass::SHADER_ID,
@@ -764,20 +774,18 @@ Render::PreparedFrame Vulkan::Prepare(
 
     GpuResourceManager& gpu = context.gpu;
 
-    // default shaders for the frame: use the world's once they are available in the rscman, fallback to built-in ones
+    Render::PreparedFrame frame;
+    frame.time   = world.time;
+    frame.lights = world.lights;    
+
+    // default shaders for the frame: fallbacks to built-ins until world's are available
     const ShaderGroup defaultShaders = context.shaders.ResolveDefault(
         {
             .vertex   = world.defaultVertexShader,
             .fragment = world.defaultFragmentShader
         }
     );
-
-    const auto targetHandles = CreateTargets(world, plans, gpu);
-
-    Render::PreparedFrame frame;
-    frame.time   = world.time;
-    frame.lights = world.lights;
-
+    
     const auto packedStreamed = PackStreamedMeshes(world, plans, frame);
 
     const FrameInputs inputs{
@@ -785,9 +793,10 @@ Render::PreparedFrame Vulkan::Prepare(
         .targetHandles    = targetHandles,
         .packedStreamed   = packedStreamed,
         .defaultShaders   = defaultShaders,
-        .vertexColorReady = PrepareVertexColorShader(world, context)
+        .vertexColorReady = PrepareVertexColorShader(world, context) // fallback
     };
 
+    const auto targetHandles = CreateTargets(world, plans, gpu);
     const Render::TargetHandle presented = ResolveTarget(world.presentedId, targetHandles);
     bool presentedFound                  = false;
 
@@ -799,24 +808,27 @@ Render::PreparedFrame Vulkan::Prepare(
 
         const Render::TargetHandle target = ResolveTarget(plan.targetId, targetHandles);
         const GpuRenderTarget* gpuTarget  = gpu.Find(target);
-        if (!gpuTarget)
+
+        // skip cameras with no target
+        if( gpuTarget )
         {
-            continue; // nothing to draw into
+            // read first. Creating a history in MakeDrawList can grow the target pool and move gpuTarget, we don't want that
+            ViewInProgress view
+            {
+                .colorFormat = gpuTarget->target.Format(),
+                .list        = MakeDrawList(world, camera, plan, target, gpu)
+            };
+            
+            // resolve presentation
+            view.list.presented = !presentedFound && !plan.stacked && target == presented;
+            presentedFound      = presentedFound || view.list.presented;
+            
+            // add reads and draws to view
+            AddReads(plan, inputs, view);
+            AddDraws(camera, inputs, frame, view);
+            
+            frame.views.push_back(FinishView(view));            
         }
-
-        ViewInProgress view{
-            // read first: creating a history in MakeDrawList can grow the target pool and move gpuTarget
-            .colorFormat = gpuTarget->target.Format(),
-            .list        = MakeDrawList(world, camera, plan, target, gpu)
-        };
-
-        view.list.presented = !presentedFound && !plan.stacked && target == presented;
-        presentedFound      = presentedFound || view.list.presented;
-
-        AddReads(plan, inputs, view);
-        AddDraws(camera, inputs, frame, view);
-
-        frame.views.push_back(FinishView(view));
     }
 
     return frame;

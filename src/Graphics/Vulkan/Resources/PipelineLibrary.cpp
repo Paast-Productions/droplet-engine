@@ -24,8 +24,6 @@ namespace Droplet::Graphics::Vulkan
     {
     }
 
-    ShaderLibrary::~ShaderLibrary() = default;
-
     bool ShaderLibrary::Upload(const Bridge::ShaderUpload& upload)
     {
         vk::ShaderStageFlagBits stage{};
@@ -111,15 +109,18 @@ namespace Droplet::Graphics::Vulkan
 
     bool ShaderLibrary::GetOrCreate(GUID id, const Common::ShaderDesc& asset)
     {
+        // check if we already have this shader
         if (IsReady(id, vk::ShaderStageFlagBits::eVertex) && IsReady(id, vk::ShaderStageFlagBits::eFragment))
         {
             return true;
         }
+        // check if shader failed to compile already
         if (m_failed.contains(id))
         {
             return false;
         }
 
+        /// compiler throws if fails
         try
         {
             Set(

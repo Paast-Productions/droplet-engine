@@ -11,6 +11,7 @@ namespace Droplet
     class ShaderResource : public IStaticResource
     {
     public:
+        /// @brief What type of shader this is
         enum class ShaderType : uint8_t
         {
             Vertex,
@@ -35,11 +36,11 @@ namespace Droplet
         /// @return The byte code of the shader blob.
         [[nodiscard]] Slang::ComPtr<slang::IBlob> GetByteCode() const;
 
-        /// @brief Releases the pointer to the byte code stored in RAM.
+        /// @brief Releases held SPIR-V and frees the ram
         void ReleaseRam();
 
     private:
-        Slang::ComPtr<slang::IBlob> m_byteCode = nullptr;
-        ShaderType m_type = ShaderType::Vertex;
+        Slang::ComPtr<slang::IBlob> m_byteCode = nullptr; ///< held SPIR-V
+        ShaderType m_type = ShaderType::Vertex; ///< self-identifier
     };
 }

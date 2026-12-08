@@ -15,21 +15,34 @@
 
 namespace
 {
+    /// @brief folds values into a seed to create unique hashes for pipeline combinations
+    /// @param seed the value that is being hashed onto
+    /// @param value field being added
+    /// @note See https://www.boost.org/doc/libs/1_35_0/doc/html/boost/hash_combine_id241013.html 
     void HashCombine(std::uint64_t& seed, std::uint64_t value)
     {
         seed ^= value + 0x9e3779b97f4a7c15ull + (seed << 6) + (seed >> 2);
     }
 
+    /// @brief Turns a vulkan-hpp flag value into a plain uint64_t for hashing
+    /// @tparam The vk flag bits type, i.e. vk::CullModeFlags, vk::FormatFlags
+    /// @param flags Being converted
+    /// @return std::uint64_t conversion of `flags`
     template <typename Bits>
-    std::uint64_t F(vk::Flags<Bits> flags)
+    std::uint64_t FlagsValue(vk::Flags<Bits> flags)
     {
         return static_cast<std::uint64_t>(static_cast<typename vk::Flags<Bits>::MaskType>(flags));
     }
 
+    /// helper for RGBA components
     constexpr vk::ColorComponentFlags ALL_COMPONENTS =
         vk::ColorComponentFlagBits::eR | vk::ColorComponentFlagBits::eG |
         vk::ColorComponentFlagBits::eB | vk::ColorComponentFlagBits::eA;
 
+
+    /// @brief converts from 
+    /// @param mode 
+    /// @return 
     vk::PipelineColorBlendAttachmentState ToBlendState(Droplet::Graphics::Vulkan::BlendMode mode)
     {
         switch (mode)
@@ -91,7 +104,7 @@ namespace Droplet::Graphics::Vulkan
 
         HashCombine(seed, static_cast<std::uint64_t>(topology));
         HashCombine(seed, static_cast<std::uint64_t>(raster.polygonMode));
-        HashCombine(seed, F(raster.cullMode));
+        HashCombine(seed, FlagsValue(raster.cullMode));
         HashCombine(seed, static_cast<std::uint64_t>(raster.frontFace));
         HashCombine(seed, std::bit_cast<std::uint32_t>(raster.lineWidth));
         HashCombine(seed, depth.testEnable ? 1u : 0u);
@@ -128,7 +141,8 @@ namespace Droplet::Graphics::Vulkan
         }
 
         // in the order Vulkan runs them; each must be of its stage's type
-        const std::array<std::pair<const Shader*, vk::ShaderStageFlagBits>, 5> ordered{ {
+        const std::array<std::pair<const Shader*, vk::ShaderStageFlagBits>, 5> ordered{ 
+            {
             { stages.vertex, vk::ShaderStageFlagBits::eVertex },
             { stages.tessControl, vk::ShaderStageFlagBits::eTessellationControl },
             { stages.tessEvaluation, vk::ShaderStageFlagBits::eTessellationEvaluation },
@@ -137,6 +151,7 @@ namespace Droplet::Graphics::Vulkan
         } };
         std::array<vk::PipelineShaderStageCreateInfo, 5> stageInfos{};
         std::uint32_t stageCount = 0;
+
         for (const auto& [shader, stage] : ordered)
         {
             if (!shader)
@@ -149,6 +164,7 @@ namespace Droplet::Graphics::Vulkan
             }
             stageInfos[stageCount++] = shader->StageInfo();
         }
+
         // each stage reads only what the one before it writes
         const Shader* previous = nullptr;
         for (const auto& [shader, stage] : ordered)
@@ -163,10 +179,12 @@ namespace Droplet::Graphics::Vulkan
             }
             previous = shader;
         }
+
         if (!desc.layout)
         {
             throw std::invalid_argument("GraphicsPipeline: pipeline layout is null");
         }
+        
         if (desc.colorBlend.size() != desc.colorFormats.size())
         {
             throw std::invalid_argument("GraphicsPipeline: colorBlend and colorFormats size mismatch");

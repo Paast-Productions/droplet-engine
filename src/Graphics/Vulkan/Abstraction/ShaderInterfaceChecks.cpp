@@ -1,6 +1,6 @@
 /**
  * @file ShaderInterfaceChecks.cpp
- * @brief Implementation of ShaderInterfaceChecks
+ * @brief Implementation of ShaderInterfaceChecks, helpers for shader reflection
  */
 #include "Graphics/Vulkan/Abstraction/ShaderInterfaceChecks.hpp"
 
@@ -27,6 +27,7 @@ namespace
         throw std::invalid_argument(std::format(message, std::forward<Args>(args)...));
     }
 
+    /// @brief Gets `numeric` as a string
     const char* NameOf(ShaderNumeric numeric)
     {
         switch (numeric)
@@ -38,6 +39,7 @@ namespace
         }
     }
 
+    /// Gets `stage` as a string
     const char* NameOf(vk::ShaderStageFlagBits stage)
     {
         switch (stage)
@@ -78,10 +80,12 @@ namespace Droplet::Graphics::Vulkan
     {
         std::vector<vk::VertexInputAttributeDescription> attributes = layout.attributes;
         const std::optional<ShaderInterface>& shaderInterface = vertexShader.Interface();
+
         if (!shaderInterface)
         {
-            return attributes; // not known: declared as given
+            return attributes; // not known -> declared as given
         }
+
         const std::vector<InterfaceSlot>& inputs = shaderInterface->inputs;
 
         // what the shader does not read is not declared
@@ -89,6 +93,7 @@ namespace Droplet::Graphics::Vulkan
         {
             return std::ranges::find(inputs, attribute.location, &InterfaceSlot::location) == inputs.end();
         });
+
         for (const InterfaceSlot& input : inputs)
         {
             const auto attribute = std::ranges::find(
@@ -96,18 +101,22 @@ namespace Droplet::Graphics::Vulkan
                 input.location,
                 &vk::VertexInputAttributeDescription::location
             );
+
             if (attribute == attributes.end())
             {
                 Fail("{} reads location {}, which the mesh's vertex layout does not have",
                      Describe(vertexShader), input.location);
             }
+
             const ShaderNumeric given = Utils::NumericOf(attribute->format);
+            
             if (Mismatch(given, input.numeric))
             {
                 Fail("{} reads location {} as {}, the mesh has {}",
                      Describe(vertexShader), input.location, NameOf(input.numeric), NameOf(given));
             }
         }
+
         return attributes;
     }
 
