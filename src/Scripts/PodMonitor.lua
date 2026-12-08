@@ -38,6 +38,8 @@ local transitionProgress = 0.0
 
 local isLoading = true
 
+local releaseCameraTime = 5.0
+
 --
 -- Member Functions
 --
@@ -300,20 +302,29 @@ function OnUpdate(dt)
             local targetDrone = sitePod:GetDroneNode()
             print("target dron:", targetDrone)
             local siteCamera = targetDrone:GetCameraComponent()
-
             print("siteCamera", siteCamera)
-            local target = siteCamera:GetTarget()
-            print("target", target)
-            local id = target.id
-            print("id:", id)
-            if monitorScreenMesh == nil then
-                print("monitorScreenMesh nil")
-                return
+
+            if releaseCameraTime > 0.0 then
+                monitorScreenMesh:ShowCamera(siteCamera, "siteCamera");
+                releaseCameraTime = releaseCameraTime - dt                
+            else
+                monitorScreenMesh:StopShowingCamera();
             end
-            monitorTransitionMesh = monitorScreenMesh:GetTextureGUID()
-            print("monitor mesh: ", monitorTransitionMesh)
-            monitorScreenMesh:SetTextureTarget(id, "dronecam")
-            print("montitorScreenMesh: ", monitorScreenMesh)
+
+            
+            -- local target = siteCamera:GetTarget()
+            -- print("target", target)
+            -- local id = target.id
+            -- print("id:", id)
+            -- if monitorScreenMesh == nil then
+            --     print("monitorScreenMesh nil")
+            --     return
+            -- end
+
+            -- monitorTransitionMesh = monitorScreenMesh:GetTextureGUID()
+            -- print("monitor mesh: ", monitorTransitionMesh)
+            -- monitorScreenMesh:SetTextureTarget(id, "dronecam")
+            -- print("montitorScreenMesh: ", monitorScreenMesh)
         end
     end
     if awaitingReturn and podBehaviour:IsTransitioningToBoat() then

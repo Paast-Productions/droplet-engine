@@ -406,8 +406,9 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
         // Inherited Component functionality.
         "SetActiveSelf", &Scene::Component::SetActiveSelf,
         "IsActive", &Scene::Component::IsActive,
-
-        "SetTextureTarget", &Scene::MeshComponent::SetTextureTarget
+        
+        "ShowCamera", &Scene::MeshComponent::ShowCamera,
+        "StopShowingCamera", &Scene::MeshComponent::StopShowingCamera
     );
 
     LuaClassDefinition classDef;
@@ -439,7 +440,8 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
 
         {"SetActiveSelf", "void", {{"active", "boolean"}}},
         {"IsActive", "boolean", {}},
-        {"SetTextureTarget", "void", {{"guid", "GUID"}, {"displayName", "string"}}}
+        {"ShowCamera", "void", {{"camera", "CameraComponent"}, {"displayName", "string"}}},
+        {"StopShowingCamera", "void", {}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
