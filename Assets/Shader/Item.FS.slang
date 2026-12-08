@@ -1,4 +1,5 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang";          // the view's camera, time and lights
 
 struct FSInput 
 {
@@ -17,11 +18,11 @@ float4 main(FSInput vertIn) : SV_TARGET
     
     clip(color.w - 0.5);
 
-    float3 camDist = pc.cameraPos.xyz - vertIn.wPos.xyz;
+    float3 camDist = camera.position.xyz - vertIn.wPos.xyz;
     float3 camToFrag = normalize(camDist);
 
 //glint effect
-    float f = fract(pc.time / 4.0) * 4.0;
+    float f = fract(camera.time / 4.0) * 4.0;
 
     if (f < 2.1 && length(camDist) > 1.0)
     {

@@ -1,14 +1,6 @@
 import "Modules/PushConstants.md.slang";
+import "Modules/View.md.slang"; // the view's camera, time and lights
 import "Modules/GpuBuffers.md.slang";
-
-struct ViewProjection
-{
-    float4x4 view;
-    float4x4 proj;
-    float4 clearColor;
-};
-
-[[vk::binding(0, 0)]] ConstantBuffer<ViewProjection> viewProjection;
 
 struct FSInput 
 {
@@ -38,15 +30,15 @@ float4 main(FSInput vertIn) : SV_TARGET
     clip(color.w - 0.5);
     
     const float tintRange = max(pc.effectStrength, 0.0f);
-    const float tintAmount = tintRange > 0.0f ? saturate(pow(length(pc.cameraPos.xyz - vertIn.wPos.xyz) / tintRange, 1.0)) : 0.0f;
+    const float tintAmount = tintRange > 0.0f ? pow(length(camera.position.xyz - vertIn.wPos.xyz) / tintRange, 1.0) : 0.0f;
 
     if (tintAmount < 1.0f)
     {
         float3 totalLighting = float3(0.0, 0.0, 0.0);
 
-        for (int i = 0; i < pc.lightCount; i++)
+        for (int i = 0; i < camera.lightCount; i++)
         {
-            LightData light = LoadElement<LightData>(pc.lightBuffer, i);
+            LightData light = LoadElement<LightData>(camera.lightBuffer, i);
 
             float3 lightPos = light.positionAndRange.xyz;
             float3 lightColor = light.colorAndIntensity.xyz;
@@ -89,12 +81,12 @@ float4 main(FSInput vertIn) : SV_TARGET
         const float3 lighting = totalLighting;
         color.xyz *= lighting;
 
-        color = lerp(color, viewProjection.clearColor, tintAmount);
+        color = lerp(color, camera.clearColor, tintAmount);
     }
     else
     {
-        color = viewProjection.clearColor;
+        color = camera.clearColor;
     }
 
-    return color;
+    return float4(saturate(color));
 }
