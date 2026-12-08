@@ -1,5 +1,4 @@
 --- This script should sit on the Goo-node (child to Triggerfish)
-jit.off() -- Remove
 
 -- Refs
 local playerNode = nil

@@ -1,6 +1,5 @@
 -- This script should sit on the Triggerfish's base node. It needs to have a child node named "Goo".
 
-
 --
 -- Dependencies & State
 --
@@ -76,7 +75,8 @@ local windupAimLocked = false
 
 -- Charge
 local chargeDir = Vec3.new(0.0, 0.0, 1.0)
-local chargeDistance = 18.0
+local chargeTargetPoint = Vec3.new(0.0, 0.0, 0.0)
+local chargeTargetDistance = 0.0
 local chargeMoveSpeed = 20.0
 local chargeTurnSpeed = 8.0
 local chargeAcceleration = 45.0
@@ -372,12 +372,15 @@ local function IsWithinTarget(acceptance)
 end
 
 local function LockChargeDirection(origin, aimPoint)
-    local toTarget = GLM.V3Sub(aimPoint, origin)
+    chargeTargetPoint = Vec3.new(aimPoint.x, aimPoint.y, aimPoint.z)
+    local toTarget = GLM.V3Sub(chargeTargetPoint, origin)
     local len = GLM.V3Length(toTarget)
     if len > 0.001 then
         chargeDir = GLM.V3DivF(toTarget, len)
+        chargeTargetDistance = len
     else
         chargeDir = trans:GetForward(TransformSpace.World)
+        chargeTargetDistance = 0.0
     end
     windupAimLocked = true
 end
@@ -394,16 +397,19 @@ local function StartWindup(playerPos)
 end
 
 local function LaunchCharge()
-local pos = trans:GetPosition(TransformSpace.World)
+    local pos = trans:GetPosition(TransformSpace.World)
     if not windupAimLocked then
         LockChargeDirection(pos, targetPoint)
+    else
+        -- Recalc direction/distance from launch position to the locked point
+        LockChargeDirection(pos, chargeTargetPoint)
     end
 
     currentState = State.Charge
     chargeTimer = 0.0
     chargeDistanceTraveled = 0.0
     moveSpeed = math.max(moveSpeed, chargeMoveSpeed * 0.4)
-    targetPoint = GLM.V3Add(pos, GLM.V3MulF(chargeDir, chargeDistance))
+    targetPoint = chargeTargetPoint
 end
 
 local function Explode()
@@ -486,7 +492,7 @@ local function UpdateAI(dt)
 
             if progress >= windupLockFraction then
                 LockChargeDirection(pos, targetPoint)
-                targetPoint = GLM.V3Add(pos, GLM.V3MulF(chargeDir, chargeDistance))
+                targetPoint = chargeTargetPoint
             end
         end
 
@@ -498,7 +504,7 @@ local function UpdateAI(dt)
         chargeTimer = chargeTimer + dt
 
         if (playerPos ~= nil and distToPlayer <= playerHitRadius)
-            or chargeDistanceTraveled >= chargeDistance
+            or chargeDistanceTraveled >= (chargeTargetDistance - 0.05)
             or chargeTimer >= maxChargeDuration
         then
             Explode()
@@ -609,9 +615,10 @@ local function ApplyVelocity(dt)
     tracy.ZoneBeginN("ApplyVelocity")
 
     if currentState == State.Charge then
-        local step = moveSpeed * dt
+        local remaining = math.max(chargeTargetDistance - chargeDistanceTraveled, 0.0)
+        local step = math.min(moveSpeed * dt, remaining)
         trans:Move(GLM.V3MulF(chargeDir, step), TransformSpace.World)
-        chargeDistanceTraveled = chargeDistanceTraveled + math.abs(step)
+        chargeDistanceTraveled = chargeDistanceTraveled + step
     else
         local toMove = GLM.V3MulF(trans:GetForward(), moveSpeed * dt)
         trans:Move(toMove, TransformSpace.World)
