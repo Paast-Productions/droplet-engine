@@ -33,13 +33,13 @@ EditorContext::EditorContext(Droplet::Engine &p_engine)
 	}
 	SetActiveScene(activeScene);
 
-	Common::DrawLayer drawLayerMask = static_cast<Common::DrawLayer>(EditorConfig::LoadInt("Camera.DrawLayerMask", (int)Common::DrawLayer::All));
+	Common::DrawLayer drawLayerMask = static_cast<Common::DrawLayer>(EditorConfig::LoadInt("Camera.DrawLayerMask", static_cast<uint16_t>(Common::DrawLayer::All)));
 	m_editorCamera.SetDrawLayerMask(drawLayerMask);
 }
 
 EditorContext::~EditorContext()
 {
-	EditorConfig::StoreInt("Camera.DrawLayerMask", (int)m_editorCamera.GetDrawLayerMask());
+	EditorConfig::StoreInt("Camera.DrawLayerMask", static_cast<uint16_t>(m_editorCamera.GetDrawLayerMask()));
 }
 
 void EditorContext::SetActiveScene(std::string p_sceneName)

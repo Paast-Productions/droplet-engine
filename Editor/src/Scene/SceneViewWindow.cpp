@@ -397,7 +397,7 @@ void SceneViewWindow::RenderToolbar()
 
 		Droplet::Common::DrawLayer drawLayerMask = m_editorContext->GetEditorCamera().GetDrawLayerMask();
 
-		if (DrawLayerUtility::SetLayerMaskUI("Draw Layer Mask", drawLayerMask))
+		if (Droplet::Common::DrawLayerUtility::SetLayerMaskUI("Draw Layer Mask", drawLayerMask))
 		{
 			m_editorContext->GetEditorCamera().SetDrawLayerMask(drawLayerMask);
 		}
