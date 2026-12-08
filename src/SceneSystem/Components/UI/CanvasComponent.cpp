@@ -80,7 +80,7 @@ void Droplet::Scene::CanvasComponent::UpdateImpl()
 
 void Droplet::Scene::CanvasComponent::RenderUIImpl()
 {
-	ImGui::Text("Canvas");
+	//ImGui::Text("Canvas");
 }
 
 nlohmann::json Droplet::Scene::CanvasComponent::SerializeImpl()

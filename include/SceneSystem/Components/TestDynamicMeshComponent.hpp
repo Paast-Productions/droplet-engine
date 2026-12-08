@@ -33,6 +33,7 @@ namespace Droplet::Scene
          */
         void SetTextureGUID(GUID p_guid);
 
+        bool RayCastQuad();
         TestDynamicMeshComponent();
 
         [[nodiscard]] std::string_view GetTypeName() const override { return "TestDynamicMeshComponent"; }
