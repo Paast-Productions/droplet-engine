@@ -4,7 +4,7 @@
 local playerNode = nil
 
 -- Variables
-local explosionDamage = 50
+local explosionDamage = 25
 local explosionTimer = 0.0
 local explosionTimeout = 0.3
 local hasExploded = false
