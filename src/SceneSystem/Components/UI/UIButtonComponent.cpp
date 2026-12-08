@@ -8,6 +8,8 @@
 #include <SceneSystem/SceneResourceLoad.hpp>
 #include <Core/Transform.hpp>
 
+#include <Common/DisplayedTargets.hpp>
+
 #include <algorithm>
 #include <cmath>
 
@@ -43,18 +45,20 @@ glm::vec2 UIButtonComponent::GetCursorNormalize()
 
 	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
 	{
-		const glm::vec4 gameViewRect = GameInput::Get().GetGameViewRect();
-		const float width = gameViewRect.z - gameViewRect.x;
-		const float height = gameViewRect.w - gameViewRect.y;
 
-		if (width <= 0.0f || height <= 0.0f)
+		std::shared_ptr<CameraComponent> cam = FindingCamera();
+		const auto rect = Common::DisplayedTargets::Find(cam->GetTarget().id);
+		if (!rect)
 		{
 			return m_cursor = { 0.0f, 0.0f };
 		}
-
-		const float normX = std::clamp((mousePos.x - gameViewRect.x) / width, 0.0f, 1.0f);
-		const float normY = std::clamp((mousePos.y - gameViewRect.y) / height, 0.0f, 1.0f);
-		return m_cursor = { normX, normY };
+		const glm::vec2 size = rect->max - rect->min;
+		if (size.x > 0.0f && size.y > 0.0f)
+		{
+			const float normX = std::clamp((mousePos.x - rect->min.x) / size.x, 0.0f, 1.0f);
+			const float normY = std::clamp((mousePos.y - rect->min.y) / size.y, 0.0f, 1.0f);
+			return m_cursor = { normX, normY };
+		}
 	}
 
 	int winWidth = 0;
@@ -144,8 +148,8 @@ bool UIButtonComponent::Raycast()
 
 	const float diffX = std::abs(localHit.x - center.x);
 	const float diffY = std::abs(localHit.y - center.y);
-	const float limitX = std::max(0.0f, extents.x - 0.01f);
-	const float limitY = std::max(0.0f, extents.y - 0.3f);
+	const float limitX = std::max(0.0f, extents.x);
+	const float limitY = std::max(0.0f, extents.y);
 
 	return (diffX <= limitX) && (diffY <= limitY);
 }
@@ -166,7 +170,6 @@ void UIButtonComponent::RenderUIImpl()
 #ifdef _EDITOR
 	UIElementComponent::RenderUIImpl();
 
-	ImGui::Checkbox("Click", &m_pressed);
 
 	ImGui::PushID(this);
 	if (ImGui::BeginTable("UI button settings " ICON_LC_SETTINGS, 2, ImGuiTableFlags_SizingStretchProp))
@@ -242,3 +245,6 @@ void UIButtonComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	if (p_compJson.contains("PressedGUID")) SetPressedGUID(p_compJson["PressedGUID"].get<GUID>());
 	if (p_compJson.contains("texturePressedName")) m_texturePressedName = p_compJson["texturePressedName"];
 }
+
+
+//OnUpdate -> OnPressed 

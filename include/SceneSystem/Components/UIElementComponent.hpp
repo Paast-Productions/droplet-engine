@@ -80,7 +80,6 @@ namespace Droplet::Scene
 
 	public: 
 		//public variables 
-		glm::vec2 m_cursor = { 0,0 };
 		DefaultNodeBounds m_bounds{ glm::vec3(0.0f), glm::vec3(1.0f) };
 
 	private:
@@ -103,8 +102,6 @@ namespace Droplet::Scene
 		std::shared_ptr<const Common::DynamicMeshData> m_UIMesh{};
 
 		StaticResourceHandle<Texture2DResource> m_texture{};
-		StaticResourceHandle<Texture2DResource> m_texturePressed{};
 		std::string m_textureDisplayName;
-		std::string m_texturePressedName;
 	};
 }

@@ -18,10 +18,10 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "PressedGUID": 0,
+                                        "PressedGUID": 7393664924385117438,
                                         "aspectRatio": [
                                             1.0,
-                                            1.0
+                                            0.5625
                                         ],
                                         "pivotpoint": 4,
                                         "pressed": false,
@@ -33,9 +33,9 @@
                                             1.0,
                                             1.0
                                         ],
-                                        "textureDisplatyName": "",
-                                        "textureGUID": 0,
-                                        "texturePressedName": "None (drop resource here)",
+                                        "textureDisplatyName": "ToeTexture",
+                                        "textureGUID": 10275265648664819601,
+                                        "texturePressedName": "EvilToeTexture",
                                         "transparency": false
                                     },
                                     "id": 2,
@@ -43,7 +43,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 33,
+                            "id": 21,
                             "name": "UI node",
                             "transform": {
                                 "position": [
@@ -60,7 +60,7 @@
                                 "scale": [
                                     0.5,
                                     0.20000000298023224,
-                                    0.5154638886451721
+                                    0.5
                                 ]
                             },
                             "worldSpace": false
@@ -73,30 +73,32 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "PressedGUID": 8992647015157923392,
                                         "aspectRatio": [
                                             1.0,
-                                            0.5625
+                                            1.0
                                         ],
-                                        "pivotpoint": 4,
+                                        "pivotpoint": 3,
                                         "pressed": false,
                                         "scale": [
-                                            0.33356496691703796,
+                                            1.0,
                                             1.0
                                         ],
                                         "size": [
                                             1.0,
                                             1.0
                                         ],
-                                        "textureDisplatyName": "ToeTexture",
-                                        "textureGUID": 10275265648664819601,
+                                        "textureDisplatyName": "WaterColor",
+                                        "textureGUID": 15353692435168822611,
+                                        "texturePressedName": "Fallback",
                                         "transparency": false
                                     },
-                                    "id": 1,
-                                    "type": "UIElementComponent"
+                                    "id": 2,
+                                    "type": "UIButtonComponent"
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 34,
+                            "id": 22,
                             "name": "UI node",
                             "transform": {
                                 "position": [
@@ -111,8 +113,8 @@
                                     0.0
                                 ],
                                 "scale": [
-                                    0.25773194432258606,
-                                    0.10309278219938278,
+                                    0.5,
+                                    0.20000000298023224,
                                     0.265703022480011
                                 ]
                             },
@@ -157,7 +159,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 32,
+                    "id": 20,
                     "name": "UI prop canvas",
                     "transform": {
                         "position": [
@@ -210,14 +212,14 @@
                             1920,
                             1080
                         ],
-                        "targetId": 5799810159762413210
+                        "targetId": 3457790816908491182
                     },
                     "id": 1,
                     "type": "CameraComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 31,
+            "id": 19,
             "name": "Camera Node",
             "transform": {
                 "position": [
@@ -280,7 +282,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 35,
+            "id": 23,
             "name": "cameraMesh",
             "transform": {
                 "position": [
@@ -343,7 +345,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 36,
+            "id": 24,
             "name": "Output",
             "transform": {
                 "position": [

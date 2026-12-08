@@ -173,7 +173,6 @@ Droplet::Common::RenderData UIElementComponent::GetRenderDataImpl()
 	Common::RenderData renderData{};
 	renderData.dynamicMesh = m_UIMesh;
 	renderData.texData.GUID = m_texture.GetGUID();
-	renderData.texPressData.GUID = m_texturePressed.GetGUID();
 	renderData.vsData.guid = C_INVALID_GUID;
 	renderData.gsData.guid = C_INVALID_GUID;
 	renderData.fsData.guid = C_INVALID_GUID;
@@ -197,8 +196,6 @@ std::shared_ptr<CameraComponent> UIElementComponent::FindingCamera()
 	}
 	return cameraComp;
 }
-
-
 
 void Droplet::Scene::UIElementComponent::SetTextureGUID(GUID p_guid)
 {
