@@ -3,15 +3,46 @@ local currentScene = require("CurrentScene")
 local json = require("../Include/json")
 local diveSite = currentScene.GetCurrentScene()
 local Nav = nil
+local Meshes = {0, 0, 0, 0}
 
 function OnStart()
     InteractableSystem.RegisterInteractable(self)
     diveSite = currentScene.GetCurrentScene()
+
     Nav = self:GetNavComponent()
     if Nav == nil then
         print("Nav component is unavailable!")
         return
     end
+
+    local Children = self:GetChildren()
+
+    for _, value in ipairs(Children) do
+
+        if (value:GetName() == "Mesh Base") then
+            Meshes[1] = value:GetMeshComponent()
+        end
+
+        if (value:GetName() == "Mesh Divesite 1") then
+            Meshes[2] = value:GetMeshComponent()
+        end
+
+        if (value:GetName() == "Mesh Divesite 2") then
+            Meshes[3] = value:GetMeshComponent()
+        end
+
+        if (value:GetName() == "Mesh Divesite 3") then
+            Meshes[4] = value:GetMeshComponent()
+        end
+    end
+
+    for index, value in ipairs(Meshes) do
+        if value == 0 then
+            print("[NavScript.lua]: Mesh at index: " .. index .. " is invalid")
+            return
+        end
+    end
+
     SelectedScene()
 end
 
@@ -19,46 +50,22 @@ function OnDestroy()
     InteractableSystem.UnregisterInteractable(self)
 end
 
-function SelectedScene()
-     if diveSite == 1 then
+function SelectedScene() 
+
+    if diveSite == 1 then
         Nav:SetTargetSceneName("Divesite1")
     elseif diveSite == 2 then
         Nav:SetTargetSceneName("Divesite2")
     elseif diveSite == 3 then
-        Nav:SetTargetSceneName("Dive3")
+        Nav:SetTargetSceneName("Divesite3")
     end
-    local Children = self:GetChildren()
-            for index, value in ipairs(Children) do
-                print(value:GetName())
-                if(value:GetName() == "0") then
-                    if diveSite == 0 then
-                        value:SetActiveSelf(true)
-                    else
-                        value:SetActiveSelf(false)
-                    end
-                end
-                if(value:GetName() == "1") then
-                    if diveSite == 1 then
-                        value:SetActiveSelf(true)
-                    else
-                        value:SetActiveSelf(false)
-                    end
-                end
-                if(value:GetName() == "2") then
-                    if diveSite == 2 then
-                        value:SetActiveSelf(true)
-                    else
-                        value:SetActiveSelf(false)
-                    end
-                end
-                if(value:GetName() == "3") then
-                    if diveSite == 3 then
-                        value:SetActiveSelf(true)
-                    else
-                        value:SetActiveSelf(false)
-                    end
-                end
-            end
+
+    for _, value in ipairs(Meshes) do
+        value:SetActiveSelf(false)
+    end
+
+    Meshes[diveSite + 1]:SetActiveSelf(true)
+
     print("scene set:", Nav:GetTargetSceneName())
 end
 
@@ -79,7 +86,6 @@ function OnTrigger(dt, node)
         return
     end
 
-    print("here")
     if diveSite < 3 then
         diveSite = diveSite + 1
     else
