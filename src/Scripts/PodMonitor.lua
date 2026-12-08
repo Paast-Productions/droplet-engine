@@ -1,6 +1,8 @@
 
 local InteractableSystem = require("InteractableSystem")
 local movementModifiers = require("MovementModifiers")
+local PodSounds = require("PodSounds")
+
 --
 -- Member Variables
 --
@@ -227,6 +229,7 @@ local function UpdateReturn(dt)
             return
         end
         monitorScreenMesh:StopShowingCamera();
+        PodSounds.SetIsTraveling(true)
     end
 end
 
@@ -277,6 +280,7 @@ function OnUpdate(dt)
     else
         if isLoading == true then
             isLoading = false
+            PodSounds.SetIsTraveling(false)
             movementModifiers.SetDroneLock(true)
             if pod == nil then
                 print("pod = nil")
@@ -314,27 +318,22 @@ function OnUpdate(dt)
     if awaitingReturn and podBehaviour:IsTransitioningToBoat() then
         StartReturn()
     end
-    print("adsdsdasd")
     if targetDrone == nil or sitePod == nil then
-        print("targetDrone: ", targetDrone, "sitePod: ", sitePod)
         return
     end
 
     local podNode = sitePod:GetOwner()
-    print("yo")
     if podNode == nil then
-        print("bu")
         return
     end
 
     local dronePos = targetDrone:GetTransform():GetPosition(TransformSpace.World)
     local podPos = podNode:GetTransform():GetPosition(TransformSpace.World)
     local distance = GLM.V3Length(GLM.V3Sub(dronePos, podPos))
-    print("bo")
-    if distance < siteReturnDistance and Input:KeyPressed(Key.X) then
-        print("Return key pressed, distance:", distance)
-        StartReturn()
-    end
+    --if distance < siteReturnDistance and Input:KeyPressed(Key.X) then
+        --print("Return key pressed, distance:", distance)
+       -- StartReturn()
+    --end
 
 end
 
