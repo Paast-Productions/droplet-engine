@@ -2,7 +2,7 @@
     "active": true,
     "children": [
         {
-            "active": true,
+            "active": false,
             "children": [
                 {
                     "active": true,
@@ -12,9 +12,13 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "32x",
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "0x",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -27,7 +31,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1998,
+                    "id": 1300,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -46,7 +50,8 @@
                             0.19997189939022064,
                             0.1999700963497162
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -54,10 +59,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "metal_fish",
                         "meshGUID": 5755047849884764840,
                         "tcs": 0,
@@ -76,12 +85,12 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1997,
+            "id": 1299,
             "name": "Metal",
             "transform": {
                 "position": [
-                    0.30282318592071533,
-                    0.4483949840068817,
+                    0.2777777910232544,
+                    -0.01373978890478611,
                     -1.1010644435882568
                 ],
                 "rotation": [
@@ -91,11 +100,12 @@
                     0.0
                 ],
                 "scale": [
-                    1.466874122619629,
-                    0.9729999899864197,
-                    0.5000179409980774
+                    1.6339937448501587,
+                    1.0839005708694458,
+                    0.5570085644721985
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -108,9 +118,13 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "30x",
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "6x",
                                 "emSize": 2.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -123,7 +137,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2000,
+                    "id": 1302,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -142,7 +156,8 @@
                             0.19997191429138184,
                             0.20015016198158264
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -150,10 +165,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "WoodFish",
                         "meshGUID": 6481581784789812350,
                         "tcs": 0,
@@ -172,12 +191,12 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1999,
+            "id": 1301,
             "name": "Wood",
             "transform": {
                 "position": [
-                    -0.20136091113090515,
-                    0.43669983744621277,
+                    0.07777778059244156,
+                    0.41999998688697815,
                     -1.1541948318481445
                 ],
                 "rotation": [
@@ -187,11 +206,12 @@
                     4.371138828673793e-08
                 ],
                 "scale": [
-                    0.0860000029206276,
-                    0.14777469635009766,
-                    0.0860000029206276
+                    0.08399999886751175,
+                    0.14433810114860535,
+                    0.08399999886751175
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -204,13 +224,17 @@
                         {
                             "active": true,
                             "data": {
+                                "alignment": 0,
+                                "anchor": 0,
                                 "displayText": "Crafting Table",
                                 "emSize": 1.0,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
-                                    0.16176468133926392,
-                                    0.13349784910678864,
-                                    0.0015859330305829644,
+                                    0.10000000149011612,
+                                    0.10000000149011612,
+                                    0.10000000149011612,
                                     1.0
                                 ]
                             },
@@ -219,13 +243,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2002,
+                    "id": 1304,
                     "name": "UpgradeText",
                     "transform": {
                         "position": [
-                            0.1664600372314453,
-                            -0.27249670028686523,
-                            1.7241705656051636
+                            -0.2550926208496094,
+                            -0.4438211917877197,
+                            1.303140640258789
                         ],
                         "rotation": [
                             -4.371138828673793e-08,
@@ -238,26 +262,31 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "children": [
                         {
-                            "active": false,
+                            "active": true,
                             "children": [],
                             "collisionLayerMask": 1,
                             "components": [
                                 {
                                     "active": true,
                                     "data": {
-                                        "displayText": "X",
+                                        "alignment": 0,
+                                        "anchor": 0,
+                                        "displayText": "+",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
                                         "textColor": [
                                             0.0,
-                                            1.0,
-                                            0.0,
+                                            0.5635359287261963,
+                                            0.3300264775753021,
                                             1.0
                                         ]
                                     },
@@ -266,13 +295,13 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2004,
+                            "id": 1306,
                             "name": "Mark",
                             "transform": {
                                 "position": [
-                                    -0.44567394256591797,
+                                    -0.5,
                                     0.0,
-                                    0.0
+                                    -2.7837870675284648e-08
                                 ],
                                 "rotation": [
                                     1.0,
@@ -285,7 +314,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -293,9 +323,13 @@
                         {
                             "active": true,
                             "data": {
+                                "alignment": 0,
+                                "anchor": 0,
                                 "displayText": "Heat Shield",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -308,12 +342,12 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2003,
+                    "id": 1305,
                     "name": "HeatUpgrade",
                     "transform": {
                         "position": [
-                            -0.1851329803466797,
-                            -2.879218101501465,
+                            -0.2550926208496094,
+                            -2.4438211917877197,
                             1.7030011415481567
                         ],
                         "rotation": [
@@ -327,26 +361,31 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "children": [
                         {
-                            "active": false,
+                            "active": true,
                             "children": [],
                             "collisionLayerMask": 1,
                             "components": [
                                 {
                                     "active": true,
                                     "data": {
-                                        "displayText": "X",
+                                        "alignment": 0,
+                                        "anchor": 0,
+                                        "displayText": "+",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
                                         "textColor": [
                                             0.0,
-                                            1.0,
-                                            0.0,
+                                            0.5647059082984924,
+                                            0.3294117748737335,
                                             1.0
                                         ]
                                     },
@@ -355,13 +394,13 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2006,
+                            "id": 1308,
                             "name": "Mark",
                             "transform": {
                                 "position": [
-                                    -0.01543426513671875,
-                                    0.05220532417297363,
-                                    -0.03545236587524414
+                                    -0.25,
+                                    0.0,
+                                    -0.03545237332582474
                                 ],
                                 "rotation": [
                                     4.371138828673793e-08,
@@ -374,7 +413,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -382,9 +422,13 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "???",
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "Freeze Resist",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -397,12 +441,12 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2005,
+                    "id": 1307,
                     "name": "FreezeUpgrade",
                     "transform": {
                         "position": [
-                            -0.17166709899902344,
-                            -3.7960500717163086,
+                            -0.2550926208496094,
+                            -3.243821144104004,
                             1.6822535991668701
                         ],
                         "rotation": [
@@ -416,7 +460,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -426,13 +471,17 @@
                         {
                             "active": true,
                             "data": {
+                                "alignment": 0,
+                                "anchor": 0,
                                 "displayText": "Inventory <-",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
-                                    1.0,
+                                    0.800000011920929,
                                     1.0
                                 ]
                             },
@@ -441,12 +490,12 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2007,
+                    "id": 1309,
                     "name": "Inventory",
                     "transform": {
                         "position": [
-                            -0.13480758666992188,
-                            -1.786381483078003,
+                            -0.2550926208496094,
+                            -1.6438212394714355,
                             1.7355507612228394
                         ],
                         "rotation": [
@@ -460,7 +509,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -473,13 +523,17 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "displayText": "X",
+                                        "alignment": 0,
+                                        "anchor": 0,
+                                        "displayText": "+",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
                                         "textColor": [
                                             0.0,
-                                            1.0,
-                                            0.0,
+                                            0.5647059082984924,
+                                            0.3294117748737335,
                                             1.0
                                         ]
                                     },
@@ -488,13 +542,13 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2009,
+                            "id": 1311,
                             "name": "Mark",
                             "transform": {
                                 "position": [
-                                    -0.023075103759765625,
-                                    0.11901849508285522,
-                                    0.022526264190673828
+                                    -0.25,
+                                    1.9371509552001953e-07,
+                                    0.02252625860273838
                                 ],
                                 "rotation": [
                                     4.371138828673793e-08,
@@ -507,7 +561,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -515,9 +570,13 @@
                         {
                             "active": true,
                             "data": {
+                                "alignment": 0,
+                                "anchor": 0,
                                 "displayText": "???",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -530,12 +589,12 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2008,
+                    "id": 1310,
                     "name": "RangeUpgrade",
                     "transform": {
                         "position": [
-                            -0.16678810119628906,
-                            -4.641751766204834,
+                            -0.2550926208496094,
+                            -4.043821334838867,
                             1.779151201248169
                         ],
                         "rotation": [
@@ -549,7 +608,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -562,13 +622,17 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "displayText": "X",
+                                        "alignment": 0,
+                                        "anchor": 0,
+                                        "displayText": "+",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
                                         "textColor": [
                                             0.0,
-                                            1.0,
-                                            0.0,
+                                            0.5647059082984924,
+                                            0.3294117748737335,
                                             1.0
                                         ]
                                     },
@@ -577,13 +641,13 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2011,
+                            "id": 1313,
                             "name": "Mark",
                             "transform": {
                                 "position": [
-                                    0.00452423095703125,
-                                    -0.029160737991333008,
-                                    -0.07570338249206543
+                                    -0.25,
+                                    -1.1920928955078125e-07,
+                                    -0.07570338994264603
                                 ],
                                 "rotation": [
                                     4.371138828673793e-08,
@@ -596,7 +660,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -604,9 +669,13 @@
                         {
                             "active": true,
                             "data": {
+                                "alignment": 0,
+                                "anchor": 0,
                                 "displayText": "???",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -619,12 +688,12 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2010,
+                    "id": 1312,
                     "name": "RangeUpgrade2",
                     "transform": {
                         "position": [
-                            -0.16859817504882813,
-                            -5.501088619232178,
+                            -0.2550926208496094,
+                            -4.843821048736572,
                             1.7037935256958008
                         ],
                         "rotation": [
@@ -638,7 +707,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -651,13 +721,17 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "displayText": "X",
+                                        "alignment": 0,
+                                        "anchor": 0,
+                                        "displayText": "+",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
                                         "textColor": [
                                             0.0,
-                                            1.0,
-                                            0.0,
+                                            0.5647059082984924,
+                                            0.3294117748737335,
                                             1.0
                                         ]
                                     },
@@ -666,13 +740,13 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2013,
+                            "id": 1315,
                             "name": "Mark",
                             "transform": {
                                 "position": [
-                                    -0.006488800048828125,
-                                    -0.05771589279174805,
-                                    0.023051977157592773
+                                    -0.25,
+                                    1.1920928955078125e-07,
+                                    0.023051971569657326
                                 ],
                                 "rotation": [
                                     4.371138828673793e-08,
@@ -685,7 +759,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -693,9 +768,13 @@
                         {
                             "active": true,
                             "data": {
+                                "alignment": 0,
+                                "anchor": 0,
                                 "displayText": "???",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -708,12 +787,12 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2012,
+                    "id": 1314,
                     "name": "PressureUpgrade",
                     "transform": {
                         "position": [
-                            -0.1468486785888672,
-                            -6.250644207000732,
+                            -0.2550926208496094,
+                            -5.6438212394714355,
                             1.7771189212799072
                         ],
                         "rotation": [
@@ -727,7 +806,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -740,13 +820,17 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "displayText": "X",
+                                        "alignment": 0,
+                                        "anchor": 0,
+                                        "displayText": "+",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
                                         "textColor": [
                                             0.0,
-                                            1.0,
-                                            0.0,
+                                            0.5647059082984924,
+                                            0.3294117748737335,
                                             1.0
                                         ]
                                     },
@@ -755,13 +839,13 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2015,
+                            "id": 1317,
                             "name": "Mark",
                             "transform": {
                                 "position": [
-                                    0.0065364837646484375,
-                                    -0.029840946197509766,
-                                    -0.07634925842285156
+                                    -0.25,
+                                    -2.384185791015625e-07,
+                                    -0.07634926587343216
                                 ],
                                 "rotation": [
                                     4.371138828673793e-08,
@@ -774,7 +858,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -782,9 +867,13 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "???",
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "Pressure 2",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -797,12 +886,12 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2014,
+                    "id": 1316,
                     "name": "PressureUpgrade2",
                     "transform": {
                         "position": [
-                            -0.17233943939208984,
-                            -7.069248199462891,
+                            -0.2550926208496094,
+                            -6.443820953369141,
                             1.723465919494629
                         ],
                         "rotation": [
@@ -816,7 +905,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -829,13 +919,17 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "displayText": "X",
+                                        "alignment": 0,
+                                        "anchor": 0,
+                                        "displayText": "+",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
                                         "textColor": [
                                             0.0,
-                                            1.0,
-                                            0.0,
+                                            0.5647059082984924,
+                                            0.3294117748737335,
                                             1.0
                                         ]
                                     },
@@ -844,13 +938,13 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2017,
+                            "id": 1319,
                             "name": "Mark",
                             "transform": {
                                 "position": [
-                                    0.0065364837646484375,
-                                    -0.029840946197509766,
-                                    -0.07634925842285156
+                                    -0.25,
+                                    0.0,
+                                    -0.07634926587343216
                                 ],
                                 "rotation": [
                                     4.371138828673793e-08,
@@ -863,7 +957,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -871,9 +966,13 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "???",
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "Bomb",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -886,12 +985,12 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2016,
+                    "id": 1318,
                     "name": "BombUpgrade",
                     "transform": {
                         "position": [
-                            -0.21024227142333984,
-                            -7.81757116317749,
+                            -0.2550926208496094,
+                            -7.243821144104004,
                             1.5684564113616943
                         ],
                         "rotation": [
@@ -905,13 +1004,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2001,
+            "id": 1303,
             "name": "Recipes",
             "transform": {
                 "position": [
@@ -930,7 +1030,8 @@
                     0.20000000298023224,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -943,9 +1044,13 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "Craft!",
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "Craft?",
                                 "emSize": 0.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -958,11 +1063,11 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2019,
+                    "id": 1321,
                     "name": "Text",
                     "transform": {
                         "position": [
-                            0.7765814661979675,
+                            0.712221622467041,
                             -0.34327295422554016,
                             -1.807137131690979
                         ],
@@ -977,7 +1082,8 @@
                             1.9480003118515015,
                             0.8149999976158142
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -987,9 +1093,13 @@
                         {
                             "active": true,
                             "data": {
+                                "alignment": 0,
+                                "anchor": 0,
                                 "displayText": "(Press Enter to Craft)",
                                 "emSize": 1.0,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -1002,7 +1112,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2020,
+                    "id": 1322,
                     "name": "HelpText",
                     "transform": {
                         "position": [
@@ -1021,7 +1131,8 @@
                             0.22902147471904755,
                             0.1763654202222824
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -1029,10 +1140,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Cube",
                         "meshGUID": 15104664662864096133,
                         "tcs": 0,
@@ -1051,7 +1166,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2018,
+            "id": 1320,
             "name": "UpgradeButton",
             "transform": {
                 "position": [
@@ -1070,10 +1185,11 @@
                     0.18000000715255737,
                     0.18000000715255737
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
-            "active": false,
+            "active": true,
             "children": [
                 {
                     "active": true,
@@ -1083,9 +1199,13 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "0x",
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "2x",
                                 "emSize": 2.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -1098,7 +1218,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2022,
+                    "id": 1324,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -1117,7 +1237,8 @@
                             0.039994385093450546,
                             0.20015226304531097
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -1125,10 +1246,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "TinFish",
                         "meshGUID": 7889729473442955758,
                         "tcs": 0,
@@ -1147,13 +1272,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2021,
+            "id": 1323,
             "name": "Tin",
             "transform": {
                 "position": [
-                    0.2970757484436035,
-                    -0.0510738268494606,
-                    -1.1541948318481445
+                    -0.1111111119389534,
+                    -0.02736782468855381,
+                    -1.2124817371368408
                 ],
                 "rotation": [
                     0.7071067094802856,
@@ -1162,14 +1287,15 @@
                     0.0
                 ],
                 "scale": [
-                    0.9999857544898987,
-                    1.0,
-                    0.5999992489814758
+                    1.1069732904434204,
+                    1.1071518659591675,
+                    0.6642892956733704
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
-            "active": false,
+            "active": true,
             "children": [
                 {
                     "active": true,
@@ -1179,9 +1305,13 @@
                         {
                             "active": true,
                             "data": {
-                                "displayText": "0x",
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "4x",
                                 "emSize": 2.5,
                                 "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
                                 "textColor": [
                                     0.0,
                                     0.0,
@@ -1194,7 +1324,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2024,
+                    "id": 1326,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -1213,7 +1343,8 @@
                             0.039994385093450546,
                             0.20015226304531097
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -1221,10 +1352,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "CopperFish",
                         "meshGUID": 2035614468309008187,
                         "tcs": 0,
@@ -1243,12 +1378,12 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2023,
+            "id": 1325,
             "name": "Copper",
             "transform": {
                 "position": [
-                    -0.15406940877437592,
-                    -0.0677577406167984,
+                    -0.23333331942558289,
+                    0.41999998688697815,
                     -1.1541948318481445
                 ],
                 "rotation": [
@@ -1258,11 +1393,12 @@
                     0.0
                 ],
                 "scale": [
-                    0.999982476234436,
-                    1.0,
-                    0.539999783039093
+                    1.0719884634017944,
+                    1.0720478296279907,
+                    0.578904926776886
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -1272,9 +1408,13 @@
                 {
                     "active": true,
                     "data": {
+                        "alignment": 0,
+                        "anchor": 0,
                         "displayText": "Esc->",
                         "emSize": 1.0,
                         "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
                         "textColor": [
                             0.0,
                             0.0,
@@ -1287,7 +1427,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2025,
+            "id": 1327,
             "name": "EscText",
             "transform": {
                 "position": [
@@ -1306,7 +1446,114 @@
                     0.06666668504476547,
                     0.05000000819563866
                 ]
-            }
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "0x",
+                                "emSize": 2.5,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
+                                "textColor": [
+                                    0.0,
+                                    0.0,
+                                    0.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1329,
+                    "name": "Text",
+                    "transform": {
+                        "position": [
+                            -0.02259373664855957,
+                            -0.13128840923309326,
+                            -0.017975211143493652
+                        ],
+                        "rotation": [
+                            1.0,
+                            8.742287604945886e-08,
+                            1.4553086519078842e-14,
+                            -3.062611919547091e-19
+                        ],
+                        "scale": [
+                            0.019071951508522034,
+                            0.020581437274813652,
+                            0.10300008952617645
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Eye",
+                        "meshGUID": 7961923086477388643,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Triggerfish_Eye",
+                        "textureGUID": 8294426000355613468,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1328,
+            "name": "Eye",
+            "transform": {
+                "position": [
+                    -0.6627967953681946,
+                    0.5024532675743103,
+                    -1.048453688621521
+                ],
+                "rotation": [
+                    -4.371138828673793e-08,
+                    3.821371353845884e-15,
+                    1.0,
+                    8.742278367890322e-08
+                ],
+                "scale": [
+                    0.8700000047683716,
+                    1.4837557077407837,
+                    1.5343918800354004
+                ]
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
@@ -1314,10 +1561,14 @@
         {
             "active": true,
             "data": {
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
                 "fs": 13680123319807966343,
                 "fsName": "Base.FS",
                 "gs": 0,
                 "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
                 "meshDisplayName": "Cube",
                 "meshGUID": 15104664662864096133,
                 "tcs": 0,
@@ -1353,7 +1604,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1996,
+    "id": 1298,
     "name": "Plane",
     "transform": {
         "position": [
@@ -1372,5 +1623,6 @@
             5.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }

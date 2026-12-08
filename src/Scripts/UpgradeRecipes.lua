@@ -25,28 +25,34 @@ UpgradeRecipes.completedUpgrades =
 
 UpgradeRecipes.recipes = {
     FreezeUpgrade = {
-        Metal = 2
+        Metal = 5,
+        Tin = 4
     },
 
     HeatUpgrade = {
-        Wood = 3,
-        Metal = 1
+        Wood = 4,
+        Copper = 6
     },
 
     RangeUpgrade = {
-
+        Wood = 5
     },
 
     RangeUpgrade2 = {
-
+        Tin = 2
     },
 
     PressureUpgrade = {
-
+        Copper = 3,
+        Metal = 3
     },
 
     PressureUpgrade2 = {
-
+        Wood = 1,
+        Metal = 1,
+        Tin = 1,
+        Copper = 1,
+        Eye = 1
     },
 
     BombUpgrade = {

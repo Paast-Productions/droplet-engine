@@ -9,10 +9,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Hull",
                         "meshGUID": 2881610720226513345,
                         "tcs": 0,
@@ -53,7 +57,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 329,
+            "id": 1468,
             "name": "Hull",
             "transform": {
                 "position": [
@@ -72,7 +76,8 @@
                     1.000000238418579,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -82,10 +87,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Frame",
                         "meshGUID": 2746918576598907257,
                         "tcs": 0,
@@ -104,7 +113,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 330,
+            "id": 1469,
             "name": "Frame",
             "transform": {
                 "position": [
@@ -123,7 +132,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -133,10 +143,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Jets",
                         "meshGUID": 7478006997961377213,
                         "tcs": 0,
@@ -155,7 +169,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 331,
+            "id": 1470,
             "name": "Jets",
             "transform": {
                 "position": [
@@ -174,7 +188,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -187,10 +202,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 13680123319807966343,
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "HeatShield",
                                 "meshGUID": 3717523151806974554,
                                 "tcs": 0,
@@ -209,7 +228,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 333,
+                    "id": 1472,
                     "name": "HeatUpgrade",
                     "transform": {
                         "position": [
@@ -228,7 +247,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -241,10 +261,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 13680123319807966343,
                                         "fsName": "Base.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "HeaterGlass",
                                         "meshGUID": 5309812194543911176,
                                         "tcs": 0,
@@ -280,7 +304,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 335,
+                            "id": 1474,
                             "name": "HeaterGlass",
                             "transform": {
                                 "position": [
@@ -299,7 +323,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -307,10 +332,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 13680123319807966343,
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Heater",
                                 "meshGUID": 8880141286548241035,
                                 "tcs": 0,
@@ -329,7 +358,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 334,
+                    "id": 1473,
                     "name": "FreezeUpgrade",
                     "transform": {
                         "position": [
@@ -348,7 +377,8 @@
                             1.000000238418579,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -358,10 +388,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 13680123319807966343,
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Antenna",
                                 "meshGUID": 8054418197663732805,
                                 "tcs": 0,
@@ -380,7 +414,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 336,
+                    "id": 1475,
                     "name": "RangeUpgrade",
                     "transform": {
                         "position": [
@@ -399,7 +433,8 @@
                             1.2000000476837158,
                             1.1999996900558472
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -409,10 +444,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 13680123319807966343,
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Antenna",
                                 "meshGUID": 992418745260032311,
                                 "tcs": 0,
@@ -431,7 +470,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 337,
+                    "id": 1476,
                     "name": "RangeUpgrade2",
                     "transform": {
                         "position": [
@@ -450,7 +489,8 @@
                             1.2379086017608643,
                             1.2380000352859497
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -466,7 +506,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 332,
+            "id": 1471,
             "name": "Upgradeables",
             "transform": {
                 "position": [
@@ -485,13 +525,77 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "Lit",
+                        "materialGUID": 7091189363617213607,
+                        "meshDisplayName": "SantaHat",
+                        "meshGUID": 9050879820876502163,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "SantaHat",
+                        "textureGUID": 526232598460953106,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1477,
+            "name": "Hatt",
+            "transform": {
+                "position": [
+                    0.0,
+                    2.3887734413146973,
+                    0.5015430450439453
+                ],
+                "rotation": [
+                    0.9961947202682495,
+                    8.709010757002034e-08,
+                    -0.08715561777353287,
+                    -1.1144638644821746e-14
+                ],
+                "scale": [
+                    0.9999999403953552,
+                    1.0,
+                    0.9999999403953552
+                ]
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 328,
+    "id": 1467,
     "name": "ModularDrone",
     "transform": {
         "position": [
@@ -510,5 +614,6 @@
             0.30000001192092896,
             0.29997801780700684
         ]
-    }
+    },
+    "worldSpace": false
 }

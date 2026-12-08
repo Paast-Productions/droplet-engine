@@ -9,13 +9,16 @@ namespace Droplet::Game
     struct Items
     {
         static inline ItemId Wood = InvalidItemId;
-        static inline ItemId Stone = InvalidItemId;
-        static inline ItemId Steel = InvalidItemId;
         static inline ItemId Metal = InvalidItemId;
         static inline ItemId Copper = InvalidItemId;
         static inline ItemId Tin = InvalidItemId;
+		static inline ItemId Eye = InvalidItemId;
+
+        static inline ItemId Stone = InvalidItemId;
+        static inline ItemId Steel = InvalidItemId;
         static inline ItemId Lead = InvalidItemId;
         static inline ItemId Goo = InvalidItemId;
+
         static inline ItemId BrokenEnginePart = InvalidItemId;
 		static inline ItemId RepairedEnginePart = InvalidItemId;
 

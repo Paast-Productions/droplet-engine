@@ -7,13 +7,16 @@ namespace Droplet::Game
     void RegisterBaseItems(ItemRegistry &p_registry)
     {
         // Materials
-        Items::Wood = p_registry.Register({ "resource:wood", "Wood", 16 });
-        //Items::Stone = p_registry.Register({ "resource:stone", "Stone", 16 });
-        //Items::Steel = p_registry.Register({ "resource:steel", "Steel", 16 });
-        Items::Metal = p_registry.Register({ "resource:metal", "Metal", 16 });
-        Items::Copper = p_registry.Register({ "resource:copper", "Copper", 16 });
-        Items::Tin = p_registry.Register({ "resource:tin", "Tin", 16 });
-        //Items::Goo = p_registry.Register({ "resource:goo", "Goo", 16 });
+        Items::Wood = p_registry.Register({ "resource:wood", "Wood", 20 });
+        Items::Metal = p_registry.Register({ "resource:metal", "Metal", 20 });
+        Items::Copper = p_registry.Register({ "resource:copper", "Copper", 20 });
+        Items::Tin = p_registry.Register({ "resource:tin", "Tin", 20 });
+		Items::Eye = p_registry.Register({ "resource:eye", "Eye", 20 });
+
+        //Items::Stone = p_registry.Register({ "resource:stone", "Stone", 20 });
+        //Items::Steel = p_registry.Register({ "resource:steel", "Steel", 20 });
+        //Items::Goo = p_registry.Register({ "resource:goo", "Goo", 20 });
+
         Items::BrokenEnginePart = p_registry.Register({ "upgrade:broken_engine_part", "Broken Engine Part", 1 });
 		Items::RepairedEnginePart = p_registry.Register({ "upgrade:repaired_engine_part", "Repaired Engine Part", 1 });
 
@@ -26,11 +29,12 @@ namespace Droplet::Game
         Items::BombUpgrade = p_registry.Register({ "upgrade:bomb", "Bomb Upgrade", 1 });
 
         assert(Items::Wood);
-        //assert(Items::Stone);
-        //assert(Items::Steel);
         assert(Items::Metal);
         assert(Items::Copper);
         assert(Items::Tin);
+        assert(Items::Eye);
+        //assert(Items::Stone);
+        //assert(Items::Steel);
         //assert(Items::Goo);
 		assert(Items::BrokenEnginePart);
 		assert(Items::RepairedEnginePart);
