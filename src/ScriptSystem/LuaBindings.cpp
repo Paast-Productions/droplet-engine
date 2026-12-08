@@ -46,6 +46,7 @@
 #include <SceneSystem/Components/LadderComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
@@ -301,6 +302,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node& node)
 		{
 			return node.GetUIElementComponent();
+		},
+		"GetUIQuitComponent",
+		[](Scene::Node& node)
+		{
+			return node.GetComponent<Scene::UIQuitComponent>();
 		}
 		
 	);

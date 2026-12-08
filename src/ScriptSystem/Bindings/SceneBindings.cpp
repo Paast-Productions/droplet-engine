@@ -166,6 +166,11 @@ void Script::Bindings::RegisterScenes(sol::state_view p_luaState, Scene::SceneMa
 	p_luaState.new_usertype<Scene::SceneManager>(
 		"SceneManager",
 		"LoadScene", &Droplet::Scene::SceneManager::LoadScene,
+		"LoadFromFile",
+		[](Scene::SceneManager &p_sceneManager, const std::string &p_filePath)
+		{
+			return p_sceneManager.LoadFromFile(ROOT_PATH "/GameData/Scenes/" + p_filePath + ".json");
+		},
 		"UnloadScene", &Droplet::Scene::SceneManager::UnloadScene,
 		"ActivateScene", &Droplet::Scene::SceneManager::ActivateScene,
 		"DeactivateScene", &Droplet::Scene::SceneManager::DeactivateScene,
@@ -234,6 +239,13 @@ void Script::Bindings::RegisterScenes(sol::state_view p_luaState, Scene::SceneMa
                 {"scenePath", "string"}
             }
         },
+		{
+			"LoadFromFile",
+			"Scene",
+			{
+				{"scenePath", "string"}
+			}
+		},
         {
             "UnloadScene",
             "void",

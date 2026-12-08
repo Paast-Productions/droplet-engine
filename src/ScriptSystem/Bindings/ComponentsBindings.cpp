@@ -15,6 +15,7 @@
 #include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
 
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
 #include <SceneSystem/Components/PodComponent.hpp>
@@ -1163,5 +1164,20 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
         {"CropImage", "void", {}},
     };
 
+    LuaBindings::PushLuaClassDefinition(classDef);
+    
+    p_luaState.new_usertype<UIQuitComponent>(
+        "UIQuitComponent",
+        "Quit", &UIQuitComponent::Quit
+    );
+    
+    classDef = {};
+    classDef.name = "UIQuitComponent";
+    
+    classDef.functions =
+    {
+        {"Quit", "void", {}}
+    };
+    
     LuaBindings::PushLuaClassDefinition(classDef);
 }
