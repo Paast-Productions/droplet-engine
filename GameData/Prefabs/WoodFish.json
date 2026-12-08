@@ -24,14 +24,14 @@
                         "gsName": "",
                         "materialDisplayName": "",
                         "materialGUID": 0,
-                        "meshDisplayName": "Fish",
-                        "meshGUID": 13422515732780036519,
+                        "meshDisplayName": "WoodFish",
+                        "meshGUID": 6481581784789812350,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
-                        "textureDisplayName": "WoodTexture",
-                        "textureGUID": 1466059150086384494,
+                        "textureDisplayName": "WoodFish",
+                        "textureGUID": 6336747157072107903,
                         "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
@@ -42,7 +42,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5058,
+            "id": 44542,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -51,15 +51,15 @@
                     0.0
                 ],
                 "rotation": [
-                    -3.090856637300021e-08,
-                    -0.7071065306663513,
-                    -3.0908648085414825e-08,
-                    0.7071070671081543
+                    -6.182696665746334e-08,
+                    0.7071068286895752,
+                    6.182696665746334e-08,
+                    0.7071068286895752
                 ],
                 "scale": [
-                    1.0,
-                    1.0,
-                    1.0
+                    0.800000011920929,
+                    0.8000062704086304,
+                    0.8000012636184692
                 ]
             },
             "worldSpace": false
@@ -88,13 +88,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 5057,
+    "id": 44541,
     "name": "WoodFish",
     "transform": {
         "position": [
-            40.0423583984375,
-            9.8954439163208,
-            116.4192886352539
+            -1.7838134765625,
+            4.887494087219238,
+            -0.752960205078125
         ],
         "rotation": [
             -4.371138828673793e-08,

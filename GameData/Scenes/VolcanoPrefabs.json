@@ -8,7 +8,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 5970,
+            "id": 32945,
             "name": "Volcano",
             "prefab": "Volcano.json",
             "transform": {
@@ -35,7 +35,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 5973,
+            "id": 32948,
             "name": "VolcanoSmall",
             "prefab": "VolcanoSmall.json",
             "transform": {
@@ -62,7 +62,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 5978,
+            "id": 32953,
             "name": "VolcanoMedium",
             "prefab": "VolcanoMedium.json",
             "transform": {
@@ -89,7 +89,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 5983,
+            "id": 32958,
             "name": "VolcanoLarge",
             "prefab": "GameData\\Prefabs\\VolcanoLarge.json",
             "transform": {
@@ -116,7 +116,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 5988,
+            "id": 32963,
             "name": "VolcanoWeak",
             "prefab": "VolcanoWeak.json",
             "transform": {
@@ -163,7 +163,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5992,
+            "id": 32967,
             "name": "Light",
             "transform": {
                 "position": [

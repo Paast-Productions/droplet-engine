@@ -42,7 +42,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5984,
+            "id": 32959,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -141,7 +141,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"outsideTemp\":150,\"damageScaling\":5}",
+                        "data": "{\"outsideTemp\":150,\"damageScaling\":7,\"temperatureChangeRate\":5,\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"overlayGracePeriod\":0.10000000149012}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -166,7 +166,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5985,
+            "id": 32960,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -431,7 +431,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5986,
+            "id": 32961,
             "name": "Particles",
             "transform": {
                 "position": [
@@ -477,7 +477,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5987,
+            "id": 32962,
             "name": "Light",
             "transform": {
                 "position": [
@@ -503,7 +503,7 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 5983,
+    "id": 32958,
     "name": "VolcanoLarge",
     "transform": {
         "position": [
