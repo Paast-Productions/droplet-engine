@@ -16,9 +16,9 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 53,
+                    "id": 368,
                     "name": "Interior",
-                    "prefab": "GameData\\Prefabs\\Interior.json",
+                    "prefab": "Interior.json",
                     "transform": {
                         "position": [
                             0.0,
@@ -102,7 +102,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 65,
+                    "id": 380,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -154,7 +154,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 66,
+                    "id": 381,
                     "name": "PodTransitionSound",
                     "transform": {
                         "position": [
@@ -182,8 +182,9 @@
                 {
                     "active": true,
                     "data": {
+                        "button": 369,
                         "hasTransitionPeriod": false,
-                        "player": 67,
+                        "player": 382,
                         "reach": 1.0,
                         "targetSceneName": ""
                     },
@@ -192,7 +193,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 52,
+            "id": 367,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -266,7 +267,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 68,
+                    "id": 383,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -347,7 +348,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 67,
+            "id": 382,
             "name": "Player",
             "transform": {
                 "position": [

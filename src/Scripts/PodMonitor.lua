@@ -14,9 +14,9 @@ local cameraTransform = nil
 
 local startPosition = nil
 local targetPosition = nil
-
+ local targetDrone = nil
 local lookDirection = nil
-
+local siteReturnDistance = 3.0
 local stopDistance = 0.15      -- how far in front of the screen the camera stops
 
 local currentPlayer = nil
@@ -35,7 +35,7 @@ local returnStartLocalPosition = nil
 local monitorScreenMesh = nil
 local monitorTransitionMesh = nil
 local transitionProgress = 0.0
-
+local tripPending = false
 local isLoading = true
 
 local releaseCameraTime = 5.0
@@ -129,23 +129,21 @@ function UpdateCameraTransition(dt)
 
     -- Finish transition
     if transitionTimer >= transitionDuration then
-        isTransitioning = false
-
         if currentPlayer == nil then
             print("currentPlayer = nil")
             return
         end
+        isTransitioning = false
         currentPlayer:SetActiveSelf(false)
         if sitePod == nil then
             print("sitepod nil")
             return
         end
-        local targetDrone = sitePod:GetDroneNode()
+        targetDrone = sitePod:GetDroneNode()
         movementModifiers.SetCameraLock(false)
         targetDrone:SetActiveSelf(true)
         movementModifiers.SetDroneLock(false)
 
-        sitePod = nil
         awaitingReturn = true   -- keep cameraNode, cameraTransform and currentPlayer
     end
 end
@@ -225,7 +223,28 @@ local function UpdateReturn(dt)
             print("monitorScreenMesh nil")
             return
         end
-        monitorScreenMesh:SetTextureGUID(monitorTransitionMesh)
+    end
+end
+
+local function UpdateSiteReturnInput()
+    if not awaitingReturn or targetDrone == nil or sitePod == nil then
+        return
+    end
+
+    local podNode = sitePod:GetParent()
+
+    if podNode == nil then
+        return
+    end
+
+    local dronePos = targetDrone:GetTransform():GetPosition(TransformSpace.World)
+    local podPos = podNode:GetTransform():GetPosition(TransformSpace.World)
+    local distance = GLM.V3Length(GLM.V3Sub(dronePos, podPos))
+
+    if distance < siteReturnDistance and Input:KeyPressed(Key.TAB) then
+        Log("Return key pressed, distance:", distance)
+        currentPlayer:SetActiveSelf(true)
+        movementModifiers.SetDroneLock(true)
     end
 end
 
@@ -273,9 +292,10 @@ function OnUpdate(dt)
     UpdateReturn(dt)
     if podBehaviour:GetTransitionTimer() > 0 then
         isLoading = true
-    else
-        if isLoading == true then
-            isLoading = false
+    elseif isLoading then
+        isLoading = false
+        if tripPending  == true then
+            tripPending = false
             movementModifiers.SetDroneLock(true)
             if pod == nil then
                 print("pod = nil")
@@ -303,33 +323,18 @@ function OnUpdate(dt)
             print("target dron:", targetDrone)
             local siteCamera = targetDrone:GetCameraComponent()
             print("siteCamera", siteCamera)
-
-            if releaseCameraTime > 0.0 then
-                monitorScreenMesh:ShowCamera(siteCamera, "siteCamera");
-                releaseCameraTime = releaseCameraTime - dt                
-            else
-                monitorScreenMesh:StopShowingCamera();
+            if monitorScreenMesh == nil then
+                print("monitorScreenMesh nil")
+                return
             end
-
-            
-            -- local target = siteCamera:GetTarget()
-            -- print("target", target)
-            -- local id = target.id
-            -- print("id:", id)
-            -- if monitorScreenMesh == nil then
-            --     print("monitorScreenMesh nil")
-            --     return
-            -- end
-
-            -- monitorTransitionMesh = monitorScreenMesh:GetTextureGUID()
-            -- print("monitor mesh: ", monitorTransitionMesh)
-            -- monitorScreenMesh:SetTextureTarget(id, "dronecam")
-            -- print("montitorScreenMesh: ", monitorScreenMesh)
+            monitorScreenMesh:ShowCamera(siteCamera, "siteCamera")
         end
     end
     if awaitingReturn and podBehaviour:IsTransitioningToBoat() then
         StartReturn()
     end
+
+    UpdateSiteReturnInput()
 end
 
 function OnDestroy()
@@ -411,7 +416,8 @@ function OnTrigger(dt, node)
     print("Starting camera transition")
 
     movementModifiers.SetCameraLock(true)
-
+    
+    tripPending = true
     StartCameraTransition()
 
     print("PodMonitor OnTrigger completed")

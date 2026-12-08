@@ -405,10 +405,10 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
 
         // Inherited Component functionality.
         "SetActiveSelf", &Scene::Component::SetActiveSelf,
-        "IsActive", &Scene::Component::IsActive,
+        "IsActive", &Scene::Component::IsActive
         
-        "ShowCamera", &Scene::MeshComponent::ShowCamera,
-        "StopShowingCamera", &Scene::MeshComponent::StopShowingCamera
+        //"ShowCamera", &Scene::MeshComponent::ShowCamera,
+        //"StopShowingCamera", &Scene::MeshComponent::StopShowingCamera
     );
 
     LuaClassDefinition classDef;
@@ -1200,7 +1200,8 @@ void Bindings::RegisterPodBehaviour(sol::state_view p_luaState)
         "IsTransitioningToBoat", &Scene::PodBehaviour::IsTransitioningToBoat,
         "SetTransitioningToBoat", &Scene::PodBehaviour::SetTransitioningToBoat,
         "GetTransitionTime", &Scene::PodBehaviour::GetTransitionTime,
-        "GetTransitionTimer", &Scene::PodBehaviour::GetTransitionTimer
+        "GetTransitionTimer", &Scene::PodBehaviour::GetTransitionTimer,
+        "BeginTransition", &Scene::PodBehaviour::BeginTransition
     );
 
     LuaClassDefinition classDef;
@@ -1212,7 +1213,8 @@ void Bindings::RegisterPodBehaviour(sol::state_view p_luaState)
         { "IsTransitioningToBoat", "bool", {} },
         { "SetTransitioningToBoat", "void", {{"value", "bool"}} },
         { "GetTransitionTime", "float", {} },
-        { "GetTransitationTimer", "float", {} }
+        { "GetTransitationTimer", "float", {} },
+        { "BeginTransition", "void", {{"sceneName", "string"}, {"currentScene", "Scene"}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
