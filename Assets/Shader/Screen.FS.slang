@@ -1,4 +1,5 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang";          // the view's camera, time and lights
 
 struct FSInput 
 {
@@ -45,9 +46,9 @@ float4 main(FSInput vertIn) : SV_TARGET
     
     clip(color.w - 0.5);
 
-    float3 fragToCam = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
+    float3 fragToCam = normalize(camera.position.xyz - vertIn.wPos.xyz);
 
-    float viewDotfrag = dot(-fragToCam.xyz, normalize(pc.cameraDir.xyz));
+    float viewDotfrag = dot(-fragToCam.xyz, normalize(camera.forward.xyz));
 
     float camDotNormal = dot(normalize(vertIn.fragNormal.xyz), fragToCam);
 
@@ -55,7 +56,7 @@ float4 main(FSInput vertIn) : SV_TARGET
 
     float spotFactor = smoothstep(cos(5), cos(0), viewDotfrag);
 
-    float4 blueTintColour = lerp(float4(0.00f, 0.00f, 0.3f, 1.0), color * float4(dither(vertIn.pos.xy, H), 1.0) * spotFactor, saturate(1000 / pow(length(pc.cameraPos.xyz - vertIn.wPos.xyz), 2)));
+    float4 blueTintColour = lerp(float4(0.00f, 0.00f, 0.3f, 1.0), color * float4(dither(vertIn.pos.xy, H), 1.0) * spotFactor, saturate(1000 / pow(length(camera.position.xyz - vertIn.wPos.xyz), 2)));
 
     return float4(blueTintColour);
 }
