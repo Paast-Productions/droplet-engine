@@ -14,37 +14,39 @@
 
 namespace Droplet::Common
 {
-    /// Per-draw push constants shared by scene shaders.
+    /// @brief What every scene draw pushes. Only what changes per draw / mesh
     struct PushConstantData
     {
         glm::mat4 world{};
-        float cameraDir[3]{};
-        float effectStrength{0.0f}; ///< Optional per-object shader effect control.
-        float cameraPos[3]{};
-        glm::float32_t time{0}; ///< Total time, not delta
-        float color[4]{1.0f, 1.0f, 1.0f, 1.0f}; ///< Optional per-object shader tint.
-        std::uint32_t textureID{0};
-        std::uint32_t lightCount{0};
-        std::uint32_t lightBuffer{0}; ///< index of lights storage buffer
-        std::uint32_t padding{0};
+        glm::vec4 color{ 1.0f };
+        float effectStrength{ 0.0f };
+        std::uint32_t textureID{ 0 };
+        std::uint32_t reserved[2]{}; ///< free: a material index, a light list
     };
-    static_assert(sizeof(PushConstantData) == 128, "push constant layout must match the shaders and Vulkan minimum");
-    static_assert(offsetof(PushConstantData, effectStrength) == 76);
-    static_assert(offsetof(PushConstantData, cameraPos) == 80);
-    static_assert(offsetof(PushConstantData, time) == 92);
-    static_assert(offsetof(PushConstantData, color) == 96);
-    static_assert(offsetof(PushConstantData, textureID) == 112);
 
+    // must match the shaders' push constants
+    static_assert(sizeof(PushConstantData) == 96, "the push constants game shaders declare");
+    static_assert(offsetof(PushConstantData, color) == 64);
+    static_assert(offsetof(PushConstantData, effectStrength) == 80);
+    static_assert(offsetof(PushConstantData, textureID) == 84);
+    
 
-    /// @brief View data at set 0, binding 0 of the scene shaders.
-    struct ViewProjectionBuffer
+    /// @brief The view's data at set 0, binding 0 of the scene shaders, one per camera per frame
+    /// @note See Modules/View.md.slang
+    struct ViewBuffer
     {
-        glm::mat4 view{};
-        glm::mat4 proj{};
-        glm::vec4 clearColor{1.0f}; ///< The view's clear color, also available to scene shaders.
+        glm::mat4 view{}; ///< view matrix
+        glm::mat4 proj{}; ///< projection matrix
+        glm::vec4 position{}; ///< camera position in world space, w = 1
+        glm::vec4 forward{}; ///< camera's forward direction in world space, w = 0
+        glm::vec4 clearColor{1.0f}; ///< colour the view's image clears to
+        float time { 0.0f }; ///< seconds since start, not delta
+        std::uint32_t lightCount{ 0 }; ///< number of lights drawn
+        std::uint32_t lightBuffer{ 0 }; ///< storage buffer table index of this frame's lights
+        std::uint32_t padding{ 0 }; ///< alignment
     };
-    static_assert(offsetof(ViewProjectionBuffer, clearColor) == 128);
-    static_assert(sizeof(ViewProjectionBuffer) == 144);
+    // must match shaders' uniform buffer
+    static_assert(sizeof(ViewBuffer) == 192, "view buffer that game shaders declare");
 
     struct ShaderData
     {
@@ -149,6 +151,7 @@ namespace Droplet::Common
 
         MeshData meshData{};
         TextureData texData{};
+        TextureData texPressData{};
 
         glm::mat4 transform{};
         glm::vec4 color{1.0f}; ///< Per-draw tint passed in the `color` push constant.

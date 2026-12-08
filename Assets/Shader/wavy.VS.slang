@@ -1,4 +1,5 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang"; // the view's camera, time and lights
 
 struct VSInput 
 {
@@ -15,13 +16,6 @@ struct VSOutput
     float2 fragTexCoord;
 };
 
-struct UniformBuffer
-{
-    float4x4 view;
-    float4x4 proj;
-};
-
-layout (set = 0, binding = 0) ConstantBuffer<UniformBuffer> vp;
 
 [shader("vertex")]
 VSOutput main(VSInput input) 
@@ -30,9 +24,9 @@ VSOutput main(VSInput input)
     float3 inpos = input.inPosition;
     float4 wPos = mul(pc.world, float4(inpos, 1.0));
 
-    float4 pos = float4(inpos.x, inpos.y, inpos.z + 0.2 * cos(pc.time + wPos.x + wPos.z) * saturate(inpos.y), 1.0);
+    float4 pos = float4(inpos.x, inpos.y, inpos.z + 0.2 * cos(camera.time + wPos.x + wPos.z) * saturate(inpos.y), 1.0);
     output.wPos = mul(pc.world, pos);
-    output.pos = mul(vp.proj, mul(vp.view,  output.wPos));
+    output.pos = mul(camera.proj, mul(camera.view,  output.wPos));
     output.fragTexCoord = input.inTexCoord;
     output.fragNormal = normalize(mul(pc.world, float4(input.inNormal, 0.0)));
 

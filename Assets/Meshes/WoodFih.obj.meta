@@ -1,15 +1,15 @@
 {
     "resources": [
         {
-            "displayName": "Body",
-            "guid": 6981312471415030874,
+            "displayName": "WoodFih",
+            "guid": 1423060192119724242,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_normals": true,
                 "join_identical_vertices": true,
                 "triangulate": true
             },
-            "sourceName": "Triggerfish_Body.003",
+            "sourceName": "Cube",
             "type": 3
         }
     ]

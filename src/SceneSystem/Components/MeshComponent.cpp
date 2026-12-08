@@ -190,7 +190,7 @@ void MeshComponent::RenderUIImpl()
 
 	const MaterialResource *material = m_material.Get();
 	const MaterialResource::Properties *materialProperties =
-		material ? &material->GetProperties() : nullptr;
+		m_material.IsValid() ? &material->GetProperties() : nullptr;
 
 	GUID newGUID = C_INVALID_GUID;
 	std::string newName;
@@ -229,7 +229,7 @@ void MeshComponent::RenderUIImpl()
 		EndTable();
 	}
 
-	if (TreeNode("Material Overrides"))
+	if (TreeNodeEx("Material Overrides", ImGuiTreeNodeFlags_DefaultOpen))
 	{
 		bool overrideColor = m_colorOverride.has_value();
 		if (Checkbox("Override Color", &overrideColor))
@@ -253,13 +253,14 @@ void MeshComponent::RenderUIImpl()
 		{
 			if (overrideEffectStrength)
 			{
-				m_effectStrengthOverride = materialProperties ? materialProperties->effectStrength : 0.0f;
+				m_effectStrengthOverride = materialProperties ? materialProperties->effectStrength : 1.0f;
 			}
 			else
 			{
 				m_effectStrengthOverride.reset();
 			}
 		}
+
 		if (m_effectStrengthOverride)
 		{
 			DragFloat("Effect Strength", &*m_effectStrengthOverride, 0.01f);
@@ -322,31 +323,16 @@ void MeshComponent::RenderUIImpl()
 			newGUID = C_INVALID_GUID;
 			newName.clear();
 			if (ResourceSlot(
-				"Tessellation Control Shader",
-				m_shaderData.tcs.GetGUID(),
-				m_tcsDisplayName,
+				"Fragment Shader",
+				m_shaderData.fs.GetGUID(),
+				m_fsDisplayName,
 				newGUID,
 				newName,
 				Droplet::StaticResourceType::Shader,
-				Droplet::ShaderResource::ShaderType::TessellationControl))
+				Droplet::ShaderResource::ShaderType::Fragment))
 			{
-				SetTCSGUID(newGUID);
-				m_tcsDisplayName = newName;
-			}
-
-			newGUID = C_INVALID_GUID;
-			newName.clear();
-			if (ResourceSlot(
-				"Tessellation Evaluation Shader",
-				m_shaderData.tes.GetGUID(),
-				m_tesDisplayName,
-				newGUID,
-				newName,
-				Droplet::StaticResourceType::Shader,
-				Droplet::ShaderResource::ShaderType::TessellationEvaluation))
-			{
-				SetTESGUID(newGUID);
-				m_tesDisplayName = newName;
+				SetFSGUID(newGUID);
+				m_fsDisplayName = newName;
 			}
 
 			newGUID = C_INVALID_GUID;
@@ -362,21 +348,6 @@ void MeshComponent::RenderUIImpl()
 			{
 				SetGSGUID(newGUID);
 				m_gsDisplayName = newName;
-			}
-
-			newGUID = C_INVALID_GUID;
-			newName.clear();
-			if (ResourceSlot(
-				"Fragment Shader",
-				m_shaderData.fs.GetGUID(),
-				m_fsDisplayName,
-				newGUID,
-				newName,
-				Droplet::StaticResourceType::Shader,
-				Droplet::ShaderResource::ShaderType::Fragment))
-			{
-				SetFSGUID(newGUID);
-				m_fsDisplayName = newName;
 			}
 
 			EndTable();
@@ -559,6 +530,7 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	{
 		m_transparent = p_compJson["transparent"].get<bool>();
 	}
+
 	const bool hasColorOverride = p_compJson.value("colorOverrideEnabled", p_compJson.contains("color"));
 	if (hasColorOverride)
 	{
@@ -579,11 +551,12 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	}
 	else
 	{
-		//m_colorOverride.reset();
+		m_colorOverride.reset();
 	}
 
 	const bool hasEffectStrengthOverride =
 		p_compJson.value("effectStrengthOverrideEnabled", p_compJson.contains("effectStrength"));
+
 	if (hasEffectStrengthOverride)
 	{
 		if (!p_compJson.contains("effectStrength"))
@@ -594,7 +567,7 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	}
 	else
 	{
-		//m_effectStrengthOverride.reset();
+		m_effectStrengthOverride.reset();
 	}
 }
 
@@ -765,14 +738,33 @@ void MeshComponent::SetTextureGUID(GUID p_guid)
 	m_textureIsTarget = false;
 	m_textureTarget = C_INVALID_GUID;
 	m_2dTexture = LoadTrackedResource<Texture2DResource>(TryGetScene(), p_guid);
+	
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{
 		m_textureDisplayName = entry.displayName;
 	}
 }
 
+void MeshComponent::ShowCamera(const CameraComponent& p_camera, const std::string& p_displayName)
+{
+	if (!m_textureIsTarget)
+	{
+		m_textureBeforeCamera = m_2dTexture.GetGUID(); // remember texture
+	}
+	SetTextureTarget(p_camera.GetTarget().id, p_displayName); // an overlay camera shows its base's image
+}
+
+void MeshComponent::StopShowingCamera()
+{
+	if (m_textureIsTarget)
+	{
+		SetTextureGUID(m_textureBeforeCamera);
+		m_textureBeforeCamera = C_INVALID_GUID;
+	}
+}
+
 void MeshComponent::SetVSGUID(GUID p_guid)
-{ 
+{
 	m_shaderData.vs = LoadTrackedResource<ShaderResource>(TryGetScene(), p_guid); 
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{

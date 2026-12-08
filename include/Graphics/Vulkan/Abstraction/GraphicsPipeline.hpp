@@ -9,12 +9,13 @@
 #include <cstdint>
 #include <vector>
 
-#include "Core/Guid.hpp" // assumed: Guid is equality-comparable and has a std::hash specialization
+#include "Core/Guid.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {
     class Shader;
 
+    /// @brief describes the layout and decoriation of vertices in the pipeline
     struct VertexLayout
     {
         std::vector<vk::VertexInputBindingDescription> bindings;
@@ -23,6 +24,7 @@ namespace Droplet::Graphics::Vulkan
         friend bool operator==(const VertexLayout&, const VertexLayout&) = default;
     };
 
+    /// @brief Describes the rasterizer state settings for the pipeline
     struct RasterState
     {
         vk::PolygonMode polygonMode = vk::PolygonMode::eFill;
@@ -33,6 +35,7 @@ namespace Droplet::Graphics::Vulkan
         friend bool operator==(const RasterState&, const RasterState&) = default;
     };
 
+    /// @brief Describes the depth state settings for the pipeline
     struct DepthState
     {
         bool testEnable = false;
@@ -42,6 +45,7 @@ namespace Droplet::Graphics::Vulkan
         friend bool operator==(const DepthState&, const DepthState&) = default;
     };
 
+    /// @brief type of blend the pipeline will be d.oing
     enum class BlendMode : std::uint8_t
     {
         Opaque,
@@ -51,7 +55,7 @@ namespace Droplet::Graphics::Vulkan
 
     /**
      * @brief The shader stages a graphics pipeline is built from
-     * @details A stage is used when its GUID is valid; leave the others out:
+     * @details A stage is used when its GUID is valid; leaves the others out:
      *          `ShaderGroup{ .vertex = vs, .geometry = gs, .fragment = fs }`
      */
     struct ShaderGroup
@@ -107,7 +111,7 @@ namespace Droplet::Graphics::Vulkan
         vk::Format depthFormat = vk::Format::eUndefined;
         vk::SampleCountFlagBits samples = vk::SampleCountFlagBits::e1;
 
-        /// Hash of the description (shader GUIDs included); PipelineLibrary's cache key.
+        /// Hash of the description (shader GUIDs included); Used to cache into PipelineLibrary.
         [[nodiscard]] std::uint64_t Hash() const;
 
         /// Full comparison; PipelineLibrary checks it on a hash hit.
@@ -144,9 +148,13 @@ namespace Droplet::Graphics::Vulkan
             const Stages& stages,
             const vk::raii::PipelineCache* cache = nullptr);
 
+        /// @brief Returns the vulkan handle of the pipeline
         [[nodiscard]] vk::Pipeline Handle() const { return *m_pipeline; }
+        /// @brief Returns the layout for the pipeline
         [[nodiscard]] vk::PipelineLayout Layout() const { return m_layout; }
 
+        /// @brief Binds the pipeline to the command buffer, always on the graphics queue
+        /// @param cmd command buffer for the current frame's graphics queue
         void Bind(vk::CommandBuffer cmd) const
         {
             cmd.bindPipeline(vk::PipelineBindPoint::eGraphics, *m_pipeline);

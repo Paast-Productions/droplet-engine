@@ -1,0 +1,20 @@
+{
+    "resources": [
+        {
+            "displayName": "Bubble4",
+            "guid": 5787539487288794169,
+            "loadFlags": 3,
+            "loadSettings": {
+                "filter": 0,
+                "generate_mipmaps": true,
+                "max_anisotropy": 8.0,
+                "mip_filter": 0,
+                "mip_lod_bias": 0.0,
+                "wrap_u": 2,
+                "wrap_v": 2
+            },
+            "sourceName": "Bubble4",
+            "type": 1
+        }
+    ]
+}

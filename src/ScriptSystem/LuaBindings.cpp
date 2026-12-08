@@ -46,6 +46,8 @@
 #include <SceneSystem/Components/LadderComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
@@ -126,9 +128,13 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		"GetID", &Scene::Node::GetID,
 		"GetTransform", static_cast<Scene::Transform & (Scene::Node:: *)()>(&Scene::Node::GetTransform),
 		"GetParent",
-		[](Scene::Node &p_node) -> std::shared_ptr<Scene::Node>
+		[](Scene::Node &p_node) -> Scene::Node *
 		{
-			return p_node.GetParent().lock();
+			if (const auto parent = p_node.GetParent().lock())
+			{
+				return parent.get();
+			}
+			return nullptr;
 		},
 		"RemoveChild",
 		[](Scene::Node& p_node, Scene::Node* p_child, sol::optional<bool> p_keepWorldPos, sol::optional<bool> p_makeRoot)
@@ -307,7 +313,8 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 				return nullptr;
 
 			return scene->GetBehaviour<Scene::PodBehaviour>();
-		}	
+		}
+		
 	);
 
 	LuaClassDefinition classDef;
@@ -335,6 +342,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetAudioBehaviour", "AudioBehaviour", {}},
 		{"GetTextComponent", "TextComponent", {}},
 		{"GetUIElementComponent", "UIElementComponent", {}},
+		{"GetUIButtonComponent", "UIButtonComponent",{}},
 		{"GetPodComponent", "PodComponent",{} }
 	};
 
@@ -2234,9 +2242,12 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 		"MouseReleased", &GameInput::MouseReleased,
 		"GetCursorX", &GameInput::GetCursorX,
 		"GetCursorY", &GameInput::GetCursorY,
-		"GetDeltaMouseX", &GameInput::GetDeltaMouseX,
-		"GetDeltaMouseY", &GameInput::GetDeltaMouseY,
-		"HideCursor", &GameInput::HideCursor
+		"HideCursor", &GameInput::HideCursor,
+		// scripts only see mouse movement while the game owns the mouse (locked, no menu open)
+		"GetDeltaMouseX", [](const GameInput& p_input) { return p_input.GameOwnsMouse() ? p_input.GetDeltaMouseX() : 0.0f; },
+		"GetDeltaMouseY", [](const GameInput& p_input) { return p_input.GameOwnsMouse() ? p_input.GetDeltaMouseY() : 0.0f; },
+		"IsCursorLocked", &GameInput::GameOwnsMouse,
+		"SetCursorLocked", &GameInput::SetGameCursorLocked
 	);
 
 	LuaClassDefinition keyDef;
@@ -2339,7 +2350,9 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 		{ "GetCursorX", "number", {} },
 		{ "GetCursorY", "number", {} },
 		{ "GetDeltaMouseX", "number", {} },
-		{ "GetDeltaMouseY", "number", {} }
+		{ "GetDeltaMouseY", "number", {} },
+		{ "IsCursorLocked", "boolean", {} },
+		{ "SetCursorLocked", "nil", {{ "locked", "boolean" }} }
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(inputDef);

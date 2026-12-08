@@ -10,8 +10,6 @@ local damageScaling = 5.0
 local temperatureChangeRate = 2.0
 local temperatureScaling = 0.05
 
--- Particle system
-local particleSystem = nil
 local isActive = false
 
 -- Timing configuration
@@ -74,20 +72,6 @@ function OnStart()
 end
 
 function OnUpdate(dt)
-    -- Find particle system.
-    if particleSystem == nil then
-        local parent = self:GetParent()
-
-        if parent ~= nil then
-            for _, child in ipairs(parent:GetChildren()) do
-                if child:GetName() == "Heat ParticleSystem" then
-                    particleSystem = child
-                    break
-                end
-            end
-        end
-    end
-
     -- Update activation timer.
     timer = timer - dt
 
@@ -99,11 +83,6 @@ function OnUpdate(dt)
         else
             timer = GetInactiveDuration()
         end
-    end
-
-    -- Synchronize particles.
-    if particleSystem ~= nil then
-        particleSystem:SetActiveSelf(isActive)
     end
 
     -- Synchronize audio.
@@ -128,7 +107,13 @@ function OnUpdate(dt)
     end
 end
 
+function OnTriggerEnter(dt, node)
+    print("Heat Entered")
+end
 
+function OnTriggerExit(dt, node)
+    print("Heat Exited")
+end
 
 function OnTrigger(dt, node)
     if node == nil or not isActive then
