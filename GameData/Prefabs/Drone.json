@@ -1,0 +1,185 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Antenna",
+                        "meshGUID": 8054418197663732805,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "antenna",
+                        "textureGUID": 8540693626504590003,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 84,
+            "name": "Range",
+            "transform": {
+                "position": [
+                    9.536744300930877e-07,
+                    0.0,
+                    2.8422939777374268
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "HeatShield",
+                        "meshGUID": 3717523151806974554,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "heatShield",
+                        "textureGUID": 4875714363145127266,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 94,
+            "name": "HeatUpgrade",
+            "transform": {
+                "position": [
+                    0.09844494611024857,
+                    1.5007613897323608,
+                    1.9073488601861754e-06
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        }
+    ],
+    "collisionLayerMask": 33,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "fs": 5121821445021654134,
+                "fsName": "Light.FS",
+                "gs": 0,
+                "gsName": "",
+                "meshDisplayName": "Drone",
+                "meshGUID": 11502053657790986835,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "Drone",
+                "textureGUID": 1365390299680718017,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "friction": 0.20000000298023224,
+                "h": 0.0,
+                "halfExtentsX": 2.0,
+                "halfExtentsY": 1.8250000476837158,
+                "halfExtentsZ": 2.34100341796875,
+                "layer": 0,
+                "mass": 1.0,
+                "meshGUID": 0,
+                "motionType": 0,
+                "offsetX": 0.0,
+                "offsetY": 0.17500001192092896,
+                "offsetZ": 0.34100353717803955,
+                "r": 0.0,
+                "restitution": 0.0,
+                "shapeType": 1
+            },
+            "id": 2,
+            "type": "PhysicsComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "DroneUpgradeVisuals.lua"
+            },
+            "id": 3,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 83,
+    "name": "Drone",
+    "transform": {
+        "position": [
+            2.1045727729797363,
+            0.4780691862106323,
+            3.490811586380005
+        ],
+        "rotation": [
+            0.7071067094802856,
+            0.0,
+            -0.7071068286895752,
+            0.0
+        ],
+        "scale": [
+            0.2999703586101532,
+            0.30000001192092896,
+            0.2999703586101532
+        ]
+    }
+}

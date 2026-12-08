@@ -1,0 +1,63 @@
+{
+    "active": true,
+    "children": [],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrength": 1.0,
+                "effectStrengthOverrideEnabled": true,
+                "fs": 5121821445021654134,
+                "fsName": "Light.FS",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
+                "meshDisplayName": "LargeKelp",
+                "meshGUID": 4412153412144208407,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "kelp_base",
+                "textureGUID": 14395557324987730134,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 18708,
+    "name": "LargeKelp",
+    "transform": {
+        "position": [
+            10.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.5,
+            1.5,
+            1.5
+        ]
+    },
+    "worldSpace": false
+}

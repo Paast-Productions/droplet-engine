@@ -1,0 +1,198 @@
+{
+    "name": "KelpPrefabs",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
+    "roots": [
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18706,
+            "name": "SmallKelp",
+            "prefab": "GameData\\Prefabs\\SmallKelp.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.5,
+                    1.5,
+                    1.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18707,
+            "name": "Kelp",
+            "prefab": "GameData\\Prefabs\\Kelp.json",
+            "transform": {
+                "position": [
+                    5.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.5,
+                    1.5,
+                    1.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18708,
+            "name": "LargeKelp",
+            "prefab": "GameData\\Prefabs\\LargeKelp.json",
+            "transform": {
+                "position": [
+                    10.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.5,
+                    1.5,
+                    1.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18709,
+            "name": "TallKelp",
+            "prefab": "GameData\\Prefabs\\TallKelp.json",
+            "transform": {
+                "position": [
+                    15.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.5,
+                    1.5,
+                    1.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18710,
+            "name": "VeryTallKelp",
+            "prefab": "GameData\\Prefabs\\VeryTallKelp.json",
+            "transform": {
+                "position": [
+                    20.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.5,
+                    1.5,
+                    1.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18711,
+            "name": "KelpBundle_1",
+            "prefab": "GameData\\Prefabs\\KelpBundle_1.json",
+            "transform": {
+                "position": [
+                    35.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    7.0,
+                    1.0,
+                    3.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18741,
+            "name": "KelpBundle_2",
+            "prefab": "GameData\\Prefabs\\KelpBundle_2.json",
+            "transform": {
+                "position": [
+                    55.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    7.0,
+                    1.0,
+                    3.0
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "version": 1
+}

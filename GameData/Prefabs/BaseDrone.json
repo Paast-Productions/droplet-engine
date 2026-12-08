@@ -4,26 +4,14 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
                         "meshDisplayName": "Drone",
                         "meshGUID": 11502053657790986835,
                         "tcs": 0,
@@ -32,8 +20,6 @@
                         "tesName": "",
                         "textureDisplayName": "Drone",
                         "textureGUID": 1365390299680718017,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
                     },
@@ -42,7 +28,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 62,
+            "id": 92,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -61,13 +47,11 @@
                     0.5,
                     0.5
                 ]
-            },
-            "worldSpace": false
+            }
         },
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
@@ -75,36 +59,24 @@
                         "autoRender": true,
                         "camera": {
                             "fov": 45.0,
-                            "orthographic": false,
-                            "orthographicHeight": 10.0,
                             "planes": [
                                 0.10000000149011612,
                                 100.0
                             ]
                         },
-                        "clearColor": [
-                            0.0,
-                            0.0,
-                            0.30000001192092896,
-                            1.0
-                        ],
-                        "debugDraw": false,
                         "drawLayerMask": 65471,
-                        "overlayCameras": [],
-                        "postEffects": [],
                         "priority": 0,
                         "resolution": [
                             256,
                             256
-                        ],
-                        "targetId": 8193924495288402270
+                        ]
                     },
                     "id": 1,
                     "type": "CameraComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 63,
+            "id": 93,
             "name": "Camera",
             "transform": {
                 "position": [
@@ -123,29 +95,24 @@
                     1.0,
                     1.0
                 ]
-            },
-            "worldSpace": false
+            }
         }
     ],
-    "collisionLayerMask": 1,
     "components": [
         {
             "active": false,
             "data": {
-                "friction": 0.20000000298023224,
                 "h": 0.30000001192092896,
                 "halfExtentsX": 0.0,
                 "halfExtentsY": 0.0,
                 "halfExtentsZ": 0.0,
                 "layer": 1,
-                "mass": 1.0,
                 "meshGUID": 0,
                 "motionType": 2,
                 "offsetX": 0.0,
                 "offsetY": 0.0,
                 "offsetZ": 0.0,
                 "r": 1.0,
-                "restitution": 0.0,
                 "shapeType": 2
             },
             "id": 2,
@@ -154,15 +121,14 @@
         {
             "active": true,
             "data": {
-                "data": "",
-                "filepath": "Engine_Side/DroneControl2.lua"
+                "filepath": "DroneControl.lua"
             },
             "id": 3,
             "type": "ScriptComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 61,
+    "id": 91,
     "name": "BaseDrone",
     "transform": {
         "position": [
@@ -181,6 +147,5 @@
             1.0000039339065552,
             1.0000039339065552
         ]
-    },
-    "worldSpace": false
+    }
 }

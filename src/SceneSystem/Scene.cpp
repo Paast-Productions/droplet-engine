@@ -485,7 +485,7 @@ std::vector<std::weak_ptr<Node>> Scene::GetNodesFullyInFrustum(const Math::Frust
 }
 
 void Scene::GetNodesInShape(const Math::AABB& p_shape, std::vector<std::weak_ptr<Node>>& p_nodes, CollisionLayer p_layerMask)
-{
+{       
     m_octree.GetNodesFromAABB(p_shape, p_nodes, p_layerMask);
 }
 

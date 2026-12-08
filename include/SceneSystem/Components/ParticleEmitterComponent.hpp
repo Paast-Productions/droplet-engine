@@ -309,7 +309,7 @@ namespace Droplet::Scene
 		void UpdateBounds(glm::vec3 p_min, glm::vec3 p_max);
 
 		DefaultNodeBounds m_bounds{ glm::vec3(0.0f), glm::vec3(1.0f) };
-
+		bool m_debugDraw = false;
 		bool m_playing = false;
 		bool m_paused = false;
 		bool m_playOnAwake = false;

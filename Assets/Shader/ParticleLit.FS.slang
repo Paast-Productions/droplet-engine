@@ -1,8 +1,5 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
-import "Modules/GpuBuffers.md.slang"; // lights, through the storage buffer table (set 1)
-import "Modules/View.md.slang"; // the view's camera, time and lights
-
-layout(set = 2, binding = 0) Sampler2D textureArr[];
+import "Modules/GpuBuffers.md.slang";
 
 struct FSInput
 {
@@ -12,6 +9,8 @@ struct FSInput
     [[vk::location(3)]] float3 normal : TEXCOORD3;
 };
 
+layout(set = 2, binding = 0) Sampler2D textureArr[];
+
 struct LightData
 {
     float4 positionAndRange;
@@ -19,19 +18,24 @@ struct LightData
     float4 directionAndCos;
     float outerCos;
     uint32_t type;
-    uint2 padding; // the C++ struct is 64 bytes
+    uint2 padding;
 }
+
+layout(set = 1, binding = 0) StructuredBuffer<LightData> lights;
 
 [shader("fragment")]
 float4 main(FSInput input) : SV_TARGET
 {
     float4 color = textureArr[pc.sampler].Sample(input.uv) * input.color;
+
     const float3 N = normalize(input.normal);
+
     float3 totalLighting = float3(0.0, 0.0, 0.0);
-    
-    for (int i = 0; i < camera.lightCount; i++)
+
+    for (int i = 0; i < pc.lightCount; i++)
     {
-        LightData light = LoadElement<LightData>(camera.lightBuffer, i);
+        LightData light = LoadElement<LightData>(pc.lightBuffer, i);
+
         float3 lightPos = light.positionAndRange.xyz;
         float3 lightColor = light.colorAndIntensity.xyz;
         float intensity = light.colorAndIntensity.w;
@@ -49,9 +53,9 @@ float4 main(FSInput input) : SV_TARGET
                 theta
             );
         }
-        float3 norm = normalize(N + normalize(toLight) * 0.25);
+        float3 norm = normalize(N + normalize(toLight) * 0.1);
 
-        float diffuse = saturate(0.25 + saturate(dot(norm, L)));
+        float diffuse = saturate(0.15 + saturate(dot(norm, L)));
         float attenuation = saturate(1.0 - distanceToLight / max(range, 0.0001));
         attenuation *= attenuation;
 
@@ -59,6 +63,7 @@ float4 main(FSInput input) : SV_TARGET
         totalLighting += lighting * coneAttenuation;
     }
 
-    color.xyz *= lerp(float3(1.0), totalLighting, saturate(pc.effectStrength));
+    color.xyz *= totalLighting;
+
     return color * pc.color;
 }

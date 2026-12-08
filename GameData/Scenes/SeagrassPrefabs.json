@@ -1,0 +1,414 @@
+{
+    "name": "SeagrassPrefabs",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
+    "roots": [
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1768,
+            "name": "Seagrass_1_1",
+            "prefab": "Seagrass_1_1.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1769,
+            "name": "Seagrass_1_2",
+            "prefab": "Seagrass_1_2.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    3.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1770,
+            "name": "Seagrass_1_3",
+            "prefab": "Seagrass_1_3.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    6.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1771,
+            "name": "Seagrass_1_4",
+            "prefab": "Seagrass_1_4.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    9.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1772,
+            "name": "Seagrass_1_5",
+            "prefab": "Seagrass_1_5.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    12.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1773,
+            "name": "Seagrass_2_1",
+            "prefab": "Seagrass_2_1.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    15.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1774,
+            "name": "Seagrass_2_2",
+            "prefab": "Seagrass_2_2.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    20.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1775,
+            "name": "Seagrass_2_3",
+            "prefab": "Seagrass_2_3.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    25.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1776,
+            "name": "Seagrass_3_1",
+            "prefab": "Seagrass_3_1.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    30.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1777,
+            "name": "Seagrass_3_2",
+            "prefab": "Seagrass_3_2.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    32.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1778,
+            "name": "Seagrass_3_3",
+            "prefab": "Seagrass_3_3.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    34.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1779,
+            "name": "Seagrass_3_4",
+            "prefab": "Seagrass_3_4.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    36.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1780,
+            "name": "Seagrass_3_5",
+            "prefab": "Seagrass_3_5.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    38.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1781,
+            "name": "Seagrass_4_1",
+            "prefab": "Seagrass\\Seagrass_4_1.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    44.0
+                ],
+                "rotation": [
+                    0.0,
+                    0.0,
+                    0.9998598694801331,
+                    -0.016741592437028885
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1782,
+            "name": "FatGrass_1",
+            "prefab": "FatGrass_1.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    -7.450580596923828e-08,
+                    50.0
+                ],
+                "rotation": [
+                    1.0,
+                    1.862645149230957e-09,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    0.9999999403953552,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "version": 1
+}
