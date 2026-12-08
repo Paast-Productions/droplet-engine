@@ -54,7 +54,6 @@ function OnUpdate(dt)
     local fillAmount = currentHealth / maxHealth
     size = Vec2.new(fillAmount,1.0)
     uiElement:SetSize(size)
-    print(fillAmount)
     if currentHealth == 0 then
        uiElement:SetSize(Vec2.new(-0.01,0.0))
     end
