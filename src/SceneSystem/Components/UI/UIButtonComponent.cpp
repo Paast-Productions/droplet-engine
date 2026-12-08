@@ -42,24 +42,22 @@ glm::vec2 UIButtonComponent::GetCursorNormalize()
 {
 	const glm::vec2 mousePos = { GameInput::Get().GetCursorX(), GameInput::Get().GetCursorY() };
 
-	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
+#ifdef _EDITOR
+	std::shared_ptr<CameraComponent> cam = FindingCamera();
+	const auto rect = Common::DisplayedTargets::Find(cam->GetTarget().id);
+	if (!rect)
 	{
-
-		std::shared_ptr<CameraComponent> cam = FindingCamera();
-		const auto rect = Common::DisplayedTargets::Find(cam->GetTarget().id);
-		if (!rect)
-		{
-			return m_cursor = { 0.0f, 0.0f };
-		}
-		const glm::vec2 size = rect->max - rect->min;
-		if (size.x > 0.0f && size.y > 0.0f)
-		{
-			const float normX = std::clamp((mousePos.x - rect->min.x) / size.x, 0.0f, 1.0f);
-			const float normY = std::clamp((mousePos.y - rect->min.y) / size.y, 0.0f, 1.0f);
-			return m_cursor = { normX, normY };
-		}
+		return m_cursor = { 0.0f, 0.0f };
 	}
-
+	const glm::vec2 size = rect->max - rect->min;
+	if (size.x > 0.0f && size.y > 0.0f)
+	{
+		const float normX = std::clamp((mousePos.x - rect->min.x) / size.x, 0.0f, 1.0f);
+		const float normY = std::clamp((mousePos.y - rect->min.y) / size.y, 0.0f, 1.0f);
+		return m_cursor = { normX, normY };
+	}
+#endif
+	
 	int winWidth = 0;
 	int winHeight = 0;
 	if (SDL_Window* window = GameInput::Get().GetMainWindow())
@@ -149,8 +147,9 @@ bool UIButtonComponent::Raycast()
 	const float diffY = std::abs(localHit.y - center.y);
 	const float limitX = std::max(0.0f, extents.x);
 	const float limitY = std::max(0.0f, extents.y);
+	bool result = (diffX <= limitX) && (diffY <= limitY);
 
-	return (diffX <= limitX) && (diffY <= limitY);
+	return result;
 }
 
 void UIButtonComponent::StartImpl()
