@@ -553,6 +553,7 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
         
         "SetVelocity", &PhysicsComponent::SetVelocity,
         "SetPlayerVelocity", &PhysicsComponent::SetPlayerVelocity,
+        "GetPlayerVelocity", &PhysicsComponent::GetPlayerVelocity,
         "GetVelocity", &PhysicsComponent::GetVelocity,
         "AddVelocity", &PhysicsComponent::AddVelocity,
         "AddForce", &PhysicsComponent::AddForce
@@ -620,6 +621,8 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
             {"velocity", "Vec3"}
         }},
                 
+        {"GetPlayerVelocity", "Vec3", {}},
+
         {"GetVelocity", "Vec3", {}},
 
         {"AddVelocity", "void", {
@@ -776,6 +779,7 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
         "AddItem", &Scene::PlayerBehaviour::AddItem,
         "RemoveItem", &Scene::PlayerBehaviour::RemoveItem,
         "CountItem", &Scene::PlayerBehaviour::CountItem,
+        "CountAllItems", &Scene::PlayerBehaviour::CountAllItems,
         "GetUniqueID", & Scene::PlayerBehaviour::GetUniqueID,
 
         "SetDroneInventorySize", &Scene::PlayerBehaviour::SetDroneInventorySize,
@@ -814,6 +818,7 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
         { "AddItem", "number", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" },{ "count", "number" }} },
         { "RemoveItem", "boolean", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" },{ "count", "number" }} },
         { "CountItem", "number", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" }} },
+        {"CountAllItems", "number", {{"inventory","InvetoryType"}}},
 		{ "GetPressureResistance", "float", {} },
         { "SetPressureResistance", "void", { { "amount", "number" } } },
         { "GetPressureLevel", "float", {} },

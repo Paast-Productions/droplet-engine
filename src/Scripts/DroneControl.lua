@@ -81,6 +81,10 @@ local mouseSmoothTime = 0.04         -- seconds, 0 = raw input
 local smoothDX = 0.0
 local smoothDY = 0.0
 
+local pulseChargeFrames = 0
+local maxVelocityDifference = 0.5
+local lastVelocity = Vec3.new(0.0, 0.0, 0.0)
+
 local MovementModifiers = require("MovementModifiers")
 --
 -- Member Functions
@@ -249,6 +253,7 @@ function ReleasePulse()
     -- FOV punch on release
     fovKick = Lerp(minFovKick, maxFovKick, chargeT) * pulseFailFovKickModifier
 
+    pulseChargeFrames = 0
     pulseCharging = false
     pulseChargeTime = 0.0
     hasLatchedDirection = false
@@ -265,6 +270,8 @@ function ReleasePulse()
 end
 
 function UpdatePulseJet(dt)
+    pulseChargeFrames = pulseChargeFrames + 1
+
     if not MovementModifiers.GetAllowPulse() then
         return
     end
@@ -325,6 +332,27 @@ function UpdatePulseJet(dt)
         if disableChargeSoundTimer == 0.0 and pulseChargeSound ~= nil and pulseChargeSound:IsPlaying() then
             pulseChargeSound:Stop()
         end
+    end
+end
+
+function CheckIfVelocityChanged()
+    -- If the body's current velocity is very different from the last requested velocity,
+    -- a collision likely occurred, and the velocity was altered externally.
+    -- We therefore want to detect this and respond accordingly by breaking our internal velocity.
+    local currentVelocity = physicsComponent:GetVelocity()
+    local velocityDiff = GLM.V3Sub(currentVelocity, lastVelocity)
+    lastVelocity = currentVelocity
+
+    local pulseChargeLeniency = pulseChargeFrames < 100 
+
+    local velocityDiffLength = GLM.V3Length(velocityDiff)
+    if velocityDiffLength > maxVelocityDifference and not pulseChargeLeniency then
+        --print("Velocity changed externally, breaking internal velocity.")
+
+        --local breakStrength = velocityDiffLength
+
+        velocity = GLM.V3MulF(velocity, 0.9)
+        boostVelocity = GLM.V3MulF(boostVelocity, 0.9)
     end
 end
 
@@ -424,6 +452,8 @@ function UpdateMovement(dt)
     if speed > effectiveMaxSpeed then
         velocity = GLM.V3MulF(GLM.V3Normalize(velocity), effectiveMaxSpeed)
     end
+
+    CheckIfVelocityChanged()
 
     physicsComponent:SetPlayerVelocity(GLM.V3Add(velocity, boostVelocity))
 
@@ -534,6 +564,7 @@ function RenderUI()
     _, pulseChargeFov = ImGui.SliderFloat("Charge FOV Offset", pulseChargeFov, -20.0, 20.0)
     _, maxFovKick = ImGui.SliderFloat("Max FOV Kick", maxFovKick, 0.0, 30.0)
     _, fovKickDecay = ImGui.SliderFloat("FOV Kick Decay", fovKickDecay, 1.0, 20.0)
+    _, maxVelocityDifference = ImGui.SliderFloat("Max Velocity Difference", maxVelocityDifference, 0.01, 5.0)
 
     local chargePercent = pulseChargeTime / maxPulseChargeTime
 

@@ -69,7 +69,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 212,
+                    "id": 90,
                     "name": "FloorQ4",
                     "transform": {
                         "position": [
@@ -115,7 +115,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 213,
+                    "id": 91,
                     "name": "Empty Node",
                     "transform": {
                         "position": [
@@ -194,7 +194,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 214,
+                    "id": 92,
                     "name": "WhaleCorpse",
                     "transform": {
                         "position": [
@@ -220,7 +220,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 211,
+            "id": 89,
             "name": "SeaFloor",
             "transform": {
                 "position": [
@@ -302,7 +302,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 216,
+                    "id": 94,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -384,7 +384,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 218,
+                            "id": 96,
                             "name": "Door",
                             "transform": {
                                 "position": [
@@ -410,7 +410,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 217,
+                    "id": 95,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -438,7 +438,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 219,
+                    "id": 97,
                     "name": "InteractionButton",
                     "transform": {
                         "position": [
@@ -466,8 +466,8 @@
                 {
                     "active": true,
                     "data": {
-                        "button": 219,
-                        "drone": 227,
+                        "button": 97,
+                        "drone": 105,
                         "hasTransitionPeriod": false,
                         "reach": 1.0,
                         "targetSceneName": "BoatScene"
@@ -477,7 +477,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 215,
+            "id": 93,
             "name": "DivesitePod",
             "transform": {
                 "position": [
@@ -486,9 +486,9 @@
                     174.63726806640625
                 ],
                 "rotation": [
-                    0.9808179140090942,
+                    0.9808177947998047,
                     0.0,
-                    -0.19492676854133606,
+                    -0.19492673873901367,
                     0.0
                 ],
                 "scale": [
@@ -536,7 +536,7 @@
                         }
                     ],
                     "drawLayer": 2,
-                    "id": 221,
+                    "id": 99,
                     "name": "Layer 1",
                     "transform": {
                         "position": [
@@ -592,7 +592,7 @@
                         }
                     ],
                     "drawLayer": 2,
-                    "id": 222,
+                    "id": 100,
                     "name": "Layer 2",
                     "transform": {
                         "position": [
@@ -648,7 +648,7 @@
                         }
                     ],
                     "drawLayer": 2,
-                    "id": 223,
+                    "id": 101,
                     "name": "Layer 3",
                     "transform": {
                         "position": [
@@ -699,7 +699,7 @@
                         {
                             "active": true,
                             "data": {
-                                "damage": 10.0,
+                                "damage": 20.0,
                                 "direction": [
                                     0.0,
                                     0.0,
@@ -721,7 +721,7 @@
                         }
                     ],
                     "drawLayer": 2,
-                    "id": 224,
+                    "id": 102,
                     "name": "BrineHazard",
                     "transform": {
                         "position": [
@@ -767,7 +767,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 225,
+                    "id": 103,
                     "name": "Glow",
                     "transform": {
                         "position": [
@@ -813,7 +813,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 226,
+                    "id": 104,
                     "name": "Glow",
                     "transform": {
                         "position": [
@@ -839,7 +839,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 220,
+            "id": 98,
             "name": "BrinePoolSurface",
             "transform": {
                 "position": [
@@ -865,9 +865,9 @@
             "active": true,
             "collisionLayerMask": 33,
             "drawLayer": 1,
-            "id": 227,
+            "id": 105,
             "name": "DroneNew",
-            "prefab": "GameData\\Prefabs\\DroneNew.json",
+            "prefab": "DroneNew.json",
             "transform": {
                 "position": [
                     109.87483978271484,
