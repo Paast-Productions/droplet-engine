@@ -133,24 +133,27 @@ std::shared_ptr<Node> Droplet::Scene::SceneSerializer::DeserializeLonsesomeNode(
     {
         node->SetActiveSelf(p_json["active"]);
     }
-    
+
     DeserializeTransform(p_json["transform"], node->GetTransform(), isWorldSpace);
     if (p_overridePosition.has_value())
     {
         node->GetTransform().SetPosition(*p_overridePosition);
     }
 
-    SerializationContext nullContext;
     std::shared_ptr<Droplet::Scene::Scene> scenePtr = p_scene.shared_from_this();
+
+    SerializationContext context;
 
     for (const auto componentJson : p_json["components"])
     {
-        DeserializeComponent(componentJson, node, p_json["id"], nullContext);
+        DeserializeComponent(componentJson, node, p_json["id"], context);
     }
     for (const auto childJson : p_json["children"])
     {
-        DeserializeNode(childJson, node, scenePtr, nullContext);
+        DeserializeNode(childJson, node, scenePtr, context);
     }
+
+    context.ResolveAllReferences();
 
     return node;
 }

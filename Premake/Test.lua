@@ -77,6 +77,7 @@ project "Test"
         "gtest",
         "tracy",
         "VulkanMemoryAllocator",
+        "SPIRV-Cross",
         "ImGui",
         "dalia_engine",
         "ole32",

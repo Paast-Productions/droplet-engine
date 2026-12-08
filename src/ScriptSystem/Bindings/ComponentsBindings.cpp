@@ -15,6 +15,8 @@
 #include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
 
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
 #include <SceneSystem/Components/PodComponent.hpp>
@@ -67,6 +69,7 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
     RegisterPodComponent(p_luaState);
 	RegisterNavComponent(p_luaState);
 	RegisterUIElementComponent(p_luaState);
+    RegisterUIButtonComponent(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
@@ -618,7 +621,6 @@ void Bindings::RegisterHealthComponent(sol::state_view p_luaState)
 		"Heal", &Scene::HealthComponent::Heal,
 		"SetHealth", &Scene::HealthComponent::SetHealth,
 		"SetMaxHealth", &Scene::HealthComponent::SetMaxHealth,
-
 		"TakeDamageHullIntergrity", & Scene::HealthComponent::TakeDamageHullIntergrity
 	);
 
@@ -633,7 +635,6 @@ void Bindings::RegisterHealthComponent(sol::state_view p_luaState)
 		{ "Heal", "void", { { "amount", "number" } } },
 		{ "SetHealth", "void", { { "amount", "number" } } },
 		{ "SetMaxHealth", "void", { { "amount", "number" } } },
-	
 		{ "TakeDamageHullIntergrity", "void", { { "amount", "number" } } }
 	};
 
@@ -805,7 +806,6 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
         { "GetDroneMaxRange", "float", {} },
         { "ClearDroneInventory", "void", {} },
         { "TransferDroneInventoryToPlayer", "number", {} },
-	
 	};
 
 	LuaBindings::PushLuaClassDefinition(classDef);
@@ -1146,6 +1146,7 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<UIElementComponent>(
         "UIElementComponent",
+        //"UpdateInteraction", &UIElementComponent::UpdateInteraction,
         "GetSize", &UIElementComponent::GetSize,
         "SetSize", &UIElementComponent::SetSize,
         "GetScale", &UIElementComponent::GetScale,
@@ -1158,11 +1159,44 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
 
     classDef.functions =
     {
+        //{"UpdateInteraction", "bool", {} },
         {"GetSize", "vec2", {}},
         {"SetSize", "void", {{"size","ImVec2"}}},
         {"GetScale", "vec2", {}},
         {"SetScale", "void", {{"scale","ImVec2"}}},
         {"CropImage", "void", {}},
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+    
+    p_luaState.new_usertype<UIQuitComponent>(
+        "UIQuitComponent",
+        "Quit", &UIQuitComponent::Quit
+    );
+    
+    classDef = {};
+    classDef.name = "UIQuitComponent";
+    
+    classDef.functions =
+    {
+        {"Quit", "void", {}}
+    };
+    
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterUIButtonComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<UIButtonComponent>(
+        "UIButtonComponent",
+        "UpdateInteraction", &UIButtonComponent::UpdateInteraction
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "UIButtonComponent";
+    classDef.functions =
+    {
+        { "UpdateInteraction", "bool",{} }
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

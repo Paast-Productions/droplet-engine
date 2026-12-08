@@ -1,13 +1,13 @@
 {
     "resources": [
         {
-            "displayName": "Triggerfish_Body",
-            "guid": 3873217729032528248,
+            "displayName": "PaastLogo",
+            "guid": 3853268959054388765,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_mipmaps": true
             },
-            "sourceName": "Triggerfish_Body",
+            "sourceName": "PaastLogo",
             "type": 1
         }
     ]

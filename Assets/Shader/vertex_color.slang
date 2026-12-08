@@ -1,13 +1,8 @@
 // The renderer's shader for P3C4 dynamic geometry (debug lines and shapes): vertex colour, unlit
 
 import "Modules/PushConstants.md.slang"; // the push constants every scene shader shares (Common::PushConstantData)
+import "Modules/View.md.slang"; // the view's camera, time and lights
 
-struct ViewProjection
-{
-    float4x4 view;
-    float4x4 proj;
-};
-[[vk::binding(0, 0)]] ConstantBuffer<ViewProjection> viewProjection;
 
 struct VertexInput
 {
@@ -25,7 +20,7 @@ struct VertexOutput
 VertexOutput vMain(VertexInput input)
 {
     VertexOutput output;
-    output.position = mul(viewProjection.proj, mul(viewProjection.view, mul(pc.world, float4(input.position, 1.0))));
+    output.position = mul(camera.proj, mul(camera.view, mul(pc.world, float4(input.position, 1.0))));
     output.color = input.color;
     return output;
 }

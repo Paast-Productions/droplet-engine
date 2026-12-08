@@ -1,0 +1,433 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "h": 0.0,
+                        "halfExtentsX": 0.5,
+                        "halfExtentsY": 0.5,
+                        "halfExtentsZ": 0.5,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 0,
+                        "motionType": 0,
+                        "offsetX": 0.0,
+                        "offsetY": 0.0,
+                        "offsetZ": 0.0,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 1
+                    },
+                    "id": 1,
+                    "type": "PhysicsComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 5203,
+            "name": "WhaleMouthHoleWall",
+            "transform": {
+                "position": [
+                    185.7138214111328,
+                    5.145134925842285,
+                    139.3021697998047
+                ],
+                "rotation": [
+                    0.9169273972511292,
+                    -0.03055872954428196,
+                    -0.39138853549957275,
+                    0.07159171998500824
+                ],
+                "scale": [
+                    1.3439936637878418,
+                    6.100654602050781,
+                    11.446101188659668
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 5205,
+                    "name": "Ribcage",
+                    "prefab": "Ribcage.json",
+                    "transform": {
+                        "position": [
+                            218.53875732421875,
+                            18.716676712036133,
+                            220.4797821044922
+                        ],
+                        "rotation": [
+                            0.514468789100647,
+                            -0.14428013563156128,
+                            0.8443997502326965,
+                            -0.038654349744319916
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            0.9999999403953552
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 5206,
+                    "name": "Ribcage",
+                    "prefab": "Ribcage.json",
+                    "transform": {
+                        "position": [
+                            110.01121520996094,
+                            -4.549387454986572,
+                            166.7424774169922
+                        ],
+                        "rotation": [
+                            -0.4062477648258209,
+                            -0.21589596569538116,
+                            0.8814224600791931,
+                            0.10698652267456055
+                        ],
+                        "scale": [
+                            2.4100139141082764,
+                            2.410188913345337,
+                            2.4102165699005127
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 5207,
+                    "name": "Ribcage",
+                    "prefab": "Ribcage.json",
+                    "transform": {
+                        "position": [
+                            144.58265686035156,
+                            -20.794164657592773,
+                            21.4375
+                        ],
+                        "rotation": [
+                            -0.1148298904299736,
+                            -0.5808345079421997,
+                            0.18215011060237885,
+                            0.7850265502929688
+                        ],
+                        "scale": [
+                            1.2150063514709473,
+                            1.2150070667266846,
+                            1.2149995565414429
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 5208,
+                    "name": "Ribcage",
+                    "prefab": "Ribcage.json",
+                    "transform": {
+                        "position": [
+                            56.51034164428711,
+                            -24.228296279907227,
+                            100.8227310180664
+                        ],
+                        "rotation": [
+                            0.04055844247341156,
+                            0.9437028169631958,
+                            -0.14311231672763824,
+                            -0.29546383023262024
+                        ],
+                        "scale": [
+                            3.603001832962036,
+                            3.6030189990997314,
+                            3.6029913425445557
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BranchPile2",
+                                "meshGUID": 5486279339984072568,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "DeadWood",
+                                "textureGUID": 10237492024983445003,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 5209,
+                    "name": "BranchPile5",
+                    "transform": {
+                        "position": [
+                            55.48374557495117,
+                            -25.77667236328125,
+                            91.54650115966797
+                        ],
+                        "rotation": [
+                            0.6744086742401123,
+                            -0.13959836959838867,
+                            -0.7249062061309814,
+                            -0.014009092934429646
+                        ],
+                        "scale": [
+                            2.000011920928955,
+                            1.9999988079071045,
+                            2.0000100135803223
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BranchPile4",
+                                "meshGUID": 5447359581123963605,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "DeadWood",
+                                "textureGUID": 10237492024983445003,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 5210,
+                    "name": "BranchPile5",
+                    "transform": {
+                        "position": [
+                            47.211551666259766,
+                            -26.10406494140625,
+                            95.408203125
+                        ],
+                        "rotation": [
+                            0.36455628275871277,
+                            -0.04248703643679619,
+                            0.9226128458976746,
+                            -0.11865581572055817
+                        ],
+                        "scale": [
+                            2.0000147819519043,
+                            1.9999988079071045,
+                            2.000011920928955
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BranchPile1",
+                                "meshGUID": 15052482557139274676,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "DeadWood",
+                                "textureGUID": 10237492024983445003,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 5211,
+                    "name": "BranchPile4",
+                    "transform": {
+                        "position": [
+                            171.96969604492188,
+                            -11.538311004638672,
+                            106.69416809082031
+                        ],
+                        "rotation": [
+                            0.4208517372608185,
+                            0.0,
+                            0.9071294665336609,
+                            0.0
+                        ],
+                        "scale": [
+                            2.0000016689300537,
+                            2.0,
+                            2.0000016689300537
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 5212,
+                    "name": "Ribcage",
+                    "prefab": "Ribcage.json",
+                    "transform": {
+                        "position": [
+                            247.01467895507813,
+                            4.129447937011719,
+                            83.4373550415039
+                        ],
+                        "rotation": [
+                            0.4945894181728363,
+                            -0.035884447395801544,
+                            0.8415721654891968,
+                            0.2141258269548416
+                        ],
+                        "scale": [
+                            5.008191108703613,
+                            5.008195877075195,
+                            5.008182525634766
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 5204,
+            "name": "Decor",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [],
+    "drawLayer": 1,
+    "id": 5202,
+    "name": "EdvinDivesite3",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "worldSpace": false
+}

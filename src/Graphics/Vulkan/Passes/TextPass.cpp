@@ -87,7 +87,7 @@ Droplet::Graphics::Vulkan::TextPass::TextPass(const Context &p_context, RenderDe
 	
 	const vk::DeviceSize alignment = m_context->GetPhysicalDevice().getProperties().limits.minUniformBufferOffsetAlignment;
 	
-	m_viewStride = ((sizeof(Common::ViewProjectionBuffer) + alignment - 1) / alignment) * alignment;
+	m_viewStride = ((sizeof(Common::ViewBuffer) + alignment - 1) / alignment) * alignment;
 	
 	m_glyphs = m_perFrameBuffers->Create(); // one glyph buffer, one copy per frame slot
 	
@@ -146,7 +146,7 @@ void Droplet::Graphics::Vulkan::TextPass::BeginFrame(uint32_t p_frameSlot, const
 		const vk::DescriptorBufferInfo info{
 			.buffer = viewBuffer.Get(),
 			.offset = 0,
-			.range = sizeof(Common::ViewProjectionBuffer) 
+			.range = sizeof(Common::ViewBuffer) 
 		};
 		
 		m_context->GetDevice().updateDescriptorSets(
@@ -179,11 +179,7 @@ void Droplet::Graphics::Vulkan::TextPass::BeginFrame(uint32_t p_frameSlot, const
 		for (std::size_t viewIndex = 0; viewIndex < p_frame.views.size(); ++viewIndex)
 		{
 			const Render::DrawList& view = p_frame.views[viewIndex];
-			const Common::ViewProjectionBuffer uniforms{
-				.view = view.view,
-				.proj = view.proj,
-				.clearColor = view.clearColor
-			};
+			const Common::ViewBuffer uniforms{ .view = view.view, .proj = view.proj };
 			viewBuffer.Write(&uniforms, sizeof(uniforms), viewIndex * m_viewStride);
 		}
 	}

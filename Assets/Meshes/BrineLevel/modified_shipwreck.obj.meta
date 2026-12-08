@@ -1,15 +1,15 @@
 {
     "resources": [
         {
-            "displayName": "Body",
-            "guid": 6981312471415030874,
+            "displayName": "Ship",
+            "guid": 518043169344900216,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_normals": true,
                 "join_identical_vertices": true,
                 "triangulate": true
             },
-            "sourceName": "Triggerfish_Body.003",
+            "sourceName": "Ship",
             "type": 3
         }
     ]
