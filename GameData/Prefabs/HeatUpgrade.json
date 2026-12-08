@@ -1,0 +1,158 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "HeatShieldPile",
+                        "meshGUID": 4798290222338299927,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "heatShield",
+                        "textureGUID": 4875714363145127266,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 6237,
+            "name": "Mesh",
+            "transform": {
+                "position": [
+                    0.4699999988079071,
+                    0.0949999988079071,
+                    -0.5799999833106995
+                ],
+                "rotation": [
+                    0.5323497653007507,
+                    -7.325623840870321e-08,
+                    -0.8465244770050049,
+                    -4.769084682720859e-08
+                ],
+                "scale": [
+                    1.0000032186508179,
+                    1.0,
+                    1.0000032186508179
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 0.5,
+                        "outerAngle": 30.0,
+                        "range": 3.0,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 6238,
+            "name": "Hintlight",
+            "transform": {
+                "position": [
+                    0.0745086669921875,
+                    1.0811882019042969,
+                    -0.85321044921875
+                ],
+                "rotation": [
+                    1.0,
+                    -2.905726432800293e-07,
+                    1.1636229757527872e-09,
+                    -3.3026734058694274e-07
+                ],
+                "scale": [
+                    0.9999702572822571,
+                    1.0,
+                    0.9999833106994629
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "amount": 1,
+                "collectibleType": 1,
+                "itemId": 15
+            },
+            "id": 1,
+            "type": "CollectibleTypeComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "CollectibleItem.lua"
+            },
+            "id": 2,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 6236,
+    "name": "HeatUpgrade",
+    "transform": {
+        "position": [
+            0.42472076416015625,
+            0.4947662353515625,
+            -1.5189056396484375
+        ],
+        "rotation": [
+            -0.0015300718368962407,
+            0.02255288138985634,
+            0.9974516034126282,
+            -0.06767085194587708
+        ],
+        "scale": [
+            1.0000178813934326,
+            0.9999970197677612,
+            1.0000137090682983
+        ]
+    },
+    "worldSpace": false
+}

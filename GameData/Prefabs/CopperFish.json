@@ -72,7 +72,7 @@
             "data": {
                 "amount": 1,
                 "collectibleType": 0,
-                "itemId": 1
+                "itemId": 3
             },
             "id": 2,
             "type": "CollectibleTypeComponent"
