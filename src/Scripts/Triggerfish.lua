@@ -1,3 +1,6 @@
+-- This script should sit on the Triggerfish's base node.
+-- Required child nodes: "Eye", "EyeRed", "Goo".
+
 --
 -- Dependencies & State
 --
@@ -6,8 +9,7 @@ local State = {
     Patrol = "Patrol",
     Chase  = "Chase",
     Windup = "Windup",
-    Charge = "Charge",
-    Goo    = "Goo"
+    Charge = "Charge"
 }
 
 local currentState = State.Patrol
@@ -25,11 +27,8 @@ local isRedEyeActive = false -- Keeps track of which eye is active
 
 local bodyNode = nil
 local gooNode = nil
-local triggerNode = nil
 
 local playerNode = nil
-
-local audioEmitterIdle = nil
 
 -- Eye Settings
 local eyeTrackSpeed = 8.0      -- How fast the eye snaps onto the player
@@ -47,6 +46,8 @@ local eyeLookTarget = Vec3.new(0.0, 0.0, 0.0)
 local detectRadius = 20.0
 local chargeRadius = 11.0      -- Starts windup when player enters this range
 local playerHitRadius = 2.0    -- Explodes mid-charge if it rams within this distance of the player
+local blindSpotAngle = 120.0   -- Total rear blind-spot cone in degrees
+local inBlindSpot = false
 local hasLineOfSight = false
 local losBlockerName = "None"
 
@@ -64,8 +65,8 @@ local moveSpeedRateOfChange = 0.3
 local turnSpeedRateOfChange = 0.8
 
 -- Windup
-local windupDuration = 1.2
-local windupLockFraction = 0.75
+local windupDuration = 1.0
+local windupLockFraction = 0.95
 local windupTurnSpeed = 6.0
 
 local windupTimer = 0.0
@@ -73,7 +74,8 @@ local windupAimLocked = false
 
 -- Charge
 local chargeDir = Vec3.new(0.0, 0.0, 1.0)
-local chargeDistance = 18.0
+local chargeTargetPoint = Vec3.new(0.0, 0.0, 0.0)
+local chargeTargetDistance = 0.0
 local chargeMoveSpeed = 20.0
 local chargeTurnSpeed = 8.0
 local chargeAcceleration = 45.0
@@ -117,7 +119,7 @@ local function WrapAngle(angle)
 end
 
 local function GetChildNodes()
-    if eyeNode ~= nil and eyeRedNode ~= nil then
+    if eyeNode ~= nil and eyeRedNode ~= nil and gooNode ~= nil then
         return
     end
 
@@ -136,8 +138,6 @@ local function GetChildNodes()
                     bodyNode = child
                 elseif name == "Goo" and gooNode == nil then
                     gooNode = child
-                elseif name == "ExplosionTrigger" and triggerNode == nil then
-                    triggerNode = child
                 end
             end
         end
@@ -173,15 +173,13 @@ end
 
 local function GetPlayerNode()
     if playerNode ~= nil then
-        return playerNode
+        return
     end
 
     local pb = self:GetPlayerBehaviour()
     if pb ~= nil then
         playerNode = pb:GetPlayerNode()
     end
-
-    return playerNode
 end
 
 local function PickNewIdleEyeOffset()
@@ -201,7 +199,7 @@ local function UpdateEye(dt, playerPos, distToPlayer)
 
     local eyePos = activeEyeTrans:GetPosition(TransformSpace.World)
     local fishUp = trans:GetUp(TransformSpace.World)
-    local trackingPlayer = (playerPos ~= nil and distToPlayer <= detectRadius)
+    local trackingPlayer = (playerPos ~= nil and distToPlayer <= detectRadius and not inBlindSpot)
         or currentState == State.Windup
     local turnSpeed = eyeIdleSpeed
 
@@ -272,6 +270,25 @@ local function IsNodeOrChild(candidate, root)
     end
 
     return false
+end
+
+local function IsInBlindSpot(origin, targetPos)
+    if blindSpotAngle <= 0.0 then
+        return false
+    end
+
+    local toTarget = GLM.V3Sub(targetPos, origin)
+    local dist = GLM.V3Length(toTarget)
+    if dist < 0.0001 then
+        return false
+    end
+
+    local dir = GLM.V3DivF(toTarget, dist)
+    local forward = trans:GetForward(TransformSpace.World)
+    local dot = GLM.V3Dot(forward, dir)
+
+    local threshold = -math.cos(math.rad(blindSpotAngle * 0.5))
+    return dot < threshold
 end
 
 local function HasLineOfSight(origin, targetPos, targetNode)
@@ -354,12 +371,15 @@ local function IsWithinTarget(acceptance)
 end
 
 local function LockChargeDirection(origin, aimPoint)
-    local toTarget = GLM.V3Sub(aimPoint, origin)
+    chargeTargetPoint = Vec3.new(aimPoint.x, aimPoint.y, aimPoint.z)
+    local toTarget = GLM.V3Sub(chargeTargetPoint, origin)
     local len = GLM.V3Length(toTarget)
     if len > 0.001 then
         chargeDir = GLM.V3DivF(toTarget, len)
+        chargeTargetDistance = len
     else
         chargeDir = trans:GetForward(TransformSpace.World)
+        chargeTargetDistance = 0.0
     end
     windupAimLocked = true
 end
@@ -376,16 +396,19 @@ local function StartWindup(playerPos)
 end
 
 local function LaunchCharge()
-local pos = trans:GetPosition(TransformSpace.World)
+    local pos = trans:GetPosition(TransformSpace.World)
     if not windupAimLocked then
         LockChargeDirection(pos, targetPoint)
+    else
+        -- Recalc direction/distance from launch position to the locked point
+        LockChargeDirection(pos, chargeTargetPoint)
     end
 
     currentState = State.Charge
     chargeTimer = 0.0
     chargeDistanceTraveled = 0.0
     moveSpeed = math.max(moveSpeed, chargeMoveSpeed * 0.4)
-    targetPoint = GLM.V3Add(pos, GLM.V3MulF(chargeDir, chargeDistance))
+    targetPoint = chargeTargetPoint
 end
 
 local function Explode()
@@ -394,40 +417,40 @@ local function Explode()
     end
 
     alive = false
-    currentState = State.Goo
-    moveSpeed = 0.0
-    turnSpeedX = 0.0
-    turnSpeedY = 0.0
+    GetChildNodes()
 
-    self:GetAudioEmitter("Triggerfish_Explosion"):Play()
-    self:GetParticleEmitterComponent():Emit(1000)
+    if gooNode ~= nil then
+        self:RemoveChild(gooNode, true, true)
+        gooNode:SetActiveSelf(true)
+    end
 
-    -- Swap mesh component to goo form here
-    triggerNode:SetActiveSelf(true) -- Activate explosion trigger
-    bodyNode:SetActiveSelf(false)
-    eyeRedNode:SetActiveSelf(false)
-    gooNode:SetActiveSelf(true)
-    
+    self:Destroy()
 end
 
 local function UpdateAI(dt)
     tracy.ZoneBeginN("Triggerfish UpdateAI")
 
     local pos = trans:GetPosition(TransformSpace.World)
-    local player = GetPlayerNode()
     local playerPos = nil
     local distToPlayer = math.huge
 
     hasLineOfSight = false
+    inBlindSpot = false
 
-    if player ~= nil then
-        local playerTrans = player:GetTransform()
+    GetPlayerNode()
+    if playerNode ~= nil then
+        local playerTrans = playerNode:GetTransform()
         if playerTrans ~= nil then
             playerPos = playerTrans:GetPosition(TransformSpace.World)
             distToPlayer = GLM.V3Distance(pos, playerPos)
 
             if distToPlayer <= detectRadius then
-                hasLineOfSight = HasLineOfSight(pos, playerPos, player)
+                inBlindSpot = IsInBlindSpot(pos, playerPos)
+                if inBlindSpot then
+                    losBlockerName = "Blind Spot"
+                else
+                    hasLineOfSight = HasLineOfSight(pos, playerPos, playerNode)
+                end
             end
         end
     end
@@ -468,7 +491,7 @@ local function UpdateAI(dt)
 
             if progress >= windupLockFraction then
                 LockChargeDirection(pos, targetPoint)
-                targetPoint = GLM.V3Add(pos, GLM.V3MulF(chargeDir, chargeDistance))
+                targetPoint = chargeTargetPoint
             end
         end
 
@@ -480,7 +503,7 @@ local function UpdateAI(dt)
         chargeTimer = chargeTimer + dt
 
         if (playerPos ~= nil and distToPlayer <= playerHitRadius)
-            or chargeDistanceTraveled >= chargeDistance
+            or chargeDistanceTraveled >= (chargeTargetDistance - 0.05)
             or chargeTimer >= maxChargeDuration
         then
             Explode()
@@ -559,7 +582,7 @@ local function UpdateVelocity(dt)
     local activeAccel = moveSpeedRateOfChange
 
     if isWindup then
-        -- Brake cleanly to a hover while inflating and aiming
+        -- Brake cleanly to a hover while aiming
         desiredMoveSpeed = 0.0
         activeAccel = 12.0
     elseif isCharging then
@@ -591,9 +614,10 @@ local function ApplyVelocity(dt)
     tracy.ZoneBeginN("ApplyVelocity")
 
     if currentState == State.Charge then
-        local step = moveSpeed * dt
+        local remaining = math.max(chargeTargetDistance - chargeDistanceTraveled, 0.0)
+        local step = math.min(moveSpeed * dt, remaining)
         trans:Move(GLM.V3MulF(chargeDir, step), TransformSpace.World)
-        chargeDistanceTraveled = chargeDistanceTraveled + math.abs(step)
+        chargeDistanceTraveled = chargeDistanceTraveled + step
     else
         local toMove = GLM.V3MulF(trans:GetForward(), moveSpeed * dt)
         trans:Move(toMove, TransformSpace.World)
@@ -611,10 +635,6 @@ local function ApplyVelocity(dt)
 end
 
 
---
--- Lifecycle Callbacks
---
-
 function OnStart()
     tracy.ZoneBeginN("Triggerfish OnStart")
     jit.on()
@@ -622,7 +642,6 @@ function OnStart()
 
     scene = self:GetScene()
     trans = self:GetTransform()
-    -- audioEmitterIdle = self:GetAudioEmitter("Triggerfish_Idle")
 
     GetChildNodes() -- Acquire all necessary child nodes
 
@@ -676,6 +695,7 @@ function RenderUI()
     ImGui.Separator()
 
     _, detectRadius = ImGui.DragFloat("Detect Radius", detectRadius, 0.2, 1.0, 100.0)
+    _, blindSpotAngle = ImGui.DragFloat("Blind Spot Angle", blindSpotAngle, 1.0, 0.0, 180.0)
     _, chargeRadius = ImGui.DragFloat("Charge Trigger Radius", chargeRadius, 0.2, 1.0, 50.0)
     _, playerHitRadius = ImGui.DragFloat("Player Hit Radius", playerHitRadius, 0.1, 0.5, 10.0)
     ImGui.Separator()
@@ -703,8 +723,9 @@ function RenderUI()
     if trans ~= nil then
         local fishPos = trans:GetPosition(TransformSpace.World)
 
-        if eyeTrans ~= nil then
-            local eyePos = eyeTrans:GetPosition(TransformSpace.World)
+        local eyeTransform = GetActiveEyeTransform()
+        if eyeTransform ~= nil then
+            local eyePos = eyeTransform:GetPosition(TransformSpace.World)
             local eyeDir = GLM.V3Normalize(GLM.V3Sub(eyeLookTarget, eyePos))
             DebugDraw.DrawRay(Ray.new(eyePos, eyeDir), Vec4.new(0.0, 1.0, 1.0, 0.8), true)
         end
@@ -731,11 +752,28 @@ function RenderUI()
         DebugDraw.DrawCircle(orbitPoint, Vec3.new(1.0, 0.0, 0.0), targetRadius, Vec4.new(1.0, 1.0, 1.0, 0.2), 32, true, true)
         DebugDraw.DrawCircle(orbitPoint, Vec3.new(0.0, 1.0, 0.0), targetRadius, Vec4.new(1.0, 1.0, 1.0, 0.2), 32, true, true)
         DebugDraw.DrawCircle(orbitPoint, Vec3.new(0.0, 0.0, 1.0), targetRadius, Vec4.new(1.0, 1.0, 1.0, 0.2), 32, true, true)
+
+            -- Draw blindspot cone
+        if blindSpotAngle > 0.0 then
+            local fwd = trans:GetForward(TransformSpace.World)
+            local right = trans:GetRight(TransformSpace.World)
+            local back = GLM.V3MulF(fwd, -1.0)
+            local halfRad = math.rad(blindSpotAngle * 0.5)
+            local cosA = math.cos(halfRad)
+            local sinA = math.sin(halfRad)
+
+            local coneLeft = GLM.V3Add(GLM.V3MulF(back, cosA), GLM.V3MulF(right, sinA))
+            local coneRight = GLM.V3Add(GLM.V3MulF(back, cosA), GLM.V3MulF(right, -sinA))
+            local coneColor = Vec4.new(0.5, 0.5, 1.0, 0.6)
+
+            DebugDraw.DrawRay(Ray.new(fishPos, GLM.V3MulF(coneLeft, detectRadius)), coneColor, true)
+            DebugDraw.DrawRay(Ray.new(fishPos, GLM.V3MulF(coneRight, detectRadius)), coneColor, true)
+        end
     end
 
     tracy.ZoneEnd()
 end
 
 function OnDestroy()
-    
+
 end
