@@ -65,8 +65,6 @@ public float3 contrast(float3 color, float amount)
 // invert colours
 public float3 invert(float3 color) { return float3(1.0f - color);}
 
-// Noise function by PelicanPolice
-// https://www.shadertoy.com/view/3d3fR7 
 float noise(float2 pos, float evolve)
 {
     // Loop the evolution (over a very long period of time).
@@ -80,7 +78,7 @@ float noise(float2 pos, float evolve)
     float randScale = 167.46386343;
     float3 p = float3(pos.xy * randScale, e);
 
-    return hash13(p);
+    return lerp(0.0, 0.7, hash13(p));
 }
 
 // the colour after a per-pixel effect selected in parameters; alpha is kept. Other effects pass through
