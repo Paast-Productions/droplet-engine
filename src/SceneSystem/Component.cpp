@@ -56,8 +56,9 @@ void Component::Update()
 
 	ZoneScoped;
 	ZoneText(GetTypeName().data(), GetTypeName().size()); 
-	
-	UpdateImpl();
+
+	if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::GamePaused))
+		UpdateImpl();
 }
 
 void Component::LateUpdate()
@@ -69,8 +70,9 @@ void Component::LateUpdate()
 
 	ZoneScoped;
 	ZoneText(GetTypeName().data(), GetTypeName().size()); 
-	
-	LateUpdateImpl();
+
+	if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::GamePaused))
+		LateUpdateImpl();
 }
 
 void Component::FixedUpdate()
@@ -83,7 +85,8 @@ void Component::FixedUpdate()
 	ZoneScoped;
 	ZoneText(GetTypeName().data(), GetTypeName().size());
 
-	FixedUpdateImpl();
+	if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::GamePaused))
+		FixedUpdateImpl();
 }
 
 void Component::EditorUpdate()

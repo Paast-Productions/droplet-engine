@@ -18,6 +18,7 @@
 #include <SceneSystem/BehaviourRegistry.hpp>
 #include <SceneSystem/Behaviours/ScriptBehaviour.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
+#include <SceneSystem/Behaviours/PauseBehaviour.hpp>
 
 namespace Droplet
 {
@@ -42,5 +43,6 @@ namespace Droplet
 	{
 		Scene::BehaviourRegistry::RegisterBehaviour("ScriptBehaviour", []() { return std::make_unique<Scene::ScriptBehaviour>(); });
 	    Scene::BehaviourRegistry::RegisterBehaviour("AudioBehaviour", []() { return std::make_unique<Scene::AudioBehaviour>(); });
+		Scene::BehaviourRegistry::RegisterBehaviour("PauseBehaviour", [](){ return std::make_unique<Scene::PauseBehaviour>(); });
 	}
 }
