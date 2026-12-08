@@ -175,6 +175,7 @@ Droplet::Common::RenderData MeshComponent::GetRenderDataImpl()
 	renderData.transparent = m_transparent;
 	renderData.color = m_colorOverride.value_or(properties.color);
 	renderData.effectStrength = m_effectStrengthOverride.value_or(properties.effectStrength);
+	renderData.materialId = m_material.GetGUID();
 
 	return renderData;
 }

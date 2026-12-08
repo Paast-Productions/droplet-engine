@@ -18,8 +18,7 @@
 #include "Graphics/Vulkan/Passes/FrameStorage.hpp"
 #include "Graphics/Vulkan/Resources/PipelineLibrary.hpp"
 #include "Graphics/Vulkan/Resources/TextureTable.hpp"
-#include "Graphics/Vulkan/Resources/StorageBufferTable.hpp"
-#include "Graphics/Vulkan/Resources/PerFrameBuffers.hpp"
+#include "Graphics/Vulkan/Passes/FrameStorage.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {
@@ -135,8 +134,7 @@ namespace Droplet::Graphics::Vulkan
         std::vector<vk::raii::DescriptorSet> m_viewSets;
         std::vector<Buffer> m_viewBuffers;
         
-        PerFrameBuffers * m_perFrame{nullptr};
-        Render::StorageBufferHandle m_lights{};
+        FrameStorage m_storage; ///< the storage buffers the shaders read through the ViewBuffer
         
         // == Dynamic geometry == rewritten every frame, a vertex and an index buffer per frame slot
         std::vector<Buffer> m_dynamicVertexBuffers;

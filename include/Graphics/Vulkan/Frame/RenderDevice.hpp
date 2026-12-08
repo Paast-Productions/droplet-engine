@@ -14,6 +14,7 @@
 #include "Graphics/Vulkan/Frame/FrameSubmitter.hpp"
 #include "Graphics/Vulkan/Resources/TextureTable.hpp"
 #include "Graphics/Vulkan/Resources/StorageBufferTable.hpp"
+#include "Graphics/Vulkan/Resources/PerFrameBuffers.hpp"
 #include "Graphics/Vulkan/Resources/DeletionQueue.hpp"
 #include "Graphics/Vulkan/Resources/GpuResourceManager.hpp"
 #include "Graphics/Vulkan/Resources/PipelineLibrary.hpp"
