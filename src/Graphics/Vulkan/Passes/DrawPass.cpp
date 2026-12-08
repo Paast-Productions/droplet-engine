@@ -72,7 +72,7 @@ namespace Droplet::Graphics::Vulkan
       m_gpu(&device.Resources()),
       m_textures(&device.Textures()),
       m_storageBuffers(&device.StorageBuffers()),
-      m_perFrame(&device.PerFrame())
+      m_storage(device.PerFrame())
     {
         // set 0 = the view's ViewBuffer, one dynamic offset per view
         constexpr vk::DescriptorSetLayoutBinding viewBinding{
@@ -104,8 +104,6 @@ namespace Droplet::Graphics::Vulkan
                 .pPushConstantRanges = &pushRange
             }
         );
-
-        m_lights = m_perFrame->Create(); // create new handle for the frame
 
         // the view sets point at their slot's buffer once it exists (BeginFrame)
         const vk::DeviceSize alignment = context.GetPhysicalDevice().getProperties().limits.
@@ -183,10 +181,8 @@ namespace Droplet::Graphics::Vulkan
             );
         }
 
-        // all scene lights, through the storage buffer table (shaders: pc.lightBuffer, pc.lightCount)
-        const auto lightCount = static_cast<std::uint32_t>(frame.lights.size());
-        const std::uint32_t lightBuffer = m_perFrame->Write(m_lights, frameSlot,
-                                                            std::span<const Common::LightData>(frame.lights));
+        // the lights and materials; the shaders find them through the ViewBuffer
+        const FrameStorage::Indices storage = m_storage.Write(frameSlot, frame);
 
         // the frame's dynamic geometry; the slot's buffers are not in use any more, so a small one is replaced
         const auto writeStream = [this](Buffer& stream, const void* data, vk::DeviceSize byteSize, bool isIndex)
@@ -232,8 +228,9 @@ namespace Droplet::Graphics::Vulkan
                 .forward = glm::vec4(view.cameraForward, 0.0f),
                 .clearColor = view.clearColor,
                 .time = frame.time,
-                .lightCount = lightCount,
-                .lightBuffer = lightBuffer
+                .lightCount = storage.lightCount,
+                .lightBuffer = storage.lights,
+                .materialBuffer = storage.materials
             };
             
             buffer.Write(&uniforms, sizeof(uniforms), viewIndex * m_viewUniformStride);
@@ -466,12 +463,13 @@ namespace Droplet::Graphics::Vulkan
             {}
         );
 
-        // every draw pushes its world matrix, colour and effect strength, and its texture as an index
+        // every draw pushes its world matrix, colour and effect strength, and its texture and material as indices
         const auto push = [&](
             const glm::mat4& world,
             const Render::ImageBinding& texture,
             const glm::vec4& color,
-            float effectStrength)
+            float effectStrength,
+            std::uint32_t material)
         {
             const Common::PushConstantData pushConstants
             {
@@ -479,6 +477,7 @@ namespace Droplet::Graphics::Vulkan
                 .color = color,
                 .effectStrength = effectStrength,
                 .textureID = TextureIndexOf(texture),
+                .materialIndex = material
             };
 
             // push to layout
@@ -525,7 +524,7 @@ namespace Droplet::Graphics::Vulkan
                 {
                     continue;
                 }
-                push(item.model, item.texture, item.color, item.effectStrength);
+                push(item.model, item.texture, item.color, item.effectStrength, item.material);
 
                 // don't rebind if we're already using this mesh
                 if (mesh != boundMesh)
@@ -574,7 +573,7 @@ namespace Droplet::Graphics::Vulkan
                 {
                     continue;
                 }
-                push(item.model, item.texture, item.color, item.effectStrength);
+                push(item.model, item.texture, item.color, item.effectStrength, 0); // dynamic meshes use the default material
 
                 if (item.vertexByteOffset != boundVertexOffset)
                 {

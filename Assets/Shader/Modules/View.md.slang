@@ -6,6 +6,7 @@
 
 module view;
 
+
 public struct ViewBuffer
 {
     float4x4 view;
@@ -16,7 +17,7 @@ public struct ViewBuffer
     float time;        // seconds since start
     uint lightCount;
     uint lightBuffer;  // storage buffer table index of this frame's lights (set 1)
-    uint padding;
+    uint materialBuffer; // storage buffer table index for materials this frame
 };
 
 // ConstantBuffer compiles to uniform buffer in vulkan
