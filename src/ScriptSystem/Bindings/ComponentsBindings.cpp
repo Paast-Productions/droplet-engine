@@ -958,14 +958,15 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
 void Bindings::RegisterUIButtonComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<UIButtonComponent>(
-        "UIButtonComponent"
-        //"UpdateInteraction", &UIElementComponent::UpdateInteraction,
+        "UIButtonComponent",
+        "UpdateInteraction", &UIButtonComponent::UpdateInteraction
     );
 
     LuaClassDefinition classDef;
     classDef.name = "UIButtonComponent";
     classDef.functions =
     {
+        { "UpdateInteraction", "bool",{} }
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

@@ -27,7 +27,6 @@ bool UIButtonComponent::UpdateInteraction()
 
 	if (hit && GameInput::Get().MousePressed(Mouse::LMB))
 	{
-		std::cout << "hello world" << std::endl;
 		m_pressed = true;
 	}
 
@@ -161,7 +160,6 @@ void UIButtonComponent::StartImpl()
 
 void UIButtonComponent::UpdateImpl()
 {
-	UpdateInteraction();
 	UIElementComponent::UpdateImpl();
 }
 
@@ -169,7 +167,6 @@ void UIButtonComponent::RenderUIImpl()
 {
 #ifdef _EDITOR
 	UIElementComponent::RenderUIImpl();
-
 
 	ImGui::PushID(this);
 	if (ImGui::BeginTable("UI button settings " ICON_LC_SETTINGS, 2, ImGuiTableFlags_SizingStretchProp))

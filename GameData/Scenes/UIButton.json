@@ -43,7 +43,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 21,
+                            "id": 3,
                             "name": "UI node",
                             "transform": {
                                 "position": [
@@ -95,10 +95,19 @@
                                     },
                                     "id": 2,
                                     "type": "UIButtonComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": ""
+                                    },
+                                    "id": 3,
+                                    "type": "ScriptComponent"
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 22,
+                            "id": 4,
                             "name": "UI node",
                             "transform": {
                                 "position": [
@@ -159,7 +168,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 20,
+                    "id": 2,
                     "name": "UI prop canvas",
                     "transform": {
                         "position": [
@@ -219,7 +228,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 19,
+            "id": 1,
             "name": "Camera Node",
             "transform": {
                 "position": [
@@ -282,7 +291,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 23,
+            "id": 5,
             "name": "cameraMesh",
             "transform": {
                 "position": [
@@ -345,7 +354,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 24,
+            "id": 6,
             "name": "Output",
             "transform": {
                 "position": [

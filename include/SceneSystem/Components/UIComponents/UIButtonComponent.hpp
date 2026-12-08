@@ -40,7 +40,7 @@ namespace Droplet::Scene
 		///@brief Adjust the scale of the UI element based on the size of the provided texture.
 		void SetPressedGUID(GUID p_guid);
 
-		///@brief 
+		///@brief Finds the nearest camera component in the parent hierarchy of the node that owns this button component.
 		std::shared_ptr<CameraComponent> FindingCamera();
 
 		glm::vec2 m_cursor = { 0,0 };
