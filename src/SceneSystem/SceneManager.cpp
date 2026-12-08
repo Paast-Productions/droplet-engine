@@ -592,8 +592,8 @@ void SceneManager::SerializeNodeToFile(Node &p_node, const std::string &p_filePa
 
     std::string relativePath = std::filesystem::relative(
         std::filesystem::absolute(p_filePath),
-        std::filesystem::path(ROOT_PATH)
-    ).string();
+        std::filesystem::path(ROOT_PATH "/GameData/Prefabs")
+    ).generic_string();
 
     p_node.SetPrefabPath(relativePath);
 }
