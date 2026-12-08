@@ -19,10 +19,11 @@
                                     "active": true,
                                     "data": {
                                         "PressedGUID": 0,
-                                        "pivot": [
-                                            0.5,
-                                            0.5
+                                        "aspectRatio": [
+                                            1.0,
+                                            1.0
                                         ],
+                                        "pivotpoint": 4,
                                         "pressed": false,
                                         "scale": [
                                             1.0,
@@ -32,17 +33,17 @@
                                             1.0,
                                             1.0
                                         ],
-                                        "textureDisplayName": "Drone",
-                                        "textureGUID": 1365390299680718017,
-                                        "texturePressedName": "Maxwell",
+                                        "textureDisplatyName": "",
+                                        "textureGUID": 0,
+                                        "texturePressedName": "None (drop resource here)",
                                         "transparency": false
                                     },
-                                    "id": 1,
-                                    "type": "UIElementComponent"
+                                    "id": 2,
+                                    "type": "UIButtonComponent"
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 4,
+                            "id": 33,
                             "name": "UI node",
                             "transform": {
                                 "position": [
@@ -61,7 +62,8 @@
                                     0.20000000298023224,
                                     0.5154638886451721
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -71,11 +73,11 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "PressedGUID": 6107750390668191606,
-                                        "pivot": [
-                                            0.5,
-                                            0.5
+                                        "aspectRatio": [
+                                            1.0,
+                                            0.5625
                                         ],
+                                        "pivotpoint": 4,
                                         "pressed": false,
                                         "scale": [
                                             0.33356496691703796,
@@ -85,9 +87,8 @@
                                             1.0,
                                             1.0
                                         ],
-                                        "textureDisplayName": "ToeTexture",
+                                        "textureDisplatyName": "ToeTexture",
                                         "textureGUID": 10275265648664819601,
-                                        "texturePressedName": "RonnyEVIL",
                                         "transparency": false
                                     },
                                     "id": 1,
@@ -95,7 +96,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 5,
+                            "id": 34,
                             "name": "UI node",
                             "transform": {
                                 "position": [
@@ -114,7 +115,8 @@
                                     0.10309278219938278,
                                     0.265703022480011
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -122,10 +124,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 13680123319807966343,
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Cube",
                                 "meshGUID": 15104664662864096133,
                                 "tcs": 0,
@@ -144,7 +157,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3,
+                    "id": 32,
                     "name": "UI prop canvas",
                     "transform": {
                         "position": [
@@ -163,7 +176,8 @@
                             1.940000057220459,
                             1.940000057220459
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -189,20 +203,21 @@
                         ],
                         "debugDraw": false,
                         "drawLayerMask": 65535,
+                        "overlayCameras": [],
                         "postEffects": [],
                         "priority": 0,
                         "resolution": [
                             1920,
                             1080
                         ],
-                        "targetId": 8062735710794078506
+                        "targetId": 5799810159762413210
                     },
                     "id": 1,
                     "type": "CameraComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 2,
+            "id": 31,
             "name": "Camera Node",
             "transform": {
                 "position": [
@@ -221,7 +236,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -231,10 +247,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Cube",
                         "meshGUID": 15104664662864096133,
                         "tcs": 0,
@@ -253,7 +280,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6,
+            "id": 35,
             "name": "cameraMesh",
             "transform": {
                 "position": [
@@ -272,7 +299,8 @@
                     0.08000004291534424,
                     0.08000004291534424
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -282,10 +310,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 13680123319807966343,
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Plane",
                         "meshGUID": 10065599574837318982,
                         "tcs": 0,
@@ -304,7 +343,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7,
+            "id": 36,
             "name": "Output",
             "transform": {
                 "position": [
@@ -323,7 +362,8 @@
                     5.339968681335449,
                     5.339968681335449
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "version": 1

@@ -226,6 +226,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node& node)
 		{
 			return node.GetUIElementComponent();
+		},
+		"GetUIButtonComponent",
+		[](Scene::Node& node)
+		{
+			return node.GetUIElementComponent();
 		}
 	);
 

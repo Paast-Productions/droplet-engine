@@ -59,7 +59,6 @@ void Droplet::Scene::UIElementComponent::StartImpl()
 
 void UIElementComponent::UpdateImpl()
 {
-	UpdateInteraction();
 	if (m_quadDirty)
 	{
 		BuildUIQuad();
@@ -77,15 +76,6 @@ void UIElementComponent::QueueRenderImpl()
 void UIElementComponent::RenderUIImpl()
 {
 #ifdef _EDITOR
-	ImGui::TableNextColumn(); ImGui::Checkbox("Click", &m_pressed);
-	if (m_pressed)
-	{
-		if (GameInput::Get().MousePressed(Mouse::LMB))
-		{
-				//TODO
-				//Need do to something. But currently i do not know
-		}
-	}
 
 	bool dirty = false;
 
@@ -182,31 +172,13 @@ Droplet::Common::RenderData UIElementComponent::GetRenderDataImpl()
 {
 	Common::RenderData renderData{};
 	renderData.dynamicMesh = m_UIMesh;
-	const bool usePressed = m_pressed && (m_texturePressed.GetGUID() != C_INVALID_GUID);
-	renderData.texData.GUID = usePressed ? m_texturePressed.GetGUID() : m_texture.GetGUID();
+	renderData.texData.GUID = m_texture.GetGUID();
 	renderData.texPressData.GUID = m_texturePressed.GetGUID();
 	renderData.vsData.guid = C_INVALID_GUID;
 	renderData.gsData.guid = C_INVALID_GUID;
 	renderData.fsData.guid = C_INVALID_GUID;
 	renderData.transparent = m_transparent;
 	return renderData;
-}
-
-bool UIElementComponent::UpdateInteraction()
-{
-	const glm::vec2 normCurser = GetCursorNormalize();
-	bool good = Raycast();
-	
-	if (good && GameInput::Get().MousePressed(Mouse::LMB))
-	{
-		m_pressed = true;
-	}
-	
-	if (GameInput::Get().MouseReleased(Mouse::LMB))
-	{
-		m_pressed = false;
-	}
-	return m_pressed;
 }
 
 std::shared_ptr<CameraComponent> UIElementComponent::FindingCamera()
@@ -226,67 +198,7 @@ std::shared_ptr<CameraComponent> UIElementComponent::FindingCamera()
 	return cameraComp;
 }
 
-bool UIElementComponent::Raycast()
-{
-	const glm::vec2 cursor = GetCursorNormalize();
-	
-	std::shared_ptr<Node> owner = GetOwner();
-	if (!owner)
-	{
-		Droplet::Debug::Log(Droplet::Debug::LogType::Error, "The owner of the UI element is null.");
-		return false;
-	}
-	
-	std::shared_ptr<CameraComponent> cameraComp = FindingCamera();
-	if (!cameraComp)
-	{
-		Droplet::Debug::Log(Droplet::Debug::LogType::Error, "No camera component found.");
-		return false;
-	}
-	
-	const Math::Ray ray = cameraComp->GetCamera().GetViewRay(cursor);
-	const glm::vec3 rayOrigin = ray.pos;
-	const glm::vec3 rayDir = ray.dir;
-	
-	Transform& transform = owner->GetTransform();
-	const glm::vec3 planeOrigin = transform.GetPosition(Transform::Space::World);
-	const glm::vec3 right = glm::normalize(transform.GetRight(Transform::Space::World));
-	const glm::vec3 up = glm::normalize(transform.GetUp(Transform::Space::World));
-	const glm::vec3 normal = glm::normalize(glm::cross(right, up));
-	
-	const float denom = glm::dot(rayDir, normal);
-	if (std::abs(denom) < 1e-6f)
-	{
-		Droplet::Debug::Log(Droplet::Debug::LogType::Error, "Invalid ray intersection.");
-		return false;
-	}
-	
-	const float t = glm::dot(planeOrigin - rayOrigin, normal) / denom;
-	if (t < 0.0f)
-	{
-		Droplet::Debug::Log(Droplet::Debug::LogType::Error, "Invalid ray intersection.");
-		return false;
-	}
-	
-	const glm::vec3 hitPoint = rayOrigin + rayDir * t;
-	
-	const glm::mat4 worldMat = transform.GetMatrix(Transform::Space::World);
-	const glm::mat4 invWorldMat = glm::inverse(worldMat);
-	const glm::vec3 localHit = glm::vec3(invWorldMat * glm::vec4(hitPoint, 1.0f));
-	
-	const glm::vec3 extents = m_bounds.GetLocalExtents();
-	const float halfW = extents.x;
-	const float halfH = extents.y;
-	
-	const float localX = localHit.x;
-	const float localY = localHit.y;
-	
-	const bool insideX = std::abs(localX) <= halfW - 0.01;
-	const bool insideY = std::abs(localY) <= halfH - 0.03;
-	const bool isInside = insideX && insideY;
-	
-	return isInside;
-}
+
 
 void Droplet::Scene::UIElementComponent::SetTextureGUID(GUID p_guid)
 {
@@ -311,62 +223,6 @@ void Droplet::Scene::UIElementComponent::SetTextureGUID(GUID p_guid)
 		m_textureDisplayName = entry.displayName;
 	}
 
-}
-
-void UIElementComponent::SetPressedGUID(GUID p_guid)
-{
-	m_texturePressed = {};
-	m_texturePressedName.clear();
-	
-	if (p_guid == C_INVALID_GUID)
-	{
-		return;
-	}
-	ResourceManager &resMan = ResourceManager::GetInstance();
-	m_texturePressed = resMan.LoadResource<Texture2DResource>(p_guid,
-		[this](StaticResourceHandle<Texture2DResource> texture)
-		{
-			AdjustScaleToTextureSize(texture);
-		}
-	);
-	
-	if (MetaEntry entry; resMan.GetResourceMetaEntry(p_guid, entry))
-	{
-		m_texturePressedName = entry.displayName;
-	}
-}
-
-glm::vec2 UIElementComponent::GetCursorNormalize()
-{
-	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
-	{
-		const glm::vec4 gameViewRect = GameInput::Get().GetGameViewRect();
-		const glm::vec2 mousePos = { GameInput::Get().GetCursorX(), GameInput::Get().GetCursorY() };
-	
-		const float normX = (gameViewRect.z - gameViewRect.x > 0.0f) ? ((mousePos.x - gameViewRect.x) / (gameViewRect.z - gameViewRect.x)) : 0.0f;
-		const float normY = (gameViewRect.w - gameViewRect.y > 0.0f) ? ((mousePos.y - gameViewRect.y) / (gameViewRect.w - gameViewRect.y)) : 0.0f;
-	
-		if (GameInput::Get().KeyPressed(Key::KeySpace))
-		{
-			std::cout << "x: (" << gameViewRect.x << " < " << mousePos.x << " < " << gameViewRect.z << ")" << std::endl;
-			std::cout << "y: (" << gameViewRect.y << " < " << mousePos.y << " < " << gameViewRect.w << ")" << std::endl;
-			std::cout << "(normX: " << normX << ", normY:" << normY << ")" << std::endl;
-	
-			std::cout << std::endl;
-		}
-	
-		return m_cursor = { normX, normY };
-	}
-	else
-	{
-		int width = 0;
-		int height = 0;
-		if (SDL_Window* window = GameInput::Get().GetMainWindow())
-		{
-			SDL_GetWindowSizeInPixels(window, &width, &height);
-		}
-		return m_cursor = { GameInput::Get().GetCursorX()/width, GameInput::Get().GetCursorY()/height};	
-	}
 }
 
 void Droplet::Scene::UIElementComponent::SetSize(glm::vec2 p_size)
@@ -439,8 +295,6 @@ nlohmann::json UIElementComponent::SerializeImpl()
 {
 	nlohmann::json json;
 
-	json["pressed"] = m_pressed;
-
 	json["size"] = { m_size.x, m_size.y };
 	json["scale"] = { m_scale.x, m_scale.y };
 	json["aspectRatio"] = { m_aspectRatioScale.x,m_aspectRatioScale.y };
@@ -457,8 +311,6 @@ nlohmann::json UIElementComponent::SerializeImpl()
 
 void UIElementComponent::DeserializeImpl(const nlohmann::json p_compJson)
 {
-	if (p_compJson.contains("pressed")) m_pressed = p_compJson["pressed"];
-
 	if (p_compJson.contains("size")) m_size = glm::vec2(p_compJson["size"][0], p_compJson["size"][1]);
 	if (p_compJson.contains("scale")) m_scale = glm::vec2(p_compJson["scale"][0], p_compJson["scale"][1]);
 	if (p_compJson.contains("aspectRatio")) m_aspectRatioScale = glm::vec2(p_compJson["aspectRatio"][0], p_compJson["aspectRatio"][1]);

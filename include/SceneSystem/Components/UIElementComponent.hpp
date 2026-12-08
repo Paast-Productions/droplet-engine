@@ -41,8 +41,6 @@ namespace Droplet::Scene
 		std::shared_ptr<CameraComponent> FindingCamera();
 
 		void SetTextureGUID(GUID p_guid);
-		///@brief Adjust the scale of the UI element based on the size of the provided texture.
-		void SetPressedGUID(GUID p_guid);
 
 		glm::vec2 GetSize() { return m_size; }
 		void SetSize(glm::vec2 p_size);
@@ -61,6 +59,7 @@ namespace Droplet::Scene
 		
 		void CropImage();
 		void AdjustScaleToTextureSize(StaticResourceHandle<Texture2DResource> p_texture);
+
 	protected:
 		/// @brief Calls BuildUIQuad to build the dynamic mesh. 
 		void StartImpl() override;
@@ -78,6 +77,12 @@ namespace Droplet::Scene
 		///@brief Deserialize the UI element's state from JSON.
 		void DeserializeImpl(const nlohmann::json p_compJson) override;
 
+
+	public: 
+		//public variables 
+		glm::vec2 m_cursor = { 0,0 };
+		DefaultNodeBounds m_bounds{ glm::vec3(0.0f), glm::vec3(1.0f) };
+
 	private:
 		///@brief Build the dynamic mesh for the UI element.
 		virtual void BuildUIQuad();
@@ -85,11 +90,6 @@ namespace Droplet::Scene
 		bool m_quadDirty = true;
 
 		std::string m_uiName = "None";
-		glm::vec2 m_cursor={0,0};
-		
-		bool m_pressed = false;
-
-		DefaultNodeBounds m_bounds{ glm::vec3(0.0f), glm::vec3(1.0f) };
 
 		//Texture related
 		bool m_transparent = false;

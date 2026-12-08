@@ -12,6 +12,7 @@
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
@@ -55,7 +56,7 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
     RegisterAudioEmitterComponent(p_luaState);
     RegisterAudioPlayerComponent(p_luaState);
     RegisterUIElementComponent(p_luaState);
-
+    RegisterUIButtonComponent(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
@@ -930,7 +931,7 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<UIElementComponent>(
         "UIElementComponent",
-        "UpdateInteraction", &UIElementComponent::UpdateInteraction,
+        //"UpdateInteraction", &UIElementComponent::UpdateInteraction,
         "GetSize", &UIElementComponent::GetSize,
         "SetSize", &UIElementComponent::SetSize,
         "GetScale", &UIElementComponent::GetScale,
@@ -943,12 +944,28 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
 
     classDef.functions =
     {
-        {"UpdateInteraction", "bool", {} },
+        //{"UpdateInteraction", "bool", {} },
         {"GetSize", "vec2", {}},
         {"SetSize", "void", {{"size","ImVec2"}}},
         {"GetScale", "vec2", {}},
         {"SetScale", "void", {{"scale","ImVec2"}}},
         {"CropImage", "void", {}},
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterUIButtonComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<UIButtonComponent>(
+        "UIButtonComponent"
+        //"UpdateInteraction", &UIElementComponent::UpdateInteraction,
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "UIButtonComponent";
+    classDef.functions =
+    {
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
