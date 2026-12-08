@@ -1,15 +1,24 @@
-
--- function OnPressedUI()
--- 			SceneManagerInstance:LoadFromFile(boatScene)
---     		SceneManagerInstance:ActivateScene(boatScene)
---     		SceneManagerInstance:DeactivateScene(menuScene)
--- end
-
+local buttonComp = nil
 local menuScene = "MainMenu"
 local boatScene = "BoatScene"
 
+function OnStart()
+	buttonComp = self:GetUIButtonComponent();
+	if buttonComp == nil then
+		print("Could not find UIButtonComponent in Play.lua")
+	end
+end
+
 function OnUpdate(dt)
-	if Input:KeyPressed(Key.Space) then
+	if buttonComp == nil then
+		print("Could not find UIButtonComponent in Play.lua")
+		return
+	end
+
+	if buttonComp:UpdateInteraction() == true then
+		print("Play")
+		Input:HideCursor(true)
+		Input:SetCursorLocked(true)
 		SceneManagerInstance:LoadFromFile(boatScene)
 		SceneManagerInstance:ActivateScene(boatScene)
 		SceneManagerInstance:DeactivateScene(menuScene)
