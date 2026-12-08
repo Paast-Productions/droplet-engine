@@ -321,6 +321,11 @@ glm::vec3 PhysicsComponent::GetVelocity() const
 	return JPHtoGLM(m_physics->GetBodyInterface()->GetLinearVelocity(m_bodyID));
 }
 
+glm::vec3 PhysicsComponent::GetPlayerVelocity() const
+{
+	return m_playerVelocity;
+}
+
 float PhysicsComponent::GetFriction() const
 {
 	return m_physics->GetBodyInterface()->GetFriction(m_bodyID);

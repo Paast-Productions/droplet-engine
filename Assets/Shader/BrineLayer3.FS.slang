@@ -194,7 +194,7 @@ float4 main(FSInput vertIn) : SV_TARGET
             totalLighting += lighting * coneAttenuation;
         }
 
-        const float3 lighting = totalLighting;
+        const float3 lighting = 0.25 + totalLighting;
         color.xyz *= lighting;
 
         color = lerp(color, camera.clearColor.xyz, tintAmount);
