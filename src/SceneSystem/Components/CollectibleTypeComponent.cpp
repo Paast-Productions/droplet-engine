@@ -92,6 +92,8 @@ void CollectibleTypeComponent::RenderUIImpl()
         Game::Items::Copper,
         Game::Items::Tin,
         Game::Items::Eye,
+        Game::Items::ExplosiveShell,
+		Game::Items::Gunpowder,
         Game::Items::BrokenEnginePart,
         Game::Items::RepairedEnginePart,
         Game::Items::RangeUpgrade,

@@ -56,7 +56,8 @@ UpgradeRecipes.recipes = {
     },
 
     BombUpgrade = {
-
+        ExplosiveShell = 1,
+        Gunpowder = 1
     }
 }
 

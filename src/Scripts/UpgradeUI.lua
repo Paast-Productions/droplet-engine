@@ -12,7 +12,9 @@ local fishNames = {
     "Wood",
     "Tin",
     "Copper",
-    "Eye"
+    "Eye",
+    "ExplosiveShell",
+    "Gunpowder"
 }
 
 local availableTabs = {
