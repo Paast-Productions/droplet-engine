@@ -52,8 +52,12 @@ namespace Droplet::Graphics::Vulkan::Utils
         ThrowResult(result, reason);
     }
 
-    /// The aspects an image of `format` has: depth and/or stencil for depth-stencil formats, colour for the rest.
-    // Use it for image view aspect masks and barrier subresource ranges.
+    /**
+     * @brief Resolves the aspects an image of a specific format can have, stencil/depth for different depth
+     * formats, `eColor` for anything else.
+     * @param format The image's desired format
+     * @return resolved constexpr vk::ImageAspectFlags for the format 
+     */
     constexpr vk::ImageAspectFlags ImageAspectsForFormat(vk::Format format)
     {
         switch (format)
@@ -73,7 +77,12 @@ namespace Droplet::Graphics::Vulkan::Utils
         }
     }
     
-    /// How a vertex format's values reach the shader: unorm / snorm read as float. Other: not checked
+    /**
+     * @brief Checks a `vk::Format` against an `IO::ShaderNumeric` for the sake of reflection. >32bit values are not checked.
+     * @param format What's being checked
+     * @returns a matching `IO::ShaderNumeric`: Float, SInt, Uint, Other
+     * @note unorm/snorm get set to float because that's what the reflection will refer to them as 
+     */
     constexpr IO::ShaderNumeric NumericOf(vk::Format format) noexcept
     {
         using IO::ShaderNumeric;
@@ -110,15 +119,20 @@ namespace Droplet::Graphics::Vulkan::Utils
         }
     }
 
-
+    /// @brief Returns true if the `vk::Format` contains a bit for `eStencil`
+    /// @param format the format
+    /// @return true if has the flag, else no
     constexpr bool FormatHasStencil(vk::Format format) noexcept
     {
         return static_cast<bool>(ImageAspectsForFormat(format) & vk::ImageAspectFlagBits::eStencil);
     }
 
-    /// First of D32, X8D24, D16 the device can use as a depth attachment. Formats with stencil are not considered: the
-    /// scene pass never attaches stencil, and a stencil format would then have to be declared (and attached) as such.
-    /// @throws std::runtime_error if none is supported (cannot happen on a conformant device: D16 is mandatory).
+
+    /**
+     * @brief Chooses the first best dpeth format that a device supports from a list of 3
+     * @returns first best supported depth vk::Format 
+     * @throws std::runtime_error if none is supported (shouldn't happen, at least D16 should always be supported)
+     */
     inline vk::Format ChooseDepthFormat(const vk::raii::PhysicalDevice& physicalDevice)
     {
         for (const vk::Format candidate :
@@ -130,6 +144,7 @@ namespace Droplet::Graphics::Vulkan::Utils
                 return candidate;
             }
         }
+
         throw std::runtime_error("No supported depth format");
     }
 }

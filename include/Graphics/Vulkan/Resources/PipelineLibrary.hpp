@@ -31,7 +31,7 @@ namespace Droplet::IO
 namespace Droplet::Graphics::Vulkan
 {
     /**
-     * @brief Owns every Shader, keyed by GUID and stage
+     * @brief Owns every Shader, keyed into by GUID and stage.
      * @details Uploaded shaders arrive as one compiled stage each; the renderer's built-in shaders are compiled from
      *          source, both stages under one GUID. A newer revision of a created shader replaces it; a newer revision
      *          of one that failed is tried again, and a failed replacement keeps the last good shader
@@ -40,33 +40,34 @@ namespace Droplet::Graphics::Vulkan
     {
     public:
         explicit ShaderLibrary(const vk::raii::Device& device, bool geometryShaders, bool tessellationShaders);
-        ~ShaderLibrary();
+        ~ShaderLibrary() = default;
 
         ShaderLibrary(const ShaderLibrary&)            = delete;
         ShaderLibrary& operator=(const ShaderLibrary&) = delete;
 
         /**
-         * @brief Creates an uploaded stage the first time it is seen
+         * @brief Creates an uploaded stage the first time it is seen (per revision)
          * @param upload One compiled stage
          * @returns false if it is not valid SPIR-V (reported once per revision)
          */
         bool Upload(const Bridge::ShaderUpload& upload);
 
         /**
-         * @brief Compiles a built-in shader's vertex and fragment stages under `id` the first time it is seen
+         * @brief Compiles a built-in shader's vertex and fragment stages under a unique GUID the first time it is seen
          * @param id The built-in shader's GUID
          * @param asset The Slang module and its entry points
          * @returns false if it does not compile (reported once)
          */
         bool GetOrCreate(GUID id, const Common::ShaderDesc& asset);
 
-        /// @brief The renderer's own default, compiled on first use: drawn with when not even production's default is ready
+        /// @brief Sets the renderer's own default shaders, compiled on first use.
+        /// @note This only happens if the ordinary default shaders are not ready/faulty
         void SetBuiltInDefault(GUID builtInId, Common::ShaderDesc builtIn);
 
         /**
-         * @brief The default group to draw with this frame
-         * @param defaultShaders The group production names (RenderWorld)
-         * @returns It once all stages are created, else the built-in default; invalid if not even that compiles
+         * @brief Resolves the default (fallback) shader group to draw with this frame
+         * @param defaultShaders The group of default shaders for this frame, defined in RenderWorld
+         * @returns Itself once all stages are created, else the built-in default; an empty shader group if neither compiles
          */
         [[nodiscard]] ShaderGroup ResolveDefault(const ShaderGroup& defaultShaders);
 

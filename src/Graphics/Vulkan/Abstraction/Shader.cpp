@@ -1,3 +1,8 @@
+/**
+ * @file Shader.cpp
+ * @brief Implementation details for a shader
+ * @date 2026-12-08
+ */
 #include "Graphics/Vulkan/Abstraction/Shader.hpp"
 
 #include <stdexcept>
@@ -25,7 +30,8 @@ Shader::Shader(const vk::raii::Device& device, const ShaderCreateInfo& info)
     m_module = vk::raii::ShaderModule(device, createInfo);
 
     // SHADER REFLECTION
-    // checked by the pipeline. The vertex attributes the shader reads, and that each stage reads what the one before it writes
+    // checked by the pipeline on creation
+    // Holds the vertex attributes the shader reads, and ensures the write-read between stages is correct
     std::optional<IO::ShaderExecutionModel> model;
     switch (m_stage)
     {
