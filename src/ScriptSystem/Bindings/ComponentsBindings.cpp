@@ -445,7 +445,7 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
         {"SetActiveSelf", "void", {{"active", "boolean"}}},
         {"IsActive", "boolean", {}},
         {"ShowCamera", "void", {{"camera", "CameraComponent"}, {"displayName", "string"}}},
-        {"StopShowingCamera", "void", {}}
+        {"StopShowingCamera", "void", {}},
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
@@ -1143,7 +1143,8 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
         "PodComponent",
         "GetTargetSceneName", &Scene::PodComponent::GetTargetSceneName,
         "GetPlayerNode", &Scene::PodComponent::GetPlayerNodeShared,
-        "GetDroneNode", &Scene::PodComponent::GetDroneNodeShared
+        "GetDroneNode", &Scene::PodComponent::GetDroneNodeShared,
+        "GetOwner", &Scene::MeshComponent::GetOwner
     );
 
     LuaClassDefinition classDef;

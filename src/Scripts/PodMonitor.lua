@@ -36,6 +36,8 @@ local monitorScreenMesh = nil
 local monitorTransitionMesh = nil
 local transitionProgress = 0.0
 
+local siteReturnDistance = 5.0
+local targetDrone = nil
 local isLoading = true
 
 local releaseCameraTime = 5.0
@@ -145,7 +147,6 @@ function UpdateCameraTransition(dt)
         targetDrone:SetActiveSelf(true)
         movementModifiers.SetDroneLock(false)
 
-        sitePod = nil
         awaitingReturn = true   -- keep cameraNode, cameraTransform and currentPlayer
     end
 end
@@ -299,7 +300,7 @@ function OnUpdate(dt)
                 return
             end
 
-            local targetDrone = sitePod:GetDroneNode()
+            targetDrone = sitePod:GetDroneNode()
             print("target dron:", targetDrone)
             local siteCamera = targetDrone:GetCameraComponent()
             print("siteCamera", siteCamera)
@@ -313,6 +314,28 @@ function OnUpdate(dt)
     if awaitingReturn and podBehaviour:IsTransitioningToBoat() then
         StartReturn()
     end
+    print("adsdsdasd")
+    if targetDrone == nil or sitePod == nil then
+        print("targetDrone: ", targetDrone, "sitePod: ", sitePod)
+        return
+    end
+
+    local podNode = sitePod:GetOwner()
+    print("yo")
+    if podNode == nil then
+        print("bu")
+        return
+    end
+
+    local dronePos = targetDrone:GetTransform():GetPosition(TransformSpace.World)
+    local podPos = podNode:GetTransform():GetPosition(TransformSpace.World)
+    local distance = GLM.V3Length(GLM.V3Sub(dronePos, podPos))
+    print("bo")
+    if distance < siteReturnDistance and Input:KeyPressed(Key.X) then
+        print("Return key pressed, distance:", distance)
+        StartReturn()
+    end
+
 end
 
 function OnDestroy()
