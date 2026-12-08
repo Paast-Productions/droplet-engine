@@ -5,7 +5,7 @@ local deathScreenCamera = nil
 local connectionLostText = nil
 local deathTimer = 0.0
 local deathDuration = 10.0
-local endScreenFadeInStart = 2.0
+local endScreenFadeInStart = 3.0
 local endScreenFadeInDuration = 1.0
 local sinkSpeed = 0.0
 local respawnPos = nil
@@ -100,7 +100,7 @@ function OnUpdate(dt)
                     math.max((deathTimer - endScreenFadeInStart) / endScreenFadeInDuration, 0.0),
                     1.0
                 )
-                deathScreenCamera:SetEffectAmount("Noise", Lerp(1.0, 0.2, fadeInStrength))
+                deathScreenCamera:SetEffectAmount("Noise", Lerp(1.0, 0.15, fadeInStrength))
             end
 
             if connectionLostText ~= nil then
