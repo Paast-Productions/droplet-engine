@@ -178,6 +178,25 @@ void ParticleEmitterComponent::SetPlayOnAwake(bool playOnAwake) { m_playOnAwake 
 void ParticleEmitterComponent::SetStartDelay(float startDelay) { m_startDelay = std::max(0.0f, startDelay); }
 void ParticleEmitterComponent::SetTimeScale(float timeScale) { m_timeScale = std::max(0.0f, timeScale); }
 void ParticleEmitterComponent::SetUpdateRate(float updatesPerSecond) { m_updateRate = std::max(0.0f, updatesPerSecond); }
+void ParticleEmitterComponent::SetCollisionRaycastEnabled(bool enabled)
+{
+	if (m_collisionRaycastEnabled == enabled)
+		return;
+
+	m_collisionRaycastEnabled = enabled;
+	for (Particle &particle : m_particles)
+		particle.hasLastRaycastPosition = false;
+}
+void ParticleEmitterComponent::SetCollisionRaycastFrequency(float raycastsPerSecond)
+{
+	m_collisionRaycastFrequency = std::max(0.01f, raycastsPerSecond);
+	if (m_collisionRaycastEnabled)
+	{
+		const float interval = 1.0f / m_collisionRaycastFrequency;
+		for (Particle &particle : m_particles)
+			particle.raycastTimer = RandomFloat(0.0f, interval);
+	}
+}
 void ParticleEmitterComponent::SetMaxParticles(uint32_t maxParticles)
 {
 	m_maxParticles = std::max(1u, maxParticles);
@@ -716,6 +735,8 @@ void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 	deltaTime = m_updateAccumulator;
 	m_updateAccumulator = 0.0f;
 
+	deltaTime *= m_timeScale;
+
 	const glm::vec3 displacement = UpdateOwnerMotion(deltaTime);
 	UpdateParticles(deltaTime);
 
@@ -788,12 +809,21 @@ void ParticleEmitterComponent::UpdateParticles(float deltaTime)
 	// Particles live in simulation space: world space offsets by the owner's rotation and position, local space is raw
 	glm::mat3 simRotation(1.0f);
 	glm::vec3 simOrigin(0.0f);
-	if (GetOwner() && m_simulationSpace == SimulationSpace::World)
+	const std::shared_ptr<Node> owner = GetOwner();
+	glm::mat4 ownerWorldMatrix(1.0f);
+	if (owner)
+		ownerWorldMatrix = owner->GetTransform().GetMatrix(Transform::Space::World);
+	if (owner && m_simulationSpace == SimulationSpace::World)
 	{
-		Transform &transform = GetOwner()->GetTransform();
+		Transform &transform = owner->GetTransform();
 		simRotation = glm::mat3(transform.GetRotation(Transform::Space::World));
 		simOrigin = transform.GetPosition(Transform::Space::World);
 	}
+	const auto toWorldPosition = [this, &ownerWorldMatrix](const glm::vec3 &position) {
+		if (m_simulationSpace == SimulationSpace::World)
+			return position;
+		return glm::vec3(ownerWorldMatrix * glm::vec4(position, 1.0f));
+	};
 
 	const glm::vec3 acceleration = gravity + simRotation * m_acceleration;
 
@@ -817,6 +847,20 @@ void ParticleEmitterComponent::UpdateParticles(float deltaTime)
 	const float turbulenceStrength = m_turbulenceStrength;
 	const float turbulenceFrequency = m_turbulenceFrequency;
 
+	const float raycastInterval = 1.0f / m_collisionRaycastFrequency;
+	if (m_collisionRaycastEnabled)
+	{
+		for (Particle &particle : m_particles)
+		{
+			if (!particle.hasLastRaycastPosition)
+			{
+				particle.lastRaycastPosition = toWorldPosition(particle.position);
+				particle.raycastTimer = RandomFloat(0.0f, raycastInterval);
+				particle.hasLastRaycastPosition = true;
+			}
+		}
+	}
+
 	#pragma omp parallel for schedule(static)
 	for (std::ptrdiff_t i = 0; i < static_cast<std::ptrdiff_t>(m_particles.size()); ++i)
 	{
@@ -838,6 +882,36 @@ void ParticleEmitterComponent::UpdateParticles(float deltaTime)
 			particle.size = particle.baseSize * EvaluateCurve(m_sizeOverLifetime, normalizedLife);
 			particle.color = particle.baseColor * EvaluateColorOverLifetime(normalizedLife);
 			particle.rotation += particle.angularVelocity * deltaTime + EvaluateCurve(m_rotationOverLifetime, normalizedLife) * deltaTime;
+		}
+	}
+
+	if (m_collisionRaycastEnabled)
+	{
+		const std::shared_ptr<Scene> scene = TryGetScene();
+		std::vector<std::weak_ptr<Node>> ignoredNodes;
+		if (owner)
+			ignoredNodes.emplace_back(owner);
+
+		for (Particle &particle : m_particles)
+		{
+			if (particle.age >= particle.lifetime)
+				continue;
+
+			particle.raycastTimer += deltaTime;
+			if (particle.raycastTimer < raycastInterval)
+				continue;
+			particle.raycastTimer = std::fmod(particle.raycastTimer, raycastInterval);
+
+			const glm::vec3 currentPosition = toWorldPosition(particle.position);
+			const glm::vec3 displacement = currentPosition - particle.lastRaycastPosition;
+			const float distance = glm::length(displacement);
+			if (scene && distance > 1e-6f)
+			{
+				const Ray ray(particle.lastRaycastPosition, displacement / distance);
+				if (!scene->RaycastNode(ray, nullptr, &ignoredNodes, m_collisionLayerMask, distance).expired())
+					particle.age = particle.lifetime;
+				particle.lastRaycastPosition = currentPosition;
+			}
 		}
 	}
 
@@ -1158,6 +1232,9 @@ nlohmann::json ParticleEmitterComponent::SerializeImpl()
 	json["startDelay"] = m_startDelay;
 	json["timeScale"] = m_timeScale;
 	json["updateRate"] = m_updateRate;
+	json["collisionRaycastEnabled"] = m_collisionRaycastEnabled;
+	json["collisionRaycastFrequency"] = m_collisionRaycastFrequency;
+	json["collisionLayerMask"] = static_cast<uint16_t>(m_collisionLayerMask);
 	json["maxParticles"] = m_maxParticles;
 	json["emissionRate"] = m_emissionRate;
 	json["emissionRateOverDistance"] = m_emissionRateOverDistance;
@@ -1251,6 +1328,9 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	if (p_compJson.contains("startDelay")) SetStartDelay(p_compJson["startDelay"].get<float>());
 	if (p_compJson.contains("timeScale")) SetTimeScale(p_compJson["timeScale"].get<float>());
 	if (p_compJson.contains("updateRate")) SetUpdateRate(p_compJson["updateRate"].get<float>());
+	if (p_compJson.contains("collisionRaycastEnabled")) SetCollisionRaycastEnabled(p_compJson["collisionRaycastEnabled"].get<bool>());
+	if (p_compJson.contains("collisionRaycastFrequency")) SetCollisionRaycastFrequency(p_compJson["collisionRaycastFrequency"].get<float>());
+	if (p_compJson.contains("collisionLayerMask")) SetCollisionLayerMask(static_cast<CollisionLayer>(p_compJson["collisionLayerMask"].get<uint16_t>()));
 	if (p_compJson.contains("maxParticles")) SetMaxParticles(p_compJson["maxParticles"].get<uint32_t>());
 	if (p_compJson.contains("emissionRate")) SetEmissionRate(p_compJson["emissionRate"].get<float>());
 	if (p_compJson.contains("emissionRateOverDistance")) SetEmissionRateOverDistance(p_compJson["emissionRateOverDistance"].get<float>());
@@ -1639,6 +1719,27 @@ void ParticleEmitterComponent::RenderUIImpl()
 			m_simulationSpace = static_cast<SimulationSpace>(space);
 		SetItemTooltip("Local: particles move with the emitter. World: particles stay where they were emitted.");
 		ResetOnRightClick(__LINE__, [&] { SetSimulationSpace(SimulationSpace::World); });
+	}
+
+	if (CollapsingHeader("Collision"))
+	{
+		bool collisionRaycastEnabled = m_collisionRaycastEnabled;
+		if (Checkbox("Expire On Collision", &collisionRaycastEnabled))
+			SetCollisionRaycastEnabled(collisionRaycastEnabled);
+		SetItemTooltip("Raycast particle movement and expire particles when they hit a node on the selected collision layers.");
+		ResetOnRightClick(__LINE__, [&] { SetCollisionRaycastEnabled(false); });
+
+		BeginDisabled(!m_collisionRaycastEnabled);
+		float collisionRaycastFrequency = m_collisionRaycastFrequency;
+		if (DragFloat("Raycast Frequency (Hz)", &collisionRaycastFrequency, 0.25f, 0.1f, 1000.0f))
+			SetCollisionRaycastFrequency(collisionRaycastFrequency);
+		SetItemTooltip("Raycasts per second per particle. Each particle's checks are staggered to spread the work across frames.");
+		ResetOnRightClick(__LINE__, [&] { SetCollisionRaycastFrequency(10.0f); });
+
+		CollisionLayer collisionLayerMask = m_collisionLayerMask;
+		if (CollisionLayerUtility::SetLayerMaskUI("Collision Layer Mask", collisionLayerMask))
+			SetCollisionLayerMask(collisionLayerMask);
+		EndDisabled();
 	}
 
 	if (CollapsingHeader("Emission"))
