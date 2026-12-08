@@ -1,9 +1,14 @@
 local InteractableSystem = require("InteractableSystem")
 local currentScene = require("CurrentScene")
 local json = require("../Include/json")
+local GameFlags = require("GameFlags")
+
+local Updated = false
+
 local diveSite = currentScene.GetCurrentScene()
 local Nav = nil
 local Meshes = {0, 0, 0, 0}
+local Text = {0, 0, 0}
 
 function OnStart()
     InteractableSystem.RegisterInteractable(self)
@@ -19,20 +24,39 @@ function OnStart()
 
     for _, value in ipairs(Children) do
 
-        if (value:GetName() == "Mesh Base") then
-            Meshes[1] = value:GetMeshComponent()
+        if (value:GetName() == "Mesh Leave") then
+            Meshes[1] = value
+            Meshes[1]:SetActiveSelf(true)
         end
 
         if (value:GetName() == "Mesh Divesite 1") then
-            Meshes[2] = value:GetMeshComponent()
+            Meshes[2] = value
+            Meshes[2]:SetActiveSelf(false)
         end
 
         if (value:GetName() == "Mesh Divesite 2") then
-            Meshes[3] = value:GetMeshComponent()
+            Meshes[3] = value
+            Meshes[3]:SetActiveSelf(false)
         end
 
         if (value:GetName() == "Mesh Divesite 3") then
-            Meshes[4] = value:GetMeshComponent()
+            Meshes[4] = value
+            Meshes[4]:SetActiveSelf(false)
+        end
+
+        if (value:GetName() == "Text Divesite 1") then
+            Text[1] = value
+            Text[1]:SetActiveSelf(false)
+        end
+
+        if (value:GetName() == "Text Divesite 2") then
+            Text[2] = value
+            Text[2]:SetActiveSelf(false)
+        end
+
+        if (value:GetName() == "Text Divesite 3") then
+            Text[3] = value
+            Text[3]:SetActiveSelf(false)
         end
     end
 
@@ -43,7 +67,26 @@ function OnStart()
         end
     end
 
-    SelectedScene()
+    Nav:SetTargetSceneName("Divesite1")
+end
+
+function OnUpdate()
+    
+    if (GameFlags.GetEngineRepairStatus() == true and Updated == false) then
+        Updated = true
+
+        Meshes[1]:SetActiveSelf(false)
+        Meshes[2]:SetActiveSelf(true)
+        
+        for _, value in ipairs(Text) do
+            value:SetActiveSelf(true)
+        end
+        
+        diveSite = 1
+        
+        SelectedScene()
+        currentScene.SetCurrentScene(diveSite)
+    end 
 end
 
 function OnDestroy()
@@ -51,7 +94,6 @@ function OnDestroy()
 end
 
 function SelectedScene() 
-
     if diveSite == 1 then
         Nav:SetTargetSceneName("Divesite1")
     elseif diveSite == 2 then
@@ -72,6 +114,11 @@ end
 function OnTrigger(dt, node)
     tracy.ZoneBeginN("BoatEngine OnTrigger")
 
+    if GameFlags.GetEngineRepairStatus() == false then
+        tracy.ZoneEnd()
+        return
+    end
+        
     local player = node:GetPlayerComponent()
 
     if player == nil then
