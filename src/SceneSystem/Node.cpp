@@ -12,6 +12,8 @@
 #include <SceneSystem/Components/HealthComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+
 #include <tracy/public/tracy/Tracy.hpp>
 #include <stdexcept>
 #include <glm/gtc/matrix_transform.hpp>
@@ -843,5 +845,11 @@ std::shared_ptr<HazardComponent> Node::GetHazardComponent()
 std::shared_ptr<UIElementComponent> Droplet::Scene::Node::GetUIElementComponent()
 {
 	const auto components = GetComponents<UIElementComponent>();
+	return components.empty() ? nullptr : components.front();
+}
+
+std::shared_ptr<UIButtonComponent> Droplet::Scene::Node::GetUIButtonComponent()
+{
+	const auto components = GetComponents<UIButtonComponent>();
 	return components.empty() ? nullptr : components.front();
 }

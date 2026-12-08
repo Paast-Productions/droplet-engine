@@ -56,6 +56,12 @@ namespace Droplet::Graphics::Vulkan
             vk::ShaderStageFlagBits::eTessellationEvaluation |
             vk::ShaderStageFlagBits::eGeometry |
             vk::ShaderStageFlagBits::eFragment;
+
+        /// Size of the push constant range pushed to the scene pipeline layout
+        constexpr std::uint32_t PUSH_CONSTANT_RANGE_SIZE = 128;
+        
+        /// Vulkan guarantees 128 bytes for push constants, 256 are only in api version 1.4
+        static_assert(sizeof(Common::PushConstantData) <= PUSH_CONSTANT_RANGE_SIZE);
     }
 
     DrawPass::DrawPass(
@@ -68,7 +74,7 @@ namespace Droplet::Graphics::Vulkan
       m_storageBuffers(&device.StorageBuffers()),
       m_perFrame(&device.PerFrame())
     {
-        // set 0 = the view's ViewProjectionBuffer, one dynamic offset per view
+        // set 0 = the view's ViewBuffer, one dynamic offset per view
         constexpr vk::DescriptorSetLayoutBinding viewBinding{
             .binding = 0,
             .descriptorType = vk::DescriptorType::eUniformBufferDynamic,
@@ -87,7 +93,7 @@ namespace Droplet::Graphics::Vulkan
         constexpr vk::PushConstantRange pushRange{
             .stageFlags = ALL_SHADER_STAGES,
             .offset = 0,
-            .size = sizeof(Common::PushConstantData)
+            .size = PUSH_CONSTANT_RANGE_SIZE
         };
         m_pipelineLayout = vk::raii::PipelineLayout(
             context.GetDevice(),
@@ -104,7 +110,7 @@ namespace Droplet::Graphics::Vulkan
         // the view sets point at their slot's buffer once it exists (BeginFrame)
         const vk::DeviceSize alignment = context.GetPhysicalDevice().getProperties().limits.
                                                  minUniformBufferOffsetAlignment;
-        m_viewUniformStride = (sizeof(Common::ViewProjectionBuffer) + alignment - 1) / alignment * alignment;
+        m_viewUniformStride = (sizeof(Common::ViewBuffer) + alignment - 1) / alignment * alignment;
 
         const vk::DescriptorPoolSize viewPoolSize{
             .type = vk::DescriptorType::eUniformBufferDynamic,
@@ -136,7 +142,7 @@ namespace Droplet::Graphics::Vulkan
 
     Common::ShaderDesc DrawPass::VertexColorShaderAsset()
     {
-        return Common::ShaderDesc{
+        return {
             .moduleName = "vertex_color",
             .sourcePath = ROOT_PATH "/Assets/Shader/vertex_color.slang",
             .vertexEntry = "vMain",
@@ -148,7 +154,6 @@ namespace Droplet::Graphics::Vulkan
     {
         ZoneScoped
         m_frameSlot = frameSlot;
-        m_time = frame.time;
 
         // the slot's buffer is not in use any more: grow it in place, and point the slot's set at the new one
         Buffer& buffer = m_viewBuffers[frameSlot];
@@ -163,7 +168,7 @@ namespace Droplet::Graphics::Vulkan
             const vk::DescriptorBufferInfo bufferInfo{
                 .buffer = buffer.Get(),
                 .offset = 0,
-                .range = sizeof(Common::ViewProjectionBuffer)
+                .range = sizeof(Common::ViewBuffer)
             };
             m_context->GetDevice().updateDescriptorSets(
                 vk::WriteDescriptorSet{
@@ -179,14 +184,17 @@ namespace Droplet::Graphics::Vulkan
         }
 
         // all scene lights, through the storage buffer table (shaders: pc.lightBuffer, pc.lightCount)
-        m_lightCount = static_cast<std::uint32_t>(frame.lights.size());
-        m_lightBuffer = m_perFrame->Write(m_lights, frameSlot, std::span<const Common::LightData>(frame.lights));
+        const auto lightCount = static_cast<std::uint32_t>(frame.lights.size());
+        const std::uint32_t lightBuffer = m_perFrame->Write(m_lights, frameSlot,
+                                                            std::span<const Common::LightData>(frame.lights));
 
         // the frame's dynamic geometry; the slot's buffers are not in use any more, so a small one is replaced
         const auto writeStream = [this](Buffer& stream, const void* data, vk::DeviceSize byteSize, bool isIndex)
         {
             if (byteSize == 0)
+            {
                 return;
+            }
             if (!stream || stream.GetSize() < byteSize)
             {
                 const vk::DeviceSize capacity = std::max<vk::DeviceSize>(byteSize * 2, 64 * 1024);
@@ -215,11 +223,19 @@ namespace Droplet::Graphics::Vulkan
         for (std::size_t viewIndex = 0; viewIndex < frame.views.size(); ++viewIndex)
         {
             const Render::DrawList& view = frame.views[viewIndex];
-            const Common::ViewProjectionBuffer uniforms{
+            
+            const Common::ViewBuffer uniforms
+            {
                 .view = view.view,
                 .proj = view.proj,
-                .clearColor = view.clearColor
+                .position = glm::vec4(view.cameraPosition, 1.0f),
+                .forward = glm::vec4(view.cameraForward, 0.0f),
+                .clearColor = view.clearColor,
+                .time = frame.time,
+                .lightCount = lightCount,
+                .lightBuffer = lightBuffer
             };
+            
             buffer.Write(&uniforms, sizeof(uniforms), viewIndex * m_viewUniformStride);
         }
     }
@@ -269,11 +285,13 @@ namespace Droplet::Graphics::Vulkan
     {
         ZoneScoped
         using Droplet::Common::VertexFormat;
+        
         const auto formatAt = [&mesh](std::uint32_t location) -> std::optional<VertexFormat>
         {
             const auto attribute = std::ranges::find(mesh.attributes, location, &Common::VertexAttribute::location);
             return attribute != mesh.attributes.end() ? std::optional{attribute->format} : std::nullopt;
         };
+        
         const bool fits = std::ranges::all_of(
             mesh.attributes,
             [&mesh](const Common::VertexAttribute& attribute)
@@ -281,17 +299,30 @@ namespace Droplet::Graphics::Vulkan
                 return attribute.offset + FormatBytes(attribute.format) <= mesh.vertexStride;
             }
         );
+        
         if (!fits || formatAt(0) != VertexFormat::Float3)
+        {
             return MeshInterface::None;
+        }
+        
         if (formatAt(1) == VertexFormat::Float3 && formatAt(2) == VertexFormat::Float2)
+        {
             return MeshInterface::Scene;
+        }
+        
         // particles: centre, colour, size (width, height), rotation; must precede VertexColor, which also matches colour at 1
         if (mesh.topology == Common::MeshTopology::Points &&
             formatAt(1) == VertexFormat::Float4 && formatAt(2) == VertexFormat::Float2 && formatAt(3) ==
             VertexFormat::Float1)
+        {
             return MeshInterface::Particle;
+        }
+        
         if (formatAt(1) == VertexFormat::Float4 || formatAt(1) == VertexFormat::UNorm8x4)
+        {
             return MeshInterface::VertexColor;
+        }
+        
         return MeshInterface::None;
     }
 
@@ -367,12 +398,16 @@ namespace Droplet::Graphics::Vulkan
         if (const Render::TextureHandle* textureHandle = std::get_if<Render::TextureHandle>(&binding))
         {
             if (const GpuTexture* texture = m_gpu->Find(*textureHandle))
+            {
                 return texture->slot.Index();
+            }
         }
         else if (const Render::TargetHandle* targetHandle = std::get_if<Render::TargetHandle>(&binding))
         {
             if (const GpuRenderTarget* target = m_gpu->Find(*targetHandle))
+            {
                 return target->slot.Index();
+            }
         }
 
         // stale handle: the placeholder texture, so the missing image is obvious
@@ -431,27 +466,22 @@ namespace Droplet::Graphics::Vulkan
             {}
         );
 
-        // what every draw of the view pushes besides its world matrix and texture
-        Common::PushConstantData pushConstants{
-            .cameraDir = {list.cameraForward.x, list.cameraForward.y, list.cameraForward.z},
-            .cameraPos = {list.cameraPosition.x, list.cameraPosition.y, list.cameraPosition.z},
-            .time = m_time,
-            .lightCount = m_lightCount,
-            .lightBuffer = m_lightBuffer
-        };
+        // every draw pushes its world matrix, colour and effect strength, and its texture as an index
         const auto push = [&](
             const glm::mat4& world,
             const Render::ImageBinding& texture,
             const glm::vec4& color,
             float effectStrength)
         {
-            pushConstants.world = world;
-            pushConstants.textureID = TextureIndexOf(texture);
-            pushConstants.color[0] = color.r;
-            pushConstants.color[1] = color.g;
-            pushConstants.color[2] = color.b;
-            pushConstants.color[3] = color.a;
-            pushConstants.effectStrength = effectStrength;
+            const Common::PushConstantData pushConstants
+            {
+                .world = world,
+                .color = color,
+                .effectStrength = effectStrength,
+                .textureID = TextureIndexOf(texture),
+            };
+
+            // push to layout
             cmd.pushConstants<Common::PushConstantData>(
                 *m_pipelineLayout,
                 ALL_SHADER_STAGES,
@@ -459,15 +489,18 @@ namespace Droplet::Graphics::Vulkan
                 pushConstants
             );
         };
-
         Render::PipelineHandle boundPipeline{};
         const auto bindPipeline = [&](Render::PipelineHandle handle)
         {
             if (handle == boundPipeline)
+            {
                 return true;
+            }
             const GraphicsPipeline* pipeline = pipelines.Find(handle);
             if (!pipeline)
+            {
                 return false;
+            }
             pipeline->Bind(cmd);
             boundPipeline = handle;
             return true;
@@ -527,14 +560,20 @@ namespace Droplet::Graphics::Vulkan
             const Buffer& vertexStream = m_dynamicVertexBuffers[m_frameSlot];
             const Buffer& indexStream = m_dynamicIndexBuffers[m_frameSlot];
             if (indexStream)
+            {
                 cmd.bindIndexBuffer(indexStream.Get(), 0, vk::IndexType::eUint32);
+            }
             std::uint32_t boundVertexOffset = ~0u;
             for (const Render::DynamicDrawItem& item : list.dynamicItems)
             {
                 if (!vertexStream || (item.indexed && !indexStream))
+                {
                     break; // nothing was written this frame: a list kept past its frame
+                }
                 if (!bindPipeline(item.pipeline))
+                {
                     continue;
+                }
                 push(item.model, item.texture, item.color, item.effectStrength);
 
                 if (item.vertexByteOffset != boundVertexOffset)
@@ -543,9 +582,13 @@ namespace Droplet::Graphics::Vulkan
                     boundVertexOffset = item.vertexByteOffset;
                 }
                 if (item.indexed)
+                {
                     cmd.drawIndexed(item.count, 1, item.first, 0, 0);
+                }
                 else
+                {
                     cmd.draw(item.count, 1, item.first, 0);
+                }
             }
         }
         
