@@ -9,10 +9,21 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Geyser",
                         "meshGUID": 15770750368057616550,
                         "tcs": 0,
@@ -31,7 +42,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1700,
+            "id": 92389,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -50,7 +61,8 @@
                     7.0,
                     7.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -60,10 +72,21 @@
                 {
                     "active": false,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 4700928726894490275,
                         "fsName": "Screen.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Cube",
                         "meshGUID": 17470227938033865898,
                         "tcs": 0,
@@ -118,7 +141,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"overlayGracePeriod\":0.10000000149012,\"outsideTemp\":150,\"damageScaling\":5,\"useRandomTiming\":true,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"activeTimeMin\":4,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"activeTime\":5,\"inactiveTime\":15}",
+                        "data": "{\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"outsideTemp\":150,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"useRandomTiming\":true}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -126,7 +149,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1701,
+            "id": 92390,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -145,7 +168,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -158,10 +182,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -180,7 +215,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1703,
+                    "id": 92392,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -199,7 +234,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -209,10 +245,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -231,7 +278,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1704,
+                    "id": 92393,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -250,7 +297,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -260,10 +308,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -282,7 +341,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1705,
+                    "id": 92394,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -301,7 +360,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -311,10 +371,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -333,7 +404,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1706,
+                    "id": 92395,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -352,7 +423,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -362,10 +434,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -384,7 +467,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1707,
+                    "id": 92396,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -403,7 +486,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -413,10 +497,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -435,7 +530,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1708,
+                    "id": 92397,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -454,7 +549,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -464,10 +560,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -486,7 +593,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1709,
+                    "id": 92398,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -505,7 +612,8 @@
                             1.0000003576278687,
                             1.0000016689300537
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -515,10 +623,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -537,7 +656,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1710,
+                    "id": 92399,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -556,7 +675,8 @@
                             1.0000003576278687,
                             1.0000016689300537
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -566,10 +686,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -588,7 +719,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1711,
+                    "id": 92400,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -607,7 +738,8 @@
                             1.0000003576278687,
                             1.0000016689300537
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -617,10 +749,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -639,7 +782,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1712,
+                    "id": 92401,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -658,7 +801,8 @@
                             1.0000003576278687,
                             1.0000016689300537
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -668,10 +812,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -690,7 +845,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1713,
+                    "id": 92402,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -709,7 +864,8 @@
                             1.0000003576278687,
                             1.0000016689300537
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -719,10 +875,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -741,7 +908,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1714,
+                    "id": 92403,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -760,7 +927,8 @@
                             1.0000003576278687,
                             1.0000016689300537
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -770,10 +938,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -792,7 +971,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1715,
+                    "id": 92404,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -811,7 +990,8 @@
                             1.0000007152557373,
                             1.0000033378601074
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -821,10 +1001,21 @@
                         {
                             "active": true,
                             "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Particle",
                                 "meshGUID": 1127962353778719569,
                                 "tcs": 0,
@@ -843,7 +1034,7 @@
                         }
                     ],
                     "drawLayer": 4,
-                    "id": 1716,
+                    "id": 92405,
                     "name": "Heat Particle",
                     "transform": {
                         "position": [
@@ -862,7 +1053,8 @@
                             1.0000007152557373,
                             1.0000033378601074
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -870,7 +1062,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"spawnBox\":{\"min\":{\"z\":0,\"y\":0,\"x\":0},\"max\":{\"z\":0,\"y\":0,\"x\":0}},\"sizeRange\":{\"min\":5,\"max\":18},\"lifetimeRange\":{\"min\":3,\"max\":6},\"velRange\":{\"min\":{\"z\":-0.5,\"y\":2,\"x\":-0.5},\"max\":{\"z\":0.5,\"y\":8,\"x\":0.5}},\"space\":0,\"grav\":{\"z\":0,\"y\":0.25,\"x\":0}}",
+                        "data": "{\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}},\"sizeRange\":{\"min\":5,\"max\":18},\"grav\":{\"z\":0,\"x\":0,\"y\":0.25},\"velRange\":{\"min\":{\"z\":-0.5,\"x\":-0.5,\"y\":2},\"max\":{\"z\":0.5,\"x\":0.5,\"y\":8}},\"lifetimeRange\":{\"min\":3,\"max\":6},\"space\":0}",
                         "filepath": "HazardEffect.lua"
                     },
                     "id": 1,
@@ -878,7 +1070,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1702,
+            "id": 92391,
             "name": "Heat ParticleSystem",
             "transform": {
                 "position": [
@@ -897,13 +1089,14 @@
                     0.9999997019767761,
                     0.9999983906745911
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 1699,
+    "id": 92388,
     "name": "VolcanoLarge",
     "transform": {
         "position": [
@@ -922,5 +1115,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }
