@@ -1,38 +1,80 @@
 {
     "active": true,
-    "children": [],
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Enginewheel",
+                        "meshGUID": 15157891947836158343,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Engine_wheel_base",
+                        "textureGUID": 17241713306127645820,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 3065,
+            "name": "Mesh",
+            "transform": {
+                "position": [
+                    0.4699999988079071,
+                    0.0949999988079071,
+                    -0.5799999833106995
+                ],
+                "rotation": [
+                    0.5323497653007507,
+                    -7.325623840870321e-08,
+                    -0.8465244770050049,
+                    -4.769084682720859e-08
+                ],
+                "scale": [
+                    1.0000032186508179,
+                    1.0,
+                    1.0000032186508179
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
     "collisionLayerMask": 1,
     "components": [
         {
             "active": true,
             "data": {
-                "fs": 13680123319807966343,
-                "fsName": "Base.FS",
-                "gs": 0,
-                "gsName": "",
-                "meshDisplayName": "Toe.001",
-                "meshGUID": 2719175114284423147,
-                "tcs": 0,
-                "tcsName": "",
-                "tes": 0,
-                "tesName": "",
-                "textureDisplayName": "EvilToeTexture",
-                "textureGUID": 7393664924385117438,
-                "transparent": false,
-                "vs": 6846475175127286139,
-                "vsName": "wavy.VS"
+                "amount": 1,
+                "collectibleType": 2,
+                "itemId": 8
             },
             "id": 1,
-            "type": "MeshComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "amount": 0,
-                "collectibleType": 2,
-                "itemId": 10
-            },
-            "id": 2,
             "type": "CollectibleTypeComponent"
         },
         {
@@ -41,18 +83,18 @@
                 "data": "",
                 "filepath": "CollectibleItem.lua"
             },
-            "id": 3,
+            "id": 2,
             "type": "ScriptComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 708,
+    "id": 3890,
     "name": "RepairPart",
     "transform": {
         "position": [
-            -48.06435775756836,
-            -78.64826965332031,
-            0.21347808837890625
+            43.09519958496094,
+            -38.813201904296875,
+            -195.6201629638672
         ],
         "rotation": [
             1.0,
@@ -65,5 +107,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }
