@@ -1,12 +1,6 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang"; // the view's camera, time and lights
 
-struct ViewProjection
-{
-    float4x4 view;
-    float4x4 proj;
-};
-
-[[vk::binding(0, 0)]] ConstantBuffer<ViewProjection> viewProjection;
 
 struct GSInput
 {
@@ -36,17 +30,17 @@ void main(point GSInput input[1], inout TriangleStream<GSOutput> stream)
 {
     const GSInput particle = input[0];
 
-    const float3 centerView = mul(viewProjection.view, float4(particle.center, 1.0)).xyz;
+    const float3 centerView = mul(camera.view, float4(particle.center, 1.0)).xyz;
     const float2 halfSize = particle.size * 0.5;
     const float s = sin(particle.rotation);
     const float c = cos(particle.rotation);
 
     // a row vector times the view matrix gives the camera's world axes (rows of the view's rotation)
-    const float3 camRight = mul(float4(1.0, 0.0, 0.0, 0.0), viewProjection.view).xyz;
-    const float3 camUp = mul(float4(0.0, 1.0, 0.0, 0.0), viewProjection.view).xyz;
+    const float3 camRight = mul(float4(1.0, 0.0, 0.0, 0.0), camera.view).xyz;
+    const float3 camUp = mul(float4(0.0, 1.0, 0.0, 0.0), camera.view).xyz;
 
     // each particle faces the viewer: its normal points from the particle to the camera, in world space
-    const float3 facing = normalize(pc.cameraPos.xyz - particle.center);
+    const float3 facing = normalize(camera.position.xyz - particle.center);
     // a basis for this particle's facing, so the rounded normal stays perpendicular to it
     const float3 rightP = normalize(cross(camUp, facing));
     const float3 upP = cross(facing, rightP);
@@ -63,7 +57,7 @@ void main(point GSInput input[1], inout TriangleStream<GSOutput> stream)
         // the billboard offset is in the camera plane, so it does not turn with the rotation
         const float2 shifted = rotated + particle.billboardOffset;
         GSOutput vertex;
-        vertex.position = mul(viewProjection.proj, float4(centerView + float3(shifted, 0.0), 1.0));
+        vertex.position = mul(camera.proj, float4(centerView + float3(shifted, 0.0), 1.0));
 
         // image top (v = 0) is the quad's top; the particle's tile rect selects the part of the image shown
         const float2 unitUV = float2(corner.x * 0.5 + 0.5, 0.5 - corner.y * 0.5);

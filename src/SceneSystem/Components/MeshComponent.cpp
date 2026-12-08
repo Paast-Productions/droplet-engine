@@ -738,14 +738,33 @@ void MeshComponent::SetTextureGUID(GUID p_guid)
 	m_textureIsTarget = false;
 	m_textureTarget = C_INVALID_GUID;
 	m_2dTexture = LoadTrackedResource<Texture2DResource>(TryGetScene(), p_guid);
+	
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{
 		m_textureDisplayName = entry.displayName;
 	}
 }
 
+void MeshComponent::ShowCamera(const CameraComponent& p_camera, const std::string& p_displayName)
+{
+	if (!m_textureIsTarget)
+	{
+		m_textureBeforeCamera = m_2dTexture.GetGUID(); // remember texture
+	}
+	SetTextureTarget(p_camera.GetTarget().id, p_displayName); // an overlay camera shows its base's image
+}
+
+void MeshComponent::StopShowingCamera()
+{
+	if (m_textureIsTarget)
+	{
+		SetTextureGUID(m_textureBeforeCamera);
+		m_textureBeforeCamera = C_INVALID_GUID;
+	}
+}
+
 void MeshComponent::SetVSGUID(GUID p_guid)
-{ 
+{
 	m_shaderData.vs = LoadTrackedResource<ShaderResource>(TryGetScene(), p_guid); 
 	if (MetaEntry entry; ResourceManager::GetInstance().GetResourceMetaEntry(p_guid, entry))
 	{

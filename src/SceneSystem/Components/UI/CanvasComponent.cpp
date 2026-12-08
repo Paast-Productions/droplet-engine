@@ -80,7 +80,9 @@ void Droplet::Scene::CanvasComponent::UpdateImpl()
 
 void Droplet::Scene::CanvasComponent::RenderUIImpl()
 {
+#ifdef _EDITOR
 	ImGui::Text("Canvas");
+#endif
 }
 
 nlohmann::json Droplet::Scene::CanvasComponent::SerializeImpl()

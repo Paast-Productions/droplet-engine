@@ -24,8 +24,8 @@
                         "gsName": "",
                         "materialDisplayName": "",
                         "materialGUID": 0,
-                        "meshDisplayName": "Cube",
-                        "meshGUID": 851616054661727496,
+                        "meshDisplayName": "CopperFish",
+                        "meshGUID": 2035614468309008187,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
@@ -42,7 +42,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5060,
+            "id": 38436,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -57,9 +57,9 @@
                     1.0
                 ],
                 "scale": [
-                    1.0,
-                    1.0,
-                    1.0
+                    2.0,
+                    2.0,
+                    2.0
                 ]
             },
             "worldSpace": false
@@ -88,13 +88,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 5059,
+    "id": 38435,
     "name": "CopperFish",
     "transform": {
         "position": [
-            39.04636764526367,
-            10.206921577453613,
-            119.03929901123047
+            -2.530059814453125,
+            1.7904291152954102,
+            -0.7996826171875
         ],
         "rotation": [
             -4.371138828673793e-08,

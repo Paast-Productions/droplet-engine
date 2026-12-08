@@ -6,10 +6,21 @@
         {
             "active": true,
             "data": {
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrength": 1.0,
+                "effectStrengthOverrideEnabled": true,
                 "fs": 5121821445021654134,
                 "fsName": "Light.FS",
                 "gs": 0,
                 "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
                 "meshDisplayName": "Rock",
                 "meshGUID": 4011034188648480238,
                 "tcs": 0,
@@ -36,27 +47,27 @@
                 "halfExtentsZ": 1.600000023841858,
                 "layer": 0,
                 "mass": 1.0,
-                "meshGUID": 0,
+                "meshGUID": 4011034188648480238,
                 "motionType": 0,
-                "offsetX": -0.023419499397277832,
-                "offsetY": -0.021669983863830566,
-                "offsetZ": 0.21133100986480713,
+                "offsetX": 0.0,
+                "offsetY": 0.0,
+                "offsetZ": 0.0,
                 "r": 0.0,
                 "restitution": 0.0,
-                "shapeType": 1
+                "shapeType": 5
             },
             "id": 2,
             "type": "PhysicsComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 63,
+    "id": 40736,
     "name": "Stone",
     "transform": {
         "position": [
-            22.421354293823242,
-            8.22991943359375,
-            120.15435028076172
+            42.48507308959961,
+            16.249330520629883,
+            122.61296081542969
         ],
         "rotation": [
             0.8310875296592712,
@@ -69,5 +80,6 @@
             1.729470133781433,
             1.8014211654663086
         ]
-    }
+    },
+    "worldSpace": false
 }

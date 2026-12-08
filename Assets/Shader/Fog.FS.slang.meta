@@ -1,13 +1,13 @@
 {
     "resources": [
         {
-            "displayName": "PlayerView.FS",
-            "guid": 10241900047444207644,
+            "displayName": "Fog.FS",
+            "guid": 6856845235568378875,
             "loadFlags": 3,
             "loadSettings": {
                 "shader_type": 1
             },
-            "sourceName": "PlayerView.FS",
+            "sourceName": "Fog.FS",
             "type": 6
         }
     ]

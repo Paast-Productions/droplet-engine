@@ -1,0 +1,390 @@
+{
+    "name": "UIButton",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
+    "roots": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "PressedGUID": 7393664924385117438,
+                                        "aspectRatio": [
+                                            1.0,
+                                            0.5625
+                                        ],
+                                        "pivotpoint": 4,
+                                        "pressed": false,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "ToeTexture",
+                                        "textureGUID": 10275265648664819601,
+                                        "texturePressedName": "EvilToeTexture",
+                                        "transparency": false
+                                    },
+                                    "id": 2,
+                                    "type": "UIButtonComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": "UIPressed.lua"
+                                    },
+                                    "id": 3,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 9,
+                            "name": "UI node",
+                            "transform": {
+                                "position": [
+                                    1.2502566576004028,
+                                    2.6091251373291016,
+                                    -5.143971920013428
+                                ],
+                                "rotation": [
+                                    -4.371138828673793e-08,
+                                    1.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    0.5,
+                                    0.20000000298023224,
+                                    0.5
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "PressedGUID": 8992647015157923392,
+                                        "aspectRatio": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "pivotpoint": 3,
+                                        "pressed": false,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "WaterColor",
+                                        "textureGUID": 15353692435168822611,
+                                        "texturePressedName": "Fallback",
+                                        "transparency": false
+                                    },
+                                    "id": 2,
+                                    "type": "UIButtonComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": "UIPressed.lua"
+                                    },
+                                    "id": 3,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 10,
+                            "name": "UI node",
+                            "transform": {
+                                "position": [
+                                    1.2502566576004028,
+                                    2.8668572902679443,
+                                    -5.143971920013428
+                                ],
+                                "rotation": [
+                                    -4.371138828673793e-08,
+                                    1.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    0.5,
+                                    0.20000000298023224,
+                                    0.265703022480011
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 13680123319807966343,
+                                "fsName": "Base.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "Cube",
+                                "meshGUID": 15104664662864096133,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "White",
+                                "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 8,
+                    "name": "UI prop canvas",
+                    "transform": {
+                        "position": [
+                            -2.4254980087280273,
+                            -5.061703681945801,
+                            10.9793062210083
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.940000057220459,
+                            1.940000057220459,
+                            1.940000057220459
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 45.0,
+                            "orthographic": true,
+                            "orthographicHeight": 1.0,
+                            "planes": [
+                                0.10000000149011612,
+                                100.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "debugDraw": false,
+                        "drawLayerMask": 65535,
+                        "overlayCameras": [],
+                        "postEffects": [],
+                        "priority": 0,
+                        "resolution": [
+                            1920,
+                            1080
+                        ],
+                        "targetId": 1451878488206886803
+                    },
+                    "id": 1,
+                    "type": "CameraComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 7,
+            "name": "Camera Node",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    -1.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Cube",
+                        "meshGUID": 15104664662864096133,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "White",
+                        "textureGUID": 13855953862202670664,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 11,
+            "name": "cameraMesh",
+            "transform": {
+                "position": [
+                    -2.5571794509887695,
+                    -4.575708866119385,
+                    5.422600269317627
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.08000004291534424,
+                    0.08000004291534424,
+                    0.08000004291534424
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Plane",
+                        "meshGUID": 10065599574837318982,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Camera: Camera Node",
+                        "textureGUID": 8062735710794078506,
+                        "textureIsRenderTarget": true,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 12,
+            "name": "Output",
+            "transform": {
+                "position": [
+                    -8.264219284057617,
+                    -3.112837314605713,
+                    9.555292129516602
+                ],
+                "rotation": [
+                    -3.0908438475307776e-08,
+                    3.0908616110991716e-08,
+                    -0.7071067094802856,
+                    0.7071068286895752
+                ],
+                "scale": [
+                    5.340001106262207,
+                    5.339968681335449,
+                    5.339968681335449
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "version": 1
+}

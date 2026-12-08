@@ -1,15 +1,5 @@
 #include "SavedDataWindow.hpp"
 
-#ifdef _WIN32
-#ifndef WIN32_LEAN_AND_MEAN
-#define WIN32_LEAN_AND_MEAN
-#endif
-#include <Windows.h>
-#include <shellapi.h>
-#pragma comment(lib, "Shell32.lib")
-#undef WIN32_LEAN_AND_MEAN
-#endif
-
 using namespace Droplet::Editor;
 
 SavedDataWindow::SavedDataWindow(EditorContext *p_editorContext) : EditorWindow(p_editorContext)
@@ -137,7 +127,7 @@ void SavedDataWindow::RenderTreeHelper(const SceneTreeNode &p_node, SavedDataTyp
 					}
 					else
 					{
-						OpenJson(p_node.relativePath);
+						m_editorContext->OpenPrefabForEditing(path);
 					}
 				}
 			}
@@ -225,31 +215,6 @@ void SavedDataWindow::DeleteSelectedFile()
 	}
 }
 
-
-void SavedDataWindow::OpenJson(const std::filesystem::path &p_path)
-{
-#ifdef _WIN32
-	std::error_code errorCode;
-
-	const std::filesystem::path absolutePath =
-		std::filesystem::absolute(p_path, errorCode);
-
-	if (errorCode)
-	{
-		return;
-	}
-
-	const HINSTANCE result = ShellExecuteW(nullptr,L"open", absolutePath.c_str(), nullptr, nullptr,SW_SHOWNORMAL);
-
-	const std::intptr_t resultCode =
-		reinterpret_cast<std::intptr_t>(result);
-
-	if (resultCode <= 32)
-	{
-		// TODO: (LOGGING) Report that the file could not be opened.
-	}
-#endif
-}
 
 void SavedDataWindow::RefreshScannedFiles(std::vector<std::string> &p_sceneFiles)
 {
