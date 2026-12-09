@@ -18,10 +18,8 @@ end
 -- Called every frame
 function OnUpdate(dt)
     if PodButtonSystem.GetCanEnterPod() == true then
-        print("true")
         ReturnUI:SetActiveSelf(true)
     else
-        print("false")
         ReturnUI:SetActiveSelf(false)
     end
 end

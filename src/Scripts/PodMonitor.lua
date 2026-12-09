@@ -333,15 +333,12 @@ function OnUpdate(dt)
     if distance < siteReturnDistance then
         PodButtonSystem.SetCanEnterPod(true)
         print(PodButtonSystem.GetCanEnterPod())
-        print("a")
         if Input:KeyPressed(Key.X) then
             print("Return key pressed, distance:", distance)
             StartReturn()
         end
     else
-        print("b")
         PodButtonSystem.SetCanEnterPod(false)
-        print(PodButtonSystem.GetCanEnterPod())
     end
 
     if PodButtonSystem.IsGoingUp() then
