@@ -10,7 +10,7 @@ function OnStart()
     end
 
     for _,child in ipairs(children) do
-        if child:GetName() == "placebomb" then
+        if child:GetName() == "PlaceUI" then
             explosiveUI = child
         end
     end

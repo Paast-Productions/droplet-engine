@@ -2,6 +2,7 @@ local InteractableSystem = require("InteractableSystem")
 local MeshToggleSystem = require("MeshToggleSystem")
 local GameFlags = require("GameFlags")
 local UpgradeRecipes = require("UpgradeRecipes")
+local ExplosiveButtonSystem = require("ExplosiveButtonSystem")
 
 local bomb
 local bombPlaced = false
@@ -95,6 +96,7 @@ function OnTrigger(dt, node)
     end
 
     local canBomb = UpgradeRecipes.IsUpgradeCrafted("BombUpgrade")
+
 
     if (canBomb or bombPlaced) then
         print("Bomb placed!")
