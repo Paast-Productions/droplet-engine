@@ -35,7 +35,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 99,
+            "id": 1012,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -114,7 +114,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 100,
+            "id": 1013,
             "name": "Freeze UI Level 1",
             "transform": {
                 "position": [
@@ -193,7 +193,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 101,
+            "id": 1014,
             "name": "Freeze UI Level 2",
             "transform": {
                 "position": [
@@ -272,7 +272,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 102,
+            "id": 1015,
             "name": "Freeze UI Level 3",
             "transform": {
                 "position": [
@@ -351,7 +351,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 103,
+            "id": 1016,
             "name": "Freeze UI Level 4",
             "transform": {
                 "position": [
@@ -430,7 +430,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 104,
+            "id": 1017,
             "name": "Freeze UI Level 5",
             "transform": {
                 "position": [
@@ -509,7 +509,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 105,
+            "id": 1018,
             "name": "Brine UI",
             "transform": {
                 "position": [
@@ -561,7 +561,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 107,
+                    "id": 1020,
                     "name": "ConnectionLostText",
                     "transform": {
                         "position": [
@@ -610,7 +610,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 108,
+                    "id": 1021,
                     "name": "RetrievingDroneText",
                     "transform": {
                         "position": [
@@ -673,7 +673,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 109,
+                    "id": 1022,
                     "name": "DeathBackground",
                     "transform": {
                         "position": [
@@ -722,7 +722,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 110,
+                    "id": 1023,
                     "name": "ConnectionLost1Text",
                     "transform": {
                         "position": [
@@ -791,7 +791,7 @@
                 }
             ],
             "drawLayer": 16,
-            "id": 106,
+            "id": 1019,
             "name": "DeathScreen",
             "transform": {
                 "position": [
@@ -837,7 +837,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 111,
+            "id": 1024,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -883,7 +883,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 112,
+            "id": 1025,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -946,7 +946,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 113,
+            "id": 1026,
             "name": "SuctionPipe",
             "transform": {
                 "position": [
@@ -1232,13 +1232,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 114,
+            "id": 1027,
             "name": "Suction Particles",
             "transform": {
                 "position": [
                     0.0,
-                    -1.9073486328125e-06,
-                    7.9999542236328125
+                    0.0,
+                    7.999956130981445
                 ],
                 "rotation": [
                     -0.00348300370387733,
@@ -1278,7 +1278,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 115,
+            "id": 1028,
             "name": "DroneAmbienceLight",
             "transform": {
                 "position": [
@@ -1304,7 +1304,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 8,
-            "id": 116,
+            "id": 1029,
             "name": "Orthographic drone HUD",
             "prefab": "Orthographic drone HUD.json",
             "transform": {
@@ -1352,8 +1352,8 @@
                 "debugDraw": false,
                 "drawLayerMask": 65287,
                 "overlayCameras": [
-                    106,
-                    116
+                    1029,
+                    1019
                 ],
                 "postEffects": [
                     {
@@ -1366,7 +1366,7 @@
                     1920,
                     1080
                 ],
-                "targetId": 5057001144461430248
+                "targetId": 8875174627141629338
             },
             "id": 9,
             "type": "CameraComponent"
@@ -1498,7 +1498,7 @@
         {
             "active": true,
             "data": {
-                "data": "{\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012}",
+                "data": "{\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5}",
                 "filepath": "TempControl.lua"
             },
             "id": 18,
@@ -1576,7 +1576,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 98,
+    "id": 1011,
     "name": "DroneNew",
     "transform": {
         "position": [
