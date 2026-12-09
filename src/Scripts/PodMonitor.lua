@@ -295,7 +295,6 @@ function OnUpdate(dt)
 
             if podBehaviour == nil then
                 print("ERROR: PodBehaviour not found")
-                tracy.ZoneEnd()
                 return
             end
 
@@ -304,7 +303,6 @@ function OnUpdate(dt)
 
             if sitePod == nil then
                 print("ERROR: No PodComponent found in target scene")
-                tracy.ZoneEnd()
                 return
             end
 
@@ -333,11 +331,6 @@ function OnUpdate(dt)
         end
     end
 
-    if awaitingReturn and podBehaviour:IsTransitioningToBoat() then
-        print("starting return because:" ,podBehaviour:IsTransitioningToBoat())
-        StartReturn()
-    end
-
     if GameFlags.IsEndingTriggered() then
         StartReturn()
         GameFlags.SetEndingTriggered(false)
@@ -357,7 +350,6 @@ function OnUpdate(dt)
     local distance = GLM.V3Length(GLM.V3Sub(dronePos, podPos))
     if distance < siteReturnDistance then
         PodButtonSystem.SetCanEnterPod(true)
-        print(PodButtonSystem.GetCanEnterPod())
         if Input:KeyPressed(Key.X) then
             print("Return key pressed, distance:", distance)
             StartReturn()
@@ -380,12 +372,10 @@ function OnTrigger(dt, node)
         return
     end
     currentPlayer = node
-    tracy.ZoneBeginN("podMonitor OnTrigger")
     print("PodMonitor: Tracy zone started")
 
     if pod == nil then
         print("ERROR: PodComponent not found")
-        tracy.ZoneEnd()
         return
     end
 
@@ -407,7 +397,6 @@ function OnTrigger(dt, node)
 
     if cameraNode == nil then
         print("ERROR: Camera node not found")
-        tracy.ZoneEnd()
         return
     end
 
@@ -452,7 +441,6 @@ function OnTrigger(dt, node)
 
     print("PodMonitor OnTrigger completed")
 
-    tracy.ZoneEnd()
 end
 
 function RenderUI()
