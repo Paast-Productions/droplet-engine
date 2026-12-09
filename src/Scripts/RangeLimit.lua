@@ -270,9 +270,12 @@ function OnUpdate(dt)
     if clearance == 0 then
         deathTimer = deathTimer + dt
 
+        print(clearance)
+
         -- Player lost connection
         if deathTimer > 3 then
             playerBehaviour:GetPlayerNode():GetHealthComponent():SetHealth(0)
+            deathTimer = 0
         end
     end
 end
