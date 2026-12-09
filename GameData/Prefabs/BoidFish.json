@@ -44,18 +44,18 @@
             "active": true,
             "data": {
                 "data": "",
-                "filepath": "Engine_Side/Fih.lua"
+                "filepath": "AddToSuctionSystem.lua"
             },
             "id": 3,
             "type": "ScriptComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 17882,
+    "id": 1665,
     "name": "BoidFish",
     "transform": {
         "position": [
-            0.5801811218261719,
+            0.23797893524169922,
             1.555088996887207,
             5.0
         ],

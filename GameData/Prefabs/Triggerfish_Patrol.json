@@ -28,7 +28,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 499,
+                    "id": 331,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -89,7 +89,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 498,
+            "id": 330,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -138,7 +138,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 501,
+                    "id": 333,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -199,7 +199,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 500,
+            "id": 332,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -261,7 +261,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 502,
+            "id": 334,
             "name": "Body",
             "transform": {
                 "position": [
@@ -677,7 +677,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 504,
+                    "id": 336,
                     "name": "Detonator",
                     "transform": {
                         "position": [
@@ -971,7 +971,7 @@
                     "data": {
                         "amount": 1,
                         "collectibleType": 0,
-                        "itemId": 7
+                        "itemId": 5
                     },
                     "id": 3,
                     "type": "CollectibleTypeComponent"
@@ -987,7 +987,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 503,
+            "id": 335,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -1015,7 +1015,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 505,
+            "id": 337,
             "name": "PatrolConfig",
             "transform": {
                 "position": [
@@ -1061,7 +1061,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 507,
+            "id": 338,
             "name": "light",
             "transform": {
                 "position": [
@@ -1114,7 +1114,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 497,
+    "id": 329,
     "name": "Triggerfish_Patrol",
     "transform": {
         "position": [

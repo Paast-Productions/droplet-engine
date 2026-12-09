@@ -104,10 +104,6 @@ end
 --
 
 function OnStart()
-    tracy.ZoneBeginN("Drone_movement OnStart")
-
-    print("New Drone_movement")
-
     trans = self:GetTransform()
 
     -- Check for HealthComponent
@@ -147,13 +143,9 @@ function OnStart()
 
     moveSpeed = 2.5
     mouseSmoothTime = 0.050
-
-    tracy.ZoneEnd()
 end
 
 function OnUpdate(dt)
-    tracy.ZoneBeginN("Drone_movement OnUpdate")
-
     ApplyMouseLook(dt)
     if Input:KeyPressed(Key.Q) then
         if (mouseLock == false) then
@@ -221,12 +213,9 @@ function OnUpdate(dt)
             print(woodCount)
         end
     end
-    tracy.ZoneEnd()
 end
 
 function RenderUI()
-    tracy.ZoneBeginN("Drone_movement RenderUI")
-
 	ImGui.Spacing()
 	_, maxMoveSpeed = ImGui.DragFloat("Move Speed", maxMoveSpeed, 0.1)
     _, mouseSmoothTime = ImGui.DragFloat("Mouse Smoothing (s)", mouseSmoothTime, 0.005, 0.0, 0.3)
@@ -234,6 +223,4 @@ function RenderUI()
 	ImGui.Text("Current Turn Speed: (" .. turnSpeedX .. ", " .. turnSpeedY .. ")")
 	ImGui.Text("Current Target Point: (" .. targetPoint.x .. ", " .. targetPoint.y .. ", " .. targetPoint.z .. ")")
 	ImGui.Text("Distance to Target: " .. GLM.V3Length(GLM.V3Sub(trans:GetPosition(TransformSpace.World), targetPoint)))
-
-    tracy.ZoneEnd()
 end

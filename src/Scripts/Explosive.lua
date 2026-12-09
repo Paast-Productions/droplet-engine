@@ -77,12 +77,9 @@ function OnUpdate(dt)
 end
 
 function OnTrigger(dt, node)
-    tracy.ZoneBeginN("Lab explosion")
-    
     local player = node:GetPlayerComponent()
     
     if player == nil then
-        tracy.ZoneEnd()
         return
     end
 
@@ -90,15 +87,6 @@ function OnTrigger(dt, node)
 
     if pb == nil then
         print("pb nil?")
-        tracy.ZoneEnd()
-        return
-    end
-
-    local registry = pb:GetItemRegistry()
-
-    if registry  == nil then
-        print("Item registry is unavailable")
-        tracy.ZoneEnd()
         return
     end
 
@@ -106,7 +94,6 @@ function OnTrigger(dt, node)
 
     if (canBomb or bombPlaced) then
         print("Bomb placed!")
-        pb:RemoveItem(InventoryType.Player, bombID, 1)
 
         local Children = self:GetChildren()
         for index, value in ipairs(Children) do
@@ -119,8 +106,6 @@ function OnTrigger(dt, node)
         -- Play schhhhh sound
         StartExplosion(node)
     end
-
-    tracy.ZoneEnd()
 end
 
 
