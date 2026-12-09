@@ -115,6 +115,8 @@ function OnUpdate(dt)
 
         physics:SetVelocity(Vec3.new(0.0, -sinkSpeed * dt, 0.0))
 
+        pb:SetFreezeLevel(0)
+
         if deathTimer >= deathDuration then
             state = "RESPAWNING"
         end

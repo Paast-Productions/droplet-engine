@@ -42,7 +42,7 @@ local transitionProgress = 0.0
 local siteReturnDistance = 5.0
 local targetDrone = nil
 local isLoading = true
-
+local pb = nil
 
 local releaseCameraTime = 5.0
 
@@ -161,7 +161,7 @@ local function StartReturn()
     if cameraNode == nil or cameraTransform == nil or currentPlayer == nil then
         return
     end
-
+    pb:SetFreezeLevel(0)
     awaitingReturn = false
     isReturning = true
     returnTimer = 0.0
@@ -252,7 +252,7 @@ function OnStart()
     print("parent4", parent4)
     pod = parent4:GetPodComponent()
     print("PodComponent:", pod)
-
+    pb = self:GetPlayerBehaviour()
     podBehaviour = self:GetPodBehaviour()
     print("PodBehaviour:", podBehaviour)
     print("PodMonitor OnStart: Interactable registered")
