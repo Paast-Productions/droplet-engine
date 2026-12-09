@@ -6,8 +6,12 @@
 #include <GameInput.hpp>
 #include <SDL3/SDL_scancode.h>
 #include <SDL3/SDL_video.h>
+#ifdef _EDITOR
 #include <ImGui/imgui.h>
 #include <ImGui/imgui_stdlib.h>
+#include <Editor/NodeSlot.hpp>
+#include <Editor/ComponentSlot.hpp>
+#endif
 #include <DebugDrawBindings.hpp>
 #include <BoundsBindings.hpp>
 #include <SceneBindings.hpp>
@@ -16,22 +20,48 @@
 #include <tracy/public/tracy/Tracy.hpp>
 #include <tracy/public/tracy/TracyLua.hpp>
 #include <Component.hpp>
+#include <SceneSystem/Components/HealthComponent.hpp>
+#include <SceneSystem/Components/HazardComponent.hpp>
+#include <SceneSystem/Components/CollectibleTypeComponent.hpp>
+#include <SceneSystem/Components/PlayerComponent.hpp>
+#include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/MeshComponent.hpp>
+#include <SceneSystem/Components/PhysicsComponent.hpp>
+#include <SceneSystem/Components/PodComponent.hpp>
+#include <SceneSystem/Components/LightComponent.hpp>
+#include <SceneSystem/Behaviour.hpp>
 #include <HealthComponent.hpp>
-#include <DamageComponent.hpp>
+#include <HazardComponent.hpp>
 #include <PlayerComponent.hpp>
 #include <CameraComponent.hpp>
 #include <MeshComponent.hpp>
 #include <PhysicsComponent.hpp>
+#include <CollectibleTypeComponent.hpp>
 #include <Behaviour.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
+#include <SceneSystem/Behaviours/AudioBehaviour.hpp>
+#include <SceneSystem/Components/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/AudioEmitterComponent.hpp>
+#include <SceneSystem/Components/TextComponent.hpp>
+#include <SceneSystem/Components/InteractableComponent.hpp>
+#include <SceneSystem/Components/LadderComponent.hpp>
+#include <SceneSystem/Components/ScriptComponent.hpp>
+#include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
+#include <SceneSystem/Components/ParticleEmitterComponent.hpp>
+#include <SceneSystem/Components/NavComponent.hpp>
+#include <SceneSystem/Behaviours/PodBehaviour.hpp>
 
 #include <print>
 #include <filesystem>
 #include <tuple>
 #include <algorithm>
 #include <vector>
+
+#include "PauseBehaviour.hpp"
 
 using namespace Droplet::Script;
 using namespace Droplet::Script::Bindings;
@@ -57,8 +87,7 @@ void LuaBindings::RegisterBindings(sol::state_view p_luaState, Droplet::Scene::S
 	RegisterComponents(p_luaState);
 	RegisterOctree(p_luaState);
 
-	std::filesystem::path scriptDirectory = std::filesystem::current_path()
-		/ ".." / ".." / ".." / "src" / "Scripts";
+	std::filesystem::path scriptDirectory = std::filesystem::current_path() / ROOT_PATH "/src/Scripts";
 
 	std::filesystem::path path = scriptDirectory / "LuaHelper.d.lua";
 	LuaApiGenerator::Generate(path, m_luaGlobalDefinitions, m_luaClassDefinitions, m_luaEnumDefinitions);
@@ -97,9 +126,51 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 	p_luaState.new_usertype<Scene::Node>(
 		"Node",
 		"GetName", &Scene::Node::GetName,
+		"GetHealthComponent", &Scene::Node::GetHealthComponent,
+		"GetPlayerComponent", &Scene::Node::GetPlayerComponent,
 		"GetID", &Scene::Node::GetID,
 		"GetTransform", static_cast<Scene::Transform & (Scene::Node:: *)()>(&Scene::Node::GetTransform),
-		"GetParent", &Scene::Node::GetParent,
+		"GetParent",
+		[](Scene::Node &p_node) -> Scene::Node *
+		{
+			if (const auto parent = p_node.GetParent().lock())
+			{
+				return parent.get();
+			}
+			return nullptr;
+		},
+		"RemoveChild",
+		[](Scene::Node& p_node, Scene::Node* p_child, sol::optional<bool> p_keepWorldPos, sol::optional<bool> p_makeRoot)
+		{
+			if (!p_child) return;
+
+			p_node.RemoveChild(
+				p_child->shared_from_this(),
+				p_keepWorldPos.value_or(false),
+				p_makeRoot.value_or(true)
+			);
+		},
+		"Destroy",
+		[] (Scene::Node &p_node)
+		{
+			p_node.Destroy();
+		},
+		"GetChildren", 
+		[](Scene::Node &node)
+		{
+			auto childrenShared = node.GetChildren();
+			std::vector<Scene::Node *> children;
+			children.reserve(childrenShared.size());
+
+			for (auto &child : childrenShared)
+			{
+				children.push_back(child.get());
+			}
+			return sol::as_table(std::move(children));
+		},
+		"IsActive", &Scene::Node::IsActive,
+		"IsActiveSelf", &Scene::Node::IsActiveSelf,
+		"SetActiveSelf", &Scene::Node::SetActiveSelf,
 		"GetScene",
 		[](Scene::Node &p_node) -> Scene::Scene *
 		{
@@ -120,33 +191,155 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetComponent<Scene::PhysicsComponent>();
 		},
-
 		"GetHealthComponent",
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::HealthComponent>();
 		},
-		"GetDamageComponent",
+		"GetHazardComponent",
 		[](Scene::Node &node)
 		{
-			return node.GetComponent<Scene::DamageComponent>();
+			return node.GetComponent<Scene::HazardComponent>();
 		},
 		"GetPlayerComponent",
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::PlayerComponent>();
 		},
+		"GetLightComponent",
+		[](Scene::Node &p_node)
+		{
+			return p_node.GetComponent<Scene::LightComponent>();
+		},
 		"GetPlayerBehaviour",
+		[](Scene::Node &node) -> std::shared_ptr<Scene::PlayerBehaviour>
+		{
+			auto scene = node.GetScene();
+			if (!scene)
+				return nullptr;
+
+			return scene->GetBehaviour<Scene::PlayerBehaviour>();
+		},
+		"GetAudioBehaviour",
+		[](Scene::Node &node, const std::string &p_name) -> Scene::AudioBehaviour*
+		{
+			// Retrieve an audio behaviour by name
+			
+			auto scene = node.GetScene();
+			if (!scene) return nullptr;
+			
+		    const auto& behaviours = scene->GetBehaviours();
+		    for (const auto& behaviour : behaviours)
+		    {
+		    	if (behaviour && behaviour->GetTypeName() == "AudioBehaviour")
+		    	{
+		    		auto* audioBehaviour = static_cast<Scene::AudioBehaviour*>(behaviour.get());
+		    		if (audioBehaviour->GetName() == p_name) return audioBehaviour;
+		    	}
+		    }
+			
+			return nullptr;
+		},
+		"GetInteractableComponent",
 		[](Scene::Node &node)
 		{
-			auto playerComponent = node.GetComponent<Scene::PlayerComponent>();
-			if (playerComponent)
+			return node.GetComponent<Scene::InteractableComponent>();
+		},
+		"GetLadderComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::LadderComponent>();
+		},
+		"GetCollectibleTypeComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::CollectibleTypeComponent>();
+		},
+		"GetInteractableComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::InteractableComponent>();
+		},
+		"GetCollectibleTypeComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::CollectibleTypeComponent>();
+		},
+		"GetPauseBehaviour",
+		[](Scene::Node &node) -> std::shared_ptr<Scene::PauseBehaviour>
+		{
+			auto scene = node.GetScene();
+			if (!scene)
+				return nullptr;
+			return scene->GetBehaviour<Scene::PauseBehaviour>();
+		},
+		"GetAudioEmitter",
+        [](Scene::Node &node, const std::string& p_name)
+        {
+            return node.GetAudioEmitter(p_name).lock();
+        },
+        "GetAudioPlayer",
+        [](Scene::Node &node, const std::string &p_name)
+        {
+            return node.GetAudioPlayer(p_name).lock();
+        },
+        "GetScriptComponent",
+        [](Scene::Node &node, const std::string &p_name)
+        {
+            auto scripts = node.GetComponents<Scene::ScriptComponent>();
+        
+			for (const auto &script : scripts)
 			{
-				return playerComponent->GetPlayerBehaviourLua();
+				if (script->GetScriptPath() == p_name)
+				{
+					return script;
+				}
 			}
-			return std::shared_ptr<Scene::PlayerBehaviour>(nullptr);
-		}
+		},
+		"GetTextComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::TextComponent>();
+        },	
+		"GetParticleEmitterComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::ParticleEmitterComponent>();
+		},
+		"GetPodComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::PodComponent>();
+		},
+		"GetNavComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::NavComponent>();
+		},
+		"GetUIElementComponent",
+		[](Scene::Node& node)
+		{
+			return node.GetUIElementComponent();
+		},
+		"GetUIQuitComponent",
+		[](Scene::Node& node)
+		{
+			return node.GetComponent<Scene::UIQuitComponent>();
+		},
+		"GetUIButtonComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetUIButtonComponent();
+		},
+		"GetPodBehaviour",
+		[](Scene::Node &node) -> std::shared_ptr<Scene::PodBehaviour>
+		{
+			auto scene = node.GetScene();
+			if (!scene)
+				return nullptr;
 
+			return scene->GetBehaviour<Scene::PodBehaviour>();
+		}
 	);
 
 	LuaClassDefinition classDef;
@@ -154,16 +347,30 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 
 	classDef.functions =
 	{
+		{"RemoveChild", "void", { { "child", "Node", false }, { "keepWorldPos", "bool", true }, { "makeRoot", "bool", true } }},
+		{"Destroy", "void", {}},
+		{"GetPlayerData","PlayerData",{}},
 		{"GetName", "string", {}},
 		{"GetID", "integer", {}},
 		{"GetTransform", "Transform", {}},
+		{"IsActive", "bool", {} },
+		{"IsActiveSelf", "bool", {} },
+		{"SetActiveSelf", "void", {{ "state", "bool" }} },
 		{"GetParent", "Node", {}},
+		{"GetChildren", "table", {} },
 		{"GetCameraComponent", "CameraComponent", {}},
 		{"GetMeshComponent", "MeshComponent", {}},
 		{"GetPhysicsComponent", "PhysicsComponent", {}},
 		{"GetHealthComponent", "HealthComponent", {}},
 		{"GetPlayerComponent", "PlayerComponent", {}},
-		{"GetPlayerBehaviour", "PlayerBehaviour", {}}
+		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
+		{"GetAudioBehaviour", "AudioBehaviour", {}},
+		{"GetPauseBehaviour", "PauseBehaviour", {}},
+		{"GetTextComponent", "TextComponent", {}},
+		{"GetLightComponent", "LightComponent", {}},
+		{"GetUIElementComponent", "UIElementComponent", {}},
+		{"GetUIButtonComponent", "UIButtonComponent",{}},
+		{"GetPodComponent", "PodComponent",{} }
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);
@@ -826,6 +1033,11 @@ void LuaBindings::RegisterGLM(sol::state_view p_luaState)
 		glm.set_function("V3Refract",
 			[](glm::vec3 p_vec1, glm::vec3 p_vec2, float p_float) {
 				return glm::refract(p_vec1, p_vec2, p_float);
+			});
+
+		glm.set_function("V3Rotate",
+			[](glm::vec3 p_vec, glm::quat p_quat) {
+				return p_quat * p_vec;
 			});
 	}
 
@@ -1562,6 +1774,15 @@ void LuaBindings::RegisterGLM(sol::state_view p_luaState)
 				{ "float", "number" }
 			}
 		},
+		{
+			"V3Rotate",
+			"Vec3",
+			true,
+			{
+				{ "vec", "Vec3" },
+				{ "quat", "Quat" }
+			}
+		},
 
 		{
 			"V4Abs",
@@ -1959,6 +2180,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 	p_luaState.new_enum<Key>(
 		"Key",
 		{
+			{"Any", Key::KeyAny},
 			{"A", Key::KeyA},
 			{"B", Key::KeyB},
 			{"C", Key::KeyC},
@@ -2030,6 +2252,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 	p_luaState.new_enum<Mouse>(
 		"Mouse",
 		{
+			{"Any", Mouse::Any},
 			{"LMB", Mouse::LMB},
 			{"RMB", Mouse::RMB}
 		}
@@ -2046,8 +2269,12 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 		"MouseReleased", &GameInput::MouseReleased,
 		"GetCursorX", &GameInput::GetCursorX,
 		"GetCursorY", &GameInput::GetCursorY,
-		"GetDeltaMouseX", &GameInput::GetDeltaMouseX,
-		"GetDeltaMouseY", &GameInput::GetDeltaMouseY
+		"HideCursor", &GameInput::HideCursor,
+		// scripts only see mouse movement while the game owns the mouse (locked, no menu open)
+		"GetDeltaMouseX", [](const GameInput& p_input) { return p_input.GameOwnsMouse() ? p_input.GetDeltaMouseX() : 0.0f; },
+		"GetDeltaMouseY", [](const GameInput& p_input) { return p_input.GameOwnsMouse() ? p_input.GetDeltaMouseY() : 0.0f; },
+		"IsCursorLocked", &GameInput::GameOwnsMouse,
+		"SetCursorLocked", &GameInput::SetGameCursorLocked
 	);
 
 	LuaClassDefinition keyDef;
@@ -2055,6 +2282,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 	keyDef.properties =
 	{
+		{ "Any", "Key"},
 		{ "A", "Key" },
 		{ "B", "Key" },
 		{ "C", "Key" },
@@ -2125,6 +2353,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 	mouseDef.properties =
 	{
+		{ "Any", "Mouse"},
 		{ "LMB", "Mouse" },
 		{ "RMB", "Mouse" }
 	};
@@ -2148,7 +2377,9 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 		{ "GetCursorX", "number", {} },
 		{ "GetCursorY", "number", {} },
 		{ "GetDeltaMouseX", "number", {} },
-		{ "GetDeltaMouseY", "number", {} }
+		{ "GetDeltaMouseY", "number", {} },
+		{ "IsCursorLocked", "boolean", {} },
+		{ "SetCursorLocked", "nil", {{ "locked", "boolean" }} }
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(inputDef);
@@ -2156,6 +2387,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 void LuaBindings::RegisterImGui(sol::state_view p_luaState)
 {
+#ifdef _EDITOR
 	ZoneScoped;
 
 	// Enums
@@ -2265,6 +2497,36 @@ void LuaBindings::RegisterImGui(sol::state_view p_luaState)
 
 	{
 		sol::table imgui = p_luaState.create_table("ImGui");
+
+		imgui.set_function(
+			"NodeSlot",
+			[](const std::string &p_label,
+				std::shared_ptr<Droplet::Scene::Node> p_node)
+			{
+				std::weak_ptr<Droplet::Scene::Node> node = std::move(p_node);
+				const bool changed = Droplet::Editor::NodeSlot(
+					p_label.c_str(),
+					node,
+					ImVec2(0.0f, 0.0f));
+				return std::make_tuple(changed, node.lock());
+			}
+		);
+
+		imgui.set_function(
+			"ComponentSlot",
+			[](const std::string &p_label,
+				std::shared_ptr<Droplet::Scene::Component> p_component,
+				sol::optional<std::string> p_componentType)
+			{
+				std::weak_ptr<Droplet::Scene::Component> component = std::move(p_component);
+				const bool changed = Droplet::Editor::ComponentSlotByType(
+					p_label.c_str(),
+					component,
+					p_componentType.value_or("Component"),
+					ImVec2(0.0f, 0.0f));
+				return std::make_tuple(changed, component.lock());
+			}
+		);
 
 		imgui.set_function(
 			"Begin",
@@ -2717,7 +2979,24 @@ void LuaBindings::RegisterImGui(sol::state_view p_luaState)
 				ImGui::Dummy(p_size);
 			}
 		);
+
+		LuaClassDefinition imguiDef;
+		imguiDef.name = "ImGui";
+		imguiDef.functions =
+		{
+			{ "NodeSlot", "tuple<boolean, Node | nil>", true, {
+				{ "label", "string" },
+				{ "node", "Node | nil" }
+			} },
+			{ "ComponentSlot", "tuple<boolean, Component | nil>", true, {
+				{ "label", "string" },
+				{ "component", "Component | nil" },
+				{ "componentType", "string", true }
+			} }
+		};
+		LuaBindings::PushLuaClassDefinition(imguiDef);
 	}
+#endif
 }
 
 void LuaBindings::RegisterTracy(sol::state_view p_luaState)

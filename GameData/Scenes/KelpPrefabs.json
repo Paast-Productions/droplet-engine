@@ -1,0 +1,198 @@
+{
+    "name": "KelpPrefabs",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
+    "roots": [
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1776,
+            "name": "SmallKelp",
+            "prefab": "SmallKelp.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.5,
+                    1.5,
+                    1.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1777,
+            "name": "Kelp",
+            "prefab": "Kelp.json",
+            "transform": {
+                "position": [
+                    5.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.5,
+                    1.5,
+                    1.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1778,
+            "name": "LargeKelp",
+            "prefab": "LargeKelp.json",
+            "transform": {
+                "position": [
+                    10.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.5,
+                    1.5,
+                    1.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1779,
+            "name": "TallKelp",
+            "prefab": "TallKelp.json",
+            "transform": {
+                "position": [
+                    15.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.5,
+                    1.5,
+                    1.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1780,
+            "name": "VeryTallKelp",
+            "prefab": "VeryTallKelp.json",
+            "transform": {
+                "position": [
+                    20.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.5,
+                    1.5,
+                    1.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1781,
+            "name": "KelpBundle_1",
+            "prefab": "KelpBundle_1.json",
+            "transform": {
+                "position": [
+                    35.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    7.0,
+                    1.0,
+                    3.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1811,
+            "name": "KelpBundle_2",
+            "prefab": "KelpBundle_2.json",
+            "transform": {
+                "position": [
+                    55.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    7.0,
+                    1.0,
+                    3.0
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "version": 1
+}

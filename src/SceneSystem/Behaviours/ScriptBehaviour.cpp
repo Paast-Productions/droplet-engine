@@ -4,12 +4,7 @@
 #include <print>
 
 using namespace Droplet::Scene;
-
-void Droplet::Scene::ScriptBehaviour::PostUpdate()
-{
-	float deltaTime = Time::Get().GetDeltaTime();
-	ScriptSystem::Get().UpdateBehaviour(this, deltaTime);
-}
+using namespace Droplet::Script;
 
 const std::string &ScriptBehaviour::GetScriptPath() const
 {
@@ -26,8 +21,20 @@ void ScriptBehaviour::DetachScript()
 	ScriptSystem::Get().DetachBehaviourScript(this);
 }
 
+void Droplet::Scene::ScriptBehaviour::StartImpl()
+{
+	ScriptSystem::Get().StartBehaviour(this);
+}
+
+void ScriptBehaviour::PostUpdateImpl()
+{
+	float deltaTime = Time::Get().GetDeltaTime();
+	ScriptSystem::Get().UpdateBehaviour(this, deltaTime);
+}
+
 void ScriptBehaviour::RenderUIImpl()
 {
+#ifdef _EDITOR
 	const std::string preview = m_scriptPath.empty()
 		? "Drop Lua script here"
 		: m_scriptPath;
@@ -58,6 +65,7 @@ void ScriptBehaviour::RenderUIImpl()
 	}
 
 	ImGui::Separator();
+#endif
 }
 
 void ScriptBehaviour::AttachScript(const std::string p_scriptPath)
@@ -80,6 +88,28 @@ void ScriptBehaviour::AttachScript(const std::string p_scriptPath)
     }
 
 	ScriptSystem::Get().CreateBehaviourScript(this, m_scriptPath);
+}
 
-	ScriptSystem::Get().StartBehaviour(this);
+nlohmann::json ScriptBehaviour::SerializeImpl()
+{
+	nlohmann::json json;
+
+	json["scriptPath"] = m_scriptPath;
+
+	json["data"] = ScriptSystem::Get().SerializeBehaviour(this);
+
+	return json;
+}
+
+void ScriptBehaviour::DeserializeImpl(const nlohmann::json p_behJson)
+{
+	if (p_behJson.contains("filepath"))
+	{
+		AttachScript(p_behJson["filepath"]);
+
+		if (p_behJson.contains("data"))
+		{
+			ScriptSystem::Get().DeserializeBehaviour(this, p_behJson["data"]);
+		}
+	}
 }

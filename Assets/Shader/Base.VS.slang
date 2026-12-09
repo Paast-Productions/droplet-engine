@@ -1,13 +1,5 @@
-struct PushConstants
-{
-    float4x4 world;
-    float4 cameraDir;
-    float4 cameraPos;
-    float32_t time;
-    uint32_t sampler;
-};
-
-[[vk::push_constant]] PushConstants pc;
+import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang"; // the view's camera, time and lights
 
 struct VSInput 
 {
@@ -24,13 +16,6 @@ struct VSOutput
     float2 fragTexCoord;
 };
 
-struct UniformBuffer
-{
-    float4x4 view;
-    float4x4 proj;
-};
-
-layout (set = 0, binding = 0) ConstantBuffer<UniformBuffer> uniformBufferArr[];
 
 [shader("vertex")]
 VSOutput main(VSInput input) 
@@ -38,8 +23,8 @@ VSOutput main(VSInput input)
     VSOutput output;
     float4 pos = float4(input.inPosition.xyz, 1.0);
     output.wPos = mul(pc.world, pos);
-    output.pos = mul(uniformBufferArr[0].proj, mul(uniformBufferArr[0].view, output.wPos));
-    output.fragNormal = mul(pc.world, float4(input.inNormal, 0.0));
+    output.pos = mul(camera.proj, mul(camera.view, output.wPos));
+    output.fragNormal = normalize(mul(pc.world, float4(input.inNormal, 0.0)));
     output.fragTexCoord = input.inTexCoord;
     return output;
 }

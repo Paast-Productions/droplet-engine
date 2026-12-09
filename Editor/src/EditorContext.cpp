@@ -1,78 +1,438 @@
 #include <EditorContext.hpp>
 #include <SceneSystem/Node.hpp>
+#include <algorithm>
+#include <filesystem>
+#include <string_view>
 
-Droplet::Editor::EditorContext::EditorContext(Droplet::Engine &p_engine)
+using namespace Droplet::Editor;
+
+namespace
+{
+	std::string NormalizePrefabRelativePath(std::string p_path)
+	{
+		std::replace(p_path.begin(), p_path.end(), '\\', '/');
+
+		constexpr std::string_view gameDataPrefix = "GameData/Prefabs/";
+		const std::size_t gameDataPrefixPosition = p_path.find(gameDataPrefix);
+		if (gameDataPrefixPosition != std::string::npos)
+		{
+			p_path.erase(0, gameDataPrefixPosition + gameDataPrefix.size());
+		}
+		else if (p_path.starts_with("Prefabs/"))
+		{
+			p_path.erase(0, std::string_view("Prefabs/").size());
+		}
+
+		return std::filesystem::path(p_path).lexically_normal().generic_string();
+	}
+
+	std::filesystem::path GetPrefabFilePath(const std::string &p_prefabPath)
+	{
+		return std::filesystem::path(ROOT_PATH) / "GameData" / "Prefabs" /
+			NormalizePrefabRelativePath(p_prefabPath);
+	}
+}
+
+EditorContext::EditorContext(Droplet::Engine &p_engine)
 	: m_engine(p_engine),
 	  m_interactionState(),
 	  m_editorCameraController(m_editorCamera)
 {
 	m_editorCamera.SetFOV(75.0f);
-	
-	m_engine.GetSceneManager().LoadScene("TestScene");
-	SetActiveScene("TestScene");
 
-	m_selectedScene = p_engine.GetSceneManager().GetScene("TestScene");
+	std::string prevScene = EditorConfig::LoadString("Editor.MainScene", "");
+	std::string activeScene = "";
+		
+	if (prevScene.empty())
+	{
+		m_engine.GetSceneManager().LoadScene("TestScene");
+		activeScene = "TestScene";
+	}
+	else
+	{
+		try
+		{
+			LoadFromFile(ROOT_PATH "/GameData/Scenes/" + prevScene + ".json");
+			activeScene = prevScene;
+		}
+		catch (...)
+		{
+			m_engine.GetSceneManager().LoadScene("TestScene");
+			activeScene = "TestScene";
+		}
+	}
+	SetActiveScene(activeScene);
+
+	Common::DrawLayer drawLayerMask = static_cast<Common::DrawLayer>(EditorConfig::LoadInt("Camera.DrawLayerMask", static_cast<uint16_t>(Common::DrawLayer::All)));
+	m_editorCamera.SetDrawLayerMask(drawLayerMask);
 }
 
-void Droplet::Editor::EditorContext::SetActiveScene(std::string p_sceneName)
+EditorContext::~EditorContext()
 {
-	auto newScene = m_engine.GetSceneManager().GetScene(p_sceneName);
-	m_engine.GetSceneManager().ActivateScene(p_sceneName); // TODO: Set active is not set active??
+	EditorConfig::StoreInt("Camera.DrawLayerMask", static_cast<uint16_t>(m_editorCamera.GetDrawLayerMask()));
+}
+
+void EditorContext::SetActiveScene(std::string p_sceneName)
+{
+	auto &sceneManager = m_engine.GetSceneManager();
+	auto newScene = sceneManager.GetScene(p_sceneName);
+	const auto prefabEditScene = m_prefabEditScene.lock();
+	if (!m_prefabEditPath.empty() && (!prefabEditScene || newScene != prefabEditScene))
+	{
+		if (prefabEditScene && sceneManager.GetScene(prefabEditScene->GetName()) == prefabEditScene)
+		{
+			sceneManager.UnloadScene(prefabEditScene->GetName());
+		}
+
+		m_prefabEditScene.reset();
+		m_prefabEditPreviousScene.reset();
+		m_prefabEditPath.clear();
+	}
+
+	m_interactionState.ClearNodeSelection();
+
+	newScene = sceneManager.GetScene(p_sceneName);
+	sceneManager.ActivateScene(p_sceneName); // TODO: (SCENE) Set active is not set active??
 
 	if (!newScene)
 	{
 		throw std::runtime_error("Could not load scene: " + p_sceneName);
 	}
-	
-	m_selectedScene = std::move(newScene);
+
+	if (newScene != m_prefabEditScene.lock())
+	{
+		EditorConfig::StoreString("Editor.MainScene", p_sceneName);
+	}
+	m_selectedScene = newScene;
 }
 
-void Droplet::Editor::EditorContext::CreateNewScene(std::string p_sceneName)
+std::weak_ptr<Droplet::Scene::Scene> EditorContext::CreateNewScene(std::string p_sceneName)
 {
-	m_engine.GetSceneManager().LoadScene(p_sceneName);
+	return m_engine.GetSceneManager().LoadScene(p_sceneName);
 }
 
-void Droplet::Editor::EditorContext::SaveScene(const std::string &p_filepath)
+void EditorContext::OpenPrefabForEditing(const std::string &p_prefabPath)
 {
+	const std::string relativePrefabPath = NormalizePrefabRelativePath(p_prefabPath);
+	if (relativePrefabPath.empty() || relativePrefabPath == ".")
+	{
+		throw std::invalid_argument("Cannot open a prefab without a valid file path.");
+	}
+
+	auto &sceneManager = m_engine.GetSceneManager();
+	auto activeScene = GetActiveScene().lock();
+	if (!IsEditingPrefab())
+	{
+		m_prefabEditPreviousScene = activeScene;
+	}
+
+	if (activeScene && activeScene->IsActive())
+	{
+		sceneManager.DeactivateScene(activeScene->GetName());
+	}
+
+	std::string editSceneName;
+	if (auto existingEditScene = m_prefabEditScene.lock();
+		existingEditScene && sceneManager.GetScene(existingEditScene->GetName()) == existingEditScene)
+	{
+		editSceneName = existingEditScene->GetName();
+	}
+
+	if (editSceneName.empty())
+	{
+		for (std::size_t index = 0;; ++index)
+		{
+			editSceneName = "__PrefabEditor_" + std::to_string(index);
+			if (!sceneManager.GetScene(editSceneName))
+			{
+				break;
+			}
+		}
+	}
+
+	auto editScene = CreateNewScene(editSceneName).lock();
+	if (!editScene)
+	{
+		throw std::runtime_error("Could not create a temporary prefab-edit scene.");
+	}
+
+	const auto prefabNode = editScene->LoadNodeFromFile(relativePrefabPath);
+	m_prefabEditScene = editScene;
+	m_prefabEditPath = prefabNode->GetPrefabPath();
+	SetActiveScene(editSceneName);
+}
+
+void EditorContext::ClosePrefabEditing()
+{
+	if (!IsEditingPrefab())
+	{
+		return;
+	}
+
+	const auto previousScene = m_prefabEditPreviousScene.lock();
+	if (!previousScene)
+	{
+		throw std::runtime_error("Cannot close prefab editing because the previous scene is no longer loaded.");
+	}
+
+	auto &sceneManager = m_engine.GetSceneManager();
+	if (sceneManager.GetScene(previousScene->GetName()) != previousScene)
+	{
+		throw std::runtime_error("Cannot close prefab editing because the previous scene is no longer loaded.");
+	}
+
+	SetActiveScene(previousScene->GetName());
+}
+
+void EditorContext::SavePrefab(Droplet::Scene::Node &p_node)
+{
+	if (!p_node.IsPrefab())
+	{
+		throw std::invalid_argument("Cannot overwrite a prefab file from a non-prefab node.");
+	}
+
+	SaveNode(GetPrefabFilePath(p_node.GetPrefabPath()).string(), p_node);
+}
+
+bool EditorContext::IsEditingPrefab() const
+{
+	const auto scene = m_selectedScene.lock();
+	const auto prefabEditScene = m_prefabEditScene.lock();
+	return !m_prefabEditPath.empty() &&
+		scene &&
+		scene == prefabEditScene &&
+		scene->IsActive();
+}
+
+bool EditorContext::IsPrefabEditPreviousScene(const std::string &p_sceneName) const
+{
+	const auto previousScene = m_prefabEditPreviousScene.lock();
+	return IsEditingPrefab() && previousScene && previousScene->GetName() == p_sceneName;
+}
+
+void EditorContext::SaveScene(const std::string &p_filepath)
+{
+	if (IsEditingPrefab())
+	{
+		const auto scene = m_selectedScene.lock();
+		if (!scene || scene->GetRoots().size() != 1)
+		{
+			throw std::runtime_error("The temporary prefab-edit scene must contain exactly one root node.");
+		}
+
+		SaveNode(GetPrefabFilePath(m_prefabEditPath).string(), *scene->GetRoots().front());
+		return;
+	}
+
+	std::string relativePath = std::filesystem::path(p_filepath).lexically_relative(ROOT_PATH "/GameData/Scenes").generic_string();
+
+	ViewOverlayUI::QueueOverlay([=]() {
+		ImGui::SetNextWindowBgAlpha(0.5f);
+		ImGui::BeginChild("SceneSavedWindow", ImVec2(0, 0),
+			ImGuiChildFlags_AutoResizeX | ImGuiChildFlags_AutoResizeY | ImGuiChildFlags_AlwaysAutoResize,
+			ImGuiWindowFlags_NoResize
+		);
+		ImGui::SetWindowFontScale(1.75f);
+		ImGui::Text("Saved to '%s'", relativePath.c_str());
+		ImGui::EndChild();
+
+	}, 3.0f);
+
 	m_engine.GetSceneManager().SerializeToFile(GetActiveScene().lock(), p_filepath);
 }
 
-void Droplet::Editor::EditorContext::LoadFromFile( const std::string &p_filepath)
+void EditorContext::LoadFromFile( const std::string &p_filepath)
 {
 	m_engine.GetSceneManager().LoadFromFile(p_filepath);
 }
 
-void Droplet::Editor::EditorContext::SaveNode(const std::string &p_filepath, const Droplet::Scene::Node &p_node)
+void EditorContext::SaveNode(const std::string &p_filepath, Droplet::Scene::Node &p_node)
 {
+	std::string relativePath = std::filesystem::path(p_filepath).lexically_relative(ROOT_PATH "/GameData/Prefabs").generic_string();
+
+	ViewOverlayUI::QueueOverlay([=]() {
+		ImGui::SetNextWindowBgAlpha(0.5f);
+		ImGui::BeginChild("PrefabSavedWindow", ImVec2(0, 0),
+			ImGuiChildFlags_AutoResizeX | ImGuiChildFlags_AutoResizeY | ImGuiChildFlags_AlwaysAutoResize,
+			ImGuiWindowFlags_NoResize
+		);
+		ImGui::SetWindowFontScale(1.75f);
+		ImGui::Text("Saved to '%s'", relativePath.c_str());
+		ImGui::EndChild();
+
+		}, 3.0f);
+
 	m_engine.GetSceneManager().SerializeNodeToFile(p_node, p_filepath);
 }
 
-void Droplet::Editor::EditorContext::LoadNodeFromFile(std::string &p_filepath, std::optional<glm::vec3> p_overridePosition)
+void EditorContext::LoadNodeFromFile(std::string &p_filepath, std::optional<glm::vec3> p_overridePosition)
 {
-	GetActiveScene().lock()->LoadNodeFromFile(p_filepath,p_overridePosition);
+	GetActiveScene().lock()->LoadNodeFromFile(p_filepath, p_overridePosition);
 }
 
-Droplet::Editor::Scene::EditorCamera &Droplet::Editor::EditorContext::GetEditorCamera()
+Scene::EditorCamera &EditorContext::GetEditorCamera()
 {
 	return m_editorCamera;
 }
 
-Droplet::Editor::Scene::EditorCameraController &Droplet::Editor::EditorContext::GetEditorCameraController()
+Scene::EditorCameraController &EditorContext::GetEditorCameraController()
 {
 	return m_editorCameraController;
 }
 
-std::weak_ptr<Droplet::Scene::Scene> Droplet::Editor::EditorContext::GetActiveScene()
+std::weak_ptr<Droplet::Scene::Scene> EditorContext::GetActiveScene()
 {
-	return m_selectedScene;
+	if (m_selectedScene.expired())
+	{
+		return {};
+	}
+
+	if (m_selectedScene.lock()->IsActive())
+	{
+		return m_selectedScene;
+	}
+
+	std::weak_ptr<Droplet::Scene::Scene> firstActiveScene = {};
+
+	for (const auto &sceneWeak : m_engine.GetSceneManager().GetActiveScenes())
+	{
+		auto scene = sceneWeak.lock();
+		if (!scene)
+		{
+			continue;
+		}
+
+		firstActiveScene = scene;
+		break;
+	}
+
+	if (firstActiveScene.expired())
+	{
+		return m_selectedScene;
+	}
+
+	return firstActiveScene;
 }
 
-Droplet::Editor::InteractionState &Droplet::Editor::EditorContext::GetInteractionState()
+Droplet::Audio::AudioSystem& EditorContext::GetAudioSystem()
+{
+	return  Audio::AudioSystem::GetInstance();
+}
+
+InteractionState &EditorContext::GetInteractionState()
 {
 	return m_interactionState;
 }
 
-Droplet::Engine &Droplet::Editor::EditorContext::GetEngine()
+Droplet::Engine &EditorContext::GetEngine()
 {
 	return m_engine;
+}
+
+void EditorContext::EnterPlayMode()
+{
+	if (m_isInPlayMode)
+	{
+		return; // Already in play mode
+	}
+
+	m_isInPlayMode = true;
+	m_isPaused = false;
+
+	// Fetch list of currently loaded and active scenes
+	auto &sceneManager = m_engine.GetSceneManager();
+	auto &loadedScenes = sceneManager.GetScenes();
+
+	// Store the current state of each loaded scene
+	m_sceneStatesOnPlay.clear();
+	for (const auto &[name, scene] : loadedScenes)
+	{
+		SceneState &state = m_sceneStatesOnPlay[name];
+
+		state.isActive = scene->IsActive();
+		state.isMain = (scene == GetActiveScene().lock());
+
+		state.json = state.serializer.SerializeScene(scene);
+	}
+
+	EngineFlagsOwner::SetUpdateFlags(UpdateFlags::PlayModeFlags);
+
+	Audio::AudioSystem::GetInstance().SetMode(true); // Notify AudioSystem
+}
+
+void EditorContext::PausePlayMode()
+{
+	if (!m_isInPlayMode)
+	{
+		return; // Not in play mode
+	}
+
+	if (m_isPaused)
+	{
+		EngineFlagsOwner::SetUpdateFlags(UpdateFlags::PlayModeFlags);
+		m_isPaused = false;
+	}
+	else
+	{
+		auto flags = UpdateFlags::EditorFlags;
+		flags |= UpdateFlags::InPlayMode;		// Enable InPlayMode flag so that the game state is preserved when paused
+		flags &= ~UpdateFlags::SkipAutoRender;	// Disable SkipAutoRender flag so that the game state is still rendered while paused
+
+		EngineFlagsOwner::SetUpdateFlags(flags);
+		m_isPaused = true;
+	}
+
+	Audio::AudioSystem::GetInstance().SetGamePaused(m_isPaused);
+}
+
+void EditorContext::ExitPlayMode()
+{
+	if (!m_isInPlayMode)
+	{
+		return; // Not in play mode
+	}
+
+	EngineFlagsOwner::SetUpdateFlags(UpdateFlags::EditorFlags);
+	m_isInPlayMode = false;
+	m_isPaused = false;
+
+	auto &sceneManager = m_engine.GetSceneManager();
+
+	// Unload all scenes
+	std::unordered_map<std::string, std::shared_ptr<Droplet::Scene::Scene>> loadedScenes = sceneManager.GetScenes();
+	if (!loadedScenes.empty())
+	{
+		for (const auto &[name, scene] : loadedScenes)
+		{
+			sceneManager.UnloadScene(name);
+		}
+	}
+
+	// Restore to the state of each scene before entering play mode
+	for (auto &[name, state] : m_sceneStatesOnPlay)
+	{
+		auto scene = CreateNewScene(name);
+		state.serializer.DeserializeScene(state.json, scene.lock());
+
+		if (state.isActive != scene.lock()->IsActive())
+		{
+			if (state.isActive)
+			{
+				sceneManager.ActivateScene(name);
+			}
+			else
+			{
+				sceneManager.DeactivateScene(name);
+			}
+		}
+
+		if (state.isMain)
+		{
+			SetActiveScene(name);
+		}
+	}
+
+	m_sceneStatesOnPlay.clear();
+
+	Audio::AudioSystem::GetInstance().SetMode(false); // Notify AudioSystem
 }

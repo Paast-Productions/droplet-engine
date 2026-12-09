@@ -1,7 +1,9 @@
 #pragma once
 
 #include "resource/GuidUtils.hpp"
-#include "resource/IResource.hpp"
+#include "resource/types/SoundResource.hpp"
+#include "resource/types/TextureResource.hpp"
+#include "resource/IStaticResource.hpp"
 #include "resource/types/ShaderResource.hpp"
 
 #include <json/json.hpp>
@@ -50,7 +52,7 @@ namespace Droplet
     struct MetaEntry
     {
         GUID guid = C_INVALID_GUID; // The globally unique identifier of this resource
-        ResourceType type = ResourceType::None; // The type of resource this entry represents
+        StaticResourceType type = StaticResourceType::None; // The type of resource this entry represents
         std::string sourceName; // The name of the resource (found in the asset file or generated based on the asset file name)
         std::string displayName; // Defaults to sourceName but can be altered afterwards 
         std::string relAssetPath; // Not written to metafile
@@ -87,7 +89,13 @@ namespace Droplet
         };
         
         // --- Texture Settings ---
-        inline constexpr Setting<bool> C_GENERATE_MIPMAPS = { "generate_mipmaps", "Generate Mipmaps", false };
+        inline constexpr Setting<bool> C_GENERATE_MIPMAPS = { "generate_mipmaps", "Generate Mipmaps", true };
+        inline constexpr Setting<TextureResource::SamplerFilter> C_TEXTURE_FILTER = { "filter", "Filter", TextureResource::SamplerFilter::Linear };
+        inline constexpr Setting<TextureResource::SamplerFilter> C_TEXTURE_MIP_FILTER = { "mip_filter", "Mip Filter", TextureResource::SamplerFilter::Linear };
+        inline constexpr Setting<TextureResource::SamplerWrap> C_TEXTURE_WRAP_U = { "wrap_u", "Wrap U", TextureResource::SamplerWrap::ClampToEdge };
+        inline constexpr Setting<TextureResource::SamplerWrap> C_TEXTURE_WRAP_V = { "wrap_v", "Wrap V", TextureResource::SamplerWrap::ClampToEdge };
+        inline constexpr Setting<float> C_TEXTURE_MAX_ANISOTROPY = { "max_anisotropy", "Max Anisotropy", 8.0f };
+        inline constexpr Setting<float> C_TEXTURE_MIP_LOD_BIAS = { "mip_lod_bias", "Mip LOD Bias", 0.0f };
         
         // --- Mesh Settings ---
         inline constexpr Setting<bool> C_GENERATE_NORMALS = { "generate_normals", "Generate Normals", true };
@@ -99,6 +107,9 @@ namespace Droplet
         // --- Shader Settings ---
         inline constexpr Setting<ShaderResource::ShaderType> C_SHADER_TYPE = { "shader_type", "Shader Type", ShaderResource::ShaderType::Vertex };
         
+        // --- Sound Settings ---
+        inline constexpr Setting<SoundType> C_SOUND_TYPE = { "sound_type", "Sound Type", SoundType::Resident };
+        
         /// @brief Defines the datatypes available in a resource's load settings.
         enum class Type
         {
@@ -106,7 +117,8 @@ namespace Droplet
             Int,
             Float,
             String,
-            Enum
+            Enum,
+            Font
         };
 
         /// @brief Describes a single JSON property inside the load settings of a meta entry.
@@ -118,7 +130,8 @@ namespace Droplet
         
             float minVal = 0.0f;                    // For sliders
             float maxVal = 0.0f;                    // For sliders
-            std::vector<std::string> enumOptions;   // For dropdowns
+            std::vector<std::string> enumOptions;   // For dropdowns; an enum's value is its index here
+            nlohmann::json defaultValue;            // Used when a .meta file does not contain the setting
         };
     }
 }

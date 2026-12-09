@@ -27,10 +27,15 @@ src/Scripts/LuaHelper.d.lua
 !/Editor
 !/Editor/**
 
+# Game
+!/Game
+!/Game/**
+
 # Assets
 !/Assets
 !/Assets/**
-/Assets/Fonts
+/Assets/Fonts/*.ttf
+
 
 # Test 
 !/Test

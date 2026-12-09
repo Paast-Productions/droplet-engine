@@ -106,7 +106,13 @@ void Editor::EditorShortcuts::ProcessSceneViewKeyShortcuts(EditorContext &p_edit
 
 		if (input.KeyPressed(Key::KeyV))
 		{
-			PasteNodes(p_editorContext);
+			std::weak_ptr<Droplet::Scene::Node> parentNode = p_editorContext.GetInteractionState().GetMainSelectedNode();
+			if (!parentNode.expired())
+			{
+				parentNode = parentNode.lock()->GetParent();
+			}
+
+			PasteNodes(p_editorContext, parentNode);
 		}
 
 		if (input.KeyPressed(Key::KeyS) && !EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode))
@@ -115,7 +121,8 @@ void Editor::EditorShortcuts::ProcessSceneViewKeyShortcuts(EditorContext &p_edit
 
 			if (scene)
 			{
-				std::string path = ROOT_PATH "/GameData/Scenes/" + scene->GetName() + ".json";
+				std::string relativePath = scene->GetName() + ".json";
+				std::string path = ROOT_PATH "/GameData/Scenes/" + relativePath;
 				p_editorContext.SaveScene(path);
 			}
 		}
@@ -135,13 +142,19 @@ void Droplet::Editor::EditorShortcuts::CopySelectedNodes(EditorContext &p_editor
 		{
 			continue;
 		}
-		nlohmann::json nodeJson = serializer.SerializeNode(*node.lock());
+		nlohmann::json nodeJson = serializer.SerializeNode(*node.lock(), true, false, true);
+
+		if (node.lock()->IsPrefab())
+		{
+			nodeJson["prefab"] = node.lock()->GetPrefabPath();
+		}
+
 		serializedNodes.push_back(std::move(nodeJson));
 	}
 	Editor::EditorClipboard::CopyNodes(serializedNodes);
 }
 
-void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext)
+void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext, std::weak_ptr<Droplet::Scene::Node> p_parent)
 {
 	Droplet::Scene::SceneSerializer serializer;
 	const std::optional<std::vector<nlohmann::json>> clipboardNodes = Editor::EditorClipboard::PasteNodes();
@@ -152,11 +165,44 @@ void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext
 	}
 
 	auto scene = p_editorContext.GetActiveScene().lock();
-	glm::vec3 objectPos = p_editorContext.GetEditorCamera().GetPosition() + p_editorContext.GetEditorCamera().GetForward() * 5.0f;
+
+	bool keepTransformOnCopy = EditorConfig::LoadBool("KeepTransformOnCopy", true);
+
+	std::optional<glm::vec3> objectPos = std::nullopt;
+	if (!keepTransformOnCopy)
+	{
+		objectPos = p_editorContext.GetEditorCamera().GetPosition() + 
+			p_editorContext.GetEditorCamera().GetForward() * 
+			EditorConfig::LoadFloat("Editor.CameraPivotRadius", 8.0f);
+	}
+
+	p_editorContext.GetInteractionState().ClearNodeSelection();
 
 	for (const nlohmann::json &nodeJson : *clipboardNodes)
 	{
-		serializer.DeserializeLonsesomeNode(nodeJson, *scene, objectPos);
-	}
+		std::shared_ptr<Droplet::Scene::Node> node;
 
+		if (keepTransformOnCopy)
+		{
+			node = serializer.DeserializeLonsesomeNode(nodeJson, *scene);
+		}
+		else
+		{
+			node = serializer.DeserializeLonsesomeNode(nodeJson, *scene, objectPos);
+		}
+
+		std::string prefabPath = "";
+		if (nodeJson.contains("prefab"))
+		{
+			prefabPath = nodeJson["prefab"];
+		}
+		node->SetPrefabPath(prefabPath);
+
+		p_editorContext.GetInteractionState().SelectNode(node, false);
+
+		if (!p_parent.expired())
+		{
+			p_parent.lock()->AddChild(node, true);
+		}
+	}
 }

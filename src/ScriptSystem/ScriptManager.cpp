@@ -16,10 +16,33 @@ ScriptManager::ScriptManager(LuaStateHandler &p_statehandler) : m_StateHandler(p
 {
 }
 
+Droplet::Script::ScriptManager::~ScriptManager()
+{
+	Shutdown();
+}
+
+void Droplet::Script::ScriptManager::Shutdown()
+{
+	if (m_isShutdown)
+	{
+		return;
+	}
+
+	m_isShutdown = true;
+
+	for (auto &instance : m_scriptInstances)
+	{
+		instance->OnDestroy();
+	}
+
+	m_scriptInstances.clear();
+	m_componentScripts.clear();
+	m_behaviourScripts.clear();
+	m_loadedScripts.clear();
+}
+
 void ScriptManager::StartComponent(Droplet::Scene::Component *p_scriptComponent)
 {
-	ZoneScoped;
-
 	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
 	{
 		instance->OnStart();
@@ -28,8 +51,6 @@ void ScriptManager::StartComponent(Droplet::Scene::Component *p_scriptComponent)
 
 void Droplet::Script::ScriptManager::StartBehaviour(Droplet::Scene::Behaviour *p_scriptBehaviour)
 {
-	ZoneScoped;
-
 	if (ScriptInstance *instance = GetBehaviourScript(p_scriptBehaviour))
 	{
 		instance->OnStart();
@@ -39,8 +60,6 @@ void Droplet::Script::ScriptManager::StartBehaviour(Droplet::Scene::Behaviour *p
 
 void ScriptManager::UpdateComponent(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime)
 {
-	ZoneScoped;
-
 	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
 	{
 		instance->OnUpdate(p_deltaTime);
@@ -49,21 +68,69 @@ void ScriptManager::UpdateComponent(Droplet::Scene::Component *p_scriptComponent
 
 void Droplet::Script::ScriptManager::UpdateBehaviour(Droplet::Scene::Behaviour *p_scriptBehaviour, float p_deltaTime)
 {
-	ZoneScoped;
-
 	if (ScriptInstance *instance = GetBehaviourScript(p_scriptBehaviour))
 	{
 		instance->OnUpdate(p_deltaTime);
 	}
 }
 
-void Droplet::Script::ScriptManager::TriggerComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+std::string Droplet::Script::ScriptManager::SerializeComponent(Droplet::Scene::Component *p_scriptComponent)
 {
-	ZoneScoped;
-	
 	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
 	{
-		instance->OnTrigger(p_deltaTime, p_otherNode);
+		return instance->OnSerialize();
+	}
+
+	return std::string();
+}
+
+void Droplet::Script::ScriptManager::DeserializeComponent(Droplet::Scene::Component *p_scriptComponent, const std::string &p_data)
+{
+	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
+	{
+		instance->OnDeserialize(p_data);
+	}
+}
+
+std::string Droplet::Script::ScriptManager::SerializeBehaviour(Droplet::Scene::Behaviour *p_scriptBehaviour)
+{
+	if (ScriptInstance *instance = GetBehaviourScript(p_scriptBehaviour))
+	{
+		return instance->OnSerialize();
+	}
+
+	return std::string();
+}
+
+void Droplet::Script::ScriptManager::DeserializeBehaviour(Droplet::Scene::Behaviour *p_scriptBehaviour, const std::string &p_data)
+{
+	if (ScriptInstance *instance = GetBehaviourScript(p_scriptBehaviour))
+	{
+		instance->OnDeserialize(p_data);
+	}
+}
+
+void Droplet::Script::ScriptManager::TriggerStayComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+{
+	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
+	{
+		instance->OnTriggerStay(p_deltaTime, p_otherNode);
+	}
+}
+
+void Droplet::Script::ScriptManager::TriggerEnterComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+{
+	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
+	{
+		instance->OnTriggerEnter(p_deltaTime, p_otherNode);
+	}
+}
+
+void Droplet::Script::ScriptManager::TriggerExitComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
+{
+	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
+	{
+		instance->OnTriggerExit(p_deltaTime, p_otherNode);
 	}
 }
 
@@ -242,6 +309,7 @@ void ScriptManager::DetachBehaviourScript(Droplet::Scene::Behaviour *p_scriptBeh
 void ScriptManager::DetachAllInstancesToScript(const std::string& p_scritpfile)
 {
 	ZoneScoped;
+	ZoneText(p_scritpfile.c_str(), p_scritpfile.size());
 
 	std::vector<ScriptInstance*> instanceToKill;
 
@@ -262,6 +330,7 @@ void ScriptManager::DetachAllInstancesToScript(const std::string& p_scritpfile)
 void ScriptManager::LoadScript(const std::string &p_scriptFile)
 {
 	ZoneScoped;
+	ZoneText(p_scriptFile.c_str(), p_scriptFile.size());
 
 	if (p_scriptFile.empty())
 	{
@@ -277,8 +346,9 @@ void ScriptManager::LoadScript(const std::string &p_scriptFile)
 
 	if (scriptPath.empty())
 	{
-		throw std::runtime_error(
-			"Could not find script: " + p_scriptFile);
+		//throw std::runtime_error(
+			//"Could not find script: " + p_scriptFile);
+		return;
 	}
 
 	sol::load_result loadResult;
@@ -364,6 +434,7 @@ bool ScriptManager::IsLoaded(const std::string& p_scriptFile)
 void ScriptManager::ReloadScript(const std::string &p_scriptFile)
 {
 	ZoneScoped;
+	ZoneText(p_scriptFile.c_str(), p_scriptFile.size());
 
 	auto it = m_loadedScripts.find(p_scriptFile);
 
@@ -416,14 +487,30 @@ void ScriptManager::ReloadScript(const std::string &p_scriptFile)
 
 void ScriptManager::CheckForFileChanges()
 {
-	ZoneScoped;
+	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::SkipHotReloadScripts))
+	{
+		return;
+	}
 
+	ZoneScoped;
+	
 	for (auto& [scriptFile, loadedScript] : m_loadedScripts)
 	{
 		if (HasScriptFileChanged(scriptFile))
 		{
 			ReloadScript(scriptFile);
 		}
+	}
+}
+
+void Droplet::Script::ScriptManager::DestoryComponentScript(Droplet::Scene::Component *p_scriptComponent)
+{
+	auto *instance = GetComponentsScript(p_scriptComponent);
+
+	if (instance)
+	{
+		instance->OnDestroy();
+		DestroyInstance(instance);
 	}
 }
 
@@ -466,6 +553,7 @@ std::string Droplet::Script::ScriptManager::GetScriptDirectory()
 std::filesystem::path ScriptManager::FindScript(const std::string &p_scriptFile)
 {
 	ZoneScoped;
+	ZoneText(p_scriptFile.c_str(), p_scriptFile.size());
 
 	const std::filesystem::path requestedPath =
 		std::filesystem::path(p_scriptFile).lexically_normal();
@@ -545,6 +633,7 @@ void ScriptManager::DestroyInstance(ScriptInstance *p_scriptInstance)
 bool ScriptManager::HasScriptFileChanged(const std::string& p_scriptFile)
 {
 	ZoneScoped;
+	ZoneText(p_scriptFile.c_str(), p_scriptFile.size());
 
 	auto it = m_loadedScripts.find(p_scriptFile);
 	if (it == m_loadedScripts.end())

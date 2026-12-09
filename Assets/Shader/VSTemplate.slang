@@ -1,15 +1,7 @@
-//Values that are quick to receive in the shader but have limited space, 128-256 bytes
-//Most values are unused in this shader but are accessible
-struct PushConstants
-{
-    float4x4 world;
-    float4 cameraDir;
-    float4 cameraPos;
-    float32_t time;
-    uint32_t sampler;
-};
-
-[[vk::push_constant]] PushConstants pc;
+// Values that are quick to receive in the shader but have limited space, 128-256 bytes
+// Most values are unused in this shader but are accessible
+import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang"; // the view's camera, time and lights
 
 //Definition of input values, must match binding description sent to rendering pipeline
 struct VSInput 
@@ -29,13 +21,7 @@ struct VSOutput
 };
 
 //Pretty much a constant buffer, with bindless it could be used as an array, however, here we are only using the first stored buffer
-struct UniformBuffer
-{
-    float4x4 view;
-    float4x4 proj;
-};
 
-layout(set = 0, binding = 0) ConstantBuffer<UniformBuffer> vp;
 
 [shader("vertex")]
 VSOutput main(VSInput input) 
@@ -49,10 +35,10 @@ VSOutput main(VSInput input)
     output.wPos = mul(pc.world, pos);
 
     //Store screen space position for fragment shader
-    output.pos = mul(vp.proj, mul(vp.view, output.wPos));
+    output.pos = mul(camera.proj, mul(camera.view, output.wPos));
 
     //Store transformed normal for fragment shader
-    output.fragNormal = mul(pc.world, float4(input.inNormal, 0.0));
+    output.fragNormal = normalize(mul(pc.world, float4(input.inNormal, 0.0)));
 
     //Store UV coordinates for fragment shader
     output.fragTexCoord = input.inTexCoord;

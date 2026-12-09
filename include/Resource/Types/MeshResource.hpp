@@ -1,6 +1,6 @@
 #pragma once
-#include <resource/IResource.hpp>
-#include <math/bounds/MeshBVH.hpp>
+#include <resource/IStaticResource.hpp>
+#include <Math/Bounds/MeshBVH.hpp>
 
 #include <string>
 #include <vector>
@@ -8,7 +8,7 @@
 namespace Droplet
 {
     /// @brief Class for mesh resources.
-	class MeshResource : public IResource
+	class MeshResource : public IStaticResource
 	{
 		friend class BvhLoader;
 

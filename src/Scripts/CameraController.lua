@@ -1,6 +1,6 @@
 ﻿-- HACK: All commented code is not working in this script and is transferred to PlayerController.lua
 -- The problem is that you can't modify the transform of a parent node
-
+local MovementModifiers = require("MovementModifiers")
 local trans = nil
 -- local parent = nil
 -- local parentTransform = nil
@@ -10,8 +10,6 @@ local maxSine = 0.95   -- pitch limit up/down
 
 
 function OnStart()
-    tracy.ZoneBeginN("CameraController OnStart")
-
     print("New CameraController")
     if self:GetCameraComponent() == nil then
         print("There is no camera component on this node!")
@@ -21,12 +19,16 @@ function OnStart()
 --         parentTransform = parent:GetTransform()
 --     end
 	trans = self:GetTransform()
-    
-    tracy.ZoneEnd()
 end
 
 function OnUpdate(dt)
-    tracy.ZoneBeginN("CameraController OnUpdate")
+    if MovementModifiers.GetCameraLock() then
+        return
+    end
+    
+    if trans == nil then
+	    trans = self:GetTransform()
+    end
     
 --     local dx = Input:GetDeltaMouseX()
     local dy = Input:GetDeltaMouseY()
@@ -56,8 +58,6 @@ function OnUpdate(dt)
     if forwardY >= -maxSine and pitchDelta > 0.0  then
         trans:RotateAxis(pitchDelta, trans:GetRight(), TransformSpace.Local)
     end
-
-    tracy.ZoneEnd()
 end
 
 function RenderUI()

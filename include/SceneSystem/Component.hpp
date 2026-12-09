@@ -3,13 +3,20 @@
 #include <json/json.hpp>
 #include <memory>
 #include <string_view>
-#include <SceneSystem/bounds/NodeBounds.hpp>
-#include <Graphics/RenderData.hpp>
+#include <SceneSystem/Bounds/NodeBounds.hpp>
+#include <Common/RenderData.hpp>
+
+namespace Droplet
+{
+    struct MetaEntry;
+}
 
 namespace Droplet::Scene
 {
     // Forward declaration
+    class Scene;
     class Node;
+    class Transform;
     class SerializationContext;
 
     /// @brief Base class for components that can be attached to a Node.
@@ -40,6 +47,9 @@ namespace Droplet::Scene
         /// @return The type name of the component.
         virtual std::string_view GetTypeName() const = 0;
 
+		/// @brief Called when the Component is constructed.
+        void Construct();
+
         /// @brief Called when the owning Node starts.
         ///
         /// Called when the owning Node starts participating in an active Scene.
@@ -61,7 +71,10 @@ namespace Droplet::Scene
     	void FixedUpdate();
 
 		/// @brief Updates the component in editor mode, regardless of wether in play mode or not.
-        ///
+        /// 
+		/// NOTE: REGARDLESS OF WETHER IN PLAY MODE OR NOT. Using this to call UpdateImpl will cause
+		/// update to run twice per frame in play mode.
+        /// 
         /// Called once per update for components attached to active Nodes.
     	void EditorUpdate();
 
@@ -73,15 +86,17 @@ namespace Droplet::Scene
 
 		/// @brief Retrieves any resources needed for rendering the component.
 		/// @return A RenderData object containing the component's rendering data.
-        [[nodiscard]] Droplet::Graphics::RenderData GetRenderData();
+        [[nodiscard]] Droplet::Common::RenderData GetRenderData();
 
 		/// @brief Called to render the default component UI wrapper as well as the overloaded RenderUIImpl() function.
         void RenderUI();
 
+        void Destroy();
+
         /// @brief Gets the Node that owns this component.
         /// @return A shared pointer to the owning Node, or nullptr if the
         /// owner no longer exists.
-        [[nodiscard]] std::shared_ptr<Node> GetOwner() const; // TODO: Make weak pointer
+        [[nodiscard]] std::shared_ptr<Node> GetOwner() const; // TODO: (SCENE) Make weak pointer
     
 		/// @brief Serializes the component to a JSON object.
 		/// @return A JSON object representing the component's state.
@@ -114,6 +129,22 @@ namespace Droplet::Scene
         ///
         /// @return The bounding box provided by the component.
         [[nodiscard]] virtual const NodeBounds *GetBounds() const { return nullptr; }
+
+        /// @brief Determines whether this component would accept a dropped resource.
+        /// @param p_entry The metadata of the dragged resource.
+        /// @return True if TryApplyResource() would apply the resource, otherwise false.
+        [[nodiscard]] virtual bool CanApplyResource([[maybe_unused]] const Droplet::MetaEntry &p_entry) const
+        {
+            return false;
+        }
+
+        /// @brief Applies a dropped resource to this component if it fits one of its slots.
+        /// @param p_entry The metadata of the dropped resource.
+        /// @return True if the resource was applied, otherwise false.
+        virtual bool TryApplyResource([[maybe_unused]] const Droplet::MetaEntry &p_entry)
+        {
+            return false;
+        }
 
 		/// @brief Checks if the component and all of its ancestors are active.
 		/// @return true if the component and all of its ancestors are active, otherwise false.
@@ -148,9 +179,19 @@ namespace Droplet::Scene
         /// created node/component can be set as a target and more easily referenced
         /// 
         /// @param p_context The context that holds the mapping of newly deserialized nodes and components
-        virtual void ResolveReferences([[maybe_unused]]SerializationContext &p_context);
+        virtual void ResolveReferences([[maybe_unused]] SerializationContext &p_context);
+
+        Transform &GetTransform();
+
+        std::shared_ptr<Scene> GetScene() const;
+
+        /// @brief Gets the Scene of the owning Node without throwing.
+        /// @return The Scene, or nullptr if the component has no owner yet.
+        std::shared_ptr<Scene> TryGetScene() const;
 
     protected:
+
+        virtual void ConstructImpl() {}
 
         virtual void StartImpl() {}
 
@@ -165,8 +206,10 @@ namespace Droplet::Scene
     	virtual void ActiveChangedImpl(const bool p_active) {}
 
         virtual void QueueRenderImpl() {}
+        
+		virtual void DestroyImpl() {}
 
-        [[nodiscard]] virtual Droplet::Graphics::RenderData GetRenderDataImpl() { return {}; }
+        [[nodiscard]] virtual Droplet::Common::RenderData GetRenderDataImpl() { return {}; }
 
 		/// @brief Internal rendering function for the component's UI.
         /// 
@@ -191,18 +234,20 @@ namespace Droplet::Scene
     private:
         friend class Node;
 
+		bool m_constructed = false;
 		bool m_started = false;
 		bool m_active = true;
         bool m_renderable = false;
 
         std::weak_ptr<Node> m_owner{};
         std::uint64_t m_id = 0;
+
         /// @brief Sets the Node that owns this component.
         ///     
         /// Only Node can set the owner of a Component. This is used when
         /// the component is added to a Node.
         ///
         /// @param p_owner Node that will own the component.
-        void SetOwner(std::shared_ptr<Node> p_owner); // TODO: Make weak pointer
+        void SetOwner(std::shared_ptr<Node> p_owner); // TODO: (SCENE) Make weak pointer
     };
 }

@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Desk",
+            "guid": 2129345334786731083,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Desk",
+            "type": 3
+        }
+    ]
+}

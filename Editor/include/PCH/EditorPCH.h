@@ -9,11 +9,11 @@
 #include <ImGuizmo/ImGuizmo.h>
 
 // Editor
-#include <core/FileExplorer.hpp>
-#include <ImGui/UIStyle.hpp>
-#include <Scene/ComponentList.hpp>
+#include <Core/FileExplorer.hpp>
+//#include <ImGui/UIStyle.hpp>
+//#include <Scene/ComponentList.hpp>
 #include <EditorConfig.hpp>
-#include <EditorWindow.hpp>
-#include <InteractionState.hpp>
+//#include <EditorWindow.hpp>
+//#include <InteractionState.hpp>
 #include <Editor/ImGuiCurve.hpp>
 #include <Editor/ViewOverlayUI.hpp>

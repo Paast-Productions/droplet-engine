@@ -1,48 +1,93 @@
 {
     "active": true,
-    "children": [],
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 4700928726894490275,
+                        "fsName": "Screen.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Fish",
+                        "meshGUID": 13422515732780036519,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WoodTexture",
+                        "textureGUID": 1466059150086384494,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 3385,
+            "name": "Mesh",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    -3.090856637300021e-08,
+                    -0.7071065306663513,
+                    -3.0908648085414825e-08,
+                    0.7071070671081543
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        }
+    ],
+    "collisionLayerMask": 1,
     "components": [
         {
+            "active": true,
             "data": {
-                "fs": 13680123319807966343,
-                "fsName": "Base.FS",
-                "gs": 0,
-                "gsName": "",
-                "meshDisplayName": "Fish",
-                "meshGUID": 13422515732780036519,
-                "tcs": 0,
-                "tcsName": "",
-                "tes": 0,
-                "tesName": "",
-                "textureDisplayName": "WoodTexture",
-                "textureGUID": 1466059150086384494,
-                "vs": 7809030845991192100,
-                "vsName": "Base.VS"
-            },
-            "id": 1,
-            "type": "MeshComponent"
-        },
-        {
-            "data": {
-                "filepath": "Fih.lua"
+                "amount": 1,
+                "collectibleType": 0,
+                "itemId": 1
             },
             "id": 2,
+            "type": "CollectibleTypeComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "Engine_Side/Fih.lua"
+            },
+            "id": 1,
             "type": "ScriptComponent"
         }
     ],
-    "id": 1,
+    "drawLayer": 1,
+    "id": 3384,
     "name": "WoodRoach",
     "transform": {
         "position": [
-            0.0,
-            0.0,
-            0.0
+            29.110015869140625,
+            9.476302146911621,
+            -4.24635124206543
         ],
         "rotation": [
-            1.0,
+            -4.371138828673793e-08,
             0.0,
             0.0,
-            0.0
+            1.0
         ],
         "scale": [
             1.0,

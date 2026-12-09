@@ -12,19 +12,22 @@ project "Editor"
     UseEditorPCH()
 
     defines{ 
+        "_EDITOR",
 		"TRACY_ENABLE", 
 		"TRACY_ON_DEMAND",
 		"TRACY_FIBERS",
 		"TRACY_MEMORY",
         "GLM_ENABLE_EXPERIMENTAL",
 		"IMGUI_DEFINE_MATH_OPERATORS",
-        "ROOT_PATH=" .. AddQuotation("../../..")
+        "ROOT_PATH=" .. AddQuotation(rootPath)
 	}
 
     if _TARGET_OS == "windows" then
 
         buildoptions {"/Zi"}
         
+        entrypoint "mainCRTStartup"
+
         includedirs
         {
             "../include",
@@ -43,18 +46,12 @@ project "Editor"
             vkPath .. "/Lib"
         }
 
-        filter { "system:windows" }
-
         files 
         { 
             "../Editor/resources.rc", 
             "../Editor/engine-icon.ico" 
         }
         
-        postbuildcommands {
-            "call  " .. AddQuotation(rootPath .. "/Assets/Shader/compile_debug_shaders.bat")
-        }
-
     else
 
         includedirs
@@ -84,14 +81,16 @@ project "Editor"
         "tracy",
         "IconFontCppHeaders",
         "PortableFileDialogs",
-        "Lua",
-        "Jolt"
+        "LuaJIT",
+        "Jolt",
+        "Dalia"
     }
 
     files 
     {
         "../Editor/include/**.hpp",
-        "../Editor/src/**.cpp"
+        "../Editor/src/**.cpp",
+        "../src/Debug/TracyTrackedAlloc.cpp"
     }
 
     links 
@@ -100,15 +99,25 @@ project "Editor"
         "ImGui",
         "ImGuizmo",
         "VulkanMemoryAllocator",
+        "SPIRV-Cross",
         "tracy",
         "IconFontCppHeaders",
         "PortableFileDialogs",
-        AddQuotation("SDL3"),
+        "dalia_engine",
+        "ole32",
+        "avrt",
+        "setupapi",
+        "version",
+        "winmm",
+        AddQuotation("glm"),
+        AddQuotation("SDL3-static"),
         AddQuotation("vulkan-1"),
-        AddQuotation("Shaderc"),
-        AddQuotation("Slangd"),
-        AddQuotation("zlibstaticd"),
-        AddQuotation("assimp-mtd"),
-		AddQuotation("lua_static"),
-		AddQuotation("Jolt")
+		AddQuotation("Jolt"),
+		AddQuotation("lua51"),
     }
+
+    filter "configurations:debug"
+		links { AddQuotation("Slangd"), AddQuotation("zlibstaticd"), AddQuotation("assimp-mtd"), AddQuotation("msvcrtd") }
+    filter "configurations:release or deploy"
+		links { AddQuotation("Slang"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt"), AddQuotation("msvcrt") }
+    filter {}

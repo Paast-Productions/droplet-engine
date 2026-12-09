@@ -4,8 +4,6 @@
 #include <ScriptSystem/ScriptSystem.hpp>
 #include <string>
 
-using namespace Droplet::Script;
-
 namespace Droplet::Scene
 {
     /// @brief Behaviour that attaches a Lua script to game.
@@ -22,8 +20,6 @@ namespace Droplet::Scene
     {
     public:
         ScriptBehaviour() = default;
-
-        void PostUpdate() override;
 
         /// @brief Gets the type name of the behaviour.
         /// @return The type name of the behaviour.
@@ -45,6 +41,17 @@ namespace Droplet::Scene
         void DetachScript();
 
 	protected:
+
+        /// @brief Starts the associated Lua script.
+        /// Called when the component is started and forwards the start
+        /// operation to the scripting system.
+        void StartImpl() override;
+
+        void PostUpdateImpl() override;
+
+        [[nodiscard]] nlohmann::json SerializeImpl() override;
+        void DeserializeImpl(const nlohmann::json p_behJson) override;
+
 		/// @brief Internal rendering function for the component's UI.
 		/// Overloaded by derived components to implement their own UI rendering logic.
 		void RenderUIImpl() override;

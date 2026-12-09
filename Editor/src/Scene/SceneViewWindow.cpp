@@ -1,34 +1,39 @@
 #include "SceneViewWindow.hpp"
-#include <Editor/ViewOverlayUI.hpp> // TODO: Clean whatever this mess is
-#include <math/bounds/Intersection.hpp>
-#include <math/bounds/Conversion.hpp>
+#include <Editor/ViewOverlayUI.hpp> // TODO: (BEYOND OUR PAY GRADE) Clean whatever this mess is
+#include <Math/Bounds/Intersection.hpp>
+#include <Math/Bounds/Conversion.hpp>
 #include <SceneSystem/Scene.hpp>
 #include <ImGuizmo/ImGuizmo.h>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <EditorConfig.hpp>
 #include <EditorShortcuts.hpp>
+#include <TransformSnapping.hpp>
 #include <Engine/EngineFlags.hpp>
 #include <IconFontCppHeaders/IconsLucide.h>
 #include <cmath>
 #include <algorithm>
 #include <chrono>
 #include <iostream>
-#include <Graphics/DebugDraw.hpp>
-#include <Graphics/VK/IntermediaryStorage.hpp>
+#include <Graphics/Debug/DebugDraw.hpp>
 #include <ImGuiUtils.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
+#include <Scene/ResourceDropTarget.hpp>
+#include <Common/DisplayedTargets.hpp>
 
 using namespace Droplet;
 using namespace Droplet::Editor;
 using namespace Droplet::Editor::Scene;
-using namespace Droplet::Graphics::VK;
+using namespace Droplet::Common;
 using namespace Droplet::Graphics::Debug;
 
 namespace
 {
+	static int s_rollingFrameTimeQueueCount = 250;
+	static std::vector<float> s_rollingFrameTimeQueue;
+	static std::vector<float> s_frameTimes;
+
 	float GetFPSDisplayNum()
 	{
-		static std::vector<float> s_frameTimes;
 		static float s_frameTimeCollectTimer = 0.0f;
 		static float s_frameTimeCollectInterval = 0.2f;
 		static float s_lastFPSAvg = 0.0f;
@@ -52,12 +57,37 @@ namespace
 			s_frameTimes.clear();
 		}
 
+		if (s_rollingFrameTimeQueue.size() > (s_rollingFrameTimeQueueCount - 1))
+		{
+			s_rollingFrameTimeQueue.erase(s_rollingFrameTimeQueue.begin());
+		}
+		s_rollingFrameTimeQueue.push_back(dT);
+
 		return s_lastFPSAvg;
 	}
 
 	using DScene = Droplet::Scene::Scene;
 	using DNode = Droplet::Scene::Node;
 	using DTransform = Droplet::Scene::Transform;
+
+	std::vector<std::weak_ptr<DNode>> GetPreviewIgnoredNodes(const std::shared_ptr<DNode> &p_previewNode)
+	{
+		std::vector<std::weak_ptr<DNode>> ignoredNodes;
+		if (p_previewNode)
+		{
+			auto children = p_previewNode->GetChildren(true);
+
+			ignoredNodes.reserve(children.size() + 1);
+			for (const auto &child : children)
+			{
+				ignoredNodes.push_back(child);
+			}
+
+			ignoredNodes.push_back(p_previewNode);
+		}
+
+		return ignoredNodes;
+	}
 
 	/// @brief Gets the selected nodes that are valid for manipulation, excluding nodes whose ancestor is also selected
 	/// (those follow their ancestor, and would otherwise be transformed twice).
@@ -215,27 +245,24 @@ namespace
 	}
 }
 
+SceneViewWindow::~SceneViewWindow()
+{
+	RemovePrefabPreview();
+}
+
 void SceneViewWindow::InitImpl()
 {
 	SetName("Editor View"); 
 	ToggleToolbar(true);
 	
-	// TODO: 
-	//     Move this to the renderer and camera class. 
-	//     The camera should request the renderer to create a render target.
-	
-	using namespace Graphics::VK;
-	IntermediaryStorage& instance = IntermediaryStorage::GetInstance(); 
-	
-	m_editorContext->GetEditorCamera().SetTargetIndex(instance.CreateRenderTarget(720, 720));
-	m_editorContext->GetEditorCamera().SetTextureIndex(instance.CreateImGuiTexture(
-		instance.GetRenderTargetAt(m_editorContext->GetEditorCamera().GetTargetIndex()))
-	);
+	// a new id; the renderer creates the image when it first sees it
+	m_editorContext->GetEditorCamera().SetTarget(RenderTargetDesc{ .id = GuidUtils::Generate(), .extent = { 720, 720 } });
 
 	EditorCamera &camera = m_editorContext->GetEditorCamera();
 
 	m_cameraPivotRadius = EditorConfig::LoadFloat("Editor.CameraPivotRadius", 8.0f);
 	m_cameraPivot = camera.GetPosition() + camera.GetForward() * m_cameraPivotRadius;
+	m_useEditorCameraInPlayMode = EditorConfig::LoadBool("Editor.UseEditorCameraInPlayMode", false);
 	
 	Engine& engine = m_editorContext->GetEngine();
 	engine.AddEventListener([&](SDL_Event &event)
@@ -319,6 +346,12 @@ void SceneViewWindow::RenderToolbar()
 			ImGui::EndMenu();
 		}
 
+		bool keepTransformOnCopy = EditorConfig::LoadBool("KeepTransformOnCopy", true);
+		if (ImGui::Checkbox("Keep Transform On Copy-Paste", &keepTransformOnCopy))
+		{
+			EditorConfig::StoreBool("KeepTransformOnCopy", keepTransformOnCopy);
+		}
+
 		float gizmoSize = EditorConfig::LoadFloat("GizmoSize", 0.1f);
 		ImGui::SliderFloat("Gizmo size", &gizmoSize, 0.001f, .3f);
 		EditorConfig::StoreFloat("GizmoSize", gizmoSize);
@@ -358,6 +391,18 @@ void SceneViewWindow::RenderToolbar()
 
 	if (ImGui::BeginMenu("View"))
 	{
+		if (ImGui::Checkbox("Use Editor Camera in Play Mode", &m_useEditorCameraInPlayMode))
+		{
+			EditorConfig::StoreBool("Editor.UseEditorCameraInPlayMode", m_useEditorCameraInPlayMode);
+		}
+
+		Droplet::Common::DrawLayer drawLayerMask = m_editorContext->GetEditorCamera().GetDrawLayerMask();
+
+		if (Droplet::Common::DrawLayerUtility::SetLayerMaskUI("Draw Layer Mask", drawLayerMask))
+		{
+			m_editorContext->GetEditorCamera().SetDrawLayerMask(drawLayerMask);
+		}
+
 		ImGui::Text(
 			"Info:\n"
 			"    Editor Camera rotates & zooms relative to a pivot point\n"
@@ -376,20 +421,106 @@ void SceneViewWindow::RenderToolbar()
 		ImGui::EndMenu();
 	}
 
+	if (ImGui::BeginMenu("Snap"))
+	{
+		TransformSnapSettings snap = TransformSnapSettings::Load();
+
+		ImGui::TextDisabled(snap.enabled ? "Hold Alt to disable snapping" : "Hold Alt to enable snapping");
+
+		bool changed = false;
+		changed |= ImGui::Checkbox("Snap Enabled", &snap.enabled);
+
+
+		int modeIndex = snap.absolute ? 1 : 0;
+		if (ImGui::Combo("Snap Mode", &modeIndex, "Increment\0Grid\0"))
+		{
+			snap.absolute = modeIndex == 1;
+			changed = true;
+		}
+
+		ImGui::SeparatorText("Increments");
+
+		changed |= ImGui::DragFloat("Position", &snap.translate, 0.01f, 0.001f, FLT_MAX, "%.3f");
+		changed |= ImGui::DragFloat("Angle", &snap.rotate, 0.1f, 0.001f, 360.0f, "%.2f");
+		changed |= ImGui::DragFloat("Scale", &snap.scale, 0.01f, 0.001f, FLT_MAX, "%.3f");
+		changed |= ImGui::DragFloat("Bounds", &snap.bounds, 0.01f, 0.001f, FLT_MAX, "%.3f");
+
+		if (changed)
+		{
+			snap.Store();
+		}
+
+		ImGui::EndMenu();
+	}
+
 	ImGui::Separator();
 
 	float fpsDisplayNum = GetFPSDisplayNum();
+	static bool s_showFPSGraph = false;
 
 	std::string fpsDisplayText = std::format("{:.0f}", fpsDisplayNum);
 	ImGui::Text("FPS: %s", fpsDisplayText.c_str());
+
+	// On click, open the FPS graph window
+	if (ImGui::IsMouseHoveringRect(ImGui::GetItemRectMin(), ImGui::GetItemRectMax()))
+	{
+		// Draw a highlight around the FPS text to indicate it's clickable
+		ImGui::GetWindowDrawList()->AddRect(ImGui::GetItemRectMin(), ImGui::GetItemRectMax(), IM_COL32(255, 255, 255, 100), 0.0f, 0, 1.0f);
+
+		if (ImGui::IsItemClicked(ImGuiMouseButton_Left))
+		{
+			s_showFPSGraph = !s_showFPSGraph;
+		}
+	}
+
+	if (s_showFPSGraph)
+	{
+		if (ImGui::Begin("FPS Graph", &s_showFPSGraph, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoTitleBar))
+		{
+			float maxFPS = 0.0f;
+			for (size_t i = 0; i < s_rollingFrameTimeQueue.size(); i++)
+			{
+				float fps = 1.0f / s_rollingFrameTimeQueue[i];
+				if (fps > maxFPS)
+				{
+					maxFPS = fps;
+				}
+			}
+
+			char buffer[32];
+			ImFormatString(buffer, sizeof(buffer), "Max: %.2f", maxFPS);
+
+			ImGui::PlotLines("##Frame Times",
+				[](void *data, int idx) -> float {
+					const std::vector<float> *frameTimes = static_cast<std::vector<float> *>(data);
+					if (idx < 0 || idx >= frameTimes->size())
+						return 0.0f;
+					return 1.0f / (*frameTimes)[idx];
+				},
+				static_cast<void *>(&s_rollingFrameTimeQueue),
+				s_rollingFrameTimeQueue.size(),
+				0,
+				buffer,
+				0.0f,
+				maxFPS * 1.2f,
+				ImVec2(0, 80)
+			);
+		}
+		ImGui::End();
+	}
 }
 
 void SceneViewWindow::RenderImpl()
 {
+	if (m_editorContext->ShouldFocusCameraOnSelection())
+	{
+		FocusCameraOnSelection();
+		m_editorContext->SetFocusCameraOnSelection(false);
+	}
+
 	ImVec2 contentRegion = ImGui::GetContentRegionAvail();
 	ImVec2 cursorScreenPos = ImGui::GetCursorScreenPos();
 	ImVec2 windowPos = ImGui::GetWindowPos();
-
 	ImVec2 camSize = contentRegion;
 
 	ImVec2 camViewRectMin = {
@@ -399,8 +530,9 @@ void SceneViewWindow::RenderImpl()
 	
 	m_renderingGameView = false;
 
-	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode))
+	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode) && !m_useEditorCameraInPlayMode)
 	{
+		RemovePrefabPreview();
 		RenderGameView();
 	}
 	else
@@ -442,9 +574,7 @@ void SceneViewWindow::RenderEditorView()
 	};
 
 	float contentAspect = contentRegion.x / contentRegion.y;
-	vk::Extent2D extent = IntermediaryStorage::GetInstance()
-		.GetRenderTargetAt(m_editorContext->GetEditorCamera().GetTargetIndex())
-		.GetExtent();
+	const Extent2D extent = m_editorContext->GetEditorCamera().GetTarget().extent;
 
 	uint32_t width = static_cast<uint32_t>(contentRegion.x);
 	uint32_t height = static_cast<uint32_t>(contentRegion.y);
@@ -488,9 +618,7 @@ void SceneViewWindow::RenderEditorView()
 		EditorShortcuts::GetInstance().ProcessSceneViewKeyShortcuts(*m_editorContext);
 	}
 
-	ImTextureRef camViewTexture = static_cast<VkDescriptorSet>(
-		Graphics::VK::IntermediaryStorage::GetInstance().GetImGuiTextureAt(m_editorContext->GetEditorCamera().GetTextureIndex())
-	);
+	ImTextureRef camViewTexture = ImTextureRef(Common::ImGuiTextureId(m_editorContext->GetEditorCamera().GetTarget().id));
 
 	// Render the camera view texture to the scene view window
 	ImGui::Image(camViewTexture, camSize, ImVec2(0, 0), ImVec2(1, 1));
@@ -503,6 +631,77 @@ void SceneViewWindow::RenderEditorView()
 	ImVec2 imageMax = ImGui::GetItemRectMax();
 
 	EditorCamera &camera = m_editorContext->GetEditorCamera();
+	bool prefabPreviewHovered = false;
+
+	if (ImGui::BeginDragDropTarget())
+	{
+		if (const ImGuiPayload *payload = ImGui::AcceptDragDropPayload(
+			"PREFAB_PATH",
+			ImGuiDragDropFlags_AcceptBeforeDelivery))
+		{
+			if (payload->Data != nullptr && payload->DataSize > 0)
+			{
+				const ImVec2 viewSize = { imageMax.x - imageMin.x, imageMax.y - imageMin.y };
+				if (viewSize.x > 0.0f && viewSize.y > 0.0f)
+				{
+					const ImVec2 mousePos = ImGui::GetIO().MousePos;
+					const glm::vec2 mousePosInView = {
+						(mousePos.x - imageMin.x) / viewSize.x,
+						(mousePos.y - imageMin.y) / viewSize.y
+					};
+
+					if (auto scene = m_editorContext->GetActiveScene().lock())
+					{
+						std::vector<std::weak_ptr<DNode>> ignoredNodes = GetPreviewIgnoredNodes(m_prefabPreviewNode);
+
+						const Math::Ray viewRay = camera.GetViewRay(mousePosInView);
+						Math::RayHit hit{};
+						scene->RaycastNode(viewRay, &hit, &ignoredNodes);
+
+						const glm::vec3 position = hit.didHit
+							? hit.point
+							: viewRay.pos + viewRay.dir * m_cameraPivotRadius;
+
+						if (m_prefabPreviewNode && m_prefabPreviewScene.lock() != scene)
+						{
+							RemovePrefabPreview();
+						}
+
+						if (!m_prefabPreviewNode)
+						{
+							m_prefabPreviewNode = scene->LoadNodeFromFile(
+								static_cast<const char *>(payload->Data),
+								position
+							);
+							m_prefabPreviewScene = scene;
+						}
+						else
+						{
+							m_prefabPreviewNode->GetTransform().SetPosition(position);
+						}
+
+						if (payload->IsDelivery())
+						{
+							m_prefabPreviewNode.reset();
+							m_prefabPreviewScene.reset();
+						}
+						else
+						{
+							prefabPreviewHovered = true;
+						}
+					}
+				}
+			}
+		}
+		ImGui::EndDragDropTarget();
+	}
+
+	const bool resourcePreviewHovered = HandleResourceDrop(imageMin, imageMax);
+
+	if (m_prefabPreviewNode && !prefabPreviewHovered && !resourcePreviewHovered)
+	{
+		RemovePrefabPreview();
+	}
 
 	if (isWindowFocused)
 	{
@@ -528,7 +727,7 @@ void SceneViewWindow::RenderEditorView()
 
 		if (m_cameraLookToggled)
 		{
-			controller.Update(viewCenter.x, viewCenter.y);
+			controller.Update();
 		}
 
 		// Camera snaping
@@ -650,6 +849,45 @@ void SceneViewWindow::RenderEditorView()
 				}
 
 				n->GetTransform().SetPosition(putPos, DTransform::Space::World);
+
+				// Rotate after snap
+				if (input.KeyHeld(Key::KeyShift) && hit.didHit)
+				{
+					glm::vec3 newUp = glm::normalize(hit.normal);
+					glm::vec3 oldForward = glm::vec3(0.0f, 0.0f, 1.0f);
+
+					// Project old forward onto the new surface plane
+					glm::vec3 newForward = oldForward - glm::dot(oldForward, newUp) * newUp;
+					if (glm::length(newForward) < 0.001f)
+					{
+						// Edge case where forward was parallel to normal
+						glm::vec3 oldRight = glm::vec3(1.0f, 0.0f, 0.0f);
+						newForward = glm::cross(newUp, oldRight);
+					}
+					newForward = glm::normalize(newForward);
+
+					// Calcualte the new right vector and recalculate new forwad
+					glm::vec3 newRight = glm::normalize(glm::cross(newForward, newUp));
+					newForward = glm::normalize(glm::cross(newUp, newRight));
+
+					glm::mat3 rotationMatrix(newRight, newUp, -newForward);
+					glm::quat newRotation = glm::quat_cast(rotationMatrix);
+
+					// Apply rotation
+					n->GetTransform().SetRotation(newRotation);
+
+					DebugDraw::DrawRay(
+						n->GetTransform().GetPosition(),
+						n->GetTransform().GetUp(),
+						glm::vec4(1.0f, 1.0f, 1.0f, 1.0f),
+						false
+					);
+				}
+				else if (input.KeyHeld(Key::KeyShift) && !hit.didHit)
+				{
+					// Apply rotation
+					n->GetTransform().SetRotation(n->GetTransform().GetUp());
+				}
 			}
 		}
 	}
@@ -667,7 +905,7 @@ void SceneViewWindow::RenderEditorView()
 	if (!isDragging)
 	{
 		if (m_hoveringSceneView && !m_cameraLookToggled && !m_usingGizmo && !m_hoveringGizmo && !m_hoveringPlayButton
-			&& !input.KeyHeld(Key::KeyLALT) && m_cameraDrag == CameraDrag::None && input.MousePressed(Mouse::LMB))
+			&& !input.KeyHeld(Key::KeyLALT) && !input.MouseHeld(Mouse::MB4) && m_cameraDrag == CameraDrag::None && input.MousePressed(Mouse::LMB))
 		{
 			isDragging = true;
 			dragStartPos = ImGui::GetIO().MousePos;
@@ -804,8 +1042,8 @@ void SceneViewWindow::RenderEditorView()
 							}
 							else
 							{
-								interactionState.ClearNodeSelection();
 								interactionState.SelectNode(hitNode);
+								m_editorContext->SetNodeScrollFocus(hitNode);
 							}
 						}
 						else if (!additiveSelection)
@@ -853,37 +1091,7 @@ void SceneViewWindow::RenderEditorView()
 
 	RenderImGuizmo(camViewRectMin, camViewRectMax);
 
-	// Render play button
-	{
-		ImVec2 buttonSize = ImVec2(30, 30);
-		ImVec2 buttonPos = ImVec2(
-			camViewRectMin.x + camSize.x * 0.5f - buttonSize.x - 10,
-			camViewRectMin.y + 10
-		);
-		ImVec2 stopButtonPos = ImVec2(
-			camViewRectMin.x + camSize.x * 0.5f - buttonSize.x + 30,
-			camViewRectMin.y + 10
-		);
-
-		// Make green
-		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.0f, 0.7f, 0.0f, 1.0f));
-		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.2f, 0.6f, 0.2f, 1.0f));
-		ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.4f, 0.7f, 0.4f, 1.0f));
-		ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.0f, 0.0f, 0.0f, 1.0f));
-
-		ImGui::SetCursorScreenPos(buttonPos);
-		if (ImGui::Button(ICON_LC_PLAY "##PlayButton", buttonSize))
-		{
-			// Save scene before playing
-			m_json = serializer.SerializeScene(m_editorContext->GetActiveScene().lock());
-
-			EngineFlagsOwner::SetUpdateFlags(UpdateFlags::PlayModeFlags);
-		}
-
-		ImGui::PopStyleColor(4);
-
-		m_hoveringPlayButton = ImGui::IsItemHovered();
-	}
+	RenderPlayControls(camViewRectMin, camSize);
 
 	RenderOverlayQueue();
 
@@ -903,6 +1111,7 @@ void SceneViewWindow::RenderGameView()
 
 	ImVec2 camSize, camViewPos, camViewRectMin, camViewRectMax;
 
+	bool gameViewHovered = false;
 	std::shared_ptr<DCamera> camera = m_editorContext->GetGameCamera().lock();
 
 	if (m_cameraLookToggled)
@@ -983,12 +1192,11 @@ void SceneViewWindow::RenderGameView()
 		ImGui::SetCursorPos(camViewPos);
 		ImGui::BeginChild("CameraViewChild", camSize, ImGuiChildFlags_None, ImGuiWindowFlags_NoDecoration);
 		{
-			ImTextureRef camViewTexture = static_cast<VkDescriptorSet>(
-				Graphics::VK::IntermediaryStorage::GetInstance().GetImGuiTextureAt(camera->GetTextureIndex())
-				);
+			ImTextureRef camViewTexture = ImTextureRef(Common::ImGuiTextureId(camera->GetTarget().id));
 
 			// Render the camera view texture to the scene view window
 			ImGui::Image(camViewTexture, camSize, ImVec2(0, 0), ImVec2(1, 1));
+			gameViewHovered = ImGui::IsItemHovered();
 		}
 	}
 
@@ -1022,86 +1230,114 @@ void SceneViewWindow::RenderGameView()
 		}
 	}
 
-	// Render pause/stop buttons
-	{
-		ImVec2 buttonSize = ImVec2(30, 30);
-		ImVec2 buttonPos = ImVec2(
-			camViewRectMin.x + camSize.x * 0.5f - buttonSize.x - 10,
-			camViewRectMin.y + 10
-		);
-		ImVec2 stopButtonPos = ImVec2(
-			camViewRectMin.x + camSize.x * 0.5f - buttonSize.x + 30,
-			camViewRectMin.y + 10
-		);
-
-		ImGui::BeginGroup();
-
-		if (EngineFlagsOwner::GetUpdateFlags() == UpdateFlags::PlayModeFlags)
-		{
-			// Make orange
-			ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.8f, 0.48f, 0.0f, 1.0f));
-			ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.7f, 0.42f, 0.0f, 1.0f));
-			ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.49f, 0.34f, 0.31f, 1.0f));
-			ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.0f, 0.0f, 0.0f, 1.0f));
-
-			ImGui::SetCursorScreenPos(buttonPos);
-			if (ImGui::Button(ICON_LC_PAUSE "##PauseButton", buttonSize))
-			{
-				auto flags = UpdateFlags::EditorFlags;
-				flags |= UpdateFlags::InPlayMode;		// Enable InPlayMode flag so that the game state is preserved when paused
-				flags &= ~UpdateFlags::SkipAutoRender;	// Disable SkipAutoRender flag so that the game state is still rendered while paused
-
-				EngineFlagsOwner::SetUpdateFlags(flags);
-			}
-
-			ImGui::PopStyleColor(4);
-		}
-		else
-		{
-			// Make green
-			ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.0f, 0.7f, 0.0f, 1.0f));
-			ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.2f, 0.6f, 0.2f, 1.0f));
-			ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.4f, 0.7f, 0.4f, 1.0f));
-			ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.0f, 0.0f, 0.0f, 1.0f));
-
-			ImGui::SetCursorScreenPos(buttonPos);
-			if (ImGui::Button(ICON_LC_PLAY "##PlayButton", buttonSize))
-			{
-				EngineFlagsOwner::SetUpdateFlags(UpdateFlags::PlayModeFlags);
-			}
-
-			ImGui::PopStyleColor(4);
-		}
-
-		// Make red
-		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.7f, 0.0f, 0.0f, 1.0f));
-		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.6f, 0.2f, 0.2f, 1.0f));
-		ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.5f, 0.3f, 0.3f, 1.0f));
-		ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.0f, 0.0f, 0.0f, 1.0f));
-
-		ImGui::SetCursorScreenPos(stopButtonPos);
-		if (ImGui::Button(ICON_LC_SQUARE_X "##StopButton", buttonSize))
-		{
-			EngineFlagsOwner::SetUpdateFlags(UpdateFlags::EditorFlags);
-
-			// Reset the scene
-			std::string sceneName = m_editorContext->GetActiveScene().lock()->GetName();
-			m_editorContext->GetActiveScene().lock()->SetActive(false);
-			m_editorContext->CreateNewScene(sceneName);
-			m_editorContext->SetActiveScene(sceneName);
-			serializer.DeserializeScene(m_json, m_editorContext->GetActiveScene().lock());
-		}
-
-		ImGui::PopStyleColor(4);
-
-		ImGui::EndGroup();
-
-		m_hoveringPlayButton = ImGui::IsItemHovered();
-	}
+	RenderPlayControls(camViewRectMin, camSize);
 
 	RenderOverlayQueue();
 
 	ImGui::EndChild();
+
+	// the play controls are drawn over the view, so the cursor over them is not over the view
+	if (camera && gameViewHovered && !m_hoveringPlayButton)
+	{
+		Common::DisplayedTargets::Show(camera->GetTarget().id, {
+			.min = { camViewRectMin.x, camViewRectMin.y },
+			.max = { camViewRectMax.x, camViewRectMax.y }
+			});
+		
+		for (const auto &camOwner : camera->GetOverlayCameras())
+		{
+			const auto cam = camOwner.lock()->GetComponent<Droplet::Scene::CameraComponent>();
+			if (!cam)
+				continue;
+			
+			Common::DisplayedTargets::Show(cam->GetTarget().id, {
+				.min = { camViewRectMin.x, camViewRectMin.y },
+				.max = { camViewRectMax.x, camViewRectMax.y }
+				});
+		}
+	}
+}
+
+void SceneViewWindow::RenderPlayControls(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewSize)
+{
+	ImVec2 buttonSize = ImVec2(30, 30);
+	ImVec2 buttonPos = ImVec2(
+		p_sceneViewMin.x + p_sceneViewSize.x * 0.5f - buttonSize.x - 10,
+		p_sceneViewMin.y + 10
+	);
+	ImVec2 stopButtonPos = ImVec2(
+		p_sceneViewMin.x + p_sceneViewSize.x * 0.5f - buttonSize.x + 30,
+		p_sceneViewMin.y + 10
+	);
+
+	if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode))
+	{
+		//ImGui::BeginDisabled(!m_editorContext->GetActiveScene().lock()->AreResourcesLoaded());
+
+		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.0f, 0.7f, 0.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.2f, 0.6f, 0.2f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.4f, 0.7f, 0.4f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.0f, 0.0f, 0.0f, 1.0f));
+
+		ImGui::SetCursorScreenPos(buttonPos);
+
+		if (ImGui::Button(ICON_LC_PLAY "##PlayButton", buttonSize))
+		{
+			/*if (m_editorContext->GetActiveScene().lock()->AreResourcesLoaded())
+				m_editorContext->EnterPlayMode();*/
+			m_editorContext->EnterPlayMode();
+		}
+
+		ImGui::PopStyleColor(4);
+		m_hoveringPlayButton = ImGui::IsItemHovered();
+		//ImGui::EndDisabled();
+		return;
+	}
+
+	ImGui::BeginGroup();
+
+	std::string icon = "";
+	if (m_editorContext->IsPaused())
+	{
+		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.0f, 0.7f, 0.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.2f, 0.6f, 0.2f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.4f, 0.7f, 0.4f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.0f, 0.0f, 0.0f, 1.0f));
+		icon = ICON_LC_PLAY;
+	}
+	else
+	{
+		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.8f, 0.48f, 0.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.7f, 0.42f, 0.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.49f, 0.34f, 0.31f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.0f, 0.0f, 0.0f, 1.0f));
+		icon = ICON_LC_PAUSE;
+	}
+
+	ImGui::SetCursorScreenPos(buttonPos);
+	if (ImGui::Button((icon + "##PauseButton").c_str(), buttonSize))
+	{
+		m_editorContext->PausePlayMode();
+	}
+
+	ImGui::PopStyleColor(4);
+
+	ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.7f, 0.0f, 0.0f, 1.0f));
+	ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.6f, 0.2f, 0.2f, 1.0f));
+	ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.5f, 0.3f, 0.3f, 1.0f));
+	ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.0f, 0.0f, 0.0f, 1.0f));
+
+	ImGui::SetCursorScreenPos(stopButtonPos);
+	if (ImGui::Button(ICON_LC_SQUARE_X "##StopButton", buttonSize))
+	{
+		m_editorContext->ExitPlayMode();
+	}
+
+	ImGui::PopStyleColor(4);
+
+	ImGui::EndGroup();
+
+	m_hoveringPlayButton = ImGui::IsItemHovered();
 }
 
 void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMax)
@@ -1143,6 +1379,13 @@ void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMa
 			glm::mat4 nodeMat = node.lock()->GetTransform().GetMatrix(DTransform::Space::World);
 			Math::OBB nodeOBB = node.lock()->GetBounds()->GetTransformedOBB(nodeMat);
 
+
+			DebugDraw::DrawBox(
+				nodeOBB,
+				glm::vec4(1.0f, 1.0f, 1.0f, 0.25f),
+				false, true
+			);
+
 			DebugDraw::DrawBox(
 				nodeOBB,
 				glm::vec4(1.0f, 1.0f, 1.0f, 1.0f),
@@ -1159,10 +1402,67 @@ void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMa
 		const auto &allSelected = interactionState.GetSelectedNodes();
 		std::vector<std::weak_ptr<DNode>> manipulated = GetManipulatableSelection(allSelected);
 
-		// TODO: Make this configurable by the user
 		ImGuizmo::OPERATION currentOperation = static_cast<ImGuizmo::OPERATION>(EditorConfig::LoadInt("manipulateOperation", 0));
 		ImGuizmo::MODE manipulateSpace = (ImGuizmo::MODE)EditorConfig::LoadInt("manipulateSpace", 0);
 		bool useBounds = EditorConfig::LoadBool("manipulateBounds", false);
+
+		// Snapping follows the "Snap Enabled" setting, inverted while Alt is held. ImGuizmo takes a single snap array
+		// per call, so the increment is chosen by the handle being dragged (or hovered, before the drag starts) to support Universal mode.
+		const TransformSnapSettings snapSettings = TransformSnapSettings::Load();
+		const bool snapActive = snapSettings.IsActive(ImGui::GetIO().KeyAlt);
+
+		SnapCategory snapCategory = SnapCategory::None;
+		float snapValues[3] = { 0.0f, 0.0f, 0.0f };
+		if (snapActive)
+		{
+			const ImGuizmo::MOVETYPE moveType = ImGuizmo::IsUsing() ? ImGuizmo::GetActiveMoveType() : ImGuizmo::GetHoveredMoveType();
+
+			float increment = 0.0f;
+			switch (moveType)
+			{
+			case ImGuizmo::MT_MOVE_X:
+			case ImGuizmo::MT_MOVE_Y:
+			case ImGuizmo::MT_MOVE_Z:
+			case ImGuizmo::MT_MOVE_YZ:
+			case ImGuizmo::MT_MOVE_ZX:
+			case ImGuizmo::MT_MOVE_XY:
+			case ImGuizmo::MT_MOVE_SCREEN:
+				snapCategory = SnapCategory::Translate;
+				increment = snapSettings.translate;
+				break;
+
+			case ImGuizmo::MT_ROTATE_X:
+			case ImGuizmo::MT_ROTATE_Y:
+			case ImGuizmo::MT_ROTATE_Z:
+			case ImGuizmo::MT_ROTATE_SCREEN:
+				snapCategory = SnapCategory::Rotate;
+				increment = snapSettings.rotate;
+				break;
+
+			case ImGuizmo::MT_SCALE_X:
+			case ImGuizmo::MT_SCALE_Y:
+			case ImGuizmo::MT_SCALE_Z:
+			case ImGuizmo::MT_SCALE_XYZ:
+				snapCategory = SnapCategory::Scale;
+				increment = snapSettings.scale;
+				break;
+
+			default:
+				break;
+			}
+
+			snapValues[0] = snapValues[1] = snapValues[2] = increment;
+		}
+
+		// Relative snapping is applied by ImGuizmo itself, measured from the transform at the start of the drag.
+		// Absolute snapping snaps the result after each frame. The gizmo then works on an unsnapped copy of the
+		// matrix, so small drags accumulate instead of stalling on the grid.
+		const bool absoluteMode = snapSettings.absolute;
+		const bool absoluteSnap = snapActive && absoluteMode && snapCategory != SnapCategory::None;
+		const float *snap = (snapActive && !absoluteMode && snapCategory != SnapCategory::None) ? snapValues : nullptr;
+
+		float boundsSnapValues[3] = { snapSettings.bounds, snapSettings.bounds, snapSettings.bounds };
+		const float *boundsSnap = (snapActive && snapSettings.bounds > 0.0f) ? boundsSnapValues : nullptr;
 
 		if (manipulated.size() == 1)
 		{
@@ -1174,8 +1474,10 @@ void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMa
 			// If bounds should be active
 			float *bounds = useBounds ? &(aabb[0].x) : nullptr;
 
-			glm::mat4 nodeMatrix = selectedNode->GetTransform().GetMatrix(DTransform::Space::World);
+			glm::mat4 nodeMatrix = (absoluteMode && ImGuizmo::IsUsing()) ? m_gizmoRawMatrix : selectedNode->GetTransform().GetMatrix(DTransform::Space::World);
 			glm::mat4 deltaMatrix = glm::mat4(1.0f);
+
+			ImGuizmo::AllowAxisFlip(false);
 
 			bool result = ImGuizmo::Manipulate(
 				&(camViewMat[0][0]),	// View matrix
@@ -1184,10 +1486,19 @@ void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMa
 				manipulateSpace,		// Space
 				&(nodeMatrix[0][0]),	// Matrix to manipulate
 				&(deltaMatrix[0][0]),	// Output delta matrix
-				nullptr,				// Optional snap values
+				snap,					// Optional snap values
 				bounds,					// Optional bounds
-				nullptr					// Optional bounds snap values
+				boundsSnap				// Optional bounds snap values
 			);
+
+			if (absoluteMode)
+			{
+				m_gizmoRawMatrix = nodeMatrix;
+				if (result && absoluteSnap)
+				{
+					SnapMatrixAbsolute(nodeMatrix, snapCategory, snapSettings);
+				}
+			}
 
 			if (result)
 			{
@@ -1222,16 +1533,28 @@ void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMa
 				glm::vec3 pivot = glm::vec3(m_groupGizmoMatrix[3]);
 				if (!ImGuizmo::IsUsing())
 				{
+					Math::AABB fulSelectBox{ 
+						pivot + (m_groupGizmoBounds[0] + m_groupGizmoBounds[1]) * 0.5f, 
+						(m_groupGizmoBounds[1] - m_groupGizmoBounds[0]) * 0.5f
+					};
+
 					DebugDraw::DrawBox(
-						Math::OBB(pivot + (m_groupGizmoBounds[0] + m_groupGizmoBounds[1]) * 0.5f, (m_groupGizmoBounds[1] - m_groupGizmoBounds[0]) * 0.5f, glm::mat3(1.0f)),
-						glm::vec4(1.0f, 0.8f, 0.2f, 1.0f),
+						fulSelectBox,
+						glm::vec4(1.0f, 0.8f, 0.2f, 0.5f),
 						true, true
+					);
+
+					DebugDraw::DrawBox(
+						fulSelectBox,
+						glm::vec4(1.0f, 0.8f, 0.2f, 0.15f),
+						false, true
 					);
 				}
 
 				float *bounds = useBounds ? &(m_groupGizmoBounds[0].x) : nullptr;
 
 				glm::mat4 oldMatrix = m_groupGizmoMatrix;
+				glm::mat4 gizmoMatrix = (absoluteMode && ImGuizmo::IsUsing()) ? m_gizmoRawMatrix : m_groupGizmoMatrix;
 				glm::mat4 deltaMatrix = glm::mat4(1.0f);
 
 				bool result = ImGuizmo::Manipulate(
@@ -1239,12 +1562,22 @@ void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMa
 					&(camProjMat[0][0]),
 					currentOperation,
 					manipulateSpace,
-					&(m_groupGizmoMatrix[0][0]),
+					&(gizmoMatrix[0][0]),
 					&(deltaMatrix[0][0]),
-					nullptr,
+					snap,
 					bounds,
-					nullptr
+					boundsSnap
 				);
+
+				if (absoluteMode)
+				{
+					m_gizmoRawMatrix = gizmoMatrix;
+					if (result && absoluteSnap)
+					{
+						SnapMatrixAbsolute(gizmoMatrix, snapCategory, snapSettings);
+					}
+				}
+				m_groupGizmoMatrix = gizmoMatrix;
 
 				if (result)
 				{
@@ -1285,7 +1618,7 @@ void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMa
 
 		glm::mat4 editedView = camViewMat;
 		ImGuizmo::ViewManipulate(
-			&editedView[0][0], 
+			&editedView[0][0],
 			m_cameraPivotRadius, 
 			viewGizmoPos, 
 			ImVec2(viewGizmoSize, viewGizmoSize), 
@@ -1304,6 +1637,8 @@ void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMa
 
 			camera.SetPosition(glm::vec3(world[3]));
 			camera.SetOrientation(forward, up);
+
+			ApplyCameraPivot();
 		}
 
 		if (ImGuizmo::IsViewManipulateHovered() || ImGuizmo::IsUsingViewManipulate())
@@ -1331,18 +1666,20 @@ void SceneViewWindow::RenderOverlayQueue()
 	auto &overlay = ViewOverlayUI::Get();
 	auto &queue = overlay.GetQueue();
 
-	for (const auto &item : queue)
+	int index = 0;
+	for (const auto &[duration, item] : queue)
 	{
+		ImGui::PushID(index++);
 		item();
+		ImGui::PopID();
 	}
 
-	overlay.ClearQueue();
+	overlay.UpdateQueue();
 
 	ImGui::EndGroup();
 	ImGui::PopID();
 
 	ImGui::Unindent(c_overlayIndent);
-	//ImGui::SetCursorPos(cPos);
 }
 
 void SceneViewWindow::ProcessCameraControls(float p_viewWidth)
@@ -1362,26 +1699,7 @@ void SceneViewWindow::ProcessCameraControls(float p_viewWidth)
 	// Focus: frame the selection while keeping the camera orientation
 	if (active && hasSelection && input.KeyPressed(Key::KeyF) && !imGuiWantKeyboard)
 	{
-		glm::vec3 center = glm::vec3(0.0f);
-		float selectionRadius = 0.0f;
-		ComputeFocusSphere(interactionState.GetSelectedNodes(), center, selectionRadius);
-
-		// Distance used to scale panning and zooming, so they feel the same regardless of scene scale
-		constexpr float c_defaultDistance = 8.0f;
-		float distance = hasSelection ? glm::length(center - camera.GetPosition()) : c_defaultDistance;
-		distance = std::max(distance, 0.1f);
-
-		const float halfFovH = glm::radians(camera.GetFOV()) * 0.5f;
-		const float aspect = std::max(camera.GetAspect(), 0.001f);
-		const float halfFovV = std::atan(std::tan(halfFovH) / aspect);
-		const float halfFov = std::max(std::min(halfFovH, halfFovV), 0.01f);
-
-		const float focusRadius = std::max(selectionRadius, 0.5f);
-		const float focusDistance = focusRadius / std::sin(halfFov) * 1.1f;
-
-		SetCameraPivot(center, focusDistance);
-		ApplyCameraPivot();
-
+		m_editorContext->SetFocusCameraOnSelection(true);
 		m_cameraDrag = CameraDrag::None;
 		return;
 	}
@@ -1391,7 +1709,7 @@ void SceneViewWindow::ProcessCameraControls(float p_viewWidth)
 	{
 		if (active && m_hoveringSceneView)
 		{
-			if (input.KeyHeld(Key::KeyLALT) && input.MousePressed(Mouse::LMB))
+			if ((input.KeyHeld(Key::KeyLALT) || input.MouseHeld(Mouse::MB4)) && input.MousePressed(Mouse::LMB))
 			{
 				m_cameraDrag = CameraDrag::Orbit;
 			}
@@ -1412,7 +1730,7 @@ void SceneViewWindow::ProcessCameraControls(float p_viewWidth)
 	if (m_cameraDrag == CameraDrag::Orbit && m_skipMouseDeltas == 0)
 	{
 		// Rotate around the pivot, keeping the distance to it
-		constexpr float C_ORBIT_SENSITIVITY = 0.15f; // TODO: Make configurable
+		constexpr float C_ORBIT_SENSITIVITY = 0.15f; // TODO: (EDITOR) Make configurable
 
 		camera.Rotate(
 			-input.GetDeltaMouseX() * C_ORBIT_SENSITIVITY, 
@@ -1425,7 +1743,7 @@ void SceneViewWindow::ProcessCameraControls(float p_viewWidth)
 	}
 	else if (m_cameraDrag == CameraDrag::Pan)
 	{
-		constexpr float C_PAN_SENSITIVITY = 1.0f; // TODO: Make configurable
+		constexpr float C_PAN_SENSITIVITY = 1.0f; // TODO: (EDITOR) Make configurable
 
 		// Pan in the plane perpendicular to the camera's forward direction
 		if (p_viewWidth > 0.0f && m_skipMouseDeltas == 0)
@@ -1441,20 +1759,20 @@ void SceneViewWindow::ProcessCameraControls(float p_viewWidth)
 	}
 	else if (m_hoveringSceneView && io.MouseWheel != 0.0f)
 	{
-		constexpr float C_SCROLL_STEP = 0.1f; // TODO: Make configurable
+		constexpr float C_SCROLL_STEP = 0.1f; // TODO: (EDITOR) Make configurable
 
-		if (input.KeyHeld(Key::KeyLALT))
-		{
-			// Zoom towards the pivot by changing the pivot radius
-			float step = 1.0f - (io.MouseWheel * C_SCROLL_STEP);
-			SetCameraPivot(m_cameraPivot, m_cameraPivotRadius * step);
-			ApplyCameraPivot();
-		}
-		else
+		if (input.KeyHeld(Key::KeyLALT) || input.MouseHeld(Mouse::MB4))
 		{
 			// Move along camera view direction, leaving the pivot radius unchanged.
 			float step = io.MouseWheel * m_cameraPivotRadius * C_SCROLL_STEP;
 			SetCameraPivot(m_cameraPivot + (camera.GetForward() * step), m_cameraPivotRadius);
+			ApplyCameraPivot();
+		}
+		else
+		{
+			// Zoom towards the pivot by changing the pivot radius
+			float step = 1.0f - (io.MouseWheel * C_SCROLL_STEP);
+			SetCameraPivot(m_cameraPivot, m_cameraPivotRadius * step);
 			ApplyCameraPivot();
 		}
 
@@ -1497,11 +1815,156 @@ void SceneViewWindow::DrawCameraPivot() const
 	DebugDraw::DrawLine(m_cameraPivot - glm::vec3(0.0f, 0.0f, 0.1f), m_cameraPivot + glm::vec3(0.0f, 0.0f, 0.1f), glm::vec4(0, 0, 1, 1), false);
 }
 
+bool SceneViewWindow::HandleResourceDrop(const ImVec2 &p_imageMin, const ImVec2 &p_imageMax)
+{
+	bool previewHovered = false;
+
+	if (ImGui::BeginDragDropTarget())
+	{
+		bool isDelivery = false;
+		const Droplet::Editor::ResourceDropEntries entries = Droplet::Editor::AcceptResourceDrop(isDelivery);
+		const ImVec2 viewSize = { p_imageMax.x - p_imageMin.x, p_imageMax.y - p_imageMin.y };
+
+		if (!entries.empty() && viewSize.x > 0.0f && viewSize.y > 0.0f)
+		{
+			if (auto scene = m_editorContext->GetActiveScene().lock())
+			{
+				if (m_prefabPreviewNode && m_prefabPreviewScene.lock() != scene)
+				{
+					RemovePrefabPreview();
+				}
+
+				const ImVec2 mousePos = ImGui::GetIO().MousePos;
+				const glm::vec2 mousePosInView = {
+					(mousePos.x - p_imageMin.x) / viewSize.x,
+					(mousePos.y - p_imageMin.y) / viewSize.y
+				};
+
+				auto ignoredNodes = GetPreviewIgnoredNodes(m_prefabPreviewNode);
+				const Math::Ray viewRay = m_editorContext->GetEditorCamera().GetViewRay(mousePosInView);
+				Math::RayHit hit{};
+				const std::shared_ptr<DNode> hitNode = scene->RaycastNode(viewRay, &hit, &ignoredNodes).lock();
+
+				// Meshes never replace an existing node's mesh here; they always spawn a new node
+				const bool hasMesh = std::any_of(entries.begin(), entries.end(),
+					[](const MetaEntry *p_entry) { return p_entry->type == StaticResourceType::Mesh; });
+
+				if (hitNode && !hasMesh && Droplet::Editor::CanApplyResources(*hitNode, entries))
+				{
+					// Applied only on release; hovering just highlights the target
+					Droplet::Editor::DrawResourceDropHighlight(*hitNode, true);
+					if (isDelivery)
+					{
+						Droplet::Editor::ApplyResources(*hitNode, entries);
+					}
+				}
+				else
+				{
+					// The first mesh spawns a preview node that follows the cursor, as prefabs do; other resources are applied to it
+					const MetaEntry *meshEntry = nullptr;
+					Droplet::Editor::ResourceDropEntries spawnEntries;
+					for (const MetaEntry *entry : entries)
+					{
+						if (entry->type == StaticResourceType::Mesh)
+						{
+							if (meshEntry)
+							{
+								continue;
+							}
+							meshEntry = entry;
+						}
+						spawnEntries.push_back(entry);
+					}
+
+					if (meshEntry)
+					{
+						const glm::vec3 position = hit.didHit
+							? hit.point
+							: viewRay.pos + viewRay.dir * m_cameraPivotRadius;
+
+						if (!m_prefabPreviewNode)
+						{
+							m_prefabPreviewNode = scene->AddNode(meshEntry->displayName);
+							m_prefabPreviewScene = scene;
+							m_prefabPreviewNode->AttachComponent("MeshComponent");
+							Droplet::Editor::ApplyResources(*m_prefabPreviewNode, spawnEntries);
+						}
+
+						m_prefabPreviewNode->GetTransform().SetPosition(position);
+
+						if (isDelivery)
+						{
+							m_prefabPreviewNode.reset();
+							m_prefabPreviewScene.reset();
+						}
+						else
+						{
+							previewHovered = true;
+						}
+					}
+					else if (hitNode)
+					{
+						Droplet::Editor::DrawResourceDropHighlight(*hitNode, false);
+					}
+				}
+			}
+		}
+
+		ImGui::EndDragDropTarget();
+	}
+
+	return previewHovered;
+}
+
+void SceneViewWindow::RemovePrefabPreview()
+{
+	if (m_prefabPreviewNode)
+	{
+		if (auto scene = m_prefabPreviewScene.lock())
+		{
+			const auto &roots = scene->GetRoots();
+			if (std::find(roots.begin(), roots.end(), m_prefabPreviewNode) != roots.end())
+			{
+				scene->RemoveRoot(m_prefabPreviewNode);
+			}
+		}
+
+		m_prefabPreviewNode.reset();
+	}
+
+	m_prefabPreviewScene.reset();
+}
+
+void SceneViewWindow::FocusCameraOnSelection()
+{
+	auto &camera = m_editorContext->GetEditorCamera();
+	auto &interactionState = m_editorContext->GetInteractionState();
+
+	glm::vec3 center = glm::vec3(0.0f);
+	float selectionRadius = 0.0f;
+	ComputeFocusSphere(interactionState.GetSelectedNodes(), center, selectionRadius);
+
+	// Distance used to scale panning and zooming, so they feel the same regardless of scene scale
+	constexpr float c_defaultDistance = 8.0f;
+	float distance = interactionState.HasSelection() ? glm::length(center - camera.GetPosition()) : c_defaultDistance;
+	distance = std::max(distance, 0.1f);
+
+	const float halfFovH = glm::radians(camera.GetFOV()) * 0.5f;
+	const float aspect = std::max(camera.GetAspect(), 0.001f);
+	const float halfFovV = std::atan(std::tan(halfFovH) / aspect);
+	const float halfFov = std::max(std::min(halfFovH, halfFovV), 0.01f);
+
+	const float focusRadius = std::max(selectionRadius, 0.5f);
+	const float focusDistance = focusRadius / std::sin(halfFov) * 1.1f;
+
+	SetCameraPivot(center, focusDistance);
+	ApplyCameraPivot();
+}
+
 void SceneViewWindow::UpdateRenderTarget(uint32_t width, uint32_t height) const
 {
-	Graphics::VK::IntermediaryStorage::GetInstance().UpdateImGuiRenderTarget(
-		m_editorContext->GetEditorCamera().GetTargetIndex(), 
-		m_editorContext->GetEditorCamera().GetTextureIndex(), 
-		width, height
-	);
+	// same id, new size: the renderer replaces the image on the next frame
+	RenderTargetDesc target = m_editorContext->GetEditorCamera().GetTarget();
+	target.extent = { width, height };
+	m_editorContext->GetEditorCamera().SetTarget(target);
 }

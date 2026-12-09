@@ -7,7 +7,10 @@
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Component.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
+#include <SceneSystem/Serialization/SceneSerializer.hpp>
 #include <EditorShortcuts.hpp>
+#include <Editor/DragDropFields.hpp>
+#include <Scene/ResourceDropTarget.hpp>
 #include <memory>
 
 
@@ -17,10 +20,11 @@ using namespace Droplet::Scene;
 namespace
 {
     /// @brief Gets the nodes a drag of p_dragged should move. If the dragged node is part of a multi-selection, all
-    /// selected nodes are moved. Nodes whose ancestor is also moved are excluded, since they follow their ancestor.
+    /// selected nodes are moved.
     std::vector<std::weak_ptr<Node>> GetDraggedNodes(
         const InteractionState &p_state,
-        const std::weak_ptr<Node> &p_dragged)
+        const std::weak_ptr<Node> &p_dragged,
+        bool p_includeChildren = false)
     {
         std::vector<std::weak_ptr<Node>> candidates;
 
@@ -33,7 +37,13 @@ namespace
             candidates.push_back(p_dragged);
         }
 
+		if (p_includeChildren)
+		{
+			return candidates;
+		}
+
         std::vector<std::weak_ptr<Node>> result;
+		result.reserve(candidates.size());
 
         for (const auto &weakNode : candidates)
         {
@@ -75,7 +85,118 @@ namespace
 void HierarchyWindow::InitImpl()
 {   
     SetName("Node Hierarchy");
-    
+    ToggleToolbar(true);
+}
+
+void HierarchyWindow::RenderToolbar()
+{
+    auto scene = m_editorContext->GetActiveScene().lock();
+
+	bool isEnabled = true; //scene && !EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode);
+
+    if (ImGui::BeginMenu("Scene", isEnabled))
+    {
+        DrawSceneWindow();
+
+		ImGui::EndMenu();
+    }
+
+    if (ImGui::BeginMenu("Nodes", isEnabled))
+    {
+        bool collapseNodesOnLoad = EditorConfig::LoadBool("Editor.CollapseNodesOnLoad", false);
+        if (ImGui::Checkbox("Collapse Hierarchy", &collapseNodesOnLoad))
+        {
+            EditorConfig::StoreBool("Editor.CollapseNodesOnLoad", collapseNodesOnLoad);
+        }
+
+		ImGui::Separator();
+
+        std::weak_ptr<Node> newNode{};
+
+        if (ImGui::Button(ICON_LC_CIRCLE_PLUS" Add Empty Node " ))
+        {
+            newNode = scene->AddNode("Empty Node");
+        }
+
+        if (ImGui::Button(ICON_LC_FILE_BOX " Add Mesh Node " ))
+        {
+            newNode = scene->AddNode("Mesh Node");
+			newNode.lock()->AttachComponent("MeshComponent");
+        }
+
+        if (ImGui::Button(ICON_LC_CAMERA" Add Camera Node " ))
+        {
+            newNode = scene->AddNode("Camera Node");
+			newNode.lock()->AttachComponent("CameraComponent");
+        }
+
+        if (ImGui::Button(ICON_LC_FILE_CODE_CORNER " Add Script Node " ))
+        {
+            newNode = scene->AddNode("Script Node");
+			newNode.lock()->AttachComponent("ScriptComponent");
+        }
+
+        if (ImGui::Button(ICON_LC_ATOM " Add Physics Node " ))
+        {
+            newNode = scene->AddNode("Physics Node");
+			newNode.lock()->AttachComponent("PhysicsComponent");
+        }
+
+        if (ImGui::Button(ICON_LC_VOLUME_2 " Add Audio Emitter Node"))
+        {
+            newNode = scene->AddNode("Audio Emitter Node");
+            newNode.lock()->AttachComponent("AudioEmitterComponent");
+        }
+        
+        if (ImGui::Button(ICON_LC_TYPE " Add Text Node"))
+        {
+            newNode = scene->AddNode("Text Node");
+            newNode.lock()->AttachComponent("TextComponent");
+        }
+
+        if (ImGui::Button(ICON_LC_PARTY_POPPER " Add Particle Emitter Node"))
+        {
+            newNode = scene->AddNode("Particle Emitter Node");
+            newNode.lock()->AttachComponent("ParticleEmitterComponent");
+        }
+        
+        if (ImGui::Button(ICON_LC_APP_WINDOW " Add UI Node"))
+        {
+            newNode = scene->AddNode("UI node");
+            newNode.lock()->AttachComponent("UIElementComponent");
+        }
+
+		if (!newNode.expired())
+		{
+            m_editorContext->GetInteractionState().SelectNode(newNode, true);
+            m_editorContext->SetNodeScrollFocus(newNode);
+
+			// Move the new node to the center of the view
+			auto &editorCamera = m_editorContext->GetEditorCamera();
+			glm::vec3 position = editorCamera.GetPosition() + editorCamera.GetForward() * EditorConfig::LoadFloat("Editor.CameraPivotRadius", 8.0f);
+			newNode.lock()->GetTransform().SetPosition(position, Transform::Space::World);
+		}
+
+		ImGui::EndMenu();
+    }
+
+    if (ImGui::MenuItem(ICON_LC_CIRCLE_PLUS" Add Empty Node " , nullptr,false,isEnabled))
+    {
+        std::weak_ptr<Node> newNode{};
+        newNode = scene->AddNode("Empty Node");
+
+        m_editorContext->GetInteractionState().SelectNode(newNode, true);
+        m_editorContext->SetNodeScrollFocus(newNode);
+
+        // Move the new node to the center of the view
+        auto &editorCamera = m_editorContext->GetEditorCamera();
+        glm::vec3 position = editorCamera.GetPosition() + editorCamera.GetForward() * EditorConfig::LoadFloat("Editor.CameraPivotRadius", 8.0f);
+        newNode.lock()->GetTransform().SetPosition(position, Transform::Space::World);
+    }
+
+    ImGui::Separator();
+
+    ImGui::SearchBar(m_searchFilter, ImVec2(50.0f, 0.0f));
 }
 
 void HierarchyWindow::RenderImpl()
@@ -91,57 +212,15 @@ void HierarchyWindow::RenderImpl()
         return;
     }
 
-    ImGui::BeginDisabled(EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode));
-
-    ImGui::SetNextItemOpen(true, ImGuiCond_Once);
-    if (ImGui::TreeNode("Scene Selection"))
-    {
-        DrawSceneWindow();
-        ImGui::TreePop();
-    }
-
-    ImGui::EndDisabled();
-
-    if (ImGui::Button("Add Node"))
-    {
-        scene->AddNode("New Node");
-    }
-    ImGui::SameLine();
-
-    static std::vector < std::string> nodeFiles;
-    static std::string selectedNode;
-    const std::filesystem::path nodesDirectory = ROOT_PATH "/GameData/Prefabs/";
-    glm::vec3 cameraPos = m_editorContext->GetEditorCamera().GetPosition() + m_editorContext->GetEditorCamera().GetForward();
-
-    if (ImGui::Button("Add Node from file"))
-    {
-        RefreshLoadedNodes(nodeFiles);
-        ImGui::OpenPopup("Nodes");
-    }
-
-    if (ImGui::BeginPopup("Nodes"))
-    {
-        if (nodeFiles.empty())
-        {
-            ImGui::TextUnformatted("No saved nodes found.");
-        }
-        for (const std::string &nodeFile : nodeFiles)
-        {
-            if (ImGui::Selectable(nodeFile.c_str()))
-            {
-                selectedNode = nodeFile;
-                const std::string nodeName = std::filesystem::path(selectedNode).stem().string();
-                std::string filePath = nodesDirectory.string() + std::string(selectedNode);
-                scene->LoadNodeFromFile(filePath);
-                ImGui::CloseCurrentPopup();
-            }
-        }
-        ImGui::EndPopup();
-    }
-
-    ImGui::BeginDisabled(EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode));
-
     ImGui::SeparatorText(scene->GetName().c_str());
+
+    if (m_editorContext->IsEditingPrefab() && ImGui::Button("Close Prefab"))
+    {
+        m_editorContext->ClosePrefabEditing();
+        return;
+    }
+
+    //ImGui::BeginDisabled(EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode));
 
     // Reserve a thin strip on the left for dropping nodes as roots.
     const float rootDropWidth = 6.0f;
@@ -170,7 +249,7 @@ void HierarchyWindow::RenderImpl()
             if (draggedNode)
             {
                 // Remove all dragged nodes from their current parents, if any.
-                for (const auto &node : GetDraggedNodes(m_editorContext->GetInteractionState(), draggedNode->shared_from_this()))
+                for (const auto &node : GetDraggedNodes(m_editorContext->GetInteractionState(), draggedNode->shared_from_this(), true))
                 {
                     auto oldParent = node.lock()->GetParent();
 
@@ -181,6 +260,24 @@ void HierarchyWindow::RenderImpl()
                 }
             }
         }
+
+        if (const ImGuiPayload *payload =
+            ImGui::AcceptDragDropPayload("SCENE_NODE_MULTI"))
+        {
+            Node **draggedNodes = static_cast<Node **>(payload->Data);
+            size_t count = payload->DataSize / sizeof(Node *);
+            for (size_t i = 0; i < count; ++i)
+            {
+                if (auto draggedNodeShared = draggedNodes[i]->weak_from_this().lock())
+                {
+                    auto oldParent = draggedNodeShared->GetParent();
+                    if (!oldParent.expired())
+                    {
+                        oldParent.lock()->RemoveChild(draggedNodeShared, true);
+                    }
+                }
+            }
+		}
 
         ImGui::EndDragDropTarget();
     }
@@ -211,14 +308,25 @@ void HierarchyWindow::RenderImpl()
     m_visibleNodeRects.clear();
     m_rangeSelectTarget.reset();
 
-    ImGui::EndDisabled();
+    //ImGui::EndDisabled();
 
     for (const auto &root : scene->GetRoots())
     {
+        if (!m_searchFilter.empty())
+        {
+            std::string lowerName = root->GetName();
+            std::transform(lowerName.begin(), lowerName.end(), lowerName.begin(), ::tolower);
+
+            if (lowerName.find(m_searchFilter) == std::string::npos)
+            {
+                continue;
+            }
+        }
+
         DrawNode(root);
     }
 
-    ImGui::BeginDisabled(EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode));
+    //ImGui::BeginDisabled(EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode));
 
     // Resolve a shift-click range selection now that the display order of all nodes is known
     if (auto target = m_rangeSelectTarget.lock())
@@ -229,8 +337,7 @@ void HierarchyWindow::RenderImpl()
         const auto targetIt = std::find_if(
             m_visibleNodes.begin(),
             m_visibleNodes.end(),
-            [&target](const std::weak_ptr<Node> &p_node)
-            {
+            [&target](const std::weak_ptr<Node> &p_node) {
                 return p_node.lock() == target;
             });
 
@@ -238,8 +345,7 @@ void HierarchyWindow::RenderImpl()
             ? std::find_if(
                 m_visibleNodes.begin(),
                 m_visibleNodes.end(),
-                [&anchor](const std::weak_ptr<Node> &p_node)
-                {
+                [&anchor](const std::weak_ptr<Node> &p_node) {
                     return p_node.lock() == anchor;
                 })
             : m_visibleNodes.end();
@@ -289,7 +395,8 @@ void HierarchyWindow::RenderImpl()
                 {
                     for (const auto &weakNode : GetDraggedNodes(
                         m_editorContext->GetInteractionState(),
-                        draggedNodeShared))
+                        draggedNodeShared, 
+                        true))
                     {
                         auto node = weakNode.lock();
                         if (!node)
@@ -304,6 +411,23 @@ void HierarchyWindow::RenderImpl()
                     }
                 }
             }
+
+            if (const ImGuiPayload *payload = ImGui::AcceptDragDropPayload("SCENE_NODE_MULTI"))
+            {
+                Node **draggedNodes = static_cast<Node **>(payload->Data);
+                size_t count = payload->DataSize / sizeof(Node *);
+                for (size_t i = 0; i < count; ++i)
+                {
+                    if (auto draggedNodeShared = draggedNodes[i]->weak_from_this().lock())
+                    {
+                        auto oldParent = draggedNodeShared->GetParent();
+                        if (!oldParent.expired())
+                        {
+                            oldParent.lock()->RemoveChild(draggedNodeShared, true);
+                        }
+                    }
+                }
+			}
 
             ImGui::EndDragDropTarget();
         }
@@ -336,13 +460,6 @@ void HierarchyWindow::RenderImpl()
             if (node.lock() == m_newParent.lock() || m_newParent.lock()->IsDescendantOf(node.lock()))
             {
                 continue;
-            }
-
-            auto oldParent = node.lock()->GetParent();
-
-            if (!oldParent.expired())
-            {
-                oldParent.lock()->RemoveChild(node.lock(), true);
             }
 
             m_newParent.lock()->AddChild(node.lock(), true);
@@ -383,10 +500,43 @@ void HierarchyWindow::RenderImpl()
         m_editorContext->GetInteractionState().ClearNodeSelection();
     }
 
-    ImGui::EndDisabled();
+    if (!m_nodesToUnparent.empty())
+    {
+        for (const auto &weakNode : m_nodesToUnparent)
+        {
+            auto node = weakNode.lock();
+            if (!node)
+            {
+                continue;
+            }
+
+            if (auto parent = node->GetParent().lock())
+            {
+                parent->RemoveChild(node, true);
+            }
+        }
+
+        m_nodesToUnparent.clear();
+    }
+
+    if (!m_nodesToDuplicate.empty())
+    {
+        DuplicateNodes(*scene);
+    }
+
+    if (m_pasteRequested)
+    {
+        EditorShortcuts::GetInstance().PasteNodes(*m_editorContext, m_pasteParent);
+        m_pasteRequested = false;
+		m_pasteParent.reset();
+    }
+
+    DrawRenamePopup();
+
+    //ImGui::EndDisabled();
 }
 
-void Droplet::Editor::HierarchyWindow::RefreshLoadedScenes(std::vector<std::string> &p_sceneFiles)
+void HierarchyWindow::RefreshLoadedScenes(std::vector<std::string> &p_sceneFiles)
 {
     
     const std::filesystem::path scenesDirectory = ROOT_PATH "/GameData/Scenes";
@@ -411,7 +561,7 @@ void Droplet::Editor::HierarchyWindow::RefreshLoadedScenes(std::vector<std::stri
     std::sort(p_sceneFiles.begin(), p_sceneFiles.end());
 }
 
-void Droplet::Editor::HierarchyWindow::RefreshLoadedNodes(std::vector<std::string> &p_nodeFiles)
+void HierarchyWindow::RefreshLoadedNodes(std::vector<std::string> &p_nodeFiles)
 {
     const std::filesystem::path nodesDirectory = ROOT_PATH "/GameData/Prefabs";
 
@@ -433,12 +583,33 @@ void Droplet::Editor::HierarchyWindow::RefreshLoadedNodes(std::vector<std::strin
     std::sort(p_nodeFiles.begin(), p_nodeFiles.end());
 }
 
-void Droplet::Editor::HierarchyWindow::DrawSceneWindow()
+void HierarchyWindow::DrawSceneWindow()
 {
     static char fileName[128] = "MyScene";
+    static std::weak_ptr<Droplet::Scene::Scene> previousScene;
+    static bool hasPreviousScene = false;
 
-    ImGui::InputText("Scene name", fileName, sizeof(fileName));
-    static std::vector <std::string> sceneFiles;
+    auto activeScene = m_editorContext->GetActiveScene().lock();
+    if (activeScene && hasPreviousScene && previousScene.lock() != activeScene)
+    {
+        const std::string sceneName = activeScene->GetName();
+        std::strncpy(fileName, sceneName.c_str(), sizeof(fileName) - 1);
+        fileName[sizeof(fileName) - 1] = '\0';
+        previousScene = activeScene;
+    }
+    hasPreviousScene = true;
+
+    const bool editingPrefab = m_editorContext->IsEditingPrefab();
+    if (editingPrefab)
+    {
+        ImGui::TextDisabled("Editing prefab");
+    }
+    else
+    {
+        ImGui::InputText("Scene name", fileName, sizeof(fileName));
+    }
+
+    static std::vector<std::string> sceneFiles;
     static std::string selectedScene;
     static bool hasScannedScenes = false;
     const std::filesystem::path scenesDirectory = ROOT_PATH "/GameData/Scenes/";
@@ -449,101 +620,121 @@ void Droplet::Editor::HierarchyWindow::DrawSceneWindow()
         hasScannedScenes = true;
     }
 
-    if (ImGui::Button("Save Scene"))
+    if (ImGui::Button(editingPrefab ? "Save Prefab" : "Save Scene"))
     {
-        m_editorContext->GetActiveScene().lock()->SetName(fileName);
-        std::string path = (scenesDirectory).string() + std::string(fileName) + ".json";
-        m_editorContext->SaveScene(path);
-
+        if (activeScene)
+        {
+            if (!editingPrefab)
+            {
+                activeScene->SetName(fileName);
+            }
+            const std::string path = (scenesDirectory).string() + std::string(fileName) + ".json";
+            m_editorContext->SaveScene(path);
+        }
     }
-    ImGui::SameLine();
+
+	ImGui::SameLine();
 
     if (ImGui::Button("New Scene"))
     {
         std::string name = "New Scene";
-        m_editorContext->GetActiveScene().lock()->SetActive(false);
+
+		auto &sceneManager = m_editorContext->GetEngine().GetSceneManager();
+        sceneManager.DeactivateScene(m_editorContext->GetActiveScene().lock()->GetName());
+
         m_editorContext->CreateNewScene(name);
         m_editorContext->SetActiveScene(name);
-        std::strncpy(fileName, name.c_str(), sizeof(name) - 1);
 
+        std::strncpy(fileName, name.c_str(), sizeof(name) - 1);
         fileName[sizeof(name) - 1] = '\0';
     }
 
-    ImGui::SameLine();
-    if (ImGui::Button("Load"))
-    {
-        RefreshLoadedScenes(sceneFiles);
-        ImGui::OpenPopup("Scenes");
-    }
-    
+	ImGui::Separator();
 
-    if (ImGui::BeginPopup("Scenes"))
+    if (ImGui::BeginMenu("Loaded Scenes"))
     {
-        ImGui::SeparatorText("Saved Scenes");
-        
-        if (sceneFiles.empty())
+        auto loadedScenes = m_editorContext->GetEngine().GetSceneManager().GetScenes();
+
+        for (const auto &[sceneName, scene] : loadedScenes)
         {
-            ImGui::TextUnformatted("No saved scenes found.");
-        }
-        for (const std::string &sceneFile : sceneFiles)
-        {
-            if (ImGui::Selectable(sceneFile.c_str()))
+            if (ImGui::BeginMenu(sceneName.c_str()))
             {
-                selectedScene = sceneFile;
+                bool isActiveScene = (m_editorContext->GetActiveScene().lock() == scene);
+                bool isSceneActive = scene->IsActive();
 
-                const std::string sceneName =
-                    std::filesystem::path(selectedScene)
-                    .stem().string();
-
-                std::string filePath = scenesDirectory.string() + std::string(selectedScene);
-
-                m_editorContext->GetActiveScene().lock()->SetActive(false);
-                m_editorContext->LoadFromFile(filePath);
-                m_editorContext->SetActiveScene(sceneName);
-                std::strncpy(fileName, sceneName.c_str(), sizeof(fileName) - 1);
-                fileName[sizeof(fileName) - 1] = '\0';
-                ImGui::CloseCurrentPopup();
-            }
-        }
-        ImGui::EndPopup();
-    }
-
-    ImGui::Button("Drop Scene Here", ImVec2(130.0f, 20.0f));
-
-    if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode))
-    {
-        if (ImGui::BeginDragDropTarget())
-        {
-            if (const ImGuiPayload *payload = ImGui::AcceptDragDropPayload("SCENE_PATH"))
-            {
-                if (payload->Data != nullptr && payload->DataSize > 0)
+                if (isActiveScene)
                 {
-                    const SceneDragDropData *droppedData = static_cast<const SceneDragDropData *>(payload->Data);
-                    const std::string scenePath(droppedData->path);
-                    const std::string sceneName(droppedData->name);
-                    m_editorContext->GetActiveScene().lock()->SetActive(false);
-                    m_editorContext->LoadFromFile(scenePath);
-                    m_editorContext->SetActiveScene(sceneName);
-                    std::strncpy(fileName, sceneName.c_str(), sizeof(fileName) - 1);
-                    fileName[sizeof(fileName) - 1] = '\0';
+                    ImGui::Text("Focused Scene");
+				}
+                else
+                {
+                    ImGui::BeginDisabled(!isSceneActive);
+                    if (ImGui::Button("Focus Scene"))
+                    {
+                        m_editorContext->SetActiveScene(sceneName);
+
+                        std::strncpy(fileName, sceneName.c_str(), sceneName.size() - 1);
+                        fileName[sceneName.size() - 1] = '\0';
+                    }
+                    ImGui::EndDisabled();
                 }
+
+                const bool isPrefabEditPreviousScene = m_editorContext->IsPrefabEditPreviousScene(sceneName);
+                ImGui::BeginDisabled(isActiveScene || isPrefabEditPreviousScene);
+                if (ImGui::Button("Unload Scene"))
+                {
+                    m_editorContext->GetEngine().GetSceneManager().UnloadScene(sceneName);
+                }
+                ImGui::EndDisabled();
+
+                ImGui::BeginDisabled(isActiveScene);
+                if (ImGui::Checkbox("Active", &isSceneActive))
+                {
+                    if (isSceneActive)
+                    {
+                        m_editorContext->GetEngine().GetSceneManager().ActivateScene(sceneName);
+                    }
+                    else
+                    {
+                        m_editorContext->GetEngine().GetSceneManager().DeactivateScene(sceneName);
+					}
+                }
+				ImGui::EndDisabled();
+
+                ImGui::EndMenu();
             }
-            ImGui::EndDragDropTarget();
         }
-    }    
+
+        ImGui::EndMenu();
+    }
 }
 
 
-void HierarchyWindow::DrawNode(const std::weak_ptr<Droplet::Scene::Node> &p_node)
+void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
 {
     if (p_node.expired())
     {
         return;
     }
 
+    auto scrollFocus = m_editorContext->GetNodeScrollFocus();
+    if (!scrollFocus.expired())
+    {
+        if (scrollFocus.lock() == p_node.lock())
+        {
+            ImGui::SetScrollHereY();
+            m_editorContext->SetNodeScrollFocus({});
+        }
+    }
+
     ImGuiTreeNodeFlags flags = 
         ImGuiTreeNodeFlags_OpenOnDoubleClick | ImGuiTreeNodeFlags_OpenOnArrow | 
-        ImGuiTreeNodeFlags_SpanAvailWidth | ImGuiTreeNodeFlags_DefaultOpen;
+        ImGuiTreeNodeFlags_SpanAvailWidth | ImGuiTreeNodeFlags_AllowOverlap; // Lets the active checkbox drawn over the row receive input
+
+    if (!EditorConfig::LoadBool("Editor.CollapseNodesOnLoad", false))
+    {
+        flags |= ImGuiTreeNodeFlags_DefaultOpen;
+	}
 
     if (p_node.lock()->GetChildren().empty())
     {
@@ -557,6 +748,21 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Droplet::Scene::Node> &p_node
 
     const bool opened = ImGui::TreeNodeEx(p_node.lock().get(), flags, "%s", p_node.lock()->GetName().c_str());
 
+	// Right side of the row, where the active button is drawn. Clicks there must not select or focus the node.
+    const ImVec2 rowMin = ImGui::GetItemRectMin();
+    const ImVec2 rowMax = ImGui::GetItemRectMax();
+    const float activeButtonSize = ImGui::GetTextLineHeight();
+    const ImVec2 activeButtonMin(rowMax.x - activeButtonSize, rowMin.y + (rowMax.y - rowMin.y - activeButtonSize) * 0.5f);
+    const ImVec2 activeButtonMax(activeButtonMin.x + activeButtonSize, activeButtonMin.y + activeButtonSize);
+    const bool overCheckbox = ImGui::IsMouseHoveringRect(activeButtonMin, activeButtonMax);
+
+	// Detect double-click to focus camera on the node
+	if (!overCheckbox && ImGui::IsItemHovered() && ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left))
+	{
+		m_editorContext->GetInteractionState().SelectNode(p_node);
+        m_editorContext->SetFocusCameraOnSelection(true);
+	}
+
     const bool visible = ImGui::IsItemVisible();
 
     m_visibleNodes.push_back(p_node);
@@ -565,7 +771,10 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Droplet::Scene::Node> &p_node
 	// Only handle interactions if the item is visible to avoid unnecessary processing for off-screen items
     if (visible)
     {
-        if (ImGui::IsItemClicked(ImGuiMouseButton_Left) && !ImGui::IsItemToggledOpen())
+		bool pressedThis = ImGui::IsMouseReleased(ImGuiMouseButton_Left) && ImGui::IsItemHovered(ImGuiHoveredFlags_None) && !overCheckbox;
+		bool hasPayload = ImGui::GetDragDropPayload() != nullptr;
+
+        if (pressedThis && !hasPayload && !ImGui::IsItemToggledOpen())
         {
             InteractionState &interactionState = m_editorContext->GetInteractionState();
             const ImGuiIO &io = ImGui::GetIO();
@@ -608,7 +817,7 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Droplet::Scene::Node> &p_node
             const ImGuiIO &io = ImGui::GetIO();
             constexpr float c_dragThreshold = 4.0f;
 
-            if (ImGui::IsItemHovered() && io.MouseDragMaxDistanceSqr[ImGuiMouseButton_Left] < c_dragThreshold * c_dragThreshold)
+            if (!overCheckbox && ImGui::IsItemHovered() && io.MouseDragMaxDistanceSqr[ImGuiMouseButton_Left] < c_dragThreshold * c_dragThreshold)
             {
                 InteractionState &interactionState = m_editorContext->GetInteractionState();
                 interactionState.ClearNodeSelection();
@@ -621,33 +830,96 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Droplet::Scene::Node> &p_node
 
         if (ImGui::BeginDragDropSource())
         {
-			auto node = p_node.lock();
-            Node *draggedNode = node.get();
+            InteractionState &interactionState = m_editorContext->GetInteractionState();
 
-            ImGui::SetDragDropPayload("SCENE_NODE", &draggedNode, sizeof(Node *));
-
-            const size_t draggedCount = GetDraggedNodes(m_editorContext->GetInteractionState(), node).size();
-
-            if (draggedCount > 1)
+            if (interactionState.GetSelectionCount() > 1)
             {
-                ImGui::Text("%s (+%zu more)", node->GetName().c_str(), draggedCount - 1);
+                // Handle multi-selection drag
+				auto selectedNodes = interactionState.GetSelectedNodes();
+
+                std::vector<Node *> draggedNodes;
+                for (const auto &weakNode : selectedNodes)
+                {
+                    if (auto node = weakNode.lock())
+                    {
+                        draggedNodes.push_back(node.get());
+                    }
+                }
+                ImGui::SetDragDropPayload("SCENE_NODE_MULTI", draggedNodes.data(), draggedNodes.size() * sizeof(Node *));
+
+                ImGui::Text("%s (+%zu more)", draggedNodes[0]->GetName().c_str(), draggedNodes.size() - 1);
             }
             else
             {
+				// Handle single node drag
+			    auto node = p_node.lock();
+                Node *draggedNode = node.get();
+                ImGui::SetDragDropPayload("SCENE_NODE", &draggedNode, sizeof(Node *));
+
                 ImGui::Text("%s", node->GetName().c_str());
             }
 
             ImGui::EndDragDropSource();
         }
 
-
-
         if (ImGui::BeginPopupContextItem())
         {
+            const auto node = p_node.lock();
+
+            if (ImGui::MenuItem("Rename Node"))
+            {
+                m_renameTarget = p_node;
+                m_renameRequested = true;
+                std::strncpy(m_renameBuffer, node->GetName().c_str(), sizeof(m_renameBuffer) - 1);
+                m_renameBuffer[sizeof(m_renameBuffer) - 1] = '\0';
+            }
+
+            if (ImGui::MenuItem("Duplicate Node"))
+            {
+                m_nodesToDuplicate = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node, true);
+            }
+
+            ImGui::Separator();
+
+            if (ImGui::MenuItem("Copy", "Ctrl+C"))
+            {
+                // Copying acts on the selection, so this node is selected first if it is not already selected
+                InteractionState &interactionState = m_editorContext->GetInteractionState();
+
+                if (!interactionState.IsNodeSelected(p_node))
+                {
+                    interactionState.ClearNodeSelection();
+                    interactionState.SelectNode(p_node, false);
+                }
+
+                EditorShortcuts::GetInstance().CopySelectedNodes(*m_editorContext);
+            }
+
+            if (ImGui::MenuItem("Paste", "Ctrl+V"))
+            {
+                m_pasteRequested = true;
+				m_pasteParent = p_node;
+            }
+
+            ImGui::Separator();
+
             if (ImGui::MenuItem("Add Child"))
             {
                 m_nodeToAddChildTo = p_node;
             }
+
+            if (ImGui::MenuItem("Move to Root", nullptr, false, !node->GetParent().expired()))
+            {
+                m_nodesToUnparent = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node, true);
+            }
+
+            if (ImGui::MenuItem("Focus Camera"))
+            {
+                m_editorContext->GetInteractionState().SelectNode(p_node);
+                m_editorContext->SetFocusCameraOnSelection(true);
+            }
+
+            ImGui::Separator();
 
             if (ImGui::MenuItem("Remove Node"))
             {
@@ -670,11 +942,6 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Droplet::Scene::Node> &p_node
                 m_editorContext->SaveNode(filePath, *p_node.lock().get());
             }
 
-            if (ImGui::MenuItem("Duplicate Node"))
-            {
-				// TODO: Implement node duplication logic
-            }
-
             ImGui::EndPopup();
         }
 
@@ -692,15 +959,95 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Droplet::Scene::Node> &p_node
                     {
                         m_nodesToReparent = GetDraggedNodes(
                             m_editorContext->GetInteractionState(),
-                            draggedNodeShared);
+                            draggedNodeShared, 
+                            true);
 
                         m_newParent = p_node;
                     }
                 }
             }
 
+            if (const ImGuiPayload *payload =
+                ImGui::AcceptDragDropPayload("SCENE_NODE_MULTI"))
+            {
+                Node **draggedNodes = static_cast<Node **>(payload->Data);
+                size_t count = payload->DataSize / sizeof(Node *);
+                for (size_t i = 0; i < count; ++i)
+                {
+                    if (auto draggedNodeShared = draggedNodes[i]->weak_from_this().lock())
+                    {
+                        if (draggedNodeShared != p_node.lock() &&
+                            !p_node.lock()->IsDescendantOf(draggedNodeShared))
+                        {
+                            m_nodesToReparent.push_back(draggedNodeShared);
+                        }
+                    }
+                }
+
+                if (!m_nodesToReparent.empty())
+                {
+                    m_newParent = p_node;
+                }
+			}
+
+            if (const ImGuiPayload *payload =
+                ImGui::AcceptDragDropPayload(PAYLOAD_COMPONENT.data()))
+            {
+                if (payload->DataSize == sizeof(ComponentDragDropData))
+                {
+                    const auto &data = *static_cast<const ComponentDragDropData *>(payload->Data);
+                    auto sourceNode = data.sourceNode
+                        ? data.sourceNode->weak_from_this().lock()
+                        : nullptr;
+                    auto destinationNode = p_node.lock();
+                    if (sourceNode && destinationNode && data.component)
+                    {
+                        sourceNode->MoveComponent(data.component, *destinationNode);
+                    }
+                }
+            }
+
+            bool isDelivery = false;
+            const ResourceDropEntries resourceEntries = AcceptResourceDrop(isDelivery);
+            if (!resourceEntries.empty())
+            {
+                if (auto destinationNode = p_node.lock())
+                {
+                    const bool accepts = CanApplyResources(*destinationNode, resourceEntries);
+                    DrawResourceDropHighlight(*destinationNode, accepts);
+
+                    if (accepts && isDelivery)
+                    {
+                        ApplyResources(*destinationNode, resourceEntries);
+                    }
+                }
+            }
+
             ImGui::EndDragDropTarget();
         }
+
+        // Drawn after the row's interactions above, since those rely on the row being the last item
+        const ImVec2 restoreCursorPos = ImGui::GetCursorScreenPos();
+        ImGui::SetCursorScreenPos(activeButtonMin);
+        ImGui::PushID(p_node.lock().get());
+
+        const bool active = p_node.lock()->IsActiveSelf();
+
+        // Styled like a checkbox frame, with the check icon shown while active
+        ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_FrameBg));
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImGui::GetStyleColorVec4(ImGuiCol_FrameBgHovered));
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImGui::GetStyleColorVec4(ImGuiCol_FrameBgActive));
+
+        if (ImGui::Button(active ? ICON_LC_CHECK "##Active" : "##Active", ImVec2(activeButtonSize, activeButtonSize)))
+        {
+            p_node.lock()->SetActiveSelf(!active);
+        }
+
+        ImGui::PopStyleColor(3);
+        ImGui::PopID();
+        ImGui::SetCursorScreenPos(restoreCursorPos);
+        ImGui::Dummy(ImVec2(1, 1));
+        ImGui::SetCursorScreenPos(restoreCursorPos);
     }
 
     if (opened)
@@ -711,6 +1058,102 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Droplet::Scene::Node> &p_node
         }
         ImGui::TreePop();
     }
+}
+
+void HierarchyWindow::DuplicateNodes(Droplet::Scene::Scene &p_scene)
+{
+    Droplet::Scene::SceneSerializer serializer;
+    InteractionState &interactionState = m_editorContext->GetInteractionState();
+    std::vector<std::shared_ptr<Node>> copies;
+
+    for (const auto &weakNode : m_nodesToDuplicate)
+    {
+        auto node = weakNode.lock();
+        if (!node)
+        {
+            continue;
+        }
+
+        // The serialized node includes the components and children of the original
+        auto nodeJson = serializer.SerializeNode(*node, true);
+        auto copy = serializer.DeserializeLonsesomeNode(nodeJson, p_scene);
+        copy->SetPrefabPath(node->GetPrefabPath());
+
+        // Adding with keepWorldPos false keeps the local transform, so the copy matches the original within its parent
+        if (auto parent = node->GetParent().lock())
+        {
+            parent->AddChild(copy, false);
+        }
+
+        copies.push_back(copy);
+    }
+
+    m_nodesToDuplicate.clear();
+
+    if (copies.empty())
+    {
+        return;
+    }
+
+    interactionState.ClearNodeSelection();
+
+    for (const auto &copy : copies)
+    {
+        interactionState.SelectNode(copy, false);
+    }
+
+    m_editorContext->SetNodeScrollFocus(copies.front());
+}
+
+void HierarchyWindow::DrawRenamePopup()
+{
+    constexpr const char *c_popupId = "Rename Node";
+
+    if (m_renameRequested)
+    {
+        ImGui::OpenPopup(c_popupId);
+        m_renameRequested = false;
+    }
+
+    if (!ImGui::BeginPopupModal(c_popupId, nullptr, ImGuiWindowFlags_AlwaysAutoResize))
+    {
+        return;
+    }
+
+    auto node = m_renameTarget.lock();
+
+    if (!node)
+    {
+        ImGui::CloseCurrentPopup();
+        ImGui::EndPopup();
+        return;
+    }
+
+    if (ImGui::IsWindowAppearing())
+    {
+        ImGui::SetKeyboardFocusHere();
+    }
+
+    const bool submitted = ImGui::InputText("##Name", m_renameBuffer, sizeof(m_renameBuffer), ImGuiInputTextFlags_EnterReturnsTrue);
+    const bool okClicked = ImGui::Button("OK", ImVec2(120.0f, 0.0f));
+    ImGui::SameLine();
+    const bool cancelClicked = ImGui::Button("Cancel", ImVec2(120.0f, 0.0f));
+
+    if (submitted || okClicked)
+    {
+        if (m_renameBuffer[0] != '\0')
+        {
+            node->SetName(m_renameBuffer);
+        }
+
+        ImGui::CloseCurrentPopup();
+    }
+    else if (cancelClicked)
+    {
+        ImGui::CloseCurrentPopup();
+    }
+
+    ImGui::EndPopup();
 }
 
 bool HierarchyWindow::IsOverNodeRow(const ImVec2 &p_pos) const

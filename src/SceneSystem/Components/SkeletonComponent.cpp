@@ -1,11 +1,10 @@
 #include <SceneSystem/Components/SkeletonComponent.hpp>
 
-#include <ImGui/imgui.h>
-
 #include <Editor/ResourceSlot.hpp>
-#include <Graphics/DebugDraw.hpp>
+#include <Graphics/Debug/DebugDraw.hpp>
 #include <SceneSystem/Scene.hpp>
 #include <resource/ResourceManager.hpp>
+#include <SceneSystem/SceneResourceLoad.hpp>
 
 #include <glm/glm.hpp>
 
@@ -61,7 +60,7 @@ namespace
     }
 }
 
-void SkeletonComponent::SetSkinnedMeshResource(ResourceHandle<SkinnedMeshResource> p_handle)
+void SkeletonComponent::SetSkinnedMeshResource(StaticResourceHandle<SkinnedMeshResource> p_handle)
 {
     if (p_handle.GetGUID() != m_skinnedMesh.GetGUID())
     {
@@ -75,9 +74,9 @@ void SkeletonComponent::SetSkinnedMeshResource(ResourceHandle<SkinnedMeshResourc
 void SkeletonComponent::SetSkinnedMeshGUID(Droplet::GUID p_guid)
 {
     const std::weak_ptr<bool> alive = m_alive;
-    ResourceHandle<SkinnedMeshResource> handle = ResourceManager::GetInstance().LoadResource<Droplet::SkinnedMeshResource>(
+    StaticResourceHandle<SkinnedMeshResource> handle = LoadTrackedResource<Droplet::SkinnedMeshResource>(TryGetScene(),
         p_guid,
-        [this, alive](ResourceHandle<SkinnedMeshResource> p_loaded)
+        [this, alive](StaticResourceHandle<SkinnedMeshResource> p_loaded)
         {
             // The component may have been destroyed or retargeted before the load completed
             if (alive.expired() || p_loaded.GetGUID() != m_skinnedMesh.GetGUID())
@@ -176,6 +175,7 @@ void SkeletonComponent::BuildSkeleton(const SkinnedMeshResource *p_mesh)
     }
 
     m_builtFrom = p_mesh;
+    m_builtRevision = ResourceManager::GetInstance().GetRevision(m_skinnedMesh.GetGUID());
 }
 
 void SkeletonComponent::SyncWithResource()
@@ -188,7 +188,8 @@ void SkeletonComponent::SyncWithResource()
     if (m_skinnedMesh.IsReady())
     {
         const SkinnedMeshResource *mesh = m_skinnedMesh.Get();
-        if (mesh != m_builtFrom)
+        // A reloaded mesh is a new object (and may reuse the old address), so its revision decides too
+        if (mesh != m_builtFrom || ResourceManager::GetInstance().GetRevision(m_skinnedMesh.GetGUID()) != m_builtRevision)
         {
             BuildSkeleton(mesh);
         }
@@ -237,6 +238,12 @@ void SkeletonComponent::StartImpl()
     SyncWithResource();
 }
 
+void SkeletonComponent::UpdateImpl()
+{
+    // Rebuilds the skeleton when the skinned mesh is reloaded
+    SyncWithResource();
+}
+
 void SkeletonComponent::EditorUpdateImpl()
 {
     if (m_debugDraw)
@@ -247,6 +254,7 @@ void SkeletonComponent::EditorUpdateImpl()
 
 void SkeletonComponent::RenderUIImpl()
 {
+#ifdef _EDITOR
     using namespace ImGui;
 
     PushID(this);
@@ -267,7 +275,7 @@ void SkeletonComponent::RenderUIImpl()
             m_meshDisplayName,
             newGUID,
             newName,
-            Droplet::ResourceType::SkinnedMesh))
+            Droplet::StaticResourceType::SkinnedMesh))
         {
             SetSkinnedMeshGUID(newGUID);
             m_meshDisplayName = newName;
@@ -279,6 +287,7 @@ void SkeletonComponent::RenderUIImpl()
     Text("Bones: %zu", m_boneNodes.size());
 
     PopID();
+#endif
 }
 
 nlohmann::json SkeletonComponent::SerializeImpl()

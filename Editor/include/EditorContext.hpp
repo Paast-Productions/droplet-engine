@@ -1,11 +1,12 @@
 #pragma once
 #include "InteractionState.hpp"
 #include "SceneSystem/Scene.hpp"
+#include <Common/Camera.hpp>
 #include <Scene/EditorCamera.hpp>
 #include <Scene/EditorCameraController.hpp>
-#include <Graphics/VK/Renderer.hpp>
 #include <Engine/Engine.hpp>
 #include <SceneSystem/Node.hpp>
+#include <SceneSerializer.hpp>
 
 namespace Droplet::Scene
 {
@@ -14,6 +15,12 @@ namespace Droplet::Scene
 
 namespace Droplet::Editor
 {
+
+	struct AudioMixerEditorState
+	{
+		std::optional <std::uint64_t> selectedAudioBusID;
+	};
+
 	/// @brief A class that holds the information of active Scene, Renderer, EditorCamera and controller 
 	class EditorContext 
 	{
@@ -21,6 +28,7 @@ namespace Droplet::Editor
 		/// @brief Constructor that holds a reference to the rendering pipeline
 		/// @param p_engine The renderer of the rendering pipeline
 		EditorContext(Droplet::Engine &p_engine);
+		~EditorContext();
 
 		/// @brief Get the engine.
 		/// @return A reference to the engine that this context is associated with.
@@ -42,13 +50,35 @@ namespace Droplet::Editor
 		/// @returns A scene from scenemanager
 		[[nodiscard]] std::weak_ptr<Droplet::Scene::Scene> GetActiveScene();
 
+		/// @brief Get the mixer
+		/// @return the mixer
+		[[nodiscard]] Audio::AudioSystem &GetAudioSystem();
+
+		AudioMixerEditorState &GetAudioMixerState() { return m_selectedBus; }
 		/// @breif Lets the context set a new active scene
 		/// @param p_sceneName The name of the scene to set as active
 		void SetActiveScene(std::string p_sceneName);
 
 		/// @brief Creates a fresh new scene
 		/// @param p_sceneName scene name
-		void CreateNewScene(std::string p_sceneName);
+		std::weak_ptr<Droplet::Scene::Scene> CreateNewScene(std::string p_sceneName);
+
+		/// @brief Opens a prefab in an isolated temporary scene for editing.
+		/// @param p_prefabPath Absolute path or path relative to GameData/Prefabs.
+		void OpenPrefabForEditing(const std::string &p_prefabPath);
+
+		/// @brief Closes prefab-edit mode and returns to the scene active before the prefab was opened.
+		void ClosePrefabEditing();
+
+		/// @brief Saves changes to a node's existing prefab file.
+		/// @param p_node The prefab node to overwrite.
+		void SavePrefab(Droplet::Scene::Node &p_node);
+
+		/// @brief Checks whether the active scene is the temporary prefab-edit scene.
+		[[nodiscard]] bool IsEditingPrefab() const;
+
+		/// @brief Checks whether a scene is the one to restore when closing prefab editing.
+		[[nodiscard]] bool IsPrefabEditPreviousScene(const std::string &p_sceneName) const;
 		
 		/// @brief Serializes the scene
 		/// @param filepath filepath
@@ -57,10 +87,11 @@ namespace Droplet::Editor
 		/// @brief Loads a scene from a file
 		/// @param p_filepath Filepath
 		void LoadFromFile(const std::string &p_filepath);
+
 		/// @brief Serializes a node
 		/// @param filepath Filepath to save node to
 		/// @param p_node The node to serialize
-		void SaveNode(const std::string &filepath, const Droplet::Scene::Node &p_node);
+		void SaveNode(const std::string &filepath, Droplet::Scene::Node &p_node);
 
 		/// @brief Loads a node from a pre-existing file
 		/// @param filepath File
@@ -75,9 +106,23 @@ namespace Droplet::Editor
 		/// @return A weak pointer to the CameraComponent that is currently set as the game camera.
 		[[nodiscard]] std::weak_ptr<Droplet::Scene::CameraComponent> GetGameCamera() { return m_gameCamera; }
 
-		void QueueEditorCamera(const Graphics::CameraRenderData &p_camRenderData) { m_camsToRender.push_back(p_camRenderData); }
-		[[nodiscard]] const std::vector<Graphics::CameraRenderData> &GetQueuedEditorCameras() const { return m_camsToRender; }
+		void QueueEditorCamera(const Common::CameraRenderData &p_camRenderData) { m_camsToRender.push_back(p_camRenderData); }
+		[[nodiscard]] const std::vector<Common::CameraRenderData> &GetQueuedEditorCameras() const { return m_camsToRender; }
 		void ClearQueuedEditorCameras() { m_camsToRender.clear(); }
+
+		void SetNodeScrollFocus(const std::weak_ptr<Droplet::Scene::Node> &p_node) { m_scrollFocusNode = p_node; }
+		[[nodiscard]] std::weak_ptr<Droplet::Scene::Node> GetNodeScrollFocus() const { return m_scrollFocusNode; }
+
+		void SetFocusCameraOnSelection(bool p_focus) { m_focusCameraOnSelection = p_focus; }
+		[[nodiscard]] bool ShouldFocusCameraOnSelection() const { return m_focusCameraOnSelection; }
+
+		void EnterPlayMode();
+		void PausePlayMode();
+		void ExitPlayMode();
+
+		bool IsInPlayMode() const { return m_isInPlayMode; }
+		bool IsPaused() const { return m_isPaused; }
+
 
 	private:
 		Droplet::Engine &m_engine;
@@ -85,9 +130,30 @@ namespace Droplet::Editor
 		Scene::EditorCamera m_editorCamera;
 		Scene::EditorCameraController m_editorCameraController;
 		std::weak_ptr<Droplet::Scene::Scene> m_selectedScene;
+		std::weak_ptr<Droplet::Scene::Scene> m_prefabEditScene;
+		std::weak_ptr<Droplet::Scene::Scene> m_prefabEditPreviousScene;
+		std::string m_prefabEditPath;
 
 		std::weak_ptr<Droplet::Scene::CameraComponent> m_gameCamera{};
 
-		std::vector<Graphics::CameraRenderData> m_camsToRender;
+		std::vector<Common::CameraRenderData> m_camsToRender;
+
+		std::weak_ptr<Droplet::Scene::Node> m_scrollFocusNode;
+		bool m_focusCameraOnSelection{ false };
+		
+		//Audio::AudioSystem m_audioSystem;
+		AudioMixerEditorState m_selectedBus;
+
+		struct SceneState
+		{
+			Droplet::Scene::SceneSerializer serializer;
+			nlohmann::json json;
+			bool isActive;
+			bool isMain;
+		};
+
+		std::unordered_map<std::string, SceneState> m_sceneStatesOnPlay;
+		bool m_isInPlayMode{ false };
+		bool m_isPaused{ false };
 	};
 }

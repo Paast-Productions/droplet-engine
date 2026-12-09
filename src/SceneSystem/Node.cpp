@@ -1,7 +1,19 @@
 #include "Node.hpp"
+
+#include <HazardComponent.hpp>
+
 #include "Scene.hpp"
 #include "Component.hpp"
-#include <SceneSystem/DefaultNodeBounds.hpp>
+#include "ComponentFactory.hpp"
+#include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
+#include <SceneSystem/Components/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/AudioEmitterComponent.hpp>
+#include <SceneSystem/Components/HazardComponent.hpp>
+#include <SceneSystem/Components/HealthComponent.hpp>
+#include <SceneSystem/Components/PlayerComponent.hpp>
+#include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+
 #include <tracy/public/tracy/Tracy.hpp>
 #include <stdexcept>
 #include <glm/gtc/matrix_transform.hpp>
@@ -9,7 +21,7 @@
 
 using namespace Droplet::Scene;
 
-Node::Node(const std::shared_ptr<Scene> &p_scene, const std::string &p_name) // TODO: Make weak pointer
+Node::Node(const std::shared_ptr<Scene> &p_scene, const std::string &p_name) // TODO: (SCENE) Make weak pointer
 	: m_name(p_name), m_transform(this), m_scene(p_scene), m_id(s_nextID.fetch_add(1, std::memory_order_relaxed))
 {
 	if (!m_scene.lock())
@@ -22,11 +34,50 @@ Node::Node(const std::shared_ptr<Scene> &p_scene, const std::string &p_name) // 
 
 Node::~Node()
 {
+	for (const auto &component : m_components)
+	{
+		if (component)
+			component->Destroy();
+	}
+
 	// Notify the Scene that this Node is being destructed
 	if (auto scene = m_scene.lock())
 	{
 		scene->OnDestructNode(this);
 	}
+}
+
+void Node::Construct()
+{
+	if (m_constructed)
+	{
+		return;
+	}
+
+	m_constructed = true;
+
+	ZoneScoped;
+	ZoneText(m_name.c_str(), m_name.size());
+
+	for (auto &component : m_components)
+	{
+		component->Construct();
+	}
+
+	for (auto &child : m_children)
+	{
+		child->Construct();
+	}
+}
+
+void Node::Destroy()
+{
+	if (auto parent = m_parent.lock())
+	{
+		parent->RemoveChild(shared_from_this(), false);
+	}
+	
+	GetScene()->RemoveRoot(shared_from_this());
 }
 
 void Node::Start()
@@ -57,10 +108,13 @@ void Node::Start()
 	{
 		child->Start();
 	}
+
 }
 
 void Node::Update()
 {
+	assert(m_constructed && "Node must be constructed before calling Update().");
+
 	if (!m_active)
 	{
 		return;
@@ -75,7 +129,8 @@ void Node::Update()
 		component->Update();
 	}
 
-	for (const auto &child : m_children)
+	auto childrenCopy = m_children;
+	for (const auto &child : childrenCopy)
 	{
 		child->Update();
 	}
@@ -125,6 +180,8 @@ void Node::FixedUpdate()
 
 void Node::EditorUpdate()
 {
+	assert(m_constructed && "Node must be constructed before calling EditorUpdate().");
+
 	ZoneScoped;
 	ZoneText(m_name.c_str(), m_name.size());
 
@@ -169,7 +226,7 @@ void Node::RenderUI()
 	}
 }
 
-void Node::SetActive(bool p_active)
+void Node::SetActiveSelf(bool p_active)
 {
 	if (m_active == p_active)
 	{
@@ -221,7 +278,7 @@ bool Node::IsActiveSelf() const
 	return m_active;
 }
 
-std::shared_ptr<Node> Node::AddChild(std::shared_ptr<Node> p_child, bool p_keepWorldPos) // TODO: Make weak pointer
+std::shared_ptr<Node> Node::AddChild(std::shared_ptr<Node> p_child, bool p_keepWorldPos) // TODO: (SCENE) Make weak pointer
 {
 	if (!p_child)
 	{
@@ -269,11 +326,8 @@ std::shared_ptr<Node> Node::AddChild(std::shared_ptr<Node> p_child, bool p_keepW
 	{
 		prevParent->RemoveChild(p_child);
 	}
-	else
-	{
-		// Child was a root. Remove it from the scene's root nodes.
-		m_scene.lock()->SetRoot(p_child, false);
-	}
+
+	m_scene.lock()->SetRoot(p_child, false, true);
 
 	p_child->m_parent = shared_from_this();
 
@@ -286,7 +340,7 @@ std::shared_ptr<Node> Node::AddChild(std::shared_ptr<Node> p_child, bool p_keepW
 		p_child->GetTransform().SetMatrix(wMat, Transform::Space::World);
 	}
 
-	// TODO: Consider if start should be called here or ex. in the Nodes constructor
+	// TODO: (SCENE) Consider if start should be called here or ex. in the Nodes constructor
 	if (m_started)
 	{
 		p_child->Start();
@@ -300,14 +354,14 @@ std::shared_ptr<Node> Node::AddChild(std::shared_ptr<Node> p_child, bool p_keepW
 	return p_child;
 }
 
-void Node::RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos) // TODO: Make weak pointer
+void Node::RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos, bool p_makeRoot) // TODO: (SCENE) Make weak pointer
 {
 	if (!p_child)
 	{
 		throw std::invalid_argument("Cannot remove nullptr as a child Node.");
 	}
 
-	if (p_child.get()->m_parent.lock() != shared_from_this())
+	if (p_child->m_parent.lock() != shared_from_this())
 	{
 		throw std::runtime_error("Cannot remove Node '" + p_child->GetName() + "': Node is not a child of '" + m_name + "'.");
 	}
@@ -340,7 +394,7 @@ void Node::RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos
 	m_children.erase(it);
 
 	// Add the removed child to the scene's root nodes
-	m_scene.lock()->SetRoot(p_child, true);
+	if (p_makeRoot) m_scene.lock()->SetRoot(p_child, true);
 
 	p_child->GetTransform().MakeDirty();
 	p_child->GetTransform().MakePhysicsDirty();
@@ -356,7 +410,13 @@ void Node::RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos
 	}
 }
 
-void Node::AttachComponent(std::unique_ptr<Component> &p_component)
+std::weak_ptr<Component> Node::AttachComponent(const std::string &p_componentType)
+{
+	auto component = ComponentFactory::CreateComponent(p_componentType);
+	return AttachComponent(component);
+}
+
+std::weak_ptr<Component> Node::AttachComponent(std::unique_ptr<Component> &p_component)
 {
 	if (!p_component)
 	{
@@ -367,11 +427,13 @@ void Node::AttachComponent(std::unique_ptr<Component> &p_component)
 	{
 		throw std::runtime_error("Invalid next component ID");
 	}
+
 	std::shared_ptr<Component> shared = std::move(p_component);
-	AttachComponent(shared, m_nextComponentID);
+	
+	return AttachComponent(shared, m_nextComponentID);
 }
 
-void Node::AttachComponent(std::shared_ptr<Component> &p_component, std::uint64_t p_componentID)
+std::weak_ptr<Component> Node::AttachComponent(std::shared_ptr<Component> p_component, std::uint64_t p_componentID)
 {
 	ZoneScoped;
 
@@ -401,8 +463,9 @@ void Node::AttachComponent(std::shared_ptr<Component> &p_component, std::uint64_
 
 	p_component->m_id = p_componentID;
 	p_component->SetOwner(shared_from_this());
-	m_components.push_back((p_component));
-	
+	m_components.push_back(p_component);
+
+	// Check if the component being added provides bounds override.
 	if (p_component->HasBoundsOverride())
 	{
 		if (m_boundsOverride.expired())
@@ -418,10 +481,14 @@ void Node::AttachComponent(std::shared_ptr<Component> &p_component, std::uint64_
 		m_nextComponentID = p_componentID + 1;
 	}
 
+	p_component->Construct();
+
 	if (m_started)
 	{
 		p_component->Start();
 	}
+
+	return p_component;
 }
 
 std::weak_ptr<Node> Node::GetParent() const
@@ -429,12 +496,32 @@ std::weak_ptr<Node> Node::GetParent() const
 	return m_parent;
 }
 
-const std::vector<std::shared_ptr<Node>> &Node::GetChildren() const // TODO: Make weak pointer
+const std::vector<std::shared_ptr<Node>> Node::GetChildren(bool p_recursive) const // TODO: (SCENE) Make weak pointer
 {
-	return m_children;
+	if (!p_recursive)
+	{
+		return m_children;
+	}
+
+	std::vector<std::shared_ptr<Node>> recursiveChildren;
+	std::function<void(const std::shared_ptr<Node> &)> collectChildren = [&](const std::shared_ptr<Node> &node) {
+		for (const auto &child : node->m_children)
+		{
+			recursiveChildren.push_back(child);
+			collectChildren(child);
+		}
+	};
+
+	for (const auto &child : m_children)
+	{
+		recursiveChildren.push_back(child);
+		collectChildren(child);
+	}
+
+	return recursiveChildren;
 }
 
-std::shared_ptr<Scene> Node::GetScene() const // TODO: Make weak pointer
+std::shared_ptr<Scene> Node::GetScene() const // TODO: (SCENE) Make weak pointer
 {
 	return m_scene.lock();
 }
@@ -449,41 +536,57 @@ void Node::SetName(const std::string &p_name)
 	m_name = p_name;
 }
 
-void Node::AddComponent(std::unique_ptr<Component> &p_component)
+std::weak_ptr<AudioEmitterComponent> Droplet::Scene::Node::GetAudioEmitter(const std::string &p_name)
 {
-	if (!p_component)
+	const auto Emitters = GetComponents<AudioEmitterComponent>();
+	for (auto emitter : Emitters)
 	{
-		throw std::invalid_argument("Cannot add nullptr Component.");
-	}
-
-	p_component->SetOwner(shared_from_this());
-
-	m_components.push_back(std::move(p_component));
-	std::shared_ptr<Component> addedComponent = m_components.back();
-
-	// Check if the component being added provides bounds override.
-	if (addedComponent->HasBoundsOverride())
-	{
-		if (m_boundsOverride.expired())
+		if (emitter->GetName() == p_name)
 		{
-			m_transform.MakeDirty();
-			m_transform.MakePhysicsDirty();
-			m_boundsOverride = addedComponent;
+			return emitter;
 		}
 	}
-
-	if (m_started)
-	{
-		addedComponent->Start();
-	}
+	return {};
 }
 
-std::vector<std::shared_ptr<Component>> Node::GetAllComponents() const // TODO: Make weak pointer
+std::weak_ptr<AudioPlayerComponent> Droplet::Scene::Node::GetAudioPlayer(const std::string &p_name)
+{
+	const auto audioPlay = GetComponents<AudioPlayerComponent>();
+	for (auto player : audioPlay)
+	{
+		if (player->GetName() == p_name)
+		{
+			return player;
+		}
+	}
+	return {};
+}
+
+std::vector<std::shared_ptr<Component>> Node::GetAllComponents() const // TODO: (COMPONENT) Make weak pointer
 {
 	return m_components;
 }
 
-void Node::RemoveComponent(const Component *p_component) // TODO: Make weak pointer
+bool Node::CanApplyResource(const Droplet::MetaEntry &p_entry) const
+{
+	return std::any_of(m_components.begin(), m_components.end(),
+		[&p_entry](const auto &p_component) { return p_component->CanApplyResource(p_entry); });
+}
+
+bool Node::OnResourceDropped(const Droplet::MetaEntry &p_entry)
+{
+	bool applied = false;
+	for (const auto &component : m_components)
+	{
+		if (component->TryApplyResource(p_entry))
+		{
+			applied = true;
+		}
+	}
+	return applied;
+}
+
+void Node::RemoveComponent(const Component *p_component) // TODO: (COMPONENT) Make weak pointer
 {
 	if (!p_component)
 	{
@@ -527,6 +630,109 @@ void Node::RemoveComponent(const Component *p_component) // TODO: Make weak poin
 	}
 }
 
+void Node::MoveComponent(
+	const Component *p_component,
+	Node &p_destination,
+	std::size_t p_index)
+{
+	if (!p_component)
+	{
+		throw std::invalid_argument("Cannot move nullptr Component.");
+	}
+
+	auto it = std::find_if(
+		m_components.begin(),
+		m_components.end(),
+		[p_component](const std::shared_ptr<Component> &p_attachedComponent)
+		{
+			return p_attachedComponent.get() == p_component;
+		});
+
+	if (it == m_components.end())
+	{
+		throw std::runtime_error("Cannot move Component: Component is not attached to Node '" + m_name + "'.");
+	}
+
+	const std::size_t sourceIndex = static_cast<std::size_t>(it - m_components.begin());
+	if (&p_destination == this)
+	{
+		const std::size_t destinationIndex =
+			p_index == static_cast<std::size_t>(-1) ? m_components.size() - 1 : p_index;
+
+		if (destinationIndex >= m_components.size())
+		{
+			throw std::out_of_range("Component destination index is out of range.");
+		}
+
+		if (sourceIndex != destinationIndex)
+		{
+			auto component = std::move(*it);
+			m_components.erase(it);
+			m_components.insert(m_components.begin() + destinationIndex, std::move(component));
+		}
+		return;
+	}
+
+	const std::size_t destinationIndex =
+		p_index == static_cast<std::size_t>(-1) ? p_destination.m_components.size() : p_index;
+	if (destinationIndex > p_destination.m_components.size())
+	{
+		throw std::out_of_range("Component destination index is out of range.");
+	}
+
+	if (p_destination.m_nextComponentID == 0)
+	{
+		throw std::runtime_error("Invalid next component ID");
+	}
+
+	auto component = *it;
+	const bool wasActive = component->IsActive();
+	const bool wasBoundsOverride = component.get() == m_boundsOverride.lock().get();
+	const auto destinationShared = p_destination.shared_from_this();
+
+	p_destination.m_components.insert(
+		p_destination.m_components.begin() + destinationIndex,
+		component);
+	m_components.erase(it);
+
+	if (wasBoundsOverride)
+	{
+		m_boundsOverride.reset();
+		m_transform.MakeDirty();
+		m_transform.MakePhysicsDirty();
+
+		for (const auto &remainingComponent : m_components)
+		{
+			if (remainingComponent->HasBoundsOverride())
+			{
+				m_boundsOverride = remainingComponent;
+				break;
+			}
+		}
+	}
+
+	component->m_id = p_destination.m_nextComponentID++;
+	component->SetOwner(destinationShared);
+
+	if (component->HasBoundsOverride() && p_destination.m_boundsOverride.expired())
+	{
+		p_destination.m_transform.MakeDirty();
+		p_destination.m_transform.MakePhysicsDirty();
+		p_destination.m_boundsOverride = component;
+	}
+
+	const bool isActive = component->IsActive();
+	if (wasActive != isActive)
+	{
+		component->ActiveChanged(isActive);
+	}
+
+	if (p_destination.m_started)
+	{
+		component->Start();
+	}
+}
+
 const NodeBounds *Node::GetBounds() const
 {
 	if (!m_boundsOverride.expired())
@@ -567,7 +773,7 @@ void Node::SetBoundsEnabled(bool p_enabled)
 	m_boundsEnabled = p_enabled;
 }
 
-void Node::SetScene(std::shared_ptr<Scene> p_scene) // TODO: Make weak pointer
+void Node::SetScene(std::shared_ptr<Scene> p_scene) // TODO: (SCENE) Make weak pointer
 {
 	m_scene = p_scene;
 
@@ -601,7 +807,7 @@ void Node::ActiveChanged(bool p_active)
 	}
 }
 
-bool Node::IsDescendantOf(const std::shared_ptr<Node> &p_node) const // TODO: Make weak pointer
+bool Node::IsDescendantOf(const std::shared_ptr<Node> &p_node) const // TODO: (SCENE) Make weak pointer
 {
 	auto parent = m_parent.lock();
 
@@ -616,4 +822,34 @@ bool Node::IsDescendantOf(const std::shared_ptr<Node> &p_node) const // TODO: Ma
 	}
 
 	return false;
+}
+
+std::shared_ptr<HealthComponent> Node::GetHealthComponent()
+{
+	const auto components = GetComponents<HealthComponent>();
+	return components.empty() ? nullptr : components.front();
+}
+
+std::shared_ptr<PlayerComponent> Node::GetPlayerComponent()
+{
+	const auto components = GetComponents<PlayerComponent>();
+	return components.empty() ? nullptr : components.front();
+}
+
+std::shared_ptr<HazardComponent> Node::GetHazardComponent()
+{
+	const auto components = GetComponents<HazardComponent>();
+	return components.empty() ? nullptr : components.front();
+}
+
+std::shared_ptr<UIElementComponent> Droplet::Scene::Node::GetUIElementComponent()
+{
+	const auto components = GetComponents<UIElementComponent>();
+	return components.empty() ? nullptr : components.front();
+}
+
+std::shared_ptr<UIButtonComponent> Droplet::Scene::Node::GetUIButtonComponent()
+{
+	const auto components = GetComponents<UIButtonComponent>();
+	return components.empty() ? nullptr : components.front();
 }

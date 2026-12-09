@@ -11,14 +11,6 @@
 
 namespace Droplet
 {
-    /// @brief This is the drop data received from the scene window
-    /// needed for drag and drop to load scenes from the saved gamedata window
-    struct SceneDragDropData
-    {
-        char path[256];
-        char name[128];
-    };
-
     namespace Scene
     {
 		// Forward declarations
@@ -47,6 +39,8 @@ namespace Droplet
             /// Creates temporary scene data used to test the hierarchy window.
             void InitImpl() override;
 
+			void RenderToolbar() override;
+
             /// @brief Renders the hierarchy window.
             /// 
             /// Displays the node hierarchy of the currently viewed scene.
@@ -64,10 +58,19 @@ namespace Droplet
             ///
             /// Recursively traverses the node hierarchy and creates an ImGui tree
             /// entry for each node. Handles node selection, drag-and-drop
-            /// reparenting, and the node context menu.
+            /// reparenting, the active checkbox, and the node context menu.
             ///
             /// @param p_node The node to draw.
             void DrawNode(const std::weak_ptr<Droplet::Scene::Node> &p_node);
+
+            /// @brief Creates copies of the nodes in m_nodesToDuplicate and selects them.
+            ///
+            /// Each copy is placed under the same parent as its original, or stays a root if the original is a root.
+            /// @param p_scene The scene the copies are added to.
+            void DuplicateNodes(Droplet::Scene::Scene &p_scene);
+
+            /// @brief Opens and draws the modal popup used to rename m_renameTarget.
+            void DrawRenamePopup();
 
             /// @brief Handles rectangle (marquee) selection that is started in the empty area of the hierarchy.
             /// @param p_emptyAreaMin Top-left of the node area, in screen space.
@@ -126,6 +129,27 @@ namespace Droplet
             std::weak_ptr<Droplet::Scene::Node> m_nodeToAddChildTo;
 
             std::vector<std::weak_ptr<Droplet::Scene::Node>> m_nodesToRemove;
+
+            /// @brief Nodes that should be duplicated after hierarchy traversal.
+            std::vector<std::weak_ptr<Droplet::Scene::Node>> m_nodesToDuplicate;
+
+            /// @brief Nodes that should be detached from their parents and become root nodes after hierarchy traversal.
+            std::vector<std::weak_ptr<Droplet::Scene::Node>> m_nodesToUnparent;
+
+            /// @brief Whether the clipboard should be pasted after hierarchy traversal.
+            bool m_pasteRequested = false;
+			std::weak_ptr<Droplet::Scene::Node> m_pasteParent;
+
+            /// @brief Node that is being renamed in the rename popup.
+            std::weak_ptr<Droplet::Scene::Node> m_renameTarget;
+
+            /// @brief Whether the rename popup should be opened after hierarchy traversal.
+            bool m_renameRequested = false;
+
+            /// @brief Text buffer edited by the rename popup.
+            char m_renameBuffer[256] = {};
+
+            std::string m_searchFilter = "";
         };
     }
 }

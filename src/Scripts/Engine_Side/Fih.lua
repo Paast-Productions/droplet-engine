@@ -2,8 +2,18 @@
 --
 -- Member Variables
 --
+local suctionSystem = require("SuctionSystem")
 
 local trans = nil
+local ffi = require("ffi")
+
+--ffi.cdef [[
+--double sin(double x);
+--double cos(double x);
+--double atan(double x);
+--double acos(double x);
+--double sqrt(double x);
+--]]
 
 local orbitPoint = Vec3.new(0.0, 0.0, 0.0)
 local targetPoint = Vec3.new(0.0, 0.0, 0.0)
@@ -49,8 +59,6 @@ function WrapAngle(angle)
 end
 
 function NewTargetPoint()
-    tracy.ZoneBeginN("NewTargetPoint")
-    
 	-- Random point on a sphere using spherical coordinates
 	local theta = math.random() * 2 * math.pi
     local phi = math.acos(2 * math.random() - 1)
@@ -64,29 +72,24 @@ function NewTargetPoint()
     v.z = r * math.cos(phi)
 
 	targetPoint = GLM.V3Add(orbitPoint, v)
-
-    tracy.ZoneEnd()
 end
 
 function IsWithinTarget()
-    tracy.ZoneBeginN("IsWithinTarget")
-
 	local pos = trans:GetPosition(TransformSpace.World)
 	local dist = GLM.V3Distance(pos, targetPoint)
     
-    tracy.ZoneEnd()
 	return (dist <= targetAcceptanceRadius)
 end
 
 function UpdateVelocity(dt)
-    tracy.ZoneBeginN("UpdateVelocity")
-
 	-- TODO: Steering behavior to move forwards and turn towards target point
 	 local pos = trans:GetPosition(TransformSpace.World)
 
     -- Direction towards the target
-    local toTarget = GLM.V3Sub(targetPoint, pos)
-    local distance = GLM.V3Length(toTarget)
+    local dx = targetPoint.x - pos.x
+    local dy = targetPoint.y - pos.y
+    local dz = targetPoint.z - pos.z
+    local distance = math.sqrt(dx*dx + dy*dy + dz*dz)
 
     if distance < 0.0001 then
         moveSpeed = MoveTowards(
@@ -98,29 +101,31 @@ function UpdateVelocity(dt)
         turnSpeedY = MoveTowards(
             turnSpeedY, 0.0, turnSpeedRateOfChange * dt
         )
-
-        tracy.ZoneEnd()
         return
     end
 
-    toTarget = GLM.V3MulF(toTarget, 1.0 / distance)
-
+    local invDistance = 1.0 / distance
+    dx = dx * invDistance
+    dy = dy * invDistance
+    dz = dz * invDistance
+    
     local forward = trans:GetForward()
+    
 
-    -- Calculate yaw error around global Y.
-    local currentYaw = math.atan(forward.x, forward.z)
-    local targetYaw = math.atan(toTarget.x, toTarget.z)
+    local currentYaw = math.atan2(forward.x, forward.z)
+    local targetYaw = math.atan2(dx, dz)
+    
     local yawError = WrapAngle(targetYaw - currentYaw)
 
     -- Calculate pitch error.
-    local currentPitch = math.atan(
+    local currentPitch = math.atan2(
         forward.y,
         math.sqrt(forward.x * forward.x + forward.z * forward.z)
     )
 
-    local targetPitch = math.atan(
-        toTarget.y,
-        math.sqrt(toTarget.x * toTarget.x + toTarget.z * toTarget.z)
+    local targetPitch = math.atan2(
+        dy,
+        math.sqrt(dx * dx + dz * dz)
     )
 
     local pitchError = targetPitch - currentPitch
@@ -190,14 +195,12 @@ function UpdateVelocity(dt)
 		desiredMoveSpeed,
 		moveSpeedRateOfChange * dt
 	)
-    
-    tracy.ZoneEnd()
 end
 
 function ApplyVelocity(dt)
     tracy.ZoneBeginN("ApplyVelocity")
 
-	local toMove = GLM.V3MulF(GLM.V3MulF(trans:GetForward(), moveSpeed), dt)
+	local toMove = GLM.V3MulF(trans:GetForward(), moveSpeed * dt)
 	trans:Move(toMove, TransformSpace.World)
 
 	local toRotateY = GLM.AngleAxis(trans:GetRight(), turnSpeedY * dt)
@@ -215,20 +218,17 @@ end
 --
 
 function OnStart()
-    tracy.ZoneBeginN("Fih OnStart")
-    local scene = SceneManagerInstance:GetScene("MainScene")
+    jit.on()
+    jit.flush()
 
-	print("New Fih")
+    suctionSystem.RegisterCollectible(self)
+
 	trans = self:GetTransform()
 	orbitPoint = trans:GetPosition(TransformSpace.World)
 	NewTargetPoint()
-
-    tracy.ZoneEnd()
 end
 
 function OnUpdate(dt)
-    tracy.ZoneBeginN("Fih OnUpdate")
-
 	if IsWithinTarget() then
 		NewTargetPoint()
 	end
@@ -243,13 +243,11 @@ function OnUpdate(dt)
     --local fishPos = trans:GetPosition(TransformSpace.World)
     --local movement = GLM.V3MulF(trans:GetForward(TransformSpace.World), moveSpeed)
     --DebugDraw.DrawCurveQuadratic(fishPos, movement, targetPoint, Vec4.new(1.0, 0.0, 1.0, 0.7), 32)
-
-    tracy.ZoneEnd()
 end
 
 function RenderUI()
-    tracy.ZoneBeginN("Fih RenderUI")
-
+	trans = self:GetTransform()
+	orbitPoint = trans:GetPosition(TransformSpace.World)
 	ImGui.Spacing()
 
 	_, orbitPoint = ImGui.DragFloat3("Orbit Point", orbitPoint, 0.2)
@@ -324,6 +322,8 @@ function RenderUI()
             true
         )
     end
+end
 
-    tracy.ZoneEnd()
+function OnDestroy()
+    suctionSystem.UnregisterCollectible(self)
 end

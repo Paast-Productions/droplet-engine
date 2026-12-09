@@ -9,9 +9,9 @@
 #include <EditorCameraController.hpp>
 #include <InteractionState.hpp>
 #include <EditorContext.hpp>
-#include <Graphics/VK/RenderTarget.hpp>
+#include <Common/RenderDesc.hpp>
+#include <Common/DrawLayer.hpp>
 #include <Engine.hpp>
-#include <SceneSerializer.hpp>
 
 namespace Droplet::Editor::Scene
 {
@@ -22,7 +22,7 @@ namespace Droplet::Editor::Scene
 		/// @brief Constructor with a pointer to the editor context
 		/// @param p_editorContext is a pointer that holds information about scene, camera, interactions and renderer
 		SceneViewWindow(EditorContext *p_editorContext) : EditorWindow(p_editorContext) {}
-		~SceneViewWindow() = default;
+		~SceneViewWindow();
 
 		bool IsRenderingGameView() const { return m_renderingGameView; }
 
@@ -38,6 +38,7 @@ namespace Droplet::Editor::Scene
 
 	private:
 		bool m_renderingGameView = false;
+		bool m_useEditorCameraInPlayMode = false;
 
 		/// @brief Variable that controls to lock the camera or not
 		bool m_cameraLookToggled = false;
@@ -45,15 +46,19 @@ namespace Droplet::Editor::Scene
 		bool m_usingGizmo = false;
 		bool m_hoveringSceneView = false;
 		bool m_hoveringPlayButton = false;
+		std::shared_ptr<Droplet::Scene::Node> m_prefabPreviewNode;
+		std::weak_ptr<Droplet::Scene::Scene> m_prefabPreviewScene;
 
 		/// @brief Gizmo matrix for a multi-node selection, kept between frames while the gizmo is in use
 		glm::mat4 m_groupGizmoMatrix = glm::mat4(1.0f);
 		/// @brief Aggregate selection bounds (min, max) relative to the group gizmo matrix
 		glm::vec3 m_groupGizmoBounds[2] = { glm::vec3(-0.5f), glm::vec3(0.5f) };
 		bool m_groupGizmoActive = false;
+		/// @brief Unsnapped gizmo matrix kept between frames while absolute snapping is in use
+		glm::mat4 m_gizmoRawMatrix = glm::mat4(1.0f);
 		
 		/// @brief Bool indicating whether the SDL Window has been resized
-		bool m_hasBeenResized = false;
+		bool m_hasBeenResized = true;
 
 		/// @brief Camera navigation drag currently in progress
 		enum class CameraDrag { None, Orbit, Pan };
@@ -64,9 +69,25 @@ namespace Droplet::Editor::Scene
 		bool m_wrapMouse = false;
 		int m_skipMouseDeltas = 0;
 
+		/// @brief Camera snapping
+		glm::vec3 m_cameraSnapPos = glm::vec3(0.0f);
+		glm::vec3 m_cameraSnapDir = glm::vec3(0.0f, 0.0f, 1.0f);
+		float m_cameraSnapRadius = 8.0f;
+
 		void RenderEditorView();
 
 		void RenderGameView();
+
+		void RenderPlayControls(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewSize);
+
+		void RemovePrefabPreview();
+
+		/// @brief Handles resource drags over the scene view. Hovering a node that accepts the resources highlights it, while meshes over
+		/// empty space or non-accepting nodes spawn a preview node that is committed on release.
+		/// @return True if the preview node should be kept this frame.
+		bool HandleResourceDrop(const ImVec2 &p_imageMin, const ImVec2 &p_imageMax);
+
+		void FocusCameraOnSelection();
 
 		/// @brief Renders the ImGuizmo gizmo for manipulating objects in the scene view.
 		/// @param p_sceneViewMin The minimum coordinates of the scene view rectangle.
@@ -93,17 +114,5 @@ namespace Droplet::Editor::Scene
 		void SetCameraPivotPoint(const glm::vec3 &p_pivot); // Is it even needed?
 		void ApplyCameraPivot();
 		void DrawCameraPivot() const;
-
-		/// @brief Serializer is needed to store temporary scene data in memory
-		Droplet::Scene::SceneSerializer serializer;
-
-		/// @brief Contains a json object that hold temporary scene data in memory
-		/// It is useful for when you have unsaved changes and want to enter play-mode
-		nlohmann::json m_json;
-
-		/// @brief Camera snapping
-		glm::vec3 m_cameraSnapPos = glm::vec3(0.0f);
-		glm::vec3 m_cameraSnapDir = glm::vec3(0.0f, 0.0f, 1.0f);
-		float m_cameraSnapRadius = 8.0f;
 	};
 }

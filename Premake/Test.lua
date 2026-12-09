@@ -11,7 +11,7 @@ project "Test"
 	defines{ 
         "GLM_ENABLE_EXPERIMENTAL",
         'TEST_ASSET_DIR="' .. path.getabsolute("../Test/src/resource/assets") .. '"',
-        "ROOT_PATH=" .. AddQuotation("../../..")
+        "ROOT_PATH=" .. AddQuotation("../../../..")
 	}
 
     files
@@ -25,7 +25,8 @@ project "Test"
 
         includedirs
         {
-            "../include",
+            "../include/",
+            "../include/**",
             vkPath .. "/Include",
             targetBuildPath .. "/External/include"
         }
@@ -41,7 +42,8 @@ project "Test"
 
         includedirs
         {
-            "../include",
+            "../include/",
+            "../include/**",
             targetBuildPath .. "/External/include"
         }
     
@@ -63,9 +65,10 @@ project "Test"
         "bvh",
         "stb",
         "Sol2",
-        "Lua",
+        "LuaJIT",
         "tracy",
-        "Jolt"
+        "Jolt",
+        "Dalia"
     }
 
     links
@@ -74,13 +77,20 @@ project "Test"
         "gtest",
         "tracy",
         "VulkanMemoryAllocator",
+        "SPIRV-Cross",
         "ImGui",
+        "dalia_engine",
+        "ole32",
+        "avrt",
         AddQuotation("SDL3"),
         AddQuotation("vulkan-1"),
-        AddQuotation("zlibstaticd"),
-        AddQuotation("assimp-mtd"),
         AddQuotation("Shaderc"),
-        AddQuotation("Slangd"),
-		AddQuotation("lua_static"),
+		AddQuotation("lua51"),
         AddQuotation("Jolt")
     }
+
+    filter "configurations:debug"
+        links { AddQuotation("Slangd"), AddQuotation("zlibstaticd"), AddQuotation("assimp-mtd") }
+    filter "configurations:release"
+        links { AddQuotation("Slang"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt") }
+    filter {}

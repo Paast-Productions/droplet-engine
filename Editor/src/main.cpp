@@ -3,13 +3,17 @@
 #include "NodeInspectorWindow.hpp"
 #include "SavedDataWindow.hpp"
 #include "ScriptsWindow.hpp"
+#include "Audio/MixerWindow.hpp"
+#include "Audio/BusInspectorWindow.hpp"
 #include "BehaviourInspector.hpp"
-#include <Resource/ResourceBrowser.hpp>
-#include <Scene/SceneViewWindow.hpp>
+#include "Resource/ResourceBrowser.hpp"
+#include "Scene/SceneViewWindow.hpp"
+#include "SceneInspectorWindow.hpp"	
+#include "Graphics/RenderSettings.hpp"
+
 #include <ScriptSystem/ScriptSystem.hpp>
-#include <Graphics/VK/Camera.hpp>
-#include <Graphics/VK/TestData.hpp>
-#include <Graphics/DebugDraw.hpp>
+#include <Common/Camera.hpp>
+#include <Graphics/Debug/DebugDraw.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <GameInput.hpp>
 #include <EditorContext.hpp>
@@ -20,14 +24,15 @@
 #include <ImGui/imgui_stdlib.h>
 #include <Math/Curves.hpp>
 #include <Editor/ImGuiCurve.hpp>
+#include <Core/Layer.hpp>
 
 using namespace Droplet::Editor;
 
 const glm::vec2 C_INITSIZE = { 1280, 720 };
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
-{
-	// TODO: Check if Tracy is enabled and if so, sleep for a few seconds to allow the profiler to connect before starting the engine
+{	
+	// TODO: (DEBUG) Check if Tracy is enabled and if so, sleep for a few seconds to allow the profiler to connect before starting the engine
 	ZoneScopedN("Editor"); // NOTE: Scoped Tracy calls should almost always be on the first line of their scope
 
 	glm::vec2 windowSize = EditorConfig::LoadVec2("Editor.WindowSize", C_INITSIZE);
@@ -35,13 +40,12 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 	ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
 
 	Droplet::EngineConfig config{
-		Droplet::Graphics::SDL::WindowConfig{
-			static_cast<int>(windowSize.x),
-			static_cast<int>(windowSize.y),
-			{ SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE },
-			"Droplet Editor"
+		.WindowConfig = {
+			.title = "Droplet Editor",
+			.width = static_cast<int>(windowSize.x),
+			.height = static_cast<int>(windowSize.y)
 		},
-		Droplet::UpdateFlags::EditorFlags
+		.UpdateFlags = Droplet::UpdateFlags::EditorFlags
 	};
 	Droplet::Engine engine(config);
 
@@ -54,13 +58,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 	// Set the script path for where the engine will look for scripts.
 	Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/src/Scripts");
 
-	// Setup SDL polling listener
-	engine.AddEventListener([](SDL_Event &event)
-	{
-		// ImGui listener callback
-		ImGui_ImplSDL3_ProcessEvent(&event);
-	});
-
+	// Setup SDL polling listener (the engine passes every event to ImGui first)
 	engine.AddEventListener([](SDL_Event &event)
 	{
 		// Window state event callback
@@ -166,7 +164,11 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 		SavedDataWindow savedDataWindow(&editorContext);
 		Resource::ResourceBrowser resourceBrowser(&editorContext);
 		Scene::SceneViewWindow sceneViewWindow(&editorContext);
-
+		MixerWindow mixerWindow(&editorContext);
+   		BusInspectorWindow busInspectorWindow(&editorContext);
+		SceneInspectorWindow sceneInspectorWindow(&editorContext);
+		Graphics::RenderSettings renderSettingsWindow(&editorContext);
+   		
 		hierarchyWindow.Init();
 		nodeInspectorWindow.Init();
 		behaviourInspector.Init();
@@ -174,7 +176,11 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 		savedDataWindow.Init();
 		resourceBrowser.Init();
 		sceneViewWindow.Init();
-
+		mixerWindow.Init();
+    	busInspectorWindow.Init();
+		sceneInspectorWindow.Init();
+		renderSettingsWindow.Init();
+    	
 		FrameMark;
 
 		bool showStyleEditor = false;
@@ -183,6 +189,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 
 		ImGui::SetNextWindowPos(ImVec2(1000.0f, 100.0f), ImGuiCond_Always);
 		ImGui::SetNextWindowSize(ImVec2(600.0f, 600.0f), ImGuiCond_Always);
+
+		std::vector<EditorWindow *> toFocus = { &resourceBrowser, &hierarchyWindow, &nodeInspectorWindow, &sceneViewWindow };
 
 		// Run main loop
 		bool run = true;
@@ -225,9 +233,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 			}
 
 			// ImGui
-			ImGui_ImplVulkan_NewFrame();
-			ImGui_ImplSDL3_NewFrame();
-			ImGui::NewFrame();
+			engine.BeginFrame(); // the renderer's and SDL's ImGui backends, then ImGui::NewFrame
 			ImGui::DockSpaceOverViewport();
 			ImGuizmo::BeginFrame();
 
@@ -352,6 +358,30 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 							EditorConfig::StoreBool("Editor.ShowSavedData", !currState);
 						}
 
+						currState = EditorConfig::LoadBool("Editor.ShowAudioMixer", true);
+						if (ImGui::MenuItem("Audio Mixer", nullptr, currState))
+						{
+							EditorConfig::StoreBool("Editor.ShowAudioMixer", !currState);
+						}
+
+						currState = EditorConfig::LoadBool("Editor.ShowBusInspector", true);
+						if (ImGui::MenuItem("Bus Inspector", nullptr, currState))
+						{
+							EditorConfig::StoreBool("Editor.ShowBusInspector", !currState);
+						}
+						
+						currState = EditorConfig::LoadBool("Editor.ShowSceneInspector", true);
+						if (ImGui::MenuItem("Scene Inspector", nullptr, currState))
+						{
+							EditorConfig::StoreBool("Editor.ShowSceneInspector", !currState);
+						}
+
+						currState = EditorConfig::LoadBool("Editor.ShowRenderSettings", true);
+						if (ImGui::MenuItem("Render Settings", nullptr, currState))
+						{
+							EditorConfig::StoreBool("Editor.ShowRenderSettings", !currState);
+						}
+
 						ImGui::EndMenu();
 					}
 
@@ -375,8 +405,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 							"    - F:             Focus view & pivot on selection\n"
 							"    - MMB:           Pan along view plane\n"
 							"    - Alt + LMB:     Rotate around pivot\n"
-							"    - Scroll:        Move along view normal at constant rate\n"
-							"    - Alt + Scroll:  Zoom towards pivot\n"
+							"    - Scroll:		  Zoom towards pivot\n"
+							"    - Alt + Scroll:  Move along view normal at constant rate\n"
 
 							"Nodes:\n"
 							"    - LMB:           Select node\n"
@@ -384,6 +414,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 							"    - Del:           Remove node\n"
 							"    - CTRL + C:      Copy node(s)\n"
 							"    - CTRL + V:      Paste node(s)\n"
+							"    - MB5:           Snap node(s) to surface\n"
+							"    - MB5 + shift:   Snap and rotate node(s) to surface\n"
 						);
 
 						ImGui::EndMenu();
@@ -472,18 +504,24 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 				}
 			}
 
-			if (EditorConfig::LoadBool("Editor.ShowNodeHierarchy", true))
+			if (EditorConfig::LoadBool("Editor.ShowAudioMixer", true))
 			{
-				hierarchyWindow.Render();
-			}
-			if (EditorConfig::LoadBool("Editor.ShowNodeInspector", true))
-			{
-				nodeInspectorWindow.Render();
+				mixerWindow.Render();
 			}
 
-			if (EditorConfig::LoadBool("Editor.ShowBehaviourInspector", true))
+			if (EditorConfig::LoadBool("Editor.ShowBusInspector", true))
 			{
-				behaviourInspector.Render();
+				busInspectorWindow.Render();
+			}
+
+			if (EditorConfig::LoadBool("Editor.ShowRenderSettings", true))
+			{
+				renderSettingsWindow.Render();
+			}
+
+			if (EditorConfig::LoadBool("Editor.ShowSceneInspector", true))
+			{
+				sceneInspectorWindow.Render();
 			}
 
 			if (EditorConfig::LoadBool("Editor.ShowScripts", true))
@@ -501,6 +539,20 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 				resourceBrowser.Render();
 			}
 
+			if (EditorConfig::LoadBool("Editor.ShowBehaviourInspector", true))
+			{
+				behaviourInspector.Render();
+			}
+
+			if (EditorConfig::LoadBool("Editor.ShowNodeInspector", true))
+			{
+				nodeInspectorWindow.Render();
+			}
+
+			if (EditorConfig::LoadBool("Editor.ShowNodeHierarchy", true))
+			{
+				hierarchyWindow.Render();
+			}
 
 			if (EditorConfig::LoadBool("Editor.ShowEditorView", true))
 			{
@@ -514,71 +566,79 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 				EditorConfig::LoadBool("Editor.ShowEditorView", true) && 
 				!sceneViewWindow.IsRenderingGameView();
 
-			std::vector<Droplet::Graphics::CameraRenderData> queuedEditorCameras = editorContext.GetQueuedEditorCameras();
+			std::vector<Droplet::Common::CameraRenderData> queuedEditorCameras = editorContext.GetQueuedEditorCameras();
 
 			if (renderEditorView)
 			{
 				ZoneScopedN("Editor Camera Render Data");
 
-				using namespace Droplet::Graphics::VK;
-
-				Droplet::Graphics::CameraRenderData camRenderData{ };
+				Droplet::Common::CameraRenderData camRenderData{ };
 				camRenderData.debug = true;
 
-				IntermediaryStorage &instance = IntermediaryStorage::GetInstance();
 				auto &editorCamera = editorContext.GetEditorCamera();
 				auto activeScene = editorContext.GetActiveScene().lock();
 
-				camRenderData.camera = static_cast<Droplet::Graphics::Camera>(editorCamera);
-				camRenderData.renderTarget = editorCamera.GetTargetIndex();
-
-				auto &renderables = activeScene->GetRenderables();
-
-				Droplet::Math::Frustum frustum = editorCamera.GetFrustum();
-
-				auto visibleComponents = activeScene->GetNodesIntersectingFrustum(frustum);
-
-				std::vector<std::weak_ptr<Droplet::Scene::Component>> componentsToRender;
-
-				// Filter the renderables to only include those that are visible in the editor camera's frustum
-				for (const auto &[node, component] : renderables)
+				if (activeScene)
 				{
-					if (!node || !component)
+					camRenderData.clearColor = editorCamera.GetClearColor();
+					camRenderData.camera = static_cast<Droplet::Common::Camera>(editorCamera);
+					camRenderData.target = editorCamera.GetTarget();
+
+					auto &renderables = activeScene->GetRenderables();
+
+					Droplet::Math::Frustum frustum = editorCamera.GetFrustum();
+					Droplet::Common::DrawLayer drawLayerMask = editorCamera.GetDrawLayerMask();
+
+					auto visibleComponents = activeScene->GetNodesIntersectingFrustum(frustum);
+
+					std::vector<std::weak_ptr<Droplet::Scene::Component>> componentsToRender;
+
+					// Filter the renderables to only include those that are visible in the editor camera's frustum
+					for (const auto &[node, component] : renderables)
 					{
-						continue;
+						if (!node || !component)
+						{
+							continue;
+						}
+
+						// Check if the node's draw layer is in the editor camera's draw layer mask
+						if (!Droplet::Core::LayerUtility::IsLayerEnabled(node->GetDrawLayer(), drawLayerMask))
+						{
+							continue;
+						}
+
+						// Check if the node is in the list of visible components
+						auto it = std::find_if(visibleComponents.begin(), visibleComponents.end(),
+							[&node](const std::weak_ptr<Droplet::Scene::Node> &weakNode) {
+								auto sharedNode = weakNode.lock();
+								return sharedNode && sharedNode == node;
+							});
+
+						if (it != visibleComponents.end())
+						{
+							componentsToRender.emplace_back(component);
+						}
 					}
 
-					// Check if the node is in the list of visible components
-					auto it = std::find_if(visibleComponents.begin(), visibleComponents.end(),
-						[&node](const std::weak_ptr<Droplet::Scene::Node> &weakNode) {
-							auto sharedNode = weakNode.lock();
-							return sharedNode && sharedNode == node;
-						});
-
-					if (it != visibleComponents.end())
+					camRenderData.renderData.reserve(componentsToRender.size());
+					for (const auto &componentWeak : componentsToRender)
 					{
-						componentsToRender.emplace_back(component);
+						auto component = componentWeak.lock();
+						if (!component)
+						{
+							continue;
+						}
+
+						camRenderData.renderData.emplace_back(component->GetRenderData());
 					}
+
+					if (renderEditorView)
+						queuedEditorCameras.push_back(camRenderData);
 				}
-
-				camRenderData.renderData.reserve(componentsToRender.size());
-				for (const auto &componentWeak : componentsToRender)
-				{
-					auto component = componentWeak.lock();
-					if (!component)
-					{
-						continue;
-					}
-
-					camRenderData.renderData.emplace_back(component->GetRenderData());
-				}
-
-				if (renderEditorView)
-					queuedEditorCameras.push_back(camRenderData);
 			}
 
-			// Render the engine
-			switch (engine.Render(queuedEditorCameras.empty() ? nullptr : &queuedEditorCameras))
+			// render the scene's cameras and the editor's, then the ImGui frame
+			switch (engine.Render(queuedEditorCameras))
 			{
 			case Droplet::DROPLET_RETURNTYPE::OK:
 				break;
@@ -594,8 +654,17 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 			}
 
 			editorContext.ClearQueuedEditorCameras();
+
+			if (!toFocus.empty())
+			{
+				toFocus.front()->GiveFocus();
+				toFocus.erase(toFocus.begin());
+			}
+      
+			FrameMark;
 		}
 	}
 
 	return 0;
+	
 }

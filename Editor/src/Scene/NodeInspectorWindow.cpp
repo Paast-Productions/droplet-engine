@@ -5,12 +5,23 @@
 #include <ComponentList.hpp>
 #include <Editor/ImGuiUtils.hpp>
 #include <EditorConfig.hpp>
+#include <TransformSnapping.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/ScriptComponent.hpp>
+#include <SceneSystem/Components/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/AudioEmitterComponent.hpp>
+#include <Editor/DragDropFields.hpp>
+#include <cmath>
 
 using namespace Droplet::Editor;
 
 void NodeInspectorWindow::SetCurrentNode(std::weak_ptr<Droplet::Scene::Node> p_nodeToInspect)
 {
+	if (!m_isLocked)
+	{
+		m_editorContext->GetInteractionState().SelectNode(p_nodeToInspect);
+	}
+
 	m_currentNode = p_nodeToInspect;
 }
 
@@ -18,6 +29,7 @@ void NodeInspectorWindow::InitImpl()
 {
 	// Initialization for the node inspector window
 	SetName("Node Inspector");
+	ToggleToolbar(true);
 }
 
 void NodeInspectorWindow::CloseImpl()
@@ -25,18 +37,127 @@ void NodeInspectorWindow::CloseImpl()
 	// Cleanup for the node inspector window
 }
 
+void NodeInspectorWindow::RenderToolbar()
+{
+	// Unlocking is always allowed, locking needs a node to lock onto
+	const bool canToggleLock = m_isLocked || !m_currentNode.expired();
+
+	if (!canToggleLock)
+	{
+		ImGui::BeginDisabled();
+	}
+
+	bool wasLocked = m_isLocked;
+	if (wasLocked)
+	{
+		ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+	}
+
+	if (ImGui::Button(m_isLocked ? ICON_LC_LOCK : ICON_LC_LOCK_OPEN))
+	{
+		m_isLocked = !m_isLocked;
+	}
+
+	if (wasLocked)
+	{
+		ImGui::PopStyleColor();
+	}
+
+	if (ImGui::IsItemHovered())
+	{
+		ImGui::SetTooltip(m_isLocked ? "Unlock inspector" : "Lock inspector to the current node");
+	}
+
+	if (!canToggleLock)
+	{
+		ImGui::EndDisabled();
+	}
+
+	std::weak_ptr<Droplet::Scene::Node> nodeToInspect = {};
+
+	if (auto nodeShared = m_currentNode.lock(); nodeShared && ImGui::BeginMenu("Advanced"))
+	{
+		auto node = nodeShared.get();
+
+		if (ImGui::BeginMenu("Parent"))
+		{
+			auto parent = node->GetParent().lock();
+
+			if (parent)
+			{
+				if (ImGui::Button((parent->GetName() + "##Parent").c_str()))
+				{
+					nodeToInspect = parent;
+				}
+			}
+			else
+			{
+				ImGui::Text("No parent");
+			}
+
+			ImGui::EndMenu();
+		}
+
+		if (ImGui::BeginMenu("Children"))
+		{
+			auto children = node->GetChildren();
+
+			if (!children.empty())
+			{
+				int i = 0;
+				for (const auto &child : children)
+				{
+					if (ImGui::Button((child->GetName() + "##" + std::to_string(i++)).c_str()))
+					{
+						nodeToInspect = child;
+					}
+				}
+			}
+			else
+			{
+				ImGui::Text("No children");
+			}
+
+			ImGui::EndMenu();
+		}
+		
+		ImGui::EndMenu();
+	}
+
+	if (!nodeToInspect.expired())
+	{
+		SetCurrentNode(nodeToInspect);
+	}
+}
+
 void NodeInspectorWindow::RenderImpl()
 {
 	const auto &selectedNodes = m_editorContext->GetInteractionState().GetSelectedNodes();
 
+	// A locked inspector keeps its node until that node is destroyed
+	if (m_isLocked && m_currentNode.expired())
+	{
+		m_isLocked = false;
+	}
+
+	if (!m_isLocked)
+	{
+		if (selectedNodes.empty())
+		{
+			m_currentNode.reset();
+		}
+		else
+		{
+			m_currentNode = selectedNodes.back().lock();
+		}
+	}
+
 	// No selected node
-	if (selectedNodes.empty())
+	if (m_currentNode.expired())
 	{
 		ImGui::Text("Select a node");
 		return;
 	}
-
-	m_currentNode = selectedNodes.back().lock();
 
 	// Push ID
 	uintptr_t nodeNumber = (uintptr_t)(m_currentNode.lock().get());
@@ -61,13 +182,68 @@ void NodeInspectorWindow::RenderImpl()
 	bool active = m_currentNode.lock()->IsActiveSelf();
 	if (ImGui::Checkbox("##Active", &active))
 	{
-		m_currentNode.lock()->SetActive(active);
+		m_currentNode.lock()->SetActiveSelf(active);
 	}
 
-	Graphics::DrawLayer drawLayer = m_currentNode.lock()->GetDrawLayer();
-	if (Graphics::DrawLayerUtility::SetLayerUI("Draw Layer", drawLayer))
+	Common::DrawLayer drawLayer = m_currentNode.lock()->GetDrawLayer();
+	if (Common::DrawLayerUtility::SetLayerUI("Draw Layer", drawLayer))
 	{
 		m_currentNode.lock()->SetDrawLayer(drawLayer);
+	}
+
+	CollisionLayer collisionLayerMask = m_currentNode.lock()->GetCollisionLayerMask();
+	if (CollisionLayerUtility::SetLayerMaskUI("Collision Layers", collisionLayerMask))
+	{
+		m_currentNode.lock()->SetCollisionLayerMask(collisionLayerMask);
+	}
+
+	if (m_currentNode.lock()->IsPrefab())
+	{
+		std::string prefabPath = m_currentNode.lock()->GetPrefabPath();
+
+		float savePrefabButtonPosX = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - iconButtonWidth * 2;
+		float undoPrefabButtonPosX = savePrefabButtonPosX + iconButtonWidth;
+
+		std::string prefabName = std::format("Prefab: {}", prefabPath);
+		float textWidth = ImGui::CalcTextSize(prefabName.c_str()).x;
+		float textPosX = ImGui::GetCursorPosX();
+
+		if (textPosX + textWidth > savePrefabButtonPosX)
+		{
+			// Text is too long, show as much as possible, then add ellipsis
+
+			std::string newDisplayName = prefabName;
+			while (ImGui::CalcTextSize((newDisplayName + "...").c_str()).x > savePrefabButtonPosX - textPosX && !newDisplayName.empty())
+			{
+				newDisplayName.pop_back();
+			}
+			prefabName = newDisplayName + "...";
+		}
+
+		ImGui::TextColored(ImVec4(0.7f, 0.7f, 0.1f, 1.0f), prefabName.c_str());
+
+		ImGui::SameLine();
+		ImGui::SetCursorPosX(savePrefabButtonPosX);
+
+		if (ImGui::Button(ICON_LC_SAVE))
+		{
+			m_editorContext->SavePrefab(*m_currentNode.lock());
+		}
+
+		ImGui::SameLine();
+		ImGui::SetCursorPosX(undoPrefabButtonPosX);
+
+		// Make red
+		ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.7f, 0.0f, 0.0f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.6f, 0.2f, 0.2f, 1.0f));
+		ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.5f, 0.3f, 0.3f, 1.0f));
+		
+		if (ImGui::Button(ICON_LC_X))
+		{
+			m_currentNode.lock()->SetPrefabPath("");
+		}
+
+		ImGui::PopStyleColor(3);
 	}
 
 	// Transform
@@ -77,82 +253,97 @@ void NodeInspectorWindow::RenderImpl()
 		using TSpace = Transform::Space;
 
 		TSpace space = (TSpace)EditorConfig::LoadInt("manipulateSpace", static_cast<int>(TSpace::World));
+		const TransformSnapSettings snapSettings = TransformSnapSettings::Load();
+		const bool snapActive = snapSettings.IsActive(ImGui::GetIO().KeyAlt);
+		const float translateSnap = snapActive ? snapSettings.translate : 0.0f;
+		const float rotateSnap = snapActive ? snapSettings.rotate : 0.0f;
+		const float scaleSnap = snapActive ? snapSettings.scale : 0.0f;
 
 		Transform &transform = m_currentNode.lock()->GetTransform();
 		float drag_speed = 0.005f;
 
 		glm::vec3 pos = transform.GetPosition(space);
-		if (ImGui::DragFloat3("Position", &pos.x, drag_speed))
+		const bool snapRelative = !snapSettings.absolute;
+		if (DragFloat3Snapped("Position", pos, drag_speed, translateSnap, snapRelative))
 		{
 			transform.SetPosition(pos, space);
 		}
 		ImGui::LockToItem();
 
-		// Displayed angles are only a readout; edits are applied as per-axis delta rotations
-		glm::vec3 &rot = m_displayedRotation;
-		if (!m_rotationActive)
+		if (ImGui::BeginPopupContextItem("Position Context Menu"))
 		{
-			rot = glm::degrees(transform.GetEuler(space));
-		}
-		glm::vec3 prevRot = rot;
-		if (ImGui::DragFloat3("Rotation", &rot.x, drag_speed * 40.0f))
-		{
-			glm::vec3 normal = glm::vec3(0, 1, 0);
-			float deltaRot = 0.0f;
-
-			if (rot.x != prevRot.x)
+			if (ImGui::MenuItem("Reset"))
 			{
-				normal = (space == TSpace::Local) ? transform.GetRight() : glm::vec3(1, 0, 0);
-				deltaRot = glm::radians(rot.x - prevRot.x);
+				transform.SetPosition(glm::vec3(0.0f), space);
+			}
+			ImGui::EndPopup();
+		}
+
+		glm::vec3 prevRot = glm::degrees(transform.GetEuler(space));
+		glm::vec3 rot = prevRot;
+		if (DragFloat3Snapped("Rotation", rot, drag_speed * 40.0f, rotateSnap, snapRelative))
+		{
+			/*if (rot.x != prevRot.x)
+			{
+				float deltaRot = glm::radians(rot.x - prevRot.x);
+				transform.RotateAxis(deltaRot, glm::vec3(1.0f, 0.0f, 0.0f), space);
 			}
 			else if (rot.y != prevRot.y)
 			{
-				normal = (space == TSpace::Local) ? transform.GetUp() : glm::vec3(0, 1, 0);
-				deltaRot = glm::radians(rot.y - prevRot.y);
+				float deltaRot = glm::radians(rot.y - prevRot.y);
+				transform.RotateAxis(deltaRot, glm::vec3(0.0f, 1.0f, 0.0f), space);
 			}
 			else if (rot.z != prevRot.z)
 			{
-				normal = (space == TSpace::Local) ? transform.GetForward() : glm::vec3(0, 0, 1);
-				deltaRot = glm::radians(rot.z - prevRot.z);
-			}
-
-			glm::quat deltaQuat = glm::angleAxis(deltaRot, normal);
-			transform.Rotate(deltaQuat, space);
+				float deltaRot = glm::radians(rot.z - prevRot.z);
+				transform.RotateAxis(deltaRot, glm::vec3(0.0f, 0.0f, 1.0f), space);
+			}*/
+			transform.SetEuler(glm::radians(rot), space);
 		}
 		ImGui::LockToItem();
 
-		m_rotationActive = ImGui::IsItemActive();
+		// HACK: (EDITOR) Resetting rotation to zero doesn't consistently undo all rotation. 
+		// Added a right-click context menu to reset rotation to alleviate issue.
+
+		if (ImGui::BeginPopupContextItem("Rotation Context Menu"))
+		{
+			if (ImGui::MenuItem("Reset"))
+			{
+				transform.SetRotation(glm::quat(1.0f, 0.0f, 0.0f, 0.0f), space);
+			}
+			ImGui::EndPopup();
+		}
 
 		glm::vec3 scl = transform.GetScale();
 		const glm::vec3 oldScl = scl;
-		if (ImGui::DragFloat3("Scale", &scl.x, drag_speed * 0.5f))
+		int scaleAxis = -1;
+		if (DragFloat3Snapped("Scale", scl, drag_speed * 0.5f, scaleSnap, snapRelative, &scaleAxis))
 		{
-			if (m_lockScale)
+			if (m_lockScale && scaleAxis >= 0 && oldScl[scaleAxis] != 0.0f)
 			{
-
-				if (scl.x != oldScl.x)
+				// Other axes keep their ratio to the edited axis, which is already snapped.
+				const float factor = scl[scaleAxis] / oldScl[scaleAxis];
+				for (int i = 0; i < 3; ++i)
 				{
-					float deltaScale = scl.x - oldScl.x;
-					scl.y += deltaScale * (oldScl.y / oldScl.x);
-					scl.z += deltaScale * (oldScl.z / oldScl.x);
-				}
-				else if (scl.y != oldScl.y)
-				{
-					float deltaScale = scl.y - oldScl.y;
-					scl.x += deltaScale * (oldScl.x / oldScl.y);
-					scl.z += deltaScale * (oldScl.z / oldScl.y);
-				}
-				else if (scl.z != oldScl.z)
-				{
-					float deltaScale = scl.z - oldScl.z;
-					scl.x += deltaScale * (oldScl.x / oldScl.z);
-					scl.y += deltaScale * (oldScl.y / oldScl.z);
+					if (i != scaleAxis)
+					{
+						scl[i] = oldScl[i] * factor;
+					}
 				}
 			}
 
 			transform.SetScale(scl);
 		}
 		ImGui::LockToItem();
+
+		if (ImGui::BeginPopupContextItem("Scale Context Menu"))
+		{
+			if (ImGui::MenuItem("Reset"))
+			{
+				transform.SetScale(glm::vec3(1.0f));
+			}
+			ImGui::EndPopup();
+		}
 
 		// Lock scale
 		ImGui::Checkbox("Lock Scale", &m_lockScale);
@@ -164,10 +355,11 @@ void NodeInspectorWindow::RenderImpl()
 	const float buttonMargin = buttonWidth * 0.2f;
 
 	// Vector of components
-	const std::vector<std::shared_ptr<Droplet::Scene::Component>> components = m_currentNode.lock()->GetAllComponents(); // TODO: Make weak pointer
+	const std::vector<std::shared_ptr<Droplet::Scene::Component>> components = m_currentNode.lock()->GetAllComponents(); // TODO: (SCENE) Make weak pointer
 
-	for (const auto &component : components)
+	for (std::size_t componentIndex = 0; componentIndex < components.size(); ++componentIndex)
 	{
+		const auto &component = components[componentIndex];
 		if (!component)
 		{
 			continue;
@@ -178,15 +370,86 @@ void NodeInspectorWindow::RenderImpl()
 		ImGui::PushID(thisString.c_str());
 
 		// The actual header
-		std::string headerLabel = component->GetTypeName().data();
+		std::string headerLabel = "";
 
-		// Remove "component" suffix from name if it exists
-		if (headerLabel.size() >= 9 && headerLabel.compare(headerLabel.size() - 9, 9, "Component") == 0)
+		if (component->GetTypeName() == "ScriptComponent")
 		{
-			headerLabel = headerLabel.substr(0, headerLabel.size() - 9);
+			// Set name to the script name if it has a script
+			Droplet::Scene::ScriptComponent *scriptComp = dynamic_cast<Droplet::Scene::ScriptComponent *>(component.get());
+			std::string scriptPath = scriptComp->GetScriptPath();
+
+			if (!scriptPath.empty())
+			{
+				std::string scriptName = scriptPath.substr(scriptPath.find_last_of("/\\") + 1);
+				scriptName = scriptName.substr(0, scriptName.find_last_of('.'));
+				headerLabel = scriptName + " (script)";
+			}
+		}
+
+		if (component->GetTypeName() == "AudioEmitterComponent")
+		{
+			Droplet::Scene::AudioEmitterComponent *emitterComp = dynamic_cast<Droplet::Scene::AudioEmitterComponent *>(component.get());
+			std::string name = emitterComp->GetName();
+
+			if (!name.empty())
+			{
+				headerLabel = name + " (audio emitter)";
+			}
+		}
+		
+		if (component->GetTypeName() == "AudioPlayerComponent")
+		{
+			Droplet::Scene::AudioPlayerComponent *audioplayer = dynamic_cast<Droplet::Scene::AudioPlayerComponent *>(component.get());
+			std::string name = audioplayer->GetName();
+
+			if (!name.empty())
+			{
+				headerLabel = name + " (audio player)";
+			}
+		}
+
+		if (headerLabel.empty())
+		{
+			headerLabel = component->GetTypeName().data();
+
+			// Remove "component" suffix from name if it exists
+			if (headerLabel.size() >= 9 && headerLabel.compare(headerLabel.size() - 9, 9, "Component") == 0)
+			{
+				headerLabel = headerLabel.substr(0, headerLabel.size() - 9);
+			}
 		}
 
 		bool isOpen = ImGui::CollapsingHeader(headerLabel.c_str(), ImGuiTreeNodeFlags_DefaultOpen);
+
+		if (ImGui::BeginDragDropSource())
+		{
+			ComponentDragDropData payloadData{m_currentNode.lock().get(), component.get()};
+			ImGui::SetDragDropPayload(PAYLOAD_COMPONENT.data(), &payloadData, sizeof(payloadData));
+			ImGui::TextUnformatted(headerLabel.c_str());
+			ImGui::EndDragDropSource();
+		}
+
+		if (ImGui::BeginDragDropTarget())
+		{
+			if (const ImGuiPayload *payload = ImGui::AcceptDragDropPayload(PAYLOAD_COMPONENT.data()))
+			{
+				if (payload->DataSize == sizeof(ComponentDragDropData))
+				{
+					const auto &data = *static_cast<const ComponentDragDropData *>(payload->Data);
+					auto sourceNode = data.sourceNode
+						? data.sourceNode->weak_from_this().lock()
+						: nullptr;
+					if (sourceNode && data.component)
+					{
+						sourceNode->MoveComponent(
+							data.component,
+							*m_currentNode.lock(),
+							componentIndex);
+					}
+				}
+			}
+			ImGui::EndDragDropTarget();
+		}
 
 		// The right click on header
 		if (ImGui::BeginPopupContextItem("popup"))
@@ -225,7 +488,52 @@ void NodeInspectorWindow::RenderImpl()
 	ImGui::PopID();
 }
 
-void NodeInspectorWindow::RenderToolbar()
+bool NodeInspectorWindow::DragFloat3Snapped(const char *p_label, glm::vec3 &p_value, float p_speed, float p_snapIncrement, bool p_relative, int *p_changedAxis)
 {
-	// Toolbar will render here
+	if (p_changedAxis)
+	{
+		*p_changedAxis = -1;
+	}
+
+	const ImGuiID id = ImGui::GetID(p_label);
+	const bool dragging = m_snapDrag.id == id;
+	glm::vec3 raw = dragging ? m_snapDrag.value : p_value;
+	const glm::vec3 start = dragging ? m_snapDrag.start : p_value;
+
+	const glm::vec3 previousRaw = raw;
+	const bool changed = ImGui::DragFloat3(p_label, &raw.x, p_speed);
+
+	if (ImGui::IsAnyItemActive())
+	{
+		if (changed || dragging)
+		{
+			m_snapDrag = { id, raw, start };
+		}
+	}
+	else
+	{
+		m_snapDrag.id = 0;
+	}
+
+	if (!changed)
+	{
+		return false;
+	}
+
+	// Only the axis being edited is written, so untouched axes keep their values.
+	const bool snap = p_snapIncrement > 0.0f;
+	for (int i = 0; i < 3; ++i)
+	{
+		if (raw[i] == previousRaw[i])
+		{
+			continue;
+		}
+		if (p_changedAxis && *p_changedAxis < 0)
+		{
+			*p_changedAxis = i;
+		}
+		const float origin = p_relative ? start[i] : 0.0f;
+		p_value[i] = snap ? SnapToIncrement(raw[i], p_snapIncrement, origin) : raw[i];
+	}
+	return true;
 }

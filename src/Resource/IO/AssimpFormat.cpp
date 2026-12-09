@@ -1,6 +1,6 @@
 #include "resource/io/AssimpFormat.hpp"
 
-#include "resource/IResource.hpp"
+#include "resource/IStaticResource.hpp"
 #include "resource/meta/MetaUtils.hpp"
 
 #include <vector>
@@ -32,11 +32,13 @@ namespace
 	/// @return A vector of the vertex buffer per byte.
 	[[nodiscard]] static std::vector<std::byte> BuildVertexData(const aiScene * &p_meshData, const std::size_t & p_vertexByteSize)
 	{
+		ZoneScoped;
+
 		aiMesh *mesh = p_meshData->mMeshes[0];
 		std::vector<std::byte> vertexData(mesh->mNumVertices * p_vertexByteSize);
 		for (std::uint32_t i = 0; i < mesh->mNumVertices; i++)
 		{
-			// TODO: Make not hardcoded
+			// TODO: (BOUNDS) Make not hardcoded
 
 			// Manually add the vertex data based of the defined vertex layout, one vertex per p_vertexByteSize stride
 			const float attributes[8] = {
@@ -69,6 +71,8 @@ namespace
 	/// @return A vector of the index buffer.
 	[[nodiscard]] static std::vector<std::uint32_t> BuildIndexData(const aiScene * &p_meshData)
 	{
+		ZoneScoped;
+
 		aiMesh *mesh = p_meshData->mMeshes[0];
 		std::vector<std::uint32_t> indices{};
 		indices.reserve(static_cast<std::size_t>(mesh->mNumFaces * 3)); // Assuming the mesh is triangulated
@@ -116,6 +120,7 @@ namespace
 std::unique_ptr<MeshResource> Droplet::IO::AssimpFormat::LoadMesh(const std::filesystem::path &p_assetPath, const json &p_loadSettings)
 {
 	ZoneScoped;
+	ZoneText(p_assetPath.generic_string().c_str(), p_assetPath.generic_string().size());
 
 	thread_local Assimp::Importer s_importer;
 
@@ -157,8 +162,6 @@ std::unique_ptr<MeshResource> Droplet::IO::AssimpFormat::LoadMesh(const std::fil
 
 	MeshResource mesh{};
 	mesh.SetMeshData(vertexData, indexData, vertexByteSize, vertexLayout);
-		
-	std::println("Successfully loaded {}", p_assetPath.generic_string()); // TODO: Remove temp log
 
 	s_importer.FreeScene();
 
@@ -170,6 +173,7 @@ std::unique_ptr<MeshResource> Droplet::IO::AssimpFormat::LoadMesh(const std::fil
 std::unique_ptr<SkinnedMeshResource> Droplet::IO::AssimpFormat::LoadSkinnedMesh(const std::filesystem::path &p_assetPath, const json &p_loadSettings)
 {
 	ZoneScoped;
+	ZoneText(p_assetPath.generic_string().c_str(), p_assetPath.generic_string().size());
 
 	thread_local Assimp::Importer s_importer;
 
@@ -304,9 +308,6 @@ std::unique_ptr<SkinnedMeshResource> Droplet::IO::AssimpFormat::LoadSkinnedMesh(
 
 	skinnedMesh.GenerateBoneBounds();
 
-	// Log Info: Successfully loaded p_meshFile
-	std::println("Successfully loaded {}", p_assetPath.generic_string()); // HACK: Temporary log
-
 	s_importer.FreeScene();
 
 	return std::make_unique<SkinnedMeshResource>(skinnedMesh);
@@ -315,6 +316,7 @@ std::unique_ptr<SkinnedMeshResource> Droplet::IO::AssimpFormat::LoadSkinnedMesh(
 std::unique_ptr<AnimationResource> Droplet::IO::AssimpFormat::LoadAnimation(const std::filesystem::path &p_assetPath, const std::string &p_animName, const nlohmann::json &p_loadSettings)
 {
 	ZoneScoped;
+	ZoneTextF("%s:%s", p_assetPath.generic_string().c_str(), p_animName.c_str());
 
 	thread_local Assimp::Importer s_importer;
 
@@ -472,21 +474,19 @@ std::unique_ptr<AnimationResource> Droplet::IO::AssimpFormat::LoadAnimation(cons
 	animation.SetName(p_animName);
 	animation.SetKeyframes(animKeyframes);
 
-	// Log Info: Successfully loaded p_meshFile
-	std::println("Successfully loaded {}", p_assetPath.generic_string()); // Temporary log
-
 	s_importer.FreeScene();
 
 	return std::make_unique<AnimationResource>(animation);
 }
 
-std::vector<std::pair<ResourceType, std::string>> Droplet::IO::AssimpFormat::ScanAssetResources(const std::filesystem::path &p_assetPath)
+std::vector<std::pair<StaticResourceType, std::string>> Droplet::IO::AssimpFormat::ScanAssetResources(const std::filesystem::path &p_assetPath)
 {
 	ZoneScoped;
+	ZoneText(p_assetPath.generic_string().c_str(), p_assetPath.generic_string().size());
 
-	thread_local Assimp::Importer s_importer;
-		
-	std::vector<std::pair<ResourceType, std::string>> resourceList{};
+    thread_local Assimp::Importer s_importer;
+        
+	std::vector<std::pair<StaticResourceType, std::string>> resourceList{};
 	const aiScene *meshData = s_importer.ReadFile(p_assetPath.generic_string().c_str(), 0);
 
 	if (meshData == nullptr)
@@ -501,13 +501,13 @@ std::vector<std::pair<ResourceType, std::string>> Droplet::IO::AssimpFormat::Sca
 		for (std::uint32_t i = 0; i < meshData->mNumMeshes; i++)
 		{
 			const aiMesh *mesh = meshData->mMeshes[i];
-			resourceList.emplace_back(ResourceType::Mesh, mesh->mName.C_Str());
+			resourceList.emplace_back(StaticResourceType::Mesh, mesh->mName.C_Str());
 
 			// Meshes with bone data can additionally be loaded as skinned meshes
 			if (mesh->HasBones())
 			{
 				hasSkinnedMesh = true;
-				resourceList.emplace_back(ResourceType::SkinnedMesh, mesh->mName.C_Str());
+				resourceList.emplace_back(StaticResourceType::SkinnedMesh, mesh->mName.C_Str());
 			}
 		}
 
@@ -515,7 +515,7 @@ std::vector<std::pair<ResourceType, std::string>> Droplet::IO::AssimpFormat::Sca
 		{
 			for (std::uint32_t i = 0; i < meshData->mNumAnimations; i++)
 			{
-				resourceList.emplace_back(ResourceType::Animation, meshData->mAnimations[i]->mName.C_Str());
+				resourceList.emplace_back(StaticResourceType::Animation, meshData->mAnimations[i]->mName.C_Str());
 			}
 		}
 	}

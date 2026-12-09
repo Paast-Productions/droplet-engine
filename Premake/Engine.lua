@@ -4,14 +4,20 @@ project "Engine"
     location(projectsPath)
 
     defines{
-		"TRACY_ENABLE", 
-		"TRACY_ON_DEMAND",
-		"TRACY_FIBERS",
-		"TRACY_MEMORY",
         "GLM_ENABLE_EXPERIMENTAL",
 		"IMGUI_DEFINE_MATH_OPERATORS",
-        "ROOT_PATH=" .. AddQuotation("../../..")
+        "VULKAN_HPP_NO_CONSTRUCTORS",
+        "ROOT_PATH=" .. AddQuotation("../../../..")
     }
+
+    if not _OPTIONS["game"] then
+        defines{
+            "TRACY_ENABLE", 
+            "TRACY_ON_DEMAND",
+            "TRACY_FIBERS",
+            "TRACY_MEMORY"
+        }
+    end
 
     targetdir(targetBuildPath .. "/%{prj.name}")
     objdir(objBuildPath .. "/%{prj.name}")
@@ -48,15 +54,22 @@ project "Engine"
     {
         --"GoogleTest",
         "ImGui",
+        "IconFontCppHeaders",
         "Sol2",
         "json",
         "tracy",
         "VulkanMemoryAllocator",
+        "SPIRV-Cross",
         "Jolt",
         "Assimp",
+        "SDL",
+        "GLM",
         "Stb",
         "Gli",
-        "bvh"
+        "bvh",
+        "Dalia",
+        "ole32",
+        "avrt"
     }
     --buildoptions { "-FIEnginePCH.hpp" }
 
@@ -64,6 +77,10 @@ project "Engine"
         "../include/**.hpp",
         "../include/**.inl",
         "../src/**.cpp",
+    }
+    
+    removefiles {
+        "../src/Debug/TracyTrackedAlloc.cpp"
     }
 
     --pchheader "%{prj.location}/EnginePCH.hpp"

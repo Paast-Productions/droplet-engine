@@ -1,5 +1,5 @@
 #pragma once
-#include "resource/IResource.hpp"
+#include "resource/IStaticResource.hpp"
 
 #include <slang/slang-com-ptr.h>
 #include <slang/slang.h>
@@ -8,10 +8,11 @@
 namespace Droplet
 {
     /// @brief Class for shader resources.
-    class ShaderResource : public IResource
+    class ShaderResource : public IStaticResource
     {
     public:
-        enum class ShaderType
+        /// @brief What type of shader this is
+        enum class ShaderType : uint8_t
         {
             Vertex,
             Fragment,
@@ -35,11 +36,11 @@ namespace Droplet
         /// @return The byte code of the shader blob.
         [[nodiscard]] Slang::ComPtr<slang::IBlob> GetByteCode() const;
 
-        /// @brief Releases the pointer to the byte code stored in RAM.
+        /// @brief Releases held SPIR-V and frees the ram
         void ReleaseRam();
 
     private:
-        ShaderType m_type = ShaderType::Vertex;
-        Slang::ComPtr<slang::IBlob> m_byteCode = nullptr;
+        Slang::ComPtr<slang::IBlob> m_byteCode = nullptr; ///< held SPIR-V
+        ShaderType m_type = ShaderType::Vertex; ///< self-identifier
     };
 }

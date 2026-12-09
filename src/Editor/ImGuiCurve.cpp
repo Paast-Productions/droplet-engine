@@ -1,3 +1,4 @@
+#ifdef _EDITOR
 #include "ImGuiCurve.hpp"
 
 using namespace ImGui;
@@ -34,11 +35,6 @@ static void MoveCP(ImVec2& cp, ImVec2& cpM, const ImVec2& p, const ImVec2& newPo
 
 static bool IsXMonotonic(const ImVec2& p0, const ImVec2& p1, const ImVec2& p2, const ImVec2& p3)
 {
-	// Compute coefficients of the quadratic derivative x'(t)/3
-	float a = 3 * (p0.x - 3 * p1.x + 3 * p2.x - p3.x);
-	float b = 6 * (p1.x - 2 * p2.x + p3.x);
-	float c = 3 * (p1.x - p0.x);
-
 	// Standard expanded quadratic for dx/dt:
 	float A = -3 * p0.x + 9 * p1.x - 9 * p2.x + 3 * p3.x;
 	float B = 6 * p0.x - 12 * p1.x + 6 * p2.x;
@@ -226,7 +222,7 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 			// Label x-value to the bottom of the grid line
 			if (!noLabels)
 			{
-				char label[32];
+				char label[32]{};
 				snprintf(label, 32, "%.1f", pointBounds.Min.x + t * pointBounds.GetWidth());
 				ImVec2 textSize = CalcTextSize(label);
 				drawList->AddText(ImVec2(p1.x - textSize.x * 0.5f, contentArea.Max.y + 8), IM_COL32(255, 255, 255, 255), label);
@@ -245,7 +241,7 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 			// Label y-value to the left of the grid line
 			if (!noLabels)
 			{
-				char label[32];
+				char label[32]{};
 				snprintf(label, 32, "%.1f", pointBounds.Max.y - t * pointBounds.GetHeight());
 				ImVec2 textSize = CalcTextSize(label);
 				drawList->AddText(ImVec2(contentArea.Min.x - textSize.x - 8, p1.y - textSize.y * 0.5f), IM_COL32(255, 255, 255, 255), label);
@@ -360,8 +356,9 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 					changed = true;
 				}
 
+				int iter = 0;
 				int attempts = 0;
-				while (attempts++ < 32) // Prevent infinite loop in extreme cases
+				while (attempts++ < 32 && iter++ < 128) // Prevent infinite loop in extreme cases
 				{
 					bool monotonic = true;
 
@@ -380,7 +377,7 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 
 					if (rP.controlPoint1.x < lP.position.x)
 					{
-						int attempts = 0;
+						attempts = 0;
 						if (!IsXMonotonic(lP.position, lP.controlPoint2, rP.controlPoint2, rP.position))
 						{
 							ImVec2 pToCp = rP.controlPoint1 - rP.position;
@@ -401,13 +398,16 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 
 	bool multiSelect = IsKeyDown(ImGuiMod_Shift);
 	bool snapping = IsKeyDown(ImGuiMod_Ctrl);
+	bool isHovered = IsWindowHovered(ImGuiHoveredFlags_RootAndChildWindows);
 
 	static BezierPoint unSnappedPos = BezierPoint();
 	static ImVec2 deltaBuffer = ImVec2();
 
 	for (int i = 0; i < pointCount; i++)
 	{
-		assert(i >= 0 && i < points->size());
+		//assert(i >= 0 && i < points->size());
+		if (i < 0 || i >= points->size())
+			continue;
 
 		ImVec2 pPos = (*points)[i].position * pScale + pOffset;
 
@@ -433,7 +433,7 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 				unSnappedPos = (*points)[i];
 				mouseAbsorbed = true;
 			}
-			else if (!readOnly && pointCount > 2 && IsMouseClicked(ImGuiMouseButton_Right))
+			else if (!readOnly && pointCount > 2 && IsMouseReleased(ImGuiMouseButton_Right))
 			{
 				// Handle point deletion
 				points->erase(points->begin() + i--);
@@ -550,7 +550,7 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 					if (!noLabels)
 					{
 						// While dragging, draw vector coords to bottom right
-						char label[64];
+						char label[64]{};
 						snprintf(label, 64, "X%.3f\nY%.3f", (*points)[i].position.x, (*points)[i].position.y);
 						ImVec2 textSize = CalcTextSize(label);
 						drawList->AddText(ImVec2(contentArea.Max.x - textSize.x - 8, contentArea.Max.y - textSize.y - 8), IM_COL32(255, 255, 255, 255), label);
@@ -594,7 +594,7 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 
 				if (distSq < overlapThresholdSqr)
 				{
-					ImVec2 dir;
+					ImVec2 dir{};
 					if (distSq < 1e-6)
 					{
 						dir = ImVec2((quadratic || j != 0) ? 1 : -1, 0);
@@ -701,7 +701,7 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 
 	if (!readOnly && !mouseAbsorbed)
 	{
-		if (IsMouseClicked(ImGuiMouseButton_Left))
+		if (IsMouseClicked(ImGuiMouseButton_Left) && isHovered)
 		{
 			// Check if user has clicked on a curve and add a new point if so
 			ImVec2 mousePos = io.MousePos;
@@ -736,10 +736,79 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 
 					newPointAdded = i + 1;
 					points->insert(points->begin() + newPointAdded, newPoint);
+					changed = true;
 				}
 				else if (quadratic)
 				{
-					// TODO
+					ImVec2 screenStart = (*points)[i].position * pScale + pOffset;
+					ImVec2 screenControl = (*points)[i].controlPoint1 * pScale + pOffset;
+					ImVec2 screenEnd = (*points)[i + 1ll].position * pScale + pOffset;
+
+					float closestT = 0.0f;
+					float closestDistanceSq = FLT_MAX;
+
+					for (int j = 0; j <= 20; j++)
+					{
+						float sampleT = j / 20.0f;
+						ImVec2 samplePoint = ImBezierQuadraticCalc(screenStart, screenControl, screenEnd, sampleT);
+						float sampleDistanceSq = ImLengthSqr(mousePos - samplePoint);
+
+						if (sampleDistanceSq < closestDistanceSq)
+						{
+							closestDistanceSq = sampleDistanceSq;
+							closestT = sampleT;
+						}
+					}
+
+					if (closestDistanceSq > thickness * thickness * 2.5f + 1.0f)
+						continue;
+
+					float t = closestT;
+					for (int j = 0; j < 20; j++)
+					{
+						float sampleT1 = std::clamp(t - 0.01f, 0.0f, 1.0f);
+						float sampleT2 = std::clamp(t + 0.01f, 0.0f, 1.0f);
+
+						ImVec2 samplePoint1 = ImBezierQuadraticCalc(screenStart, screenControl, screenEnd, sampleT1);
+						ImVec2 samplePoint2 = ImBezierQuadraticCalc(screenStart, screenControl, screenEnd, sampleT2);
+
+						float sampleDistanceSq1 = ImLengthSqr(mousePos - samplePoint1);
+						float sampleDistanceSq2 = ImLengthSqr(mousePos - samplePoint2);
+
+						if (sampleDistanceSq1 < closestDistanceSq)
+						{
+							closestDistanceSq = sampleDistanceSq1;
+							t = sampleT1;
+						}
+						else if (sampleDistanceSq2 < closestDistanceSq)
+						{
+							closestDistanceSq = sampleDistanceSq2;
+							t = sampleT2;
+						}
+						else
+						{
+							break;
+						}
+					}
+
+					ImVec2 curveStart = (*points)[i].position;
+					ImVec2 curveControl = (*points)[i].controlPoint1;
+					ImVec2 curveEnd = (*points)[i + 1ll].position;
+
+					ImVec2 leftControl = curveStart + (curveControl - curveStart) * t;
+					ImVec2 rightControl = curveControl + (curveEnd - curveControl) * t;
+					ImVec2 splitPoint = leftControl + (rightControl - leftControl) * t;
+
+					BezierPoint newPoint;
+					newPoint.position = splitPoint;
+					newPoint.controlPoint1 = rightControl;
+					newPoint.controlPoint2 = splitPoint;
+
+					(*points)[i].controlPoint1 = leftControl;
+
+					newPointAdded = i + 1;
+					points->insert(points->begin() + newPointAdded, newPoint);
+					changed = true;
 				}
 				else
 				{
@@ -827,6 +896,7 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 
 					newPointAdded = i + 1;
 					points->insert(points->begin() + newPointAdded, newPoint);
+					changed = true;
 				}
 
 				if (newPointAdded != -1)
@@ -855,7 +925,7 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 	// Clear selections if user clicks outside of any points or control points while not holding multi-select
 	if (!mouseAbsorbed && !multiSelect)
 	{
-		if (IsMouseClicked(ImGuiMouseButton_Left))
+		if (IsMouseClicked(ImGuiMouseButton_Left) && isHovered)
 		{
 			if (IsMouseHoveringRect(contentArea.Min, contentArea.Max, true))
 			{
@@ -868,7 +938,7 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 	// If mouse was absorbed, prevent ex. dragging window
 	if (mouseAbsorbed)
 	{
-		SetKeyOwner(ImGuiKey_MouseLeft, window->ID);
+		//SetKeyOwner(ImGuiKey_MouseLeft, window->ID);
 	}
 
 	drawList->PopClipRect();
@@ -877,3 +947,5 @@ bool ImGui::CurveEdit(const char* label, std::vector<BezierPoint>* points,
 
 	return changed;
 }
+
+#endif

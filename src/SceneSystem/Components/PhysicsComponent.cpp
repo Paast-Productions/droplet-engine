@@ -1,5 +1,6 @@
 #include "PhysicsComponent.hpp"
 
+#include <Time.hpp>
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Scene.hpp>
 #include <Jolt/Physics/Collision/Shape/BoxShape.h>
@@ -10,14 +11,13 @@
 #include <Jolt/Physics/Collision/Shape/StaticCompoundShape.h>
 #include <Jolt/Physics/Character/Character.h>
 #include <Jolt/Physics/Body/BodyCreationSettings.h>
-#include <ImGui/imgui.h>
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <Jolt/Physics/Collision/Shape/RotatedTranslatedShape.h>
+#include <Jolt/Physics/Collision/Shape/ScaledShape.h>
 #include <SceneSystem/Physics/MeshColliderManager.hpp>
 #include <resource/GuidUtils.hpp>
-#include <IntermediaryStorage.hpp>
 #include <Editor/ResourceSlot.hpp>
-#include <Graphics/DebugDraw.hpp>
+#include <Graphics/Debug/DebugDraw.hpp>
 
 using namespace Droplet::Scene;
 using namespace Droplet::Graphics::Debug;
@@ -27,10 +27,9 @@ PhysicsComponent::~PhysicsComponent()
 	RemoveCollider();
 }
 
-void PhysicsComponent::Initialize(Physics *p_physics, Transform *p_transform)
+void PhysicsComponent::Initialize(const std::weak_ptr<Physics> p_physics, Transform *p_transform)
 {
-	m_physics = p_physics;
-	m_transform = p_transform;
+	m_physics = p_physics.lock();
 }
 
 void PhysicsComponent::SetBoxCollider(const JPH::Vec3 p_halfExtents, const JPH::Vec3 &p_offset)
@@ -66,17 +65,17 @@ void PhysicsComponent::SetSphereCollider(const float p_radius, const JPH::Vec3 &
 	m_serializeData.r = p_radius;
 }
 
-void PhysicsComponent::SetCapsuleCollider(const float p_HalfHeightOfCylinder, const float p_radius, const JPH::Vec3 &p_offset)
+void PhysicsComponent::SetCapsuleCollider(const float p_halfHeightOfCylinder, const float p_radius, const JPH::Vec3 &p_offset)
 {
 	if (!m_bodyID.IsInvalid())
 	{
 		RemoveCollider();
 	}
 
-	JPH::Ref<JPH::CapsuleShapeSettings> capsuleSettings = new JPH::CapsuleShapeSettings(p_HalfHeightOfCylinder, p_radius);
+	JPH::Ref<JPH::CapsuleShapeSettings> capsuleSettings = new JPH::CapsuleShapeSettings(p_halfHeightOfCylinder, p_radius);
 	CreateCollider(capsuleSettings, p_offset);
 	m_shapeType = ShapeType::Capsule;
-	m_serializeData.h = p_HalfHeightOfCylinder;
+	m_serializeData.h = p_halfHeightOfCylinder;
 	m_serializeData.r = p_radius;
 }
 
@@ -125,7 +124,7 @@ void PhysicsComponent::SetCompoundCollider(const std::vector<CompoundShape> &p_s
 	m_shapeType = ShapeType::Compound;
 }
 
-void PhysicsComponent::SetPlayerCollider(const float p_HalfHeightOfCylinder, const float p_radius,
+void PhysicsComponent::SetPlayerCollider(const float p_halfHeightOfCylinder, const float p_radius,
 	const JPH::Vec3& p_offset)
 {
 	if (!m_bodyID.IsInvalid())
@@ -134,32 +133,56 @@ void PhysicsComponent::SetPlayerCollider(const float p_HalfHeightOfCylinder, con
 	}
 	
 	JPH::Ref<JPH::CharacterSettings> characterSettings = new JPH::CharacterSettings();
-	characterSettings->mShape = new JPH::CapsuleShape(p_HalfHeightOfCylinder, p_radius);
+	characterSettings->mShape = new JPH::CapsuleShape(p_halfHeightOfCylinder, p_radius);
 	characterSettings->mLayer = Layers::MOVING;
 	characterSettings->mMass = 80.0f;
 	characterSettings->mFriction = 1.0f;
 	characterSettings->mMaxSlopeAngle = JPH::DegreesToRadians(50.0f);
 	m_character = new JPH::Character(
 		characterSettings,
-		GLMtoJPH(m_transform->GetPosition()),
-		GLMtoJPH(m_transform->GetRotation()),
+		GLMtoJPH(GetTransform().GetPosition()),
+		GLMtoJPH(GetTransform().GetRotation()),
 		0,
-		m_physics->GetPhyscisSystem());
+		m_physics->GetPhysicsSystem());
 	m_character->AddToPhysicsSystem(JPH::EActivation::Activate);
 	
 	m_bodyID = m_character->GetBodyID();
 	
 	m_shapeType = ShapeType::Player;
-	m_serializeData.h = p_HalfHeightOfCylinder;
+	m_serializeData.h = p_halfHeightOfCylinder;
 	m_serializeData.r = p_radius;
 	SetMotionType(JPH::EMotionType::Dynamic);
 	SetObjectLayer(Layers::MOVING);
+	
+	m_serializeData.mass = characterSettings->mMass;
+	m_serializeData.friction = characterSettings->mFriction;
+	m_serializeData.restitution = 0.0f;
+	
+	m_serializeData.mass = characterSettings->mMass;
+	m_serializeData.friction = characterSettings->mFriction;
+	m_serializeData.restitution = 0.0f;
+	
+	m_currentPos = GetTransform().GetPosition(Transform::Space::World);
+	m_previousPos = m_currentPos;
+
+	m_transformPositionVersion = GetTransform().GetPositionVersion();
+	m_transformRotationVersion = GetTransform().GetRotationVersion();
 }
 
 void PhysicsComponent::SetMotionType(const JPH::EMotionType p_motionType)
 {
-	m_physics->GetBodyInterface()->SetMotionType(m_bodyID, p_motionType, JPH::EActivation::Activate);
 	m_motion = p_motionType;
+	
+	if (p_motionType == JPH::EMotionType::Kinematic)
+	{
+		m_physics->GetBodyInterface()->SetGravityFactor(m_bodyID, 0.0f);
+		m_physics->GetBodyInterface()->SetMotionType(m_bodyID, JPH::EMotionType::Kinematic, JPH::EActivation::Activate);
+	}
+	else
+	{
+		m_physics->GetBodyInterface()->SetGravityFactor(m_bodyID, m_serializeData.gravityFactor);
+		m_physics->GetBodyInterface()->SetMotionType(m_bodyID, p_motionType, JPH::EActivation::Activate);
+	}
 }
 
 void PhysicsComponent::SetObjectLayer(const Layers p_objectLayer)
@@ -202,45 +225,260 @@ void PhysicsComponent::RemoveCollider()
 		}
 		
 		m_shapeType = ShapeType::None;
+		return;
 	}
+	
+	m_function = nullptr;
+	if (m_isDeserialized && m_bodyID.IsInvalid())
+	{
+		if (m_shapeType == ShapeType::Mesh || m_shapeType == ShapeType::ConvexHull)
+		{
+			MeshColliderManager::Get().UnloadMeshSetting(m_meshGuid);
+		}
+		m_shapeType = ShapeType::None;
+		m_meshGuid = C_INVALID_GUID;
+	}
+}
+
+void PhysicsComponent::SetVelocity(const glm::vec3 &p_velocity)
+{
+	m_otherVelocity = p_velocity;
+}
+
+void PhysicsComponent::SetPlayerVelocity(const glm::vec3 &p_velocity)
+{
+	m_playerVelocity = p_velocity;
+}
+
+void PhysicsComponent::AddVelocity(const glm::vec3 &p_velocity)
+{
+	if (m_character != nullptr)
+	{
+		m_character->AddLinearVelocity(GLMtoJPH(p_velocity));
+	}
+	else
+	{
+		JPH::BodyInterface *bodyInterface = m_physics->GetBodyInterface();
+		bodyInterface->AddLinearVelocity(m_bodyID, GLMtoJPH(p_velocity));
+	}
+}
+
+void PhysicsComponent::AddForce(const glm::vec3 &p_force)
+{
+	JPH::BodyInterface *bodyInterface = m_physics->GetBodyInterface();
+	bodyInterface->AddForce(m_bodyID, GLMtoJPH(p_force));
+}
+
+void PhysicsComponent::SetFriction(const float p_friction)
+{
+	const float friction = p_friction < 0.0f ? 0.0f : p_friction;
+	JPH::BodyInterface *bodyInterface = m_physics->GetBodyInterface();
+	bodyInterface->SetFriction(m_bodyID, friction);
+	m_serializeData.friction = p_friction;
+}
+
+void PhysicsComponent::SetRestitution(const float p_restitution)
+{
+	JPH::BodyInterface *bodyInterface = m_physics->GetBodyInterface();
+	bodyInterface->SetRestitution(m_bodyID, p_restitution);
+	m_serializeData.restitution = p_restitution;
+}
+
+void PhysicsComponent::SetGravityFactor(const float p_gravityFactor)
+{
+	m_serializeData.gravityFactor = p_gravityFactor;
+
+	if (m_motion == JPH::EMotionType::Kinematic)
+	{
+		return;
+	}
+
+	JPH::BodyInterface *bodyInterface = m_physics->GetBodyInterface();
+	bodyInterface->SetGravityFactor(m_bodyID, p_gravityFactor);
+}
+
+void PhysicsComponent::SetMass(const float p_mass)
+{
+	if (m_motion == JPH::EMotionType::Static)
+	{
+		return;
+	}
+	
+	JPH::BodyLockWrite lock(m_physics->GetPhysicsSystem()->GetBodyLockInterface(), m_bodyID);
+	
+	if (lock.Succeeded())
+	{
+		JPH::Body &body = lock.GetBody();
+		
+		JPH::MotionProperties *motionProperties = body.GetMotionProperties();
+		
+		JPH::MassProperties massProperties = body.GetShape()->GetMassProperties();
+		
+		massProperties.ScaleToMass(p_mass);
+
+		if (m_shapeType == ShapeType::Player)
+		{
+			JPH::EAllowedDOFs allowedDoFs = motionProperties->GetAllowedDOFs();
+			motionProperties->SetMassProperties(allowedDoFs, massProperties);
+		}
+		else
+		{
+			motionProperties->SetMassProperties(JPH::EAllowedDOFs::All, massProperties);
+		}
+		
+		m_serializeData.mass = p_mass;
+	}
+}
+
+glm::vec3 PhysicsComponent::GetVelocity() const
+{
+	return JPHtoGLM(m_physics->GetBodyInterface()->GetLinearVelocity(m_bodyID));
+}
+
+glm::vec3 PhysicsComponent::GetPlayerVelocity() const
+{
+	return m_playerVelocity;
+}
+
+float PhysicsComponent::GetFriction() const
+{
+	return m_physics->GetBodyInterface()->GetFriction(m_bodyID);
+}
+
+float PhysicsComponent::GetRestitution() const
+{
+	return m_physics->GetBodyInterface()->GetRestitution(m_bodyID);
+}
+
+float Droplet::Scene::PhysicsComponent::GetGravityFactor() const
+{
+	if (m_motion == JPH::EMotionType::Kinematic)
+	{
+		return 0.0f;
+	}
+
+	return m_physics->GetBodyInterface()->GetGravityFactor(m_bodyID);
+}
+
+float PhysicsComponent::GetMass() const
+{
+	if (m_motion == JPH::EMotionType::Static)
+	{
+		return 0.0f;
+	}
+	
+	JPH::BodyLockWrite lock(m_physics->GetPhysicsSystem()->GetBodyLockInterface(), m_bodyID);
+	
+	if (!lock.Succeeded())
+	{
+		return 0.0f;
+	}
+	
+	JPH::Body &body = lock.GetBody();
+	JPH::MotionProperties *motionProperties = body.GetMotionProperties();
+	if (motionProperties == nullptr)
+	{
+		return 0.0f;
+	}
+	
+	const float inverseMass = motionProperties->GetInverseMass();
+	return inverseMass > 0.0f ? 1.0f / inverseMass : 0.0f;
 }
 
 void PhysicsComponent::StartImpl()
 {
-	m_physics = GetOwner()->GetScene()->GetPhysics();
+	m_physics = GetOwner()->GetScene()->GetPhysics().lock();
 	if (m_physics == nullptr)
 	{
 		GetOwner()->GetScene()->InitializePhysics();
-		m_physics = GetOwner()->GetScene()->GetPhysics();
+		m_physics = GetOwner()->GetScene()->GetPhysics().lock();
 	}
-	m_transform = &GetOwner()->GetTransform();
-}
 
-void PhysicsComponent::UpdateImpl()
-{
-	if (!m_isDeserialized && m_function != nullptr)
-	{
-		if (ResourceManager::GetInstance().LoadResource<MeshResource>(m_meshGuid).IsReady())
-		{
-			(*m_function)(m_meshGuid, m_offset, m_serializeData.r);
-			m_isDeserialized = true;
-			m_function = nullptr;
-		}
-	}
-	
-	if (m_transform->HasBeenChanged())
+	if (m_shapeType != ShapeType::None && m_bodyID.IsInvalid())
 	{
 		PushTransformToPhysics();
 	}
 }
 
-void PhysicsComponent::LateUpdateImpl()
+void PhysicsComponent::UpdateImpl()
+{
+	glm::vec3 velocity = m_playerVelocity + m_otherVelocity;
+	if (m_character != nullptr)
+	{
+		m_character->SetLinearVelocity(GLMtoJPH(velocity));
+	}
+	else
+	{
+		JPH::BodyInterface *bodyInterface = m_physics->GetBodyInterface();
+		bodyInterface->SetLinearVelocity(m_bodyID, GLMtoJPH(velocity));
+	}
+	
+	if (m_function != nullptr)
+	{
+		if (ResourceManager::GetInstance().LoadResource<MeshResource>(m_meshGuid).IsReady())
+		{
+			m_function(m_meshGuid, m_offset, m_serializeData.r);
+			m_function = nullptr;
+		}
+		else
+		{
+			m_skipSyncFrame = true;
+		}
+	}
+	
+	TransformSync syncFlags = SyncNone;
+	if (GetTransform().IsPositionOutdated(m_transformPositionVersion)) syncFlags = (TransformSync)(syncFlags | SyncPosition);
+	if (GetTransform().IsRotationOutdated(m_transformRotationVersion)) syncFlags = (TransformSync)(syncFlags | SyncRotation);
+
+	PushTransformToPhysics(syncFlags);
+}
+
+void PhysicsComponent::FixedUpdateImpl()
 {
 	if (m_character != nullptr)
 	{
 		m_character->PostSimulation(0.05f);
 	}
-	PullTransformFromPhysics();
+
+	if (m_skipSyncFrame)
+	{
+		m_skipSyncFrame = false;
+		return;
+	}
+
+	TransformSync syncFlags = SyncNone;
+	if (GetTransform().IsPositionOutdated(m_transformPositionVersion)) syncFlags = (TransformSync)(syncFlags | SyncPosition);
+	if (GetTransform().IsRotationOutdated(m_transformRotationVersion)) syncFlags = (TransformSync)(syncFlags | SyncRotation);
+
+	if (syncFlags == SyncNone)
+	{
+		m_previousPos = m_currentPos;
+		PullTransformFromPhysics();
+	}
+}
+
+void PhysicsComponent::LateUpdateImpl()
+{
+	const static Time &time = Time::Get();
+	const float alpha = time.GetFixedTimeAccumulator() / time.GetFixedDeltaTime();
+
+	TransformSync syncFlags = SyncNone;
+	if (GetTransform().IsPositionOutdated(m_transformPositionVersion)) syncFlags = (TransformSync)(syncFlags | SyncPosition);
+	if (GetTransform().IsRotationOutdated(m_transformRotationVersion)) syncFlags = (TransformSync)(syncFlags | SyncRotation);
+
+	if (syncFlags != SyncNone)
+	{
+		// Transform was modified outside of the physics system, since the last LateUpdate. 
+		// We need to push the new transform to the physics system and update the previous and current positions accordingly.
+		PushTransformToPhysics();
+	}
+	else
+	{
+		const glm::vec3 lerpPos = glm::mix(m_previousPos, m_currentPos, alpha);
+		GetTransform().SetPosition(lerpPos, Transform::Space::World);
+		m_transformPositionVersion = GetTransform().GetPositionVersion();
+		m_transformRotationVersion = GetTransform().GetRotationVersion();
+	}
 }
 
 void PhysicsComponent::ActiveChangedImpl(const bool p_active)
@@ -257,6 +495,7 @@ void PhysicsComponent::ActiveChangedImpl(const bool p_active)
 
 void PhysicsComponent::RenderUIImpl()
 {
+#ifdef _EDITOR
 	DebugDrawShape();
 
 	if (m_shapeType != ShapeType::None)
@@ -410,7 +649,27 @@ void PhysicsComponent::RenderUIImpl()
 		}
 		
 		ImGui::NewLine();
-
+		
+		// Body settings
+		if (m_motion != JPH::EMotionType::Static && ImGui::DragFloat("Mass", &m_serializeData.mass, 0.1f, 0.0f))
+		{
+			SetMass(m_serializeData.mass);
+		}
+		if (ImGui::DragFloat("Friction", &m_serializeData.friction, 0.1f, 0.0f))
+		{
+			SetFriction(m_serializeData.friction);
+		}
+		if (ImGui::DragFloat("Restitution", &m_serializeData.restitution, 0.1f, 0.0f))
+		{
+			SetRestitution(m_serializeData.restitution);
+		}
+		if (ImGui::DragFloat("Gravity Factor", &m_serializeData.gravityFactor, 0.1f, 0.0f))
+		{
+			SetGravityFactor(m_serializeData.gravityFactor);
+		}
+		
+		ImGui::NewLine();
+		
 		// Display remove collider button
 		if (ImGui::Button("Remove Collider Body"))
 		{
@@ -529,7 +788,7 @@ void PhysicsComponent::RenderUIImpl()
 				for (const std::shared_ptr<MeshComponent> &m : meshComponents)
 				{
 					Droplet::MetaEntry metaEntry{};
-					if (Droplet::ResourceManager::Get().GetResourceMetaEntry(m->GetMeshGUID(), metaEntry))
+					if (Droplet::ResourceManager::GetInstance().GetResourceMetaEntry(m->GetMeshGUID(), metaEntry))
 					{
 						meshNames.push_back(metaEntry.displayName);
 					}
@@ -680,7 +939,7 @@ void PhysicsComponent::RenderUIImpl()
 						displayName,
 						newGUID,
 						newName,
-						Droplet::ResourceType::Mesh))
+						Droplet::StaticResourceType::Mesh))
 					{
 						currentGUID = newGUID;
 						displayName = newName;
@@ -867,6 +1126,7 @@ void PhysicsComponent::RenderUIImpl()
 	{
 		ImGui::Text("Error: Invalid collider settings!");
 	}
+#endif
 }
 
 nlohmann::json PhysicsComponent::SerializeImpl()
@@ -887,6 +1147,10 @@ nlohmann::json PhysicsComponent::SerializeImpl()
 	json["halfExtentsZ"] = m_serializeData.halfExtents.z;
 	json["r"] = m_serializeData.r;
 	json["h"] = m_serializeData.h;
+	json["mass"] = m_serializeData.mass;
+	json["friction"] = m_serializeData.friction;
+	json["restitution"] = m_serializeData.restitution;
+	json["gravityFactor"] = m_serializeData.gravityFactor;
 	
 	return json;
 }
@@ -944,9 +1208,26 @@ void PhysicsComponent::DeserializeImpl(nlohmann::json p_compJson)
 		m_serializeData.h = p_compJson["h"].get<float>();
 	}
 	
+	if (p_compJson.contains("mass"))
+	{
+		m_serializeData.mass = p_compJson["mass"].get<float>();
+	}
+	if (p_compJson.contains("friction"))
+	{
+		m_serializeData.friction = p_compJson["friction"].get<float>();
+	}
+	if (p_compJson.contains("restitution"))
+	{
+		m_serializeData.restitution = p_compJson["restitution"].get<float>();
+	}
+	if (p_compJson.contains("gravityFactor"))
+	{
+		m_serializeData.gravityFactor = p_compJson["gravityFactor"].get<float>();
+	}
+	
 	StartImpl();
 	
-	if (!m_isDeserialized && m_physics != nullptr && m_transform != nullptr)
+	if (!m_isDeserialized && m_physics != nullptr)
 	{
 		switch (m_shapeType)
 		{
@@ -960,15 +1241,15 @@ void PhysicsComponent::DeserializeImpl(nlohmann::json p_compJson)
 			SetCapsuleCollider(m_serializeData.h, m_serializeData.r, m_offset);
 			break;
 		case ShapeType::Mesh:
-			m_function = std::make_unique<std::function<void(Droplet::GUID, JPH::Vec3, float)>>(
-				[&](Droplet::GUID p_meshGuid, JPH::Vec3 p_offset, float p_r)
+			m_function = std::function<void(Droplet::GUID, JPH::Vec3, float)>(
+				[this](Droplet::GUID p_meshGuid, JPH::Vec3 p_offset, float p_r)
 				{
-				   SetMeshCollider(p_meshGuid, p_offset);
+				    SetMeshCollider(p_meshGuid, p_offset);
 				});
 			break;
 		case ShapeType::ConvexHull:
-			m_function = std::make_unique<std::function<void(Droplet::GUID, JPH::Vec3, float)>>(
-				[&](Droplet::GUID p_meshGuid, JPH::Vec3 p_offset, float p_r)
+			m_function = std::function<void(Droplet::GUID, JPH::Vec3, float)>(
+				[this](Droplet::GUID p_meshGuid, JPH::Vec3 p_offset, float p_r)
 				{
 					SetConvexHullCollider(p_meshGuid, p_r, p_offset);
 				});
@@ -983,10 +1264,16 @@ void PhysicsComponent::DeserializeImpl(nlohmann::json p_compJson)
 	
 		SetMotionType(m_motion);
 		SetObjectLayer(m_layer);
-	
-		JPH::Vec3 pos = GLMtoJPH(m_transform->GetPosition(Transform::Space::World));
-		JPH::Quat rot = GLMtoJPH(m_transform->GetRotation(Transform::Space::World));
+		
+		SetMass(m_serializeData.mass);
+		SetFriction(m_serializeData.friction);
+		SetRestitution(m_serializeData.restitution);
+		//SetGravityFactor(m_serializeData.gravityFactor);
+
+		JPH::Vec3 pos = GLMtoJPH(GetTransform().GetPosition(Transform::Space::World));
+		JPH::Quat rot = GLMtoJPH(GetTransform().GetRotation(Transform::Space::World));
 		m_physics->GetBodyInterface()->SetPositionAndRotation(m_bodyID, pos, rot, JPH::EActivation::Activate);
+		m_isDeserialized = true;
 	}
 }
 
@@ -996,19 +1283,26 @@ void PhysicsComponent::CreateCollider(JPH::ShapeSettings *p_shapeSettings, const
 	{
 		throw std::runtime_error("Physics system is null");
 	}
-
-	JPH::RotatedTranslatedShapeSettings offsetSettings(p_offset, JPH::Quat::sIdentity(), p_shapeSettings);
 	
-	JPH::ShapeSettings::ShapeResult result = offsetSettings.Create();
+	Transform &t = GetTransform();
+	JPH::Ref<JPH::RotatedTranslatedShapeSettings> offsetSettings = new JPH::RotatedTranslatedShapeSettings(p_offset, JPH::Quat::sIdentity(), p_shapeSettings);
+	
+	JPH::ShapeSettings::ShapeResult result = offsetSettings->Create();
 
 	if (result.HasError())
 	{
 		throw std::runtime_error(result.GetError().c_str());
 	}
+	
+	JPH::Shape::ShapeResult scaleResult = result.Get()->ScaleShape(GLMtoJPH(t.GetScale()));
+	if (scaleResult.HasError())
+	{
+		throw std::runtime_error(scaleResult.GetError().c_str());
+	}
 
-	m_shape = result.Get();
-	JPH::BodyCreationSettings bodySettings(m_shape, GLMtoJPH(m_transform->GetPosition(Transform::Space::World)), 
-		GLMtoJPH(m_transform->GetRotation(Transform::Space::World)), JPH::EMotionType::Static, Layers::NON_MOVING);
+	m_shape = scaleResult.Get();
+	JPH::BodyCreationSettings bodySettings(m_shape, GLMtoJPH(t.GetPosition(Transform::Space::World)), 
+		GLMtoJPH(t.GetRotation(Transform::Space::World)), JPH::EMotionType::Static, Layers::NON_MOVING);
 	bodySettings.mFriction = 0.2f;
 	bodySettings.mAllowDynamicOrKinematic = true;
 	bodySettings.mOverrideMassProperties = JPH::EOverrideMassProperties::MassAndInertiaProvided;
@@ -1026,31 +1320,53 @@ void PhysicsComponent::CreateCollider(JPH::ShapeSettings *p_shapeSettings, const
 	
 	SetMotionType(m_motion);
 	SetObjectLayer(m_layer);
+	
+	m_currentPos = t.GetPosition(Transform::Space::World);
+	m_previousPos = m_currentPos;
+
+	m_transformPositionVersion = t.GetPositionVersion();
+	m_transformRotationVersion = t.GetRotationVersion();
 }
 
-void PhysicsComponent::PushTransformToPhysics()
+void PhysicsComponent::PushTransformToPhysics(TransformSync p_syncFlags)
 {
+	if (p_syncFlags == SyncNone)
+		return;
+
 	if (m_shapeType == ShapeType::None)
 	{
 		return;
 	}
-	
-	const JPH::Vec3 pos = GLMtoJPH(m_transform->GetPosition(Transform::Space::World));
-	const JPH::Quat rot = GLMtoJPH(m_transform->GetRotation(Transform::Space::World));
+
+	Transform &t = GetTransform();
+
+	if (p_syncFlags & SyncPosition)
+	{
+		m_previousPos = m_currentPos = t.GetPosition(Transform::Space::World);
+	}
 
 	if (m_character != nullptr)
 	{
-		m_character->SetPosition(pos);
-		m_character->SetRotation(rot);
+		if (p_syncFlags & SyncPosition)		m_character->SetPosition(GLMtoJPH(m_currentPos));
+		if (p_syncFlags & SyncRotation)		m_character->SetRotation(GLMtoJPH(t.GetRotation(Transform::Space::World)));
 	}
 	else
 	{
-		m_physics->GetBodyInterface()->SetPositionAndRotation(m_bodyID, pos, rot, JPH::EActivation::Activate);
+		auto bI = m_physics->GetBodyInterface();
+		if (p_syncFlags & SyncAll)			 bI->SetPositionAndRotation(m_bodyID, GLMtoJPH(m_currentPos), GLMtoJPH(t.GetRotation(Transform::Space::World)), JPH::EActivation::Activate);
+		else if (p_syncFlags & SyncPosition) bI->SetPosition(m_bodyID, GLMtoJPH(m_currentPos), JPH::EActivation::Activate);
+		else if (p_syncFlags & SyncRotation) bI->SetRotation(m_bodyID, GLMtoJPH(t.GetRotation(Transform::Space::World)), JPH::EActivation::Activate);
 	}
+
+	if (p_syncFlags & SyncPosition) m_transformPositionVersion = t.GetPositionVersion();
+	if (p_syncFlags & SyncRotation) m_transformRotationVersion = t.GetRotationVersion();
 }
 
-void PhysicsComponent::PullTransformFromPhysics()
+void PhysicsComponent::PullTransformFromPhysics(TransformSync p_syncFlags)
 {
+	if (p_syncFlags == SyncNone)
+		return;
+
 	if (m_shapeType == ShapeType::None)
 	{
 		return;
@@ -1065,14 +1381,23 @@ void PhysicsComponent::PullTransformFromPhysics()
 	{
 		joltTransform = m_physics->GetBodyInterface()->GetWorldTransform(m_bodyID);
 	}
-	
 
-	const glm::vec3 pos = JPHtoGLM(joltTransform.GetTranslation());
-	const glm::quat rot = JPHtoGLM(joltTransform.GetQuaternion());
+	Transform &t = GetTransform();
 
-	m_transform->SetPosition(pos);
-	m_transform->SetRotation(rot);
-	m_transform->MakePhysicsDirty();
+	if (p_syncFlags & SyncPosition)
+	{
+		m_currentPos = JPHtoGLM(joltTransform.GetTranslation());
+		m_transformPositionVersion = t.GetPositionVersion();
+	}
+
+	if (p_syncFlags & SyncRotation)
+	{
+		const glm::quat rot = JPHtoGLM(joltTransform.GetQuaternion());
+		t.SetRotation(rot, Transform::Space::World);
+		m_transformRotationVersion = t.GetRotationVersion();
+	}
+
+	t.MakePhysicsDirty();
 }
 
 void PhysicsComponent::DebugDrawShape()
@@ -1089,7 +1414,7 @@ void PhysicsComponent::DebugDrawShape()
 	case PhysicsComponent::ShapeType::Box:
 	{
 		Math::OBB obb{ JPHtoGLM(m_offset), m_serializeData.halfExtents };
-		obb = Math::OBB::Transform(obb, m_transform->GetMatrix(Transform::Space::World));
+		obb = Math::OBB::Transform(obb, GetTransform().GetMatrix(Transform::Space::World));
 
 		DebugDraw::DrawBox(
 			obb,
@@ -1106,11 +1431,11 @@ void PhysicsComponent::DebugDrawShape()
 		float radius = m_serializeData.r;
 
 		// Transform the center to world space
-		center = vec3(m_transform->GetMatrix(Transform::Space::World) * vec4(center, 1.0f));
+		center = vec3(GetTransform().GetMatrix(Transform::Space::World) * vec4(center, 1.0f));
 
-		vec3 up = vec3(m_transform->GetUp(Transform::Space::World));
-		vec3 right = vec3(m_transform->GetRight(Transform::Space::World));
-		vec3 forward = vec3(m_transform->GetForward(Transform::Space::World));
+		vec3 up = vec3(GetTransform().GetUp(Transform::Space::World));
+		vec3 right = vec3(GetTransform().GetRight(Transform::Space::World));
+		vec3 forward = vec3(GetTransform().GetForward(Transform::Space::World));
 
 		DebugDraw::DrawCircle(center, up, radius, color, 24, false, true);
 		DebugDraw::DrawCircle(center, right, radius, color, 24, false, true);
@@ -1129,11 +1454,11 @@ void PhysicsComponent::DebugDrawShape()
 		float radius = m_serializeData.r;
 		float halfHeight = m_serializeData.h * 0.5f;
 
-		center = vec3(m_transform->GetMatrix(Transform::Space::World) * vec4(center, 1.0f));
+		center = vec3(GetTransform().GetMatrix(Transform::Space::World) * vec4(center, 1.0f));
 
-		vec3 up = vec3(m_transform->GetUp(Transform::Space::World));
-		vec3 right = vec3(m_transform->GetRight(Transform::Space::World));
-		vec3 forward = vec3(m_transform->GetForward(Transform::Space::World));
+		vec3 up = vec3(GetTransform().GetUp(Transform::Space::World));
+		vec3 right = vec3(GetTransform().GetRight(Transform::Space::World));
+		vec3 forward = vec3(GetTransform().GetForward(Transform::Space::World));
 
 		// Calculate the top and bottom centers of the capsule
 		vec3 topCenter = center + up * halfHeight;
@@ -1169,7 +1494,7 @@ void PhysicsComponent::DebugDrawShape()
 
 JPH::ConvexHullShapeSettings PhysicsComponent::CreateConvexHullShapeSettings(const Droplet::GUID p_meshGuid, float p_edgeRadius)
 {
-	ResourceHandle<MeshResource> meshHandle = ResourceManager::Get().LoadResource<MeshResource>(p_meshGuid);
+	StaticResourceHandle<MeshResource> meshHandle = ResourceManager::GetInstance().LoadResource<MeshResource>(p_meshGuid);
 	MeshResource *mesh = meshHandle.Get();
 	const std::size_t C_BYTES_PER_VERTEX = mesh->GetVertexByteSize();
 	const std::size_t C_VERTEX_COUNT = mesh->GetVertexData().size() / C_BYTES_PER_VERTEX;

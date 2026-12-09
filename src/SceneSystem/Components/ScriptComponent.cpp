@@ -10,7 +10,7 @@ using namespace Droplet::Script;
 
 void ScriptComponent::StartImpl()
 {
-
+	ScriptSystem::Get().StartComponent(this);
 }
 
 void ScriptComponent::UpdateImpl()
@@ -43,8 +43,7 @@ void Droplet::Scene::ScriptComponent::AttachScript(const std::string p_scriptPat
     }
 
     ScriptSystem::Get().CreateComponentScript(this, m_scriptPath);
-
-    ScriptSystem::Get().StartComponent(this);
+	ScriptSystem::Get().StartComponent(this); //TODO: temp for now, should be removed and called correctly
 }
 
 void ScriptComponent::DetachScript()
@@ -55,10 +54,13 @@ void ScriptComponent::DetachScript()
     }
 
     ScriptSystem::Get().DetachComponentScript(this);
+
+	m_scriptPath = "";
 }
 
 void ScriptComponent::RenderUIImpl()
 {
+#ifdef _EDITOR
     const std::string preview = m_scriptPath.empty()
         ? "Drop Lua script here"
         : m_scriptPath;
@@ -93,6 +95,12 @@ void ScriptComponent::RenderUIImpl()
     ScriptSystem::Get().Call(this, "RenderUI");
 
     ImGui::EndChild();
+#endif
+}
+
+void Droplet::Scene::ScriptComponent::DestroyImpl()
+{
+    ScriptSystem::Get().DeleteComponentScript(this);
 }
 
 nlohmann::json ScriptComponent::SerializeImpl()
@@ -101,17 +109,20 @@ nlohmann::json ScriptComponent::SerializeImpl()
 
     json["filepath"] = GetScriptPath();
     
-    // TODO
+	json["data"] = ScriptSystem::Get().SerializeComponent(this);
 
     return json;
 }
 
 void ScriptComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json  p_compJson)
 {
-    if (!p_compJson.contains("filepath"))
+    if (p_compJson.contains("filepath"))
     {
-        throw std::runtime_error("ScriptCompoent missing field 'filepath'");
+        AttachScript(p_compJson["filepath"]);
+
+        if (p_compJson.contains("data"))
+        {
+            ScriptSystem::Get().DeserializeComponent(this, p_compJson["data"]);
+        }
     }
-    AttachScript(p_compJson["filepath"]);
-    ScriptSystem::Get().StartComponent(this);
 }
