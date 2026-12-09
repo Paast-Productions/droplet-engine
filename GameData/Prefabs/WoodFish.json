@@ -9,21 +9,14 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "WoodFish",
                         "meshGUID": 6481581784789812350,
                         "tcs": 0,
@@ -34,15 +27,15 @@
                         "textureGUID": 6336747157072107903,
                         "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 5767,
+            "id": 1424,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -88,13 +81,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 5766,
+    "id": 1423,
     "name": "WoodFish",
     "transform": {
         "position": [
-            -1.7838134765625,
-            4.887494087219238,
-            -0.752960205078125
+            -1.8992195129394531,
+            -22.599628448486328,
+            -131.66944885253906
         ],
         "rotation": [
             -4.371138828673793e-08,
