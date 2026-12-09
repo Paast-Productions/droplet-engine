@@ -37,7 +37,7 @@ function SuctionParticles.Initialize(node, child, range)
     local targetPoint = Vec3.new(1.1 , -0.7, 7.0)
 
     particleEmitter:SetTargetPoint(targetPoint)
-    particleEmitter:SetLifetimeRange(0.2, 0.6)
+    particleEmitter:SetLifetimeRange(0.7, 0.9)
     emitterNode:GetTransform():SetPosition(spawnPosition, TransformSpace.World)
 
 
