@@ -305,6 +305,16 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetUIElementComponent();
 		},
+		"GetUIQuitComponent",
+		[](Scene::Node& node)
+		{
+			return node.GetComponent<Scene::UIQuitComponent>();
+		},
+		"GetUIButtonComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetUIButtonComponent();
+		},
 		"GetPodBehaviour",
 		[](Scene::Node &node) -> std::shared_ptr<Scene::PodBehaviour>
 		{
