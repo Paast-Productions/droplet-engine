@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "CordsEnd",
+            "guid": 392636302508581124,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Cords",
+            "type": 3
+        }
+    ]
+}
