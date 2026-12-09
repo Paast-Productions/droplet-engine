@@ -153,8 +153,6 @@ function OnUpdate(dt)
 end
 
 function RenderUI()
-    tracy.ZoneBeginN("FreezeController RenderUI")
-
     ImGui.Spacing()
     ImGui.Text("Freeze Recovery Settings")
     ImGui.Separator()
@@ -268,8 +266,6 @@ function RenderUI()
     else
         ImGui.Text("PlayerBehaviour unavailable")
     end
-
-    tracy.ZoneEnd()
 end
 
 function Serialize()

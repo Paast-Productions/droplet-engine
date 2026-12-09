@@ -18,8 +18,6 @@ local player = nil
 -- Member functions
 --
 function UpdateMovement(dt)
-    tracy.ZoneBeginN("Drone_movement UpdateMovement")
-
     -- Build the movement input directions
     local inputDirection = Vec3.new(0.0, 0.0, 0.0)
 
@@ -105,8 +103,6 @@ function UpdateMovement(dt)
     local movement = GLM.V3MulF(velocity, dt)
 
     trans:Move(movement, TransformSpace.World)
-
-    tracy.ZoneEnd()
 end
 
 
@@ -116,7 +112,6 @@ end
 --
 
 function OnStart()
-    tracy.ZoneBeginN("Drone_movement OnStart")
     local playerComponent = self:GetPlayerComponent()
     player = playerComponent:GetPlayerBehaviour()
     maxSpeed = player:GetDroneMaxSpeed()
@@ -129,21 +124,14 @@ function OnStart()
     print("New Drone_movement")
 	trans = self:GetTransform()
     velocity = Vec3.new(0.0, 0.0, 0.0)
-    
-    tracy.ZoneEnd()
 end
 
 function OnUpdate(dt)
-    tracy.ZoneBeginN("Drone_movement OnUpdate")
     maxSpeed = player:GetDroneMaxSpeed()
 	UpdateMovement(dt)
-
-    tracy.ZoneEnd()
 end
 
 function RenderUI()
-    tracy.ZoneBeginN("Drone_movement RenderUI")
-
     ImGui.Spacing()
 
     _, acceleration = ImGui.SliderFloat("Acceleration", acceleration, 0.5, 20.0)
@@ -154,6 +142,4 @@ function RenderUI()
     ImGui.Text("W/S: Forward / Backward")
     ImGui.Text("A/D: Strafe Left / Right")
     ImGui.Text("Space / Left Ctrl: Up / Down")
-
-    tracy.ZoneEnd()
 end
