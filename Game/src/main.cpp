@@ -36,9 +36,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
     // Set the script path for where the engine will look for scripts.
     Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/src/Scripts");
 
-    auto boatScene = engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/BoatScene.json");
-    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/InsideBoatScene.json");
-    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/PodScene.json");
+    auto boatScene = engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/MainMenu.json");
+    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/BoatScene.json");
 
 	int timeAccumulator = 0;
     while (!boatScene.lock()->AreResourcesLoaded())
@@ -52,7 +51,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
         }
     }
 
-    engine.GetSceneManager().ActivateScene("BoatScene");
+    engine.GetSceneManager().ActivateScene("MainMenu");
 
     //Do one update without game flags set to prevent physics components landing at (0,0,0)
     switch (engine.Update())
@@ -72,12 +71,14 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 
     Droplet::EngineFlagsOwner::SetUpdateFlags(Droplet::UpdateFlags::GameFlags | Droplet::UpdateFlags::PlayModeFlags);
 
-    bool mouseLock = true;
+    bool mouseLock = false;
     bool fullscreen = true;
 
     // game gets control of the cursor
     Droplet::GameInput::Get().SetGameCursorControl(true);
-    Droplet::GameInput::Get().SetGameCursorLocked(true);
+    Droplet::GameInput::Get().SetGameCursorLocked(mouseLock);
+    
+    SDL_SetWindowFullscreen(wnd, fullscreen);
 
     FrameMark;
 

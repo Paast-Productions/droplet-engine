@@ -3,13 +3,13 @@
 function OnStart()
 	buttonComp = self:GetUIButtonComponent();
 	if buttonComp == nil then
-		print("Could not find UIButtonComponent in Play.lua")
+		print("Could not find UIButtonComponent in Quit.lua")
 	end
 end
 
 function OnUpdate(dt)
 	if buttonComp == nil then
-		print("Could not find UIButtonComponent in Play.lua")
+		print("Could not find UIButtonComponent in Quit.lua")
 		return
 	end
 

@@ -3,6 +3,9 @@ local menuScene = "MainMenu"
 local boatScene = "BoatScene"
 
 function OnStart()
+	Input:HideCursor(false)
+	Input:SetCursorLocked(false)
+	
 	buttonComp = self:GetUIButtonComponent();
 	if buttonComp == nil then
 		print("Could not find UIButtonComponent in Play.lua")
