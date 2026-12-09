@@ -52,7 +52,7 @@ UpgradeRecipes.recipes = {
         Metal = 1,
         Tin = 1,
         Copper = 1,
-        Eye = 1
+        Goo = 1
     },
 
     BombUpgrade = {

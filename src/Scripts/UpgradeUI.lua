@@ -13,7 +13,7 @@ local fishNames = {
     "Wood",
     "Tin",
     "Copper",
-    "Eye",
+    "Goo",
     "ExplosiveShell",
     "Gunpowder"
 }
