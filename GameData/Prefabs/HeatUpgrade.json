@@ -42,7 +42,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6237,
+            "id": 1681,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -88,7 +88,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6238,
+            "id": 1682,
             "name": "Hintlight",
             "transform": {
                 "position": [
@@ -118,7 +118,7 @@
             "data": {
                 "amount": 1,
                 "collectibleType": 1,
-                "itemId": 15
+                "itemId": 11
             },
             "id": 1,
             "type": "CollectibleTypeComponent"
@@ -134,7 +134,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 6236,
+    "id": 1680,
     "name": "HeatUpgrade",
     "transform": {
         "position": [
