@@ -398,7 +398,7 @@
                                     1280,
                                     720
                                 ],
-                                "targetId": 2768817445264353526
+                                "targetId": 2323841667408548242
                             },
                             "id": 1,
                             "type": "CameraComponent"
@@ -819,7 +819,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"state\":true,\"closedAngle\":0,\"curvePower\":0.75,\"openAngle\":140.72099304199}",
+                                "data": "{\"closedAngle\":0,\"curvePower\":0.75,\"state\":true,\"openAngle\":140.72099304199}",
                                 "filepath": "PodDoor.lua"
                             },
                             "id": 3,
@@ -925,7 +925,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 43,
+                    "id": 68,
                     "name": "SeaAmbiance",
                     "transform": {
                         "position": [
@@ -981,1301 +981,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 44,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            1.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 45,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            2.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 46,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            -1.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 47,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            -2.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 48,
+                    "id": 43,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
                             0.0,
                             0.0,
                             0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 118,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            1.0,
-                            0.0,
-                            1.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 119,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            1.0,
-                            0.0,
-                            2.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 120,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            1.0,
-                            0.0,
-                            -1.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 121,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            1.0,
-                            0.0,
-                            -2.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 122,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            1.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 123,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            2.0,
-                            0.0,
-                            1.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 124,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            2.0,
-                            0.0,
-                            2.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 125,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            2.0,
-                            0.0,
-                            -1.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 126,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            2.0,
-                            0.0,
-                            -2.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 127,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            2.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 128,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            -1.0,
-                            0.0,
-                            1.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 129,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            -1.0,
-                            0.0,
-                            2.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 130,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            -1.0,
-                            0.0,
-                            -1.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 131,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            -1.0,
-                            0.0,
-                            -2.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 132,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            -1.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 133,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            -2.0,
-                            0.0,
-                            1.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 134,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            -2.0,
-                            0.0,
-                            2.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 135,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            -2.0,
-                            0.0,
-                            -1.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "colorOverrideEnabled": false,
-                                "effectStrengthOverrideEnabled": false,
-                                "fs": 7410572368680030384,
-                                "fsName": "LightNoAmbient.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Lit",
-                                "materialGUID": 7091189363617213607,
-                                "meshDisplayName": "Grid",
-                                "meshGUID": 12396219685112958871,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "WaterColor",
-                                "textureGUID": 15353692435168822611,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 14984259795497788457,
-                                "vsName": "ocean.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 136,
-                    "name": "Mesh Node",
-                    "transform": {
-                        "position": [
-                            -2.0,
-                            0.0,
-                            -2.0
                         ],
                         "rotation": [
                             1.0,
@@ -2329,9 +1041,401 @@
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
-                            -2.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
                             0.0,
                             0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 7410572368680030384,
+                                "fsName": "LightNoAmbient.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
+                                "meshDisplayName": "Grid",
+                                "meshGUID": 12396219685112958871,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "WaterColor",
+                                "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 14984259795497788457,
+                                "vsName": "ocean.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 138,
+                    "name": "Mesh Node",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            -1.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 7410572368680030384,
+                                "fsName": "LightNoAmbient.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
+                                "meshDisplayName": "Grid",
+                                "meshGUID": 12396219685112958871,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "WaterColor",
+                                "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 14984259795497788457,
+                                "vsName": "ocean.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 139,
+                    "name": "Mesh Node",
+                    "transform": {
+                        "position": [
+                            -1.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 7410572368680030384,
+                                "fsName": "LightNoAmbient.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
+                                "meshDisplayName": "Grid",
+                                "meshGUID": 12396219685112958871,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "WaterColor",
+                                "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 14984259795497788457,
+                                "vsName": "ocean.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 140,
+                    "name": "Mesh Node",
+                    "transform": {
+                        "position": [
+                            -1.0,
+                            0.0,
+                            1.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 7410572368680030384,
+                                "fsName": "LightNoAmbient.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
+                                "meshDisplayName": "Grid",
+                                "meshGUID": 12396219685112958871,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "WaterColor",
+                                "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 14984259795497788457,
+                                "vsName": "ocean.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 141,
+                    "name": "Mesh Node",
+                    "transform": {
+                        "position": [
+                            -1.0,
+                            0.0,
+                            -1.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 7410572368680030384,
+                                "fsName": "LightNoAmbient.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
+                                "meshDisplayName": "Grid",
+                                "meshGUID": 12396219685112958871,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "WaterColor",
+                                "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 14984259795497788457,
+                                "vsName": "ocean.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 142,
+                    "name": "Mesh Node",
+                    "transform": {
+                        "position": [
+                            1.0,
+                            0.0,
+                            -1.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 7410572368680030384,
+                                "fsName": "LightNoAmbient.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
+                                "meshDisplayName": "Grid",
+                                "meshGUID": 12396219685112958871,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "WaterColor",
+                                "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 14984259795497788457,
+                                "vsName": "ocean.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 143,
+                    "name": "Mesh Node",
+                    "transform": {
+                        "position": [
+                            1.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 64,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 7410572368680030384,
+                                "fsName": "LightNoAmbient.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
+                                "meshDisplayName": "Grid",
+                                "meshGUID": 12396219685112958871,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "WaterColor",
+                                "textureGUID": 15353692435168822611,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 14984259795497788457,
+                                "vsName": "ocean.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 144,
+                    "name": "Mesh Node",
+                    "transform": {
+                        "position": [
+                            1.0,
+                            0.0,
+                            1.0
                         ],
                         "rotation": [
                             1.0,
@@ -2871,7 +1975,7 @@
                             1.0
                         ],
                         "colorOverrideEnabled": true,
-                        "effectStrength": 1.0499999523162842,
+                        "effectStrength": 1.0,
                         "effectStrengthOverrideEnabled": true,
                         "fs": 13112886787923826438,
                         "fsName": "Transparent.FS",
@@ -2916,7 +2020,7 @@
             "transform": {
                 "position": [
                     0.0,
-                    0.5882577896118164,
+                    1.2585127353668213,
                     1.0785971879959106
                 ],
                 "rotation": [
@@ -2926,9 +2030,9 @@
                     0.0
                 ],
                 "scale": [
-                    99.0,
-                    99.0,
-                    99.0
+                    100.0,
+                    100.0,
+                    100.0
                 ]
             },
             "worldSpace": false
@@ -3601,8 +2705,8 @@
                                     0.0
                                 ],
                                 "bursts": [],
-                                "collisionLayerMask": 65535,
-                                "collisionRaycastEnabled": false,
+                                "collisionLayerMask": 2,
+                                "collisionRaycastEnabled": true,
                                 "collisionRaycastFrequency": 10.0,
                                 "colorOverLifetime": [
                                     {
@@ -3908,7 +3012,7 @@
             "transform": {
                 "position": [
                     0.0,
-                    16.0,
+                    16.484615325927734,
                     0.0
                 ],
                 "rotation": [
@@ -3954,16 +3058,16 @@
         },
         {
             "active": true,
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 8,
             "drawLayer": 1,
             "id": 102,
             "name": "Fog above",
             "prefab": "Fog above.json",
             "transform": {
                 "position": [
-                    -22.641189575195313,
-                    62.39292907714844,
-                    14.091693878173828
+                    -8.382451057434082,
+                    48.40439224243164,
+                    15.845703125
                 ],
                 "rotation": [
                     1.0,
@@ -3972,9 +3076,9 @@
                     0.0
                 ],
                 "scale": [
-                    1.0585378408432007,
-                    1.1056972742080688,
-                    1.1056972742080688
+                    0.9710495471954346,
+                    0.9710495471954346,
+                    0.9710495471954346
                 ]
             },
             "worldSpace": false
