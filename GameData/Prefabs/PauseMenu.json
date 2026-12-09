@@ -28,7 +28,7 @@
                 }
             ],
             "drawLayer": 8,
-            "id": 3263,
+            "id": 561,
             "name": "PausedText",
             "transform": {
                 "position": [
@@ -64,7 +64,6 @@
                             1.0
                         ],
                         "pivotpoint": 4,
-                        "pressed": false,
                         "scale": [
                             1.0,
                             0.5509260296821594
@@ -83,7 +82,7 @@
                 }
             ],
             "drawLayer": 8,
-            "id": 3264,
+            "id": 562,
             "name": "ResumeButton",
             "transform": {
                 "position": [
@@ -119,7 +118,6 @@
                             1.0
                         ],
                         "pivotpoint": 4,
-                        "pressed": false,
                         "scale": [
                             1.0,
                             0.6666669845581055
@@ -138,7 +136,7 @@
                 }
             ],
             "drawLayer": 8,
-            "id": 3265,
+            "id": 563,
             "name": "ExitButton",
             "transform": {
                 "position": [
@@ -187,7 +185,7 @@
                 }
             ],
             "drawLayer": 8,
-            "id": 3266,
+            "id": 564,
             "name": "New Node",
             "transform": {
                 "position": [
@@ -236,7 +234,7 @@
                 }
             ],
             "drawLayer": 8,
-            "id": 3267,
+            "id": 565,
             "name": "New Node",
             "transform": {
                 "position": [
@@ -261,6 +259,15 @@
     ],
     "collisionLayerMask": 1,
     "components": [
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "PauseScripts.lua"
+            },
+            "id": 2,
+            "type": "ScriptComponent"
+        },
         {
             "active": true,
             "data": {
@@ -289,29 +296,20 @@
                     1920,
                     1080
                 ],
-                "targetId": 2719770730521104697
+                "targetId": 5242678784392635540
             },
-            "id": 1,
+            "id": 3,
             "type": "CameraComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "data": "",
-                "filepath": "PauseScripts.lua"
-            },
-            "id": 2,
-            "type": "ScriptComponent"
         }
     ],
     "drawLayer": 8,
-    "id": 3262,
+    "id": 560,
     "name": "PauseMenu",
     "transform": {
         "position": [
-            -5.0,
-            4.816287994384766,
-            -0.526240348815918
+            -8.584808349609375,
+            91.24950408935547,
+            2.5776753425598145
         ],
         "rotation": [
             1.0,
