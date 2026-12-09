@@ -35,7 +35,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1454,
+            "id": 1773,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -65,7 +65,7 @@
             "data": {
                 "amount": 1,
                 "collectibleType": 0,
-                "itemId": 4
+                "itemId": 2
             },
             "id": 2,
             "type": "CollectibleTypeComponent"
@@ -81,7 +81,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1453,
+    "id": 1772,
     "name": "Fish_Metal",
     "transform": {
         "position": [
