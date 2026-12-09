@@ -56,7 +56,7 @@ void Component::Update()
 
 	ZoneScoped;
 	ZoneText(GetTypeName().data(), GetTypeName().size()); 
-	
+
 	UpdateImpl();
 }
 
@@ -69,7 +69,7 @@ void Component::LateUpdate()
 
 	ZoneScoped;
 	ZoneText(GetTypeName().data(), GetTypeName().size()); 
-	
+
 	LateUpdateImpl();
 }
 

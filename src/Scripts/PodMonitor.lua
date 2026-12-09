@@ -2,7 +2,8 @@
 local InteractableSystem = require("InteractableSystem")
 local movementModifiers = require("MovementModifiers")
 local PodSounds = require("PodSounds")
-
+local PodButtonSystem = require("PodButtonSystem")
+local GameFlags = require("GameFlags")
 --
 -- Member Variables
 --
@@ -41,6 +42,7 @@ local transitionProgress = 0.0
 local siteReturnDistance = 5.0
 local targetDrone = nil
 local isLoading = true
+
 
 local releaseCameraTime = 5.0
 
@@ -170,6 +172,7 @@ local function StartReturn()
     cameraNode:SetActiveSelf(true)
 
     movementModifiers.SetCameraLock(true)
+    movementModifiers.SetDroneLock(true)
 
     returnStartLocalPosition = cameraTransform:GetPosition(TransformSpace.Local)
 end
@@ -228,12 +231,10 @@ local function UpdateReturn(dt)
             print("monitorScreenMesh nil")
             return
         end
-        monitorScreenMesh:StopShowingCamera();
-        PodSounds.SetIsTraveling(true)
     end
 end
 
---
+-- 
 -- Auto Functions
 --
 
@@ -280,6 +281,9 @@ function OnUpdate(dt)
     else
         if isLoading == true then
             isLoading = false
+            if GameFlags.GetGameEnd() then
+                return
+            end
             PodSounds.SetIsTraveling(false)
             movementModifiers.SetDroneLock(true)
             if pod == nil then
@@ -291,7 +295,6 @@ function OnUpdate(dt)
 
             if podBehaviour == nil then
                 print("ERROR: PodBehaviour not found")
-                tracy.ZoneEnd()
                 return
             end
 
@@ -300,7 +303,6 @@ function OnUpdate(dt)
 
             if sitePod == nil then
                 print("ERROR: No PodComponent found in target scene")
-                tracy.ZoneEnd()
                 return
             end
 
@@ -315,8 +317,24 @@ function OnUpdate(dt)
             monitorScreenMesh:ShowCamera(siteCamera, "siteCamera")
         end
     end
-    if awaitingReturn and podBehaviour:IsTransitioningToBoat() then
+  
+    if PodButtonSystem.IsGoingUp() then
+        if isLoading == false then
+            --going up to boat
+            print("going up to boat")
+            monitorScreenMesh:StopShowingCamera()
+            PodSounds.SetIsTraveling(true)
+            sitePod:OnTransitionFromThisPod()
+            PodButtonSystem.SetGoingUp(false)
+        else
+            PodButtonSystem.SetGoingUp(false)
+        end
+    end
+
+    if GameFlags.IsEndingTriggered() then
         StartReturn()
+        GameFlags.SetEndingTriggered(false)
+        GameFlags.SetGameEnd(true)
     end
     if targetDrone == nil or sitePod == nil then
         return
@@ -330,10 +348,15 @@ function OnUpdate(dt)
     local dronePos = targetDrone:GetTransform():GetPosition(TransformSpace.World)
     local podPos = podNode:GetTransform():GetPosition(TransformSpace.World)
     local distance = GLM.V3Length(GLM.V3Sub(dronePos, podPos))
-    --if distance < siteReturnDistance and Input:KeyPressed(Key.X) then
-        --print("Return key pressed, distance:", distance)
-       -- StartReturn()
-    --end
+    if distance < siteReturnDistance then
+        PodButtonSystem.SetCanEnterPod(true)
+        if Input:KeyPressed(Key.X) then
+            print("Return key pressed, distance:", distance)
+            StartReturn()
+        end
+    else
+        PodButtonSystem.SetCanEnterPod(false)
+    end
 
 end
 
@@ -345,16 +368,14 @@ end
 function OnTrigger(dt, node)
     print("PodMonitor OnTrigger")
 
-    if isTransitioning or isReturning or isLoading then
+    if isTransitioning or isReturning or isLoading or GameFlags.GetGameEnd() then
         return
     end
     currentPlayer = node
-    tracy.ZoneBeginN("podMonitor OnTrigger")
     print("PodMonitor: Tracy zone started")
 
     if pod == nil then
         print("ERROR: PodComponent not found")
-        tracy.ZoneEnd()
         return
     end
 
@@ -376,7 +397,6 @@ function OnTrigger(dt, node)
 
     if cameraNode == nil then
         print("ERROR: Camera node not found")
-        tracy.ZoneEnd()
         return
     end
 
@@ -421,7 +441,6 @@ function OnTrigger(dt, node)
 
     print("PodMonitor OnTrigger completed")
 
-    tracy.ZoneEnd()
 end
 
 function RenderUI()

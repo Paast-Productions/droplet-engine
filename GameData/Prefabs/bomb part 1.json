@@ -8,8 +8,8 @@
             "data": {
                 "colorOverrideEnabled": false,
                 "effectStrengthOverrideEnabled": false,
-                "fs": 5121821445021654134,
-                "fsName": "Light.FS",
+                "fs": 1656300073366585003,
+                "fsName": "Item.FS",
                 "gs": 0,
                 "gsName": "",
                 "materialDisplayName": "",
@@ -51,7 +51,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1811,
+    "id": 13880,
     "name": "bomb part 1",
     "transform": {
         "position": [

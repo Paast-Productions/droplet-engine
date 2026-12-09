@@ -24,10 +24,14 @@
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
-#include <Component.hpp>
 #include <SceneSystem/Components/LadderComponent.hpp>
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Behaviours/PodBehaviour.hpp>
+#include <SceneSystem/Component.hpp>
+
+#include "ItemRegistry.hpp"
+#include "PauseBehaviour.hpp"
+
 
 using namespace Droplet::Scene;
 using namespace Droplet::Script;
@@ -60,6 +64,8 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
     RegisterPhysicsComponent(p_luaState);
     RegisterTextComponent(p_luaState);
     RegisterAudioPlayerComponent(p_luaState);
+	RegisterPauseBehaviour(p_luaState);
+    
     RegisterAudioBehaviour(p_luaState);
     RegisterAudioEmitterComponent(p_luaState);
 	RegisterMeshComponent(p_luaState);
@@ -964,6 +970,29 @@ void Bindings::RegisterTextComponent(sol::state_view p_luaState)
     LuaBindings::PushLuaClassDefinition(classDef);
 }
 
+void Bindings::RegisterPauseBehaviour(sol::state_view p_luaState)
+{
+	p_luaState.new_usertype<Scene::PauseBehaviour>(
+		"PauseBehaviour",
+		
+		"EnablePausing", &Scene::PauseBehaviour::EnablePausing,
+		"IsPaused", &Scene::PauseBehaviour::IsPaused,
+		"SetPaused", &Scene::PauseBehaviour::SetPaused
+	);
+
+    // PlayerBehaviour API metadata.
+    LuaClassDefinition classDef;
+    classDef.name = "PauseBehaviour";
+    classDef.functions =
+    {
+    	{ "EnablePausing", "void", {{"enable", "boolean"}} },
+    	{ "IsPaused", "boolean", {}},
+		{ "SetPaused", "void", {{"paused", "boolean"}} },
+	};
+
+	LuaBindings::PushLuaClassDefinition(classDef);
+}
+
 void Bindings::RegisterAudioBehaviour(sol::state_view p_luaState)
 {
 	p_luaState.new_usertype<AudioBehaviour>(
@@ -1149,7 +1178,8 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
         "GetTargetSceneName", &Scene::PodComponent::GetTargetSceneName,
         "GetPlayerNode", &Scene::PodComponent::GetPlayerNodeShared,
         "GetDroneNode", &Scene::PodComponent::GetDroneNodeShared,
-        "GetOwner", &Scene::MeshComponent::GetOwner
+        "GetOwner", &Scene::PodComponent::GetOwner,
+        "OnTransitionFromThisPod", &Scene::PodComponent::OnTransitionFromThisPod
     );
 
     LuaClassDefinition classDef;
