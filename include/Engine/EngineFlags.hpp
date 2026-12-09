@@ -16,6 +16,7 @@ namespace Droplet
 		SkipHotReloadScripts = 1 << 4,	// Skip hot reloading scripts
 		InEditor = 1 << 5,				// Run in editor mode
 		InPlayMode = 1 << 6,			// Running play mode
+		GamePaused = 1 << 7,			// If the game is paused. NOTE: Not the same as pressing pause/play in the editor.
 		// Add more flags as needed
 
 		EditorFlags = InEditor | SkipAutoRender | SkipNodeLogic | SkipBehaviourLogic | SkipScriptLogic,

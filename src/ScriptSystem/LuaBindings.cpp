@@ -60,6 +60,8 @@
 #include <algorithm>
 #include <vector>
 
+#include "PauseBehaviour.hpp"
+
 using namespace Droplet::Script;
 using namespace Droplet::Script::Bindings;
 
@@ -257,6 +259,14 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetComponent<Scene::CollectibleTypeComponent>();
 		},
+		"GetPauseBehaviour",
+		[](Scene::Node &node) -> std::shared_ptr<Scene::PauseBehaviour>
+		{
+			auto scene = node.GetScene();
+			if (!scene)
+				return nullptr;
+			return scene->GetBehaviour<Scene::PauseBehaviour>();
+		},
 		"GetAudioEmitter",
         [](Scene::Node &node, const std::string& p_name)
         {
@@ -340,6 +350,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetPlayerComponent", "PlayerComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
 		{"GetAudioBehaviour", "AudioBehaviour", {}},
+		{"GetPauseBehaviour", "PauseBehaviour", {}},
 		{"GetTextComponent", "TextComponent", {}},
 		{"GetUIElementComponent", "UIElementComponent", {}},
 		{"GetUIButtonComponent", "UIButtonComponent",{}},
