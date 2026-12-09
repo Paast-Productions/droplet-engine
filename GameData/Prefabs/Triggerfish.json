@@ -28,7 +28,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 243,
+                    "id": 322,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -89,7 +89,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 242,
+            "id": 321,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -138,7 +138,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 245,
+                    "id": 324,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -199,7 +199,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 244,
+            "id": 323,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -261,7 +261,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 246,
+            "id": 325,
             "name": "Body",
             "transform": {
                 "position": [
@@ -677,7 +677,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 248,
+                    "id": 327,
                     "name": "Detonator",
                     "transform": {
                         "position": [
@@ -971,7 +971,7 @@
                     "data": {
                         "amount": 1,
                         "collectibleType": 0,
-                        "itemId": 7
+                        "itemId": 5
                     },
                     "id": 3,
                     "type": "CollectibleTypeComponent"
@@ -987,7 +987,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 247,
+            "id": 326,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -1033,7 +1033,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 506,
+            "id": 328,
             "name": "light",
             "transform": {
                 "position": [
@@ -1086,7 +1086,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 241,
+    "id": 320,
     "name": "Triggerfish",
     "transform": {
         "position": [
