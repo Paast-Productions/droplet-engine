@@ -10,8 +10,6 @@ local maxSine = 0.95   -- pitch limit up/down
 
 
 function OnStart()
-    tracy.ZoneBeginN("CameraController OnStart")
-
     print("New CameraController")
     if self:GetCameraComponent() == nil then
         print("There is no camera component on this node!")
@@ -21,13 +19,9 @@ function OnStart()
 --         parentTransform = parent:GetTransform()
 --     end
 	trans = self:GetTransform()
-    
-    tracy.ZoneEnd()
 end
 
 function OnUpdate(dt)
-    tracy.ZoneBeginN("CameraController OnUpdate")
-
     if MovementModifiers.GetCameraLock() then
         return
     end
@@ -64,8 +58,6 @@ function OnUpdate(dt)
     if forwardY >= -maxSine and pitchDelta > 0.0  then
         trans:RotateAxis(pitchDelta, trans:GetRight(), TransformSpace.Local)
     end
-
-    tracy.ZoneEnd()
 end
 
 function RenderUI()

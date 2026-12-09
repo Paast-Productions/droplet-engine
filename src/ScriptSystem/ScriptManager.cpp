@@ -43,8 +43,6 @@ void Droplet::Script::ScriptManager::Shutdown()
 
 void ScriptManager::StartComponent(Droplet::Scene::Component *p_scriptComponent)
 {
-	ZoneScoped;
-
 	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
 	{
 		instance->OnStart();
@@ -53,8 +51,6 @@ void ScriptManager::StartComponent(Droplet::Scene::Component *p_scriptComponent)
 
 void Droplet::Script::ScriptManager::StartBehaviour(Droplet::Scene::Behaviour *p_scriptBehaviour)
 {
-	ZoneScoped;
-
 	if (ScriptInstance *instance = GetBehaviourScript(p_scriptBehaviour))
 	{
 		instance->OnStart();
@@ -64,8 +60,6 @@ void Droplet::Script::ScriptManager::StartBehaviour(Droplet::Scene::Behaviour *p
 
 void ScriptManager::UpdateComponent(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime)
 {
-	ZoneScoped;
-
 	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
 	{
 		instance->OnUpdate(p_deltaTime);
@@ -74,8 +68,6 @@ void ScriptManager::UpdateComponent(Droplet::Scene::Component *p_scriptComponent
 
 void Droplet::Script::ScriptManager::UpdateBehaviour(Droplet::Scene::Behaviour *p_scriptBehaviour, float p_deltaTime)
 {
-	ZoneScoped;
-
 	if (ScriptInstance *instance = GetBehaviourScript(p_scriptBehaviour))
 	{
 		instance->OnUpdate(p_deltaTime);
@@ -84,8 +76,6 @@ void Droplet::Script::ScriptManager::UpdateBehaviour(Droplet::Scene::Behaviour *
 
 std::string Droplet::Script::ScriptManager::SerializeComponent(Droplet::Scene::Component *p_scriptComponent)
 {
-	ZoneScoped;
-
 	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
 	{
 		return instance->OnSerialize();
@@ -96,8 +86,6 @@ std::string Droplet::Script::ScriptManager::SerializeComponent(Droplet::Scene::C
 
 void Droplet::Script::ScriptManager::DeserializeComponent(Droplet::Scene::Component *p_scriptComponent, const std::string &p_data)
 {
-	ZoneScoped;
-
 	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
 	{
 		instance->OnDeserialize(p_data);
@@ -106,8 +94,6 @@ void Droplet::Script::ScriptManager::DeserializeComponent(Droplet::Scene::Compon
 
 std::string Droplet::Script::ScriptManager::SerializeBehaviour(Droplet::Scene::Behaviour *p_scriptBehaviour)
 {
-	ZoneScoped;
-
 	if (ScriptInstance *instance = GetBehaviourScript(p_scriptBehaviour))
 	{
 		return instance->OnSerialize();
@@ -118,8 +104,6 @@ std::string Droplet::Script::ScriptManager::SerializeBehaviour(Droplet::Scene::B
 
 void Droplet::Script::ScriptManager::DeserializeBehaviour(Droplet::Scene::Behaviour *p_scriptBehaviour, const std::string &p_data)
 {
-	ZoneScoped;
-
 	if (ScriptInstance *instance = GetBehaviourScript(p_scriptBehaviour))
 	{
 		instance->OnDeserialize(p_data);
@@ -325,6 +309,7 @@ void ScriptManager::DetachBehaviourScript(Droplet::Scene::Behaviour *p_scriptBeh
 void ScriptManager::DetachAllInstancesToScript(const std::string& p_scritpfile)
 {
 	ZoneScoped;
+	ZoneText(p_scritpfile.c_str(), p_scritpfile.size());
 
 	std::vector<ScriptInstance*> instanceToKill;
 
@@ -345,6 +330,7 @@ void ScriptManager::DetachAllInstancesToScript(const std::string& p_scritpfile)
 void ScriptManager::LoadScript(const std::string &p_scriptFile)
 {
 	ZoneScoped;
+	ZoneText(p_scriptFile.c_str(), p_scriptFile.size());
 
 	if (p_scriptFile.empty())
 	{
@@ -448,6 +434,7 @@ bool ScriptManager::IsLoaded(const std::string& p_scriptFile)
 void ScriptManager::ReloadScript(const std::string &p_scriptFile)
 {
 	ZoneScoped;
+	ZoneText(p_scriptFile.c_str(), p_scriptFile.size());
 
 	auto it = m_loadedScripts.find(p_scriptFile);
 
@@ -566,6 +553,7 @@ std::string Droplet::Script::ScriptManager::GetScriptDirectory()
 std::filesystem::path ScriptManager::FindScript(const std::string &p_scriptFile)
 {
 	ZoneScoped;
+	ZoneText(p_scriptFile.c_str(), p_scriptFile.size());
 
 	const std::filesystem::path requestedPath =
 		std::filesystem::path(p_scriptFile).lexically_normal();
@@ -645,6 +633,7 @@ void ScriptManager::DestroyInstance(ScriptInstance *p_scriptInstance)
 bool ScriptManager::HasScriptFileChanged(const std::string& p_scriptFile)
 {
 	ZoneScoped;
+	ZoneText(p_scriptFile.c_str(), p_scriptFile.size());
 
 	auto it = m_loadedScripts.find(p_scriptFile);
 	if (it == m_loadedScripts.end())
