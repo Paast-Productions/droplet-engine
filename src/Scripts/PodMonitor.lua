@@ -2,7 +2,7 @@
 local InteractableSystem = require("InteractableSystem")
 local movementModifiers = require("MovementModifiers")
 local PodSounds = require("PodSounds")
-
+local PodButtonSystem = require("PodButtonSystem")
 --
 -- Member Variables
 --
@@ -170,6 +170,7 @@ local function StartReturn()
     cameraNode:SetActiveSelf(true)
 
     movementModifiers.SetCameraLock(true)
+    movementModifiers.SetDroneLock(true)
 
     returnStartLocalPosition = cameraTransform:GetPosition(TransformSpace.Local)
 end
@@ -228,12 +229,10 @@ local function UpdateReturn(dt)
             print("monitorScreenMesh nil")
             return
         end
-        monitorScreenMesh:StopShowingCamera();
-        PodSounds.SetIsTraveling(true)
     end
 end
 
---
+-- 
 -- Auto Functions
 --
 
@@ -316,6 +315,7 @@ function OnUpdate(dt)
         end
     end
     if awaitingReturn and podBehaviour:IsTransitioningToBoat() then
+        print("starting return because:" ,podBehaviour:IsTransitioningToBoat())
         StartReturn()
     end
     if targetDrone == nil or sitePod == nil then
@@ -330,10 +330,28 @@ function OnUpdate(dt)
     local dronePos = targetDrone:GetTransform():GetPosition(TransformSpace.World)
     local podPos = podNode:GetTransform():GetPosition(TransformSpace.World)
     local distance = GLM.V3Length(GLM.V3Sub(dronePos, podPos))
-    --if distance < siteReturnDistance and Input:KeyPressed(Key.X) then
-        --print("Return key pressed, distance:", distance)
-       -- StartReturn()
-    --end
+    if distance < siteReturnDistance then
+        PodButtonSystem.SetCanEnterPod(true)
+        print(PodButtonSystem.GetCanEnterPod())
+        print("a")
+        if Input:KeyPressed(Key.X) then
+            print("Return key pressed, distance:", distance)
+            StartReturn()
+        end
+    else
+        print("b")
+        PodButtonSystem.SetCanEnterPod(false)
+        print(PodButtonSystem.GetCanEnterPod())
+    end
+
+    if PodButtonSystem.IsGoingUp() then
+        --going up to boat
+        print("going up to boat")
+        monitorScreenMesh:StopShowingCamera()
+        PodSounds.SetIsTraveling(true)
+        sitePod:OnTransitionFromThisPod()
+        PodButtonSystem.SetGoingUp(false)
+    end
 
 end
 
