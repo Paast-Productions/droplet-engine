@@ -1,13 +1,13 @@
 {
     "resources": [
         {
-            "displayName": "radiation_note",
-            "guid": 16408087609249429082,
+            "displayName": "SeaMine",
+            "guid": 1883829113584386865,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_mipmaps": false
             },
-            "sourceName": "radiation_note",
+            "sourceName": "SeaMine",
             "type": 1
         }
     ]

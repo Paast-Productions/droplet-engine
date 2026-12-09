@@ -194,7 +194,7 @@ function SuctionEnd(target)
     
     if collectible.item and collectible.item:IsValid() then
         playerBehaviour:AddItem(
-            InventoryType.Player,
+            InventoryType.Drone,
             collectible.item,
             collectible.amount
         )

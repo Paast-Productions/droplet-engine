@@ -1,15 +1,15 @@
 {
     "resources": [
         {
-            "displayName": "Cube",
-            "guid": 15104664662864096133,
+            "displayName": "Lab",
+            "guid": 7571396647325457734,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_normals": true,
                 "join_identical_vertices": true,
                 "triangulate": true
             },
-            "sourceName": "Cube",
+            "sourceName": "Lab",
             "type": 3
         }
     ]

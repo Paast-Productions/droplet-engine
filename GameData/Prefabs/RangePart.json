@@ -1,0 +1,158 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Antenna",
+                        "meshGUID": 8054418197663732805,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "antenna",
+                        "textureGUID": 8540693626504590003,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 5546,
+            "name": "mesh",
+            "transform": {
+                "position": [
+                    1.5,
+                    -2.0,
+                    1.5
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 2.5,
+                        "outerAngle": 30.0,
+                        "range": 3.0,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 5547,
+            "name": "Hintlight",
+            "transform": {
+                "position": [
+                    0.056839942932128906,
+                    1.184952735900879,
+                    0.1545562744140625
+                ],
+                "rotation": [
+                    0.9959743618965149,
+                    0.05963325500488281,
+                    -0.06471036374568939,
+                    0.017073465511202812
+                ],
+                "scale": [
+                    0.999986469745636,
+                    0.9999927878379822,
+                    0.9999942183494568
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "amount": 1,
+                "collectibleType": 1,
+                "itemId": 8
+            },
+            "id": 1,
+            "type": "CollectibleTypeComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "CollectibleItem.lua"
+            },
+            "id": 2,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 5545,
+    "name": "RangePart",
+    "transform": {
+        "position": [
+            0.9269027709960938,
+            0.6190414428710938,
+            -0.45361328125
+        ],
+        "rotation": [
+            0.9959744215011597,
+            -0.05963324382901192,
+            0.06471002846956253,
+            -0.017073439434170723
+        ],
+        "scale": [
+            1.00001060962677,
+            1.0000038146972656,
+            1.0000070333480835
+        ]
+    },
+    "worldSpace": false
+}

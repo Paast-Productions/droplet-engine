@@ -52,6 +52,7 @@
 #include <SceneSystem/Items/ItemRegistry.hpp>
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
 #include <SceneSystem/Components/NavComponent.hpp>
+#include <SceneSystem/Behaviours/PodBehaviour.hpp>
 
 #include <print>
 #include <filesystem>
@@ -304,16 +305,16 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetUIElementComponent();
 		},
-		"GetUIQuitComponent",
-		[](Scene::Node& node)
+		"GetPodBehaviour",
+		[](Scene::Node &node) -> std::shared_ptr<Scene::PodBehaviour>
 		{
-			return node.GetComponent<Scene::UIQuitComponent>();
-		},
-		"GetUIButtonComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetUIButtonComponent();
+			auto scene = node.GetScene();
+			if (!scene)
+				return nullptr;
+
+			return scene->GetBehaviour<Scene::PodBehaviour>();
 		}
+		
 	);
 
 	LuaClassDefinition classDef;

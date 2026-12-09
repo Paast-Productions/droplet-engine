@@ -6,10 +6,14 @@
         {
             "active": true,
             "data": {
-                "fs": 13680123319807966343,
-                "fsName": "Base.FS",
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 5121821445021654134,
+                "fsName": "Light.FS",
                 "gs": 0,
                 "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
                 "meshDisplayName": "stalagmite",
                 "meshGUID": 1518041753389223745,
                 "tcs": 0,
@@ -50,13 +54,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 117,
+    "id": 7701,
     "name": "Stalagmite",
     "transform": {
         "position": [
-            3.4007155895233154,
-            -5.079869747161865,
-            -29.749570846557617
+            27.521650314331055,
+            -24.737335205078125,
+            207.50045776367188
         ],
         "rotation": [
             -0.03578575700521469,
@@ -69,5 +73,6 @@
             1.0000017881393433,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }
