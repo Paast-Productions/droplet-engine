@@ -17,7 +17,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 
     Droplet::EngineConfig config{
         .WindowConfig = {
-            .title = "D.R.O.N.E",
+            .title = "D.R.O.N.E.",
             .width = static_cast<int>(windowSize.x),
             .height = static_cast<int>(windowSize.y)
         },
