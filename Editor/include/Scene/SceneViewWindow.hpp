@@ -10,6 +10,7 @@
 #include <InteractionState.hpp>
 #include <EditorContext.hpp>
 #include <Common/RenderDesc.hpp>
+#include <Common/DrawLayer.hpp>
 #include <Engine.hpp>
 
 namespace Droplet::Editor::Scene

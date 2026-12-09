@@ -1,0 +1,63 @@
+{
+    "active": false,
+    "children": [],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "color": [
+                    1.0,
+                    1.0,
+                    1.0,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrength": 1.0,
+                "effectStrengthOverrideEnabled": true,
+                "fs": 5121821445021654134,
+                "fsName": "Light.FS",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
+                "meshDisplayName": "Drone_Camera_Monitor_Screen",
+                "meshGUID": 14897551395876017893,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "Camera: Drone",
+                "textureGUID": 7982204998266496045,
+                "textureIsRenderTarget": true,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 113,
+    "name": "Drone Monitor Screen",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "worldSpace": false
+}

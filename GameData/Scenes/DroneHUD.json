@@ -1,0 +1,2108 @@
+{
+    "gravity": [
+        0.0,
+        -9.8100004196167,
+        0.0
+    ],
+    "name": "DroneHUD",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
+    "roots": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "aspectRatio": [
+                                            1.0,
+                                            0.19148936867713928
+                                        ],
+                                        "pivotpoint": 3,
+                                        "pressed": false,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "grayBackground",
+                                        "textureGUID": 4904896953919705794,
+                                        "transparency": false
+                                    },
+                                    "id": 1,
+                                    "type": "UIElementComponent"
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 598,
+                            "name": "background",
+                            "transform": {
+                                "position": [
+                                    0.02868497557938099,
+                                    0.9225578904151917,
+                                    0.7655859589576721
+                                ],
+                                "rotation": [
+                                    -1.910685676922942e-15,
+                                    -4.371139183945161e-08,
+                                    1.0,
+                                    4.371139183945161e-08
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "aspectRatio": [
+                                            1.0,
+                                            0.11946902424097061
+                                        ],
+                                        "pivotpoint": 3,
+                                        "pressed": false,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "redForeground",
+                                        "textureGUID": 2923343392765954527,
+                                        "transparency": false
+                                    },
+                                    "id": 1,
+                                    "type": "UIElementComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": "UI-HP-Controler.lua"
+                                    },
+                                    "id": 2,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 599,
+                            "name": "hp",
+                            "transform": {
+                                "position": [
+                                    0.007889986969530582,
+                                    0.916826605796814,
+                                    0.7429011464118958
+                                ],
+                                "rotation": [
+                                    -1.9110755238369156e-15,
+                                    -4.371321438156883e-08,
+                                    1.0,
+                                    4.371142026116104e-08
+                                ],
+                                "scale": [
+                                    0.9505466222763062,
+                                    0.909696102142334,
+                                    0.909696102142334
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 8,
+                    "id": 597,
+                    "name": "HP bar",
+                    "transform": {
+                        "position": [
+                            32.113094329833984,
+                            -28.895963668823242,
+                            37.458213806152344
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            15.227296829223633,
+                            15.227296829223633,
+                            15.227296829223633
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "alignment": 0,
+                                        "anchor": 0,
+                                        "displayText": "-100°C",
+                                        "emSize": 2.2200000286102295,
+                                        "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
+                                        "textColor": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": "UI-Temperature-Controler.lua"
+                                    },
+                                    "id": 2,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 601,
+                            "name": "temperatureText",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.910685465164705e-15,
+                                    4.371138828673793e-08,
+                                    -1.0,
+                                    -4.371138828673793e-08
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "aspectRatio": [
+                                            1.0,
+                                            0.19148936867713928
+                                        ],
+                                        "pivotpoint": 3,
+                                        "pressed": false,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "grayBackground",
+                                        "textureGUID": 4904896953919705794,
+                                        "transparency": false
+                                    },
+                                    "id": 1,
+                                    "type": "UIElementComponent"
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 602,
+                            "name": "Background",
+                            "transform": {
+                                "position": [
+                                    0.4454078674316406,
+                                    0.9093837738037109,
+                                    0.029056549072265625
+                                ],
+                                "rotation": [
+                                    -1.910793250107243e-15,
+                                    -4.371333872654759e-08,
+                                    1.0,
+                                    4.371165474026384e-08
+                                ],
+                                "scale": [
+                                    9.728934288024902,
+                                    16.334945678710938,
+                                    8.96313762664795
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 600,
+                    "name": "TemperatureElement",
+                    "transform": {
+                        "position": [
+                            32.061119079589844,
+                            -12.240486145019531,
+                            48.884395599365234
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": false,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "alignment": 0,
+                                                "anchor": 0,
+                                                "displayText": "Full",
+                                                "emSize": 0.5,
+                                                "fontGUID": 4747963063066069149,
+                                                "lineHeight": 1.0,
+                                                "spacing": 1.0,
+                                                "textColor": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ]
+                                            },
+                                            "id": 1,
+                                            "type": "TextComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 8,
+                                    "id": 605,
+                                    "name": "FullInventoryText",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.910685465164705e-15,
+                                            4.371138828673793e-08,
+                                            -1.0,
+                                            -4.371138828673793e-08
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "aspectRatio": [
+                                                    1.0,
+                                                    0.19148936867713928
+                                                ],
+                                                "pivotpoint": 3,
+                                                "pressed": false,
+                                                "scale": [
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "size": [
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "textureDisplatyName": "grayBackground",
+                                                "textureGUID": 4904896953919705794,
+                                                "transparency": false
+                                            },
+                                            "id": 1,
+                                            "type": "UIElementComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 8,
+                                    "id": 606,
+                                    "name": "Background",
+                                    "transform": {
+                                        "position": [
+                                            0.2195281982421875,
+                                            0.17450332641601563,
+                                            0.06995010375976563
+                                        ],
+                                        "rotation": [
+                                            -1.9107038881313078e-15,
+                                            -4.371149486814829e-08,
+                                            1.0,
+                                            4.371160144955866e-08
+                                        ],
+                                        "scale": [
+                                            2.1700000762939453,
+                                            4.849222183227539,
+                                            2.1700000762939453
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": ""
+                                    },
+                                    "id": 1,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 604,
+                            "name": "FullInventory",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "alignment": 0,
+                                                "anchor": 0,
+                                                "displayText": "Items: 00x",
+                                                "emSize": 0.5,
+                                                "fontGUID": 4747963063066069149,
+                                                "lineHeight": 1.0,
+                                                "spacing": 1.0,
+                                                "textColor": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ]
+                                            },
+                                            "id": 1,
+                                            "type": "TextComponent"
+                                        },
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "data": "",
+                                                "filepath": "UI-compactedInventory-Controler.lua"
+                                            },
+                                            "id": 2,
+                                            "type": "ScriptComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 8,
+                                    "id": 608,
+                                    "name": "CompactedText",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.910685465164705e-15,
+                                            4.371138828673793e-08,
+                                            -1.0,
+                                            -4.371138828673793e-08
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "aspectRatio": [
+                                                    1.0,
+                                                    0.19148936867713928
+                                                ],
+                                                "pivotpoint": 3,
+                                                "pressed": false,
+                                                "scale": [
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "size": [
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "textureDisplatyName": "grayBackground",
+                                                "textureGUID": 4904896953919705794,
+                                                "transparency": false
+                                            },
+                                            "id": 1,
+                                            "type": "UIElementComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 8,
+                                    "id": 609,
+                                    "name": "Background",
+                                    "transform": {
+                                        "position": [
+                                            0.20279312133789063,
+                                            0.1510624885559082,
+                                            0.18660354614257813
+                                        ],
+                                        "rotation": [
+                                            -1.9106949942853616e-15,
+                                            -4.3711459341011505e-08,
+                                            1.0,
+                                            4.371146999915254e-08
+                                        ],
+                                        "scale": [
+                                            4.333883285522461,
+                                            4.614475250244141,
+                                            1.8100000619888306
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": false,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "alignment": 0,
+                                                "anchor": 0,
+                                                "displayText": "Tab",
+                                                "emSize": 0.30000001192092896,
+                                                "fontGUID": 4747963063066069149,
+                                                "lineHeight": 1.0,
+                                                "spacing": 1.0,
+                                                "textColor": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ]
+                                            },
+                                            "id": 1,
+                                            "type": "TextComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 8,
+                                    "id": 610,
+                                    "name": "TabText",
+                                    "transform": {
+                                        "position": [
+                                            -3.360121726989746,
+                                            0.06302070617675781,
+                                            -0.15167999267578125
+                                        ],
+                                        "rotation": [
+                                            -1.910685465164705e-15,
+                                            -4.371138828673793e-08,
+                                            1.0,
+                                            4.371138828673793e-08
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": false,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "aspectRatio": [
+                                                    1.0,
+                                                    0.19148936867713928
+                                                ],
+                                                "pivotpoint": 3,
+                                                "pressed": false,
+                                                "scale": [
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "size": [
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "textureDisplatyName": "grayBackground",
+                                                "textureGUID": 4904896953919705794,
+                                                "transparency": false
+                                            },
+                                            "id": 1,
+                                            "type": "UIElementComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 8,
+                                    "id": 611,
+                                    "name": "Tab background",
+                                    "transform": {
+                                        "position": [
+                                            -3.3048877716064453,
+                                            0.1961517333984375,
+                                            -0.1369037628173828
+                                        ],
+                                        "rotation": [
+                                            -1.9107528042840117e-15,
+                                            -4.371141315573368e-08,
+                                            1.0,
+                                            4.371262107838447e-08
+                                        ],
+                                        "scale": [
+                                            0.6234506368637085,
+                                            2.5091941356658936,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [],
+                            "drawLayer": 8,
+                            "id": 607,
+                            "name": "CompactedInventory",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": "UI-Inventory-Switch.lua"
+                            },
+                            "id": 1,
+                            "type": "ScriptComponent"
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 603,
+                    "name": "InventoryelElement",
+                    "transform": {
+                        "position": [
+                            32.394264221191406,
+                            16.134706497192383,
+                            47.24691390991211
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            2.4700002670288086,
+                            2.4700002670288086,
+                            2.4700002670288086
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 45.0,
+                            "orthographic": true,
+                            "orthographicHeight": 4.0,
+                            "planes": [
+                                0.10000000149011612,
+                                100.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "debugDraw": false,
+                        "drawLayerMask": 8,
+                        "overlayCameras": [],
+                        "postEffects": [],
+                        "priority": 1,
+                        "resolution": [
+                            1920,
+                            1080
+                        ],
+                        "targetId": 8007442436286903692
+                    },
+                    "id": 1,
+                    "type": "CameraComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 2,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 596,
+            "name": "Orthographic drone HUD",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.10000002384185791,
+                    0.10000002384185791,
+                    0.10000002384185791
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Cube",
+                        "meshGUID": 17470227938033865898,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 612,
+            "name": "Mesh Node",
+            "transform": {
+                "position": [
+                    -0.3317708969116211,
+                    0.05775699019432068,
+                    6.145835876464844
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    3.92915415763855,
+                    1.7502508163452148,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 32,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 45.0,
+                            "orthographic": false,
+                            "orthographicHeight": 10.0,
+                            "planes": [
+                                0.10000000149011612,
+                                100.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.0,
+                            0.0,
+                            0.30000001192092896,
+                            1.0
+                        ],
+                        "debugDraw": false,
+                        "drawLayerMask": 65535,
+                        "overlayCameras": [
+                            596
+                        ],
+                        "postEffects": [],
+                        "priority": 0,
+                        "resolution": [
+                            1920,
+                            1080
+                        ],
+                        "targetId": 4893639847626121905
+                    },
+                    "id": 1,
+                    "type": "CameraComponent"
+                },
+                {
+                    "active": true,
+                    "data": {},
+                    "id": 2,
+                    "type": "PlayerComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "DroneControl.lua"
+                    },
+                    "id": 3,
+                    "type": "ScriptComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "health": 100.0,
+                        "hullIntegrity": 100.0,
+                        "maxHealth": 100.0,
+                        "maxHullIntegrity": 100.0
+                    },
+                    "id": 5,
+                    "type": "HealthComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 1.0,
+                        "h": 0.10000000149011612,
+                        "halfExtentsX": 0.0,
+                        "halfExtentsY": 0.0,
+                        "halfExtentsZ": 0.0,
+                        "layer": 1,
+                        "mass": 80.0,
+                        "meshGUID": 0,
+                        "motionType": 2,
+                        "offsetX": 0.0,
+                        "offsetY": 0.0,
+                        "offsetZ": 0.0,
+                        "r": 0.009999999776482582,
+                        "restitution": 0.0,
+                        "shapeType": 7
+                    },
+                    "id": 6,
+                    "type": "PhysicsComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":70,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
+                        "filepath": "TempControl.lua"
+                    },
+                    "id": 7,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 613,
+            "name": "TestPlayer",
+            "transform": {
+                "position": [
+                    -12.387056350708008,
+                    -3.1837029457092285,
+                    -8.579261779785156
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Toe.001",
+                        "meshGUID": 2719175114284423147,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 614,
+            "name": "Mesh Node",
+            "transform": {
+                "position": [
+                    -31.231901168823242,
+                    -20.95719337463379,
+                    15.75671672821045
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Toe.001",
+                        "meshGUID": 2719175114284423147,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 615,
+            "name": "Mesh Node",
+            "transform": {
+                "position": [
+                    -22.112991333007813,
+                    1.5027027130126953,
+                    29.19155502319336
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Toe.001",
+                        "meshGUID": 2719175114284423147,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 616,
+            "name": "Mesh Node",
+            "transform": {
+                "position": [
+                    -11.707505226135254,
+                    -14.827043533325195,
+                    18.977415084838867
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Toe.001",
+                        "meshGUID": 2719175114284423147,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 617,
+            "name": "Mesh Node",
+            "transform": {
+                "position": [
+                    -12.6294584274292,
+                    -4.953249931335449,
+                    25.012765884399414
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Toe.001",
+                        "meshGUID": 2719175114284423147,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 618,
+            "name": "Mesh Node",
+            "transform": {
+                "position": [
+                    -12.6294584274292,
+                    -4.953249931335449,
+                    25.012765884399414
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Toe.001",
+                        "meshGUID": 2719175114284423147,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 619,
+            "name": "Mesh Node",
+            "transform": {
+                "position": [
+                    -38.361412048339844,
+                    -4.953249931335449,
+                    25.012765884399414
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 9759910495874114300,
+                        "fsName": "FreezeZone.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Freeze_Transperency_color",
+                        "textureGUID": 8122894306574146974,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "aabbExtX0": 0.5,
+                        "aabbExtY0": 0.5,
+                        "aabbExtZ0": 0.5,
+                        "aabbOffX0": 0.0,
+                        "aabbOffY0": 0.0,
+                        "aabbOffZ0": 0.0,
+                        "collisionLayerMask": 32,
+                        "numAabb": 1,
+                        "numObb": 1,
+                        "numSphere": 0,
+                        "obbExtX0": 0.0,
+                        "obbExtY0": 0.0,
+                        "obbExtZ0": 0.0,
+                        "obbOffX0": 0.0,
+                        "obbOffY0": 0.0,
+                        "obbOffZ0": 0.0,
+                        "obbRotX0": 0.0,
+                        "obbRotY0": -0.0,
+                        "obbRotZ0": 0.0,
+                        "scaleTriggersWithNode": true
+                    },
+                    "id": 4,
+                    "type": "TriggerComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "damage": 1.0,
+                        "direction": [
+                            0.0,
+                            0.0,
+                            1.0
+                        ],
+                        "zone": 1
+                    },
+                    "id": 5,
+                    "type": "HazardComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "Freeze.lua"
+                    },
+                    "id": 6,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 620,
+            "name": "Freeze",
+            "transform": {
+                "position": [
+                    -6.0959882736206055,
+                    0.4051628112792969,
+                    -18.520238876342773
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    3.501685380935669,
+                    2.3994357585906982,
+                    5.758772850036621
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 4700928726894490275,
+                                "fsName": "Screen.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "Geyser",
+                                "meshGUID": 15770750368057616550,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "Geyser",
+                                "textureGUID": 1546286907408242686,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 622,
+                    "name": "Mesh",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.5,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": false,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 4700928726894490275,
+                                "fsName": "Screen.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "Cube",
+                                "meshGUID": 17470227938033865898,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "White",
+                                "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "collisionLayerMask": 32,
+                                "numAabb": 0,
+                                "numObb": 1,
+                                "numSphere": 0,
+                                "obbExtX0": 1.0,
+                                "obbExtY0": 4.0,
+                                "obbExtZ0": 1.0,
+                                "obbOffX0": 0.0,
+                                "obbOffY0": 0.0,
+                                "obbOffZ0": 0.0,
+                                "obbRotX0": 0.0,
+                                "obbRotY0": -0.0,
+                                "obbRotZ0": 0.0,
+                                "scaleTriggersWithNode": true
+                            },
+                            "id": 5,
+                            "type": "TriggerComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "damage": 1.0,
+                                "direction": [
+                                    0.0,
+                                    0.0,
+                                    1.0
+                                ],
+                                "zone": 1
+                            },
+                            "id": 4,
+                            "type": "HazardComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"outsideTemp\":150,\"temperatureScaling\":0.050000000745058,\"damageScaling\":5,\"overlayGracePeriod\":0.10000000149012,\"temperatureChangeRate\":2}",
+                                "filepath": "Heat.lua"
+                            },
+                            "id": 6,
+                            "type": "ScriptComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 623,
+                    "name": "Heat",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            4.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 64,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Particle",
+                                        "meshGUID": 1127962353778719569,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 4,
+                            "id": 625,
+                            "name": "Heat Particle",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 64,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Particle",
+                                        "meshGUID": 1127962353778719569,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 4,
+                            "id": 626,
+                            "name": "Heat Particle",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 64,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Particle",
+                                        "meshGUID": 1127962353778719569,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 4,
+                            "id": 627,
+                            "name": "Heat Particle",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 64,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Particle",
+                                        "meshGUID": 1127962353778719569,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 4,
+                            "id": 628,
+                            "name": "Heat Particle",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 64,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Particle",
+                                        "meshGUID": 1127962353778719569,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 4,
+                            "id": 629,
+                            "name": "Heat Particle",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 64,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Particle",
+                                        "meshGUID": 1127962353778719569,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 4,
+                            "id": 630,
+                            "name": "Heat Particle",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "{\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232},\"velRange\":{\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5},\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5}},\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"space\":0,\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}}}",
+                                "filepath": "HazardEffect.lua"
+                            },
+                            "id": 1,
+                            "type": "ScriptComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 624,
+                    "name": "Heat ParticleSystem",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            1.07149338722229,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.9999991059303284,
+                            0.9999997019767761,
+                            0.9999983906745911
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 621,
+            "name": "VolcanoSmall",
+            "transform": {
+                "position": [
+                    3.3577470779418945,
+                    -2.128232002258301,
+                    0.24104410409927368
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "version": 1
+}

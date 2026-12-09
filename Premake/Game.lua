@@ -93,6 +93,7 @@ project "Game"
     {
         "Engine",
         "VulkanMemoryAllocator",
+        "SPIRV-Cross",
         "tracy",
         "dalia_engine",
         "ole32",

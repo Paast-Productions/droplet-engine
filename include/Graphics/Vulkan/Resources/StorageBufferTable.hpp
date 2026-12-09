@@ -1,6 +1,6 @@
 /**
- * @file BufferTable.hpp
- * @brief The storage buffer array that shaders index into with PushConstantData::storageID (set 1)
+ * @file StorageBufferTable.hpp
+ * @brief The storage buffer array that shaders index into by table index
  */
 
 #pragma once

@@ -1,5 +1,6 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
 import "Modules/GpuBuffers.md.slang";
+import "Modules/View.md.slang";
 
 struct FSInput
 {
@@ -32,9 +33,9 @@ float4 main(FSInput input) : SV_TARGET
 
     float3 totalLighting = float3(0.0, 0.0, 0.0);
 
-    for (int i = 0; i < pc.lightCount; i++)
+    for (int i = 0; i < camera.lightCount; i++)
     {
-        LightData light = LoadElement<LightData>(pc.lightBuffer, i);
+        LightData light = LoadElement<LightData>(camera.lightBuffer, i);
 
         float3 lightPos = light.positionAndRange.xyz;
         float3 lightColor = light.colorAndIntensity.xyz;
@@ -53,9 +54,9 @@ float4 main(FSInput input) : SV_TARGET
                 theta
             );
         }
-        float3 norm = normalize(N + normalize(toLight) * 0.25);
+        float3 norm = normalize(N + normalize(toLight) * 0.1);
 
-        float diffuse = saturate(0.25 + saturate(dot(norm, L)));
+        float diffuse = saturate(0.15 + saturate(dot(norm, L)));
         float attenuation = saturate(1.0 - distanceToLight / max(range, 0.0001));
         attenuation *= attenuation;
 

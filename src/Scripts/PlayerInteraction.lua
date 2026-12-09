@@ -1,5 +1,5 @@
 
-local interactionRange = 2.5
+local interactionRange = 1.0
 local interactionAngle = 5.0
 
 local scene

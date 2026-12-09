@@ -1,3 +1,4 @@
+local PodSounds = require("PodSounds")
 
 local PodComp = nil
 local podAmbiance = nil
@@ -9,6 +10,7 @@ function OnStart()
 
     podAmbiance = self:GetAudioPlayer("pod-travel")
 
+    PodSounds.SetIsTraveling(true)
     tracy.ZoneEnd()
 end
 
@@ -25,14 +27,16 @@ function OnUpdate(dt)
     end
 
     -- Pitch changes depending on direction
-    if PodComp:GetTargetSceneName() == "BoatScene" then
-        podAmbiance:SetPitch(1)
-    else
-        podAmbiance:SetPitch(0.5)
-    end
+    if PodSounds:GetIsTraveling() then
+        if PodComp:GetTargetSceneName() == "BoatScene" then
+            podAmbiance:SetPitch(1)
+        else
+            podAmbiance:SetPitch(0.5)
+        end
 
-    if not podAmbiance:IsPlaying() then
-        podAmbiance:Play()
+        if not podAmbiance:IsPlaying() then
+            podAmbiance:Play()
+        end
     end
 
     tracy.ZoneEnd()

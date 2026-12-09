@@ -397,7 +397,7 @@
                                     1280,
                                     720
                                 ],
-                                "targetId": 7852587216701708835
+                                "targetId": 7321847402809641002
                             },
                             "id": 1,
                             "type": "CameraComponent"
@@ -4236,6 +4236,33 @@
                     1.0,
                     1.0,
                     1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1467,
+            "name": "ModularDrone",
+            "prefab": "GameData\\Prefabs\\ModularDrone.json",
+            "transform": {
+                "position": [
+                    2.0403847694396973,
+                    0.4569403827190399,
+                    1.773859977722168
+                ],
+                "rotation": [
+                    0.7071067094802856,
+                    0.0,
+                    -0.7071068286895752,
+                    0.0
+                ],
+                "scale": [
+                    0.29997801780700684,
+                    0.30000001192092896,
+                    0.29997801780700684
                 ]
             },
             "worldSpace": false
