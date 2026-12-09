@@ -69,7 +69,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2,
+                    "id": 3484,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -148,7 +148,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3,
+                    "id": 3485,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -227,7 +227,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 4,
+                    "id": 3486,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -306,7 +306,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 5,
+                    "id": 3487,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -385,7 +385,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 6,
+                    "id": 3488,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -464,7 +464,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 7,
+                    "id": 3489,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -543,7 +543,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8,
+                    "id": 3490,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -620,7 +620,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1,
+            "id": 3483,
             "name": "ShipWreck",
             "transform": {
                 "position": [
@@ -702,7 +702,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 10,
+                    "id": 3492,
                     "name": "FloorQ1",
                     "transform": {
                         "position": [
@@ -781,7 +781,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 11,
+                    "id": 3493,
                     "name": "FloorQ2",
                     "transform": {
                         "position": [
@@ -860,7 +860,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 12,
+                    "id": 3494,
                     "name": "FloorQ3",
                     "transform": {
                         "position": [
@@ -939,7 +939,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 13,
+                    "id": 3495,
                     "name": "FloorQ4",
                     "transform": {
                         "position": [
@@ -965,7 +965,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 9,
+            "id": 3491,
             "name": "SeaFloor",
             "transform": {
                 "position": [
@@ -994,7 +994,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 15,
+                    "id": 3497,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1054,7 +1054,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 22,
+                            "id": 3504,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -1110,7 +1110,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 23,
+                            "id": 3505,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -1166,7 +1166,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 24,
+                            "id": 3506,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -1239,7 +1239,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 25,
+                            "id": 3507,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -1285,7 +1285,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 26,
+                            "id": 3508,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1331,7 +1331,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 27,
+                            "id": 3509,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1377,7 +1377,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 28,
+                            "id": 3510,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -1403,7 +1403,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 21,
+                    "id": 3503,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -1429,7 +1429,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 29,
+                    "id": 3511,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1456,7 +1456,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 35,
+                    "id": 3517,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1483,7 +1483,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 41,
+                    "id": 3523,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1510,7 +1510,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 47,
+                    "id": 3529,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1537,7 +1537,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 53,
+                    "id": 3535,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1564,7 +1564,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 59,
+                    "id": 3541,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1591,7 +1591,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 65,
+                    "id": 3547,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1601,9 +1601,9 @@
                             65.23416137695313
                         ],
                         "rotation": [
-                            0.9725202918052673,
+                            0.9725201725959778,
                             0.0,
-                            0.232818603515625,
+                            0.2328185737133026,
                             0.0
                         ],
                         "scale": [
@@ -1618,7 +1618,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 71,
+                    "id": 3553,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1628,9 +1628,9 @@
                             107.7633056640625
                         ],
                         "rotation": [
-                            0.9441466331481934,
+                            0.9441465139389038,
                             0.0,
-                            0.3295259475708008,
+                            0.3295259177684784,
                             0.0
                         ],
                         "scale": [
@@ -1645,7 +1645,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 77,
+                    "id": 3559,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1655,9 +1655,9 @@
                             127.20657348632813
                         ],
                         "rotation": [
-                            0.9283573031425476,
+                            0.9283571839332581,
                             0.0,
-                            0.3716892898082733,
+                            0.37168926000595093,
                             0.0
                         ],
                         "scale": [
@@ -1672,7 +1672,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 83,
+                    "id": 3565,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1699,7 +1699,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 89,
+                    "id": 3571,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1726,7 +1726,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 95,
+                    "id": 3577,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1736,9 +1736,9 @@
                             -57.218048095703125
                         ],
                         "rotation": [
-                            0.9919871687889099,
+                            0.9919870495796204,
                             0.0,
-                            -0.12633942067623138,
+                            -0.1263394057750702,
                             0.0
                         ],
                         "scale": [
@@ -1753,7 +1753,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 101,
+                    "id": 3583,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1763,9 +1763,9 @@
                             81.40826416015625
                         ],
                         "rotation": [
-                            0.9512184262275696,
+                            0.95121830701828,
                             0.0,
-                            0.30851855874061584,
+                            0.30851852893829346,
                             0.0
                         ],
                         "scale": [
@@ -1780,7 +1780,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 107,
+                    "id": 3589,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1790,9 +1790,9 @@
                             112.16207885742188
                         ],
                         "rotation": [
-                            0.97014981508255,
+                            0.9701496958732605,
                             0.0,
-                            0.24250677227973938,
+                            0.242506742477417,
                             0.0
                         ],
                         "scale": [
@@ -1807,7 +1807,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 113,
+                    "id": 3595,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1834,7 +1834,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 119,
+                    "id": 3601,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1861,7 +1861,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 125,
+                    "id": 3607,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1888,7 +1888,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 131,
+                    "id": 3613,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1898,9 +1898,9 @@
                             29.103912353515625
                         ],
                         "rotation": [
-                            0.9725202918052673,
+                            0.9725201725959778,
                             0.0,
-                            0.232818603515625,
+                            0.2328185737133026,
                             0.0
                         ],
                         "scale": [
@@ -1915,7 +1915,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 137,
+                    "id": 3619,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -1975,7 +1975,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 144,
+                            "id": 3626,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -2031,7 +2031,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 145,
+                            "id": 3627,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -2087,7 +2087,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 146,
+                            "id": 3628,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -2160,7 +2160,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 147,
+                            "id": 3629,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -2206,7 +2206,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 148,
+                            "id": 3630,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2252,7 +2252,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 149,
+                            "id": 3631,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2298,7 +2298,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 150,
+                            "id": 3632,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2344,7 +2344,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 151,
+                            "id": 3633,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2390,7 +2390,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 152,
+                            "id": 3634,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2436,7 +2436,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 153,
+                            "id": 3635,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2482,7 +2482,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 154,
+                            "id": 3636,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2528,7 +2528,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 155,
+                            "id": 3637,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2554,7 +2554,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 143,
+                    "id": 3625,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -2580,7 +2580,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 156,
+                    "id": 3638,
                     "name": "BrinePoolSurface",
                     "prefab": "BrinePoolSurface.json",
                     "transform": {
@@ -2640,7 +2640,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 163,
+                            "id": 3645,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -2696,7 +2696,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 164,
+                            "id": 3646,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -2752,7 +2752,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 165,
+                            "id": 3647,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -2825,7 +2825,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 166,
+                            "id": 3648,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -2871,7 +2871,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 167,
+                            "id": 3649,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2917,7 +2917,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 168,
+                            "id": 3650,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -2963,7 +2963,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 169,
+                            "id": 3651,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -3009,7 +3009,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 170,
+                            "id": 3652,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -3055,7 +3055,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 171,
+                            "id": 3653,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -3101,7 +3101,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 172,
+                            "id": 3654,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -3147,7 +3147,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 173,
+                            "id": 3655,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -3173,7 +3173,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 162,
+                    "id": 3644,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -3182,9 +3182,9 @@
                             -69.20988464355469
                         ],
                         "rotation": [
-                            0.9252287149429321,
+                            0.9252285957336426,
                             0.0,
-                            -0.37941011786460876,
+                            -0.379410058259964,
                             0.0
                         ],
                         "scale": [
@@ -3232,7 +3232,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 175,
+                            "id": 3657,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -3288,7 +3288,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 176,
+                            "id": 3658,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -3344,7 +3344,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 177,
+                            "id": 3659,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -3417,7 +3417,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 178,
+                            "id": 3660,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -3463,7 +3463,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 179,
+                            "id": 3661,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -3509,7 +3509,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 180,
+                            "id": 3662,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -3535,7 +3535,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 174,
+                    "id": 3656,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -3594,7 +3594,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 182,
+                            "id": 3664,
                             "name": "Layer 1",
                             "transform": {
                                 "position": [
@@ -3650,7 +3650,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 183,
+                            "id": 3665,
                             "name": "Layer 2",
                             "transform": {
                                 "position": [
@@ -3706,7 +3706,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 184,
+                            "id": 3666,
                             "name": "Layer 3",
                             "transform": {
                                 "position": [
@@ -3779,7 +3779,7 @@
                                 }
                             ],
                             "drawLayer": 2,
-                            "id": 185,
+                            "id": 3667,
                             "name": "BrineHazard",
                             "transform": {
                                 "position": [
@@ -3825,7 +3825,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 186,
+                            "id": 3668,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -3871,7 +3871,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 187,
+                            "id": 3669,
                             "name": "Glow",
                             "transform": {
                                 "position": [
@@ -3897,7 +3897,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 181,
+                    "id": 3663,
                     "name": "BrinePoolSurface",
                     "transform": {
                         "position": [
@@ -3923,7 +3923,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 14,
+            "id": 3496,
             "name": "BrinePools",
             "transform": {
                 "position": [
@@ -4012,7 +4012,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 189,
+                    "id": 3671,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -4098,7 +4098,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 190,
+                    "id": 3672,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -4161,7 +4161,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 191,
+                    "id": 3673,
                     "name": "Crate",
                     "transform": {
                         "position": [
@@ -4170,10 +4170,10 @@
                             -9.233331680297852
                         ],
                         "rotation": [
-                            -0.00682365195825696,
-                            0.7917526364326477,
-                            0.6103527545928955,
-                            -0.023471742868423462
+                            -0.006823651026934385,
+                            0.7917525172233582,
+                            0.6103526949882507,
+                            -0.023471739143133163
                         ],
                         "scale": [
                             0.14999932050704956,
@@ -4238,7 +4238,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 188,
+            "id": 3670,
             "name": "WhaleCorpse",
             "transform": {
                 "position": [
@@ -4320,7 +4320,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 193,
+                    "id": 3675,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -4402,7 +4402,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 195,
+                            "id": 3677,
                             "name": "Door",
                             "transform": {
                                 "position": [
@@ -4428,7 +4428,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 194,
+                    "id": 3676,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -4456,7 +4456,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 196,
+                    "id": 3678,
                     "name": "InteractionButton",
                     "transform": {
                         "position": [
@@ -4512,7 +4512,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 197,
+                    "id": 3679,
                     "name": "Chain",
                     "transform": {
                         "position": [
@@ -4521,9 +4521,9 @@
                             0.0
                         ],
                         "rotation": [
-                            0.9808177947998047,
+                            0.9808179140090942,
                             0.0,
-                            0.1949266940355301,
+                            0.19492672383785248,
                             0.0
                         ],
                         "scale": [
@@ -4561,7 +4561,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 199,
+                            "id": 3681,
                             "name": "Spotlight",
                             "transform": {
                                 "position": [
@@ -4607,7 +4607,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 200,
+                            "id": 3682,
                             "name": "PointLight",
                             "transform": {
                                 "position": [
@@ -4668,7 +4668,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 198,
+                    "id": 3680,
                     "name": "BoatSpotlight",
                     "transform": {
                         "position": [
@@ -4696,8 +4696,8 @@
                 {
                     "active": true,
                     "data": {
-                        "button": 196,
-                        "drone": 404,
+                        "button": 3678,
+                        "drone": 3878,
                         "hasTransitionPeriod": false,
                         "reach": 1.0,
                         "targetSceneName": "BoatScene"
@@ -4707,7 +4707,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 192,
+            "id": 3674,
             "name": "DivesitePod",
             "transform": {
                 "position": [
@@ -4716,9 +4716,9 @@
                     83.72789764404297
                 ],
                 "rotation": [
-                    0.9808179140090942,
+                    0.9808177947998047,
                     0.0,
-                    -0.19492676854133606,
+                    -0.19492673873901367,
                     0.0
                 ],
                 "scale": [
@@ -4766,7 +4766,7 @@
                         }
                     ],
                     "drawLayer": 64,
-                    "id": 219,
+                    "id": 3684,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -4831,7 +4831,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 220,
+                    "id": 3685,
                     "name": "currenthealth",
                     "transform": {
                         "position": [
@@ -4887,7 +4887,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 221,
+                    "id": 3686,
                     "name": "Healthbar",
                     "transform": {
                         "position": [
@@ -4966,7 +4966,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 222,
+                    "id": 3687,
                     "name": "Freeze UI Level 1",
                     "transform": {
                         "position": [
@@ -5045,7 +5045,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 223,
+                    "id": 3688,
                     "name": "Freeze UI Level 2",
                     "transform": {
                         "position": [
@@ -5091,7 +5091,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 224,
+                    "id": 3689,
                     "name": "Headlight",
                     "transform": {
                         "position": [
@@ -5137,7 +5137,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 225,
+                    "id": 3690,
                     "name": "Headlight",
                     "transform": {
                         "position": [
@@ -5216,7 +5216,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 226,
+                    "id": 3691,
                     "name": "Freeze UI Level 3",
                     "transform": {
                         "position": [
@@ -5295,7 +5295,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 227,
+                    "id": 3692,
                     "name": "Freeze UI Level 4",
                     "transform": {
                         "position": [
@@ -5374,7 +5374,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 228,
+                    "id": 3693,
                     "name": "Freeze UI Level 5",
                     "transform": {
                         "position": [
@@ -5660,7 +5660,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 229,
+                    "id": 3694,
                     "name": "Suction Particles",
                     "transform": {
                         "position": [
@@ -5716,7 +5716,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 230,
+                    "id": 3695,
                     "name": "Rör",
                     "transform": {
                         "position": [
@@ -5795,7 +5795,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 231,
+                    "id": 3696,
                     "name": "Brine UI",
                     "transform": {
                         "position": [
@@ -5980,7 +5980,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12}",
+                        "data": "{\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50}",
                         "filepath": "TempControl.lua"
                     },
                     "id": 18,
@@ -6030,7 +6030,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 218,
+            "id": 3683,
             "name": "PlayerDrone",
             "transform": {
                 "position": [
@@ -6109,7 +6109,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 232,
+            "id": 3697,
             "name": "Cliff",
             "transform": {
                 "position": [
@@ -6135,7 +6135,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 233,
+            "id": 3698,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -6162,7 +6162,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 241,
+            "id": 3707,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -6222,7 +6222,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 250,
+                    "id": 3717,
                     "name": "TreeWood.007",
                     "transform": {
                         "position": [
@@ -6278,7 +6278,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 251,
+                    "id": 3718,
                     "name": "TreeWood.013",
                     "transform": {
                         "position": [
@@ -6334,7 +6334,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 252,
+                    "id": 3719,
                     "name": "TreeWood.012",
                     "transform": {
                         "position": [
@@ -6390,7 +6390,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 253,
+                    "id": 3720,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -6446,7 +6446,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 254,
+                    "id": 3721,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -6502,7 +6502,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 255,
+                    "id": 3722,
                     "name": "TreeWood.011",
                     "transform": {
                         "position": [
@@ -6558,7 +6558,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 256,
+                    "id": 3723,
                     "name": "TreeWood.011",
                     "transform": {
                         "position": [
@@ -6614,7 +6614,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 257,
+                    "id": 3724,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -6670,7 +6670,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 258,
+                    "id": 3725,
                     "name": "TreeWood.002",
                     "transform": {
                         "position": [
@@ -6726,7 +6726,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 259,
+                    "id": 3726,
                     "name": "TreeWood.013",
                     "transform": {
                         "position": [
@@ -6782,7 +6782,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 260,
+                    "id": 3727,
                     "name": "TreeWood.018",
                     "transform": {
                         "position": [
@@ -6838,7 +6838,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 261,
+                    "id": 3728,
                     "name": "TreeWood.018",
                     "transform": {
                         "position": [
@@ -6894,7 +6894,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 262,
+                    "id": 3729,
                     "name": "BranchPile3",
                     "transform": {
                         "position": [
@@ -6950,7 +6950,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 263,
+                    "id": 3730,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -7006,7 +7006,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 264,
+                    "id": 3731,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -7062,7 +7062,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 265,
+                    "id": 3732,
                     "name": "BranchPile3",
                     "transform": {
                         "position": [
@@ -7118,7 +7118,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 266,
+                    "id": 3733,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -7174,7 +7174,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 267,
+                    "id": 3734,
                     "name": "BranchPile1",
                     "transform": {
                         "position": [
@@ -7230,7 +7230,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 268,
+                    "id": 3735,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -7286,7 +7286,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 269,
+                    "id": 3736,
                     "name": "BranchPile3",
                     "transform": {
                         "position": [
@@ -7342,7 +7342,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 270,
+                    "id": 3737,
                     "name": "BranchPile1",
                     "transform": {
                         "position": [
@@ -7398,7 +7398,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 271,
+                    "id": 3738,
                     "name": "TreeWood.016",
                     "transform": {
                         "position": [
@@ -7454,7 +7454,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 272,
+                    "id": 3739,
                     "name": "TreeWood.015",
                     "transform": {
                         "position": [
@@ -7510,7 +7510,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 273,
+                    "id": 3740,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -7566,7 +7566,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 274,
+                    "id": 3741,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -7622,7 +7622,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 275,
+                    "id": 3742,
                     "name": "TreeWood.002",
                     "transform": {
                         "position": [
@@ -7678,7 +7678,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 276,
+                    "id": 3743,
                     "name": "TreeWood.000",
                     "transform": {
                         "position": [
@@ -7734,7 +7734,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 277,
+                    "id": 3744,
                     "name": "TreeWood.001",
                     "transform": {
                         "position": [
@@ -7790,7 +7790,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 278,
+                    "id": 3745,
                     "name": "TreeWood.007",
                     "transform": {
                         "position": [
@@ -7846,7 +7846,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 279,
+                    "id": 3746,
                     "name": "TreeWood.004",
                     "transform": {
                         "position": [
@@ -7902,7 +7902,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 280,
+                    "id": 3747,
                     "name": "TreeWood.013",
                     "transform": {
                         "position": [
@@ -7958,7 +7958,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 281,
+                    "id": 3748,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -8014,7 +8014,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 282,
+                    "id": 3749,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -8070,7 +8070,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 283,
+                    "id": 3750,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -8126,7 +8126,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 284,
+                    "id": 3751,
                     "name": "TreeWood.005",
                     "transform": {
                         "position": [
@@ -8182,7 +8182,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 285,
+                    "id": 3752,
                     "name": "TreeWood.006",
                     "transform": {
                         "position": [
@@ -8238,7 +8238,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 286,
+                    "id": 3753,
                     "name": "BranchPile1",
                     "transform": {
                         "position": [
@@ -8294,7 +8294,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 287,
+                    "id": 3754,
                     "name": "TreeWood.009",
                     "transform": {
                         "position": [
@@ -8373,7 +8373,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 288,
+                    "id": 3755,
                     "name": "Rock",
                     "transform": {
                         "position": [
@@ -8452,7 +8452,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 289,
+                    "id": 3756,
                     "name": "Rock",
                     "transform": {
                         "position": [
@@ -8531,7 +8531,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 290,
+                    "id": 3757,
                     "name": "Rock",
                     "transform": {
                         "position": [
@@ -8610,7 +8610,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 291,
+                    "id": 3758,
                     "name": "Rock",
                     "transform": {
                         "position": [
@@ -8666,7 +8666,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 292,
+                    "id": 3759,
                     "name": "Branch10",
                     "transform": {
                         "position": [
@@ -8722,7 +8722,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 293,
+                    "id": 3760,
                     "name": "Branch1",
                     "transform": {
                         "position": [
@@ -8778,7 +8778,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 294,
+                    "id": 3761,
                     "name": "Branch6",
                     "transform": {
                         "position": [
@@ -8804,7 +8804,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 249,
+            "id": 3716,
             "name": "Foliage",
             "transform": {
                 "position": [
@@ -8830,7 +8830,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 295,
+            "id": 3762,
             "name": "EdvinDivesite3",
             "prefab": "EdvinDivesite3.json",
             "transform": {
@@ -8857,7 +8857,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 322,
+            "id": 3789,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -8884,7 +8884,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 330,
+            "id": 3798,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -8911,7 +8911,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 338,
+            "id": 3807,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -8938,7 +8938,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 346,
+            "id": 3816,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -8965,7 +8965,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 354,
+            "id": 3825,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -8992,7 +8992,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 362,
+            "id": 3834,
             "name": "Triggerfish",
             "prefab": "Triggerfish.json",
             "transform": {
@@ -9024,10 +9024,10 @@
                         {
                             "active": true,
                             "children": [],
-                            "collisionLayerMask": 1,
+                            "collisionLayerMask": 16,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 372,
+                            "id": 3845,
                             "name": "Zone",
                             "transform": {
                                 "position": [
@@ -9042,9 +9042,9 @@
                                     0.0
                                 ],
                                 "scale": [
-                                    30.0,
-                                    30.0,
-                                    30.0
+                                    39.521522521972656,
+                                    39.521522521972656,
+                                    39.521522521972656
                                 ]
                             },
                             "worldSpace": false
@@ -9053,7 +9053,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 371,
+                    "id": 3844,
                     "name": "Range_0",
                     "transform": {
                         "position": [
@@ -9081,10 +9081,10 @@
                         {
                             "active": true,
                             "children": [],
-                            "collisionLayerMask": 1,
+                            "collisionLayerMask": 16,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 374,
+                            "id": 3847,
                             "name": "Zone",
                             "transform": {
                                 "position": [
@@ -9110,7 +9110,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 373,
+                    "id": 3846,
                     "name": "Range_1",
                     "transform": {
                         "position": [
@@ -9138,10 +9138,10 @@
                         {
                             "active": true,
                             "children": [],
-                            "collisionLayerMask": 1,
+                            "collisionLayerMask": 16,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 376,
+                            "id": 3849,
                             "name": "Zone",
                             "transform": {
                                 "position": [
@@ -9167,7 +9167,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 375,
+                    "id": 3848,
                     "name": "Range_2",
                     "transform": {
                         "position": [
@@ -9203,7 +9203,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 370,
+            "id": 3843,
             "name": "PlayableArea",
             "transform": {
                 "position": [
@@ -9395,7 +9395,7 @@
                                     0.20000000298023224
                                 ],
                                 "sortIterations": 10,
-                                "sortingTarget": 218,
+                                "sortingTarget": 3683,
                                 "speedRange": [
                                     0.009999999776482582,
                                     0.05000000074505806
@@ -9475,7 +9475,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 378,
+                    "id": 3851,
                     "name": "WaterParticles",
                     "transform": {
                         "position": [
@@ -9503,7 +9503,7 @@
                 {
                     "active": true,
                     "data": {
-                        "target": 404,
+                        "target": 3878,
                         "trackPosX": true,
                         "trackPosY": true,
                         "trackPosZ": true,
@@ -9516,7 +9516,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 377,
+            "id": 3850,
             "name": "WaterParticles",
             "transform": {
                 "position": [
@@ -9575,7 +9575,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 380,
+                    "id": 3853,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -9621,7 +9621,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 381,
+                    "id": 3854,
                     "name": "Light",
                     "transform": {
                         "position": [
@@ -9667,7 +9667,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 379,
+            "id": 3852,
             "name": "Antenna2",
             "transform": {
                 "position": [
@@ -9676,10 +9676,10 @@
                     137.2683563232422
                 ],
                 "rotation": [
-                    0.9720321893692017,
-                    0.006720210891216993,
-                    0.23185820877552032,
-                    -0.03674175962805748
+                    0.9720323085784912,
+                    0.006720211822539568,
+                    0.2318582385778427,
+                    -0.03674176335334778
                 ],
                 "scale": [
                     0.9999997019767761,
@@ -9726,7 +9726,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 383,
+                    "id": 3856,
                     "name": "Gunpowder",
                     "transform": {
                         "position": [
@@ -9799,7 +9799,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 382,
+            "id": 3855,
             "name": "Bottle",
             "transform": {
                 "position": [
@@ -9858,7 +9858,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 385,
+                    "id": 3858,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -9904,7 +9904,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 384,
+            "id": 3857,
             "name": "Hull2",
             "transform": {
                 "position": [
@@ -9956,7 +9956,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 388,
+                            "id": 3861,
                             "name": "light",
                             "transform": {
                                 "position": [
@@ -10017,7 +10017,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 387,
+                    "id": 3860,
                     "name": "Eye",
                     "transform": {
                         "position": [
@@ -10066,7 +10066,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 390,
+                            "id": 3863,
                             "name": "light",
                             "transform": {
                                 "position": [
@@ -10127,7 +10127,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 389,
+                    "id": 3862,
                     "name": "EyeRed",
                     "transform": {
                         "position": [
@@ -10190,7 +10190,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 391,
+                    "id": 3864,
                     "name": "Body",
                     "transform": {
                         "position": [
@@ -10606,7 +10606,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 393,
+                            "id": 3866,
                             "name": "Detonator",
                             "transform": {
                                 "position": [
@@ -10916,7 +10916,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 392,
+                    "id": 3865,
                     "name": "Goo",
                     "transform": {
                         "position": [
@@ -10944,7 +10944,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 394,
+                    "id": 3867,
                     "name": "PatrolConfig",
                     "transform": {
                         "position": [
@@ -10990,7 +10990,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 507,
+                    "id": 3868,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -11043,7 +11043,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 386,
+            "id": 3859,
             "name": "Triggerfish_Patrol",
             "transform": {
                 "position": [
@@ -11095,7 +11095,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 397,
+                            "id": 3871,
                             "name": "light",
                             "transform": {
                                 "position": [
@@ -11156,7 +11156,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 396,
+                    "id": 3870,
                     "name": "Eye",
                     "transform": {
                         "position": [
@@ -11205,7 +11205,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 399,
+                            "id": 3873,
                             "name": "light",
                             "transform": {
                                 "position": [
@@ -11266,7 +11266,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 398,
+                    "id": 3872,
                     "name": "EyeRed",
                     "transform": {
                         "position": [
@@ -11329,7 +11329,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 400,
+                    "id": 3874,
                     "name": "Body",
                     "transform": {
                         "position": [
@@ -11745,7 +11745,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 402,
+                            "id": 3876,
                             "name": "Detonator",
                             "transform": {
                                 "position": [
@@ -12055,7 +12055,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 401,
+                    "id": 3875,
                     "name": "Goo",
                     "transform": {
                         "position": [
@@ -12083,7 +12083,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 403,
+                    "id": 3877,
                     "name": "PatrolConfig",
                     "transform": {
                         "position": [
@@ -12136,7 +12136,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 395,
+            "id": 3869,
             "name": "Triggerfish_Patrol",
             "transform": {
                 "position": [
@@ -12162,7 +12162,7 @@
             "active": true,
             "collisionLayerMask": 33,
             "drawLayer": 1,
-            "id": 404,
+            "id": 3878,
             "name": "DroneNew",
             "prefab": "DroneNew.json",
             "transform": {
@@ -12192,7 +12192,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 439,
+                    "id": 3913,
                     "name": "CopperFish",
                     "prefab": "CopperFish.json",
                     "transform": {
@@ -12219,7 +12219,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 441,
+                    "id": 3915,
                     "name": "CopperFish",
                     "prefab": "CopperFish.json",
                     "transform": {
@@ -12246,7 +12246,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 443,
+                    "id": 3917,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -12273,7 +12273,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 445,
+                    "id": 3919,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -12300,7 +12300,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 447,
+                    "id": 3921,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -12327,7 +12327,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 449,
+                    "id": 3923,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12354,7 +12354,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 451,
+                    "id": 3925,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12381,7 +12381,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 453,
+                    "id": 3927,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12408,7 +12408,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 455,
+                    "id": 3929,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12435,7 +12435,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 457,
+                    "id": 3931,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12445,10 +12445,10 @@
                             45.81812286376953
                         ],
                         "rotation": [
-                            -4.370842532352981e-08,
-                            0.011624704115092754,
-                            5.080728060491424e-10,
-                            0.9999324083328247
+                            -4.370842887624349e-08,
+                            0.011624705046415329,
+                            5.080728615602936e-10,
+                            0.9999325275421143
                         ],
                         "scale": [
                             1.000000238418579,
@@ -12462,7 +12462,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 459,
+                    "id": 3933,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12489,7 +12489,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 461,
+                    "id": 3935,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -12516,7 +12516,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 463,
+                    "id": 3937,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12543,7 +12543,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 465,
+                    "id": 3939,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12570,7 +12570,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 467,
+                    "id": 3941,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12597,7 +12597,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 469,
+                    "id": 3943,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12624,7 +12624,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 471,
+                    "id": 3945,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12651,7 +12651,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 473,
+                    "id": 3947,
                     "name": "CopperFish",
                     "prefab": "CopperFish.json",
                     "transform": {
@@ -12678,7 +12678,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 475,
+                    "id": 3949,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -12705,7 +12705,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 477,
+                    "id": 3951,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -12732,7 +12732,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 479,
+                    "id": 3953,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -12759,7 +12759,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 481,
+                    "id": 3955,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12786,7 +12786,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 483,
+                    "id": 3957,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12813,7 +12813,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 485,
+                    "id": 3959,
                     "name": "CopperFish",
                     "prefab": "CopperFish.json",
                     "transform": {
@@ -12840,7 +12840,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 487,
+                    "id": 3961,
                     "name": "CopperFish",
                     "prefab": "CopperFish.json",
                     "transform": {
@@ -12867,7 +12867,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 489,
+                    "id": 3963,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12894,7 +12894,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 491,
+                    "id": 3965,
                     "name": "WoodFish",
                     "prefab": "WoodFish.json",
                     "transform": {
@@ -12921,7 +12921,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 493,
+                    "id": 3967,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -12948,7 +12948,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 495,
+                    "id": 3969,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -12975,7 +12975,7 @@
             "collisionLayerMask": 0,
             "components": [],
             "drawLayer": 128,
-            "id": 438,
+            "id": 3912,
             "name": "Fishes",
             "transform": {
                 "position": [
@@ -13001,7 +13001,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 497,
+            "id": 3971,
             "name": "Triggerfish_Patrol",
             "prefab": "Triggerfish_Patrol.json",
             "transform": {
@@ -13020,6 +13020,2422 @@
                     2.0,
                     2.0,
                     2.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 3982,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            8.19195556640625,
+                            4.6323065757751465,
+                            6.919647216796875
+                        ],
+                        "rotation": [
+                            0.9786325097084045,
+                            0.0,
+                            0.2056172788143158,
+                            0.0
+                        ],
+                        "scale": [
+                            2.0,
+                            2.000002384185791,
+                            1.9999998807907104
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 3983,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            7.6959381103515625,
+                            3.6109776496887207,
+                            6.3040008544921875
+                        ],
+                        "rotation": [
+                            0.16869693994522095,
+                            0.0,
+                            0.9856680035591125,
+                            0.0
+                        ],
+                        "scale": [
+                            2.0,
+                            1.9999542236328125,
+                            1.9999637603759766
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 3984,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            8.435806274414063,
+                            4.021632671356201,
+                            6.0935516357421875
+                        ],
+                        "rotation": [
+                            0.33806538581848145,
+                            0.0,
+                            0.9411226511001587,
+                            0.0
+                        ],
+                        "scale": [
+                            2.0999999046325684,
+                            2.0999934673309326,
+                            2.0999999046325684
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 3985,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            8.146102905273438,
+                            4.187704563140869,
+                            6.6386871337890625
+                        ],
+                        "rotation": [
+                            0.5619133710861206,
+                            0.0,
+                            0.8271961212158203,
+                            0.0
+                        ],
+                        "scale": [
+                            1.899999976158142,
+                            1.8999929428100586,
+                            1.899999976158142
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 3986,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            7.7197418212890625,
+                            4.187704563140869,
+                            6.206016540527344
+                        ],
+                        "rotation": [
+                            0.9513658881187439,
+                            0.0,
+                            0.3080633282661438,
+                            0.0
+                        ],
+                        "scale": [
+                            1.850000023841858,
+                            1.849997639656067,
+                            1.850000023841858
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 3987,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            8.028030395507813,
+                            4.187704563140869,
+                            7.006439208984375
+                        ],
+                        "rotation": [
+                            -0.30595076084136963,
+                            0.0,
+                            0.9520473480224609,
+                            0.0
+                        ],
+                        "scale": [
+                            2.049999952316284,
+                            2.0499439239501953,
+                            2.049999952316284
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 3989,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    7.8253326416015625,
+                                    3.9966416358947754,
+                                    8.427879333496094
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 3990,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    12.10784912109375,
+                                    3.996643543243408,
+                                    34.826904296875
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 3991,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    -9.773956298828125,
+                                    3.996643543243408,
+                                    59.18096160888672
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 3992,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    -19.983978271484375,
+                                    6.653073310852051,
+                                    86.54010009765625
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 3993,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    2.92010498046875,
+                                    11.856744766235352,
+                                    109.14387512207031
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 3994,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    44.80487060546875,
+                                    19.86403465270996,
+                                    83.30039978027344
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 3995,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    55.440704345703125,
+                                    17.357074737548828,
+                                    36.21775817871094
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 3996,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    65.50370788574219,
+                                    14.726165771484375,
+                                    -17.947189331054688
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 3997,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    53.55377197265625,
+                                    15.569753646850586,
+                                    -33.18205261230469
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 3998,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    32.9449462890625,
+                                    8.668403625488281,
+                                    -56.071571350097656
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 3999,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    5.301055908203125,
+                                    3.6774659156799316,
+                                    -44.445709228515625
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4000,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    -16.269546508789063,
+                                    -1.2304153442382813,
+                                    -33.15093994140625
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4001,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    -18.204559326171875,
+                                    -1.9177870750427246,
+                                    17.942794799804688
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 512,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 3988,
+                    "name": "Path",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 512,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignmentWeight": 0.20000000298023224,
+                        "avoidanceDistance": 4.5,
+                        "avoidanceLayerMask": 64559,
+                        "avoidanceWeight": 14.350000381469727,
+                        "bounds": [],
+                        "boundsMargin": 1.0,
+                        "boundsWeight": 4.0,
+                        "cohesionWeight": 1.5,
+                        "fish": [
+                            3982,
+                            3983,
+                            3984,
+                            3985,
+                            3986,
+                            3987
+                        ],
+                        "maxSpeed": 5.0,
+                        "maxSteeringForce": 7.0,
+                        "minSpeed": 0.75,
+                        "mode": "path",
+                        "multithreaded": false,
+                        "path": [
+                            3989,
+                            3990,
+                            3991,
+                            3992,
+                            3993,
+                            3994,
+                            3995,
+                            3996,
+                            3997,
+                            3998,
+                            3999,
+                            4000,
+                            4001
+                        ],
+                        "pathLookahead": 9.0,
+                        "pathWeight": 0.20000000298023224,
+                        "perceptionRadius": 2.5,
+                        "separationRadius": 2.75,
+                        "separationWeight": 2.0
+                    },
+                    "id": 1,
+                    "type": "BoidsComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 3981,
+            "name": "BoidsPath",
+            "transform": {
+                "position": [
+                    173.73361206054688,
+                    -4.969455242156982,
+                    68.42616271972656
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4004,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    7.8253326416015625,
+                                    -5.668003082275391,
+                                    10.581344604492188
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4005,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    26.27425765991211,
+                                    -2.3565311431884766,
+                                    46.393775939941406
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000001192092896
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4006,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    41.27029037475586,
+                                    -2.242277145385742,
+                                    94.67601776123047
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.000000238418579
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4007,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    59.206180572509766,
+                                    -1.2313594818115234,
+                                    112.86003875732422
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4008,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    86.67848205566406,
+                                    0.15756797790527344,
+                                    97.01334381103516
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000004768371582
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4009,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    103.39529418945313,
+                                    12.889042854309082,
+                                    74.03482055664063
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000005960464478
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4010,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    127.02742004394531,
+                                    19.976215362548828,
+                                    45.58256530761719
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000007152557373
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4011,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    160.6285858154297,
+                                    17.670103073120117,
+                                    54.400970458984375
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000008344650269
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4012,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    193.89259338378906,
+                                    23.758724212646484,
+                                    72.67728424072266
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000009536743164
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4013,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    196.2121124267578,
+                                    25.816991806030273,
+                                    106.29350280761719
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.000001072883606
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4014,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    159.57882690429688,
+                                    18.029401779174805,
+                                    103.01274871826172
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000011920928955
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4015,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    101.0780029296875,
+                                    15.77871322631836,
+                                    36.69117736816406
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.000001311302185
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4016,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    70.81440734863281,
+                                    20.60399627685547,
+                                    -11.797470092773438
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.000001311302185
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4017,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    36.38640213012695,
+                                    18.41486358642578,
+                                    -52.30619812011719
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000014305114746
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4018,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    23.082382202148438,
+                                    20.538654327392578,
+                                    -111.52191162109375
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000014305114746
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4019,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    -38.25523376464844,
+                                    20.778575897216797,
+                                    -111.16836547851563
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000014305114746
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4020,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    -84.20452880859375,
+                                    18.020435333251953,
+                                    -66.10675048828125
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000014305114746
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4021,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    -74.5328369140625,
+                                    1.8976268768310547,
+                                    -23.392684936523438
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000014305114746
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4022,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    -46.991615295410156,
+                                    -3.9007225036621094,
+                                    -8.979583740234375
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000014305114746
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4023,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    -28.400222778320313,
+                                    -3.288675308227539,
+                                    -33.46217346191406
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000014305114746
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 512,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 4024,
+                            "name": "point",
+                            "transform": {
+                                "position": [
+                                    -3.530506134033203,
+                                    -1.2610149383544922,
+                                    -25.540313720703125
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0000015497207642
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 512,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 4003,
+                    "name": "Path",
+                    "transform": {
+                        "position": [
+                            7.62939453125e-06,
+                            0.0,
+                            -1.52587890625e-05
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            1.4901161193847656e-08,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            0.9999999403953552
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4025,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            8.19195556640625,
+                            8.118882179260254,
+                            6.919647216796875
+                        ],
+                        "rotation": [
+                            0.9786325097084045,
+                            0.0,
+                            0.2056172788143158,
+                            0.0
+                        ],
+                        "scale": [
+                            1.5,
+                            1.5000017881393433,
+                            1.4999998807907104
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4026,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            7.6959381103515625,
+                            13.653156280517578,
+                            6.3040008544921875
+                        ],
+                        "rotation": [
+                            0.16869693994522095,
+                            0.0,
+                            0.9856680035591125,
+                            0.0
+                        ],
+                        "scale": [
+                            1.7000000476837158,
+                            1.6999297142028809,
+                            1.6999378204345703
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4027,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            8.435806274414063,
+                            14.063812255859375,
+                            6.0935516357421875
+                        ],
+                        "rotation": [
+                            0.33806538581848145,
+                            0.0,
+                            0.9411226511001587,
+                            0.0
+                        ],
+                        "scale": [
+                            2.200000047683716,
+                            2.199993133544922,
+                            2.200000047683716
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4028,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            8.146102905273438,
+                            14.229883193969727,
+                            6.6386871337890625
+                        ],
+                        "rotation": [
+                            0.5619133710861206,
+                            0.0,
+                            0.8271961212158203,
+                            0.0
+                        ],
+                        "scale": [
+                            2.0,
+                            1.9999926090240479,
+                            2.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4029,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            11.0477294921875,
+                            11.188375473022461,
+                            11.673774719238281
+                        ],
+                        "rotation": [
+                            0.9513658881187439,
+                            0.0,
+                            0.3080633282661438,
+                            0.0
+                        ],
+                        "scale": [
+                            1.340000033378601,
+                            1.3399982452392578,
+                            1.340000033378601
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4030,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            -38.422027587890625,
+                            1.1401596069335938,
+                            -19.324386596679688
+                        ],
+                        "rotation": [
+                            0.8689497113227844,
+                            0.0,
+                            -0.4949004054069519,
+                            0.0
+                        ],
+                        "scale": [
+                            1.7899999618530273,
+                            1.7899521589279175,
+                            1.7899999618530273
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4031,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            -37.16682815551758,
+                            -1.9018115997314453,
+                            -11.696304321289063
+                        ],
+                        "rotation": [
+                            0.40701574087142944,
+                            0.0,
+                            0.9134211540222168,
+                            0.0
+                        ],
+                        "scale": [
+                            2.200000047683716,
+                            2.2000021934509277,
+                            2.200000047683716
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4032,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            -37.596248626708984,
+                            -2.9231395721435547,
+                            -11.032470703125
+                        ],
+                        "rotation": [
+                            0.6997208595275879,
+                            0.0,
+                            -0.7144163250923157,
+                            0.0
+                        ],
+                        "scale": [
+                            2.299999952316284,
+                            2.299907922744751,
+                            2.299907922744751
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4033,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            -44.056236267089844,
+                            0.5290241241455078,
+                            -13.820419311523438
+                        ],
+                        "rotation": [
+                            0.5643576979637146,
+                            0.0,
+                            -0.8255303502082825,
+                            0.0
+                        ],
+                        "scale": [
+                            2.009999990463257,
+                            2.0100061893463135,
+                            2.009999990463257
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4034,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            -43.44789123535156,
+                            -5.860509872436523,
+                            -13.715957641601563
+                        ],
+                        "rotation": [
+                            -0.3408489525318146,
+                            0.0,
+                            0.9401180744171143,
+                            0.0
+                        ],
+                        "scale": [
+                            1.899999976158142,
+                            1.9000115394592285,
+                            1.899999976158142
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4035,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            -36.528289794921875,
+                            -5.860509872436523,
+                            -27.665924072265625
+                        ],
+                        "rotation": [
+                            0.30802878737449646,
+                            0.0,
+                            0.9513770341873169,
+                            0.0
+                        ],
+                        "scale": [
+                            1.850000023841858,
+                            1.8499948978424072,
+                            1.850000023841858
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4036,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            -35.86454772949219,
+                            -5.860509872436523,
+                            -28.209259033203125
+                        ],
+                        "rotation": [
+                            0.9506893157958984,
+                            0.0,
+                            -0.3101448118686676,
+                            0.0
+                        ],
+                        "scale": [
+                            2.0,
+                            1.9999449253082275,
+                            2.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4037,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            37.32367706298828,
+                            4.63231086730957,
+                            16.727890014648438
+                        ],
+                        "rotation": [
+                            0.9173324704170227,
+                            0.0,
+                            0.39812201261520386,
+                            0.0
+                        ],
+                        "scale": [
+                            2.2100000381469727,
+                            2.210002899169922,
+                            2.2100000381469727
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4038,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            98.95194244384766,
+                            4.052461624145508,
+                            75.01754760742188
+                        ],
+                        "rotation": [
+                            0.1686970591545105,
+                            0.0,
+                            0.9856679439544678,
+                            0.0
+                        ],
+                        "scale": [
+                            2.3499984741210938,
+                            2.3499200344085693,
+                            2.3499300479888916
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4039,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            21.948081970214844,
+                            4.021635055541992,
+                            23.837966918945313
+                        ],
+                        "rotation": [
+                            0.33806538581848145,
+                            0.0,
+                            0.9411226511001587,
+                            0.0
+                        ],
+                        "scale": [
+                            2.0899999141693115,
+                            2.089993476867676,
+                            2.0899999141693115
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 512,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "BaseFish",
+                                "meshGUID": 6487672309164947188,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "BaseFish",
+                                "textureGUID": 7280437410301382172,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4040,
+                    "name": "Fish-oid",
+                    "transform": {
+                        "position": [
+                            21.65837860107422,
+                            4.187705993652344,
+                            24.383102416992188
+                        ],
+                        "rotation": [
+                            0.5619133710861206,
+                            0.0,
+                            0.8271961212158203,
+                            0.0
+                        ],
+                        "scale": [
+                            2.240000009536743,
+                            2.2399916648864746,
+                            2.240000009536743
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 512,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignmentWeight": 0.20000000298023224,
+                        "avoidanceDistance": 4.5,
+                        "avoidanceLayerMask": 64559,
+                        "avoidanceWeight": 14.350000381469727,
+                        "bounds": [],
+                        "boundsMargin": 1.0,
+                        "boundsWeight": 4.0,
+                        "cohesionWeight": 1.5,
+                        "fish": [
+                            4025,
+                            4026,
+                            4027,
+                            4028,
+                            4029,
+                            4030,
+                            4031,
+                            4032,
+                            4033,
+                            4034,
+                            4035,
+                            4036,
+                            4037,
+                            4038,
+                            4039,
+                            4040
+                        ],
+                        "maxSpeed": 7.0,
+                        "maxSteeringForce": 9.0,
+                        "minSpeed": 0.75,
+                        "mode": "path",
+                        "multithreaded": false,
+                        "path": [
+                            4004,
+                            4005,
+                            4006,
+                            4007,
+                            4008,
+                            4009,
+                            4010,
+                            4011,
+                            4012,
+                            4013,
+                            4014,
+                            4015,
+                            4016,
+                            4017,
+                            4018,
+                            4019,
+                            4020,
+                            4021,
+                            4022,
+                            4023,
+                            4024
+                        ],
+                        "pathLookahead": 12.0,
+                        "pathWeight": 0.15000000596046448,
+                        "perceptionRadius": 2.5,
+                        "separationRadius": 2.75,
+                        "separationWeight": 2.0
+                    },
+                    "id": 1,
+                    "type": "BoidsComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 4002,
+            "name": "BoidsPath",
+            "transform": {
+                "position": [
+                    38.736106872558594,
+                    -21.416818618774414,
+                    -130.25094604492188
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             },
             "worldSpace": false
