@@ -9,10 +9,14 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "TinFish",
                         "meshGUID": 7889729473442955758,
                         "tcs": 0,
@@ -23,15 +27,15 @@
                         "textureGUID": 4141520958137428914,
                         "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 264,
+            "id": 1438,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -50,7 +54,8 @@
                     5.0,
                     5.0
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
@@ -76,24 +81,25 @@
         }
     ],
     "drawLayer": 1,
-    "id": 263,
+    "id": 1437,
     "name": "TinFish",
     "transform": {
         "position": [
-            -11.329045295715332,
-            37.592010498046875,
-            41.56953811645508
+            -197.52044677734375,
+            18.561933517456055,
+            -218.58058166503906
         ],
         "rotation": [
-            -4.371138828673793e-08,
-            0.0,
-            0.0,
-            1.0
+            2.983420799296255e-08,
+            0.7308602333068848,
+            3.1946917999903235e-08,
+            -0.6825271844863892
         ],
         "scale": [
-            1.0,
-            1.0,
-            1.0
+            1.0000001192092896,
+            1.0000009536743164,
+            1.0000001192092896
         ]
-    }
+    },
+    "worldSpace": false
 }
