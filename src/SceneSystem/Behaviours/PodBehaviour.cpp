@@ -46,44 +46,50 @@ void PodBehaviour::PreUpdateImpl()
 					auto boatPod = GetPodInScene(targetScene).lock();
 					auto podPod = GetPodInScene(m_podScene).lock();
 
-					auto boatPlayerNode = boatPod->GetPlayerNode().lock();
-					auto podPlayerNode = podPod->GetPlayerNode().lock();
-
-					std::shared_ptr<Node> boatPlayerHeadNode = nullptr;
-					for (const auto &child : boatPlayerNode->GetChildren())
+					if (boatPod && podPod)
 					{
-						if (child->GetComponent<CameraComponent>())
+						auto boatPlayerNode = boatPod->GetPlayerNode().lock();
+						auto podPlayerNode = podPod->GetPlayerNode().lock();
+
+						if (boatPlayerNode && podPlayerNode)
 						{
-							boatPlayerHeadNode = child;
-							break;
+							std::shared_ptr<Node> boatPlayerHeadNode = nullptr;
+							for (const auto& child : boatPlayerNode->GetChildren())
+							{
+								if (child && child->GetComponent<CameraComponent>())
+								{
+									boatPlayerHeadNode = child;
+									break;
+								}
+							}
+
+							std::shared_ptr<Node> podPlayerHeadNode = nullptr;
+							for (const auto& child : podPlayerNode->GetChildren())
+							{
+								if (child && child->GetComponent<CameraComponent>())
+								{
+									podPlayerHeadNode = child;
+									break;
+								}
+							}
+
+							// Ensure all nodes are valid before proceeding
+							if (boatPlayerHeadNode && podPlayerHeadNode)
+							{
+								// Set the boat player node's position and rotation to match the pod 
+								// player node's position and rotation relative to the pod node.
+
+								boatPlayerNode->GetTransform().SetMatrix(
+									podPlayerNode->GetTransform().GetMatrix(Transform::Space::World),
+									Transform::Space::World
+								);
+
+								boatPlayerHeadNode->GetTransform().SetMatrix(
+									podPlayerHeadNode->GetTransform().GetMatrix(Transform::Space::Local),
+									Transform::Space::Local
+								);
+							}
 						}
-					}
-
-					std::shared_ptr<Node> podPlayerHeadNode = nullptr;
-					for (const auto &child : podPlayerNode->GetChildren())
-					{
-						if (child->GetComponent<CameraComponent>())
-						{
-							podPlayerHeadNode = child;
-							break;
-						}
-					}
-
-					// Ensure all nodes are valid before proceeding
-					if (boatPlayerNode && podPlayerNode && boatPlayerHeadNode && podPlayerHeadNode)
-					{
-						// Set the boat player node's position and rotation to match the pod 
-						// player node's position and rotation relative to the pod node.
-
-						boatPlayerNode->GetTransform().SetMatrix(
-							podPlayerNode->GetTransform().GetMatrix(Transform::Space::World),
-							Transform::Space::World
-						);
-
-						boatPlayerHeadNode->GetTransform().SetMatrix(
-							podPlayerHeadNode->GetTransform().GetMatrix(Transform::Space::Local),
-							Transform::Space::Local
-						);
 					}
 				}
 
@@ -98,9 +104,13 @@ void PodBehaviour::PreUpdateImpl()
 				}
 
 				// Deactivate the current scene (the pod scene)
-				if (auto podScene = m_podScene.lock())
+				if (m_transitioningToBoat)
 				{
-					GetSceneManager()->DeactivateScene(podScene->GetName());
+					if (auto podScene = m_podScene.lock())
+					{
+						m_transitioningToBoat = false;
+						GetSceneManager()->DeactivateScene(podScene->GetName());
+					}
 				}
 			}
 
@@ -180,27 +190,42 @@ void PodBehaviour::LoadPodScene()
 
 void PodBehaviour::AddPodComponent(std::weak_ptr<PodComponent> p_podComponent)
 {
-	if (p_podComponent.expired())
+	auto newPod = p_podComponent.lock();
+	if (!newPod)
 	{
-		return; // Invalid PodComponent
+		return;
 	}
 
-	for (const auto &existingPodComponent : m_podComponents)
+	auto newOwner = newPod->GetOwner();
+	if (!newOwner)
 	{
-		auto existingPodComponentShared = existingPodComponent.lock();
-		if (!existingPodComponentShared)
+		return; // Not attached to a node yet
+	}
+
+	auto newScene = newOwner->GetScene();
+
+	for (const auto& existing : m_podComponents)
+	{
+		auto existingShared = existing.lock();
+		if (!existingShared)
 		{
-			continue; // Skip expired weak pointers
+			continue;
 		}
 
-		if (existingPodComponentShared == p_podComponent.lock())
+		if (existingShared == newPod)
 		{
-			return; // Already added
+			return;
 		}
 
-		if (existingPodComponentShared->GetOwner()->GetScene() == p_podComponent.lock()->GetOwner()->GetScene())
+		auto existingOwner = existingShared->GetOwner();
+		if (!existingOwner)
 		{
-			return; // A PodComponent from the same scene is already registered
+			continue;
+		}
+
+		if (existingOwner->GetScene() == newScene)
+		{
+			return;
 		}
 	}
 
@@ -232,39 +257,57 @@ std::weak_ptr<PodComponent> PodBehaviour::GetPodInScene(std::weak_ptr<Scene> p_s
 	auto sceneShared = p_scene.lock();
 	if (!sceneShared)
 	{
-		return std::weak_ptr<PodComponent>();
+		return {};
 	}
 
-	for (const auto &podComponent : m_podComponents)
+	for (const auto& podComponent : m_podComponents)
 	{
-		auto podComponentShared = podComponent.lock();
-		if (!podComponentShared)
+		auto podShared = podComponent.lock();
+		if (!podShared)
 		{
 			continue;
 		}
 
-		if (podComponentShared->GetOwner()->GetScene() == sceneShared)
+		auto owner = podShared->GetOwner();
+		if (!owner)
+		{
+			continue; // Stale pod: node already destroyed or detached
+		}
+
+		if (owner->GetScene() == sceneShared)
 		{
 			return podComponent;
 		}
 	}
 
-	return std::weak_ptr<PodComponent>();
+	return {};
 }
 
 std::weak_ptr<PodComponent> PodBehaviour::GetPodInScene(const std::string &p_sceneName)
 {
 	// Try to find the scene by name, if failed, load the scene
 
-	for (const auto &podComponent : m_podComponents)
+	for (const auto& podComponent : m_podComponents)
 	{
-		auto podComponentShared = podComponent.lock();
-		if (!podComponentShared)
+		auto podShared = podComponent.lock();
+		if (!podShared)
 		{
 			continue;
 		}
 
-		if (podComponentShared->GetOwner()->GetScene()->GetName() == p_sceneName)
+		auto owner = podShared->GetOwner();
+		if (!owner)
+		{
+			continue;
+		}
+
+		auto scene = owner->GetScene();
+		if (!scene)
+		{
+			continue;
+		}
+
+		if (scene->GetName() == p_sceneName)
 		{
 			return podComponent;
 		}
@@ -274,14 +317,21 @@ std::weak_ptr<PodComponent> PodBehaviour::GetPodInScene(const std::string &p_sce
 	if(p_sceneName == "BoatScene")
 	{
 		GetSceneManager()->LoadFromFile(ROOT_PATH "/GameData/Scenes/InsideBoatScene.json");
-		GetSceneManager()->GetScene("PodScene")->GetBehaviour<PlayerBehaviour>()->TransferDroneInventoryToPlayer();
+		if (auto podScene = GetSceneManager()->GetScene("PodScene"))
+		{
+			if (auto playerBehaviour = podScene->GetBehaviour<PlayerBehaviour>())
+			{
+				playerBehaviour->TransferDroneInventoryToPlayer();
+			}
+		}
+		m_transitioningToBoat = true;
 	}
 	auto scene = GetSceneManager()->GetScene(p_sceneName);
 
 	return GetPodInScene(scene);
 }
 
-void PodBehaviour::BeginTransition(const std::string &p_targetSceneName, std::weak_ptr<Scene> p_currentScene)
+void PodBehaviour::BeginTransition(const std::string& p_targetSceneName, std::weak_ptr<Scene> p_currentScene)
 {
 	if (m_transitionTimer > 0.0f)
 	{
@@ -293,7 +343,7 @@ void PodBehaviour::BeginTransition(const std::string &p_targetSceneName, std::we
 		return; // Invalid scenes
 	}
 
-	auto &sceneManager = *GetSceneManager();
+	auto& sceneManager = *GetSceneManager();
 
 	auto podInTargetScene = GetPodInScene(p_targetSceneName).lock();
 	auto targetScene = sceneManager.GetScene(p_targetSceneName);
@@ -310,8 +360,8 @@ void PodBehaviour::BeginTransition(const std::string &p_targetSceneName, std::we
 		podInPodScene->SetTargetSceneName(p_targetSceneName);
 	}
 
-	// If moving from the boat scene, set the pod player node's position and rotation 
-	// to match the boat player node's position and rotation relative to the pod node.
+	// If moving from the boat scene, set the pod player node's position and rotation
+	// to match the boat player node's position and rotation.
 	if (auto currentSceneShared = p_currentScene.lock())
 	{
 		if (currentSceneShared->GetName() == "BoatScene")
@@ -319,44 +369,46 @@ void PodBehaviour::BeginTransition(const std::string &p_targetSceneName, std::we
 			auto boatPod = GetPodInScene(currentSceneShared).lock();
 			auto podPod = GetPodInScene(m_podScene).lock();
 
-			auto boatPlayerNode = boatPod->GetPlayerNode().lock();
-			auto podPlayerNode = podPod->GetPlayerNode().lock();
-
-			std::shared_ptr<Node> boatPlayerHeadNode = nullptr;
-			for (const auto &child : boatPlayerNode->GetChildren(true))
+			if (boatPod && podPod)
 			{
-				if (child->GetComponent<CameraComponent>())
+				auto boatPlayerNode = boatPod->GetPlayerNode().lock();
+				auto podPlayerNode = podPod->GetPlayerNode().lock();
+
+				if (boatPlayerNode && podPlayerNode)
 				{
-					boatPlayerHeadNode = child;
-					break;
+					std::shared_ptr<Node> boatPlayerHeadNode = nullptr;
+					for (const auto& child : boatPlayerNode->GetChildren(true))
+					{
+						if (child && child->GetComponent<CameraComponent>())
+						{
+							boatPlayerHeadNode = child;
+							break;
+						}
+					}
+
+					std::shared_ptr<Node> podPlayerHeadNode = nullptr;
+					for (const auto& child : podPlayerNode->GetChildren(true))
+					{
+						if (child && child->GetComponent<CameraComponent>())
+						{
+							podPlayerHeadNode = child;
+							break;
+						}
+					}
+
+					if (boatPlayerHeadNode && podPlayerHeadNode)
+					{
+						podPlayerNode->GetTransform().SetMatrix(
+							boatPlayerNode->GetTransform().GetMatrix(Transform::Space::World),
+							Transform::Space::World
+						);
+
+						podPlayerHeadNode->GetTransform().SetMatrix(
+							boatPlayerHeadNode->GetTransform().GetMatrix(Transform::Space::Local),
+							Transform::Space::Local
+						);
+					}
 				}
-			}
-
-			std::shared_ptr<Node> podPlayerHeadNode = nullptr;
-			for (const auto &child : podPlayerNode->GetChildren(true))
-			{
-				if (child->GetComponent<CameraComponent>())
-				{
-					podPlayerHeadNode = child;
-					break;
-				}
-			}
-
-			// Ensure all nodes are valid before proceeding
-			if (boatPlayerNode && podPlayerNode && boatPlayerHeadNode && podPlayerHeadNode)
-			{
-				// Set the pod player node's position and rotation to match the boat 
-				// player node's position and rotation relative to the pod node.
-
-				podPlayerNode->GetTransform().SetMatrix(
-					boatPlayerNode->GetTransform().GetMatrix(Transform::Space::World),
-					Transform::Space::World
-				);
-
-				podPlayerHeadNode->GetTransform().SetMatrix(
-					boatPlayerHeadNode->GetTransform().GetMatrix(Transform::Space::Local),
-					Transform::Space::Local
-				);
 			}
 		}
 	}

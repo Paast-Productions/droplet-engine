@@ -1,4 +1,6 @@
-﻿local trans = nil
+﻿local MovementModifiers = require("MovementModifiers")
+
+local trans = nil
 
 local mouseSensitivity = 0.0025   -- radians per pixel
 local moveSpeed = 5.0
@@ -26,6 +28,10 @@ end
 
 function OnUpdate(dt)
     tracy.ZoneBeginN("PlayerController OnUpdate")
+
+    if MovementModifiers.GetCameraLock() then
+        return
+    end
 
     local IsWalking = false
     StoppedMovingTime = StoppedMovingTime + dt

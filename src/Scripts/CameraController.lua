@@ -1,6 +1,6 @@
 ﻿-- HACK: All commented code is not working in this script and is transferred to PlayerController.lua
 -- The problem is that you can't modify the transform of a parent node
-
+local MovementModifiers = require("MovementModifiers")
 local trans = nil
 -- local parent = nil
 -- local parentTransform = nil
@@ -28,6 +28,10 @@ end
 function OnUpdate(dt)
     tracy.ZoneBeginN("CameraController OnUpdate")
 
+    if MovementModifiers.GetCameraLock() then
+        return
+    end
+    
     if trans == nil then
 	    trans = self:GetTransform()
     end

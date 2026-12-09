@@ -31,7 +31,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 286,
+            "id": 63,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -61,7 +61,7 @@
                     "active": false,
                     "data": {
                         "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
                         "meshDisplayName": "Cube",
@@ -88,14 +88,15 @@
                         "numObb": 1,
                         "numSphere": 0,
                         "obbExtX0": 1.0,
-                        "obbExtY0": 4.0,
+                        "obbExtY0": 1.0,
                         "obbExtZ0": 1.0,
                         "obbOffX0": 0.0,
                         "obbOffY0": 0.0,
-                        "obbOffZ0": 0.0,
+                        "obbOffZ0": 4.76837158203125e-07,
                         "obbRotX0": 0.0,
                         "obbRotY0": -0.0,
-                        "obbRotZ0": 0.0
+                        "obbRotZ0": 0.0,
+                        "scaleTriggersWithNode": true
                     },
                     "id": 5,
                     "type": "TriggerComponent"
@@ -117,7 +118,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"outsideTemp\":100,\"inactiveTimeMax\":0,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMin\":0,\"useRandomTiming\":true,\"activeTime\":5}",
+                        "data": "{\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"outsideTemp\":100,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"damageScaling\":5,\"overlayGracePeriod\":0.10000000149012}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -125,7 +126,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 287,
+            "id": 64,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -408,7 +409,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 295,
+            "id": 65,
             "name": "New Node",
             "transform": {
                 "position": [
@@ -433,7 +434,7 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 285,
+    "id": 62,
     "name": "VolcanoWeak",
     "transform": {
         "position": [
