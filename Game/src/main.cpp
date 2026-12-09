@@ -52,7 +52,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
         }
     }
 
-    engine.GetSceneManager().ActivateScene("BoatScene");
+    engine.GetSceneManager().ActivateScene("IntroBoatScene");
 
     //Do one update without game flags set to prevent physics components landing at (0,0,0)
     switch (engine.Update())

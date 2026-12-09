@@ -1,5 +1,6 @@
 
 local MovementModifiers = {}
+print("Input in module:", Input) 
 
 MovementModifiers.hasControl = true
 MovementModifiers.receivedFirstInput = false
@@ -30,12 +31,12 @@ function MovementModifiers.ResetFirstInput()
 end
 
 -- Checks if player controls are allowed and flags first input
-function MovementModifiers.CanMove()
+function MovementModifiers.CanMove(anyKeyHeld)
     if not MovementModifiers.hasControl then
         return false
     end
-    if not MovementModifiers.receivedFirstInput then
-        MovementModifiers.receivedFirstInput = Input:KeyHeld(Key.Any)
+    if anyKeyHeld then
+        MovementModifiers.receivedFirstInput = true
     end
     return MovementModifiers.receivedFirstInput
 end

@@ -26,6 +26,8 @@
 #include <Editor/ImGuiCurve.hpp>
 #include <Core/Layer.hpp>
 
+#include <cstdio> // for lua
+
 using namespace Droplet::Editor;
 
 const glm::vec2 C_INITSIZE = { 1280, 720 };
@@ -57,7 +59,10 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 	{
 		return 1;
 	}
-    
+	
+		// turn off buffering for stdio so lua prints go through
+		setvbuf(stdout, nullptr, _IONBF, 0); 
+		
 	// Set the script path for where the engine will look for scripts.
 	Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/src/Scripts");
 

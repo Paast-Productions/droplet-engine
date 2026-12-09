@@ -1,5 +1,5 @@
 ﻿local MovementModifiers = require("MovementModifiers")
-
+print("Input in PlayerController:", Input) 
 local trans = nil
 
 -- Mouse
@@ -60,7 +60,8 @@ function OnUpdate(dt)
     trans:RotateAxis(yawDelta, Vec3.new(0.0, 1.0, 0.0), TransformSpace.World)
 
     -- movement
-    if MovementModifiers.CanMove() then
+    -- Movement should be blocked if CanMove is false
+    if MovementModifiers.CanMove(Input:KeyHeld(Key.Any)) then
         local walkDir = Vec3.new(0.0, 0.0, 0.0)
 
         if Input:KeyHeld(Key.W) then
