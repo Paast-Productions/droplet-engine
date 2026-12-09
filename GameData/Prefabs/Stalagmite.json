@@ -24,8 +24,8 @@
                 "textureGUID": 8963906149117397721,
                 "textureIsRenderTarget": false,
                 "transparent": false,
-                "vs": 7809030845991192100,
-                "vsName": "Base.VS"
+                "vs": 0,
+                "vsName": ""
             },
             "id": 1,
             "type": "MeshComponent"
@@ -41,38 +41,38 @@
                 "halfExtentsZ": 0.9603040218353271,
                 "layer": 0,
                 "mass": 1.0,
-                "meshGUID": 1518041753389223745,
+                "meshGUID": 0,
                 "motionType": 0,
-                "offsetX": 0.0,
-                "offsetY": 0.0,
-                "offsetZ": 0.0,
+                "offsetX": -0.04035252332687378,
+                "offsetY": 2.5,
+                "offsetZ": 0.03969600796699524,
                 "r": 0.0,
                 "restitution": 0.0,
-                "shapeType": 4
+                "shapeType": 1
             },
             "id": 2,
             "type": "PhysicsComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 11713,
+    "id": 3044,
     "name": "Stalagmite",
     "transform": {
         "position": [
-            -0.38843727111816406,
-            -0.9532136917114258,
-            1.0486297607421875
+            20.897615432739258,
+            12.971229553222656,
+            -20.786178588867188
         ],
         "rotation": [
-            0.999993085861206,
+            -0.03578575327992439,
             0.0,
             0.0,
-            -0.0037196949124336243
+            0.9993594884872437
         ],
         "scale": [
-            1.100000023841858,
-            1.100000023841858,
-            1.099998950958252
+            1.3730000257492065,
+            1.373000144958496,
+            1.372997522354126
         ]
     },
     "worldSpace": false

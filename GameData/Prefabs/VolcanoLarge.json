@@ -9,21 +9,14 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Geyser",
                         "meshGUID": 15770750368057616550,
                         "tcs": 0,
@@ -34,8 +27,8 @@
                         "textureGUID": 1546286907408242686,
                         "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
@@ -44,6 +37,7 @@
                     "active": true,
                     "data": {
                         "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
                         "h": 0.0,
                         "halfExtentsX": 0.0,
                         "halfExtentsY": 0.0,
@@ -64,7 +58,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 26428,
+            "id": 1751,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -163,7 +157,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"damageScaling\":7,\"temperatureChangeRate\":5,\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":7,\"outsideTemp\":150,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"overlayGracePeriod\":0.10000000149012,\"activeTimeMax\":7}",
+                        "data": "{\"inactiveTime\":15,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"outsideTemp\":150,\"damageScaling\":7,\"temperatureChangeRate\":5,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"useRandomTiming\":true,\"activeTime\":5}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -188,7 +182,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 26429,
+            "id": 1752,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -236,6 +230,9 @@
                             0.0
                         ],
                         "bursts": [],
+                        "collisionLayerMask": 65535,
+                        "collisionRaycastEnabled": false,
+                        "collisionRaycastFrequency": 10.0,
                         "colorOverLifetime": [
                             {
                                 "color": [
@@ -453,7 +450,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 26430,
+            "id": 1753,
             "name": "Particles",
             "transform": {
                 "position": [
@@ -499,7 +496,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 26431,
+            "id": 1754,
             "name": "Light",
             "transform": {
                 "position": [
@@ -525,7 +522,7 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 26427,
+    "id": 1750,
     "name": "VolcanoLarge",
     "transform": {
         "position": [

@@ -27,15 +27,15 @@
                         "textureGUID": 1546286907408242686,
                         "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 11380,
+            "id": 1741,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -134,7 +134,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"temperatureScaling\":0.050000000745058,\"inactiveTimeMax\":20,\"inactiveTimeMin\":12,\"overlayGracePeriod\":0.10000000149012,\"activeTimeMax\":7,\"temperatureChangeRate\":2,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"outsideTemp\":150}",
+                        "data": "{\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"outsideTemp\":150,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"useRandomTiming\":true,\"activeTime\":5}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -142,7 +142,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 11381,
+            "id": 1742,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -410,7 +410,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 11382,
+            "id": 1743,
             "name": "Particles",
             "transform": {
                 "position": [
@@ -456,7 +456,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 11383,
+            "id": 1744,
             "name": "Light",
             "transform": {
                 "position": [
@@ -482,24 +482,24 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 11379,
+    "id": 1740,
     "name": "VolcanoSmall",
     "transform": {
         "position": [
-            47.32661437988281,
-            -3.328263759613037,
-            -46.337913513183594
+            5.0,
+            0.0,
+            0.0
         ],
         "rotation": [
-            -0.13294705748558044,
-            0.8428738117218018,
-            0.35996007919311523,
-            0.37724989652633667
+            1.0,
+            0.0,
+            0.0,
+            0.0
         ],
         "scale": [
-            1.415010929107666,
-            1.4148279428482056,
-            1.414844036102295
+            1.0,
+            1.0,
+            1.0
         ]
     },
     "worldSpace": false
