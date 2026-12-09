@@ -11,8 +11,8 @@
                     "data": {
                         "colorOverrideEnabled": false,
                         "effectStrengthOverrideEnabled": false,
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
                         "materialDisplayName": "Lit",
@@ -37,6 +37,7 @@
                     "active": true,
                     "data": {
                         "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
                         "h": 0.0,
                         "halfExtentsX": 0.5,
                         "halfExtentsY": 0.5,
@@ -57,13 +58,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 920,
+            "id": 1574,
             "name": "Hull",
             "transform": {
                 "position": [
-                    -0.06748771667480469,
-                    0.0212247371673584,
-                    9.202957153320313e-05
+                    0.0,
+                    0.0,
+                    0.0
                 ],
                 "rotation": [
                     1.0,
@@ -89,8 +90,8 @@
                     "data": {
                         "colorOverrideEnabled": false,
                         "effectStrengthOverrideEnabled": false,
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
                         "materialDisplayName": "Lit",
@@ -113,7 +114,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 921,
+            "id": 1575,
             "name": "Frame",
             "transform": {
                 "position": [
@@ -145,8 +146,8 @@
                     "data": {
                         "colorOverrideEnabled": false,
                         "effectStrengthOverrideEnabled": false,
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
                         "materialDisplayName": "Lit",
@@ -169,7 +170,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 922,
+            "id": 1576,
             "name": "Jets",
             "transform": {
                 "position": [
@@ -204,8 +205,8 @@
                             "data": {
                                 "colorOverrideEnabled": false,
                                 "effectStrengthOverrideEnabled": false,
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
                                 "materialDisplayName": "Lit",
@@ -228,13 +229,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 924,
+                    "id": 1578,
                     "name": "HeatUpgrade",
                     "transform": {
                         "position": [
-                            -0.027763843536376953,
                             0.0,
-                            -9.5367431640625e-07
+                            0.0,
+                            0.0
                         ],
                         "rotation": [
                             1.0,
@@ -263,8 +264,8 @@
                                     "data": {
                                         "colorOverrideEnabled": false,
                                         "effectStrengthOverrideEnabled": false,
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
+                                        "fs": 0,
+                                        "fsName": "",
                                         "gs": 0,
                                         "gsName": "",
                                         "materialDisplayName": "Lit",
@@ -304,7 +305,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 926,
+                            "id": 1580,
                             "name": "HeaterGlass",
                             "transform": {
                                 "position": [
@@ -334,8 +335,8 @@
                             "data": {
                                 "colorOverrideEnabled": false,
                                 "effectStrengthOverrideEnabled": false,
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
                                 "materialDisplayName": "Lit",
@@ -358,13 +359,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 925,
+                    "id": 1579,
                     "name": "FreezeUpgrade",
                     "transform": {
                         "position": [
-                            -0.22662830352783203,
                             0.0,
-                            0.00019359588623046875
+                            0.0,
+                            0.0
                         ],
                         "rotation": [
                             1.0,
@@ -390,8 +391,8 @@
                             "data": {
                                 "colorOverrideEnabled": false,
                                 "effectStrengthOverrideEnabled": false,
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
                                 "materialDisplayName": "Lit",
@@ -414,13 +415,13 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 927,
+                    "id": 1581,
                     "name": "RangeUpgrade",
                     "transform": {
                         "position": [
-                            0.3006472587585449,
-                            -0.3778231143951416,
-                            0.32542943954467773
+                            0.4154520034790039,
+                            0.0,
+                            -0.0004711151123046875
                         ],
                         "rotation": [
                             1.0,
@@ -429,9 +430,9 @@
                             0.0
                         ],
                         "scale": [
-                            1.1999996900558472,
-                            1.2000000476837158,
-                            1.1999996900558472
+                            1.0,
+                            1.0,
+                            1.0
                         ]
                     },
                     "worldSpace": false
@@ -446,8 +447,8 @@
                             "data": {
                                 "colorOverrideEnabled": false,
                                 "effectStrengthOverrideEnabled": false,
-                                "fs": 13680123319807966343,
-                                "fsName": "Base.FS",
+                                "fs": 0,
+                                "fsName": "",
                                 "gs": 0,
                                 "gsName": "",
                                 "materialDisplayName": "Lit",
@@ -470,24 +471,24 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 928,
+                    "id": 1582,
                     "name": "RangeUpgrade2",
                     "transform": {
                         "position": [
-                            0.825620174407959,
-                            -0.46424734592437744,
-                            -3.201718807220459
+                            0.0,
+                            0.0,
+                            0.0
                         ],
                         "rotation": [
-                            0.7071067094802856,
+                            1.0,
                             0.0,
-                            0.7071068286895752,
+                            0.0,
                             0.0
                         ],
                         "scale": [
-                            1.2380000352859497,
-                            1.2379086017608643,
-                            1.2380000352859497
+                            1.0,
+                            1.0,
+                            1.0
                         ]
                     },
                     "worldSpace": false
@@ -506,7 +507,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 923,
+            "id": 1577,
             "name": "Upgradeables",
             "transform": {
                 "position": [
@@ -569,7 +570,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 929,
+            "id": 1583,
             "name": "Hatt",
             "transform": {
                 "position": [
@@ -595,7 +596,7 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 919,
+    "id": 1573,
     "name": "ModularDrone",
     "transform": {
         "position": [

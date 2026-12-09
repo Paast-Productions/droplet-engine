@@ -28,6 +28,7 @@
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
 #include <SceneSystem/Components/PodComponent.hpp>
+#include <SceneSystem/Components/LightComponent.hpp>
 #include <SceneSystem/Behaviour.hpp>
 #include <HealthComponent.hpp>
 #include <HazardComponent.hpp>
@@ -203,8 +204,13 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetComponent<Scene::PlayerComponent>();
 		},
+		"GetLightComponent",
+		[](Scene::Node &p_node)
+		{
+			return p_node.GetComponent<Scene::LightComponent>();
+		},
 		"GetPlayerBehaviour",
-		[](Scene::Node& node) -> std::shared_ptr<Scene::PlayerBehaviour>
+		[](Scene::Node &node) -> std::shared_ptr<Scene::PlayerBehaviour>
 		{
 			auto scene = node.GetScene();
 			if (!scene)
@@ -314,7 +320,6 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 
 			return scene->GetBehaviour<Scene::PodBehaviour>();
 		}
-		
 	);
 
 	LuaClassDefinition classDef;
@@ -341,6 +346,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
 		{"GetAudioBehaviour", "AudioBehaviour", {}},
 		{"GetTextComponent", "TextComponent", {}},
+		{"GetLightComponent", "LightComponent", {}},
 		{"GetUIElementComponent", "UIElementComponent", {}},
 		{"GetUIButtonComponent", "UIButtonComponent",{}},
 		{"GetPodComponent", "PodComponent",{} }
