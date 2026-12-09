@@ -1,8 +1,10 @@
+local movementModifiers = require("MovementModifiers")
+
 local damage = 9999.0
 local exploded = false
 
 -- Shared effect window (seconds).
-local effectDuration = 1
+local effectDuration = 0.25
 local effectTimer = 0.0
 
 -- Launch
@@ -31,6 +33,8 @@ local appliedYaw = 0.0
 local mineMesh = nil
 local audioEmitter = nil
 
+local health
+
 local hitNode = nil
 local staticEnabled = false
 
@@ -55,34 +59,10 @@ local function ApplyShake(strength)
     shakeTrans:Rotate(GLM.AngleAxis(Vec3.new(0.0, 1.0, 0.0), appliedYaw), TransformSpace.World)
 end
 
-local function EnableStatic()
-    if camera ~= nil then
-        print("adads")
-        if hitNode ~= nil then
-            local cameraComponent = hitNode:GetCameraComponent()
-
-            if cameraComponent ~= nil then
-                camera = cameraComponent:GetCamera()
-                print("1")
-                if camera ~= nil then
-                    print("2")
-                    local Children = hitNode:GetChildren()
-                    for index, value in ipairs(Children) do
-                        print(value:GetName())
-                        if(value:GetName() == "NoiseCamera") then
-                            --camera:SetActiveSelf(false)
-                            value:SetActiveSelf(true)
-                        end
-                    end
-                end
-            end
-        end
-    end
-end
-
 local function OnEffectFinished()
     UndoShake()
-
+    health:TakeDamage(damage)
+    movementModifiers.SetDroneLock(false)
     camera = nil
     shakeTrans = nil
     launchVelocity = nil
@@ -122,10 +102,6 @@ function OnUpdate(dt)
         UndoShake()
 
         effectTimer = effectTimer - dt
-        if staticEnabled == false then
-            EnableStatic()
-            staticEnabled = true
-        end
         if effectTimer <= 0.0 then
             OnEffectFinished()
         else
@@ -156,7 +132,7 @@ function OnTrigger(dt, node)
     end
 
     hitNode = node
-    local health = node:GetHealthComponent()
+    health = node:GetHealthComponent()
     local player = node:GetPlayerComponent()
 
     if health == nil or player == nil then
@@ -166,9 +142,9 @@ function OnTrigger(dt, node)
     exploded = true
 
     -- Kill first. This only disables the movement scripts.
-    health:TakeDamage(damage)
+    movementModifiers.SetDroneLock(true)
 
-        local droneTrans = node:GetTransform()
+    local droneTrans = node:GetTransform()
     physicsComponent = node:GetPhysicsComponent()
 
     -- Read the incoming velocity BEFORE the kill, in case death touches physics.
@@ -177,9 +153,6 @@ function OnTrigger(dt, node)
     if physicsComponent ~= nil then
         incoming = physicsComponent:GetVelocity()
     end
-
-    -- Kill first. This only disables the movement scripts.
-    health:TakeDamage(damage)
 
     -- Direction from the mine to the drone (fallback).
     local minePos = self:GetTransform():GetPosition(TransformSpace.World)
