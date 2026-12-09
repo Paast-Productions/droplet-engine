@@ -6,10 +6,14 @@
         {
             "active": true,
             "data": {
-                "fs": 5121821445021654134,
-                "fsName": "Light.FS",
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 0,
+                "fsName": "",
                 "gs": 0,
                 "gsName": "",
+                "materialDisplayName": "Underwater",
+                "materialGUID": 8102858456146739519,
                 "meshDisplayName": "Rock",
                 "meshGUID": 4011034188648480238,
                 "tcs": 0,
@@ -20,8 +24,8 @@
                 "textureGUID": 2617992142281023542,
                 "textureIsRenderTarget": false,
                 "transparent": false,
-                "vs": 7809030845991192100,
-                "vsName": "BaseVS"
+                "vs": 0,
+                "vsName": ""
             },
             "id": 1,
             "type": "MeshComponent"
@@ -30,33 +34,34 @@
             "active": true,
             "data": {
                 "friction": 0.20000000298023224,
+                "gravityFactor": 1.0,
                 "h": 0.0,
                 "halfExtentsX": 1.399999976158142,
                 "halfExtentsY": 1.2000000476837158,
                 "halfExtentsZ": 1.600000023841858,
                 "layer": 0,
                 "mass": 1.0,
-                "meshGUID": 0,
+                "meshGUID": 4011034188648480238,
                 "motionType": 0,
-                "offsetX": -0.023419499397277832,
-                "offsetY": -0.021669983863830566,
-                "offsetZ": 0.21133100986480713,
+                "offsetX": 0.0,
+                "offsetY": 0.0,
+                "offsetZ": 0.0,
                 "r": 0.0,
                 "restitution": 0.0,
-                "shapeType": 1
+                "shapeType": 5
             },
             "id": 2,
             "type": "PhysicsComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 63,
+    "id": 3558,
     "name": "Stone",
     "transform": {
         "position": [
-            22.421354293823242,
-            8.22991943359375,
-            120.15435028076172
+            16.551443099975586,
+            1.9661493301391602,
+            121.68927764892578
         ],
         "rotation": [
             0.8310875296592712,
@@ -69,5 +74,6 @@
             1.729470133781433,
             1.8014211654663086
         ]
-    }
+    },
+    "worldSpace": false
 }

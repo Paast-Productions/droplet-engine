@@ -8,9 +8,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 355,
+            "id": 98,
             "name": "Plane",
-            "prefab": "GameData\\Prefabs\\Plane.json",
+            "prefab": "Plane.json",
             "transform": {
                 "position": [
                     0.0,
@@ -28,7 +28,8 @@
                     5.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -56,20 +57,21 @@
                         ],
                         "debugDraw": false,
                         "drawLayerMask": 65535,
+                        "overlayCameras": [],
                         "postEffects": [],
                         "priority": 0,
                         "resolution": [
                             1920,
                             1080
                         ],
-                        "targetId": 8078999439708108089
+                        "targetId": 6707786660667632995
                     },
                     "id": 1,
                     "type": "CameraComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 380,
+            "id": 134,
             "name": "Camera Node",
             "transform": {
                 "position": [
@@ -88,7 +90,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "version": 1

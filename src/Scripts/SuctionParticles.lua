@@ -27,17 +27,17 @@ function SuctionParticles.Initialize(node, child, range)
     local forward = playerNode:GetTransform():GetForward(TransformSpace.World)
 
     print("range", spawnOffset)
-    print("forawd", forward.x, forward.y, forward.z)
+    print("forward", forward.x, forward.y, forward.z)
     spawnPosition = Vec3.new(
         currentPosition.x + forward.x * spawnOffset,
         currentPosition.y + forward.y * spawnOffset,
         currentPosition.z + forward.z * spawnOffset
     )
 
-    local targetPoint = Vec3.new(1 , -1, (spawnOffset-2))
+    local targetPoint = Vec3.new(1.1 , -0.7, 7.0)
 
     particleEmitter:SetTargetPoint(targetPoint)
-    particleEmitter:SetLifetimeRange(0.1, spawnOffset/10 - 0.4)
+    particleEmitter:SetLifetimeRange(0.7, 0.9)
     emitterNode:GetTransform():SetPosition(spawnPosition, TransformSpace.World)
 
 

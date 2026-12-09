@@ -1,4 +1,9 @@
 {
+    "gravity": [
+        0.0,
+        -9.8100004196167,
+        0.0
+    ],
     "name": "VolcanoPrefabs",
     "octreeExt": 100.0,
     "octreeMaxDepth": 6,
@@ -8,7 +13,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 5,
+            "id": 1737,
             "name": "Volcano",
             "prefab": "Volcano.json",
             "transform": {
@@ -28,13 +33,14 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8,
+            "id": 1740,
             "name": "VolcanoSmall",
             "prefab": "VolcanoSmall.json",
             "transform": {
@@ -54,13 +60,14 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 18,
+            "id": 1745,
             "name": "VolcanoMedium",
             "prefab": "VolcanoMedium.json",
             "transform": {
@@ -80,13 +87,14 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 30,
+            "id": 1750,
             "name": "VolcanoLarge",
             "prefab": "VolcanoLarge.json",
             "transform": {
@@ -106,7 +114,81 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 1755,
+            "name": "VolcanoWeak",
+            "prefab": "VolcanoWeak.json",
+            "transform": {
+                "position": [
+                    45.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.8001198172569275,
+                    0.8000102639198303,
+                    0.8000101447105408
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 5.0,
+                        "outerAngle": 30.0,
+                        "range": 20.0,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1759,
+            "name": "Light",
+            "transform": {
+                "position": [
+                    26.881948471069336,
+                    19.91478157043457,
+                    -0.885913610458374
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
         }
     ],
     "version": 1

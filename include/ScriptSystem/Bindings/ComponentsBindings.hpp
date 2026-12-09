@@ -16,6 +16,8 @@ namespace Droplet::Script::Bindings
 	void RegisterInteractableComponent(sol::state_view p_luaState);
 	void RegisterLadderComponent(sol::state_view p_luaState);
 	void RegisterCollectibleTypeComponent(sol::state_view p_luaState);
+	void RegisterPauseBehaviour(sol::state_view p_luaState);
+    
     void RegisterAudioBehaviour(sol::state_view p_luaState);
 	void RegisterAudioPlayerComponent(sol::state_view p_luaState);
 	void RegisterAudioEmitterComponent(sol::state_view p_luaState);
@@ -25,4 +27,5 @@ namespace Droplet::Script::Bindings
 	void RegisterNavComponent(sol::state_view p_luaState);
 	void RegisterUIElementComponent(sol::state_view p_luaState);
 	void RegisterUIButtonComponent(sol::state_view p_luaState);
+	void RegisterPodBehaviour(sol::state_view p_luaState);
 }

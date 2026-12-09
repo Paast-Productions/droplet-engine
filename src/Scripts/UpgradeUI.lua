@@ -2,17 +2,20 @@
 local upgradeRecipes = require("UpgradeRecipes")
 local pb = nil
 local itemRegistry = nil
+local isStarted = false
 
 local selectedUpgrade = nil
 local selectedIndex = 1
-
 local fishNodes = {}
 
 local fishNames = {
     "Metal",
     "Wood",
     "Tin",
-    "Copper"
+    "Copper",
+    "Goo",
+    "ExplosiveShell",
+    "Gunpowder"
 }
 
 local availableTabs = {
@@ -23,11 +26,11 @@ local availableTabs = {
     "RangeUpgrade2",
     "PressureUpgrade",
     "PressureUpgrade2",
-    "Bomba"
+    "BombUpgrade"
 }
 
 function ApplyUpgrade(selectedUpgrade)
-    upgradeRecipes.SetUpgradeCrafted(selectedUpgrade, true)
+    upgradeRecipes.SetUpgradeCrafted(pb, selectedUpgrade, true)
     ApplyCheckmark(selectedUpgrade, true)
 end
 
@@ -50,6 +53,10 @@ end
 function TryApplyUpgrade(selectedUpgrade)
     if selectedUpgrade == nil then
         return false
+    end
+
+    if upgradeRecipes.IsUpgradeCrafted(selectedUpgrade) then
+        return
     end
     
     local recipe = upgradeRecipes.GetRecipes(selectedUpgrade)
@@ -104,17 +111,35 @@ function SetUpgradeButtonColor(r, g, b, a)
     end
 end
 
+function SetUpgradeText(canCraft)
+    for _, child in ipairs(self:GetChildren()) do
+        if child:GetName() == "UpgradeButton" then
+            for _, child2 in ipairs(child:GetChildren()) do
+                if child2:GetName() == "Text" then
+                    if canCraft then
+                        child2:GetTextComponent():SetText("Craft!")
+                    else
+                        child2:GetTextComponent():SetText("Craft?")
+                    end
+                end
+            end
+        end
+    end
+end
+
 function CanUpgrade(selectedUpgrade)
 
     local recipe = upgradeRecipes.GetRecipes(selectedUpgrade)
 
     if not upgradeRecipes.IsUpgradeOwned(selectedUpgrade) then
-        SetUpgradeButtonColor(0.5, 0.5, 0.5, 1)
+        SetUpgradeButtonColor(0.3, 0.3, 0.3, 1)
+        SetUpgradeText(false)
         return false
     end
 
     if upgradeRecipes.IsUpgradeCrafted(selectedUpgrade) then
-        SetUpgradeButtonColor(0.5, 0.5, 0.5, 0)
+        SetUpgradeButtonColor(0.3, 0.3, 0.3, 0)
+        SetUpgradeText(false)
         return false
     end
 
@@ -146,9 +171,11 @@ function CanUpgrade(selectedUpgrade)
     end
 
     if canUpgrade then
-        SetUpgradeButtonColor(0, 1, 0, 1) -- Green
+        SetUpgradeButtonColor(0, 0.5, 0.3, 1) -- Green
+        SetUpgradeText(true)
     else
-        SetUpgradeButtonColor(1, 0, 0, 1) -- Red
+        SetUpgradeButtonColor(0.3, 0.3, 0.3, 1) -- Red
+        SetUpgradeText(false)
     end
 
     return canUpgrade
@@ -165,7 +192,8 @@ function SetRecipeText()
                    upgradeName == "RangeUpgrade" or
                    upgradeName == "RangeUpgrade2" or
                    upgradeName == "PressureUpgrade" or
-                   upgradeName == "PressureUpgrade2" then
+                   upgradeName == "PressureUpgrade2" or
+                   upgradeName == "BombUpgrade" then
 
                     local isSelected = selectedUpgrade == upgradeName
                     local isUnlocked = upgradeRecipes.IsUpgradeOwned(upgradeName)
@@ -174,17 +202,19 @@ function SetRecipeText()
 
                     if isUnlocked then
                         if upgradeName == "HeatUpgrade" then
-                            displayName = "Heat"
+                            displayName = "Heat Shield"
                         elseif upgradeName == "FreezeUpgrade" then
-                            displayName = "Freeze"
+                            displayName = "Freeze Resist"
                         elseif upgradeName == "RangeUpgrade" then
                             displayName = "Range"
                         elseif upgradeName == "RangeUpgrade2" then
-                            displayName = "Range2"
+                            displayName = "Range 2"
                         elseif upgradeName == "PressureUpgrade" then
                             displayName = "Pressure"
                         elseif upgradeName == "PressureUpgrade2" then
-                            displayName = "Pressure2"
+                            displayName = "Pressure 2"
+                        elseif upgradeName == "BombUpgrade" then
+                            displayName = "Bomb"
                         else
                             displayName = "???"
                         end
@@ -192,7 +222,7 @@ function SetRecipeText()
 
                     if isSelected then
                         displayName = displayName .. " <-"
-                        child2:GetTextComponent():SetColor(0, 0, 1, 1)
+                        child2:GetTextComponent():SetColor(0.1, 0.1, 0.8, 1)
                     else
                         child2:GetTextComponent():SetColor(0, 0, 0, 1)
                     end
@@ -231,7 +261,7 @@ function SetInventoryText()
 
                 if nodeName == "Inventory" then
                     if selectedUpgrade == "Inventory" then
-                        child2:GetTextComponent():SetColor(0, 0, 1, 1)
+                        child2:GetTextComponent():SetColor(0, 0, 0.8, 1)
                         child2:GetTextComponent():SetText("Inventory <-")
                     else
                         child2:GetTextComponent():SetColor(0, 0, 0, 1)
@@ -246,9 +276,9 @@ function SetInventoryText()
 
                     if upgradeRecipes.IsUpgradeOwned(nodeName) then
                         if nodeName == "HeatUpgrade" then
-                            displayName = "Heat"
+                            displayName = "Heat Shield"
                         elseif nodeName == "FreezeUpgrade" then
-                            displayName = "Freeze"
+                            displayName = "Freeze Resist"
                         elseif nodeName == "RangeUpgrade" then
                             displayName = "Range"
                         elseif nodeName == "RangeUpgrade2" then
@@ -257,6 +287,8 @@ function SetInventoryText()
                             displayName = "Pressure"
                         elseif nodeName == "PressureUpgrade2" then
                             displayName = "Pressure 2"
+                        elseif nodeName == "BombUpgrade" then
+                            displayName = "Bomb"
                         else
                             displayName = "???"
                         end
@@ -329,7 +361,9 @@ function UpdateInventoryDisplay()
 
             if (countInventory > 0) then
                 node:SetActiveSelf(true)
-            end
+            else
+                node:SetActiveSelf(false)
+            end 
             SetAmountText(node, countInventory, 0, true)
         end
     end
@@ -352,21 +386,15 @@ function OnStart()
         print("PlayerBehaviour is unavailable!")
         return
     end
+end
 
+function StartUI()
     itemRegistry = pb:GetItemRegistry()
 
     if itemRegistry == nil then
         print("Item registry is unavailable!")
         return
     end
-    
-    -- temp, will be removed
-    local wood = itemRegistry:Find("resource:metal")
-    local wood2 = itemRegistry:Find("resource:wood")
-    local heat = itemRegistry:Find("upgrade:heat")
-    pb:AddItem(InventoryType.Player, wood, 2)
-    pb:AddItem(InventoryType.Player, wood2, 2)
-    pb:AddItem(InventoryType.Player, heat, 1)
 
     for _, child in ipairs(self:GetChildren()) do
         local nodeName = child:GetName()
@@ -380,7 +408,11 @@ function OnStart()
     end
 
     for _, tabName in ipairs(availableTabs) do
-        ApplyCheckmark(tabName, false)
+        if upgradeRecipes.IsUpgradeCrafted(tabName) then
+            ApplyCheckmark(tabName, true)    
+        else
+            ApplyCheckmark(tabName, false)
+        end        
     end
 
     selectedUpgrade = "Inventory"
@@ -390,6 +422,11 @@ function OnStart()
 end
 
 function OnUpdate(dt)
+
+    if not isStarted then
+        StartUI()
+        isStarted = true
+    end
     
     if Input:KeyPressed(Key.S) or Input:KeyPressed(Key.ArrowDown) then
         selectedIndex = selectedIndex + 1
@@ -416,7 +453,7 @@ function OnUpdate(dt)
         end
     end
 
-    if Input:KeyPressed(Key.Escape) then
+    if Input:KeyPressed(Key.Q) then
         local ladder = self:GetLadderComponent()
 
         if ladder == nil then
@@ -425,6 +462,8 @@ function OnUpdate(dt)
             return
         end
 
+        isStarted = false
+        selectedIndex = 1
         ladder:BeginTransition()
     end
 end

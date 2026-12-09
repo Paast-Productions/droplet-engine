@@ -1,38 +1,119 @@
 {
     "active": true,
-    "children": [],
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
+                        "meshDisplayName": "Enginewheel",
+                        "meshGUID": 15157891947836158343,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Engine_wheel_base",
+                        "textureGUID": 17241713306127645820,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 2798,
+            "name": "Mesh",
+            "transform": {
+                "position": [
+                    0.4699999988079071,
+                    0.0949999988079071,
+                    -0.5799999833106995
+                ],
+                "rotation": [
+                    0.5323497653007507,
+                    -7.325623840870321e-08,
+                    -0.8465244770050049,
+                    -4.769084682720859e-08
+                ],
+                "scale": [
+                    1.0000032186508179,
+                    1.0,
+                    1.0000032186508179
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            0.3921568691730499
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 3.0,
+                        "outerAngle": 30.0,
+                        "range": 10.0,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 2799,
+            "name": "Hintlight",
+            "transform": {
+                "position": [
+                    -0.019626617431640625,
+                    0.27643585205078125,
+                    0.19329452514648438
+                ],
+                "rotation": [
+                    0.9151352047920227,
+                    0.07971549034118652,
+                    -0.03726842999458313,
+                    0.3934260606765747
+                ],
+                "scale": [
+                    0.999986469745636,
+                    0.9999926686286926,
+                    0.9999942183494568
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
     "collisionLayerMask": 1,
     "components": [
         {
             "active": true,
             "data": {
-                "fs": 13680123319807966343,
-                "fsName": "Base.FS",
-                "gs": 0,
-                "gsName": "",
-                "meshDisplayName": "Toe.001",
-                "meshGUID": 2719175114284423147,
-                "tcs": 0,
-                "tcsName": "",
-                "tes": 0,
-                "tesName": "",
-                "textureDisplayName": "EvilToeTexture",
-                "textureGUID": 7393664924385117438,
-                "transparent": false,
-                "vs": 6846475175127286139,
-                "vsName": "wavy.VS"
+                "amount": 1,
+                "collectibleType": 2,
+                "itemId": 9
             },
             "id": 1,
-            "type": "MeshComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "amount": 0,
-                "collectibleType": 2,
-                "itemId": 10
-            },
-            "id": 2,
             "type": "CollectibleTypeComponent"
         },
         {
@@ -41,18 +122,18 @@
                 "data": "",
                 "filepath": "CollectibleItem.lua"
             },
-            "id": 3,
+            "id": 2,
             "type": "ScriptComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 708,
+    "id": 2797,
     "name": "RepairPart",
     "transform": {
         "position": [
-            -48.06435775756836,
-            -78.64826965332031,
-            0.21347808837890625
+            41.67134094238281,
+            -38.89655303955078,
+            -197.25901794433594
         ],
         "rotation": [
             1.0,
@@ -65,5 +146,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }

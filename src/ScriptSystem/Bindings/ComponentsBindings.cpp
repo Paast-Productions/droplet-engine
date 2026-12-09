@@ -24,9 +24,15 @@
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
-#include <Component.hpp>
 #include <SceneSystem/Components/LadderComponent.hpp>
 #include <SceneSystem/Node.hpp>
+#include <SceneSystem/Behaviours/PodBehaviour.hpp>
+#include <SceneSystem/Component.hpp>
+
+#include "ItemRegistry.hpp"
+#include "PauseBehaviour.hpp"
+
+
 using namespace Droplet::Scene;
 using namespace Droplet::Script;
 
@@ -58,6 +64,8 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
     RegisterPhysicsComponent(p_luaState);
     RegisterTextComponent(p_luaState);
     RegisterAudioPlayerComponent(p_luaState);
+	RegisterPauseBehaviour(p_luaState);
+    
     RegisterAudioBehaviour(p_luaState);
     RegisterAudioEmitterComponent(p_luaState);
 	RegisterMeshComponent(p_luaState);
@@ -70,6 +78,7 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	RegisterNavComponent(p_luaState);
 	RegisterUIElementComponent(p_luaState);
     RegisterUIButtonComponent(p_luaState);
+    RegisterPodBehaviour(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
@@ -90,6 +99,19 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 		"SetPosition", &Common::Camera::SetPosition,
 		"SetFOV", &Common::Camera::SetFOV
 	);
+
+    p_luaState.new_usertype<Common::RenderTargetDesc>(
+        "RenderTargetDesc",
+        "id", &Common::RenderTargetDesc::id,
+        "extent", &Common::RenderTargetDesc::extent,
+        "format", &Common::RenderTargetDesc::format
+    );
+
+    p_luaState.new_usertype<Common::Extent2D>(
+        "Extent2D",
+        "width", &Common::Extent2D::width,
+        "height", &Common::Extent2D::height
+    );
 
 	p_luaState.new_usertype<Scene::CameraComponent>(
 		"CameraComponent",
@@ -122,7 +144,9 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 		
 		"AddEffect", &Scene::CameraComponent::AddEffect,
         "RemoveEffect", &Scene::CameraComponent::RemoveEffect,
-        "SetEffectAmount", &Scene::CameraComponent::SetEffectAmount
+        "SetEffectAmount", &Scene::CameraComponent::SetEffectAmount,
+
+        "GetTarget", &Scene::CameraComponent::GetTarget
 	);
 
     LuaClassDefinition classDef;
@@ -391,7 +415,10 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
 
         // Inherited Component functionality.
         "SetActiveSelf", &Scene::Component::SetActiveSelf,
-        "IsActive", &Scene::Component::IsActive
+        "IsActive", &Scene::Component::IsActive,
+        
+        "ShowCamera", &Scene::MeshComponent::ShowCamera,
+        "StopShowingCamera", &Scene::MeshComponent::StopShowingCamera
     );
 
     LuaClassDefinition classDef;
@@ -422,7 +449,9 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
         {"GetBounds", "NodeBounds", {}},
 
         {"SetActiveSelf", "void", {{"active", "boolean"}}},
-        {"IsActive", "boolean", {}}
+        {"IsActive", "boolean", {}},
+        {"ShowCamera", "void", {{"camera", "CameraComponent"}, {"displayName", "string"}}},
+        {"StopShowingCamera", "void", {}},
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
@@ -530,6 +559,7 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
         
         "SetVelocity", &PhysicsComponent::SetVelocity,
         "SetPlayerVelocity", &PhysicsComponent::SetPlayerVelocity,
+        "GetPlayerVelocity", &PhysicsComponent::GetPlayerVelocity,
         "GetVelocity", &PhysicsComponent::GetVelocity,
         "AddVelocity", &PhysicsComponent::AddVelocity,
         "AddForce", &PhysicsComponent::AddForce
@@ -597,6 +627,8 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
             {"velocity", "Vec3"}
         }},
                 
+        {"GetPlayerVelocity", "Vec3", {}},
+
         {"GetVelocity", "Vec3", {}},
 
         {"AddVelocity", "void", {
@@ -753,6 +785,7 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
         "AddItem", &Scene::PlayerBehaviour::AddItem,
         "RemoveItem", &Scene::PlayerBehaviour::RemoveItem,
         "CountItem", &Scene::PlayerBehaviour::CountItem,
+        "CountAllItems", &Scene::PlayerBehaviour::CountAllItems,
         "GetUniqueID", & Scene::PlayerBehaviour::GetUniqueID,
 
         "SetDroneInventorySize", &Scene::PlayerBehaviour::SetDroneInventorySize,
@@ -791,6 +824,7 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
         { "AddItem", "number", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" },{ "count", "number" }} },
         { "RemoveItem", "boolean", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" },{ "count", "number" }} },
         { "CountItem", "number", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" }} },
+        {"CountAllItems", "number", {{"inventory","InvetoryType"}}},
 		{ "GetPressureResistance", "float", {} },
         { "SetPressureResistance", "void", { { "amount", "number" } } },
         { "GetPressureLevel", "float", {} },
@@ -934,6 +968,29 @@ void Bindings::RegisterTextComponent(sol::state_view p_luaState)
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterPauseBehaviour(sol::state_view p_luaState)
+{
+	p_luaState.new_usertype<Scene::PauseBehaviour>(
+		"PauseBehaviour",
+		
+		"EnablePausing", &Scene::PauseBehaviour::EnablePausing,
+		"IsPaused", &Scene::PauseBehaviour::IsPaused,
+		"SetPaused", &Scene::PauseBehaviour::SetPaused
+	);
+
+    // PlayerBehaviour API metadata.
+    LuaClassDefinition classDef;
+    classDef.name = "PauseBehaviour";
+    classDef.functions =
+    {
+    	{ "EnablePausing", "void", {{"enable", "boolean"}} },
+    	{ "IsPaused", "boolean", {}},
+		{ "SetPaused", "void", {{"paused", "boolean"}} },
+	};
+
+	LuaBindings::PushLuaClassDefinition(classDef);
 }
 
 void Bindings::RegisterAudioBehaviour(sol::state_view p_luaState)
@@ -1118,7 +1175,11 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<Scene::PodComponent>(
         "PodComponent",
-        "GetTargetSceneName", &Scene::PodComponent::GetTargetSceneName
+        "GetTargetSceneName", &Scene::PodComponent::GetTargetSceneName,
+        "GetPlayerNode", &Scene::PodComponent::GetPlayerNodeShared,
+        "GetDroneNode", &Scene::PodComponent::GetDroneNodeShared,
+        "GetOwner", &Scene::PodComponent::GetOwner,
+        "OnTransitionFromThisPod", &Scene::PodComponent::OnTransitionFromThisPod
     );
 
     LuaClassDefinition classDef;
@@ -1126,7 +1187,9 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
 
     classDef.functions =
     {
-        { "GetTargetSceneName", "string",{} }
+        { "GetTargetSceneName", "string", {} },
+        { "GetPlayerNode", "Node", {} },
+        { "GetDroneNode", "Node", {} }
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
@@ -1195,6 +1258,33 @@ void Bindings::RegisterUIButtonComponent(sol::state_view p_luaState)
     classDef.functions =
     {
         { "UpdateInteraction", "bool",{} }
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterPodBehaviour(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::PodBehaviour>(
+        "PodBehaviour",
+        "GetPodInScene", &Scene::PodBehaviour::GetPodInSceneShared,
+        "IsTransitioningToBoat", &Scene::PodBehaviour::IsTransitioningToBoat,
+        "SetTransitioningToBoat", &Scene::PodBehaviour::SetTransitioningToBoat,
+        "GetTransitionTime", &Scene::PodBehaviour::GetTransitionTime,
+        "GetTransitionTimer", &Scene::PodBehaviour::GetTransitionTimer,
+        "BeginTransition", &Scene::PodBehaviour::BeginTransition
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "PodBehaviour";
+
+    classDef.functions =
+    {
+        { "GetPodInScene", "PodComponent", {} },
+        { "IsTransitioningToBoat", "bool", {} },
+        { "SetTransitioningToBoat", "void", {{"value", "bool"}} },
+        { "GetTransitionTime", "float", {} },
+        { "GetTransitationTimer", "float", {} },
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
