@@ -9,10 +9,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Books",
                         "meshGUID": 2370198886951082880,
                         "tcs": 0,
@@ -31,13 +35,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 736,
+            "id": 1570,
             "name": "Books",
             "transform": {
                 "position": [
                     1.2599999904632568,
-                    0.0,
-                    0.4000000059604645
+                    -9.167706593871117e-09,
+                    0.5047087073326111
                 ],
                 "rotation": [
                     -4.371138828673793e-08,
@@ -50,7 +54,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -60,10 +65,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Books",
                         "meshGUID": 2370198886951082880,
                         "tcs": 0,
@@ -82,13 +91,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 737,
+            "id": 1571,
             "name": "Books",
             "transform": {
                 "position": [
                     1.2599999904632568,
-                    -0.33000001311302185,
-                    0.4000000059604645
+                    -0.33000004291534424,
+                    0.5047086477279663
                 ],
                 "rotation": [
                     -4.371138828673793e-08,
@@ -101,7 +110,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -111,10 +121,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Books",
                         "meshGUID": 2370198886951082880,
                         "tcs": 0,
@@ -133,13 +147,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 738,
+            "id": 1572,
             "name": "Books",
             "transform": {
                 "position": [
                     1.2599999904632568,
                     -0.6600000262260437,
-                    0.4000000059604645
+                    0.5047086477279663
                 ],
                 "rotation": [
                     -4.371138828673793e-08,
@@ -152,7 +166,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -162,10 +177,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Books",
                         "meshGUID": 2370198886951082880,
                         "tcs": 0,
@@ -184,13 +203,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 739,
+            "id": 1573,
             "name": "Books",
             "transform": {
                 "position": [
                     1.2599999904632568,
                     -0.9900000095367432,
-                    0.4000000059604645
+                    0.5047086477279663
                 ],
                 "rotation": [
                     -4.371138828673793e-08,
@@ -203,7 +222,596 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 0,
+                        "displayText": "Social Seduciton",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            0.44052377343177795,
+                            0.48618781566619873,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1574,
+            "name": "BookTitle1",
+            "transform": {
+                "position": [
+                    0.3278040885925293,
+                    1.8844704627990723,
+                    0.30470895767211914
+                ],
+                "rotation": [
+                    0.70710688829422,
+                    -6.181997491694347e-08,
+                    6.181866751830967e-08,
+                    -0.7071066498756409
+                ],
+                "scale": [
+                    0.039994027465581894,
+                    0.039994027465581894,
+                    0.03999999910593033
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 0,
+                        "displayText": "Teach a fish\nhow to man",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            0.44052377343177795,
+                            0.48618781566619873,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1575,
+            "name": "BookTitle2",
+            "transform": {
+                "position": [
+                    1.0324970483779907,
+                    1.8638942241668701,
+                    0.3047095537185669
+                ],
+                "rotation": [
+                    0.70710688829422,
+                    -6.182207812344132e-08,
+                    6.182077072480752e-08,
+                    -0.7071066498756409
+                ],
+                "scale": [
+                    0.035983841866254807,
+                    0.035983841866254807,
+                    0.035999998450279236
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 0,
+                        "displayText": "Pawn to Promotion:\nUltimate Gameplay Guide",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            0.44052377343177795,
+                            0.48618781566619873,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1576,
+            "name": "BookTitle3",
+            "transform": {
+                "position": [
+                    0.6453529596328735,
+                    1.5572181940078735,
+                    0.30470889806747437
+                ],
+                "rotation": [
+                    0.70710688829422,
+                    -6.18259008433597e-08,
+                    6.182457923387119e-08,
+                    -0.7071066498756409
+                ],
+                "scale": [
+                    0.029978780075907707,
+                    0.029978780075907707,
+                    0.029999999329447746
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 0,
+                        "displayText": "Gupta Sittning 101",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            0.44052377343177795,
+                            0.48618781566619873,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1577,
+            "name": "BookTitle4",
+            "transform": {
+                "position": [
+                    0.4858577251434326,
+                    1.8699203729629517,
+                    0.30470892786979675
+                ],
+                "rotation": [
+                    0.70710688829422,
+                    -6.183873324516753e-08,
+                    6.182690270861713e-08,
+                    -0.7071066498756409
+                ],
+                "scale": [
+                    0.03198612108826637,
+                    0.03198612108826637,
+                    0.03200000151991844
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 1,
+                        "anchor": 0,
+                        "displayText": "Hatrick:\nThe unreleased gem",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            0.44052377343177795,
+                            0.48618781566619873,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1578,
+            "name": "BookTitle5",
+            "transform": {
+                "position": [
+                    0.9570279121398926,
+                    1.5416998863220215,
+                    0.304708868265152
+                ],
+                "rotation": [
+                    0.70710688829422,
+                    -6.183199019460517e-08,
+                    6.182897749340555e-08,
+                    -0.7071066498756409
+                ],
+                "scale": [
+                    0.034968387335538864,
+                    0.034968387335538864,
+                    0.03500000014901161
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 0,
+                        "displayText": "What lurks below?\nBy Maxwell",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            0.44052377343177795,
+                            0.48618781566619873,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1579,
+            "name": "BookTitle5",
+            "transform": {
+                "position": [
+                    0.1789243221282959,
+                    1.382203459739685,
+                    0.30470892786979675
+                ],
+                "rotation": [
+                    0.7071067094802856,
+                    6.180063394367608e-08,
+                    -6.183943668247593e-08,
+                    0.7071068286895752
+                ],
+                "scale": [
+                    0.029966013506054878,
+                    0.029966013506054878,
+                    0.029999999329447746
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 0,
+                        "displayText": "How to troll programmers\nBy Linus Torvald",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            0.44052377343177795,
+                            0.48618781566619873,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1580,
+            "name": "BookTitle6",
+            "transform": {
+                "position": [
+                    0.11071085929870605,
+                    1.1986383199691772,
+                    0.3047093152999878
+                ],
+                "rotation": [
+                    0.70710688829422,
+                    -6.184225043170954e-08,
+                    6.183501000123215e-08,
+                    -0.7071066498756409
+                ],
+                "scale": [
+                    0.02496739849448204,
+                    0.02496739849448204,
+                    0.02500000037252903
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 0,
+                        "displayText": "Droplet Engine\nUntold Instructions",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            0.44052377343177795,
+                            0.48618781566619873,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1581,
+            "name": "BookTitle6",
+            "transform": {
+                "position": [
+                    0.34348106384277344,
+                    1.2181528806686401,
+                    0.3047102689743042
+                ],
+                "rotation": [
+                    0.70710688829422,
+                    -6.184441048162626e-08,
+                    6.183679346349891e-08,
+                    -0.7071066498756409
+                ],
+                "scale": [
+                    0.029956186190247536,
+                    0.029956186190247536,
+                    0.029999999329447746
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 0,
+                        "displayText": "The legend of \nPAAST Production",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            0.44052377343177795,
+                            0.48618781566619873,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1582,
+            "name": "BookTitle6",
+            "transform": {
+                "position": [
+                    0.7904601097106934,
+                    1.0476738214492798,
+                    0.3047112226486206
+                ],
+                "rotation": [
+                    0.7071067094802856,
+                    6.17976141370491e-08,
+                    -6.184455259017341e-08,
+                    0.7071068286895752
+                ],
+                "scale": [
+                    0.029952630400657654,
+                    0.029952630400657654,
+                    0.029999999329447746
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 0,
+                        "displayText": "Deep Reef Ocean \nNature Exploration",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            0.44052377343177795,
+                            0.48618781566619873,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1583,
+            "name": "BookTitle6",
+            "transform": {
+                "position": [
+                    1.1884649991989136,
+                    1.198943018913269,
+                    0.3047112822532654
+                ],
+                "rotation": [
+                    0.70710688829422,
+                    -6.184475154213942e-08,
+                    6.183691425576399e-08,
+                    -0.7071066498756409
+                ],
+                "scale": [
+                    0.029949259012937546,
+                    0.029949259012937546,
+                    0.029999999329447746
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 1,
+                        "anchor": 0,
+                        "displayText": "Sagan om Fisken\n2",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            0.44052377343177795,
+                            0.48618781566619873,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1584,
+            "name": "BookTitle4",
+            "transform": {
+                "position": [
+                    0.7914174795150757,
+                    1.8488922119140625,
+                    0.30470889806747437
+                ],
+                "rotation": [
+                    0.70710688829422,
+                    -6.1845994991927e-08,
+                    6.182991540981675e-08,
+                    -0.7071066498756409
+                ],
+                "scale": [
+                    0.03198353201150894,
+                    0.03198353201150894,
+                    0.03200000151991844
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 0,
+                        "displayText": "League of Toes",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            0.44052377343177795,
+                            0.48618781566619873,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1585,
+            "name": "BookTitle5",
+            "transform": {
+                "position": [
+                    0.40294599533081055,
+                    1.552872657775879,
+                    0.30470943450927734
+                ],
+                "rotation": [
+                    0.70710688829422,
+                    -6.184603051906379e-08,
+                    6.183856271491095e-08,
+                    -0.7071066498756409
+                ],
+                "scale": [
+                    0.04993360489606857,
+                    0.04993359372019768,
+                    0.05000000074505806
+                ]
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
@@ -211,10 +819,14 @@
         {
             "active": true,
             "data": {
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
                 "fs": 5121821445021654134,
                 "fsName": "Light.FS",
                 "gs": 0,
                 "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
                 "meshDisplayName": "Bookshelf",
                 "meshGUID": 4558913536518964581,
                 "tcs": 0,
@@ -235,6 +847,7 @@
             "active": true,
             "data": {
                 "friction": 0.20000000298023224,
+                "gravityFactor": 1.0,
                 "h": 0.0,
                 "halfExtentsX": 0.6299999952316284,
                 "halfExtentsY": 1.0,
@@ -255,7 +868,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 735,
+    "id": 1569,
     "name": "Bookshelf",
     "transform": {
         "position": [
@@ -265,14 +878,15 @@
         ],
         "rotation": [
             1.0,
-            0.0,
-            0.0,
-            0.0
+            -4.371139183945161e-08,
+            -4.371138473402425e-08,
+            -4.371139183945161e-08
         ],
         "scale": [
             1.0,
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }
