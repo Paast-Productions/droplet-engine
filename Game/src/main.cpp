@@ -17,7 +17,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 
     Droplet::EngineConfig config{
         .WindowConfig = {
-            .title = "Drone Boy Journey: Deep Sea Discoveries",
+            .title = "D.R.O.N.E",
             .width = static_cast<int>(windowSize.x),
             .height = static_cast<int>(windowSize.y)
         },
@@ -36,9 +36,9 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
     // Set the script path for where the engine will look for scripts.
     Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/src/Scripts");
 
-    auto boatScene = engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/BoatScene.json");
+    auto boatScene = engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/BoatScene.json");/*
     engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/InsideBoatScene.json");
-    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/PodScene.json");
+    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/PodScene.json");*/
 
 	int timeAccumulator = 0;
     while (!boatScene.lock()->AreResourcesLoaded())
