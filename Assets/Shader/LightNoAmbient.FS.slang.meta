@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "LightNoAmbient.FS",
+            "guid": 7410572368680030384,
+            "loadFlags": 3,
+            "loadSettings": {
+                "shader_type": 1
+            },
+            "sourceName": "LightNoAmbient.FS",
+            "type": 6
+        }
+    ]
+}
