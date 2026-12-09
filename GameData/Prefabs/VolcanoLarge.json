@@ -83,7 +83,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 256,
             "components": [
                 {
                     "active": false,
@@ -157,7 +157,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"inactiveTime\":15,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"outsideTemp\":150,\"damageScaling\":7,\"temperatureChangeRate\":5,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"useRandomTiming\":true,\"activeTime\":5}",
+                        "data": "{\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"outsideTemp\":150,\"damageScaling\":7,\"temperatureChangeRate\":5,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,

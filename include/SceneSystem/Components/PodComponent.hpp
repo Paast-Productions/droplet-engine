@@ -34,6 +34,7 @@ namespace Droplet::Scene
 
 		void OnTransitionToThisPod();
 
+		void OnTransitionFromThisPod();
 	protected:
 		void ConstructImpl() override;
 
@@ -68,7 +69,6 @@ namespace Droplet::Scene
 		float m_timeToOpenDoor = 2.0f;
 		float m_doorTimer = 0.0f;
 		float m_bufferTime = 0.5f;
-
-		void OnTransitionFromThisPod();
+		
 	};
 }

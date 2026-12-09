@@ -13,7 +13,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 17050,
+            "id": 1737,
             "name": "Volcano",
             "prefab": "Volcano.json",
             "transform": {
@@ -40,7 +40,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 17053,
+            "id": 1740,
             "name": "VolcanoSmall",
             "prefab": "VolcanoSmall.json",
             "transform": {
@@ -67,7 +67,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 17058,
+            "id": 1745,
             "name": "VolcanoMedium",
             "prefab": "VolcanoMedium.json",
             "transform": {
@@ -94,7 +94,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 17063,
+            "id": 1750,
             "name": "VolcanoLarge",
             "prefab": "VolcanoLarge.json",
             "transform": {
@@ -121,7 +121,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 17068,
+            "id": 1755,
             "name": "VolcanoWeak",
             "prefab": "VolcanoWeak.json",
             "transform": {
@@ -168,7 +168,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 17072,
+            "id": 1759,
             "name": "Light",
             "transform": {
                 "position": [

@@ -1178,7 +1178,8 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
         "GetTargetSceneName", &Scene::PodComponent::GetTargetSceneName,
         "GetPlayerNode", &Scene::PodComponent::GetPlayerNodeShared,
         "GetDroneNode", &Scene::PodComponent::GetDroneNodeShared,
-        "GetOwner", &Scene::MeshComponent::GetOwner
+        "GetOwner", &Scene::PodComponent::GetOwner,
+        "OnTransitionFromThisPod", &Scene::PodComponent::OnTransitionFromThisPod
     );
 
     LuaClassDefinition classDef;
