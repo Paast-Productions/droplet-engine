@@ -39,7 +39,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1399,
+                            "id": 3,
                             "name": "Spotlight",
                             "transform": {
                                 "position": [
@@ -85,7 +85,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1400,
+                            "id": 4,
                             "name": "PointLight",
                             "transform": {
                                 "position": [
@@ -146,7 +146,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1398,
+                    "id": 2,
                     "name": "BoatSpotlight",
                     "transform": {
                         "position": [
@@ -195,7 +195,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1402,
+                            "id": 6,
                             "name": "Pointlight",
                             "transform": {
                                 "position": [
@@ -256,7 +256,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1401,
+                    "id": 5,
                     "name": "BoatBridgeLight",
                     "transform": {
                         "position": [
@@ -279,7 +279,7 @@
                     "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 3,
             "components": [
                 {
                     "active": true,
@@ -319,6 +319,7 @@
                     "active": true,
                     "data": {
                         "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
                         "h": 0.0,
                         "halfExtentsX": 0.0,
                         "halfExtentsY": 0.0,
@@ -339,7 +340,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1397,
+            "id": 1,
             "name": "Boat",
             "transform": {
                 "position": [
@@ -413,7 +414,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1404,
+                    "id": 8,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -493,7 +494,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1405,
+                    "id": 9,
                     "name": "Lantern",
                     "transform": {
                         "position": [
@@ -545,6 +546,7 @@
                     "active": true,
                     "data": {
                         "friction": 1.0,
+                        "gravityFactor": 1.0,
                         "h": 0.5,
                         "halfExtentsX": 0.0,
                         "halfExtentsY": 0.0,
@@ -586,7 +588,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1403,
+            "id": 7,
             "name": "Player",
             "transform": {
                 "position": [
@@ -614,7 +616,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 3,
                     "components": [
                         {
                             "active": true,
@@ -654,6 +656,7 @@
                             "active": true,
                             "data": {
                                 "friction": 0.20000000298023224,
+                                "gravityFactor": 1.0,
                                 "h": 0.0,
                                 "halfExtentsX": 0.0,
                                 "halfExtentsY": 0.0,
@@ -674,7 +677,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1407,
+                    "id": 11,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -700,7 +703,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1408,
+                    "id": 12,
                     "name": "Pod Interior",
                     "prefab": "Pod Interior.json",
                     "transform": {
@@ -729,7 +732,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 8,
-                    "id": 1419,
+                    "id": 23,
                     "name": "Interaction Button",
                     "transform": {
                         "position": [
@@ -794,6 +797,7 @@
                             "active": true,
                             "data": {
                                 "friction": 0.20000000298023224,
+                                "gravityFactor": 1.0,
                                 "h": 0.0,
                                 "halfExtentsX": 0.0,
                                 "halfExtentsY": 0.0,
@@ -815,7 +819,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"state\":true,\"curvePower\":0.75,\"openAngle\":140.72099304199,\"closedAngle\":0}",
+                                "data": "{\"state\":true,\"closedAngle\":0,\"curvePower\":0.75,\"openAngle\":140.72099304199}",
                                 "filepath": "PodDoor.lua"
                             },
                             "id": 3,
@@ -823,7 +827,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1420,
+                    "id": 24,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -832,9 +836,9 @@
                             -1.25
                         ],
                         "rotation": [
-                            0.3361009955406189,
+                            0.3361010253429413,
                             0.0,
-                            0.9418259263038635,
+                            0.9418260455131531,
                             0.0
                         ],
                         "scale": [
@@ -852,10 +856,10 @@
                     "active": true,
                     "data": {
                         "bufferTime": 0.5,
-                        "button": 1419,
-                        "door": 1420,
+                        "button": 23,
+                        "door": 24,
                         "hasTransitionPeriod": true,
-                        "player": 1403,
+                        "player": 7,
                         "reach": 1.0,
                         "targetSceneName": "Divesite1",
                         "timeToCloseDoor": 0.5,
@@ -866,7 +870,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1406,
+            "id": 10,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -908,7 +912,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -932,7 +936,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1422,
+                    "id": 43,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -971,7 +975,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -995,7 +999,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1423,
+                    "id": 44,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1034,7 +1038,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1058,7 +1062,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1424,
+                    "id": 45,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1097,7 +1101,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1121,7 +1125,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1425,
+                    "id": 46,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1160,7 +1164,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1184,7 +1188,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1426,
+                    "id": 47,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1223,7 +1227,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1247,7 +1251,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1427,
+                    "id": 48,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1286,7 +1290,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1310,7 +1314,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1428,
+                    "id": 49,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1349,7 +1353,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1373,7 +1377,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1429,
+                    "id": 50,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1412,7 +1416,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1436,7 +1440,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1430,
+                    "id": 51,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1475,7 +1479,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1499,7 +1503,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1431,
+                    "id": 52,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1538,7 +1542,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1562,7 +1566,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1432,
+                    "id": 53,
                     "name": "Snow",
                     "transform": {
                         "position": [
@@ -1601,7 +1605,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1625,7 +1629,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1433,
+                    "id": 54,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1664,7 +1668,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1688,7 +1692,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1434,
+                    "id": 55,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1727,7 +1731,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1751,7 +1755,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1435,
+                    "id": 56,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1790,7 +1794,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1814,7 +1818,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1436,
+                    "id": 57,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1853,7 +1857,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1877,7 +1881,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1437,
+                    "id": 58,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1916,7 +1920,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -1940,7 +1944,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1438,
+                    "id": 59,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1979,7 +1983,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -2003,7 +2007,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1439,
+                    "id": 60,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2042,7 +2046,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -2066,7 +2070,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1440,
+                    "id": 61,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2105,7 +2109,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -2129,7 +2133,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1441,
+                    "id": 62,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2168,7 +2172,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -2192,7 +2196,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1442,
+                    "id": 63,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2231,7 +2235,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -2255,7 +2259,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1443,
+                    "id": 64,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2294,7 +2298,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -2318,7 +2322,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1444,
+                    "id": 65,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2357,7 +2361,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -2381,7 +2385,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1445,
+                    "id": 66,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2420,7 +2424,7 @@
                                 "colorOverrideEnabled": true,
                                 "effectStrength": 1.0,
                                 "effectStrengthOverrideEnabled": true,
-                                "fs": 10241900047444207644,
+                                "fs": 0,
                                 "fsName": "PlayerView.FS",
                                 "gs": 0,
                                 "gsName": "",
@@ -2444,7 +2448,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1446,
+                    "id": 67,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2496,7 +2500,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1447,
+                    "id": 68,
                     "name": "SeaAmbiance",
                     "transform": {
                         "position": [
@@ -2522,7 +2526,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1421,
+            "id": 42,
             "name": "Sea",
             "transform": {
                 "position": [
@@ -2588,7 +2592,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1449,
+                    "id": 70,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -2651,7 +2655,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1450,
+                    "id": 71,
                     "name": "SantaHat",
                     "transform": {
                         "position": [
@@ -2660,10 +2664,10 @@
                             0.023233652114868164
                         ],
                         "rotation": [
-                            -0.02976812608540058,
-                            -0.33910924196243286,
-                            0.015868622809648514,
-                            0.9401419758796692
+                            -0.02976812981069088,
+                            -0.33910927176475525,
+                            0.015868624672293663,
+                            0.9401420950889587
                         ],
                         "scale": [
                             0.0500001423060894,
@@ -2677,7 +2681,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1448,
+            "id": 69,
             "name": "Fish",
             "transform": {
                 "position": [
@@ -2772,7 +2776,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1451,
+            "id": 72,
             "name": "Portrait",
             "transform": {
                 "position": [
@@ -2797,7 +2801,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 3,
             "components": [
                 {
                     "active": true,
@@ -2835,7 +2839,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1452,
+            "id": 73,
             "name": "Crane",
             "transform": {
                 "position": [
@@ -2901,7 +2905,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1453,
+            "id": 74,
             "name": "HatchInteractable",
             "transform": {
                 "position": [
@@ -2932,6 +2936,7 @@
                     "active": true,
                     "data": {
                         "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
                         "h": 0.0,
                         "halfExtentsX": 1.1139999628067017,
                         "halfExtentsY": 1.475000023841858,
@@ -2952,7 +2957,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1454,
+            "id": 75,
             "name": "Invisible Wall",
             "transform": {
                 "position": [
@@ -2983,6 +2988,7 @@
                     "active": true,
                     "data": {
                         "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
                         "h": 0.0,
                         "halfExtentsX": 1.1139999628067017,
                         "halfExtentsY": 1.475000023841858,
@@ -3003,7 +3009,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1455,
+            "id": 76,
             "name": "Invisible Wall",
             "transform": {
                 "position": [
@@ -3067,7 +3073,7 @@
                 {
                     "active": true,
                     "data": {
-                        "target": 1403,
+                        "target": 7,
                         "trackPosX": true,
                         "trackPosY": true,
                         "trackPosZ": true,
@@ -3080,7 +3086,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 1456,
+            "id": 77,
             "name": "Skybox",
             "transform": {
                 "position": [
@@ -3143,7 +3149,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1457,
+            "id": 78,
             "name": "Steering Wheel",
             "transform": {
                 "position": [
@@ -3206,7 +3212,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1458,
+            "id": 79,
             "name": "Radio",
             "transform": {
                 "position": [
@@ -3258,7 +3264,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1460,
+                    "id": 81,
                     "name": "2",
                     "transform": {
                         "position": [
@@ -3307,7 +3313,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1461,
+                    "id": 82,
                     "name": "3",
                     "transform": {
                         "position": [
@@ -3356,7 +3362,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1462,
+                    "id": 83,
                     "name": "0",
                     "transform": {
                         "position": [
@@ -3405,7 +3411,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1463,
+                    "id": 84,
                     "name": "1",
                     "transform": {
                         "position": [
@@ -3454,7 +3460,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1464,
+                    "id": 85,
                     "name": "NAME",
                     "transform": {
                         "position": [
@@ -3502,7 +3508,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1459,
+            "id": 80,
             "name": "New Node",
             "transform": {
                 "position": [
@@ -3553,6 +3559,9 @@
                                     0.0
                                 ],
                                 "bursts": [],
+                                "collisionLayerMask": 2,
+                                "collisionRaycastEnabled": true,
+                                "collisionRaycastFrequency": 10.0,
                                 "colorOverLifetime": [
                                     {
                                         "color": [
@@ -3746,7 +3755,7 @@
                                     0.07500000298023224
                                 ],
                                 "sortIterations": 10,
-                                "sortingTarget": 1404,
+                                "sortingTarget": 8,
                                 "speedRange": [
                                     1.0,
                                     1.5
@@ -3826,7 +3835,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1466,
+                    "id": 87,
                     "name": "SnowEmitter",
                     "transform": {
                         "position": [
@@ -3852,7 +3861,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1465,
+            "id": 86,
             "name": "Snow",
             "transform": {
                 "position": [
@@ -3878,9 +3887,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1467,
+            "id": 88,
             "name": "ModularDrone",
-            "prefab": "GameData\\Prefabs\\ModularDrone.json",
+            "prefab": "ModularDrone.json",
             "transform": {
                 "position": [
                     2.0403847694396973,
