@@ -444,7 +444,7 @@ function OnUpdate(dt)
 
     
 
-    if Input:KeyPressed(Key.Enter) then    
+    if Input:KeyPressed(Key.Enter) or Input:KeyPressed(Key.Space) then    
         if selectedUpgrade ~= "Inventory" then
             if TryApplyUpgrade(selectedUpgrade) then
                 ApplyUpgrade(selectedUpgrade)

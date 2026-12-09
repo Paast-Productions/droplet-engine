@@ -37,6 +37,7 @@
                     "active": true,
                     "data": {
                         "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
                         "h": 0.0,
                         "halfExtentsX": 0.5,
                         "halfExtentsY": 0.5,
@@ -57,7 +58,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 920,
+            "id": 332,
             "name": "Hull",
             "transform": {
                 "position": [
@@ -113,7 +114,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 921,
+            "id": 333,
             "name": "Frame",
             "transform": {
                 "position": [
@@ -169,7 +170,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 922,
+            "id": 334,
             "name": "Jets",
             "transform": {
                 "position": [
@@ -228,7 +229,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 924,
+                    "id": 336,
                     "name": "HeatUpgrade",
                     "transform": {
                         "position": [
@@ -304,7 +305,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 926,
+                            "id": 338,
                             "name": "HeaterGlass",
                             "transform": {
                                 "position": [
@@ -358,7 +359,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 925,
+                    "id": 337,
                     "name": "FreezeUpgrade",
                     "transform": {
                         "position": [
@@ -414,7 +415,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 927,
+                    "id": 339,
                     "name": "RangeUpgrade",
                     "transform": {
                         "position": [
@@ -470,7 +471,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 928,
+                    "id": 340,
                     "name": "RangeUpgrade2",
                     "transform": {
                         "position": [
@@ -491,6 +492,69 @@
                         ]
                     },
                     "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "SeaMine",
+                                "meshGUID": 3372102626026040085,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "superMine",
+                                "textureGUID": 6372566356883416320,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 341,
+                    "name": "BombUpgrade",
+                    "transform": {
+                        "position": [
+                            0.0005269050598144531,
+                            3.146820545196533,
+                            0.2408761978149414
+                        ],
+                        "rotation": [
+                            -8.940698847936801e-08,
+                            1.4901162970204496e-08,
+                            0.9844925403594971,
+                            0.17542636394500732
+                        ],
+                        "scale": [
+                            2.0,
+                            1.999998927116394,
+                            1.9999992847442627
+                        ]
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -506,7 +570,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 923,
+            "id": 335,
             "name": "Upgradeables",
             "transform": {
                 "position": [
@@ -569,24 +633,24 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 929,
+            "id": 342,
             "name": "Hatt",
             "transform": {
                 "position": [
-                    0.0,
-                    2.3887734413146973,
-                    0.5015430450439453
+                    0.5868353843688965,
+                    2.4788694381713867,
+                    -0.3638019561767578
                 ],
                 "rotation": [
                     0.9466493129730225,
-                    1.7763568394002505e-15,
-                    -0.3222655951976776,
-                    2.817335698068746e-08
+                    2.767789761216801e-14,
+                    -0.3222655653953552,
+                    2.8173364086114816e-08
                 ],
                 "scale": [
-                    0.9999999403953552,
                     1.0,
-                    0.9999999403953552
+                    1.0,
+                    1.0
                 ]
             },
             "worldSpace": false
@@ -595,7 +659,7 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 919,
+    "id": 331,
     "name": "ModularDrone",
     "transform": {
         "position": [
