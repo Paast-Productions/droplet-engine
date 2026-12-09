@@ -16,7 +16,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 368,
+                    "id": 2,
                     "name": "Interior",
                     "prefab": "Interior.json",
                     "transform": {
@@ -102,7 +102,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 380,
+                    "id": 14,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -154,7 +154,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 381,
+                    "id": 15,
                     "name": "PodTransitionSound",
                     "transform": {
                         "position": [
@@ -182,18 +182,20 @@
                 {
                     "active": true,
                     "data": {
-                        "button": 369,
-                        "hasTransitionPeriod": false,
-                        "player": 382,
+                        "bufferTime": 0.5,
+                        "hasTransitionPeriod": true,
+                        "player": 33,
                         "reach": 1.0,
-                        "targetSceneName": ""
+                        "targetSceneName": "BoatScene",
+                        "timeToCloseDoor": 0.5,
+                        "timeToOpenDoor": 2.0
                     },
                     "id": 1,
                     "type": "PodComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 367,
+            "id": 1,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -267,7 +269,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 383,
+                    "id": 34,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -348,7 +350,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 382,
+            "id": 33,
             "name": "Player",
             "transform": {
                 "position": [

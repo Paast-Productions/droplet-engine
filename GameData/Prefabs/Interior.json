@@ -45,7 +45,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 370,
+                    "id": 4,
                     "name": "Button Up",
                     "transform": {
                         "position": [
@@ -108,7 +108,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 371,
+                    "id": 5,
                     "name": "Button Down",
                     "transform": {
                         "position": [
@@ -125,6 +125,50 @@
                         "scale": [
                             1.0,
                             1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": null,
+                            "id": 1,
+                            "type": "InteractableComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": "PodButton.lua"
+                            },
+                            "id": 2,
+                            "type": "ScriptComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 35,
+                    "name": "ButtonInteraction",
+                    "transform": {
+                        "position": [
+                            -0.006719321012496948,
+                            0.9943786859512329,
+                            1.043102741241455
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.3980841338634491,
+                            1.1520817279815674,
                             1.0
                         ]
                     },
@@ -169,7 +213,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 369,
+            "id": 3,
             "name": "Dive Panel",
             "transform": {
                 "position": [
@@ -238,7 +282,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 374,
+                            "id": 8,
                             "name": "MonitorScreen",
                             "transform": {
                                 "position": [
@@ -282,7 +326,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 375,
+                            "id": 9,
                             "name": "InteractNode",
                             "transform": {
                                 "position": [
@@ -343,7 +387,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 373,
+                    "id": 7,
                     "name": "Drone Monitor",
                     "transform": {
                         "position": [
@@ -406,7 +450,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 376,
+                    "id": 10,
                     "name": "Keyboard",
                     "transform": {
                         "position": [
@@ -469,7 +513,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 377,
+                    "id": 11,
                     "name": "Joystick",
                     "transform": {
                         "position": [
@@ -495,7 +539,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 372,
+            "id": 6,
             "name": "Drone Control",
             "transform": {
                 "position": [
@@ -544,7 +588,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 379,
+                    "id": 13,
                     "name": "PointLight",
                     "transform": {
                         "position": [
@@ -605,7 +649,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 378,
+            "id": 12,
             "name": "Pod Lamp",
             "transform": {
                 "position": [
@@ -688,7 +732,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 368,
+    "id": 2,
     "name": "Interior",
     "transform": {
         "position": [

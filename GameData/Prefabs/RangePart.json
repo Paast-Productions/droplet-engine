@@ -9,21 +9,14 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Antenna",
                         "meshGUID": 8054418197663732805,
                         "tcs": 0,
@@ -34,15 +27,15 @@
                         "textureGUID": 8540693626504590003,
                         "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 5546,
+            "id": 2537,
             "name": "mesh",
             "transform": {
                 "position": [
@@ -88,7 +81,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5547,
+            "id": 2538,
             "name": "Hintlight",
             "transform": {
                 "position": [
@@ -118,7 +111,7 @@
             "data": {
                 "amount": 1,
                 "collectibleType": 1,
-                "itemId": 8
+                "itemId": 12
             },
             "id": 1,
             "type": "CollectibleTypeComponent"
@@ -134,23 +127,23 @@
         }
     ],
     "drawLayer": 1,
-    "id": 5545,
+    "id": 2536,
     "name": "RangePart",
     "transform": {
         "position": [
-            0.9269027709960938,
-            0.6190414428710938,
-            -0.45361328125
+            0.7811050415039063,
+            0.42038726806640625,
+            0.14898681640625
         ],
         "rotation": [
-            0.9959744215011597,
-            -0.05963324382901192,
-            0.06471002846956253,
-            -0.017073439434170723
+            0.928082287311554,
+            -0.03064575232565403,
+            0.0824887603521347,
+            0.36182841658592224
         ],
         "scale": [
-            1.00001060962677,
-            1.0000038146972656,
+            1.0000189542770386,
+            1.000011682510376,
             1.0000070333480835
         ]
     },

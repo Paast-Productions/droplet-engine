@@ -1,0 +1,75 @@
+{
+    "active": true,
+    "children": [],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 1656300073366585003,
+                "fsName": "Item.FS",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
+                "meshDisplayName": "SeaMine",
+                "meshGUID": 3372102626026040085,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "superMine",
+                "textureGUID": 6372566356883416320,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "amount": 1,
+                "collectibleType": 1,
+                "itemId": 6
+            },
+            "id": 2,
+            "type": "CollectibleTypeComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "CollectibleItem.lua"
+            },
+            "id": 3,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 13880,
+    "name": "bomb part 1",
+    "transform": {
+        "position": [
+            27.732135772705078,
+            -1.648916244506836,
+            -3.176544189453125
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            0.17800000309944153,
+            0.17800000309944153,
+            0.17800000309944153
+        ]
+    },
+    "worldSpace": false
+}
