@@ -35,7 +35,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 6401,
+            "id": 17607,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -53,127 +53,6 @@
                     0.5,
                     0.5,
                     0.5
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "colorOverrideEnabled": false,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 0,
-                        "fsName": "PlayerView.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Plane",
-                        "meshGUID": 10065599574837318982,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "FreezeColor",
-                        "textureGUID": 4599309985099221335,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "ShowHealth.lua"
-                    },
-                    "id": 2,
-                    "type": "ScriptComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 6402,
-            "name": "currenthealth",
-            "transform": {
-                "position": [
-                    0.03141021728515625,
-                    -0.17428016662597656,
-                    0.35747718811035156
-                ],
-                "rotation": [
-                    -0.4999999403953552,
-                    0.5,
-                    0.5000000596046448,
-                    -0.5
-                ],
-                "scale": [
-                    0.032347384840250015,
-                    0.9999234080314636,
-                    0.20565082132816315
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "colorOverrideEnabled": false,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Plane",
-                        "meshGUID": 10065599574837318982,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "White",
-                        "textureGUID": 13855953862202670664,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 6403,
-            "name": "Healthbar",
-            "transform": {
-                "position": [
-                    0.0327911376953125,
-                    -0.17444610595703125,
-                    0.3579978942871094
-                ],
-                "rotation": [
-                    -0.4999999403953552,
-                    0.5,
-                    0.5000000596046448,
-                    -0.5
-                ],
-                "scale": [
-                    0.03234725818037987,
-                    0.9999194741249084,
-                    0.20565082132816315
                 ]
             },
             "worldSpace": false
@@ -235,7 +114,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6404,
+            "id": 17608,
             "name": "Freeze UI Level 1",
             "transform": {
                 "position": [
@@ -314,7 +193,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6405,
+            "id": 17609,
             "name": "Freeze UI Level 2",
             "transform": {
                 "position": [
@@ -393,7 +272,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6406,
+            "id": 17610,
             "name": "Freeze UI Level 3",
             "transform": {
                 "position": [
@@ -472,7 +351,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6407,
+            "id": 17611,
             "name": "Freeze UI Level 4",
             "transform": {
                 "position": [
@@ -551,7 +430,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6408,
+            "id": 17612,
             "name": "Freeze UI Level 5",
             "transform": {
                 "position": [
@@ -569,62 +448,6 @@
                     2.513000011444092,
                     0.46063581109046936,
                     5.578000068664551
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": false,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "colorOverrideEnabled": false,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Cube",
-                        "meshGUID": 15104664662864096133,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "White",
-                        "textureGUID": 13855953862202670664,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 6409,
-            "name": "Rör",
-            "transform": {
-                "position": [
-                    -1.3077392578125,
-                    -0.8650856018066406,
-                    0.16401100158691406
-                ],
-                "rotation": [
-                    0.9961947202682495,
-                    0.0,
-                    0.08715573698282242,
-                    0.0
-                ],
-                "scale": [
-                    0.30000001192092896,
-                    0.30000001192092896,
-                    1.190000057220459
                 ]
             },
             "worldSpace": false
@@ -686,7 +509,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 6410,
+            "id": 17613,
             "name": "Brine UI",
             "transform": {
                 "position": [
@@ -738,7 +561,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 6412,
+                    "id": 17615,
                     "name": "ConnectionLostText",
                     "transform": {
                         "position": [
@@ -787,7 +610,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 6413,
+                    "id": 17616,
                     "name": "RetrievingDroneText",
                     "transform": {
                         "position": [
@@ -850,7 +673,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 6414,
+                    "id": 17617,
                     "name": "DeathBackground",
                     "transform": {
                         "position": [
@@ -899,7 +722,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 6415,
+                    "id": 17618,
                     "name": "ConnectionLost1Text",
                     "transform": {
                         "position": [
@@ -950,6 +773,10 @@
                             {
                                 "amount": 0.20000000298023224,
                                 "effect": "Noise"
+                            },
+                            {
+                                "amount": 1.0,
+                                "effect": "Crt"
                             }
                         ],
                         "priority": 1,
@@ -964,7 +791,7 @@
                 }
             ],
             "drawLayer": 16,
-            "id": 6411,
+            "id": 17614,
             "name": "DeathScreen",
             "transform": {
                 "position": [
@@ -1010,7 +837,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6416,
+            "id": 17619,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -1056,7 +883,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6417,
+            "id": 17620,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -1119,7 +946,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6418,
+            "id": 17621,
             "name": "SuctionPipe",
             "transform": {
                 "position": [
@@ -1402,7 +1229,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6419,
+            "id": 17622,
             "name": "Suction Particles",
             "transform": {
                 "position": [
@@ -1448,7 +1275,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 6420,
+            "id": 17623,
             "name": "DroneAmbienceLight",
             "transform": {
                 "position": [
@@ -1466,6 +1293,33 @@
                     1.0,
                     1.0,
                     1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 8,
+            "id": 17624,
+            "name": "Orthographic drone HUD",
+            "prefab": "Orthographic drone HUD.json",
+            "transform": {
+                "position": [
+                    -149.2946014404297,
+                    -36.16086196899414,
+                    -126.2366943359375
+                ],
+                "rotation": [
+                    0.9936181306838989,
+                    -0.07968084514141083,
+                    -0.0795828253030777,
+                    0.006382066290825605
+                ],
+                "scale": [
+                    0.09999944269657135,
+                    0.09999960660934448,
+                    0.09999912232160568
                 ]
             },
             "worldSpace": false
@@ -1495,7 +1349,8 @@
                 "debugDraw": false,
                 "drawLayerMask": 65287,
                 "overlayCameras": [
-                    6411
+                    17614,
+                    17624
                 ],
                 "postEffects": [
                     {
@@ -1508,7 +1363,7 @@
                     1920,
                     1080
                 ],
-                "targetId": 2951517694545849701
+                "targetId": 5057001144461430248
             },
             "id": 9,
             "type": "CameraComponent"
@@ -1717,7 +1572,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 6400,
+    "id": 17606,
     "name": "DroneNew",
     "transform": {
         "position": [
