@@ -1,0 +1,5 @@
+{
+    "Lua.workspace.library": [
+        "LuaHelper.d.lua"
+    ]
+}
