@@ -718,7 +718,22 @@ void CameraComponent::SetResolution(glm::ivec2 p_resolution)
 void CameraComponent::CullRenderables(
     const std::vector<std::pair<std::shared_ptr<Node>, std::shared_ptr<Component>>>& p_renderables)
 {
+    ZoneScoped;
+    ZoneText(GetOwner()->GetName().c_str(), GetOwner()->GetName().size());
+
     auto visibleComponents = GetOwner()->GetScene()->GetNodesIntersectingFrustum(m_frustum);
+
+    ZoneNamedN(filterRenderablesZone, "Filter Renderables", true);
+
+    std::unordered_set<const Node *> visibleNodes;
+    visibleNodes.reserve(visibleComponents.size());
+    for (const auto &weakNode : visibleComponents)
+    {
+        if (auto sharedNode = weakNode.lock())
+        {
+            visibleNodes.insert(sharedNode.get());
+        }
+    }
 
     // Filter the renderables to only include those that are visible in the camera's frustum
     for (const auto& [node, component] : p_renderables)
@@ -733,18 +748,8 @@ void CameraComponent::CullRenderables(
             continue;
         }
 
-        // Check if the node is in the list of visible components
-        auto it = std::find_if(
-            visibleComponents.begin(),
-            visibleComponents.end(),
-            [&node](const std::weak_ptr<Droplet::Scene::Node>& weakNode)
-            {
-                auto sharedNode = weakNode.lock();
-                return sharedNode && sharedNode == node;
-            }
-        );
-
-        if (it != visibleComponents.end())
+		// Check if the node is visible in the camera's frustum
+        if (visibleNodes.contains(node.get()))
         {
             m_renderData.push_back(component->GetRenderData());
         }
