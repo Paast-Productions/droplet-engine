@@ -42,7 +42,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 3065,
+            "id": 14011,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -63,6 +63,52 @@
                 ]
             },
             "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            0.3921568691730499
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 3.0,
+                        "outerAngle": 30.0,
+                        "range": 10.0,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 14012,
+            "name": "Hintlight",
+            "transform": {
+                "position": [
+                    -0.019626617431640625,
+                    0.27643585205078125,
+                    0.19329452514648438
+                ],
+                "rotation": [
+                    0.9151352047920227,
+                    0.07971549034118652,
+                    -0.03726842999458313,
+                    0.3934260606765747
+                ],
+                "scale": [
+                    0.999986469745636,
+                    0.9999926686286926,
+                    0.9999942183494568
+                ]
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
@@ -72,7 +118,7 @@
             "data": {
                 "amount": 1,
                 "collectibleType": 2,
-                "itemId": 8
+                "itemId": 9
             },
             "id": 1,
             "type": "CollectibleTypeComponent"
@@ -88,13 +134,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 3890,
+    "id": 14010,
     "name": "RepairPart",
     "transform": {
         "position": [
-            43.09519958496094,
-            -38.813201904296875,
-            -195.6201629638672
+            41.67134094238281,
+            -38.89655303955078,
+            -197.25901794433594
         ],
         "rotation": [
             1.0,
