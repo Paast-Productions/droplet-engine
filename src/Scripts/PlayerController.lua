@@ -10,6 +10,8 @@ local AudioPlayer = nil
 local StoppedMovingTime = 0
 local WalkSoundStopDelay = 0.25
 
+local pauseBehaviour = nil
+
 function OnStart()
     print("New PlayerController")
 	trans = self:GetTransform()
@@ -23,6 +25,13 @@ function OnStart()
 end
 
 function OnUpdate(dt)
+    if pauseBehaviour == nil then
+        pauseBehaviour = self:GetPauseBehaviour()
+    end
+    if pauseBehaviour:IsPaused() then
+        return
+    end
+
     if MovementModifiers.GetCameraLock() then
         return
     end
