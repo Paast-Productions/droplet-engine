@@ -162,6 +162,8 @@ local function StartReturn()
         return
     end
     pb:SetFreezeLevel(0)
+    pb:SetDroneTemp(0)
+    pb:SetOutsideTemp(0)
     awaitingReturn = false
     isReturning = true
     returnTimer = 0.0
