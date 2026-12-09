@@ -3,6 +3,7 @@ local InteractableSystem = require("InteractableSystem")
 local movementModifiers = require("MovementModifiers")
 local PodSounds = require("PodSounds")
 local PodButtonSystem = require("PodButtonSystem")
+local GameFlags = require("GameFlags")
 --
 -- Member Variables
 --
@@ -41,6 +42,7 @@ local transitionProgress = 0.0
 local siteReturnDistance = 5.0
 local targetDrone = nil
 local isLoading = true
+
 
 local releaseCameraTime = 5.0
 
@@ -279,6 +281,9 @@ function OnUpdate(dt)
     else
         if isLoading == true then
             isLoading = false
+            if GameFlags.GetGameEnd() then
+                return
+            end
             PodSounds.SetIsTraveling(false)
             movementModifiers.SetDroneLock(true)
             if pod == nil then
@@ -314,9 +319,29 @@ function OnUpdate(dt)
             monitorScreenMesh:ShowCamera(siteCamera, "siteCamera")
         end
     end
+  
+    if PodButtonSystem.IsGoingUp() then
+        if isLoading == false then
+            --going up to boat
+            print("going up to boat")
+            monitorScreenMesh:StopShowingCamera()
+            PodSounds.SetIsTraveling(true)
+            sitePod:OnTransitionFromThisPod()
+            PodButtonSystem.SetGoingUp(false)
+        else
+            PodButtonSystem.SetGoingUp(false)
+        end
+    end
+
     if awaitingReturn and podBehaviour:IsTransitioningToBoat() then
         print("starting return because:" ,podBehaviour:IsTransitioningToBoat())
         StartReturn()
+    end
+
+    if GameFlags.IsEndingTriggered() then
+        StartReturn()
+        GameFlags.SetEndingTriggered(false)
+        GameFlags.SetGameEnd(true)
     end
     if targetDrone == nil or sitePod == nil then
         return
@@ -341,15 +366,6 @@ function OnUpdate(dt)
         PodButtonSystem.SetCanEnterPod(false)
     end
 
-    if PodButtonSystem.IsGoingUp() then
-        --going up to boat
-        print("going up to boat")
-        monitorScreenMesh:StopShowingCamera()
-        PodSounds.SetIsTraveling(true)
-        sitePod:OnTransitionFromThisPod()
-        PodButtonSystem.SetGoingUp(false)
-    end
-
 end
 
 function OnDestroy()
@@ -360,7 +376,7 @@ end
 function OnTrigger(dt, node)
     print("PodMonitor OnTrigger")
 
-    if isTransitioning or isReturning or isLoading then
+    if isTransitioning or isReturning or isLoading or GameFlags.GetGameEnd() then
         return
     end
     currentPlayer = node

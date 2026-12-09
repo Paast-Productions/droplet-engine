@@ -1,5 +1,6 @@
 local InteractableSystem = require("InteractableSystem")
 local MeshToggleSystem = require("MeshToggleSystem")
+local GameFlags = require("GameFlags")
 
 local bomb
 local bombPlaced = false
@@ -69,6 +70,7 @@ function OnUpdate(dt)
         -- play kaboom 
         local camera = playerNode:GetCameraComponent()
         camera:AddEffect("Noise")
+        GameFlags.SetEndingTriggered(true)
         explosionActive = false
     end
 end
