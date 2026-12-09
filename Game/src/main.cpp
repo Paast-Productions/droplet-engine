@@ -36,7 +36,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
     // Set the script path for where the engine will look for scripts.
     Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/src/Scripts");
 
-    auto boatScene = engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/MainMenu.json");
+    auto boatScene = engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/MainMenu1.json");
     engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/BoatScene.json");
 
 	int timeAccumulator = 0;
@@ -51,7 +51,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
         }
     }
 
-    engine.GetSceneManager().ActivateScene("MainMenu");
+    engine.GetSceneManager().ActivateScene("MainMenu1");
 
     //Do one update without game flags set to prevent physics components landing at (0,0,0)
     switch (engine.Update())

@@ -1,5 +1,5 @@
 local buttonComp = nil
-local menuScene = "MainMenu"
+local menuScene = "MainMenu1"
 local boatScene = "BoatScene"
 
 function OnStart()
