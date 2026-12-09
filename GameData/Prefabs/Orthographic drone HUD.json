@@ -34,7 +34,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 1628,
+                    "id": 1235,
                     "name": "background",
                     "transform": {
                         "position": [
@@ -95,7 +95,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 1629,
+                    "id": 1236,
                     "name": "hp",
                     "transform": {
                         "position": [
@@ -121,7 +121,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 8,
-            "id": 1627,
+            "id": 1234,
             "name": "HP bar",
             "transform": {
                 "position": [
@@ -182,7 +182,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 1631,
+                    "id": 1238,
                     "name": "temperatureText",
                     "transform": {
                         "position": [
@@ -234,7 +234,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 1632,
+                    "id": 1239,
                     "name": "Background",
                     "transform": {
                         "position": [
@@ -260,7 +260,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1630,
+            "id": 1237,
             "name": "TemperatureElement",
             "transform": {
                 "position": [
@@ -315,7 +315,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 1635,
+                            "id": 1242,
                             "name": "FullInventoryText",
                             "transform": {
                                 "position": [
@@ -367,7 +367,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 1636,
+                            "id": 1243,
                             "name": "Background",
                             "transform": {
                                 "position": [
@@ -403,7 +403,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 1634,
+                    "id": 1241,
                     "name": "FullInventory",
                     "transform": {
                         "position": [
@@ -464,7 +464,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 1638,
+                            "id": 1245,
                             "name": "CompactedText",
                             "transform": {
                                 "position": [
@@ -516,7 +516,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 1639,
+                            "id": 1246,
                             "name": "Background",
                             "transform": {
                                 "position": [
@@ -565,7 +565,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 1640,
+                            "id": 1247,
                             "name": "TabText",
                             "transform": {
                                 "position": [
@@ -617,7 +617,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 1641,
+                            "id": 1248,
                             "name": "Tab background",
                             "transform": {
                                 "position": [
@@ -643,7 +643,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 8,
-                    "id": 1637,
+                    "id": 1244,
                     "name": "CompactedInventory",
                     "transform": {
                         "position": [
@@ -679,7 +679,7 @@
                 }
             ],
             "drawLayer": 8,
-            "id": 1633,
+            "id": 1240,
             "name": "InventoryelElement",
             "transform": {
                 "position": [
@@ -737,7 +737,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 1644,
+                            "id": 1251,
                             "name": "returnBackground",
                             "transform": {
                                 "position": [
@@ -786,7 +786,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 1645,
+                            "id": 1252,
                             "name": "returnText",
                             "transform": {
                                 "position": [
@@ -812,7 +812,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1643,
+                    "id": 1250,
                     "name": "ReturnUI",
                     "transform": {
                         "position": [
@@ -848,7 +848,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1642,
+            "id": 1249,
             "name": "ReturnElement",
             "transform": {
                 "position": [
@@ -866,6 +866,305 @@
                     3.0500006675720215,
                     3.0500006675720215,
                     3.0500006675720215
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "aspectRatio": [
+                                    1.0,
+                                    0.5625
+                                ],
+                                "pivotpoint": 4,
+                                "scale": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "size": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "textureDisplatyName": "FreezeEffect_ver3_1",
+                                "textureGUID": 13378112930153838476,
+                                "transparency": false
+                            },
+                            "id": 1,
+                            "type": "UIElementComponent"
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 1254,
+                    "name": "Freeze1",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "aspectRatio": [
+                                    1.0,
+                                    0.5625
+                                ],
+                                "pivotpoint": 4,
+                                "scale": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "size": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "textureDisplatyName": "FreezeEffect_ver3_2",
+                                "textureGUID": 16967291178797757359,
+                                "transparency": false
+                            },
+                            "id": 1,
+                            "type": "UIElementComponent"
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 1255,
+                    "name": "Freeze2",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "aspectRatio": [
+                                    1.0,
+                                    0.5625
+                                ],
+                                "pivotpoint": 4,
+                                "scale": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "size": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "textureDisplatyName": "FreezeEffect_ver3_3",
+                                "textureGUID": 7860564897902025064,
+                                "transparency": false
+                            },
+                            "id": 1,
+                            "type": "UIElementComponent"
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 1256,
+                    "name": "Freeze3",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "aspectRatio": [
+                                    1.0,
+                                    0.5625
+                                ],
+                                "pivotpoint": 4,
+                                "scale": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "size": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "textureDisplatyName": "FreezeEffect_ver3_4",
+                                "textureGUID": 7653706612453229096,
+                                "transparency": false
+                            },
+                            "id": 1,
+                            "type": "UIElementComponent"
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 1257,
+                    "name": "Freeze4",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "aspectRatio": [
+                                    1.0,
+                                    0.5625
+                                ],
+                                "pivotpoint": 4,
+                                "scale": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "size": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "textureDisplatyName": "FreezeEffect_ver3_5",
+                                "textureGUID": 4120819183314893811,
+                                "transparency": false
+                            },
+                            "id": 1,
+                            "type": "UIElementComponent"
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 1258,
+                    "name": "Freeze5",
+                    "transform": {
+                        "position": [
+                            -4.445506310480794e-15,
+                            -7.58575822601415e-07,
+                            -0.0007648468017578125
+                        ],
+                        "rotation": [
+                            1.0,
+                            8.969105670566645e-15,
+                            1.1288346669897579e-18,
+                            1.004368893690313e-14
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "ShowVisualFeedback.lua"
+                    },
+                    "id": 1,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1253,
+            "name": "FreezeElement",
+            "transform": {
+                "position": [
+                    2.597771406173706,
+                    -3.1243805551639525e-06,
+                    49.794189453125
+                ],
+                "rotation": [
+                    -1.9106861004394154e-15,
+                    -4.3711402497592644e-08,
+                    1.0,
+                    4.3711398944878965e-08
+                ],
+                "scale": [
+                    111.36300659179688,
+                    111.36327362060547,
+                    111.36327362060547
                 ]
             },
             "worldSpace": false
@@ -901,7 +1200,7 @@
                     1920,
                     1080
                 ],
-                "targetId": 1454308970628206583
+                "targetId": 2353974655245480494
             },
             "id": 1,
             "type": "CameraComponent"
@@ -942,13 +1241,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1626,
+    "id": 1233,
     "name": "Orthographic drone HUD",
     "transform": {
         "position": [
             0.0,
             0.0,
-            0.0
+            -0.014058291912078857
         ],
         "rotation": [
             1.0,
