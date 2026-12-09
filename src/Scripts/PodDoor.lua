@@ -1,4 +1,5 @@
 local json = require("../Include/json")
+local IntroState = require("Intro.IntroState")
 
 local trans = nil
 local isOpen = false
@@ -11,6 +12,9 @@ local timer = 0.0
 local curvePower = 1.0
 local editorAnimDuration = 1.0
 
+-- Door starts closed and opens after going into engine room
+local openOnIntroSignal = false
+local introOpenDuration = 2.0
 
 function Lerp(a, b, t)
 	return a + (b - a) * t
@@ -23,9 +27,18 @@ end
 
 function OnStart()
     trans = self:GetTransform()
+
+    if openOnIntroSignal then
+        IntroState.Reset()
+        SetDoorClosed()
+    end
 end
 
 function OnUpdate(dt)
+    if openOnIntroSignal and IntroState.OpenPodDoorOnce() then
+        OpenDoor(introOpenDuration)
+    end
+
     if isAnimating then
         if trans == nil then
             trans = self:GetTransform()
@@ -160,7 +173,8 @@ function Serialize()
         state = isOpen,
         openAngle = openAngle,
         closedAngle = closedAngle,
-        curvePower = curvePower
+        curvePower = curvePower,
+        openOnIntroSignal = openOnIntroSignal
     }
     return json.encode(data)
 end

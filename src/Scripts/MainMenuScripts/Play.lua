@@ -1,6 +1,6 @@
 local buttonComp = nil
 local menuScene = "MainMenu"
-local boatScene = "BoatScene"
+local boatScene = "IntroBoatScene" -- intro copy of BoatScene
 
 function OnStart()
 	Input:HideCursor(false)
