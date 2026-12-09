@@ -9,21 +9,14 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Geyser",
                         "meshGUID": 15770750368057616550,
                         "tcs": 0,
@@ -42,7 +35,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1480,
+            "id": 11380,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -141,7 +134,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"outsideTemp\":150,\"damageScaling\":5}",
+                        "data": "{\"temperatureScaling\":0.050000000745058,\"inactiveTimeMax\":20,\"inactiveTimeMin\":12,\"overlayGracePeriod\":0.10000000149012,\"activeTimeMax\":7,\"temperatureChangeRate\":2,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"outsideTemp\":150}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -149,7 +142,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1481,
+            "id": 11381,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -197,6 +190,9 @@
                             0.0
                         ],
                         "bursts": [],
+                        "collisionLayerMask": 65535,
+                        "collisionRaycastEnabled": false,
+                        "collisionRaycastFrequency": 10.0,
                         "colorOverLifetime": [
                             {
                                 "color": [
@@ -414,7 +410,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1511,
+            "id": 11382,
             "name": "Particles",
             "transform": {
                 "position": [
@@ -460,7 +456,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1514,
+            "id": 11383,
             "name": "Light",
             "transform": {
                 "position": [
@@ -486,24 +482,24 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 1479,
+    "id": 11379,
     "name": "VolcanoSmall",
     "transform": {
         "position": [
-            5.0,
-            0.0,
-            0.0
+            47.32661437988281,
+            -3.328263759613037,
+            -46.337913513183594
         ],
         "rotation": [
-            1.0,
-            0.0,
-            0.0,
-            0.0
+            -0.13294705748558044,
+            0.8428738117218018,
+            0.35996007919311523,
+            0.37724989652633667
         ],
         "scale": [
-            1.0,
-            1.0,
-            1.0
+            1.415010929107666,
+            1.4148279428482056,
+            1.414844036102295
         ]
     },
     "worldSpace": false
