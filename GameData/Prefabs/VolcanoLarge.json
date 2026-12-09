@@ -39,10 +39,32 @@
                     },
                     "id": 1,
                     "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "h": 0.0,
+                        "halfExtentsX": 0.0,
+                        "halfExtentsY": 0.0,
+                        "halfExtentsZ": 0.0,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 15770750368057616550,
+                        "motionType": 0,
+                        "offsetX": 0.0,
+                        "offsetY": 0.0,
+                        "offsetZ": 0.0,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 5
+                    },
+                    "id": 2,
+                    "type": "PhysicsComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 32959,
+            "id": 26428,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -141,7 +163,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"outsideTemp\":150,\"damageScaling\":7,\"temperatureChangeRate\":5,\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"overlayGracePeriod\":0.10000000149012}",
+                        "data": "{\"damageScaling\":7,\"temperatureChangeRate\":5,\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":7,\"outsideTemp\":150,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"overlayGracePeriod\":0.10000000149012,\"activeTimeMax\":7}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -166,7 +188,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 32960,
+            "id": 26429,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -431,7 +453,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 32961,
+            "id": 26430,
             "name": "Particles",
             "transform": {
                 "position": [
@@ -477,7 +499,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 32962,
+            "id": 26431,
             "name": "Light",
             "transform": {
                 "position": [
@@ -503,7 +525,7 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 32958,
+    "id": 26427,
     "name": "VolcanoLarge",
     "transform": {
         "position": [
