@@ -77,12 +77,9 @@ function OnUpdate(dt)
 end
 
 function OnTrigger(dt, node)
-    tracy.ZoneBeginN("Lab explosion")
-    
     local player = node:GetPlayerComponent()
     
     if player == nil then
-        tracy.ZoneEnd()
         return
     end
 
@@ -90,7 +87,6 @@ function OnTrigger(dt, node)
 
     if pb == nil then
         print("pb nil?")
-        tracy.ZoneEnd()
         return
     end
 
@@ -98,7 +94,6 @@ function OnTrigger(dt, node)
 
     if registry  == nil then
         print("Item registry is unavailable")
-        tracy.ZoneEnd()
         return
     end
 
@@ -119,8 +114,6 @@ function OnTrigger(dt, node)
         -- Play schhhhh sound
         StartExplosion(node)
     end
-
-    tracy.ZoneEnd()
 end
 
 

@@ -458,7 +458,6 @@ function OnUpdate(dt)
 
         if ladder == nil then
             print("ajsing")
-            tracy.ZoneEnd()
             return
         end
 

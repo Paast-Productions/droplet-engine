@@ -30,19 +30,15 @@ function OnDestroy()
 end
 
 function OnTrigger(dt, node)
-    tracy.ZoneBeginN("BoatEngine OnTrigger")
-
     local player = node:GetPlayerComponent()
 
     if player == nil then
-        tracy.ZoneEnd()
         return
     end
 
     local pb = player:GetPlayerBehaviour()
 
     if pb == nil then
-        tracy.ZoneEnd()
         return
     end
 
@@ -50,7 +46,6 @@ function OnTrigger(dt, node)
 
     if registry == nil then
         print("Item registry is unavailable!")
-        tracy.ZoneEnd()
         return
     end
 
@@ -62,7 +57,6 @@ function OnTrigger(dt, node)
 
     if repairedEngine == nil then
         print("BoatEngine: Engine meshes have not been registered!")
-        tracy.ZoneEnd()
         return
     end
     if (pb:CountItem(InventoryType.Player, repairedPartId) >= 1) or (partReplaced) then
@@ -96,8 +90,6 @@ function OnTrigger(dt, node)
         print("Can't do anything with the engine")
         engineRepairFailedSound:Play()
     end
-                
-    tracy.ZoneEnd()
 end
 
 function RenderUI()
