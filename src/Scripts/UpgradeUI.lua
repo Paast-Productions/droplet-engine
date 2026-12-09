@@ -54,6 +54,10 @@ function TryApplyUpgrade(selectedUpgrade)
     if selectedUpgrade == nil then
         return false
     end
+
+    if upgradeRecipes.IsUpgradeCrafted(selectedUpgrade) then
+        return
+    end
     
     local recipe = upgradeRecipes.GetRecipes(selectedUpgrade)
 
@@ -404,7 +408,11 @@ function StartUI()
     end
 
     for _, tabName in ipairs(availableTabs) do
-        ApplyCheckmark(tabName, false)
+        if upgradeRecipes.IsUpgradeCrafted(tabName) then
+            ApplyCheckmark(tabName, true)    
+        else
+            ApplyCheckmark(tabName, false)
+        end        
     end
 
     selectedUpgrade = "Inventory"
@@ -436,7 +444,7 @@ function OnUpdate(dt)
 
     
 
-    if Input:KeyPressed(Key.Enter) then    
+    if Input:KeyPressed(Key.Enter) or Input:KeyPressed(Key.Space) then    
         if selectedUpgrade ~= "Inventory" then
             if TryApplyUpgrade(selectedUpgrade) then
                 ApplyUpgrade(selectedUpgrade)
@@ -455,6 +463,7 @@ function OnUpdate(dt)
         end
 
         isStarted = false
+        selectedIndex = 1
         ladder:BeginTransition()
     end
 end

@@ -6,21 +6,14 @@
         {
             "active": true,
             "data": {
-                "color": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "colorOverrideEnabled": true,
-                "effectStrength": 1.0,
-                "effectStrengthOverrideEnabled": true,
-                "fs": 5121821445021654134,
-                "fsName": "Light.FS",
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 0,
+                "fsName": "",
                 "gs": 0,
                 "gsName": "",
-                "materialDisplayName": "",
-                "materialGUID": 0,
+                "materialDisplayName": "Underwater",
+                "materialGUID": 8102858456146739519,
                 "meshDisplayName": "Scallop",
                 "meshGUID": 16657662898013156579,
                 "tcs": 0,
@@ -31,21 +24,21 @@
                 "textureGUID": 7597406607391414002,
                 "textureIsRenderTarget": false,
                 "transparent": false,
-                "vs": 7809030845991192100,
-                "vsName": "Base.VS"
+                "vs": 0,
+                "vsName": ""
             },
             "id": 1,
             "type": "MeshComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 16003,
+    "id": 3559,
     "name": "Scallop",
     "transform": {
         "position": [
-            9.198068618774414,
-            -2.0290064811706543,
-            -8.074348449707031
+            16.69247055053711,
+            1.7661542892456055,
+            121.02532958984375
         ],
         "rotation": [
             0.7443128824234009,

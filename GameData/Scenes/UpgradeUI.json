@@ -8,7 +8,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 2333,
+            "id": 5532,
             "name": "Plane",
             "prefab": "Plane.json",
             "transform": {
@@ -64,14 +64,14 @@
                             1920,
                             1080
                         ],
-                        "targetId": 6707786660667632995
+                        "targetId": 8615735366662065061
                     },
                     "id": 1,
                     "type": "CameraComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 2369,
+            "id": 5568,
             "name": "Camera Node",
             "transform": {
                 "position": [

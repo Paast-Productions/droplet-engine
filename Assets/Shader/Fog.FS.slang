@@ -1,4 +1,5 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang";
 
 struct FSInput 
 {
@@ -81,9 +82,9 @@ float4 main(FSInput vertIn) : SV_TARGET
     float3 pos = vertIn.wPos.xyz;
     
     // move input pos with time to create a moving cloud
-    float3 animatedPos = pos * 0.12 + float3(pc.time * 0.1, pc.time * 0.01, pc.time * 0.05);
+    float3 animatedPos = pos * 0.12 + float3(camera.time * 0.1, camera.time * 0.01, camera.time * 0.05);
     float3 normal = normalize(vertIn.fragNormal.xyz);
-    float3 viewDir = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
+    float3 viewDir = normalize(camera.position.xyz - vertIn.wPos.xyz);
 
     // Create a warp value that distort the position to create more of a depth feel
     // instead of solely relying on texture based density
@@ -104,7 +105,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     // lower the first threshold will return 0 and above the second threshold
     // returns 1, meaning that higher first value will lead to more gaps and lower second value
     // leads to more of the cloud fully filled
-    float macroDensity = smoothstep(0.45, 0.75, macroNoise);
+    float macroDensity = smoothstep(0.35, 0.45, macroNoise);
     float detailDensity = smoothstep(0.15, 0.80, detailNoise);
     float density = macroDensity * lerp(0.75, 1.0, detailDensity);
     

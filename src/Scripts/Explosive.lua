@@ -1,5 +1,7 @@
 local InteractableSystem = require("InteractableSystem")
 local MeshToggleSystem = require("MeshToggleSystem")
+local GameFlags = require("GameFlags")
+local UpgradeRecipes = require("UpgradeRecipes")
 
 local bomb
 local bombPlaced = false
@@ -69,6 +71,7 @@ function OnUpdate(dt)
         -- play kaboom 
         local camera = playerNode:GetCameraComponent()
         camera:AddEffect("Noise")
+        GameFlags.SetEndingTriggered(true)
         explosionActive = false
     end
 end
@@ -91,19 +94,10 @@ function OnTrigger(dt, node)
         return
     end
 
-    local registry = pb:GetItemRegistry()
+    local canBomb = UpgradeRecipes.IsUpgradeCrafted("BombUpgrade")
 
-    if registry  == nil then
-        print("Item registry is unavailable")
-        tracy.ZoneEnd()
-        return
-    end
-
-    local bombID = registry:Find("upgrade:bomb")
-
-    if (pb:CountItem(InventoryType.Player, bombID) >= 1 or bombPlaced) then
+    if (canBomb or bombPlaced) then
         print("Bomb placed!")
-        pb:RemoveItem(InventoryType.Player, bombID, 1)
 
         local Children = self:GetChildren()
         for index, value in ipairs(Children) do
