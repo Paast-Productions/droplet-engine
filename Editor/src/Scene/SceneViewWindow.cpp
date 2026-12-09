@@ -1240,6 +1240,9 @@ void SceneViewWindow::RenderGameView()
 		for (const auto &camOwner : camera->GetOverlayCameras())
 		{
 			const auto cam = camOwner.lock()->GetComponent<Droplet::Scene::CameraComponent>();
+			if (!cam)
+				continue;
+			
 			Common::DisplayedTargets::Show(cam->GetTarget().id, {
 				.min = { camViewRectMin.x, camViewRectMin.y },
 				.max = { camViewRectMax.x, camViewRectMax.y }
