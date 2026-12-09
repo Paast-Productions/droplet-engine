@@ -279,7 +279,7 @@
                     "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 3,
             "components": [
                 {
                     "active": true,
@@ -319,6 +319,7 @@
                     "active": true,
                     "data": {
                         "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
                         "h": 0.0,
                         "halfExtentsX": 0.0,
                         "halfExtentsY": 0.0,
@@ -397,7 +398,7 @@
                                     1280,
                                     720
                                 ],
-                                "targetId": 8474380337937759546
+                                "targetId": 1063944798695685274
                             },
                             "id": 1,
                             "type": "CameraComponent"
@@ -545,6 +546,7 @@
                     "active": true,
                     "data": {
                         "friction": 1.0,
+                        "gravityFactor": 1.0,
                         "h": 0.5,
                         "halfExtentsX": 0.0,
                         "halfExtentsY": 0.0,
@@ -614,7 +616,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 3,
                     "components": [
                         {
                             "active": true,
@@ -654,6 +656,7 @@
                             "active": true,
                             "data": {
                                 "friction": 0.20000000298023224,
+                                "gravityFactor": 1.0,
                                 "h": 0.0,
                                 "halfExtentsX": 0.0,
                                 "halfExtentsY": 0.0,
@@ -794,6 +797,7 @@
                             "active": true,
                             "data": {
                                 "friction": 0.20000000298023224,
+                                "gravityFactor": 1.0,
                                 "h": 0.0,
                                 "halfExtentsX": 0.0,
                                 "halfExtentsY": 0.0,
@@ -2797,7 +2801,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 3,
             "components": [
                 {
                     "active": true,
@@ -2932,6 +2936,7 @@
                     "active": true,
                     "data": {
                         "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
                         "h": 0.0,
                         "halfExtentsX": 1.1139999628067017,
                         "halfExtentsY": 1.475000023841858,
@@ -2983,6 +2988,7 @@
                     "active": true,
                     "data": {
                         "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
                         "h": 0.0,
                         "halfExtentsX": 1.1139999628067017,
                         "halfExtentsY": 1.475000023841858,
