@@ -9,10 +9,14 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "TinFish",
                         "meshGUID": 7889729473442955758,
                         "tcs": 0,
@@ -23,15 +27,15 @@
                         "textureGUID": 4141520958137428914,
                         "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 264,
+            "id": 1130,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -50,7 +54,8 @@
                     5.0,
                     5.0
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
@@ -60,7 +65,7 @@
             "data": {
                 "amount": 1,
                 "collectibleType": 0,
-                "itemId": 7
+                "itemId": 4
             },
             "id": 1,
             "type": "CollectibleTypeComponent"
@@ -76,13 +81,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 263,
+    "id": 1129,
     "name": "TinFish",
     "transform": {
         "position": [
-            -11.329045295715332,
-            37.592010498046875,
-            41.56953811645508
+            52.0045051574707,
+            -16.253082275390625,
+            89.27439880371094
         ],
         "rotation": [
             -4.371138828673793e-08,
@@ -95,5 +100,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }

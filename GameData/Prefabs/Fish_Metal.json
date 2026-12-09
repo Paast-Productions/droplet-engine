@@ -9,10 +9,14 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "metal_fish",
                         "meshGUID": 5755047849884764840,
                         "tcs": 0,
@@ -23,15 +27,15 @@
                         "textureGUID": 10717291864087825473,
                         "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 255,
+            "id": 1773,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -50,7 +54,8 @@
                     5.0,
                     5.0
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
@@ -60,7 +65,7 @@
             "data": {
                 "amount": 1,
                 "collectibleType": 0,
-                "itemId": 4
+                "itemId": 2
             },
             "id": 2,
             "type": "CollectibleTypeComponent"
@@ -76,24 +81,25 @@
         }
     ],
     "drawLayer": 1,
-    "id": 254,
+    "id": 1772,
     "name": "Fish_Metal",
     "transform": {
         "position": [
-            -6.108759880065918,
-            15.049015045166016,
-            -27.441314697265625
+            -199.371337890625,
+            19.15508270263672,
+            -211.74078369140625
         ],
         "rotation": [
-            1.9861630562445498e-08,
-            0.0,
-            0.0,
-            1.0
+            1.1529472487836756e-08,
+            0.8142661452293396,
+            -1.6172670314062998e-08,
+            0.5804917812347412
         ],
         "scale": [
-            1.0,
-            1.0,
-            1.0
+            1.0000004768371582,
+            1.000002384185791,
+            1.0000004768371582
         ]
-    }
+    },
+    "worldSpace": false
 }

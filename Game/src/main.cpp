@@ -17,7 +17,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 
     Droplet::EngineConfig config{
         .WindowConfig = {
-            .title = "Drone Boy Journey: Deep Sea Discoveries",
+            .title = "D.R.O.N.E.",
             .width = static_cast<int>(windowSize.x),
             .height = static_cast<int>(windowSize.y)
         },
@@ -119,10 +119,12 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
             break;
         }
 
-        if (Droplet::GameInput::Get().KeyPressed(Droplet::Key::KeyEscape))
+        if (Droplet::GameInput::Get().KeyHeld(Droplet::Key::KeyLCTRL) && 
+            Droplet::GameInput::Get().KeyHeld(Droplet::Key::KeyLALT) && 
+            Droplet::GameInput::Get().KeyPressed(Droplet::Key::KeyEnter))
         {
-            SDL_SetWindowFullscreen(wnd, fullscreen);
             fullscreen = !fullscreen;
+            SDL_SetWindowFullscreen(wnd, fullscreen);
         }
     }
 
