@@ -189,11 +189,8 @@ local function PickNewIdleEyeOffset()
 end
 
 local function UpdateEye(dt, playerPos, distToPlayer)
-    tracy.ZoneBeginN("Triggerfish UpdateEye")
-
     local activeEyeTrans = GetActiveEyeTransform()
     if activeEyeTrans == nil then
-        tracy.ZoneEnd()
         return
     end
 
@@ -235,8 +232,6 @@ local function UpdateEye(dt, playerPos, distToPlayer)
     activeEyeTrans:SetRotation(prevLocalRot, TransformSpace.Local)
     local blend = 1.0 - math.exp(-turnSpeed * dt)
     activeEyeTrans:SlerpRotation(targetLocalRot, blend, TransformSpace.Local)
-
-    tracy.ZoneEnd()
 end
 
 local function IsNodeOrChild(candidate, root)
@@ -292,12 +287,9 @@ local function IsInBlindSpot(origin, targetPos)
 end
 
 local function HasLineOfSight(origin, targetPos, targetNode)
-    tracy.ZoneBeginN("Triggerfish HasLineOfSight")
-
     losBlockerName = "None"
 
     if scene == nil then
-        tracy.ZoneEnd()
         return false
     end
 
@@ -307,7 +299,6 @@ local function HasLineOfSight(origin, targetPos, targetNode)
     local distToTarget = math.sqrt(dx * dx + dy * dy + dz * dz)
 
     if distToTarget < 0.0001 then
-        tracy.ZoneEnd()
         return true
     end
 
@@ -330,21 +321,17 @@ local function HasLineOfSight(origin, targetPos, targetNode)
                     local alongRay = GLM.V3Dot(toHit, dir)
                     if alongRay > 0.2 and alongRay < (distToTarget - 0.5) then
                         losBlockerName = hitNode:GetName()
-                        tracy.ZoneEnd()
                         return false
                     end
                 end
             end
         end
     end
-
-    tracy.ZoneEnd()
+	
     return true
 end
 
 local function NewTargetPoint()
-    tracy.ZoneBeginN("NewTargetPoint")
-
     local theta = math.random() * 2.0 * math.pi
     local phi = math.acos(2.0 * math.random() - 1.0)
     local r = targetRadius * math.random() ^ (1.0 / 3.0)
@@ -356,17 +343,12 @@ local function NewTargetPoint()
     )
 
     targetPoint = GLM.V3Add(orbitPoint, v)
-
-    tracy.ZoneEnd()
 end
 
 local function IsWithinTarget(acceptance)
-    tracy.ZoneBeginN("IsWithinTarget")
-
     local pos = trans:GetPosition(TransformSpace.World)
     local dist = GLM.V3Distance(pos, targetPoint)
 
-    tracy.ZoneEnd()
     return dist <= acceptance
 end
 
@@ -428,8 +410,6 @@ local function Explode()
 end
 
 local function UpdateAI(dt)
-    tracy.ZoneBeginN("Triggerfish UpdateAI")
-
     local pos = trans:GetPosition(TransformSpace.World)
     local playerPos = nil
     local distToPlayer = math.huge
@@ -509,13 +489,9 @@ local function UpdateAI(dt)
             Explode()
         end
     end
-
-    tracy.ZoneEnd()
 end
 
 local function UpdateVelocity(dt)
-    tracy.ZoneBeginN("UpdateVelocity")
-
     local pos = trans:GetPosition(TransformSpace.World)
     local dx = targetPoint.x - pos.x
     local dy = targetPoint.y - pos.y
@@ -526,7 +502,6 @@ local function UpdateVelocity(dt)
         moveSpeed = MoveTowards(moveSpeed, 0.0, moveSpeedRateOfChange * dt)
         turnSpeedX = MoveTowards(turnSpeedX, 0.0, turnSpeedRateOfChange * dt)
         turnSpeedY = MoveTowards(turnSpeedY, 0.0, turnSpeedRateOfChange * dt)
-        tracy.ZoneEnd()
         return
     end
 
@@ -606,13 +581,9 @@ local function UpdateVelocity(dt)
     end
 
     moveSpeed = MoveTowards(moveSpeed, desiredMoveSpeed, activeAccel * dt)
-
-    tracy.ZoneEnd()
 end
 
 local function ApplyVelocity(dt)
-    tracy.ZoneBeginN("ApplyVelocity")
-
     if currentState == State.Charge then
         local remaining = math.max(chargeTargetDistance - chargeDistanceTraveled, 0.0)
         local step = math.min(moveSpeed * dt, remaining)
@@ -630,13 +601,10 @@ local function ApplyVelocity(dt)
 
     local toRotateX = GLM.AngleAxis(worldUp, turnSpeedX * dt)
     trans:Rotate(toRotateX, TransformSpace.World)
-
-    tracy.ZoneEnd()
 end
 
 
 function OnStart()
-    tracy.ZoneBeginN("Triggerfish OnStart")
     jit.on()
     jit.flush()
 
@@ -650,15 +618,10 @@ function OnStart()
 
     orbitPoint = trans:GetPosition(TransformSpace.World)
     NewTargetPoint()
-
-    tracy.ZoneEnd()
 end
 
 function OnUpdate(dt)
-    tracy.ZoneBeginN("Triggerfish OnUpdate")
-
     if not alive then
-        tracy.ZoneEnd()
         return
     end
 
@@ -673,13 +636,9 @@ function OnUpdate(dt)
         UpdateVelocity(dt)
         ApplyVelocity(dt)
     end
-
-    tracy.ZoneEnd()
 end
 
 function RenderUI()
-    tracy.ZoneBeginN("Triggerfish RenderUI")
-
     if trans == nil then
         trans = self:GetTransform()
     end
@@ -770,8 +729,6 @@ function RenderUI()
             DebugDraw.DrawRay(Ray.new(fishPos, GLM.V3MulF(coneRight, detectRadius)), coneColor, true)
         end
     end
-
-    tracy.ZoneEnd()
 end
 
 function OnDestroy()

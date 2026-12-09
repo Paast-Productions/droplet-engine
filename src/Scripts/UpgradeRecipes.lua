@@ -35,27 +35,29 @@ UpgradeRecipes.recipes = {
     },
 
     RangeUpgrade = {
-        Wood = 5
+        Wood = 6
     },
 
     RangeUpgrade2 = {
-        Tin = 2
+        Copper = 7,
+        Tin = 9
     },
 
     PressureUpgrade = {
         Copper = 3,
-        Metal = 3
+        Metal = 8
     },
 
     PressureUpgrade2 = {
-        Wood = 1,
-        Metal = 1,
-        Tin = 1,
-        Copper = 1,
+        Wood = 10,
+        Metal = 3,
+        Tin = 3,
+        Copper = 3,
         Goo = 1
     },
 
     BombUpgrade = {
+        Goo = 1,
         ExplosiveShell = 1,
         Gunpowder = 1
     }

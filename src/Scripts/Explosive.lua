@@ -2,9 +2,9 @@ local InteractableSystem = require("InteractableSystem")
 local MeshToggleSystem = require("MeshToggleSystem")
 local GameFlags = require("GameFlags")
 local UpgradeRecipes = require("UpgradeRecipes")
+local ExplosiveButtonSystem = require("ExplosiveButtonSystem")
 
 local bomb
-local bombPlaced = false
 
 local explosionActive = false
 local explosionTimer = 0.0
@@ -77,12 +77,9 @@ function OnUpdate(dt)
 end
 
 function OnTrigger(dt, node)
-    tracy.ZoneBeginN("Lab explosion")
-    
     local player = node:GetPlayerComponent()
     
     if player == nil then
-        tracy.ZoneEnd()
         return
     end
 
@@ -90,13 +87,14 @@ function OnTrigger(dt, node)
 
     if pb == nil then
         print("pb nil?")
-        tracy.ZoneEnd()
         return
     end
 
     local canBomb = UpgradeRecipes.IsUpgradeCrafted("BombUpgrade")
 
-    if (canBomb or bombPlaced) then
+    ExplosiveButtonSystem.SetCanExplode(canBomb)
+    
+    if (canBomb and Input:KeyPressed(Key.E)) then
         print("Bomb placed!")
 
         local Children = self:GetChildren()
@@ -110,8 +108,6 @@ function OnTrigger(dt, node)
         -- Play schhhhh sound
         StartExplosion(node)
     end
-
-    tracy.ZoneEnd()
 end
 
 

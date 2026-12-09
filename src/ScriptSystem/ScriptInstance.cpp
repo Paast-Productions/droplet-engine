@@ -14,6 +14,7 @@ ScriptInstance::ScriptInstance(Scene::Node *p_owner, GameInput &p_input, LuaStat
 	m_scriptPath(p_scriptPath)
 {
 	ZoneScoped;
+	ZoneText(p_scriptPath.c_str(), p_scriptPath.size());
 
 	if (m_owner) 
 	{
@@ -48,10 +49,11 @@ ScriptInstance::~ScriptInstance()
 
 void ScriptInstance::OnStart()
 {
-	ZoneScoped;
-
 	if (m_onStart.valid())
 	{
+		ZoneScoped;
+		ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
+
 		sol::protected_function_result result = m_onStart();
 
 		if (!result.valid())
@@ -66,6 +68,9 @@ void ScriptInstance::OnUpdate(float p_deltaTime)
 {
 	if (m_onUpdate.valid())
 	{
+		ZoneScoped;
+		ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
+
 		sol::protected_function_result result = m_onUpdate(p_deltaTime);
 
 		if (!result.valid())
@@ -78,10 +83,11 @@ void ScriptInstance::OnUpdate(float p_deltaTime)
 
 void Droplet::Script::ScriptInstance::OnDestroy()
 {
-	ZoneScoped;
-
 	if (m_onDestroy.valid())
 	{
+		ZoneScoped;
+		ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
+
 		sol::protected_function_result result = m_onDestroy();
 		if (!result.valid())
 		{
@@ -103,6 +109,9 @@ void ScriptInstance::OnTriggerStay(float p_deltaTime, const std::shared_ptr<Drop
 {
 	if (m_onTriggerStay.valid())
 	{
+		ZoneScoped;
+		ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
+
 		sol::protected_function_result result = m_onTriggerStay(p_deltaTime, p_otherNode);
 		if (!result.valid())
 		{
@@ -114,9 +123,11 @@ void ScriptInstance::OnTriggerStay(float p_deltaTime, const std::shared_ptr<Drop
 
 void ScriptInstance::OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
 {
-	ZoneScoped;
 	if (m_onTriggerEnter.valid())
 	{
+		ZoneScoped;
+		ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
+
 		sol::protected_function_result result = m_onTriggerEnter(p_deltaTime, p_otherNode);
 		if (!result.valid())
 		{
@@ -128,9 +139,11 @@ void ScriptInstance::OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Dro
 
 void ScriptInstance::OnTriggerExit(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode)
 {
-	ZoneScoped;
 	if (m_onTriggerExit.valid())
 	{
+		ZoneScoped;
+		ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
+
 		sol::protected_function_result result = m_onTriggerExit(p_deltaTime, p_otherNode);
 		if (!result.valid())
 		{
@@ -147,6 +160,9 @@ std::string ScriptInstance::OnSerialize()
 	{
 		return std::string();
 	}
+
+	ZoneScoped;
+	ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
 
 	sol::protected_function_result result = serializeFunction();
 	if (!result.valid())
@@ -166,6 +182,9 @@ void ScriptInstance::OnDeserialize(const std::string &p_data)
 		return;
 	}
 
+	ZoneScoped;
+	ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
+
 	sol::protected_function_result result = deserializeFunction(p_data);
 	if (!result.valid())
 	{
@@ -176,12 +195,13 @@ void ScriptInstance::OnDeserialize(const std::string &p_data)
 
 bool ScriptInstance::Reload(sol::load_result &p_script)
 {
-	ZoneScoped;
-
 	if (!p_script.valid())
 	{
 		return false;
 	}
+
+	ZoneScoped;
+	ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
 
 	sol::protected_function scriptFunction = p_script;
 
@@ -214,6 +234,9 @@ void ScriptInstance::RenderInternalUI()
 	{
 		return;
 	}
+
+	ZoneScoped;
+	ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
 
 	sol::protected_function_result result = renderUI();
 
