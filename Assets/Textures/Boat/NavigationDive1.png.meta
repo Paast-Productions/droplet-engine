@@ -1,8 +1,8 @@
 {
     "resources": [
         {
-            "displayName": "NavigationLeave",
-            "guid": 5659577391378364423,
+            "displayName": "NavigationDive1",
+            "guid": 6756978276888116349,
             "loadFlags": 3,
             "loadSettings": {
                 "filter": 0,
@@ -13,7 +13,7 @@
                 "wrap_u": 2,
                 "wrap_v": 2
             },
-            "sourceName": "NavigationLeave",
+            "sourceName": "NavigationDive1",
             "type": 1
         }
     ]
