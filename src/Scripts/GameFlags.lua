@@ -1,7 +1,19 @@
-
+--[[
+    Flags to mark player progress in the game
+]]
 local GameFlags = {}
 
+local introFinished = false -- this makes more sense if we're using functions to check the state of flags
+
 GameFlags.engineRepaired = false
+
+function GameFlags.IsIntroFinished()
+    return introFinished
+end
+
+function GameFlags.SetIntroFinished(state)
+    introFinished = state
+end
 
 function GameFlags.RepairEngine()
     GameFlags.engineRepaired = true 

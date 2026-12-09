@@ -32,13 +32,10 @@ end
 
 -- Checks if player controls are allowed and flags first input
 function MovementModifiers.CanMove(anyKeyHeld)
-    if not MovementModifiers.hasControl then
-        return false
-    end
     if anyKeyHeld then
         MovementModifiers.receivedFirstInput = true
     end
-    return MovementModifiers.receivedFirstInput
+    return MovementModifiers.hasControl and MovementModifiers.receivedFirstInput
 end
 
 function MovementModifiers.SetSlow(multiplier)

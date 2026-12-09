@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Lever",
+            "guid": 6577983136977320724,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Lever",
+            "type": 3
+        }
+    ]
+}

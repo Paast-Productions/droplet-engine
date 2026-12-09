@@ -73,7 +73,7 @@ float4 main(FSInput vertIn) : SV_TARGET
         totalLighting += lighting * coneAttenuation;
     }
 
-    const float3 lighting = 0.1 + totalLighting;
+    const float3 lighting = 0.02 + totalLighting;
     color.xyz *= lighting;
 
     return color;

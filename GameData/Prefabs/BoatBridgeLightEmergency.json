@@ -1,0 +1,156 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": false,
+                    "data": {
+                        "color": [
+                            0.9019607901573181,
+                            0.07516337931156158,
+                            0.07516337931156158
+                        ],
+                        "innerAngle": 60.0,
+                        "intensity": 0.800000011920929,
+                        "outerAngle": 89.0,
+                        "range": 3.0,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 3206,
+            "name": "Pointlight",
+            "transform": {
+                "position": [
+                    -0.003316449001431465,
+                    5.5670738220214844e-05,
+                    -0.15624487400054932
+                ],
+                "rotation": [
+                    1.0,
+                    2.9802322387695313e-08,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0000001192092896,
+                    1.0000001192092896
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.9019607901573181,
+                            0.07516337931156158,
+                            0.07516337931156158
+                        ],
+                        "innerAngle": 60.0,
+                        "intensity": 1.0,
+                        "outerAngle": 89.0,
+                        "range": 2.299999952316284,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 3207,
+            "name": "Pointlight",
+            "transform": {
+                "position": [
+                    -0.0121194738894701,
+                    0.014224052429199219,
+                    0.14799284934997559
+                ],
+                "rotation": [
+                    1.0,
+                    2.9802322387695313e-08,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0000001192092896,
+                    1.0000001192092896
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.5
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrength": 1.0,
+                "effectStrengthOverrideEnabled": true,
+                "fs": 13680123319807966343,
+                "fsName": "Base.FS",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
+                "meshDisplayName": "Wall_Lamp",
+                "meshGUID": 16838197134552661534,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "WallLamp",
+                "textureGUID": 5818360496612006174,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 3205,
+    "name": "BoatBridgeLightEmergency",
+    "transform": {
+        "position": [
+            -1.300802243697774e-09,
+            1.8228288888931274,
+            -1.2294427156448364
+        ],
+        "rotation": [
+            -4.371138828673793e-08,
+            1.3027008857350924e-15,
+            1.0,
+            2.9802322387695313e-08
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "worldSpace": false
+}

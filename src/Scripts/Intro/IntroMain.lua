@@ -10,27 +10,30 @@
 ]]
 
 
+local PodDoor = require("PodDoor")
 local MovementModifiers = require("MovementModifiers")
 local Await = require("Utils.Await")
+local GameFlags = require("GameFlags")
 
 local intro = nil
 
-
 -- Blocks player control and sets player position
 local function IntroSequence()
-    print("Intro started...")
+    print("Intro started, awaiting first player input...")
+    MovementModifiers.SetHasControl(false)
 
-    -- TODO: get player position, place them in the scene
-
-    print("Awaiting first player input...")
+    -- Wait for player input
     Await.Until(MovementModifiers.GetReceivedFirstInput)
-
     print("Got first input, waiting...")
 
-    Await.Seconds(2.0)
-    print("Finished waiting!")
+    Await.Seconds(3.0)
+    MovementModifiers.SetHasControl(true)
 
+    -- Don't continue until intro is done
+    Await.Until(GameFlags.IsIntroFinished == true)
     print("Intro finished")
+
+    -- TODO: post intro stuff
 end
 
 
