@@ -13,7 +13,7 @@
             "active": true,
             "collisionLayerMask": 33,
             "drawLayer": 1,
-            "id": 1,
+            "id": 1586,
             "name": "Drone",
             "prefab": "Drone.json",
             "transform": {
@@ -33,7 +33,8 @@
                     1.0000039339065552,
                     1.0000039339065552
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -46,10 +47,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Divesite2",
                                 "meshGUID": 3907574364783263975,
                                 "tcs": 0,
@@ -90,7 +95,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 16,
+                    "id": 1615,
                     "name": "mapMesh",
                     "transform": {
                         "position": [
@@ -109,13 +114,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 15,
+            "id": 1614,
             "name": "Map",
             "transform": {
                 "position": [
@@ -134,7 +140,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -147,10 +154,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 9759910495874114300,
                                 "fsName": "FreezeZone.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Sphere",
                                 "meshGUID": 4479448817565862415,
                                 "tcs": 0,
@@ -169,7 +180,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 18,
+                    "id": 1617,
                     "name": "Freeze",
                     "transform": {
                         "position": [
@@ -188,7 +199,8 @@
                             -0.9887398481369019,
                             -1.000000238418579
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -196,10 +208,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 9759910495874114300,
                         "fsName": "FreezeZone.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Sphere",
                         "meshGUID": 4479448817565862415,
                         "tcs": 0,
@@ -268,7 +284,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 17,
+            "id": 1616,
             "name": "Freeze",
             "transform": {
                 "position": [
@@ -287,7 +303,8 @@
                     58.05243682861328,
                     109.09617614746094
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -300,10 +317,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -344,7 +365,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 20,
+                    "id": 1619,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -363,7 +384,8 @@
                             0.2966226637363434,
                             0.32099997997283936
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -373,10 +395,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -417,7 +443,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 21,
+                    "id": 1620,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -436,7 +462,8 @@
                             0.2966233193874359,
                             0.3210000693798065
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -446,10 +473,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -490,7 +521,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 22,
+                    "id": 1621,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -509,7 +540,8 @@
                             1.0000017881393433,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -522,10 +554,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -566,7 +602,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 24,
+                            "id": 1623,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -585,7 +621,8 @@
                                     1.100000023841858,
                                     1.099998950958252
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -595,10 +632,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -639,7 +680,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 25,
+                            "id": 1624,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -658,7 +699,8 @@
                                     1.000001072883606,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -668,10 +710,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -712,7 +758,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 26,
+                            "id": 1625,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -731,7 +777,8 @@
                                     0.7975791096687317,
                                     0.7975782752037048
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -741,10 +788,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -785,7 +836,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 27,
+                            "id": 1626,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -804,7 +855,8 @@
                                     1.000001072883606,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -814,10 +866,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -858,7 +914,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 28,
+                            "id": 1627,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -877,13 +933,14 @@
                                     1.0000003576278687,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 23,
+                    "id": 1622,
                     "name": "StalagmiteGroup",
                     "transform": {
                         "position": [
@@ -902,7 +959,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -912,10 +970,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -956,7 +1018,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 29,
+                    "id": 1628,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -975,7 +1037,8 @@
                             1.0000017881393433,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -988,10 +1051,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -1032,7 +1099,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 31,
+                            "id": 1630,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1051,7 +1118,8 @@
                                     1.0999999046325684,
                                     1.1000032424926758
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1061,10 +1129,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -1105,7 +1177,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 32,
+                            "id": 1631,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1124,7 +1196,8 @@
                                     1.000001072883606,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1134,10 +1207,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -1178,7 +1255,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 33,
+                            "id": 1632,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1197,7 +1274,8 @@
                                     0.7975791096687317,
                                     0.7975782752037048
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1207,10 +1285,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -1251,7 +1333,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 34,
+                            "id": 1633,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1270,7 +1352,8 @@
                                     1.000001072883606,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1280,10 +1363,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -1324,7 +1411,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 35,
+                            "id": 1634,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1343,13 +1430,14 @@
                                     1.0000003576278687,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 30,
+                    "id": 1629,
                     "name": "StalagmiteGroup",
                     "transform": {
                         "position": [
@@ -1368,7 +1456,8 @@
                             0.9999997615814209,
                             1.0000067949295044
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -1381,10 +1470,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -1425,7 +1518,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 37,
+                            "id": 1636,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1444,7 +1537,8 @@
                                     1.0999999046325684,
                                     1.1000032424926758
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1454,10 +1548,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -1498,7 +1596,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 38,
+                            "id": 1637,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1517,7 +1615,8 @@
                                     1.000001072883606,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1527,10 +1626,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -1571,7 +1674,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 39,
+                            "id": 1638,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1590,7 +1693,8 @@
                                     0.7975791096687317,
                                     0.7975782752037048
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1600,10 +1704,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -1644,7 +1752,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 40,
+                            "id": 1639,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1663,7 +1771,8 @@
                                     1.000001072883606,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -1673,10 +1782,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -1717,7 +1830,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 41,
+                            "id": 1640,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -1736,13 +1849,14 @@
                                     1.0000003576278687,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 36,
+                    "id": 1635,
                     "name": "StalagmiteGroup",
                     "transform": {
                         "position": [
@@ -1761,7 +1875,8 @@
                             1.0000102519989014,
                             1.0000075101852417
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -1771,10 +1886,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -1815,7 +1934,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 42,
+                    "id": 1641,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -1824,17 +1943,18 @@
                             -15.97585678100586
                         ],
                         "rotation": [
-                            0.965290904045105,
-                            0.20880907773971558,
-                            0.05811762064695358,
-                            0.1457207053899765
+                            0.9652910232543945,
+                            0.20880910754203796,
+                            0.05811762809753418,
+                            0.1457207202911377
                         ],
                         "scale": [
                             0.3260117471218109,
                             0.3260125517845154,
                             0.32600003480911255
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -1844,10 +1964,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -1888,7 +2012,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 43,
+                    "id": 1642,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -1907,7 +2031,8 @@
                             0.5910263061523438,
                             0.591000497341156
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -1917,10 +2042,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -1961,7 +2090,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 44,
+                    "id": 1643,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -1980,7 +2109,8 @@
                             0.32601234316825867,
                             0.32600000500679016
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -1993,10 +2123,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -2037,7 +2171,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 46,
+                            "id": 1645,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2056,7 +2190,8 @@
                                     1.0999999046325684,
                                     1.1000032424926758
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2066,10 +2201,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -2110,7 +2249,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 47,
+                            "id": 1646,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2129,7 +2268,8 @@
                                     1.000001072883606,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2139,10 +2279,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -2183,7 +2327,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 48,
+                            "id": 1647,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2202,7 +2346,8 @@
                                     0.7975791096687317,
                                     0.7975784540176392
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2212,10 +2357,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -2256,7 +2405,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 49,
+                            "id": 1648,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2275,7 +2424,8 @@
                                     1.000001072883606,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -2285,10 +2435,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "stalagmite",
                                         "meshGUID": 1518041753389223745,
                                         "tcs": 0,
@@ -2329,7 +2483,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 50,
+                            "id": 1649,
                             "name": "Stalagmite",
                             "transform": {
                                 "position": [
@@ -2348,13 +2502,14 @@
                                     0.5750000476837158,
                                     0.5749996900558472
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 45,
+                    "id": 1644,
                     "name": "StalagmiteGroup",
                     "transform": {
                         "position": [
@@ -2373,7 +2528,8 @@
                             0.8100021481513977,
                             0.8100008368492126
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -2383,10 +2539,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -2427,7 +2587,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 51,
+                    "id": 1650,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -2446,7 +2606,8 @@
                             0.50001060962677,
                             0.5411023497581482
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -2456,10 +2617,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -2500,7 +2665,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 52,
+                    "id": 1651,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -2509,17 +2674,18 @@
                             21.988834381103516
                         ],
                         "rotation": [
-                            0.9994943141937256,
+                            0.9994944334030151,
                             0.0,
                             0.0,
-                            0.03179784491658211
+                            0.031797848641872406
                         ],
                         "scale": [
                             0.6370000243186951,
                             0.6370000243186951,
                             0.6370000243186951
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -2529,10 +2695,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -2573,7 +2743,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 53,
+                    "id": 1652,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -2592,7 +2762,8 @@
                             2.1030068397521973,
                             2.102942943572998
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -2602,10 +2773,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -2646,7 +2821,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 54,
+                    "id": 1653,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -2665,7 +2840,8 @@
                             2.7380056381225586,
                             2.7379002571105957
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -2675,10 +2851,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -2719,7 +2899,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 55,
+                    "id": 1654,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -2738,7 +2918,8 @@
                             2.323106288909912,
                             2.3229992389678955
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -2748,10 +2929,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -2792,7 +2977,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 56,
+                    "id": 1655,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -2811,7 +2996,8 @@
                             1.7150546312332153,
                             1.7149990797042847
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -2821,10 +3007,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -2865,7 +3055,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 57,
+                    "id": 1656,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -2884,7 +3074,8 @@
                             6.040000915527344,
                             5.634532928466797
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -2894,10 +3085,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -2938,7 +3133,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 58,
+                    "id": 1657,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -2947,17 +3142,18 @@
                             60.46546173095703
                         ],
                         "rotation": [
-                            -0.03560983017086983,
-                            0.09853938221931458,
-                            0.003528534434735775,
-                            0.9944896697998047
+                            -0.03560982644557953,
+                            0.09853936731815338,
+                            0.0035285339690744877,
+                            0.9944895505905151
                         ],
                         "scale": [
                             5.520064353942871,
                             6.182042598724365,
                             5.766995906829834
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -2967,10 +3163,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -3011,7 +3211,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 59,
+                    "id": 1658,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -3030,7 +3230,8 @@
                             7.054807662963867,
                             5.766997814178467
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -3040,10 +3241,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "stalagmite",
                                 "meshGUID": 1518041753389223745,
                                 "tcs": 0,
@@ -3084,7 +3289,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 60,
+                    "id": 1659,
                     "name": "Stalagmite",
                     "transform": {
                         "position": [
@@ -3103,13 +3308,14 @@
                             6.758206367492676,
                             3.687001943588257
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 19,
+            "id": 1618,
             "name": "Stalagmites",
             "transform": {
                 "position": [
@@ -3128,7 +3334,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -3137,7 +3344,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 62,
+                    "id": 1661,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -3157,13 +3364,14 @@
                             0.8000102639198303,
                             0.8000101447105408
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 66,
+                    "id": 1665,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -3183,13 +3391,14 @@
                             0.724999725818634,
                             0.7250004410743713
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 70,
+                    "id": 1669,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -3209,13 +3418,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 74,
+                    "id": 1673,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -3235,13 +3445,14 @@
                             1.000001072883606,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 78,
+                    "id": 1677,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -3261,13 +3472,14 @@
                             1.000001072883606,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 82,
+                    "id": 1681,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -3287,13 +3499,14 @@
                             0.5750006437301636,
                             0.5750002861022949
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 86,
+                    "id": 1685,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -3313,13 +3526,14 @@
                             0.6750016808509827,
                             0.675000011920929
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 90,
+                    "id": 1689,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -3339,13 +3553,14 @@
                             0.6500006318092346,
                             0.6499996185302734
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 94,
+                    "id": 1693,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -3355,23 +3570,24 @@
                             -46.337913513183594
                         ],
                         "rotation": [
-                            -0.13294705748558044,
-                            0.8428738117218018,
-                            0.35996007919311523,
-                            0.37724989652633667
+                            -0.13294707238674164,
+                            0.8428739309310913,
+                            0.3599601089954376,
+                            0.37724995613098145
                         ],
                         "scale": [
                             1.415010929107666,
                             1.4148279428482056,
                             1.414844036102295
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 98,
+                    "id": 1697,
                     "name": "VolcanoWeak",
                     "prefab": "VolcanoWeak.json",
                     "transform": {
@@ -3391,13 +3607,14 @@
                             1.2880018949508667,
                             1.2880128622055054
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 61,
+            "id": 1660,
             "name": "Volcanos",
             "transform": {
                 "position": [
@@ -3416,7 +3633,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -3426,10 +3644,14 @@
                 {
                     "active": false,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Cube",
                         "meshGUID": 17470227938033865898,
                         "tcs": 0,
@@ -3490,7 +3712,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"inactiveTimeMax\":0,\"overlayGracePeriod\":0.10000000149012,\"activeTimeMax\":7,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"outsideTemp\":100,\"inactiveTimeMin\":0}",
+                        "data": "{\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"overlayGracePeriod\":0.10000000149012,\"outsideTemp\":100,\"damageScaling\":5,\"temperatureChangeRate\":2}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -3498,7 +3720,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 102,
+            "id": 1701,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -3507,17 +3729,18 @@
                     -114.20114135742188
                 ],
                 "rotation": [
-                    0.9999988675117493,
-                    -1.1805424549038435e-07,
-                    0.0015633796574547887,
-                    -7.459121320607665e-07
+                    0.9999987483024597,
+                    -1.1805423127952963e-07,
+                    0.001563379424624145,
+                    -7.459120183739287e-07
                 ],
                 "scale": [
                     8.802632331848145,
                     11.990438461303711,
                     9.782594680786133
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -3527,10 +3750,14 @@
                 {
                     "active": false,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Cube",
                         "meshGUID": 17470227938033865898,
                         "tcs": 0,
@@ -3591,7 +3818,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"inactiveTimeMax\":0,\"overlayGracePeriod\":0.10000000149012,\"activeTimeMax\":7,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"outsideTemp\":100,\"inactiveTimeMin\":0}",
+                        "data": "{\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"overlayGracePeriod\":0.10000000149012,\"outsideTemp\":100,\"damageScaling\":5,\"temperatureChangeRate\":2}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -3599,7 +3826,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 103,
+            "id": 1702,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -3608,17 +3835,18 @@
                     -122.90802764892578
                 ],
                 "rotation": [
-                    0.9999988675117493,
-                    -1.1806957900262205e-07,
-                    0.0015637477627024055,
-                    -7.459624953298771e-07
+                    0.9999987483024597,
+                    -1.1806956479176733e-07,
+                    0.0015637475298717618,
+                    -7.459623816430394e-07
                 ],
                 "scale": [
                     8.802632331848145,
                     11.990438461303711,
                     9.782594680786133
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -3628,10 +3856,14 @@
                 {
                     "active": false,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Cube",
                         "meshGUID": 17470227938033865898,
                         "tcs": 0,
@@ -3692,7 +3924,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"inactiveTimeMax\":0,\"overlayGracePeriod\":0.10000000149012,\"activeTimeMax\":7,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"outsideTemp\":100,\"inactiveTimeMin\":0}",
+                        "data": "{\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"overlayGracePeriod\":0.10000000149012,\"outsideTemp\":100,\"damageScaling\":5,\"temperatureChangeRate\":2}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -3700,7 +3932,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 104,
+            "id": 1703,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -3709,17 +3941,18 @@
                     -46.03512954711914
                 ],
                 "rotation": [
-                    0.9999988675117493,
-                    -1.181055182541968e-07,
-                    0.0015645449748262763,
-                    -7.462164148819284e-07
+                    0.9999987483024597,
+                    -1.1810550404334208e-07,
+                    0.0015645447419956326,
+                    -7.462163011950906e-07
                 ],
                 "scale": [
                     8.802632331848145,
                     7.686854362487793,
                     9.782594680786133
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -3735,10 +3968,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "seamine.001",
                                         "meshGUID": 8095405391756856163,
                                         "tcs": 0,
@@ -3757,7 +3994,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 107,
+                            "id": 1706,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -3776,7 +4013,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3829,7 +4067,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 108,
+                            "id": 1707,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -3848,7 +4086,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -3858,10 +4097,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5327152176202975995,
                                         "fsName": "Chain.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "chain.001",
                                         "meshGUID": 7700901020418319947,
                                         "tcs": 0,
@@ -3880,7 +4123,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 109,
+                            "id": 1708,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -3889,9 +4132,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002252221107483,
+                                    0.9002253413200378,
                                     0.0,
-                                    0.4354245364665985,
+                                    0.4354245960712433,
                                     0.0
                                 ],
                                 "scale": [
@@ -3899,13 +4142,14 @@
                                     8.69805908203125,
                                     0.9999997615814209
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 106,
+                    "id": 1705,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -3924,13 +4168,14 @@
                             1.1169999837875366,
                             1.1169999837875366
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 110,
+                    "id": 1709,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3950,13 +4195,14 @@
                             1.510000228881836,
                             1.510000228881836
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 114,
+                    "id": 1713,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3976,13 +4222,14 @@
                             1.8899985551834106,
                             1.8899985551834106
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 118,
+                    "id": 1717,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -4002,7 +4249,8 @@
                             1.4229995012283325,
                             1.4229995012283325
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -4015,10 +4263,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "seamine.001",
                                         "meshGUID": 8095405391756856163,
                                         "tcs": 0,
@@ -4037,7 +4289,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 123,
+                            "id": 1722,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -4056,7 +4308,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4109,7 +4362,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 124,
+                            "id": 1723,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -4128,7 +4381,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4138,10 +4392,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5327152176202975995,
                                         "fsName": "Chain.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "chain.001",
                                         "meshGUID": 7700901020418319947,
                                         "tcs": 0,
@@ -4160,7 +4418,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 125,
+                            "id": 1724,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -4169,9 +4427,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002252221107483,
+                                    0.9002253413200378,
                                     0.0,
-                                    0.4354245364665985,
+                                    0.4354245960712433,
                                     0.0
                                 ],
                                 "scale": [
@@ -4179,13 +4437,14 @@
                                     4.136442184448242,
                                     0.9999998211860657
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 122,
+                    "id": 1721,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -4204,7 +4463,8 @@
                             1.6679983139038086,
                             1.6679983139038086
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -4217,10 +4477,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "seamine.001",
                                         "meshGUID": 8095405391756856163,
                                         "tcs": 0,
@@ -4239,7 +4503,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 127,
+                            "id": 1726,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -4258,7 +4522,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4311,7 +4576,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 128,
+                            "id": 1727,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -4330,7 +4595,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4340,10 +4606,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5327152176202975995,
                                         "fsName": "Chain.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "chain.001",
                                         "meshGUID": 7700901020418319947,
                                         "tcs": 0,
@@ -4362,7 +4632,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 129,
+                            "id": 1728,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -4381,13 +4651,14 @@
                                     5.883631229400635,
                                     0.9999997019767761
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 126,
+                    "id": 1725,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -4406,13 +4677,14 @@
                             1.2749998569488525,
                             1.2749998569488525
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 130,
+                    "id": 1729,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -4432,7 +4704,8 @@
                             1.320000171661377,
                             1.320000171661377
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -4445,10 +4718,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "seamine.001",
                                         "meshGUID": 8095405391756856163,
                                         "tcs": 0,
@@ -4467,7 +4744,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 135,
+                            "id": 1734,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -4486,7 +4763,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4539,7 +4817,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 136,
+                            "id": 1735,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -4558,7 +4836,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4568,10 +4847,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5327152176202975995,
                                         "fsName": "Chain.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "chain.001",
                                         "meshGUID": 7700901020418319947,
                                         "tcs": 0,
@@ -4590,7 +4873,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 137,
+                            "id": 1736,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -4599,9 +4882,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002252221107483,
+                                    0.9002253413200378,
                                     0.0,
-                                    0.4354245364665985,
+                                    0.4354245960712433,
                                     0.0
                                 ],
                                 "scale": [
@@ -4609,13 +4892,14 @@
                                     7.881413459777832,
                                     0.9999995231628418
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 134,
+                    "id": 1733,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -4634,13 +4918,14 @@
                             1.2369999885559082,
                             1.2370002269744873
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 138,
+                    "id": 1737,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -4660,13 +4945,14 @@
                             1.7150003910064697,
                             1.7150003910064697
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 142,
+                    "id": 1741,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -4686,13 +4972,14 @@
                             1.377000331878662,
                             1.377000331878662
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 146,
+                    "id": 1745,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -4712,13 +4999,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 150,
+                    "id": 1749,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -4738,13 +5026,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 154,
+                    "id": 1753,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -4764,7 +5053,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -4777,10 +5067,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "seamine.001",
                                         "meshGUID": 8095405391756856163,
                                         "tcs": 0,
@@ -4799,7 +5093,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 159,
+                            "id": 1758,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -4818,7 +5112,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4871,7 +5166,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 160,
+                            "id": 1759,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -4890,7 +5185,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -4900,10 +5196,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5327152176202975995,
                                         "fsName": "Chain.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "chain.001",
                                         "meshGUID": 7700901020418319947,
                                         "tcs": 0,
@@ -4922,7 +5222,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 161,
+                            "id": 1760,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -4931,9 +5231,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002253413200378,
+                                    0.9002252221107483,
                                     0.0,
-                                    0.4354245960712433,
+                                    0.4354245364665985,
                                     0.0
                                 ],
                                 "scale": [
@@ -4941,13 +5241,14 @@
                                     7.129273414611816,
                                     0.9999997615814209
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 158,
+                    "id": 1757,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -4966,7 +5267,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -4979,10 +5281,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "seamine.001",
                                         "meshGUID": 8095405391756856163,
                                         "tcs": 0,
@@ -5001,7 +5307,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 163,
+                            "id": 1762,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -5020,7 +5326,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -5073,7 +5380,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 164,
+                            "id": 1763,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -5092,7 +5399,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -5102,10 +5410,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5327152176202975995,
                                         "fsName": "Chain.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "chain.001",
                                         "meshGUID": 7700901020418319947,
                                         "tcs": 0,
@@ -5124,7 +5436,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 165,
+                            "id": 1764,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -5133,9 +5445,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002253413200378,
+                                    0.9002252221107483,
                                     0.0,
-                                    0.4354245960712433,
+                                    0.4354245364665985,
                                     0.0
                                 ],
                                 "scale": [
@@ -5143,13 +5455,14 @@
                                     8.863097190856934,
                                     0.9999997615814209
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 162,
+                    "id": 1761,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -5168,7 +5481,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5181,10 +5495,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "seamine.001",
                                         "meshGUID": 8095405391756856163,
                                         "tcs": 0,
@@ -5203,7 +5521,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 167,
+                            "id": 1766,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -5222,7 +5540,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -5275,7 +5594,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 168,
+                            "id": 1767,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -5294,7 +5613,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -5304,10 +5624,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5327152176202975995,
                                         "fsName": "Chain.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "chain.001",
                                         "meshGUID": 7700901020418319947,
                                         "tcs": 0,
@@ -5326,7 +5650,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 169,
+                            "id": 1768,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -5335,9 +5659,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002252817153931,
+                                    0.9002251625061035,
                                     0.0,
-                                    0.43542471528053284,
+                                    0.43542465567588806,
                                     0.0
                                 ],
                                 "scale": [
@@ -5345,13 +5669,14 @@
                                     7.093327045440674,
                                     0.9999998211860657
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 166,
+                    "id": 1765,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -5370,13 +5695,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 170,
+                    "id": 1769,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5396,13 +5722,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 174,
+                    "id": 1773,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5422,13 +5749,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 178,
+                    "id": 1777,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5448,13 +5776,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 182,
+                    "id": 1781,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5474,13 +5803,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 186,
+                    "id": 1785,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5500,13 +5830,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 190,
+                    "id": 1789,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5526,13 +5857,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 194,
+                    "id": 1793,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5552,7 +5884,8 @@
                             2.2230024337768555,
                             2.2230024337768555
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5565,10 +5898,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "seamine.001",
                                         "meshGUID": 8095405391756856163,
                                         "tcs": 0,
@@ -5587,7 +5924,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 199,
+                            "id": 1798,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -5606,7 +5943,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -5659,7 +5997,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 200,
+                            "id": 1799,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -5678,7 +6016,8 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -5688,10 +6027,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5327152176202975995,
                                         "fsName": "Chain.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "chain.001",
                                         "meshGUID": 7700901020418319947,
                                         "tcs": 0,
@@ -5710,7 +6053,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 201,
+                            "id": 1800,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -5729,13 +6072,14 @@
                                     5.932192325592041,
                                     0.9999996423721313
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 198,
+                    "id": 1797,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -5754,13 +6098,14 @@
                             1.4149997234344482,
                             1.4149997234344482
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 202,
+                    "id": 1801,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -5780,7 +6125,8 @@
                             1.7719992399215698,
                             1.7719992399215698
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -5793,10 +6139,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "seamine.001",
                                         "meshGUID": 8095405391756856163,
                                         "tcs": 0,
@@ -5815,7 +6165,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 207,
+                            "id": 1806,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -5834,7 +6184,8 @@
                                     3.2269983291625977,
                                     3.2269983291625977
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -5887,7 +6238,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 208,
+                            "id": 1807,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -5906,7 +6257,8 @@
                                     3.2269999980926514,
                                     3.226999521255493
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -5916,10 +6268,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5327152176202975995,
                                         "fsName": "Chain.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "chain.001",
                                         "meshGUID": 7700901020418319947,
                                         "tcs": 0,
@@ -5938,7 +6294,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 209,
+                            "id": 1808,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -5947,9 +6303,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002252221107483,
+                                    0.9002253413200378,
                                     0.0,
-                                    0.4354245364665985,
+                                    0.4354245960712433,
                                     0.0
                                 ],
                                 "scale": [
@@ -5957,13 +6313,14 @@
                                     11.731026649475098,
                                     1.058872938156128
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 206,
+                    "id": 1805,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -5982,13 +6339,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 105,
+            "id": 1704,
             "name": "mines",
             "transform": {
                 "position": [
@@ -6007,132 +6365,46 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "children": [
                 {
                     "active": true,
-                    "children": [],
                     "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Cube",
-                                "meshGUID": 15104664662864096133,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "amount": 1,
-                                "collectibleType": 1,
-                                "itemId": 0
-                            },
-                            "id": 2,
-                            "type": "CollectibleTypeComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "CollectibleItem.lua"
-                            },
-                            "id": 3,
-                            "type": "ScriptComponent"
-                        }
-                    ],
                     "drawLayer": 1,
-                    "id": 211,
+                    "id": 1810,
                     "name": "freeze upgrade",
+                    "prefab": "freeze upgrade.json",
                     "transform": {
                         "position": [
                             -48.828712463378906,
-                            44.5105094909668,
+                            42.83943176269531,
                             68.42991638183594
                         ],
                         "rotation": [
-                            1.0,
-                            0.0,
+                            0.7071067094802856,
+                            0.7071068286895752,
                             0.0,
                             0.0
                         ],
                         "scale": [
-                            0.17800000309944153,
-                            0.17800000309944153,
-                            0.17800000309944153
+                            0.9929999709129333,
+                            0.9929339289665222,
+                            0.9929339289665222
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
-                    "children": [],
                     "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Cube",
-                                "meshGUID": 15104664662864096133,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "amount": 1,
-                                "collectibleType": 1,
-                                "itemId": 0
-                            },
-                            "id": 2,
-                            "type": "CollectibleTypeComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "CollectibleItem.lua"
-                            },
-                            "id": 3,
-                            "type": "ScriptComponent"
-                        }
-                    ],
                     "drawLayer": 1,
-                    "id": 212,
+                    "id": 1811,
                     "name": "bomb part 1",
+                    "prefab": "bomb part 1.json",
                     "transform": {
                         "position": [
                             27.732135772705078,
@@ -6150,59 +6422,16 @@
                             0.17800000309944153,
                             0.17800000309944153
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
-                    "children": [],
                     "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "meshDisplayName": "Cube",
-                                "meshGUID": 15104664662864096133,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "White",
-                                "textureGUID": 13855953862202670664,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "amount": 1,
-                                "collectibleType": 1,
-                                "itemId": 0
-                            },
-                            "id": 2,
-                            "type": "CollectibleTypeComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "CollectibleItem.lua"
-                            },
-                            "id": 3,
-                            "type": "ScriptComponent"
-                        }
-                    ],
                     "drawLayer": 1,
-                    "id": 213,
+                    "id": 1812,
                     "name": "Depth upgrade",
+                    "prefab": "Depth upgrade.json",
                     "transform": {
                         "position": [
                             -39.97685241699219,
@@ -6220,13 +6449,14 @@
                             0.17800000309944153,
                             0.17800000309944153
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 210,
+            "id": 1809,
             "name": "upgrades",
             "transform": {
                 "position": [
@@ -6245,13 +6475,14 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 214,
+            "id": 1813,
             "name": "Stone",
             "prefab": "Stone.json",
             "transform": {
@@ -6271,13 +6502,14 @@
                     6.918283939361572,
                     7.206110000610352
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 215,
+            "id": 1814,
             "name": "Stone",
             "prefab": "Stone.json",
             "transform": {
@@ -6297,13 +6529,14 @@
                     8.329326629638672,
                     8.6758394241333
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 216,
+            "id": 1815,
             "name": "Stone",
             "prefab": "Stone.json",
             "transform": {
@@ -6323,13 +6556,14 @@
                     8.329338073730469,
                     8.67581558227539
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 217,
+            "id": 1816,
             "name": "Stone",
             "prefab": "Stone.json",
             "transform": {
@@ -6349,7 +6583,8 @@
                     11.005921363830566,
                     11.46373176574707
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -6358,7 +6593,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 219,
+                    "id": 1818,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6378,13 +6613,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 221,
+                    "id": 1820,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6404,13 +6640,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 223,
+                    "id": 1822,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6430,13 +6667,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 225,
+                    "id": 1824,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6456,13 +6694,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 227,
+                    "id": 1826,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6482,13 +6721,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 229,
+                    "id": 1828,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6508,13 +6748,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 231,
+                    "id": 1830,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6534,13 +6775,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 233,
+                    "id": 1832,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6560,13 +6802,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 235,
+                    "id": 1834,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6586,13 +6829,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 237,
+                    "id": 1836,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6612,13 +6856,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 239,
+                    "id": 1838,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6638,13 +6883,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 241,
+                    "id": 1840,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6664,13 +6910,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 243,
+                    "id": 1842,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6690,13 +6937,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 245,
+                    "id": 1844,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6716,13 +6964,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 247,
+                    "id": 1846,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6742,13 +6991,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 249,
+                    "id": 1848,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6768,13 +7018,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 251,
+                    "id": 1850,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6794,13 +7045,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 253,
+                    "id": 1852,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -6820,13 +7072,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 255,
+                    "id": 1854,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -6846,13 +7099,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 257,
+                    "id": 1856,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -6872,13 +7126,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 259,
+                    "id": 1858,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -6898,13 +7153,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 261,
+                    "id": 1860,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -6924,13 +7180,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 263,
+                    "id": 1862,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -6950,13 +7207,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 265,
+                    "id": 1864,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -6976,13 +7234,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 267,
+                    "id": 1866,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -7002,13 +7261,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 269,
+                    "id": 1868,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -7028,13 +7288,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 218,
+            "id": 1817,
             "name": "Fish",
             "transform": {
                 "position": [
@@ -7053,7 +7314,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -7082,7 +7344,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 272,
+                    "id": 1871,
                     "name": "CaveLight",
                     "transform": {
                         "position": [
@@ -7101,7 +7363,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -7127,7 +7390,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 273,
+                    "id": 1872,
                     "name": "CaveLight",
                     "transform": {
                         "position": [
@@ -7146,13 +7409,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 271,
+            "id": 1870,
             "name": "Lights",
             "transform": {
                 "position": [
@@ -7171,7 +7435,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -7194,7 +7459,7 @@
                                 "obbOffX0": 0.0,
                                 "obbOffY0": 0.0,
                                 "obbOffZ0": 0.0,
-                                "obbRotX0": 0.5427972674369812,
+                                "obbRotX0": 0.542797327041626,
                                 "obbRotY0": -0.684169352054596,
                                 "obbRotZ0": 5.7686055043859596e-08,
                                 "scaleTriggersWithNode": false
@@ -7251,6 +7516,10 @@
                                     0.0,
                                     0.0
                                 ],
+                                "aspectRange": [
+                                    1.0,
+                                    1.0
+                                ],
                                 "billboardOffset": [
                                     0.0,
                                     0.0
@@ -7277,7 +7546,6 @@
                                     }
                                 ],
                                 "coneAngle": 25.0,
-                                "debugDraw": false,
                                 "direction": [
                                     0.0,
                                     0.0,
@@ -7298,10 +7566,6 @@
                                 "gravityModifier": 0.0,
                                 "gsDisplayName": "Particle.GS",
                                 "gsGUID": 698209572438075209,
-                                "heightRange": [
-                                    0.10000000149011612,
-                                    0.10000000149011612
-                                ],
                                 "inheritVelocity": 0.0,
                                 "lifetimeRange": [
                                     1.0,
@@ -7394,6 +7658,11 @@
                                     ],
                                     "type": 0
                                 },
+                                "sizeRange": [
+                                    0.10000000149011612,
+                                    0.10000000149011612
+                                ],
+                                "sortIterations": 10,
                                 "speedRange": [
                                     5.0,
                                     5.0
@@ -7466,18 +7735,14 @@
                                     "type": 0
                                 },
                                 "vsDisplayName": "Particle.VS",
-                                "vsGUID": 697027261207849031,
-                                "widthRange": [
-                                    0.10000000149011612,
-                                    0.10000000149011612
-                                ]
+                                "vsGUID": 697027261207849031
                             },
                             "id": 4,
                             "type": "ParticleEmitterComponent"
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 275,
+                    "id": 1874,
                     "name": "CurrentHazard",
                     "transform": {
                         "position": [
@@ -7496,13 +7761,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 274,
+            "id": 1873,
             "name": "Currents",
             "transform": {
                 "position": [
@@ -7521,13 +7787,14 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 276,
+            "id": 1875,
             "name": "TinFish",
             "prefab": "TinFish.json",
             "transform": {
@@ -7547,7 +7814,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -7560,10 +7828,14 @@
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 5121821445021654134,
                                 "fsName": "Light.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Pod_Exterior",
                                 "meshGUID": 7445482948709711179,
                                 "tcs": 0,
@@ -7604,7 +7876,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 279,
+                    "id": 1878,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -7623,7 +7895,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -7636,10 +7909,14 @@
                                 {
                                     "active": true,
                                     "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
                                         "fs": 5121821445021654134,
                                         "fsName": "Light.FS",
                                         "gs": 0,
                                         "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
                                         "meshDisplayName": "Pod_Door",
                                         "meshGUID": 10773550875263732350,
                                         "tcs": 0,
@@ -7680,7 +7957,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 281,
+                            "id": 1880,
                             "name": "Door",
                             "transform": {
                                 "position": [
@@ -7699,13 +7976,14 @@
                                     1.0,
                                     1.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 280,
+                    "id": 1879,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -7724,7 +8002,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 },
                 {
                     "active": true,
@@ -7732,7 +8011,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 282,
+                    "id": 1881,
                     "name": "InteractionButton",
                     "transform": {
                         "position": [
@@ -7751,7 +8030,8 @@
                             4.0,
                             4.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -7759,8 +8039,8 @@
                 {
                     "active": true,
                     "data": {
-                        "button": 282,
-                        "drone": 1,
+                        "button": 1881,
+                        "drone": 1586,
                         "hasTransitionPeriod": false,
                         "reach": 1.0,
                         "targetSceneName": "BoatScene"
@@ -7770,7 +8050,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 278,
+            "id": 1877,
             "name": "DivesitePod",
             "transform": {
                 "position": [
@@ -7789,7 +8069,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -7800,7 +8081,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 300,
+                    "id": 1883,
                     "name": "RangeLimit",
                     "transform": {
                         "position": [
@@ -7819,13 +8100,14 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 299,
+            "id": 1882,
             "name": "RangeLimits",
             "transform": {
                 "position": [
@@ -7844,7 +8126,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -7858,7 +8141,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 303,
+                            "id": 1886,
                             "name": "Zone",
                             "transform": {
                                 "position": [
@@ -7877,7 +8160,8 @@
                                     15.0,
                                     15.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         },
                         {
                             "active": true,
@@ -7885,7 +8169,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 304,
+                            "id": 1887,
                             "name": "Zone",
                             "transform": {
                                 "position": [
@@ -7904,13 +8188,14 @@
                                     15.0,
                                     15.0
                                 ]
-                            }
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 302,
+                    "id": 1885,
                     "name": "Range_0",
                     "transform": {
                         "position": [
@@ -7929,7 +8214,8 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
             "collisionLayerMask": 1,
@@ -7937,7 +8223,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"maxNoise\":1,\"drawAreas\":true,\"sampleCount\":128,\"previewRange\":0,\"showLockedAreas\":true,\"fadeDistance\":5}",
+                        "data": "{\"drawAreas\":true,\"sampleCount\":128,\"previewRange\":0,\"showLockedAreas\":true,\"fadeDistance\":5,\"maxNoise\":1}",
                         "filepath": "RangeLimit.lua"
                     },
                     "id": 1,
@@ -7945,7 +8231,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 301,
+            "id": 1884,
             "name": "PlayableArea",
             "transform": {
                 "position": [
@@ -7964,7 +8250,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "version": 1

@@ -13,7 +13,7 @@ local fishNames = {
     "Wood",
     "Tin",
     "Copper",
-    "Eye",
+    "Goo",
     "ExplosiveShell",
     "Gunpowder"
 }
@@ -445,7 +445,7 @@ function OnUpdate(dt)
         end
     end
 
-    if Input:KeyPressed(Key.Escape) then
+    if Input:KeyPressed(Key.Q) then
         local ladder = self:GetLadderComponent()
 
         if ladder == nil then
