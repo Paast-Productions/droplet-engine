@@ -1,5 +1,7 @@
 local json = require("../Include/json")
 
+local deathTimer = 0
+
 local player = nil
 local playerBehaviour = nil
 local playerCam = nil
@@ -263,6 +265,16 @@ function OnUpdate(dt)
     noise = noise * noise * (3.0 - 2.0 * noise)
 
     playerCam:SetEffectAmount("Noise", noise * maxNoise)
+
+    -- Death timer
+    if clearance == 0 then
+        deathTimer = deathTimer + dt
+
+        -- Player lost connection
+        if deathTimer > 3 then
+            playerBehaviour:GetPlayerNode():GetHealthComponent():SetHealth(0)
+        end
+    end
 end
 
 -- Called to render variables in the script
