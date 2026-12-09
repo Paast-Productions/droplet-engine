@@ -44,8 +44,8 @@ local eyeIdleOffsetY = 0.0
 local eyeLookTarget = Vec3.new(0.0, 0.0, 0.0)
 
 -- Detection
-local detectRadius = 20.0
-local chargeRadius = 11.0      -- Starts windup when player enters this range
+local detectRadius = 30.0
+local chargeRadius = 15.0      -- Starts windup when player enters this range
 local playerHitRadius = 2.0    -- Explodes mid-charge if it rams within this distance of the player
 local blindSpotAngle = 120.0   -- Total rear blind-spot cone in degrees
 local inBlindSpot = false
