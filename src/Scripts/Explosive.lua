@@ -5,7 +5,6 @@ local UpgradeRecipes = require("UpgradeRecipes")
 local ExplosiveButtonSystem = require("ExplosiveButtonSystem")
 
 local bomb
-local bombPlaced = false
 
 local explosionActive = false
 local explosionTimer = 0.0
@@ -98,8 +97,8 @@ function OnTrigger(dt, node)
     local canBomb = UpgradeRecipes.IsUpgradeCrafted("BombUpgrade")
 
     ExplosiveButtonSystem.SetCanExplode(canBomb)
-
-    if (canBomb or bombPlaced) then
+    
+    if (canBomb and Input:KeyPressed(Key.E)) then
         print("Bomb placed!")
 
         local Children = self:GetChildren()
