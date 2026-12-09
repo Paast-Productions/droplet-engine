@@ -1,0 +1,75 @@
+{
+    "active": true,
+    "children": [],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 5121821445021654134,
+                "fsName": "Light.FS",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
+                "meshDisplayName": "Heater",
+                "meshGUID": 8880141286548241035,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "heater",
+                "textureGUID": 8784862394630778150,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "amount": 1,
+                "collectibleType": 1,
+                "itemId": 10
+            },
+            "id": 2,
+            "type": "CollectibleTypeComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "CollectibleItem.lua"
+            },
+            "id": 3,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 1810,
+    "name": "freeze upgrade",
+    "transform": {
+        "position": [
+            -48.828712463378906,
+            42.83943176269531,
+            68.42991638183594
+        ],
+        "rotation": [
+            0.7071067094802856,
+            0.7071068286895752,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            0.9929999709129333,
+            0.9929339289665222,
+            0.9929339289665222
+        ]
+    },
+    "worldSpace": false
+}
