@@ -94,19 +94,10 @@ function OnTrigger(dt, node)
         return
     end
 
-    local registry = pb:GetItemRegistry()
-
-    if registry  == nil then
-        print("Item registry is unavailable")
-        tracy.ZoneEnd()
-        return
-    end
-
     local canBomb = UpgradeRecipes.IsUpgradeCrafted("BombUpgrade")
 
     if (canBomb or bombPlaced) then
         print("Bomb placed!")
-        pb:RemoveItem(InventoryType.Player, bombID, 1)
 
         local Children = self:GetChildren()
         for index, value in ipairs(Children) do
