@@ -97,6 +97,7 @@ function OnTrigger(dt, node)
 
     local canBomb = UpgradeRecipes.IsUpgradeCrafted("BombUpgrade")
 
+    ExplosiveButtonSystem.SetCanExplode(canBomb)
 
     if (canBomb or bombPlaced) then
         print("Bomb placed!")
