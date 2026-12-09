@@ -71,12 +71,6 @@ function OnStart()
 end
 
 function OnUpdate()
-    
-    if GameFlags.GetEngineRepairStatus() == true then
-        print("true")
-    else
-        print("false")
-    end
 
     if (GameFlags.GetEngineRepairStatus() == true and Updated == false) then
         Updated = true
