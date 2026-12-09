@@ -81,7 +81,7 @@ local mouseSmoothTime = 0.04         -- seconds, 0 = raw input
 local smoothDX = 0.0
 local smoothDY = 0.0
 
-local pulseChargeFrames = 0
+local pulseChargeTime = 0
 local maxVelocityDifference = 0.5
 local lastVelocity = Vec3.new(0.0, 0.0, 0.0)
 
@@ -253,7 +253,7 @@ function ReleasePulse()
     -- FOV punch on release
     fovKick = Lerp(minFovKick, maxFovKick, chargeT) * pulseFailFovKickModifier
 
-    pulseChargeFrames = 0
+    pulseChargeTime = 0
     pulseCharging = false
     pulseChargeTime = 0.0
     hasLatchedDirection = false
@@ -270,7 +270,7 @@ function ReleasePulse()
 end
 
 function UpdatePulseJet(dt)
-    pulseChargeFrames = pulseChargeFrames + 1
+    pulseChargeTime = pulseChargeTime + dt
 
     if not MovementModifiers.GetAllowPulse() then
         return
@@ -343,7 +343,7 @@ function CheckIfVelocityChanged()
     local velocityDiff = GLM.V3Sub(currentVelocity, lastVelocity)
     lastVelocity = currentVelocity
 
-    local pulseChargeLeniency = pulseChargeFrames < 100 
+    local pulseChargeLeniency = pulseChargeTime < 1.0
 
     local velocityDiffLength = GLM.V3Length(velocityDiff)
     if velocityDiffLength > maxVelocityDifference and not pulseChargeLeniency then

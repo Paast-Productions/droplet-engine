@@ -50,15 +50,16 @@ end
 local function FindCamera(node)
     local camera = node:GetCameraComponent()
 
-    if camera then
-        return camera
-    end
-
     for _, child in ipairs(node:GetChildren()) do
         camera = FindCamera(child)
-        if camera then
+        if child:GetName() == "PipeOverlay" then
+            camera = FindCamera(child)
             return camera
         end
+    end
+
+    if camera then
+        return camera
     end
 
     return nil
