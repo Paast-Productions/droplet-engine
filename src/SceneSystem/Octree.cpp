@@ -817,30 +817,43 @@ void Octree::RemoveFromTreeNode(const Node *p_node, const Math::AABB *p_placemen
 		return;
 	}
 
-	// Remove target Node from local storage if present
-	std::erase_if(p_treeNode->nodes, [p_node](const std::weak_ptr<Node> &node) { return node.lock().get() == p_node; });
+	// AddToTreeNode only routes a node into children that intersect its fat placement, and that placement
+	// is overwritten only after removal, so children it doesn't touch can be skipped
+	const auto placementIt = m_placements.find(const_cast<Node *>(p_node));
+	const AABB *placement = placementIt != m_placements.end() ? &placementIt->second.fatBounds : nullptr;
 
-	// Recurse down if subdivided. Insertion only routes a Node into children that intersect its placement bounds,
-	// so children that do not intersect them cannot contain it.
-	if (p_treeNode->isSubdivided)
-	{
-		for (std::unique_ptr<TreeNode> &child : p_treeNode->children)
+	// Recursive lambda; one Tracy zone per removal instead of one per octant
+	const auto removeRecursive = [&](const auto &self, const std::unique_ptr<TreeNode> &treeNode) {
+		std::erase_if(treeNode->nodes, [p_node](const std::weak_ptr<Node> &node) {
+			// Also drops expired entries, which would otherwise linger until the next merge
+			const auto locked = node.lock();
+			return locked == nullptr || locked.get() == p_node;
+		});
+
+		if (!treeNode->isSubdivided)
+		{
+			return;
+		}
+
+		for (const std::unique_ptr<TreeNode> &child : treeNode->children)
 		{
 			if (child == nullptr)
 			{
 				continue;
 			}
 
-			if (p_placementBounds != nullptr && Intersects(*p_placementBounds, child->octant) == IntersectType::None)
+			if (placement != nullptr && Intersects(*placement, child->octant) == IntersectType::None)
 			{
 				continue;
 			}
 
-			RemoveFromTreeNode(p_node, p_placementBounds, child);
+			self(self, child);
 		}
 
-		TryMerge(p_treeNode);
-	}
+		TryMerge(treeNode);
+	};
+
+	removeRecursive(removeRecursive, p_treeNode);
 }
 
 void Octree::SubdivideOctant(const AABB &p_parentOctant, std::array<AABB, 8> &p_childOctants)
