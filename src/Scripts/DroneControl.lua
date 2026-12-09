@@ -17,8 +17,8 @@ local keyUp      = Key.Space   -- was Key.SPACE in one place, Key.Space in anoth
 local keyDown    = Key.LCTRL   -- was Key.CTRL in one place, Key.LCTRL in another
 
 -- Movement settings
-local maxSpeed = 20.0
-local acceleration = 10.0     -- speeding up along the input direction
+local maxSpeed = 8.0
+local acceleration = 8.0     -- speeding up along the input direction
 local deceleration = 6.0     -- no input: slowing to a stop
 local braking = 6.0          -- input opposes current motion: turning around
 

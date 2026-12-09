@@ -124,7 +124,7 @@ function OnTrigger(dt, node)
             local damagePerSecond = 1.0 +
                 damageScaling * freezeSeverity * freezeSeverity
 
-            --health:TakeDamage(damagePerSecond * dt)
+            health:TakeDamage(damagePerSecond * dt)
         end
 
         -- Prevent immediate recovery after leaving the hazard.

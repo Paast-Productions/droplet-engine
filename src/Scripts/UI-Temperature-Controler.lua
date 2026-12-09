@@ -8,7 +8,7 @@ function UpdateElement(droneTemperature)
     local freezeResistance = playerBehaviour:GetFreezeResistance()
     local heatResistance = playerBehaviour:GetHeatResistance()
 
-    if(droneTemperature < -freezeResistance) then
+    if(droneTemperature < -freezeResistance/4) then
         textElement:SetColor(0.4,0.4,1,1)
     elseif droneTemperature > heatResistance then
         textElement:SetColor(0.8,0,0,1)
@@ -41,6 +41,9 @@ end
 -- Called every frame
 function OnUpdate(dt)
     local droneTemp = playerBehaviour:GetDroneTemp()
+    if droneTemp < 0 then
+        droneTemp = droneTemp/4
+    end
     if droneTemp ~= lastTemp then
         UpdateElement(droneTemp)
     end
