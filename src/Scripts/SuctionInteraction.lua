@@ -229,7 +229,7 @@ end
 
 function UpdateSuctionSound()
     
-   if Input:KeyHeld(Key.E) then
+   if Input:MouseHeld(Mouse.LMB) then
         if not playingSucction then
             audioplayerSucction:Play()
             playingSucction = true
@@ -297,7 +297,7 @@ end
 function OnUpdate(dt)
     UpdateSuctionSound()
 
-    if not Input:KeyHeld(Key.E) then
+    if not Input:MouseHeld(Mouse.LMB) then
         SuctionCancel()
         return
     else
