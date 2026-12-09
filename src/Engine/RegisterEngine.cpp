@@ -14,6 +14,8 @@
 #include <SceneSystem/Components/TextComponent.hpp>
 #include <SceneSystem/Components/LightComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIPanelComponent.hpp>
 
 #include <SceneSystem/BehaviourRegistry.hpp>
 #include <SceneSystem/Behaviours/ScriptBehaviour.hpp>
@@ -37,6 +39,8 @@ namespace Droplet
 		Droplet::Scene::ComponentRegistry::RegisterComponent("LightComponent", []() { return std::make_unique<Droplet::Scene::LightComponent>(); });
 		Droplet::Scene::ComponentRegistry::RegisterComponent("TextComponent", []() { return std::make_unique<Droplet::Scene::TextComponent>(); });
 		Droplet::Scene::ComponentRegistry::RegisterComponent("UIElementComponent", []() { return std::make_unique<Droplet::Scene::UIElementComponent>(); });
+		Droplet::Scene::ComponentRegistry::RegisterComponent("UIButtonComponent", []() {return std::make_unique<Droplet::Scene::UIButtonComponent>(); });
+		Droplet::Scene::ComponentRegistry::RegisterComponent("UIPanelComponent", []() {return std::make_unique<Droplet::Scene::UIPanelComponent>(); });
 	}
 
 	void RegisterEngineBehaviours()

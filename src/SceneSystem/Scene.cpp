@@ -5,6 +5,8 @@
 
 #include <utility>
 #include <stdexcept>
+#include <algorithm>
+#include <string_view>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <iostream>
 #include <EngineFlags.hpp>
@@ -541,18 +543,33 @@ std::weak_ptr<Droplet::Physics> Scene::GetPhysics()
 
 std::shared_ptr<Node> Scene::LoadNodeFromFile(const std::string& p_filepath, std::optional<glm::vec3> p_overridePosition)
 {
-    nlohmann::json json = Droplet::Core::JsonIO::ReadRecursive(std::filesystem::path(ROOT_PATH "/GameData/Prefabs"), p_filepath);
+	std::string relativePath = p_filepath;
+	std::replace(relativePath.begin(), relativePath.end(), '\\', '/');
+
+	const std::size_t gameDataPrefixPosition = relativePath.find("GameData/Prefabs/");
+	if (gameDataPrefixPosition != std::string::npos)
+	{
+		relativePath.erase(0, gameDataPrefixPosition + std::string_view("GameData/Prefabs/").size());
+	}
+	else if (relativePath.starts_with("Prefabs/"))
+	{
+		relativePath.erase(0, std::string_view("Prefabs/").size());
+	}
+
+	const std::filesystem::path prefabRoot(ROOT_PATH "/GameData/Prefabs");
+	const std::filesystem::path exactPath = prefabRoot / relativePath;
+	nlohmann::json json;
+	if (std::filesystem::is_regular_file(exactPath))
+	{
+		json = Droplet::Core::JsonIO::Read(exactPath.string());
+	}
+	else
+	{
+		json = Droplet::Core::JsonIO::ReadRecursive(prefabRoot, relativePath);
+	}
 
     SceneSerializer serializer;
 	auto node = serializer.DeserializeLonsesomeNode(json, *this, p_overridePosition);
-
-	std::string relativePath = p_filepath;
-
-	// If path is not relative to the Prefabs directory, remove everything before the Prefabs directory
-	if (relativePath.find("Prefabs/") != std::string::npos || relativePath.find("Prefabs\\") != std::string::npos)
-	{
-		relativePath = relativePath.substr(relativePath.find("Prefabs") + 8);
-	}
 
 	node->SetPrefabPath(relativePath);
 
