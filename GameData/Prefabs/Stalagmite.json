@@ -8,12 +8,12 @@
             "data": {
                 "colorOverrideEnabled": false,
                 "effectStrengthOverrideEnabled": false,
-                "fs": 5121821445021654134,
-                "fsName": "Light.FS",
+                "fs": 0,
+                "fsName": "",
                 "gs": 0,
                 "gsName": "",
-                "materialDisplayName": "",
-                "materialGUID": 0,
+                "materialDisplayName": "Underwater",
+                "materialGUID": 8102858456146739519,
                 "meshDisplayName": "stalagmite",
                 "meshGUID": 1518041753389223745,
                 "tcs": 0,
@@ -34,44 +34,45 @@
             "active": true,
             "data": {
                 "friction": 0.20000000298023224,
+                "gravityFactor": 1.0,
                 "h": 0.0,
                 "halfExtentsX": 1.0403525829315186,
                 "halfExtentsY": 2.5,
                 "halfExtentsZ": 0.9603040218353271,
                 "layer": 0,
                 "mass": 1.0,
-                "meshGUID": 0,
+                "meshGUID": 1518041753389223745,
                 "motionType": 0,
-                "offsetX": -0.04035252332687378,
-                "offsetY": 2.5,
-                "offsetZ": 0.03969600796699524,
+                "offsetX": 0.0,
+                "offsetY": 0.0,
+                "offsetZ": 0.0,
                 "r": 0.0,
                 "restitution": 0.0,
-                "shapeType": 1
+                "shapeType": 4
             },
             "id": 2,
             "type": "PhysicsComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 7701,
+    "id": 11713,
     "name": "Stalagmite",
     "transform": {
         "position": [
-            27.521650314331055,
-            -24.737335205078125,
-            207.50045776367188
+            -0.38843727111816406,
+            -0.9532136917114258,
+            1.0486297607421875
         ],
         "rotation": [
-            -0.03578575700521469,
+            0.999993085861206,
             0.0,
             0.0,
-            0.9993594884872437
+            -0.0037196949124336243
         ],
         "scale": [
-            1.0000017881393433,
-            1.0000017881393433,
-            1.0
+            1.100000023841858,
+            1.100000023841858,
+            1.099998950958252
         ]
     },
     "worldSpace": false
