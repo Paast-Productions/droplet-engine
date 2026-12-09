@@ -71,7 +71,7 @@ function OnStart()
 end
 
 function OnUpdate()
-    
+
     if (GameFlags.GetEngineRepairStatus() == true and Updated == false) then
         Updated = true
 

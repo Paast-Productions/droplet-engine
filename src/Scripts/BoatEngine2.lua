@@ -2,7 +2,6 @@ local InteractableSystem = require("InteractableSystem")
 local MeshToggleSystem = require("MeshToggleSystem")
 local GameFlags = require("GameFlags")
 
-local brokenEngine
 local repairedEngine
 
 local partReplaced = false;
@@ -23,6 +22,7 @@ function OnStart()
         print("Unable to find repair failed sound emitter")
         return
     end
+
 end
 
 function OnDestroy()
@@ -55,8 +55,6 @@ function OnTrigger(dt, node)
     end
 
     local repairedPartId = registry:Find("upgrade:repaired_engine_part")
-    local woodId = registry:Find("resource:wood")
-    local metalId = registry:Find("resource:metal")
 
     if repairedEngine == nil then
         repairedEngine = MeshToggleSystem.GetByName("wheel")
@@ -76,10 +74,9 @@ function OnTrigger(dt, node)
             partReplaced = true
         end
 
-        if((pb:CountItem(InventoryType.Player, woodId) >= 10) and (pb:CountItem(InventoryType.Player, metalId) >= 10) and (GameFlags.GetEngineRepairStatus() == false)) then
+        if (GameFlags.GetEngineRepairStatus() == false) then
             engineRepairSound:Play()
-            pb:RemoveItem(InventoryType.Player, woodId, 10)
-            pb:RemoveItem(InventoryType.Player, metalId, 10)
+
             local Children = self:GetChildren()
             for index, value in ipairs(Children) do
                 print(value:GetName())

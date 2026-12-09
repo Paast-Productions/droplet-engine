@@ -8,12 +8,12 @@
             "data": {
                 "colorOverrideEnabled": false,
                 "effectStrengthOverrideEnabled": false,
-                "fs": 5121821445021654134,
-                "fsName": "Light.FS",
+                "fs": 0,
+                "fsName": "",
                 "gs": 0,
                 "gsName": "",
-                "materialDisplayName": "",
-                "materialGUID": 0,
+                "materialDisplayName": "Underwater",
+                "materialGUID": 8102858456146739519,
                 "meshDisplayName": "stalagmite",
                 "meshGUID": 1518041753389223745,
                 "tcs": 0,
@@ -24,8 +24,8 @@
                 "textureGUID": 8963906149117397721,
                 "textureIsRenderTarget": false,
                 "transparent": false,
-                "vs": 7809030845991192100,
-                "vsName": "Base.VS"
+                "vs": 0,
+                "vsName": ""
             },
             "id": 1,
             "type": "MeshComponent"
@@ -34,6 +34,7 @@
             "active": true,
             "data": {
                 "friction": 0.20000000298023224,
+                "gravityFactor": 1.0,
                 "h": 0.0,
                 "halfExtentsX": 1.0403525829315186,
                 "halfExtentsY": 2.5,
@@ -54,24 +55,24 @@
         }
     ],
     "drawLayer": 1,
-    "id": 7701,
+    "id": 3044,
     "name": "Stalagmite",
     "transform": {
         "position": [
-            27.521650314331055,
-            -24.737335205078125,
-            207.50045776367188
+            20.897615432739258,
+            12.971229553222656,
+            -20.786178588867188
         ],
         "rotation": [
-            -0.03578575700521469,
+            -0.03578575327992439,
             0.0,
             0.0,
             0.9993594884872437
         ],
         "scale": [
-            1.0000017881393433,
-            1.0000017881393433,
-            1.0
+            1.3730000257492065,
+            1.373000144958496,
+            1.372997522354126
         ]
     },
     "worldSpace": false
