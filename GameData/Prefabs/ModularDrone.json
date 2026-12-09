@@ -15,8 +15,8 @@
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Lit",
+                        "materialGUID": 7091189363617213607,
                         "meshDisplayName": "Hull",
                         "meshGUID": 2881610720226513345,
                         "tcs": 0,
@@ -57,7 +57,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1468,
+            "id": 920,
             "name": "Hull",
             "transform": {
                 "position": [
@@ -93,8 +93,8 @@
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Lit",
+                        "materialGUID": 7091189363617213607,
                         "meshDisplayName": "Frame",
                         "meshGUID": 2746918576598907257,
                         "tcs": 0,
@@ -113,7 +113,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1469,
+            "id": 921,
             "name": "Frame",
             "transform": {
                 "position": [
@@ -149,8 +149,8 @@
                         "fsName": "Base.FS",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Lit",
+                        "materialGUID": 7091189363617213607,
                         "meshDisplayName": "Jets",
                         "meshGUID": 7478006997961377213,
                         "tcs": 0,
@@ -169,7 +169,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1470,
+            "id": 922,
             "name": "Jets",
             "transform": {
                 "position": [
@@ -208,8 +208,8 @@
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
                                 "meshDisplayName": "HeatShield",
                                 "meshGUID": 3717523151806974554,
                                 "tcs": 0,
@@ -228,7 +228,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1472,
+                    "id": 924,
                     "name": "HeatUpgrade",
                     "transform": {
                         "position": [
@@ -267,8 +267,8 @@
                                         "fsName": "Base.FS",
                                         "gs": 0,
                                         "gsName": "",
-                                        "materialDisplayName": "",
-                                        "materialGUID": 0,
+                                        "materialDisplayName": "Lit",
+                                        "materialGUID": 7091189363617213607,
                                         "meshDisplayName": "HeaterGlass",
                                         "meshGUID": 5309812194543911176,
                                         "tcs": 0,
@@ -304,7 +304,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1474,
+                            "id": 926,
                             "name": "HeaterGlass",
                             "transform": {
                                 "position": [
@@ -338,8 +338,8 @@
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
                                 "meshDisplayName": "Heater",
                                 "meshGUID": 8880141286548241035,
                                 "tcs": 0,
@@ -358,7 +358,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1473,
+                    "id": 925,
                     "name": "FreezeUpgrade",
                     "transform": {
                         "position": [
@@ -394,8 +394,8 @@
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
                                 "meshDisplayName": "Antenna",
                                 "meshGUID": 8054418197663732805,
                                 "tcs": 0,
@@ -414,7 +414,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1475,
+                    "id": 927,
                     "name": "RangeUpgrade",
                     "transform": {
                         "position": [
@@ -450,8 +450,8 @@
                                 "fsName": "Base.FS",
                                 "gs": 0,
                                 "gsName": "",
-                                "materialDisplayName": "",
-                                "materialGUID": 0,
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
                                 "meshDisplayName": "Antenna",
                                 "meshGUID": 992418745260032311,
                                 "tcs": 0,
@@ -470,7 +470,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1476,
+                    "id": 928,
                     "name": "RangeUpgrade2",
                     "transform": {
                         "position": [
@@ -506,7 +506,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1471,
+            "id": 923,
             "name": "Upgradeables",
             "transform": {
                 "position": [
@@ -569,7 +569,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1477,
+            "id": 929,
             "name": "Hatt",
             "transform": {
                 "position": [
@@ -578,10 +578,10 @@
                     0.5015430450439453
                 ],
                 "rotation": [
-                    0.9961947202682495,
-                    8.709010757002034e-08,
-                    -0.08715561777353287,
-                    -1.1144638644821746e-14
+                    0.9466493129730225,
+                    1.7763568394002505e-15,
+                    -0.3222655951976776,
+                    2.817335698068746e-08
                 ],
                 "scale": [
                     0.9999999403953552,
@@ -595,7 +595,7 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 1467,
+    "id": 919,
     "name": "ModularDrone",
     "transform": {
         "position": [

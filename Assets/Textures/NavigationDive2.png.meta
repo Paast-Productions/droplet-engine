@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "NavigationDive2",
+            "guid": 4659631407003357778,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "NavigationDive2",
+            "type": 1
+        }
+    ]
+}
