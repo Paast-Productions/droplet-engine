@@ -3,6 +3,7 @@
 #include <SceneSystem/Components/UIElementComponent.hpp>
 #include <Resource/StaticResourceHandle.hpp>
 #include <Resource/Types/Texture2DResource.hpp>
+#include "GameInput.hpp"
 
 #include <glm/glm.hpp>
 #include <memory>
@@ -19,7 +20,7 @@ namespace Droplet::Scene
 		[[nodiscard]] std::string_view GetTypeName() const override { return "UIButtonComponent"; }
 
 		/// @brief Updates button press state from mouse input and raycasting.
-		bool UpdateInteraction();
+		bool UpdateInteraction(Droplet::Mouse m_mouse);
 
 		/// @brief Calculates raycasting against the button plane and local bounds.
 		bool Raycast();

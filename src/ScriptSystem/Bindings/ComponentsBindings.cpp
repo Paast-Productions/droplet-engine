@@ -966,7 +966,7 @@ void Bindings::RegisterUIButtonComponent(sol::state_view p_luaState)
     classDef.name = "UIButtonComponent";
     classDef.functions =
     {
-        { "UpdateInteraction", "bool",{} }
+        { "UpdateInteraction", "bool",{ { "button", "Mouse" } } },
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

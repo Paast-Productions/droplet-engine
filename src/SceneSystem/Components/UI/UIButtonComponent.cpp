@@ -1,5 +1,4 @@
 #include <UIButtonComponent.hpp>
-#include "GameInput.hpp"
 #include <Resource/StaticResourceHandle.hpp>
 #include <Resource/Types/Texture2DResource.hpp>
 #include "RenderData.hpp"
@@ -21,20 +20,13 @@
 using namespace Droplet::Scene;
 using namespace Droplet;
 
-bool UIButtonComponent::UpdateInteraction()
+bool UIButtonComponent::UpdateInteraction(Mouse p_mouse)
 {
-	const bool hit = Raycast();
-
-	if (hit && GameInput::Get().MousePressed(Mouse::LMB))
+	m_pressed = false;
+	if (GameInput::Get().MousePressed(p_mouse))
 	{
-		m_pressed = true;
+		m_pressed = Raycast();
 	}
-
-	if (GameInput::Get().MouseReleased(Mouse::LMB))
-	{
-		m_pressed = false;
-	}
-
 	return m_pressed;
 }
 
