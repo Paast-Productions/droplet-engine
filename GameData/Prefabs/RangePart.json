@@ -9,21 +9,14 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Antenna",
                         "meshGUID": 8054418197663732805,
                         "tcs": 0,
@@ -34,15 +27,15 @@
                         "textureGUID": 8540693626504590003,
                         "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 800,
+            "id": 2537,
             "name": "mesh",
             "transform": {
                 "position": [
@@ -88,7 +81,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 801,
+            "id": 2538,
             "name": "Hintlight",
             "transform": {
                 "position": [
@@ -134,7 +127,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 799,
+    "id": 2536,
     "name": "RangePart",
     "transform": {
         "position": [

@@ -6,21 +6,14 @@
         {
             "active": true,
             "data": {
-                "color": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "colorOverrideEnabled": true,
-                "effectStrength": 1.0,
-                "effectStrengthOverrideEnabled": true,
-                "fs": 5121821445021654134,
-                "fsName": "Light.FS",
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 0,
+                "fsName": "",
                 "gs": 0,
                 "gsName": "",
-                "materialDisplayName": "",
-                "materialGUID": 0,
+                "materialDisplayName": "Underwater",
+                "materialGUID": 8102858456146739519,
                 "meshDisplayName": "Seagrass_1_2",
                 "meshGUID": 3478342365884664436,
                 "tcs": 0,
@@ -39,7 +32,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 88298,
+    "id": 1761,
     "name": "Seagrass_1_2",
     "transform": {
         "position": [

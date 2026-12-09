@@ -6,21 +6,14 @@
         {
             "active": true,
             "data": {
-                "color": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "colorOverrideEnabled": true,
-                "effectStrength": 1.0,
-                "effectStrengthOverrideEnabled": true,
-                "fs": 5121821445021654134,
-                "fsName": "Light.FS",
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 0,
+                "fsName": "",
                 "gs": 0,
                 "gsName": "",
-                "materialDisplayName": "",
-                "materialGUID": 0,
+                "materialDisplayName": "Underwater",
+                "materialGUID": 8102858456146739519,
                 "meshDisplayName": "Rock",
                 "meshGUID": 4011034188648480238,
                 "tcs": 0,
@@ -31,8 +24,8 @@
                 "textureGUID": 2617992142281023542,
                 "textureIsRenderTarget": false,
                 "transparent": false,
-                "vs": 7809030845991192100,
-                "vsName": "BaseVS"
+                "vs": 0,
+                "vsName": ""
             },
             "id": 1,
             "type": "MeshComponent"
@@ -41,6 +34,7 @@
             "active": true,
             "data": {
                 "friction": 0.20000000298023224,
+                "gravityFactor": 1.0,
                 "h": 0.0,
                 "halfExtentsX": 1.399999976158142,
                 "halfExtentsY": 1.2000000476837158,
@@ -61,13 +55,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 40736,
+    "id": 3558,
     "name": "Stone",
     "transform": {
         "position": [
-            42.48507308959961,
-            16.249330520629883,
-            122.61296081542969
+            16.551443099975586,
+            1.9661493301391602,
+            121.68927764892578
         ],
         "rotation": [
             0.8310875296592712,

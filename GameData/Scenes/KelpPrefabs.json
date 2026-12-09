@@ -8,9 +8,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 18706,
+            "id": 1776,
             "name": "SmallKelp",
-            "prefab": "GameData\\Prefabs\\SmallKelp.json",
+            "prefab": "SmallKelp.json",
             "transform": {
                 "position": [
                     0.0,
@@ -35,9 +35,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 18707,
+            "id": 1777,
             "name": "Kelp",
-            "prefab": "GameData\\Prefabs\\Kelp.json",
+            "prefab": "Kelp.json",
             "transform": {
                 "position": [
                     5.0,
@@ -62,9 +62,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 18708,
+            "id": 1778,
             "name": "LargeKelp",
-            "prefab": "GameData\\Prefabs\\LargeKelp.json",
+            "prefab": "LargeKelp.json",
             "transform": {
                 "position": [
                     10.0,
@@ -89,9 +89,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 18709,
+            "id": 1779,
             "name": "TallKelp",
-            "prefab": "GameData\\Prefabs\\TallKelp.json",
+            "prefab": "TallKelp.json",
             "transform": {
                 "position": [
                     15.0,
@@ -116,9 +116,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 18710,
+            "id": 1780,
             "name": "VeryTallKelp",
-            "prefab": "GameData\\Prefabs\\VeryTallKelp.json",
+            "prefab": "VeryTallKelp.json",
             "transform": {
                 "position": [
                     20.0,
@@ -143,9 +143,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 18711,
+            "id": 1781,
             "name": "KelpBundle_1",
-            "prefab": "GameData\\Prefabs\\KelpBundle_1.json",
+            "prefab": "KelpBundle_1.json",
             "transform": {
                 "position": [
                     35.0,
@@ -170,9 +170,9 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 18741,
+            "id": 1811,
             "name": "KelpBundle_2",
-            "prefab": "GameData\\Prefabs\\KelpBundle_2.json",
+            "prefab": "KelpBundle_2.json",
             "transform": {
                 "position": [
                     55.0,
