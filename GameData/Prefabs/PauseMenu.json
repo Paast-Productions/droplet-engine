@@ -1,0 +1,329 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 1,
+                        "anchor": 1,
+                        "displayText": "Paused",
+                        "emSize": 1.2599999904632568,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 8,
+            "id": 3263,
+            "name": "PausedText",
+            "transform": {
+                "position": [
+                    0.0,
+                    3.2397117614746094,
+                    2.8152403831481934
+                ],
+                "rotation": [
+                    -4.371138828673793e-08,
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "PressedGUID": 0,
+                        "aspectRatio": [
+                            1.0,
+                            1.0
+                        ],
+                        "pivotpoint": 4,
+                        "pressed": false,
+                        "scale": [
+                            1.0,
+                            0.5509260296821594
+                        ],
+                        "size": [
+                            1.0,
+                            1.0
+                        ],
+                        "textureDisplatyName": "",
+                        "textureGUID": 0,
+                        "texturePressedName": "None (drop resource here)",
+                        "transparency": false
+                    },
+                    "id": 1,
+                    "type": "UIButtonComponent"
+                }
+            ],
+            "drawLayer": 8,
+            "id": 3264,
+            "name": "ResumeButton",
+            "transform": {
+                "position": [
+                    0.0,
+                    2.067836284637451,
+                    2.465240478515625
+                ],
+                "rotation": [
+                    -4.371149486814829e-08,
+                    4.371134565417378e-08,
+                    1.0,
+                    4.371138828673793e-08
+                ],
+                "scale": [
+                    1.8217967748641968,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "PressedGUID": 0,
+                        "aspectRatio": [
+                            1.0,
+                            1.0
+                        ],
+                        "pivotpoint": 4,
+                        "pressed": false,
+                        "scale": [
+                            1.0,
+                            0.6666669845581055
+                        ],
+                        "size": [
+                            1.0,
+                            1.0
+                        ],
+                        "textureDisplatyName": "",
+                        "textureGUID": 0,
+                        "texturePressedName": "None (drop resource here)",
+                        "transparency": false
+                    },
+                    "id": 1,
+                    "type": "UIButtonComponent"
+                }
+            ],
+            "drawLayer": 8,
+            "id": 3265,
+            "name": "ExitButton",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.629056453704834,
+                    2.465240478515625
+                ],
+                "rotation": [
+                    -4.371138828673793e-08,
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "scale": [
+                    5.0269999504089355,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 1,
+                        "anchor": 1,
+                        "displayText": "Resume",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 8,
+            "id": 3266,
+            "name": "New Node",
+            "transform": {
+                "position": [
+                    0.0,
+                    1.9051752090454102,
+                    2.259925365447998
+                ],
+                "rotation": [
+                    -4.371138828673793e-08,
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 1,
+                        "anchor": 1,
+                        "displayText": "Exit to main menu",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 8,
+            "id": 3267,
+            "name": "New Node",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.44010210037231445,
+                    2.37082576751709
+                ],
+                "rotation": [
+                    -4.371138828673793e-08,
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "autoRender": true,
+                "camera": {
+                    "fov": 45.0,
+                    "orthographic": true,
+                    "orthographicHeight": 10.0,
+                    "planes": [
+                        0.10000000149011612,
+                        100.0
+                    ]
+                },
+                "clearColor": [
+                    0.0,
+                    0.0,
+                    0.30000001192092896,
+                    1.0
+                ],
+                "debugDraw": false,
+                "drawLayerMask": 8,
+                "overlayCameras": [],
+                "postEffects": [],
+                "priority": 0,
+                "resolution": [
+                    1920,
+                    1080
+                ],
+                "targetId": 2719770730521104697
+            },
+            "id": 1,
+            "type": "CameraComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "PauseScripts.lua"
+            },
+            "id": 2,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 8,
+    "id": 3262,
+    "name": "PauseMenu",
+    "transform": {
+        "position": [
+            -5.0,
+            4.816287994384766,
+            -0.526240348815918
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "worldSpace": false
+}
