@@ -35,7 +35,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 7634,
+            "id": 42,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -114,7 +114,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7635,
+            "id": 43,
             "name": "Freeze UI Level 1",
             "transform": {
                 "position": [
@@ -193,7 +193,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7636,
+            "id": 44,
             "name": "Freeze UI Level 2",
             "transform": {
                 "position": [
@@ -272,7 +272,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7637,
+            "id": 45,
             "name": "Freeze UI Level 3",
             "transform": {
                 "position": [
@@ -351,7 +351,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7638,
+            "id": 46,
             "name": "Freeze UI Level 4",
             "transform": {
                 "position": [
@@ -430,7 +430,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7639,
+            "id": 47,
             "name": "Freeze UI Level 5",
             "transform": {
                 "position": [
@@ -539,15 +539,15 @@
                         "gsGUID": 698209572438075209,
                         "inheritVelocity": 0.0,
                         "lifetimeRange": [
-                            0.10000000149011612,
-                            0.4000000059604645
+                            0.20000000298023224,
+                            0.6000000238418579
                         ],
                         "looping": true,
                         "maxParticles": 10000,
                         "orbitPoints": [],
                         "particleSheet": false,
                         "playOnAwake": true,
-                        "randomSeed": 965883628,
+                        "randomSeed": 1344655566,
                         "randomSeedEachPlay": true,
                         "randomizeEmissionRate": true,
                         "rotationOverLifetime": {
@@ -655,9 +655,9 @@
                         ],
                         "startDelay": 0.0,
                         "targetPoint": [
-                            1.0,
-                            -1.0,
-                            6.0
+                            1.100000023841858,
+                            -0.699999988079071,
+                            7.0
                         ],
                         "textureDisplayName": "Particle2",
                         "textureGUID": 4458026237732665319,
@@ -713,7 +713,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7640,
+            "id": 48,
             "name": "Suction Particles",
             "transform": {
                 "position": [
@@ -769,7 +769,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7641,
+            "id": 49,
             "name": "Rör",
             "transform": {
                 "position": [
@@ -836,7 +836,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7642,
+            "id": 50,
             "name": "NoiseCamera",
             "transform": {
                 "position": [
@@ -882,7 +882,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7643,
+            "id": 51,
             "name": "HeadLight",
             "transform": {
                 "position": [
@@ -891,8 +891,8 @@
                     1.1481094360351563
                 ],
                 "rotation": [
-                    0.9966880679130554,
-                    0.08132099360227585,
+                    0.9966879487037659,
+                    0.08132098615169525,
                     0.0,
                     0.0
                 ],
@@ -928,7 +928,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7644,
+            "id": 52,
             "name": "HeadLight",
             "transform": {
                 "position": [
@@ -954,20 +954,20 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 8,
-            "id": 7645,
+            "id": 53,
             "name": "Orthographic drone HUD",
             "prefab": "Orthographic drone HUD.json",
             "transform": {
                 "position": [
-                    -6.568333625793457,
-                    -22.14806365966797,
-                    -100.63390350341797
+                    -0.8547439575195313,
+                    -0.44178009033203125,
+                    -0.5467529296875
                 ],
                 "rotation": [
-                    0.9936181306838989,
-                    -0.07968124747276306,
-                    -0.07958277314901352,
-                    0.006381964776664972
+                    0.9936180114746094,
+                    -0.07968124002218246,
+                    -0.07958275824785233,
+                    0.006381975021213293
                 ],
                 "scale": [
                     0.10000001639127731,
@@ -1002,7 +1002,7 @@
                 "debugDraw": false,
                 "drawLayerMask": 65463,
                 "overlayCameras": [
-                    7645
+                    53
                 ],
                 "postEffects": [],
                 "priority": 0,
@@ -1141,7 +1141,7 @@
         {
             "active": true,
             "data": {
-                "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
+                "data": "{\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10}",
                 "filepath": "TempControl.lua"
             },
             "id": 18,
@@ -1191,7 +1191,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 7633,
+    "id": 41,
     "name": "Drone",
     "transform": {
         "position": [
