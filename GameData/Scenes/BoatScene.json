@@ -39,7 +39,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1032,
+                            "id": 1054,
                             "name": "Spotlight",
                             "transform": {
                                 "position": [
@@ -85,7 +85,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1033,
+                            "id": 1055,
                             "name": "PointLight",
                             "transform": {
                                 "position": [
@@ -146,7 +146,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1031,
+                    "id": 1053,
                     "name": "BoatSpotlight",
                     "transform": {
                         "position": [
@@ -195,7 +195,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1035,
+                            "id": 1057,
                             "name": "Pointlight",
                             "transform": {
                                 "position": [
@@ -256,7 +256,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1034,
+                    "id": 1056,
                     "name": "BoatBridgeLight",
                     "transform": {
                         "position": [
@@ -340,7 +340,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1030,
+            "id": 1052,
             "name": "Boat",
             "transform": {
                 "position": [
@@ -389,7 +389,7 @@
                                     0.0117647061124444,
                                     1.0
                                 ],
-                                "debugDraw": false,
+                                "debugDraw": true,
                                 "drawLayerMask": 65535,
                                 "overlayCameras": [],
                                 "postEffects": [],
@@ -414,7 +414,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1037,
+                    "id": 1059,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -494,7 +494,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1038,
+                    "id": 1060,
                     "name": "Lantern",
                     "transform": {
                         "position": [
@@ -588,7 +588,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1036,
+            "id": 1058,
             "name": "Player",
             "transform": {
                 "position": [
@@ -677,7 +677,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1040,
+                    "id": 1062,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -703,7 +703,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 1041,
+                    "id": 1063,
                     "name": "Pod Interior",
                     "prefab": "Pod Interior.json",
                     "transform": {
@@ -732,7 +732,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 8,
-                    "id": 1052,
+                    "id": 1074,
                     "name": "Interaction Button",
                     "transform": {
                         "position": [
@@ -819,7 +819,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"curvePower\":0.75,\"openAngle\":140.72099304199,\"closedAngle\":0,\"state\":true}",
+                                "data": "{\"state\":true,\"closedAngle\":0,\"curvePower\":0.75,\"openAngle\":140.72099304199}",
                                 "filepath": "PodDoor.lua"
                             },
                             "id": 3,
@@ -827,7 +827,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1053,
+                    "id": 1075,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -856,10 +856,10 @@
                     "active": true,
                     "data": {
                         "bufferTime": 0.5,
-                        "button": 1052,
-                        "door": 1053,
+                        "button": 1074,
+                        "door": 1075,
                         "hasTransitionPeriod": true,
-                        "player": 1036,
+                        "player": 1058,
                         "reach": 1.0,
                         "targetSceneName": "Divesite1",
                         "timeToCloseDoor": 0.5,
@@ -870,7 +870,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1039,
+            "id": 1061,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -936,7 +936,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1055,
+                    "id": 1077,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -999,7 +999,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1056,
+                    "id": 1078,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1062,7 +1062,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1057,
+                    "id": 1079,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1125,7 +1125,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1058,
+                    "id": 1080,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1188,7 +1188,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1059,
+                    "id": 1081,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1251,7 +1251,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1060,
+                    "id": 1082,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1314,7 +1314,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1061,
+                    "id": 1083,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1377,7 +1377,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1062,
+                    "id": 1084,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1440,7 +1440,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1063,
+                    "id": 1085,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1503,7 +1503,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1064,
+                    "id": 1086,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1566,7 +1566,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1065,
+                    "id": 1087,
                     "name": "Snow",
                     "transform": {
                         "position": [
@@ -1629,7 +1629,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1066,
+                    "id": 1088,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1692,7 +1692,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1067,
+                    "id": 1089,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1755,7 +1755,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1068,
+                    "id": 1090,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1818,7 +1818,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1069,
+                    "id": 1091,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1881,7 +1881,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1070,
+                    "id": 1092,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -1944,7 +1944,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1071,
+                    "id": 1093,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2007,7 +2007,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1072,
+                    "id": 1094,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2070,7 +2070,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1073,
+                    "id": 1095,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2133,7 +2133,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1074,
+                    "id": 1096,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2196,7 +2196,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1075,
+                    "id": 1097,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2259,7 +2259,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1076,
+                    "id": 1098,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2322,7 +2322,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1077,
+                    "id": 1099,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2385,7 +2385,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1078,
+                    "id": 1100,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2448,7 +2448,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1079,
+                    "id": 1101,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2500,7 +2500,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1080,
+                    "id": 1102,
                     "name": "SeaAmbiance",
                     "transform": {
                         "position": [
@@ -2526,7 +2526,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1054,
+            "id": 1076,
             "name": "Sea",
             "transform": {
                 "position": [
@@ -2592,7 +2592,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1082,
+                    "id": 1104,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -2655,7 +2655,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1083,
+                    "id": 1105,
                     "name": "SantaHat",
                     "transform": {
                         "position": [
@@ -2681,7 +2681,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1081,
+            "id": 1103,
             "name": "Fish",
             "transform": {
                 "position": [
@@ -2776,7 +2776,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1084,
+            "id": 1106,
             "name": "Portrait",
             "transform": {
                 "position": [
@@ -2839,7 +2839,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1085,
+            "id": 1107,
             "name": "Crane",
             "transform": {
                 "position": [
@@ -2905,7 +2905,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1086,
+            "id": 1108,
             "name": "HatchInteractable",
             "transform": {
                 "position": [
@@ -2957,7 +2957,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1087,
+            "id": 1109,
             "name": "Invisible Wall",
             "transform": {
                 "position": [
@@ -3009,7 +3009,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1088,
+            "id": 1110,
             "name": "Invisible Wall",
             "transform": {
                 "position": [
@@ -3073,7 +3073,7 @@
                 {
                     "active": true,
                     "data": {
-                        "target": 1036,
+                        "target": 1058,
                         "trackPosX": true,
                         "trackPosY": true,
                         "trackPosZ": true,
@@ -3086,7 +3086,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 1089,
+            "id": 1111,
             "name": "Skybox",
             "transform": {
                 "position": [
@@ -3149,7 +3149,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1090,
+            "id": 1112,
             "name": "Steering Wheel",
             "transform": {
                 "position": [
@@ -3212,7 +3212,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1091,
+            "id": 1113,
             "name": "Radio",
             "transform": {
                 "position": [
@@ -3247,8 +3247,8 @@
                             "data": {
                                 "alignment": 0,
                                 "anchor": 0,
-                                "displayText": "2",
-                                "emSize": 0.5,
+                                "displayText": "* Divesite 1 *",
+                                "emSize": 0.25,
                                 "fontGUID": 4747963063066069149,
                                 "lineHeight": 1.0,
                                 "spacing": 1.0,
@@ -3264,177 +3264,30 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1093,
-                    "name": "2",
+                    "id": 1115,
+                    "name": "Text Divesite 1",
                     "transform": {
                         "position": [
-                            0.16314315795898438,
-                            -0.14183229207992554,
-                            -0.1596682071685791
-                        ],
-                        "rotation": [
-                            0.7071054577827454,
-                            -1.8624251651999657e-06,
-                            -0.7071080803871155,
-                            -1.8624321000970667e-06
-                        ],
-                        "scale": [
-                            0.9997555613517761,
-                            1.0,
-                            30.127948760986328
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": false,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "alignment": 0,
-                                "anchor": 0,
-                                "displayText": "3",
-                                "emSize": 0.5,
-                                "fontGUID": 4747963063066069149,
-                                "lineHeight": 1.0,
-                                "spacing": 1.0,
-                                "textColor": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ]
-                            },
-                            "id": 1,
-                            "type": "TextComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 1094,
-                    "name": "3",
-                    "transform": {
-                        "position": [
-                            0.16314315795898438,
-                            -0.14183229207992554,
-                            -0.1596682071685791
-                        ],
-                        "rotation": [
-                            0.7071054577827454,
-                            -1.8624251651999657e-06,
-                            -0.7071080803871155,
-                            -1.8624321000970667e-06
-                        ],
-                        "scale": [
-                            0.9998565912246704,
-                            1.0,
-                            30.127948760986328
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "alignment": 0,
-                                "anchor": 0,
-                                "displayText": "0",
-                                "emSize": 0.5,
-                                "fontGUID": 4747963063066069149,
-                                "lineHeight": 1.0,
-                                "spacing": 1.0,
-                                "textColor": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ]
-                            },
-                            "id": 1,
-                            "type": "TextComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 1095,
-                    "name": "0",
-                    "transform": {
-                        "position": [
-                            0.16314315795898438,
-                            -0.14211708307266235,
-                            -0.15970563888549805
-                        ],
-                        "rotation": [
-                            0.7071054577827454,
-                            -1.8624255062604789e-06,
-                            -0.7071080803871155,
-                            -1.8624317590365536e-06
-                        ],
-                        "scale": [
-                            0.999778687953949,
-                            1.0,
-                            30.127948760986328
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": false,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "alignment": 0,
-                                "anchor": 0,
-                                "displayText": "1",
-                                "emSize": 0.5,
-                                "fontGUID": 4747963063066069149,
-                                "lineHeight": 1.0,
-                                "spacing": 1.0,
-                                "textColor": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ]
-                            },
-                            "id": 1,
-                            "type": "TextComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 1096,
-                    "name": "1",
-                    "transform": {
-                        "position": [
-                            0.16314315795898438,
-                            -0.14183229207992554,
-                            -0.1596682071685791
+                            -1.2227439880371094,
+                            0.740707278251648,
+                            -0.41163170337677
                         ],
                         "rotation": [
                             0.7071067094802856,
-                            -6.18395432638863e-08,
+                            0.0,
                             -0.7071068286895752,
-                            -6.183947220961272e-08
+                            0.0
                         ],
                         "scale": [
-                            0.999881386756897,
-                            1.0,
-                            0.9999995827674866
+                            0.2999991476535797,
+                            0.49997490644454956,
+                            0.49998190999031067
                         ]
                     },
                     "worldSpace": false
                 },
                 {
-                    "active": true,
+                    "active": false,
                     "children": [],
                     "collisionLayerMask": 1,
                     "components": [
@@ -3443,8 +3296,8 @@
                             "data": {
                                 "alignment": 0,
                                 "anchor": 0,
-                                "displayText": "EPIC NAVIGATON PANEL\n selected dive site:",
-                                "emSize": 0.10000001639127731,
+                                "displayText": "* Divesite 2 *",
+                                "emSize": 0.25,
                                 "fontGUID": 4747963063066069149,
                                 "lineHeight": 1.0,
                                 "spacing": 1.0,
@@ -3460,24 +3313,388 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1097,
-                    "name": "NAME",
+                    "id": 1116,
+                    "name": "Text Divesite 2",
                     "transform": {
                         "position": [
-                            0.163177490234375,
-                            0.3955192565917969,
-                            -0.5857222080230713
+                            -1.2227439880371094,
+                            0.4586125612258911,
+                            -0.41163170337677
                         ],
                         "rotation": [
-                            0.7070674300193787,
-                            -5.610805601463653e-05,
-                            -0.7071461081504822,
-                            -5.6114306062227115e-05
+                            0.7071067094802856,
+                            0.0,
+                            -0.7071068286895752,
+                            0.0
                         ],
                         "scale": [
-                            0.9995967149734497,
-                            1.0,
-                            907.6937255859375
+                            0.29999807476997375,
+                            0.4999939799308777,
+                            0.49999597668647766
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "* Divesite 3 *",
+                                "emSize": 0.25,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
+                                "textColor": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1117,
+                    "name": "Text Divesite 3",
+                    "transform": {
+                        "position": [
+                            -1.2227439880371094,
+                            0.19354009628295898,
+                            -0.41163170337677
+                        ],
+                        "rotation": [
+                            0.7071067094802856,
+                            0.0,
+                            -0.7071068286895752,
+                            0.0
+                        ],
+                        "scale": [
+                            0.29999738931655884,
+                            0.49999377131462097,
+                            0.49999532103538513
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "NavigationBoard",
+                                "meshGUID": 5275492613274438026,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "NavigationDive1",
+                                "textureGUID": 5962725852187177127,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1118,
+                    "name": "Mesh Divesite 1",
+                    "transform": {
+                        "position": [
+                            0.006160736083984375,
+                            0.5247316360473633,
+                            -2.765655517578125e-05
+                        ],
+                        "rotation": [
+                            4.3710272734642786e-08,
+                            -4.371159789684498e-08,
+                            1.9108051085685047e-15,
+                            1.0
+                        ],
+                        "scale": [
+                            9.023290634155273,
+                            0.5532683730125427,
+                            0.32499998807907104
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "NavigationBoard",
+                                "meshGUID": 5275492613274438026,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "NavigationDive2",
+                                "textureGUID": 4659631407003357778,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1119,
+                    "name": "Mesh Divesite 2",
+                    "transform": {
+                        "position": [
+                            0.006160736083984375,
+                            0.5247316360473633,
+                            -2.765655517578125e-05
+                        ],
+                        "rotation": [
+                            4.3710272734642786e-08,
+                            -4.371159789684498e-08,
+                            1.9108051085685047e-15,
+                            1.0
+                        ],
+                        "scale": [
+                            9.023290634155273,
+                            0.5532683730125427,
+                            0.32499998807907104
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "NavigationBoard",
+                                "meshGUID": 5275492613274438026,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "NavigationDive3",
+                                "textureGUID": 8213145679328752789,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1120,
+                    "name": "Mesh Divesite 3",
+                    "transform": {
+                        "position": [
+                            0.006160736083984375,
+                            0.5247316360473633,
+                            -2.765655517578125e-05
+                        ],
+                        "rotation": [
+                            4.3710272734642786e-08,
+                            -4.371159789684498e-08,
+                            1.9108051085685047e-15,
+                            1.0
+                        ],
+                        "scale": [
+                            9.023290634155273,
+                            0.5532683730125427,
+                            0.32499998807907104
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "NavigationBoard",
+                                "meshGUID": 5275492613274438026,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "NavigationLeave",
+                                "textureGUID": 5659577391378364423,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1121,
+                    "name": "Mesh Leave",
+                    "transform": {
+                        "position": [
+                            0.006160736083984375,
+                            0.5247313976287842,
+                            -5.4836273193359375e-05
+                        ],
+                        "rotation": [
+                            4.37088125693208e-08,
+                            -4.371159789684498e-08,
+                            1.910943174938907e-15,
+                            1.0
+                        ],
+                        "scale": [
+                            9.023290634155273,
+                            0.5532515645027161,
+                            0.32499998807907104
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": false,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "NavigationBoard",
+                                "meshGUID": 5275492613274438026,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "NavigationBase",
+                                "textureGUID": 6301915122106190710,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1122,
+                    "name": "Mesh Base",
+                    "transform": {
+                        "position": [
+                            0.006160736083984375,
+                            0.5247313976287842,
+                            -5.4836273193359375e-05
+                        ],
+                        "rotation": [
+                            4.37088125693208e-08,
+                            -4.371159789684498e-08,
+                            1.910943174938907e-15,
+                            1.0
+                        ],
+                        "scale": [
+                            9.023290634155273,
+                            0.5532515645027161,
+                            0.32499998807907104
                         ]
                     },
                     "worldSpace": false
@@ -3494,7 +3711,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"currentSite\":0}",
+                        "data": "{\"currentSite\":1}",
                         "filepath": "NavScript.lua"
                     },
                     "id": 3,
@@ -3508,12 +3725,12 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1092,
-            "name": "New Node",
+            "id": 1114,
+            "name": "NavigationBoard",
             "transform": {
                 "position": [
                     1.5005850791931152,
-                    1.0558322668075562,
+                    1.1080613136291504,
                     -1.993331789970398
                 ],
                 "rotation": [
@@ -3524,6 +3741,356 @@
                 ],
                 "scale": [
                     0.033191755414009094,
+                    0.9375049471855164,
+                    1.4738131761550903
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "acceleration": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "angularVelocityRange": [
+                                    0.0,
+                                    0.0
+                                ],
+                                "aspectRange": [
+                                    1.0,
+                                    1.0
+                                ],
+                                "billboardOffset": [
+                                    0.0,
+                                    0.0
+                                ],
+                                "bursts": [],
+                                "colorOverLifetime": [
+                                    {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            0.0
+                                        ],
+                                        "time": 0.0
+                                    },
+                                    {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            0.0
+                                        ],
+                                        "time": 0.024390242993831635
+                                    },
+                                    {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "time": 0.4054878056049347
+                                    },
+                                    {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "time": 0.9024389982223511
+                                    },
+                                    {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            0.0
+                                        ],
+                                        "time": 1.0
+                                    }
+                                ],
+                                "coneAngle": 25.0,
+                                "direction": [
+                                    0.0,
+                                    0.0,
+                                    -1.0
+                                ],
+                                "directionMode": 1,
+                                "directionSpread": 0.0,
+                                "duration": 5.0,
+                                "emissionRate": 300.0,
+                                "emissionRateOverDistance": 0.0,
+                                "emissionRateRange": [
+                                    5.0,
+                                    15.0
+                                ],
+                                "emissionShape": 2,
+                                "fsDisplayName": "ParticleLit.FS",
+                                "fsGUID": 6408395271657508191,
+                                "gravityModifier": 0.07500000298023224,
+                                "gsDisplayName": "ParticleLit.GS",
+                                "gsGUID": 834325056240172494,
+                                "inheritVelocity": 0.0,
+                                "lifetimeRange": [
+                                    6.0,
+                                    6.0
+                                ],
+                                "looping": true,
+                                "maxParticles": 3000,
+                                "orbitPoints": [],
+                                "particleSheet": false,
+                                "playOnAwake": true,
+                                "randomSeed": 220246503,
+                                "randomSeedEachPlay": false,
+                                "randomizeEmissionRate": false,
+                                "rotationOverLifetime": {
+                                    "points": [
+                                        {
+                                            "controlPoint1": [
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "controlPoint2": [
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "position": [
+                                                0.0,
+                                                0.0
+                                            ]
+                                        },
+                                        {
+                                            "controlPoint1": [
+                                                1.0,
+                                                0.0
+                                            ],
+                                            "controlPoint2": [
+                                                1.0,
+                                                0.0
+                                            ],
+                                            "position": [
+                                                1.0,
+                                                0.0
+                                            ]
+                                        }
+                                    ],
+                                    "type": 0
+                                },
+                                "rotationRange": [
+                                    0.0,
+                                    360.0
+                                ],
+                                "shapeBoxSize": [
+                                    35.0,
+                                    20.0,
+                                    35.0
+                                ],
+                                "shapeRadius": 12.5,
+                                "sheetColumns": 1,
+                                "sheetRows": 1,
+                                "simulationSpace": 1,
+                                "sizeOverLifetime": {
+                                    "points": [
+                                        {
+                                            "controlPoint1": [
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "controlPoint2": [
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "position": [
+                                                0.0,
+                                                0.0
+                                            ]
+                                        },
+                                        {
+                                            "controlPoint1": [
+                                                0.15269987285137177,
+                                                1.0
+                                            ],
+                                            "controlPoint2": [
+                                                0.35269975662231445,
+                                                1.0
+                                            ],
+                                            "position": [
+                                                0.2526998817920685,
+                                                1.0
+                                            ]
+                                        },
+                                        {
+                                            "controlPoint1": [
+                                                0.3489202857017517,
+                                                0.9762322306632996
+                                            ],
+                                            "controlPoint2": [
+                                                0.9604311585426331,
+                                                0.9608150124549866
+                                            ],
+                                            "position": [
+                                                0.8487614989280701,
+                                                0.9636304974555969
+                                            ]
+                                        },
+                                        {
+                                            "controlPoint1": [
+                                                1.0,
+                                                0.0
+                                            ],
+                                            "controlPoint2": [
+                                                1.0,
+                                                0.0
+                                            ],
+                                            "position": [
+                                                1.0,
+                                                0.0
+                                            ]
+                                        }
+                                    ],
+                                    "type": 2
+                                },
+                                "sizeRange": [
+                                    0.02500000037252903,
+                                    0.07500000298023224
+                                ],
+                                "sortIterations": 10,
+                                "sortingTarget": 1059,
+                                "speedRange": [
+                                    1.0,
+                                    1.5
+                                ],
+                                "startColorMode": 1,
+                                "startColorRange": [
+                                    [
+                                        2.745098114013672,
+                                        3.529411792755127,
+                                        3.9215686321258545,
+                                        1.0
+                                    ],
+                                    [
+                                        2.745098114013672,
+                                        3.529411792755127,
+                                        3.9215686321258545,
+                                        1.0
+                                    ]
+                                ],
+                                "startDelay": 0.0,
+                                "targetPoint": [
+                                    0.0,
+                                    5.0,
+                                    0.0
+                                ],
+                                "textureDisplayName": "snowflake",
+                                "textureGUID": 394315787583554938,
+                                "tileIndex": 0,
+                                "tileRange": [
+                                    0,
+                                    0
+                                ],
+                                "tileSelection": 0,
+                                "timeScale": 1.0,
+                                "transparent": true,
+                                "turbulenceFrequency": 1.0,
+                                "turbulenceStrength": 0.5,
+                                "updateRate": 0.0,
+                                "velocityOverLifetime": {
+                                    "points": [
+                                        {
+                                            "controlPoint1": [
+                                                0.0,
+                                                0.9215686321258545
+                                            ],
+                                            "controlPoint2": [
+                                                0.7573220133781433,
+                                                0.9411764740943909
+                                            ],
+                                            "position": [
+                                                0.0,
+                                                0.9215686321258545
+                                            ]
+                                        },
+                                        {
+                                            "controlPoint1": [
+                                                1.0,
+                                                0.9215684533119202
+                                            ],
+                                            "controlPoint2": [
+                                                1.0,
+                                                0.0
+                                            ],
+                                            "position": [
+                                                1.0,
+                                                0.0
+                                            ]
+                                        }
+                                    ],
+                                    "type": 2
+                                },
+                                "vsDisplayName": "Particle.VS",
+                                "vsGUID": 697027261207849031
+                            },
+                            "id": 1,
+                            "type": "ParticleEmitterComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 1124,
+                    "name": "SnowEmitter",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            -2.74310302734375,
+                            3.270004640398838e-07
+                        ],
+                        "rotation": [
+                            0.7071067094802856,
+                            -0.7071068286895752,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            0.9999476671218872,
+                            0.9999476671218872
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 1123,
+            "name": "Snow",
+            "transform": {
+                "position": [
+                    0.0,
+                    16.484615325927734,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
                     1.0,
                     1.0
                 ]
@@ -3534,7 +4101,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 1098,
+            "id": 1125,
             "name": "ModularDrone",
             "prefab": "ModularDrone.json",
             "transform": {
@@ -3553,330 +4120,6 @@
                     0.29997801780700684,
                     0.30000001192092896,
                     0.29997801780700684
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "acceleration": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "angularVelocityRange": [
-                            0.0,
-                            0.0
-                        ],
-                        "aspectRange": [
-                            1.0,
-                            1.0
-                        ],
-                        "billboardOffset": [
-                            0.0,
-                            0.0
-                        ],
-                        "bursts": [],
-                        "collisionLayerMask": 2,
-                        "collisionRaycastEnabled": true,
-                        "collisionRaycastFrequency": 10.0,
-                        "colorOverLifetime": [
-                            {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    0.0
-                                ],
-                                "time": 0.0
-                            },
-                            {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    0.0
-                                ],
-                                "time": 0.024390242993831635
-                            },
-                            {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "time": 0.4054878056049347
-                            },
-                            {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "time": 0.9024389982223511
-                            },
-                            {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    0.0
-                                ],
-                                "time": 1.0
-                            }
-                        ],
-                        "coneAngle": 25.0,
-                        "direction": [
-                            0.0,
-                            0.0,
-                            -1.0
-                        ],
-                        "directionMode": 1,
-                        "directionSpread": 0.0,
-                        "duration": 5.0,
-                        "emissionRate": 300.0,
-                        "emissionRateOverDistance": 0.0,
-                        "emissionRateRange": [
-                            5.0,
-                            15.0
-                        ],
-                        "emissionShape": 2,
-                        "fsDisplayName": "ParticleLit.FS",
-                        "fsGUID": 6408395271657508191,
-                        "gravityModifier": 0.07500000298023224,
-                        "gsDisplayName": "ParticleLit.GS",
-                        "gsGUID": 834325056240172494,
-                        "inheritVelocity": 0.0,
-                        "lifetimeRange": [
-                            6.0,
-                            6.0
-                        ],
-                        "looping": true,
-                        "maxParticles": 3000,
-                        "orbitPoints": [],
-                        "particleSheet": false,
-                        "playOnAwake": true,
-                        "randomSeed": 220246503,
-                        "randomSeedEachPlay": false,
-                        "randomizeEmissionRate": false,
-                        "rotationOverLifetime": {
-                            "points": [
-                                {
-                                    "controlPoint1": [
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "controlPoint2": [
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "position": [
-                                        0.0,
-                                        0.0
-                                    ]
-                                },
-                                {
-                                    "controlPoint1": [
-                                        1.0,
-                                        0.0
-                                    ],
-                                    "controlPoint2": [
-                                        1.0,
-                                        0.0
-                                    ],
-                                    "position": [
-                                        1.0,
-                                        0.0
-                                    ]
-                                }
-                            ],
-                            "type": 0
-                        },
-                        "rotationRange": [
-                            0.0,
-                            360.0
-                        ],
-                        "shapeBoxSize": [
-                            35.0,
-                            20.0,
-                            35.0
-                        ],
-                        "shapeRadius": 12.5,
-                        "sheetColumns": 1,
-                        "sheetRows": 1,
-                        "simulationSpace": 1,
-                        "sizeOverLifetime": {
-                            "points": [
-                                {
-                                    "controlPoint1": [
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "controlPoint2": [
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "position": [
-                                        0.0,
-                                        0.0
-                                    ]
-                                },
-                                {
-                                    "controlPoint1": [
-                                        0.15269987285137177,
-                                        1.0
-                                    ],
-                                    "controlPoint2": [
-                                        0.35269975662231445,
-                                        1.0
-                                    ],
-                                    "position": [
-                                        0.2526998817920685,
-                                        1.0
-                                    ]
-                                },
-                                {
-                                    "controlPoint1": [
-                                        0.3489202857017517,
-                                        0.9762322306632996
-                                    ],
-                                    "controlPoint2": [
-                                        0.9604311585426331,
-                                        0.9608150124549866
-                                    ],
-                                    "position": [
-                                        0.8487614989280701,
-                                        0.9636304974555969
-                                    ]
-                                },
-                                {
-                                    "controlPoint1": [
-                                        1.0,
-                                        0.0
-                                    ],
-                                    "controlPoint2": [
-                                        1.0,
-                                        0.0
-                                    ],
-                                    "position": [
-                                        1.0,
-                                        0.0
-                                    ]
-                                }
-                            ],
-                            "type": 2
-                        },
-                        "sizeRange": [
-                            0.02500000037252903,
-                            0.07500000298023224
-                        ],
-                        "sortIterations": 10,
-                        "sortingTarget": 1037,
-                        "speedRange": [
-                            1.0,
-                            1.5
-                        ],
-                        "startColorMode": 1,
-                        "startColorRange": [
-                            [
-                                2.745098114013672,
-                                3.529411792755127,
-                                3.9215686321258545,
-                                1.0
-                            ],
-                            [
-                                2.745098114013672,
-                                3.529411792755127,
-                                3.9215686321258545,
-                                1.0
-                            ]
-                        ],
-                        "startDelay": 0.0,
-                        "targetPoint": [
-                            0.0,
-                            5.0,
-                            0.0
-                        ],
-                        "textureDisplayName": "snowflake",
-                        "textureGUID": 394315787583554938,
-                        "tileIndex": 0,
-                        "tileRange": [
-                            0,
-                            0
-                        ],
-                        "tileSelection": 0,
-                        "timeScale": 1.0,
-                        "transparent": true,
-                        "turbulenceFrequency": 1.0,
-                        "turbulenceStrength": 0.5,
-                        "updateRate": 0.0,
-                        "velocityOverLifetime": {
-                            "points": [
-                                {
-                                    "controlPoint1": [
-                                        0.0,
-                                        0.9215686321258545
-                                    ],
-                                    "controlPoint2": [
-                                        0.7573220133781433,
-                                        0.9411764740943909
-                                    ],
-                                    "position": [
-                                        0.0,
-                                        0.9215686321258545
-                                    ]
-                                },
-                                {
-                                    "controlPoint1": [
-                                        1.0,
-                                        0.9215684533119202
-                                    ],
-                                    "controlPoint2": [
-                                        1.0,
-                                        0.0
-                                    ],
-                                    "position": [
-                                        1.0,
-                                        0.0
-                                    ]
-                                }
-                            ],
-                            "type": 2
-                        },
-                        "vsDisplayName": "Particle.VS",
-                        "vsGUID": 697027261207849031
-                    },
-                    "id": 1,
-                    "type": "ParticleEmitterComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1109,
-            "name": "SnowEmitter",
-            "transform": {
-                "position": [
-                    0.0,
-                    13.741512298583984,
-                    3.270004640398838e-07
-                ],
-                "rotation": [
-                    0.7071067094802856,
-                    -0.7071068286895752,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    0.9999476075172424,
-                    0.9999476075172424
                 ]
             },
             "worldSpace": false
