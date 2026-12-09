@@ -27,6 +27,10 @@
                 ]
             },
             "type": "AudioBehaviour"
+        },
+        {
+            "data": null,
+            "type": "PauseBehaviour"
         }
     ]
 }
