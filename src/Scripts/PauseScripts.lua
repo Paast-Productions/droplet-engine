@@ -1,3 +1,5 @@
+local menuScene = "MainMenu"
+local previousButtonStates = {}
 
 -- Called when script starts
 function OnStart()
@@ -17,12 +19,23 @@ function OnUpdate(dt)
             goto continue
         end
 
-        if isPressed then
-            local name = child:GetName()
+        local name = child:GetName()
+        local wasPressed = previousButtonStates[name] or false
+        previousButtonStates[name] = isPressed
+
+        if isPressed and not wasPressed then
             if name == "ResumeButton" then
                 print("Resume")
             elseif name == "ExitButton" then
-                print("Exit")
+                SceneManagerInstance:LoadFromFile(menuScene)
+                SceneManagerInstance:ActivateScene(menuScene)
+                
+                if SceneManagerInstance.CurrentScene ~= nil then
+                    local current = SceneManagerInstance:CurrentScene()
+                    if current then
+                        SceneManagerInstance:DeactivateScene(current)
+                    end
+                end
             end
         end
         ::continue::
