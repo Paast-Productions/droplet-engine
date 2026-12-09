@@ -1,9 +1,9 @@
 local InteractableSystem = require("InteractableSystem")
 local MeshToggleSystem = require("MeshToggleSystem")
+local GameFlags = require("GameFlags")
 
 local repairedEngine
 
-local repaired = false;
 local partReplaced = false;
 local engineRepairSound = nil;
 local engineRepairFailedSound = nil;
@@ -74,7 +74,7 @@ function OnTrigger(dt, node)
             partReplaced = true
         end
 
-        if(repaired == false) then
+        if (GameFlags.GetEngineRepairStatus() == false) then
             engineRepairSound:Play()
 
             local Children = self:GetChildren()
@@ -87,7 +87,7 @@ function OnTrigger(dt, node)
                     value:SetActiveSelf(true)
                 end
             end
-            repaired = true
+            GameFlags.RepairEngine()
         else
             print("Can't do anything with the engine")
             engineRepairFailedSound:Play()
