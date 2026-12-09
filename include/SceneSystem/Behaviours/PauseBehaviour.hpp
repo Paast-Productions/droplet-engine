@@ -12,6 +12,8 @@ namespace Droplet::Scene
 		std::string_view GetTypeName() override { return "PauseBehaviour"; }
 		
 		[[nodiscard]] bool IsPaused() const { return m_isPaused; }
+		void EnablePausing(bool p_enable);
+		void SetPaused(bool p_paused);
 		
 	protected:
 		void PreUpdateImpl() override;
@@ -22,9 +24,11 @@ namespace Droplet::Scene
 		
 	private:
 		[[nodiscard]] std::shared_ptr<Node> FindPauseMenu() const;
-		void SetPaused(bool p_paused);
 		
 		std::string m_pauseMenuPrefab = "PauseMenu.json";
 		bool m_isPaused = false;
+		
+		bool m_enablePausing = true;
+		// TODO: Allow for switching of which key acts as the pause button
 	};
 }

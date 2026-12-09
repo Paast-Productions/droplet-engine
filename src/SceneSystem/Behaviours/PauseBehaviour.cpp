@@ -7,7 +7,7 @@ void Droplet::Scene::PauseBehaviour::PreUpdateImpl()
 {
 	GameInput &gameInput = GameInput::Get();
 	
-	if (gameInput.KeyPressed(Key::KeyEscape))
+	if (m_enablePausing && gameInput.KeyPressed(Key::KeyEscape))
 	{
 		SetPaused(!m_isPaused);
 	}
@@ -16,6 +16,12 @@ void Droplet::Scene::PauseBehaviour::PreUpdateImpl()
 void Droplet::Scene::PauseBehaviour::RenderUIImpl()
 {
 #ifdef _EDITOR
+	ImGui::TextUnformatted("Pausing is only possible if the prefab is present in the scene.\nUse this to disable this check completely.");
+		
+	ImGui::Checkbox("Enable pausing", &m_enablePausing);
+	
+	ImGui::Separator();
+	
 	ImGui::TextUnformatted("Pause Menu Prefab");
 	
 	ImGui::PushID("PauseMenuPrefab");
@@ -97,6 +103,11 @@ std::shared_ptr<Droplet::Scene::Node> Droplet::Scene::PauseBehaviour::FindPauseM
 		}
 	}
 	return nullptr;
+}
+
+void Droplet::Scene::PauseBehaviour::EnablePausing(bool p_enable)
+{
+	m_enablePausing = p_enable;
 }
 
 void Droplet::Scene::PauseBehaviour::SetPaused(bool p_paused)
