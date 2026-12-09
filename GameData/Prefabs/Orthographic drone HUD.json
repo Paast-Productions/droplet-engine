@@ -34,7 +34,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 542,
+                    "id": 22936,
                     "name": "background",
                     "transform": {
                         "position": [
@@ -95,7 +95,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 543,
+                    "id": 22937,
                     "name": "hp",
                     "transform": {
                         "position": [
@@ -121,7 +121,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 8,
-            "id": 541,
+            "id": 22935,
             "name": "HP bar",
             "transform": {
                 "position": [
@@ -182,7 +182,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 545,
+                    "id": 22939,
                     "name": "temperatureText",
                     "transform": {
                         "position": [
@@ -234,7 +234,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 546,
+                    "id": 22940,
                     "name": "Background",
                     "transform": {
                         "position": [
@@ -260,7 +260,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 544,
+            "id": 22938,
             "name": "TemperatureElement",
             "transform": {
                 "position": [
@@ -315,7 +315,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 549,
+                            "id": 22943,
                             "name": "FullInventoryText",
                             "transform": {
                                 "position": [
@@ -367,7 +367,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 550,
+                            "id": 22944,
                             "name": "Background",
                             "transform": {
                                 "position": [
@@ -403,7 +403,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 548,
+                    "id": 22942,
                     "name": "FullInventory",
                     "transform": {
                         "position": [
@@ -464,7 +464,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 552,
+                            "id": 22946,
                             "name": "CompactedText",
                             "transform": {
                                 "position": [
@@ -516,7 +516,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 553,
+                            "id": 22947,
                             "name": "Background",
                             "transform": {
                                 "position": [
@@ -565,7 +565,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 554,
+                            "id": 22948,
                             "name": "TabText",
                             "transform": {
                                 "position": [
@@ -617,7 +617,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 555,
+                            "id": 22949,
                             "name": "Tab background",
                             "transform": {
                                 "position": [
@@ -643,7 +643,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 8,
-                    "id": 551,
+                    "id": 22945,
                     "name": "CompactedInventory",
                     "transform": {
                         "position": [
@@ -679,7 +679,7 @@
                 }
             ],
             "drawLayer": 8,
-            "id": 547,
+            "id": 22941,
             "name": "InventoryelElement",
             "transform": {
                 "position": [
@@ -737,7 +737,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 558,
+                            "id": 22952,
                             "name": "returnBackground",
                             "transform": {
                                 "position": [
@@ -786,7 +786,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 559,
+                            "id": 22953,
                             "name": "returnText",
                             "transform": {
                                 "position": [
@@ -812,7 +812,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 557,
+                    "id": 22951,
                     "name": "ReturnUI",
                     "transform": {
                         "position": [
@@ -848,7 +848,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 556,
+            "id": 22950,
             "name": "ReturnElement",
             "transform": {
                 "position": [
@@ -903,7 +903,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 561,
+                    "id": 22955,
                     "name": "Freeze1",
                     "transform": {
                         "position": [
@@ -955,7 +955,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 562,
+                    "id": 22956,
                     "name": "Freeze2",
                     "transform": {
                         "position": [
@@ -1007,7 +1007,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 563,
+                    "id": 22957,
                     "name": "Freeze3",
                     "transform": {
                         "position": [
@@ -1059,7 +1059,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 564,
+                    "id": 22958,
                     "name": "Freeze4",
                     "transform": {
                         "position": [
@@ -1111,7 +1111,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 565,
+                    "id": 22959,
                     "name": "Freeze5",
                     "transform": {
                         "position": [
@@ -1147,7 +1147,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 560,
+            "id": 22954,
             "name": "FreezeElement",
             "transform": {
                 "position": [
@@ -1202,7 +1202,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 568,
+                            "id": 22962,
                             "name": "PlaceText",
                             "transform": {
                                 "position": [
@@ -1238,7 +1238,6 @@
                                             0.19148936867713928
                                         ],
                                         "pivotpoint": 3,
-                                        "pressed": false,
                                         "scale": [
                                             1.0,
                                             1.0
@@ -1257,7 +1256,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 569,
+                            "id": 22963,
                             "name": "PlaceBackground",
                             "transform": {
                                 "position": [
@@ -1283,7 +1282,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 567,
+                    "id": 22961,
                     "name": "PlaceUI",
                     "transform": {
                         "position": [
@@ -1319,7 +1318,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 566,
+            "id": 22960,
             "name": "PlaceBombElement",
             "transform": {
                 "position": [
@@ -1364,7 +1363,7 @@
                     0.0
                 ],
                 "debugDraw": false,
-                "drawLayerMask": 8,
+                "drawLayerMask": 24,
                 "overlayCameras": [],
                 "postEffects": [
                     {
@@ -1372,12 +1371,12 @@
                         "effect": "Crt"
                     }
                 ],
-                "priority": 1,
+                "priority": 3,
                 "resolution": [
                     1920,
                     1080
                 ],
-                "targetId": 6613068739778770977
+                "targetId": 4950267494973687677
             },
             "id": 1,
             "type": "CameraComponent"
@@ -1417,25 +1416,25 @@
             "type": "MeshComponent"
         }
     ],
-    "drawLayer": 1,
-    "id": 540,
+    "drawLayer": 16,
+    "id": 22934,
     "name": "Orthographic drone HUD",
     "transform": {
         "position": [
-            0.0,
-            0.0,
-            -0.014058291912078857
+            -149.2946014404297,
+            -36.16086196899414,
+            -126.2366943359375
         ],
         "rotation": [
-            1.0,
-            0.0,
-            0.0,
-            0.0
+            0.9936181306838989,
+            -0.07968084514141083,
+            -0.0795828253030777,
+            0.006382066290825605
         ],
         "scale": [
-            0.10000002384185791,
-            0.10000002384185791,
-            0.10000002384185791
+            0.09999944269657135,
+            0.09999960660934448,
+            0.09999912232160568
         ]
     },
     "worldSpace": false
