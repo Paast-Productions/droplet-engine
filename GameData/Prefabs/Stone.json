@@ -6,21 +6,14 @@
         {
             "active": true,
             "data": {
-                "color": [
-                    1.0,
-                    1.0,
-                    1.0,
-                    1.0
-                ],
-                "colorOverrideEnabled": true,
-                "effectStrength": 1.0,
-                "effectStrengthOverrideEnabled": true,
-                "fs": 5121821445021654134,
-                "fsName": "Light.FS",
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 0,
+                "fsName": "",
                 "gs": 0,
                 "gsName": "",
-                "materialDisplayName": "",
-                "materialGUID": 0,
+                "materialDisplayName": "Underwater",
+                "materialGUID": 8102858456146739519,
                 "meshDisplayName": "Rock",
                 "meshGUID": 4011034188648480238,
                 "tcs": 0,
@@ -41,6 +34,7 @@
             "active": true,
             "data": {
                 "friction": 0.20000000298023224,
+                "gravityFactor": 1.0,
                 "h": 0.0,
                 "halfExtentsX": 1.399999976158142,
                 "halfExtentsY": 1.2000000476837158,
@@ -61,24 +55,24 @@
         }
     ],
     "drawLayer": 1,
-    "id": 40736,
+    "id": 4979,
     "name": "Stone",
     "transform": {
         "position": [
-            42.48507308959961,
-            16.249330520629883,
-            122.61296081542969
+            60.34544372558594,
+            -36.79071807861328,
+            44.555084228515625
         ],
         "rotation": [
-            0.8310875296592712,
-            0.0,
-            -0.5561416149139404,
-            0.0
+            0.8184357285499573,
+            0.09667038172483444,
+            -0.5476754903793335,
+            -0.144462451338768
         ],
         "scale": [
-            1.6056565046310425,
-            1.729470133781433,
-            1.8014211654663086
+            6.422999858856201,
+            6.918283939361572,
+            7.206110000610352
         ]
     },
     "worldSpace": false

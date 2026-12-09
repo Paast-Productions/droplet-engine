@@ -9,18 +9,22 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "seamine.001",
                         "meshGUID": 8095405391756856163,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
-                        "textureDisplayName": "darkgray",
-                        "textureGUID": 6369285276594466263,
+                        "textureDisplayName": "SeaMine",
+                        "textureGUID": 1883829113584386865,
                         "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
@@ -31,7 +35,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 159,
+            "id": 5281,
             "name": "MineMesh",
             "transform": {
                 "position": [
@@ -50,7 +54,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -60,16 +65,15 @@
                 {
                     "active": true,
                     "data": {
-                        "aabbExtX0": 0.5,
-                        "aabbExtY0": 0.5,
-                        "aabbExtZ0": 0.5,
-                        "aabbOffX0": 0.0,
-                        "aabbOffY0": 0.0,
-                        "aabbOffZ0": 0.0,
                         "collisionLayerMask": 32,
-                        "numAabb": 1,
+                        "numAabb": 0,
                         "numObb": 0,
-                        "numSphere": 0
+                        "numSphere": 1,
+                        "scaleTriggersWithNode": true,
+                        "sphereOffX0": 0.0,
+                        "sphereOffY0": 0.0,
+                        "sphereOffZ0": 0.0,
+                        "sphereRadZ0": 0.800000011920929
                     },
                     "id": 1,
                     "type": "TriggerComponent"
@@ -102,13 +106,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 160,
+            "id": 5282,
             "name": "MineTrigger",
             "transform": {
                 "position": [
                     0.0,
                     0.0,
-                    -0.1824932098388672
+                    0.0
                 ],
                 "rotation": [
                     1.0,
@@ -121,7 +125,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -131,10 +136,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 5327152176202975995,
                         "fsName": "Chain.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "chain.001",
                         "meshGUID": 7700901020418319947,
                         "tcs": 0,
@@ -153,38 +162,39 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 161,
+            "id": 5283,
             "name": "Mesh Node",
             "transform": {
                 "position": [
                     -0.0175323486328125,
-                    -3.185023784637451,
+                    -8.965497970581055,
                     0.0
                 ],
                 "rotation": [
-                    0.9002252817153931,
+                    0.9002252221107483,
                     0.0,
-                    0.43542447686195374,
+                    0.4354245364665985,
                     0.0
                 ],
                 "scale": [
-                    0.9999998807907104,
-                    3.0891330242156982,
-                    0.9999998807907104
+                    0.9999997615814209,
+                    8.69805908203125,
+                    0.9999997615814209
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 158,
+    "id": 5280,
     "name": "Mine",
     "transform": {
         "position": [
-            30.898109436035156,
-            -6.4520063400268555,
-            7.814117431640625
+            45.09490966796875,
+            -24.23853302001953,
+            -56.092254638671875
         ],
         "rotation": [
             1.0,
@@ -193,9 +203,10 @@
             0.0
         ],
         "scale": [
-            1.0,
-            1.0,
-            1.0
+            1.5099999904632568,
+            1.510000228881836,
+            1.510000228881836
         ]
-    }
+    },
+    "worldSpace": false
 }
