@@ -35,7 +35,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 453,
+            "id": 5283,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -65,17 +65,10 @@
                 {
                     "active": false,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
                         "materialDisplayName": "",
@@ -134,7 +127,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"outsideTemp\":100,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMax\":20,\"useRandomTiming\":false,\"activeTime\":1,\"inactiveTime\":0,\"activeTimeMin\":4,\"activeTimeMax\":7,\"inactiveTimeMin\":12}",
+                        "data": "{\"outsideTemp\":100,\"damageScaling\":5,\"temperatureChangeRate\":1,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMax\":0,\"useRandomTiming\":true,\"activeTime\":1,\"inactiveTime\":0,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -142,7 +135,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 454,
+            "id": 5284,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -410,7 +403,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 455,
+            "id": 5285,
             "name": "Particles",
             "transform": {
                 "position": [
@@ -456,7 +449,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 456,
+            "id": 5286,
             "name": "Light",
             "transform": {
                 "position": [
@@ -482,24 +475,24 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 452,
+    "id": 5282,
     "name": "VolcanoSmallWeak",
     "transform": {
         "position": [
-            18.166839599609375,
-            13.856181144714355,
-            22.920074462890625
+            15.235689163208008,
+            -10.166107177734375,
+            67.31477355957031
         ],
         "rotation": [
-            0.13817110657691956,
-            -0.6556265354156494,
-            0.7327091693878174,
-            0.11916305124759674
+            1.0,
+            0.0,
+            0.0,
+            0.0
         ],
         "scale": [
-            0.8001198172569275,
-            0.8000102639198303,
-            0.8000101447105408
+            1.0,
+            1.0,
+            1.0
         ]
     },
     "worldSpace": false
