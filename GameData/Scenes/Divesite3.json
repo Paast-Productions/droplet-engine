@@ -4696,7 +4696,6 @@
                 {
                     "active": true,
                     "data": {
-                        "button": 543,
                         "drone": 743,
                         "hasTransitionPeriod": false,
                         "reach": 1.0,
@@ -7872,7 +7871,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"showLockedAreas\":true,\"fadeDistance\":40,\"maxNoise\":1,\"drawAreas\":true,\"sampleCount\":128,\"previewRange\":0}",
+                        "data": "{\"showLockedAreas\":true,\"fadeDistance\":5,\"maxNoise\":1,\"drawAreas\":true,\"sampleCount\":128,\"previewRange\":0}",
                         "filepath": "RangeLimit.lua"
                     },
                     "id": 1,
