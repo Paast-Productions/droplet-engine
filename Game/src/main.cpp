@@ -78,6 +78,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
     // game gets control of the cursor
     Droplet::GameInput::Get().SetGameCursorControl(true);
     Droplet::GameInput::Get().SetGameCursorLocked(true);
+    
+    SDL_SetWindowFullscreen(wnd, fullscreen);
 
     FrameMark;
 
@@ -118,10 +120,12 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
             break;
         }
 
-        if (Droplet::GameInput::Get().KeyPressed(Droplet::Key::KeyEscape))
+        if (Droplet::GameInput::Get().KeyHeld(Droplet::Key::KeyLCTRL) && 
+            Droplet::GameInput::Get().KeyHeld(Droplet::Key::KeyLALT) && 
+            Droplet::GameInput::Get().KeyPressed(Droplet::Key::KeyEnter))
         {
-            SDL_SetWindowFullscreen(wnd, fullscreen);
             fullscreen = !fullscreen;
+            SDL_SetWindowFullscreen(wnd, fullscreen);
         }
     }
 
