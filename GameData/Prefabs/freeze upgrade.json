@@ -1,6 +1,70 @@
 {
     "active": true,
-    "children": [],
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 1656300073366585003,
+                        "fsName": "Item.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
+                        "meshDisplayName": "HeaterGlass",
+                        "meshGUID": 5309812194543911176,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "heater",
+                        "textureGUID": 8784862394630778150,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 13879,
+            "name": "HeaterGlass",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0070494413375854,
+                    1.007116436958313,
+                    1.007116436958313
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
     "collisionLayerMask": 1,
     "components": [
         {
@@ -8,12 +72,12 @@
             "data": {
                 "colorOverrideEnabled": false,
                 "effectStrengthOverrideEnabled": false,
-                "fs": 5121821445021654134,
-                "fsName": "Light.FS",
+                "fs": 1656300073366585003,
+                "fsName": "Item.FS",
                 "gs": 0,
                 "gsName": "",
-                "materialDisplayName": "",
-                "materialGUID": 0,
+                "materialDisplayName": "Underwater",
+                "materialGUID": 8102858456146739519,
                 "meshDisplayName": "Heater",
                 "meshGUID": 8880141286548241035,
                 "tcs": 0,
@@ -51,24 +115,24 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1810,
+    "id": 13878,
     "name": "freeze upgrade",
     "transform": {
         "position": [
-            -48.828712463378906,
-            42.83943176269531,
+            -48.965850830078125,
+            42.3904914855957,
             68.42991638183594
         ],
         "rotation": [
-            0.7071067094802856,
-            0.7071068286895752,
-            0.0,
-            0.0
+            0.7037703394889832,
+            0.7037729024887085,
+            -0.06859678030014038,
+            -0.06859663128852844
         ],
         "scale": [
-            0.9929999709129333,
-            0.9929339289665222,
-            0.9929339289665222
+            0.9929994940757751,
+            0.9929369688034058,
+            0.9929353594779968
         ]
     },
     "worldSpace": false
