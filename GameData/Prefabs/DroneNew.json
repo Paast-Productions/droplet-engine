@@ -35,7 +35,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 833,
+            "id": 835,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -100,7 +100,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 834,
+            "id": 836,
             "name": "currenthealth",
             "transform": {
                 "position": [
@@ -156,7 +156,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 835,
+            "id": 837,
             "name": "Healthbar",
             "transform": {
                 "position": [
@@ -235,7 +235,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 836,
+            "id": 838,
             "name": "Freeze UI Level 1",
             "transform": {
                 "position": [
@@ -314,7 +314,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 837,
+            "id": 839,
             "name": "Freeze UI Level 2",
             "transform": {
                 "position": [
@@ -393,7 +393,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 838,
+            "id": 840,
             "name": "Freeze UI Level 3",
             "transform": {
                 "position": [
@@ -472,7 +472,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 839,
+            "id": 841,
             "name": "Freeze UI Level 4",
             "transform": {
                 "position": [
@@ -551,7 +551,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 840,
+            "id": 842,
             "name": "Freeze UI Level 5",
             "transform": {
                 "position": [
@@ -599,6 +599,9 @@
                             0.0
                         ],
                         "bursts": [],
+                        "collisionLayerMask": 65535,
+                        "collisionRaycastEnabled": false,
+                        "collisionRaycastFrequency": 10.0,
                         "colorOverLifetime": [
                             {
                                 "color": [
@@ -834,7 +837,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 841,
+            "id": 843,
             "name": "Suction Particles",
             "transform": {
                 "position": [
@@ -890,7 +893,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 842,
+            "id": 844,
             "name": "Rör",
             "transform": {
                 "position": [
@@ -969,7 +972,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 843,
+            "id": 845,
             "name": "Brine UI",
             "transform": {
                 "position": [
@@ -1021,7 +1024,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 845,
+                    "id": 847,
                     "name": "ConnectionLostText",
                     "transform": {
                         "position": [
@@ -1070,7 +1073,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 846,
+                    "id": 848,
                     "name": "RetrievingDroneText",
                     "transform": {
                         "position": [
@@ -1133,7 +1136,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 847,
+                    "id": 849,
                     "name": "DeathBackground",
                     "transform": {
                         "position": [
@@ -1182,7 +1185,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 848,
+                    "id": 850,
                     "name": "ConnectionLost1Text",
                     "transform": {
                         "position": [
@@ -1247,7 +1250,7 @@
                 }
             ],
             "drawLayer": 16,
-            "id": 844,
+            "id": 846,
             "name": "DeathScreen",
             "transform": {
                 "position": [
@@ -1293,7 +1296,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 849,
+            "id": 851,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -1339,7 +1342,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 850,
+            "id": 852,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -1379,14 +1382,14 @@
                 },
                 "clearColor": [
                     0.0,
-                    0.03921568766236305,
-                    0.0,
+                    0.0235294122248888,
+                    0.007843137718737125,
                     1.0
                 ],
                 "debugDraw": false,
                 "drawLayerMask": 65287,
                 "overlayCameras": [
-                    844
+                    846
                 ],
                 "postEffects": [
                     {
@@ -1399,7 +1402,7 @@
                     1920,
                     1080
                 ],
-                "targetId": 1863160315121882803
+                "targetId": 992498489922931173
             },
             "id": 9,
             "type": "CameraComponent"
@@ -1509,6 +1512,7 @@
             "active": true,
             "data": {
                 "friction": 1.0,
+                "gravityFactor": 0.0,
                 "h": 0.10000000149011612,
                 "halfExtentsX": 0.0,
                 "halfExtentsY": 0.0,
@@ -1530,7 +1534,7 @@
         {
             "active": true,
             "data": {
-                "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
+                "data": "{\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50}",
                 "filepath": "TempControl.lua"
             },
             "id": 18,
@@ -1608,7 +1612,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 832,
+    "id": 834,
     "name": "DroneNew",
     "transform": {
         "position": [
