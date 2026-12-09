@@ -1,6 +1,11 @@
+--[[
+    Blocking helpers. 
+    
+    Call inside a routine started with Await.Start
+]]
+
 local Await = {}
 
--- Blocking helpers. Call inside a routine started with Await.Start
 
 -- Blocks until seconds have passed
 function Await.Seconds(seconds)

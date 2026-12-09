@@ -5,7 +5,7 @@
 
   ORDER OF EVENTS
 
-  - Player spawns in deck
+  - Player spawns on deck
     - wait for input
 ]]
 
