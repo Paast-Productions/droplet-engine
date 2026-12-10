@@ -30,6 +30,20 @@ public struct Parameters
     float time;
 };
 
+float hash12(float2 p)
+{
+    p = frac(p * 0.1031);
+    p += dot(p, p.yx + 31.32);
+    return frac((p.x + p.y) * 0.5);
+}
+
+float hash13(float3 p)
+{
+    p = frac(p * 0.1031);
+    p += dot(p, p.zyx + 31.32);
+    return frac((p.x + p.y) * p.z);
+}
+
 // ============================================================================================
 // EFFECTS
 // ============================================================================================
@@ -52,19 +66,20 @@ public float3 contrast(float3 color, float amount)
 // invert colours
 public float3 invert(float3 color) { return float3(1.0f - color);}
 
-// Noise function by PelicanPolice
-// https://www.shadertoy.com/view/3d3fR7 
 float noise(float2 pos, float evolve)
 {
     // Loop the evolution (over a very long period of time).
-    float e = fract((evolve*0.01));
-    
-    // Coordinates
-    float cx  = pos.x*e;
-    float cy  = pos.y*e;
-    
-    // Generate a "random" black or white value
-    return fract(23.0*fract(2.0/fract(fract(cx*2.4/cy*23.0)*fract(cx*evolve/pow(abs(cy),0.050)))));
+    float loop = 100.0;
+    float e = fract((evolve / loop)) * loop;
+
+    // Pixelate pos
+    float scale = 8.1846846432;
+    pos = floor(pos * scale) / scale;
+
+    float randScale = 167.46386343;
+    float3 p = float3(pos.xy * randScale, e);
+
+    return lerp(0.0, 0.7, hash13(p));
 }
 
 // the colour after a per-pixel effect selected in parameters; alpha is kept. Other effects pass through

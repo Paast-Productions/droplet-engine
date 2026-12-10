@@ -184,6 +184,10 @@ namespace Droplet::Scene
 		/// @brief Set restitution to the physics body
 		/// @param p_restitution The restitution
 		void SetRestitution(const float p_restitution);
+
+		/// @brief Set gravity factor to the physics body
+		/// @param p_gravityFactor The gravity factor
+		void SetGravityFactor(const float p_gravityFactor);
 		
 		/// @brief Set the mass
 		/// @param p_mass The mass
@@ -203,6 +207,10 @@ namespace Droplet::Scene
 		/// @brief Get the restitution
 		/// @return Restitution number
 		float GetRestitution() const;
+
+		/// @brief Get the gravity factor
+		/// @return Gravity factor number
+		float GetGravityFactor() const;
 		
 		/// @brief Get the mass
 		/// @return Mass number
@@ -289,6 +297,7 @@ namespace Droplet::Scene
 			JPH::BodyCreationSettings temp;
 			float friction = temp.mFriction;
 			float restitution = temp.mRestitution;
+			float gravityFactor = 1.0f;
 		} m_serializeData;
 		bool m_isDeserialized = false;
 		std::function<void(Droplet::GUID, JPH::Vec3, float)> m_function;
