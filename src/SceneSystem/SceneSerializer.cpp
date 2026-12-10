@@ -236,10 +236,7 @@ std::shared_ptr<Node> SceneSerializer::DeserializeNode(const nlohmann::json& p_j
 		instanceJson.erase("worldSpace");
 		instanceJson["name"] = p_json["name"];
 		instanceJson["transform"] = p_json["transform"];
-		if (p_json.contains("id"))
-		{
-			instanceJson["id"] = p_json["id"];
-		}
+
 		if (p_json.contains("active"))
 		{
 			instanceJson["active"] = p_json["active"];

@@ -199,6 +199,12 @@ namespace Droplet::Scene
 		/// @throws std::invalid_argument if p_child is nullptr.
 		/// @throws std::runtime_error if the Node is not a child of this Node.
 		void RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos = false, bool p_makeRoot = true); // TODO: (SCENE) Make weak pointer
+
+		/// @brief Moves a child to a position in the child order.
+		/// @param p_child A child of this Node.
+		/// @param p_index The new index, clamped to the number of children.
+		/// @throws std::runtime_error if the Node is not a child of this Node.
+		void SetChildIndex(const std::shared_ptr<Node> &p_child, std::size_t p_index);
  
 
 		/// @brief Gets the parent Node.

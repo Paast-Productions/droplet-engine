@@ -407,6 +407,18 @@ void Node::RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos
 	}
 }
 
+void Node::SetChildIndex(const std::shared_ptr<Node> &p_child, std::size_t p_index)
+{
+	auto it = std::find(m_children.begin(), m_children.end(), p_child);
+	if (it == m_children.end())
+	{
+		throw std::runtime_error("Cannot reorder Node '" + p_child->GetName() + "': Node is not a child of '" + m_name + "'.");
+	}
+
+	m_children.erase(it);
+	m_children.insert(m_children.begin() + std::min(p_index, m_children.size()), p_child);
+}
+
 std::weak_ptr<Component> Node::AttachComponent(const std::string &p_componentType)
 {
 	auto component = ComponentFactory::CreateComponent(p_componentType);
