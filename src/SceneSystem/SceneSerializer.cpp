@@ -1,8 +1,13 @@
 #include "SceneSerializer.hpp"
 #include "ComponentFactory.hpp"
 #include "SceneSystem/Serialization/SerializationContext.hpp"
+#include "Core/IoManager.hpp"
 
 #include <tracy/public/tracy/Tracy.hpp>
+
+#include <algorithm>
+#include <filesystem>
+#include <string_view>
 
 using namespace Droplet::Scene;
 using namespace Droplet;
@@ -174,6 +179,12 @@ nlohmann::json SceneSerializer::SerializeNode(const Node &p_node, bool p_undoPre
     if (p_node.IsPrefab() && !p_undoPrefab)
     {
 		json["prefab"] = p_node.GetPrefabPath();
+
+        nlohmann::json overrides = SerializePrefabOverrides(p_node);
+        if (!overrides.empty())
+        {
+            json["overrides"] = std::move(overrides);
+        }
 	}
     else
     {
@@ -195,7 +206,7 @@ nlohmann::json SceneSerializer::SerializeNode(const Node &p_node, bool p_undoPre
     return json;
 }
 
-void SceneSerializer::DeserializeNode(const nlohmann::json& p_json, std::shared_ptr<Node> p_parentNode, std::shared_ptr<Droplet::Scene::Scene> p_scene, SerializationContext& p_context)
+std::shared_ptr<Node> SceneSerializer::DeserializeNode(const nlohmann::json& p_json, std::shared_ptr<Droplet::Scene::Node> p_parentNode, std::shared_ptr<Droplet::Scene::Scene> p_scene, SerializationContext& p_context)
 {
     if (!p_json.contains("name"))
     {
@@ -207,79 +218,93 @@ void SceneSerializer::DeserializeNode(const nlohmann::json& p_json, std::shared_
         throw std::runtime_error("Node is missing required field 'transform'");
     }
 
-    if (!p_json.contains("id"))
-    {
-        throw std::runtime_error("Node is missing required field 'id'");
-    }
-
 	std::shared_ptr<Node> node = nullptr;
 
 	if (p_json.contains("prefab"))
 	{
-		std::string prefabPath = p_json["prefab"];
+		const std::string relativePath = NormalizePrefabPath(p_json["prefab"].get<std::string>());
+		nlohmann::json instanceJson = ApplyPrefabOverrides(ReadPrefabJson(relativePath), p_json.value("overrides", nlohmann::json::array()));
+		if (!instanceJson.is_object())
+		{
+			throw std::runtime_error("Prefab '" + relativePath + "' could not be loaded");
+		}
 
-        node = p_scene->LoadNodeFromFile(prefabPath);
-		node->SetName(p_json["name"]);
+		// The instance's identity and placement belong to the scene, not the prefab file
+		instanceJson.erase("prefab");
+		instanceJson.erase("worldSpace");
+		instanceJson["name"] = p_json["name"];
+		instanceJson["transform"] = p_json["transform"];
+		if (p_json.contains("id"))
+		{
+			instanceJson["id"] = p_json["id"];
+		}
+		if (p_json.contains("active"))
+		{
+			instanceJson["active"] = p_json["active"];
+		}
 
-        if (p_parentNode)
-        {
-            p_parentNode->AddChild(node);
-        }
+		// Prefab-internal IDs come from the prefab file and are shared by every instance, so they get their own context
+		SerializationContext instanceContext;
+		node = DeserializeNode(instanceJson, p_parentNode, p_scene, instanceContext);
+		instanceContext.ResolveAllReferences();
 
-        p_context.RegisterNode(p_json["id"], node);
+		node->SetPrefabPath(relativePath);
 
-        if (p_json.contains("active"))
-        {
-            node->SetActiveSelf(p_json["active"]);
-        }
-	    
-	    DeserializeTransform(p_json["transform"], node->GetTransform(), false);
+		if (p_json.contains("id"))
+		{
+			p_context.RegisterNode(p_json["id"], node);
+		}
+
+		return node;
 	}
-    else
+
+    node = p_scene->AddNode(p_json["name"]);
+    if (p_parentNode)
     {
-        node = p_scene->AddNode(p_json["name"]);
-        if (p_parentNode)
-        {
-            p_parentNode->AddChild(node);
-        }
+        p_parentNode->AddChild(node);
+    }
 
+    if (p_json.contains("id"))
+    {
         p_context.RegisterNode(p_json["id"], node);
+    }
 
-        if (p_json.contains("drawLayer"))
-        {
-            uint16_t drawLayerValue = p_json["drawLayer"];
-            node->SetDrawLayer(static_cast<Common::DrawLayer>(drawLayerValue));
-        }
+    if (p_json.contains("drawLayer"))
+    {
+        uint16_t drawLayerValue = p_json["drawLayer"];
+        node->SetDrawLayer(static_cast<Common::DrawLayer>(drawLayerValue));
+    }
 
-        if (p_json.contains("collisionLayerMask"))
-        {
-            uint16_t collisionLayerMaskValue = p_json["collisionLayerMask"];
-            node->SetCollisionLayerMask(static_cast<CollisionLayer>(collisionLayerMaskValue));
-        }
-        
-        DeserializeTransform(p_json["transform"], node->GetTransform(), false);
+    if (p_json.contains("collisionLayerMask"))
+    {
+        uint16_t collisionLayerMaskValue = p_json["collisionLayerMask"];
+        node->SetCollisionLayerMask(static_cast<CollisionLayer>(collisionLayerMaskValue));
+    }
 
-        if (p_json.contains("children"))
-        {
-            for (const auto &childJson : p_json["children"])
-            {
-                DeserializeNode(childJson, node, p_scene, p_context);
-            }
-        }
+    DeserializeTransform(p_json["transform"], node->GetTransform(), false);
 
-        if (p_json.contains("components"))
+    if (p_json.contains("children"))
+    {
+        for (const auto &childJson : p_json["children"])
         {
-            for (const auto &componentJson : p_json["components"])
-            {
-                DeserializeComponent(componentJson, node, p_json["id"], p_context);
-            }
-        }
-        
-        if (p_json.contains("active"))
-        {
-            node->SetActiveSelf(p_json["active"]);
+            DeserializeNode(childJson, node, p_scene, p_context);
         }
     }
+
+    if (p_json.contains("components"))
+    {
+        for (const auto &componentJson : p_json["components"])
+        {
+            DeserializeComponent(componentJson, node, p_json.value("id", std::uint64_t{0}), p_context);
+        }
+    }
+
+    if (p_json.contains("active"))
+    {
+        node->SetActiveSelf(p_json["active"]);
+    }
+
+    return node;
 }
 
 void Droplet::Scene::SceneSerializer::DeserializeComponent(const nlohmann::json &p_json, std::shared_ptr<Droplet::Scene::Node> p_node, std::uint64_t p_serializedNodeID,SerializationContext& p_context)
@@ -303,7 +328,10 @@ void Droplet::Scene::SceneSerializer::DeserializeComponent(const nlohmann::json 
     sharedComponent->Deserialize(p_json);
 
     std::uint64_t ID = p_json["id"];
-    p_context.RegisterComponent(p_serializedNodeID, ID, sharedComponent);
+    if (p_serializedNodeID != 0)
+    {
+        p_context.RegisterComponent(p_serializedNodeID, ID, sharedComponent);
+    }
 }
 
 nlohmann::json SceneSerializer::SerializeTransform( const Transform &p_transform, bool p_worldSpace)
@@ -354,4 +382,96 @@ void SceneSerializer::DeserializeTransform(const nlohmann::json& p_json, Transfo
     p_transform.SetPosition(position, space);
     p_transform.SetRotation(rotation, space);
     p_transform.SetScale(scale);
+}
+
+std::string SceneSerializer::NormalizePrefabPath(const std::string &p_filepath)
+{
+    std::string relativePath = p_filepath;
+    std::replace(relativePath.begin(), relativePath.end(), '\\', '/');
+
+    const std::size_t gameDataPrefixPosition = relativePath.find("GameData/Prefabs/");
+    if (gameDataPrefixPosition != std::string::npos)
+    {
+        relativePath.erase(0, gameDataPrefixPosition + std::string_view("GameData/Prefabs/").size());
+    }
+    else if (relativePath.starts_with("Prefabs/"))
+    {
+        relativePath.erase(0, std::string_view("Prefabs/").size());
+    }
+
+    return relativePath;
+}
+
+nlohmann::json SceneSerializer::ReadPrefabJson(const std::string &p_relativePath)
+{
+    const std::filesystem::path prefabRoot(ROOT_PATH "/GameData/Prefabs");
+    const std::filesystem::path exactPath = prefabRoot / p_relativePath;
+    if (std::filesystem::is_regular_file(exactPath))
+    {
+        return Droplet::Core::JsonIO::Read(exactPath.string());
+    }
+
+    return Droplet::Core::JsonIO::ReadRecursive(prefabRoot, p_relativePath);
+}
+
+namespace
+{
+    /// Removes the fields of a serialized node that are never stored as prefab overrides.
+    /// Node IDs are assigned per load, and the root's name, active state, transform and space belong to the scene instance.
+    void StripNodeFields(nlohmann::json &p_nodeJson, bool p_isRoot)
+    {
+        p_nodeJson.erase("id");
+
+        if (p_isRoot)
+        {
+            p_nodeJson.erase("name");
+            p_nodeJson.erase("active");
+            p_nodeJson.erase("transform");
+            p_nodeJson.erase("worldSpace");
+        }
+
+        if (p_nodeJson.contains("children"))
+        {
+            for (auto &childJson : p_nodeJson["children"])
+            {
+                StripNodeFields(childJson, false);
+            }
+        }
+    }
+}
+
+nlohmann::json SceneSerializer::SerializePrefabOverrides(const Node &p_node)
+{
+    nlohmann::json prefabJson = ReadPrefabJson(p_node.GetPrefabPath());
+    if (!prefabJson.is_object())
+    {
+        Log(Droplet::Debug::LogType::Warning, "Prefab '" + p_node.GetPrefabPath() + "' could not be read, overrides of its instance '" + p_node.GetName() + "' were not saved");
+        return nlohmann::json::array();
+    }
+
+    // Serialized like the prefab file so that unchanged data produces no operations
+    nlohmann::json currentJson = SerializeNode(p_node, true);
+
+    StripNodeFields(prefabJson, true);
+    StripNodeFields(currentJson, true);
+
+    return nlohmann::json::diff(prefabJson, currentJson);
+}
+
+nlohmann::json SceneSerializer::ApplyPrefabOverrides(nlohmann::json p_prefabJson, const nlohmann::json &p_overrides)
+{
+    for (const auto &operation : p_overrides)
+    {
+        try
+        {
+            p_prefabJson = p_prefabJson.patch(nlohmann::json::array({ operation }));
+        }
+        catch (const nlohmann::json::exception &p_error)
+        {
+            // The prefab changed after the override was saved, so this value no longer has a place to apply to
+            Log(Droplet::Debug::LogType::Warning, std::string("Skipped a prefab override that no longer applies: ") + p_error.what());
+        }
+    }
+
+    return p_prefabJson;
 }

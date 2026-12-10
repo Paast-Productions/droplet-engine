@@ -41,6 +41,9 @@ namespace Droplet::Scene
 
 
 		/// @brief Serializes a node
+		///
+		/// A prefab instance is stored as its prefab path, its scene-specific root fields and an
+		/// "overrides" JSON Patch describing how it differs from the prefab file.
 		/// @param p_node The node you want to serialize
 		/// @param p_undoPrefab Whether to undo the prefab path
 		/// @param p_undoPrefabRecursively Whether to undo the prefab path recursively for all children
@@ -52,10 +55,31 @@ namespace Droplet::Scene
 		/// @param p_json the saved node saved as a json
 		/// @param p_parentNode The parentnode that is the owner of this node
 		/// @param p_scene The scene the node belongs to
-		//void DeserializeNode(const nlohmann::json &p_json, std::shared_ptr<Droplet::Scene::Node> p_parentNode, std::shared_ptr<Droplet::Scene::Scene> p_scene);
-		void DeserializeNode(const nlohmann::json& p_json, std::shared_ptr<Droplet::Scene::Node> p_parentNode, std::shared_ptr<Droplet::Scene::Scene> p_scene, SerializationContext &p_context);
+		/// @return The created node
+		std::shared_ptr<Droplet::Scene::Node> DeserializeNode(const nlohmann::json& p_json, std::shared_ptr<Droplet::Scene::Node> p_parentNode, std::shared_ptr<Droplet::Scene::Scene> p_scene, SerializationContext &p_context);
+
+		/// @brief Normalizes a prefab reference to a path relative to GameData/Prefabs
+		/// @param p_filepath A prefab path, optionally prefixed with GameData/Prefabs/ or Prefabs/
+		/// @return The relative prefab path
+		static std::string NormalizePrefabPath(const std::string &p_filepath);
+
+		/// @brief Reads a prefab file, preferring the exact path and falling back to a recursive filename search
+		/// @param p_relativePath A path normalized with NormalizePrefabPath
+		/// @return The prefab json, or a null json if the prefab could not be found
+		static nlohmann::json ReadPrefabJson(const std::string &p_relativePath);
 
 	private:
+		/// @brief Computes the JSON Patch that turns the prefab file of a prefab instance into the instance's current state
+		/// @param p_node A node whose prefab path is set
+		/// @return The JSON Patch operations, empty if the instance matches its prefab
+		nlohmann::json SerializePrefabOverrides(const Droplet::Scene::Node& p_node);
+
+		/// @brief Applies stored prefab overrides to the prefab json. Operations that no longer apply are skipped
+		/// @param p_prefabJson The prefab json
+		/// @param p_overrides The stored JSON Patch operations
+		/// @return The prefab json with the overrides applied
+		static nlohmann::json ApplyPrefabOverrides(nlohmann::json p_prefabJson, const nlohmann::json &p_overrides);
+
 		/// @brief Desereliazes Components,
 		/// It needs to check the components type to be able to either deserialize them here or call their own deserializations
 		/// @param p_json The component saved as a json

@@ -543,30 +543,8 @@ std::weak_ptr<Droplet::Physics> Scene::GetPhysics()
 
 std::shared_ptr<Node> Scene::LoadNodeFromFile(const std::string& p_filepath, std::optional<glm::vec3> p_overridePosition)
 {
-	std::string relativePath = p_filepath;
-	std::replace(relativePath.begin(), relativePath.end(), '\\', '/');
-
-	const std::size_t gameDataPrefixPosition = relativePath.find("GameData/Prefabs/");
-	if (gameDataPrefixPosition != std::string::npos)
-	{
-		relativePath.erase(0, gameDataPrefixPosition + std::string_view("GameData/Prefabs/").size());
-	}
-	else if (relativePath.starts_with("Prefabs/"))
-	{
-		relativePath.erase(0, std::string_view("Prefabs/").size());
-	}
-
-	const std::filesystem::path prefabRoot(ROOT_PATH "/GameData/Prefabs");
-	const std::filesystem::path exactPath = prefabRoot / relativePath;
-	nlohmann::json json;
-	if (std::filesystem::is_regular_file(exactPath))
-	{
-		json = Droplet::Core::JsonIO::Read(exactPath.string());
-	}
-	else
-	{
-		json = Droplet::Core::JsonIO::ReadRecursive(prefabRoot, relativePath);
-	}
+	const std::string relativePath = SceneSerializer::NormalizePrefabPath(p_filepath);
+	const nlohmann::json json = SceneSerializer::ReadPrefabJson(relativePath);
 
     SceneSerializer serializer;
 	auto node = serializer.DeserializeLonsesomeNode(json, *this, p_overridePosition);
