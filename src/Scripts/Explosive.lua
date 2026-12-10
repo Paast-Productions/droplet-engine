@@ -11,7 +11,7 @@ local explosionTimer = 0.0
 local explosionIgnition = 5.0
 local explosionDuration = 1.5
 local explostionStrength = 15.0
-local explosionFrequency = 3.0
+local explosionFrequency = 3.0  
 
 local previousPitch = 0.0
 local previousYaw = 0.0
@@ -104,7 +104,6 @@ function OnTrigger(dt, node)
     
     if (canBomb and Input:KeyPressed(Key.E)) then
         print("Bomb placed!")
-        pb:RemoveItem(InventoryType.Player, bombID, 1)
 
         local Children = self:GetChildren()
         for index, value in ipairs(Children) do
