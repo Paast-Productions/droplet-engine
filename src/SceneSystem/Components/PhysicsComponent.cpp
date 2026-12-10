@@ -419,7 +419,7 @@ void PhysicsComponent::FixedUpdateImpl()
 {
 	if (m_character != nullptr)
 	{
-		m_character->PostSimulation(time.GetFixedDeltaTime());
+		m_character->PostSimulation(0.05f);
 	}
 
 	if (m_skipSyncFrame)
