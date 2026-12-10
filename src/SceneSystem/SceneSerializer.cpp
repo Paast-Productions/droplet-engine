@@ -7,7 +7,9 @@
 
 #include <algorithm>
 #include <filesystem>
+#include <set>
 #include <string_view>
+#include <vector>
 
 using namespace Droplet::Scene;
 using namespace Droplet;
@@ -223,7 +225,7 @@ std::shared_ptr<Node> SceneSerializer::DeserializeNode(const nlohmann::json& p_j
 	if (p_json.contains("prefab"))
 	{
 		const std::string relativePath = NormalizePrefabPath(p_json["prefab"].get<std::string>());
-		nlohmann::json instanceJson = ApplyPrefabOverrides(ReadPrefabJson(relativePath), p_json.value("overrides", nlohmann::json::array()));
+		nlohmann::json instanceJson = ReadPrefabInstanceJson(relativePath, p_json.value("overrides", nlohmann::json::array()));
 		if (!instanceJson.is_object())
 		{
 			throw std::runtime_error("Prefab '" + relativePath + "' could not be loaded");
@@ -249,6 +251,10 @@ std::shared_ptr<Node> SceneSerializer::DeserializeNode(const nlohmann::json& p_j
 		instanceContext.ResolveAllReferences();
 
 		node->SetPrefabPath(relativePath);
+		if (p_json.contains("sourceId"))
+		{
+			node->SetPrefabSourceID(p_json["sourceId"].get<std::uint64_t>());
+		}
 
 		if (p_json.contains("id"))
 		{
@@ -259,6 +265,10 @@ std::shared_ptr<Node> SceneSerializer::DeserializeNode(const nlohmann::json& p_j
 	}
 
     node = p_scene->AddNode(p_json["name"]);
+    if (p_json.contains("sourceId"))
+    {
+        node->SetPrefabSourceID(p_json["sourceId"].get<std::uint64_t>());
+    }
     if (p_parentNode)
     {
         p_parentNode->AddChild(node);
@@ -416,25 +426,190 @@ nlohmann::json SceneSerializer::ReadPrefabJson(const std::string &p_relativePath
 
 namespace
 {
-    /// Removes the fields of a serialized node that are never stored as prefab overrides.
-    /// Node IDs are assigned per load, and the root's name, active state, transform and space belong to the scene instance.
-    void StripNodeFields(nlohmann::json &p_nodeJson, bool p_isRoot)
-    {
-        p_nodeJson.erase("id");
+    // Key of the child order list inside a keyed "children" object. Child keys are never equal to it.
+    constexpr const char *s_orderKey = "$order";
+    constexpr const char *s_newKeyPrefix = "new:";
+    constexpr const char *s_fileKeyPrefix = "file:";
 
-        if (p_isRoot)
+    /// Stores the prefab file ID of each prefab-derived node in a serialized tree.
+    /// The json children are in the same order as the node children, so they are walked in parallel.
+    void AnnotateSourceIds(nlohmann::json &p_json, const Node &p_node)
+    {
+        if (!p_json.is_object() || !p_json.contains("children") || !p_json["children"].is_array())
         {
-            p_nodeJson.erase("name");
-            p_nodeJson.erase("active");
-            p_nodeJson.erase("transform");
-            p_nodeJson.erase("worldSpace");
+            return;
         }
 
-        if (p_nodeJson.contains("children"))
+        auto &childrenJson = p_json["children"];
+        const auto &children = p_node.GetChildren();
+        for (std::size_t i = 0; i < childrenJson.size() && i < children.size(); ++i)
         {
-            for (auto &childJson : p_nodeJson["children"])
+            if (children[i]->GetPrefabSourceID() != 0)
             {
-                StripNodeFields(childJson, false);
+                childrenJson[i]["sourceId"] = children[i]->GetPrefabSourceID();
+            }
+            AnnotateSourceIds(childrenJson[i], *children[i]);
+        }
+    }
+
+    /// Removes the root fields that belong to the scene instance and not to the prefab: its ID, name, active state, transform and space
+    void StripRootFields(nlohmann::json &p_json)
+    {
+        for (const char *field : { "id", "name", "active", "transform", "worldSpace" })
+        {
+            p_json.erase(field);
+        }
+    }
+
+    std::string ChildKey(const nlohmann::json &p_child, bool p_bySourceID, std::size_t p_index)
+    {
+        if (p_bySourceID)
+        {
+            if (p_child.contains("sourceId"))
+            {
+                return std::to_string(p_child["sourceId"].get<std::uint64_t>());
+            }
+            return s_newKeyPrefix + std::to_string(p_child.value("id", std::uint64_t{ 0 }));
+        }
+
+        if (p_child.contains("id"))
+        {
+            return std::to_string(p_child["id"].get<std::uint64_t>());
+        }
+        return s_fileKeyPrefix + std::to_string(p_index);
+    }
+
+    /// Turns the children array of every node in the tree into an object keyed by ID, plus the "$order" list.
+    /// Prefab files are keyed by "id". Instances are keyed by "sourceId", and children without one are keyed by their runtime ID as new children.
+    nlohmann::json KeyChildren(nlohmann::json p_json, bool p_bySourceID)
+    {
+        // Prefab references carry their children in their own prefab file
+        if (!p_json.is_object() || p_json.contains("prefab"))
+        {
+            return p_json;
+        }
+
+        nlohmann::json keyed = nlohmann::json::object();
+        nlohmann::json order = nlohmann::json::array();
+
+        if (p_json.contains("children") && p_json["children"].is_array())
+        {
+            std::size_t index = 0;
+            for (nlohmann::json child : p_json["children"])
+            {
+                const std::string key = ChildKey(child, p_bySourceID, index++);
+                child = KeyChildren(child, p_bySourceID);
+                child.erase("id");
+                child.erase("sourceId");
+
+                keyed[key] = std::move(child);
+                order.push_back(key);
+            }
+        }
+
+        keyed[s_orderKey] = std::move(order);
+        p_json["children"] = std::move(keyed);
+        return p_json;
+    }
+
+    /// Inverse of KeyChildren: restores the children array in "$order" and the IDs of prefab-derived children.
+    /// Keys that are missing from "$order" are appended in key order.
+    nlohmann::json UnkeyChildren(nlohmann::json p_json)
+    {
+        if (!p_json.is_object() || p_json.contains("prefab") || !p_json.contains("children") || !p_json["children"].is_object())
+        {
+            return p_json;
+        }
+
+        const nlohmann::json keyed = p_json["children"];
+
+        std::vector<std::string> keys;
+        std::set<std::string> seen;
+        if (keyed.contains(s_orderKey) && keyed[s_orderKey].is_array())
+        {
+            for (const auto &key : keyed[s_orderKey])
+            {
+                const std::string keyString = key.get<std::string>();
+                if (keyed.contains(keyString) && seen.insert(keyString).second)
+                {
+                    keys.push_back(keyString);
+                }
+            }
+        }
+        for (const auto &item : keyed.items())
+        {
+            const std::string key = item.key();
+            if (key != s_orderKey && seen.insert(key).second)
+            {
+                keys.push_back(key);
+            }
+        }
+
+        nlohmann::json children = nlohmann::json::array();
+        for (const std::string &key : keys)
+        {
+            nlohmann::json child = UnkeyChildren(keyed[key]);
+
+            if (!key.starts_with(s_newKeyPrefix) && !key.starts_with(s_fileKeyPrefix))
+            {
+                const std::uint64_t fileID = std::stoull(key);
+                child["id"] = fileID;
+                child["sourceId"] = fileID;
+            }
+
+            children.push_back(std::move(child));
+        }
+
+        p_json["children"] = std::move(children);
+        return p_json;
+    }
+
+    void CollectSourceIds(const nlohmann::json &p_json, std::set<std::uint64_t> &p_used)
+    {
+        if (!p_json.is_object() || !p_json.contains("children") || !p_json["children"].is_array())
+        {
+            return;
+        }
+
+        for (const auto &child : p_json["children"])
+        {
+            if (child.contains("sourceId"))
+            {
+                p_used.insert(child["sourceId"].get<std::uint64_t>());
+            }
+            CollectSourceIds(child, p_used);
+        }
+    }
+
+    /// Gives every node of a prefab file a unique ID. Prefab-derived nodes keep their file ID; others get their runtime ID, moved past the IDs in use.
+    void AssignPrefabFileIds(nlohmann::json &p_json, std::set<std::uint64_t> &p_used)
+    {
+        if (!p_json.is_object())
+        {
+            return;
+        }
+
+        if (p_json.contains("sourceId"))
+        {
+            p_json["id"] = p_json["sourceId"];
+        }
+        else
+        {
+            std::uint64_t id = p_json.value("id", std::uint64_t{ 0 });
+            while (p_used.contains(id))
+            {
+                ++id;
+            }
+            p_used.insert(id);
+            p_json["id"] = id;
+        }
+        p_json.erase("sourceId");
+
+        if (p_json.contains("children") && p_json["children"].is_array())
+        {
+            for (auto &child : p_json["children"])
+            {
+                AssignPrefabFileIds(child, p_used);
             }
         }
     }
@@ -451,11 +626,28 @@ nlohmann::json SceneSerializer::SerializePrefabOverrides(const Node &p_node)
 
     // Serialized like the prefab file so that unchanged data produces no operations
     nlohmann::json currentJson = SerializeNode(p_node, true);
+    AnnotateSourceIds(currentJson, p_node);
 
-    StripNodeFields(prefabJson, true);
-    StripNodeFields(currentJson, true);
+    StripRootFields(prefabJson);
+    StripRootFields(currentJson);
 
-    return nlohmann::json::diff(prefabJson, currentJson);
+    return nlohmann::json::diff(KeyChildren(prefabJson, false), KeyChildren(currentJson, true));
+}
+
+nlohmann::json SceneSerializer::SerializePrefabFile(const Node &p_node)
+{
+    nlohmann::json json = SerializeNode(p_node, true);
+    AnnotateSourceIds(json, p_node);
+
+    std::set<std::uint64_t> used;
+    CollectSourceIds(json, used);
+    AssignPrefabFileIds(json, used);
+    return json;
+}
+
+nlohmann::json SceneSerializer::ReadPrefabInstanceJson(const std::string &p_relativePath, const nlohmann::json &p_overrides)
+{
+    return UnkeyChildren(ApplyPrefabOverrides(KeyChildren(ReadPrefabJson(p_relativePath), false), p_overrides));
 }
 
 nlohmann::json SceneSerializer::ApplyPrefabOverrides(nlohmann::json p_prefabJson, const nlohmann::json &p_overrides)

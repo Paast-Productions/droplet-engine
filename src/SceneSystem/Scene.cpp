@@ -544,7 +544,7 @@ std::weak_ptr<Droplet::Physics> Scene::GetPhysics()
 std::shared_ptr<Node> Scene::LoadNodeFromFile(const std::string& p_filepath, std::optional<glm::vec3> p_overridePosition)
 {
 	const std::string relativePath = SceneSerializer::NormalizePrefabPath(p_filepath);
-	const nlohmann::json json = SceneSerializer::ReadPrefabJson(relativePath);
+	const nlohmann::json json = SceneSerializer::ReadPrefabInstanceJson(relativePath, nlohmann::json::array());
 
     SceneSerializer serializer;
 	auto node = serializer.DeserializeLonsesomeNode(json, *this, p_overridePosition);

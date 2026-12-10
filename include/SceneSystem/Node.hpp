@@ -463,9 +463,21 @@ namespace Droplet::Scene
 			m_prefabPath = p_prefabPath;
 		}
 
+		/// @return The ID this node had in its prefab file, or 0 if it did not come from one
+		[[nodiscard]] std::uint64_t GetPrefabSourceID() const noexcept
+		{
+			return m_prefabSourceID;
+		}
+
+		void SetPrefabSourceID(std::uint64_t p_sourceID) noexcept
+		{
+			m_prefabSourceID = p_sourceID;
+		}
+
 	private:
 		std::string m_name;
 		std::string m_prefabPath = "";
+		std::uint64_t m_prefabSourceID = 0;
 		
 		inline static std::atomic<std::uint64_t> s_nextID{1};
 		const std::uint64_t m_id;

@@ -587,7 +587,7 @@ void SceneManager::SerializeNodeToFile(Node &p_node, const std::string &p_filePa
     SceneSerializer serializer;
     nlohmann::json json;
 
-    json = serializer.SerializeNode(p_node, true);
+    json = serializer.SerializePrefabFile(p_node);
     Droplet::Core::JsonIO::Write(p_filePath, json);
 
     std::string relativePath = std::filesystem::relative(

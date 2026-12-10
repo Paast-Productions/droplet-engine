@@ -68,8 +68,24 @@ namespace Droplet::Scene
 		/// @return The prefab json, or a null json if the prefab could not be found
 		static nlohmann::json ReadPrefabJson(const std::string &p_relativePath);
 
+		/// @brief Builds the json of a prefab instance: the prefab file with the overrides applied
+		///
+		/// Children are returned with "id" set to their prefab file ID and "sourceId" marking them as prefab-derived.
+		/// @param p_relativePath A path normalized with NormalizePrefabPath
+		/// @param p_overrides The stored overrides, an empty array for the unmodified prefab
+		/// @return The instance json, ready for DeserializeNode
+		static nlohmann::json ReadPrefabInstanceJson(const std::string &p_relativePath, const nlohmann::json &p_overrides);
+
+		/// @brief Serializes a node as the prefab file it is saved to, keeping the file IDs of prefab-derived children
+		/// @param p_node The node to save as a prefab
+		/// @return The prefab json
+		nlohmann::json SerializePrefabFile(const Droplet::Scene::Node& p_node);
+
 	private:
-		/// @brief Computes the JSON Patch that turns the prefab file of a prefab instance into the instance's current state
+		/// @brief Computes the overrides that turn the prefab file of a prefab instance into the instance's current state
+		///
+		/// Children are matched by their prefab file ID, so reordering, adding or removing children
+		/// does not shift the overrides of the others. The order of children is stored in "$order".
 		/// @param p_node A node whose prefab path is set
 		/// @return The JSON Patch operations, empty if the instance matches its prefab
 		nlohmann::json SerializePrefabOverrides(const Droplet::Scene::Node& p_node);
