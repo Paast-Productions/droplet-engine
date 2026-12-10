@@ -16,7 +16,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2,
+                    "id": 784,
                     "name": "Interior",
                     "prefab": "Interior.json",
                     "transform": {
@@ -82,6 +82,7 @@
                             "active": true,
                             "data": {
                                 "friction": 0.20000000298023224,
+                                "gravityFactor": 1.0,
                                 "h": 0.0,
                                 "halfExtentsX": 0.0,
                                 "halfExtentsY": 0.0,
@@ -102,7 +103,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 14,
+                    "id": 797,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -154,7 +155,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 15,
+                    "id": 798,
                     "name": "PodTransitionSound",
                     "transform": {
                         "position": [
@@ -184,7 +185,7 @@
                     "data": {
                         "bufferTime": 0.5,
                         "hasTransitionPeriod": true,
-                        "player": 33,
+                        "player": 799,
                         "reach": 1.0,
                         "targetSceneName": "BoatScene",
                         "timeToCloseDoor": 0.5,
@@ -195,7 +196,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1,
+            "id": 783,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -250,8 +251,8 @@
                                 "postEffects": [],
                                 "priority": -1,
                                 "resolution": [
-                                    1280,
-                                    720
+                                    2560,
+                                    1440
                                 ],
                                 "targetId": 2503704897794008716
                             },
@@ -269,7 +270,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 34,
+                    "id": 800,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -307,6 +308,7 @@
                     "active": true,
                     "data": {
                         "friction": 1.0,
+                        "gravityFactor": 1.0,
                         "h": 0.5,
                         "halfExtentsX": 0.0,
                         "halfExtentsY": 0.0,
@@ -350,7 +352,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 33,
+            "id": 799,
             "name": "Player",
             "transform": {
                 "position": [
