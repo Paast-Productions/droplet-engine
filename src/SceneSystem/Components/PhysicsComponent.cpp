@@ -3,6 +3,8 @@
 #include <Time.hpp>
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Scene.hpp>
+#include <Components/ScriptComponent.hpp>
+#include <ScriptSystem/ScriptSystem.hpp>
 #include <Jolt/Physics/Collision/Shape/BoxShape.h>
 #include <Jolt/Physics/Collision/Shape/SphereShape.h>
 #include <Jolt/Physics/Collision/Shape/CapsuleShape.h>
@@ -30,6 +32,16 @@ PhysicsComponent::~PhysicsComponent()
 void PhysicsComponent::Initialize(const std::weak_ptr<Physics> p_physics, Transform *p_transform)
 {
 	m_physics = p_physics.lock();
+}
+
+void PhysicsComponent::OnCollision(std::shared_ptr<Node> p_otherNode, const Physics::CollisionInfo &p_info)
+{
+	std::vector<std::shared_ptr<ScriptComponent>> scripts = GetOwner()->GetComponents<ScriptComponent>();
+
+	for (const auto &script : scripts)
+	{
+		Script::ScriptSystem::Get().CollisionComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), p_otherNode, p_info);
+	}
 }
 
 void PhysicsComponent::SetBoxCollider(const JPH::Vec3 p_halfExtents, const JPH::Vec3 &p_offset)
@@ -147,6 +159,7 @@ void PhysicsComponent::SetPlayerCollider(const float p_halfHeightOfCylinder, con
 	m_character->AddToPhysicsSystem(JPH::EActivation::Activate);
 	
 	m_bodyID = m_character->GetBodyID();
+	m_physics->RegisterBodyComponent(m_bodyID, this);
 	
 	m_shapeType = ShapeType::Player;
 	m_serializeData.h = p_halfHeightOfCylinder;
@@ -210,6 +223,8 @@ void PhysicsComponent::RemoveCollider()
 		{
 			MeshColliderManager::Get().UnloadMeshSetting(m_meshGuid);
 		}
+		
+		m_physics->UnregisterBodyComponent(m_bodyID);
 		
 		if (m_character != nullptr)
 		{
@@ -1269,6 +1284,7 @@ void PhysicsComponent::CreateCollider(JPH::ShapeSettings *p_shapeSettings, const
 	m_bodyID = body->GetID();
 	m_offset = p_offset;
 
+	m_physics->RegisterBodyComponent(m_bodyID, this);
 	m_physics->GetBodyInterface()->AddBody(m_bodyID, JPH::EActivation::Activate);
 	
 	SetMotionType(m_motion);

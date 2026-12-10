@@ -142,6 +142,14 @@ void Droplet::Script::ScriptManager::TriggerExitComponentScript(Droplet::Scene::
 	}
 }
 
+void Droplet::Script::ScriptManager::CollisionComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info)
+{
+	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
+	{
+		instance->OnCollision(p_deltaTime, p_otherNode, p_info);
+	}
+}
+
 void ScriptManager::CreateComponentScript(
 	Scene::Component *p_scriptComponent,
 	const std::string &p_scriptFile)

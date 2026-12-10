@@ -139,6 +139,14 @@ void Droplet::Script::ScriptSystem::TriggerExitComponentScript(Droplet::Scene::C
 	m_scriptManager.TriggerExitComponentScript(p_scriptComponent, p_deltaTime, p_otherNode);
 }
 
+void Droplet::Script::ScriptSystem::CollisionComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info)
+{
+	ZoneScoped;
+	std::lock_guard<std::recursive_mutex> lock(m_mutex);
+
+	m_scriptManager.CollisionComponentScript(p_scriptComponent, p_deltaTime, p_otherNode, p_info);
+}
+
 void ScriptSystem::CreateComponentScript(Scene::Component *p_sciptComponent, const std::string &p_scriptFile)
 {
 	ZoneScoped;
