@@ -13,7 +13,7 @@ local curvePower = 1.0
 local editorAnimDuration = 1.0
 
 -- Door starts closed and opens after going into engine room
-local openOnIntroSignal = false
+local openOnIntroSignal = true
 local introOpenDuration = 2.0
 
 function Lerp(a, b, t)
