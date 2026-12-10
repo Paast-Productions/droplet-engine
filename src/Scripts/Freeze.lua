@@ -9,7 +9,7 @@ freezeConfig.maxFreeze = 1000.0
 freezeConfig.minSpeedMultiplier = 0.8
 
 local freezeRate = 150
-local damageScaling = 20
+local damageScaling = 10
 local recoveryDelay = 0.5
 
 -- Temperature configuration

@@ -28,7 +28,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 505,
+                    "id": 383,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -89,7 +89,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 504,
+            "id": 382,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -138,7 +138,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 507,
+                    "id": 385,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -199,7 +199,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 506,
+            "id": 384,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -230,19 +230,20 @@
                     "active": true,
                     "data": {
                         "color": [
-                            1.5,
-                            1.5,
-                            1.5,
+                            1.0,
+                            1.0,
+                            1.0,
                             1.0
                         ],
                         "colorOverrideEnabled": true,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 0,
-                        "fsName": "",
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "Underwater",
-                        "materialGUID": 8102858456146739519,
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "TriggerFish",
                         "meshGUID": 1261705618152263802,
                         "tcs": 0,
@@ -261,7 +262,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 508,
+            "id": 386,
             "name": "Body",
             "transform": {
                 "position": [
@@ -677,7 +678,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 510,
+                    "id": 388,
                     "name": "Detonator",
                     "transform": {
                         "position": [
@@ -987,7 +988,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 509,
+            "id": 387,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -1015,7 +1016,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 511,
+            "id": 389,
             "name": "PatrolConfig",
             "transform": {
                 "position": [
@@ -1040,15 +1041,15 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 64,
+            "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
                     "data": {
                         "color": [
-                            0.32549020648002625,
-                            0.7960784435272217,
-                            0.7137255072593689
+                            0.3235294222831726,
+                            1.0,
+                            0.5224913954734802
                         ],
                         "innerAngle": 20.0,
                         "intensity": 0.699999988079071,
@@ -1061,19 +1062,19 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 512,
+            "id": 390,
             "name": "light",
             "transform": {
                 "position": [
-                    1.1444091796875e-05,
-                    0.27130556106567383,
-                    0.484405517578125
+                    -0.0065155029296875,
+                    0.2802457809448242,
+                    0.5285758972167969
                 ],
                 "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
+                    0.9999998807907104,
+                    -8.564599556848407e-05,
+                    -0.0006355547811836004,
+                    -5.122056734307989e-08
                 ],
                 "scale": [
                     0.2500383257865906,
@@ -1114,18 +1115,18 @@
         }
     ],
     "drawLayer": 1,
-    "id": 503,
+    "id": 381,
     "name": "Triggerfish_Patrol",
     "transform": {
         "position": [
-            -177.32582092285156,
-            -12.043584823608398,
-            -9.677301406860352
+            -64.19788360595703,
+            -23.657400131225586,
+            71.04102325439453
         ],
         "rotation": [
-            0.8843184113502502,
+            1.0,
             0.0,
-            0.4668842852115631,
+            0.0,
             0.0
         ],
         "scale": [

@@ -17,10 +17,10 @@ local previousPitch = 0.0
 local previousYaw = 0.0
 
 local playerNode = nil
+local player = nil
+local timer = 0.0
 
-local function StartExplosion(node)
-    playerNode = node
-
+local function StartExplosion()
     explosionActive = true
     explosionTimer = 0.0
 
@@ -38,6 +38,26 @@ end
 
 -- Called every frame
 function OnUpdate(dt)
+    timer = timer - dt
+    if timer > 0 then
+        if (ExplosiveButtonSystem.GetCanExplode() and Input:KeyPressed(Key.E)) then
+            print("Bomb placed!")
+
+            local Children = self:GetChildren()
+            for index, value in ipairs(Children) do
+                print(value:GetName()) 
+                if (value:GetName() == "SeaMine") then
+                    print("it do something?")
+                    value:SetActiveSelf(true)
+                end
+            end
+            -- Play schhhhh sound
+            StartExplosion()
+        end
+    else
+        ExplosiveButtonSystem.SetCanExplode(false)
+    end
+
     if not explosionActive then
         return
     end
@@ -77,8 +97,8 @@ function OnUpdate(dt)
 end
 
 function OnTrigger(dt, node)
-    local player = node:GetPlayerComponent()
-    
+    player = node:GetPlayerComponent()
+    playerNode = node
     if player == nil then
         return
     end
@@ -101,21 +121,8 @@ function OnTrigger(dt, node)
     local canBomb = UpgradeRecipes.IsUpgradeCrafted("BombUpgrade")
 
     ExplosiveButtonSystem.SetCanExplode(canBomb)
-    
-    if (canBomb and Input:KeyPressed(Key.E)) then
-        print("Bomb placed!")
 
-        local Children = self:GetChildren()
-        for index, value in ipairs(Children) do
-            print(value:GetName()) 
-            if (value:GetName() == "SeaMine") then
-                print("it do something?")
-                value:SetActiveSelf(true)
-            end
-        end
-        -- Play schhhhh sound
-        StartExplosion(node)
-    end
+    timer = 0.5
 end
 
 
