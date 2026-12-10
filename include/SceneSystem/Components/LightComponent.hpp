@@ -17,12 +17,18 @@ namespace Droplet::Scene
         LightComponent() = default;
 
         std::string_view GetTypeName() const override { return "LightComponent"; }
-
-        /// @brief Gets the amount of damage per second, only used in Lua scripts
-        /// @return The amount of damage
-        [[nodiscard]] glm::vec3 GetColor();
-        [[nodiscard]] float GetIntensity();
-        [[nodiscard]] float GetRange();
+        
+        void SetLightType(LightType p_lightType);
+        [[nodiscard]] LightType GetLightType() const { return m_lightType; }
+        
+        void SetColor(glm::vec3 p_color) { m_color = glm::clamp(p_color, glm::vec3(0.0f), glm::vec3(1.0f)); }
+        [[nodiscard]] glm::vec3 GetColor() const  { return m_color; }
+        
+        void SetRange(float p_range) { m_range = std::clamp(p_range, 0.0f, std::numeric_limits<float>::max()); }
+        [[nodiscard]] float GetRange() const { return m_range; }
+        
+        void SetIntensity(float p_intensity) { m_intensity = std::clamp(p_intensity, 0.0f, std::numeric_limits<float>::max()); }
+        [[nodiscard]] float GetIntensity() const { return m_intensity; }
         
         void QueueRenderImpl();
 

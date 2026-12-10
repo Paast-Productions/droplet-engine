@@ -48,19 +48,6 @@ namespace Droplet::Scene
 #endif
 	}
 
-	glm::vec3 LightComponent::GetColor()
-	{
-		return m_color;
-	}
-	float LightComponent::GetIntensity()
-	{
-		return m_intensity;
-	}
-	float LightComponent::GetRange()
-	{
-		return m_range;
-	}
-
 	void LightComponent::QueueRenderImpl()
 	{
 		glm::vec3 pos = GetOwner()->GetTransform().GetPosition(Transform::Space::World);
