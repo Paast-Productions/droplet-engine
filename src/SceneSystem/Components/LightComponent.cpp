@@ -15,9 +15,6 @@ namespace Droplet::Scene
 	void LightComponent::RenderUIImpl()
 	{
 #ifdef _EDITOR
-		/*ImGui::DragFloat("Red", &m_color.x, 0.05f, 0.0f, 1.0f);
-		ImGui::DragFloat("Green", &m_color.y, 0.05f, 0.0f, 1.0f);
-		ImGui::DragFloat("Blue", &m_color.z, 0.05f, 0.0f, 1.0f);*/
 
 		ImGui::ColorEdit3("Color", &m_color.x);
 
@@ -117,39 +114,63 @@ namespace Droplet::Scene
 
 	nlohmann::json LightComponent::SerializeImpl()
 	{
-		nlohmann::json json;
+		using namespace nlohmann;
 
-		json["type"] = m_lightType;
-		json["color"] = { m_color.r, m_color.g, m_color.b };
-		
-		json["intensity"] = m_intensity;
-		json["range"] = m_range;
-		json["innerAngle"] = m_innerAngle;
-		json["outerAngle"] = m_outerAngle;
+		json compJson = json::object();
+		json light = json::object();
+		{
+			light["type"] = m_lightType;
+			light["color"] = { m_color.r, m_color.g, m_color.b };	
+			light["intensity"] = m_intensity;
+			light["range"] = m_range;
+			light["innerAngle"] = m_innerAngle;
+			light["outerAngle"] = m_outerAngle;
+		}
+		compJson["light"] = light;
 
-		return json;
+		return compJson;
 	}
 
 	void LightComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	{
-		m_lightType = p_compJson["type"];
-		if (p_compJson.contains("color"))
+		using namespace nlohmann;
+		// account for old files
+		const json &lightJson = p_compJson.contains("light")
+									? p_compJson["light"]
+									: p_compJson;
+
+		if(lightJson.contains("type"))
 		{
-			auto& color = p_compJson["color"];
-			if (color.is_array() && color.size() == 3)
-			{
-				m_color.r = color[0].get<float>();
-				m_color.g = color[1].get<float>();
-				m_color.b = color[2].get<float>();
-			}
-
+			m_lightType = lightJson["type"].get<LightType>();
 		}
-
-		m_intensity = p_compJson["intensity"];
-		m_range = p_compJson["range"];
-		m_innerAngle = p_compJson["innerAngle"];
-		m_outerAngle = p_compJson["outerAngle"];
-
+		if (lightJson.contains("color"))
+		{
+			auto& jsonColor = lightJson["color"];
+			if (jsonColor.is_array() &&
+				jsonColor.size() == 3) {
+				glm::vec3 color = {
+					jsonColor[0].get<float>(),
+					jsonColor[1].get<float>(),
+					jsonColor[2].get<float>()};
+				SetColor(color);
+			}
+		}
+		if(lightJson.contains("intensity"))
+		{
+			SetIntensity(lightJson["intensity"].get<float>());
+		}
+		if(lightJson.contains("range"))
+		{
+			SetRange(lightJson["range"].get<float>());
+		}
+		if(lightJson.contains("innerAngle"))
+		{
+			SetInnerAngle(lightJson["innerAngle"].get<float>());
+		}
+		if(lightJson.contains("outerAngle"))
+		{
+			SetOuterAngle(lightJson["outerAngle"].get<float>());
+		}
 	}
 
 }
