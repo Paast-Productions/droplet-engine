@@ -18,6 +18,7 @@
 #include <Common/RenderData.hpp>
 #include <Common/DrawLayer.hpp>
 #include <SceneSystem/Physics/CollisionLayer.hpp>
+#include <json/json.hpp>
 
 namespace Droplet
 {
@@ -199,6 +200,34 @@ namespace Droplet::Scene
 		/// @throws std::invalid_argument if p_child is nullptr.
 		/// @throws std::runtime_error if the Node is not a child of this Node.
 		void RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos = false, bool p_makeRoot = true); // TODO: (SCENE) Make weak pointer
+
+		/// @brief Moves a child to a position in the child order.
+		/// @param p_child A child of this Node.
+		/// @param p_index The new index, clamped to the number of children.
+		/// @throws std::runtime_error if the Node is not a child of this Node.
+		void SetChildIndex(const std::shared_ptr<Node> &p_child, std::size_t p_index);
+		
+		/// @return The ID this prefab instance has in the scene file it was loaded from or last saved to, or 0 if it has none
+		[[nodiscard]] std::uint64_t GetSceneFileID() const noexcept
+		{
+			return m_sceneFileID;
+		}
+
+		void SetSceneFileID(std::uint64_t p_sceneFileID) noexcept
+		{
+			m_sceneFileID = p_sceneFileID;
+		}
+
+		/// @return Prefab override operations that were reverted in the scene file but still apply in memory until the scene is reloaded
+		[[nodiscard]] const std::vector<nlohmann::json> &GetPendingPrefabReverts() const noexcept
+		{
+			return m_pendingPrefabReverts;
+		}
+
+		void AddPendingPrefabRevert(const nlohmann::json &p_operation)
+		{
+			m_pendingPrefabReverts.push_back(p_operation);
+		}
  
 
 		/// @brief Gets the parent Node.
@@ -463,9 +492,23 @@ namespace Droplet::Scene
 			m_prefabPath = p_prefabPath;
 		}
 
+		/// @return The ID this node had in its prefab file, or 0 if it did not come from one
+		[[nodiscard]] std::uint64_t GetPrefabSourceID() const noexcept
+		{
+			return m_prefabSourceID;
+		}
+
+		void SetPrefabSourceID(std::uint64_t p_sourceID) noexcept
+		{
+			m_prefabSourceID = p_sourceID;
+		}
+
 	private:
 		std::string m_name;
 		std::string m_prefabPath = "";
+		std::uint64_t m_prefabSourceID = 0;
+		std::uint64_t m_sceneFileID = 0;
+		std::vector<nlohmann::json> m_pendingPrefabReverts;
 		
 		inline static std::atomic<std::uint64_t> s_nextID{1};
 		const std::uint64_t m_id;

@@ -3,6 +3,8 @@
 #include <Time.hpp>
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Scene.hpp>
+#include <Components/ScriptComponent.hpp>
+#include <ScriptSystem/ScriptSystem.hpp>
 #include <Jolt/Physics/Collision/Shape/BoxShape.h>
 #include <Jolt/Physics/Collision/Shape/SphereShape.h>
 #include <Jolt/Physics/Collision/Shape/CapsuleShape.h>
@@ -30,6 +32,16 @@ PhysicsComponent::~PhysicsComponent()
 void PhysicsComponent::Initialize(const std::weak_ptr<Physics> p_physics, Transform *p_transform)
 {
 	m_physics = p_physics.lock();
+}
+
+void PhysicsComponent::OnCollision(std::shared_ptr<Node> p_otherNode, const Physics::CollisionInfo &p_info)
+{
+	std::vector<std::shared_ptr<ScriptComponent>> scripts = GetOwner()->GetComponents<ScriptComponent>();
+
+	for (const auto &script : scripts)
+	{
+		Script::ScriptSystem::Get().CollisionComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), p_otherNode, p_info);
+	}
 }
 
 void PhysicsComponent::SetBoxCollider(const JPH::Vec3 p_halfExtents, const JPH::Vec3 &p_offset)
@@ -147,6 +159,7 @@ void PhysicsComponent::SetPlayerCollider(const float p_halfHeightOfCylinder, con
 	m_character->AddToPhysicsSystem(JPH::EActivation::Activate);
 	
 	m_bodyID = m_character->GetBodyID();
+	m_physics->RegisterBodyComponent(m_bodyID, this);
 	
 	m_shapeType = ShapeType::Player;
 	m_serializeData.h = p_halfHeightOfCylinder;
@@ -172,16 +185,7 @@ void PhysicsComponent::SetPlayerCollider(const float p_halfHeightOfCylinder, con
 void PhysicsComponent::SetMotionType(const JPH::EMotionType p_motionType)
 {
 	m_motion = p_motionType;
-	
-	if (p_motionType == JPH::EMotionType::Kinematic)
-	{
-		m_physics->GetBodyInterface()->SetGravityFactor(m_bodyID, 0.0f);
-		m_physics->GetBodyInterface()->SetMotionType(m_bodyID, JPH::EMotionType::Dynamic, JPH::EActivation::Activate);
-	}
-	else
-	{
-		m_physics->GetBodyInterface()->SetMotionType(m_bodyID, p_motionType, JPH::EActivation::Activate);
-	}
+	m_physics->GetBodyInterface()->SetMotionType(m_bodyID, p_motionType, JPH::EActivation::Activate);
 }
 
 void PhysicsComponent::SetObjectLayer(const Layers p_objectLayer)
@@ -210,6 +214,8 @@ void PhysicsComponent::RemoveCollider()
 		{
 			MeshColliderManager::Get().UnloadMeshSetting(m_meshGuid);
 		}
+		
+		m_physics->UnregisterBodyComponent(m_bodyID);
 		
 		if (m_character != nullptr)
 		{
@@ -286,6 +292,14 @@ void PhysicsComponent::SetRestitution(const float p_restitution)
 	m_serializeData.restitution = p_restitution;
 }
 
+void PhysicsComponent::SetGravityFactor(const float p_gravityFactor)
+{
+	m_serializeData.gravityFactor = p_gravityFactor;
+
+	JPH::BodyInterface *bodyInterface = m_physics->GetBodyInterface();
+	bodyInterface->SetGravityFactor(m_bodyID, p_gravityFactor);
+}
+
 void PhysicsComponent::SetMass(const float p_mass)
 {
 	if (m_motion == JPH::EMotionType::Static)
@@ -332,6 +346,11 @@ float PhysicsComponent::GetFriction() const
 float PhysicsComponent::GetRestitution() const
 {
 	return m_physics->GetBodyInterface()->GetRestitution(m_bodyID);
+}
+
+float Droplet::Scene::PhysicsComponent::GetGravityFactor() const
+{
+	return m_physics->GetBodyInterface()->GetGravityFactor(m_bodyID);
 }
 
 float PhysicsComponent::GetMass() const
@@ -625,6 +644,10 @@ void PhysicsComponent::RenderUIImpl()
 		if (ImGui::DragFloat("Restitution", &m_serializeData.restitution, 0.1f, 0.0f))
 		{
 			SetRestitution(m_serializeData.restitution);
+		}
+		if (ImGui::DragFloat("Gravity Factor", &m_serializeData.gravityFactor, 0.1f, 0.0f))
+		{
+			SetGravityFactor(m_serializeData.gravityFactor);
 		}
 		
 		ImGui::NewLine();
@@ -1109,6 +1132,7 @@ nlohmann::json PhysicsComponent::SerializeImpl()
 	json["mass"] = m_serializeData.mass;
 	json["friction"] = m_serializeData.friction;
 	json["restitution"] = m_serializeData.restitution;
+	json["gravityFactor"] = m_serializeData.gravityFactor;
 	
 	return json;
 }
@@ -1178,6 +1202,10 @@ void PhysicsComponent::DeserializeImpl(nlohmann::json p_compJson)
 	{
 		m_serializeData.restitution = p_compJson["restitution"].get<float>();
 	}
+	if (p_compJson.contains("gravityFactor"))
+	{
+		m_serializeData.gravityFactor = p_compJson["gravityFactor"].get<float>();
+	}
 	
 	StartImpl();
 	
@@ -1222,6 +1250,7 @@ void PhysicsComponent::DeserializeImpl(nlohmann::json p_compJson)
 		SetMass(m_serializeData.mass);
 		SetFriction(m_serializeData.friction);
 		SetRestitution(m_serializeData.restitution);
+		SetGravityFactor(m_serializeData.gravityFactor);
 
 		JPH::Vec3 pos = GLMtoJPH(GetTransform().GetPosition(Transform::Space::World));
 		JPH::Quat rot = GLMtoJPH(GetTransform().GetRotation(Transform::Space::World));
@@ -1269,6 +1298,7 @@ void PhysicsComponent::CreateCollider(JPH::ShapeSettings *p_shapeSettings, const
 	m_bodyID = body->GetID();
 	m_offset = p_offset;
 
+	m_physics->RegisterBodyComponent(m_bodyID, this);
 	m_physics->GetBodyInterface()->AddBody(m_bodyID, JPH::EActivation::Activate);
 	
 	SetMotionType(m_motion);

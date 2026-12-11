@@ -90,6 +90,11 @@ namespace Droplet::Scene
 		
 		/// @brief Removes the collider body from the physics simulation
 		void RemoveCollider();
+
+		/// @brief Called when this component's body starts colliding with another body
+		/// @param p_otherNode The Node owning the other body
+		/// @param p_info Information about the collision, the normal points from this body towards the other body
+		virtual void OnCollision(std::shared_ptr<Node> p_otherNode, const Physics::CollisionInfo &p_info);
 		
 		/// @brief Gets the type name of the component.
 		/// @return The type name of the component.
@@ -179,6 +184,10 @@ namespace Droplet::Scene
 		/// @brief Set restitution to the physics body
 		/// @param p_restitution The restitution
 		void SetRestitution(const float p_restitution);
+
+		/// @brief Set gravity factor to the physics body
+		/// @param p_gravityFactor The gravity factor
+		void SetGravityFactor(const float p_gravityFactor);
 		
 		/// @brief Set the mass
 		/// @param p_mass The mass
@@ -198,6 +207,10 @@ namespace Droplet::Scene
 		/// @brief Get the restitution
 		/// @return Restitution number
 		float GetRestitution() const;
+
+		/// @brief Get the gravity factor
+		/// @return Gravity factor number
+		float GetGravityFactor() const;
 		
 		/// @brief Get the mass
 		/// @return Mass number
@@ -284,6 +297,7 @@ namespace Droplet::Scene
 			JPH::BodyCreationSettings temp;
 			float friction = temp.mFriction;
 			float restitution = temp.mRestitution;
+			float gravityFactor = 1.0f;
 		} m_serializeData;
 		bool m_isDeserialized = false;
 		std::function<void(Droplet::GUID, JPH::Vec3, float)> m_function;

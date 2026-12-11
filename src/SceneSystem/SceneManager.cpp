@@ -8,6 +8,7 @@
 #include <Core/ThreadPool.hpp>
 #include <tracy/public/tracy/Tracy.hpp>
 #include <iostream>
+#include <functional>
 #include <EngineFlags.hpp>
 #include <Time.hpp>
 #include <Common/Camera.hpp>
@@ -448,6 +449,27 @@ void SceneManager::SerializeToFile(std::shared_ptr<Scene> p_scene, const std::st
 
     json = serializer.SerializeScene(p_scene);
     Droplet::Core::JsonIO::Write(p_filePath, json);
+
+    // Saved IDs are the nodes' current IDs, so the remembered scene file IDs of prefab instances follow them
+    std::function<void(const Node &)> rememberIDs = [&](const Node &p_node)
+    {
+        for (const auto &child : p_node.GetDirectChildren())
+        {
+            if (child->IsPrefab())
+            {
+                child->SetSceneFileID(child->GetID());
+            }
+            rememberIDs(*child);
+        }
+    };
+    for (const auto &root : p_scene->GetRoots())
+    {
+        if (root->IsPrefab())
+        {
+            root->SetSceneFileID(root->GetID());
+        }
+        rememberIDs(*root);
+    }
 }
 
 std::weak_ptr<Scene> SceneManager::LoadFromFile(const std::string &p_filePath)
@@ -587,7 +609,7 @@ void SceneManager::SerializeNodeToFile(Node &p_node, const std::string &p_filePa
     SceneSerializer serializer;
     nlohmann::json json;
 
-    json = serializer.SerializeNode(p_node, true);
+    json = serializer.SerializePrefabFile(p_node);
     Droplet::Core::JsonIO::Write(p_filePath, json);
 
     std::string relativePath = std::filesystem::relative(
