@@ -6,6 +6,7 @@ namespace Droplet::Script::Bindings
 {
 	void RegisterComponents(sol::state_view p_luaState);
 	void RegisterCameraComponent(sol::state_view p_luaState);
+	void RegisterLightComponent(sol::state_view p_luaState);
 	void RegisterMeshComponent(sol::state_view p_luaState);
 	void RegisterPhysicsComponent(sol::state_view p_luaState);
 	void RegisterHealthComponent(sol::state_view p_luaState);

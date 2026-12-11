@@ -48,6 +48,34 @@ namespace Droplet::Scene
 #endif
 	}
 
+	void LightComponent::EditorUpdateImpl()
+	{
+		// TODO: use camera
+		const glm::vec4 color = {m_color, 0.7f};
+		const glm::vec3 position = GetOwner()->GetTransform().GetPosition(Transform::Space::World);
+		
+		if (m_lightType == LightType::Point)
+		{
+			Math::Sphere sphere{ position, m_range };
+			
+			Graphics::Debug::DebugDraw::DrawSphere(
+				sphere,
+				color, 
+				1, 
+				true
+				);
+		}
+		else if (m_lightType == LightType::Spot)
+		{
+			// TODO: draw as frustum
+		}
+	}
+
+	void LightComponent::SetLightType(LightType p_lightType)
+	{
+		m_lightType = p_lightType;
+	}
+
 	void LightComponent::QueueRenderImpl()
 	{
 		glm::vec3 pos = GetOwner()->GetTransform().GetPosition(Transform::Space::World);

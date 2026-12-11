@@ -18,7 +18,7 @@ namespace Droplet::Common
 {
     // == Images and render targets ==
 
-    /// @brief Production's pixel formats
+    /// @brief pixel formats
     enum class PixelFormat
     {
         RGBA8_SRGB,
@@ -31,16 +31,17 @@ namespace Droplet::Common
     /// @brief A post-process effect applied to a camera's output after rendering but before GUI
     enum class PostEffect
     {
-        Grayscale,   ///< amount does nothing
-        Contrast,    ///< amount: contrast factor (1 = unchanged)
-        Invert,
-        Blur,        ///< amount: radius in pixels
-        AutoExposure,///< amount: brightness the average is brought to, relative to mid grey (1 = 0.18)
-        Noise,
-        Crt,
+        Grayscale, ///< amount does nothing
+        Contrast, ///< amount: contrast factor (1 = unchanged)
+        Invert, ///< inverts the colours
+        Blur, ///< amount: radius in pixels
+        AutoExposure, ///< amount: brightness the average is brought to, relative to mid grey (1 = 0.18)
+        Noise, ///< amount: noise level (0 = none)
+        Crt, ///< crt filter
         Unknown
     };
 
+    /// Converts a post-effect to a string.
     inline const char* ToString(PostEffect effect)
     {
         switch (effect)
@@ -55,7 +56,8 @@ namespace Droplet::Common
         }
         return "UNKNOWN";
     }
-    
+
+    /// Converts a string to a PostEffect enum.
     inline const PostEffect ToEnum(const std::string& p_effect)
     {
         if (p_effect == "Grayscale") return PostEffect::Grayscale;
@@ -78,7 +80,6 @@ namespace Droplet::Common
     // == Asset data, as the asset storage keeps it and the renderer receives it ==
 
     /// Describes a single vertex of a mesh. Uploaded as-is, so it matches the GPU's vertex layout
-    /// (Vulkan::Vertex::P3N3UV2)
     struct MeshVertex
     {
         glm::vec3 position;
@@ -89,55 +90,57 @@ namespace Droplet::Common
     /// @brief How a texture's texels and mip levels are blended when sampling
     enum class TextureFilter
     {
-        Linear,  ///< smooth
-        Nearest  ///< blocky (pixel art)
+        Linear, ///< smooth
+        Nearest ///< blocky (good for pixel art)
     };
 
     /// @brief What happens to texture coordinates outside [0, 1]
     enum class TextureWrap
     {
-        Repeat,
-        MirroredRepeat,
-        ClampToEdge,
+        Repeat, ///< repeat
+        MirroredRepeat, ///< repeat mirrored
+        ClampToEdge, ///< clamp
         ClampToBorder ///< transparent black
     };
 
     /// @brief How a texture is sampled; chosen per texture, like its pixels
     struct TextureSampling
     {
-        bool generateMips = true;                     ///< a full mip chain is built when the texture is uploaded
+        bool generateMips = true; ///< a full mip chain is built when the texture is uploaded
         TextureFilter filter = TextureFilter::Linear; ///< texel filtering (magnification and minification)
         TextureFilter mipFilter = TextureFilter::Linear; ///< blending between mip levels
         TextureWrap wrapU = TextureWrap::ClampToEdge;
         TextureWrap wrapV = TextureWrap::ClampToEdge;
-        float maxAnisotropy = 1.0f;                   ///< 1: off; clamped to what the device supports
-        float mipLodBias = 0.0f;                      ///< added to the mip level selected when sampling
+        float maxAnisotropy = 1.0f; ///< 1: off; clamped to what the device supports
+        float mipLodBias = 0.0f; ///< added to the mip level selected when sampling
 
         friend bool operator==(const TextureSampling&, const TextureSampling&) = default;
     };
-    
-    struct Extent2D{
+
+    /// Describes the size of a 2D image.
+    struct Extent2D
+    {
         std::uint32_t width{0};
         std::uint32_t height{0};
     };
-    
+
+    /// Describes a render target.
     struct RenderTargetDesc
     {
-        GUID id {C_INVALID_GUID};
-        Extent2D extent{.width = 0,.height = 0};
-        PixelFormat format = PixelFormat::RGBA8_UNORM;
+        GUID id{C_INVALID_GUID}; ///< unique ID for render target
+        Extent2D extent{.width = 0, .height = 0}; ///< Desired width and height for the render target texture
+        PixelFormat format = PixelFormat::RGBA8_UNORM; ///< format for the render target texture
     };
 
-    /// A scene shader: a Slang module with a vertex and a fragment entry point. It must follow the scene material
-    /// interface (Vulkan::DrawPass): vertex layout Common::MeshVertex, Graphics::PushConstantData, set 0 the view, set 2 the textures.
+    /// Describes a scene shader module. Must be compatible with Vulkan::DrawPass and follow the scene material interface.
     struct ShaderDesc
     {
-        std::string moduleName;               ///< Slang module name
-        std::filesystem::path sourcePath;     ///< relative to the working directory
+        std::string moduleName; ///< Slang module name
+        std::filesystem::path sourcePath; ///< relative to the working directory
         std::string vertexEntry = "vMain";
         std::string tessCtrlEntry = "tcMain";
         std::string tessEvalEntry = "teMain";
-		std::string geometryEntry = "gMain";
+        std::string geometryEntry = "gMain";
         std::string fragmentEntry = "fMain";
     };
 }

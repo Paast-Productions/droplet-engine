@@ -4,15 +4,15 @@
 
 namespace Droplet::Scene
 {
+    enum class LightType : uint32_t
+    {
+        Point = 0,
+        Spot = 1,
+        Directional = 2,
+    };
+        
     class LightComponent : public Component
     {
-        enum class LightType : uint32_t
-        {
-            Point = 0,
-            Spot = 1,
-            Directional = 2,
-        };
-        
     public:
         LightComponent() = default;
 
@@ -30,10 +30,17 @@ namespace Droplet::Scene
         void SetIntensity(float p_intensity) { m_intensity = std::clamp(p_intensity, 0.0f, std::numeric_limits<float>::max()); }
         [[nodiscard]] float GetIntensity() const { return m_intensity; }
         
-        void QueueRenderImpl();
+        void SetInnerAngle(float p_innerAngle) { m_innerAngle = std::clamp(p_innerAngle, 0.0f, 360.0f); }
+        float GetInnerAngle() const { return m_innerAngle; }
+        
+        void SetOuterAngle(float p_outerAngle) { m_outerAngle = std::clamp(p_outerAngle, 0.0f, 360.0f); }
+        float GetOuterAngle() const { return m_outerAngle; }
+        
 
     protected:
+        void QueueRenderImpl() override;
         void RenderUIImpl() override;
+        void EditorUpdateImpl() override;
 
         nlohmann::json SerializeImpl() override;
 
@@ -48,6 +55,6 @@ namespace Droplet::Scene
         
         float m_innerAngle{20.0f};
         float m_outerAngle{30.0f};
-
+        
     };
 }

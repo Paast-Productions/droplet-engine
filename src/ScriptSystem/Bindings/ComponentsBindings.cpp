@@ -1,4 +1,5 @@
 #include "ComponentsBindings.hpp"
+
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
@@ -13,12 +14,14 @@
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
 #include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
 #include <SceneSystem/Component.hpp>
 
 #include "ItemRegistry.hpp"
+#include "LightComponent.hpp"
 #include "PauseBehaviour.hpp"
 
 
@@ -358,6 +361,54 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 
     LuaBindings::PushLuaClassDefinition(classDef);
 }
+//
+// void Bindings::RegisterLightComponent(sol::state_view p_luaState)
+// {
+//     using L = LightComponent;
+//     constexpr auto name = "LightComponent";
+//     
+//     p_luaState.new_enum<LightType>(
+//         "LightType", {
+//             {"Point", LightType::Point},
+//             {"Spot", LightType::Spot},
+//             {"Directional", LightType::Directional},
+//         });
+//
+//     p_luaState.new_usertype<LightComponent>(
+//         name,
+//         "SetLightType", &L::SetLightType,
+//         "GetLightType", &L::GetLightType,
+//         "SetColor", &L::SetColor,
+//         "GetColor", &L::GetColor,
+//         "SetRange", &L::SetRange,
+//         "GetRange", &L::GetRange,
+//         "SetIntensity", &L::SetIntensity,
+//         "GetIntensity", &L::GetIntensity,
+//         "SetInnerAngle", &L::SetInnerAngle,
+//         "GetInnerAngle", &L::GetInnerAngle,
+//         "SetOuterAngle", &L::SetOuterAngle,
+//         "GetOuterAngle", &L::GetOuterAngle
+//     );
+//
+//     LuaClassDefinition classDef;
+//     classDef.name = name;
+//     classDef.functions = {
+//         {"SetLightType", "void", {"number", "LightType"}},
+//         {"GetLightType", "number", {}},
+//         {"SetColor", "void", {"Vec3", "Color"}},
+//         {"GetColor", "Vec3", {}},
+//         {"SetRange", "void", {"number", "range"}},
+//         {"GetRange", "number", {}},
+//         {"SetIntensity", "void", {"number", "intensity"}},
+//         {"GetIntensity", "number", {}},
+//         {"SetInnerAngle", "void", {"number", "innerAngle"}},
+//         {"GetInnerAngle", "number", {}},
+//         {"SetOuterAngle", "void", {"number", "outerAngle"}},
+//         {"GetOuterAngle", "number", {}}
+//     };
+//
+//     LuaBindings::PushLuaClassDefinition(classDef);
+// }
 
 void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
 {

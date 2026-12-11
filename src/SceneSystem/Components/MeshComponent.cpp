@@ -577,10 +577,6 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 			color[2].get<float>(),
 			color[3].get<float>());
 	}
-	else
-	{
-		//m_colorOverride.reset();
-	}
 
 	const bool hasEffectStrengthOverride =
 		p_compJson.value("effectStrengthOverrideEnabled", p_compJson.contains("effectStrength"));
@@ -591,10 +587,6 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 			throw std::runtime_error("MeshComponent effect strength override is enabled but has no value.");
 		}
 		m_effectStrengthOverride = p_compJson["effectStrength"].get<float>();
-	}
-	else
-	{
-		//m_effectStrengthOverride.reset();
 	}
 }
 

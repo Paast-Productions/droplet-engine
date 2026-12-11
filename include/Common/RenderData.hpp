@@ -179,8 +179,7 @@ namespace Droplet::Common
         Camera camera{}; ///< Camera data
         RenderTargetDesc target{}; ///< Camera render target's properties
         std::int32_t priority{ 0 }; ///< higher is lower priority
-        /// ids of cameras that stack on top of this one
-        std::vector<GUID> overlayTargets{};
+        std::vector<GUID> overlayTargets{}; ///< ids of cameras that stack on top of this one
         std::vector<RenderData> renderData{}; ///< objects this camera sees and wants drawn
         glm::vec4 clearColor{ glm::vec4(0.0f, 0.0f, 0.0f, 1.0f) }; ///< clear colour for this camera
         std::vector<PostEffectDesc> postEffects{}; ///< the renderer's built-in effects, applied to the image in order
@@ -200,7 +199,6 @@ namespace Droplet::Common
         uint32_t type{};
         uint32_t padding[2]{};
     };
-
     /// Ensure alignment for the sake of the structured buffer
     static_assert(sizeof(LightData) == 64);
 
