@@ -21,7 +21,8 @@ namespace Droplet::Common
         glm::vec4 color{ 1.0f };
         float effectStrength{ 0.0f };
         std::uint32_t textureID{ 0 };
-        std::uint32_t reserved[2]{}; ///< free: a material index, a light list
+        std::uint32_t materialIndex{ 0 }; ///< the draw's entry in the frame's material buffer (ViewBuffer::materialBuffer)
+        std::uint32_t reserved{ 0 };      ///< free: a light list
     };
 
     // must match the shaders' push constants
@@ -29,6 +30,7 @@ namespace Droplet::Common
     static_assert(offsetof(PushConstantData, color) == 64);
     static_assert(offsetof(PushConstantData, effectStrength) == 80);
     static_assert(offsetof(PushConstantData, textureID) == 84);
+    static_assert(offsetof(PushConstantData, materialIndex) == 88);
     
 
     /// @brief The view's data at set 0, binding 0 of the scene shaders, one per camera per frame
@@ -43,7 +45,7 @@ namespace Droplet::Common
         float time { 0.0f }; ///< seconds since start, not delta
         std::uint32_t lightCount{ 0 }; ///< number of lights drawn
         std::uint32_t lightBuffer{ 0 }; ///< storage buffer table index of this frame's lights
-        std::uint32_t padding{ 0 }; ///< alignment
+        std::uint32_t materialBuffer{ 0 }; ///< storage buffer table index of this frame's materials (MaterialData)
     };
     // must match shaders' uniform buffer
     static_assert(sizeof(ViewBuffer) == 192, "view buffer that game shaders declare");
@@ -74,6 +76,19 @@ namespace Droplet::Common
         std::uint64_t GUID{ 0 };
         bool isRenderTarget{ false };
     };
+
+    // == Materials ==
+
+    /// @brief A material's parameters, as the scene gives them and the shaders read them (Modules/Material.md.slang)
+    /// @details The frame's material buffer holds one entry per material asset (RenderData::materialId), shared by
+    ///          every object that uses it. Uploaded as-is: keep it the same layout as the shaders' Material.
+    struct alignas(16) MaterialData
+    {
+        std::uint32_t reserved[4]{}; ///< free: the material's parameters
+    };
+
+    // must match the shaders' Material
+    static_assert(sizeof(MaterialData) % 16 == 0, "material entries are read as an array");
 
     // == Dynamic meshes ==
 
@@ -156,6 +171,8 @@ namespace Droplet::Common
         glm::mat4 transform{};
         glm::vec4 color{1.0f}; ///< Per-draw tint passed in the `color` push constant.
         float effectStrength{0.0f}; ///< Per-draw value available to shaders; interpretation is shader-defined.
+        GUID materialId{ C_INVALID_GUID }; ///< the material asset; invalid: the default material
+        MaterialData material{};           ///< the material's parameters
         
         // Settings
         bool transparent{ false };

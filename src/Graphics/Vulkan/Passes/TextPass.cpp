@@ -14,7 +14,7 @@ Droplet::Graphics::Vulkan::TextPass::TextPass(const Context &p_context, RenderDe
 	uint32_t p_framesInFlight)
 		: m_context(&p_context), m_gpu(&p_device.Resources()), m_textures(&p_device.Textures()),
 	m_storageBuffers(&p_device.StorageBuffers()), 
-	m_perFrameBuffers(&p_device.PerFrame())
+	m_glyphs(p_device.PerFrame())
 {
 	const vk::DescriptorSetLayoutBinding viewBinding {
 		.binding = 0,
@@ -88,8 +88,6 @@ Droplet::Graphics::Vulkan::TextPass::TextPass(const Context &p_context, RenderDe
 	const vk::DeviceSize alignment = m_context->GetPhysicalDevice().getProperties().limits.minUniformBufferOffsetAlignment;
 	
 	m_viewStride = ((sizeof(Common::ViewBuffer) + alignment - 1) / alignment) * alignment;
-	
-	m_glyphs = m_perFrameBuffers->Create(); // one glyph buffer, one copy per frame slot
 	
 	if (!p_device.Shaders().GetOrCreate(SHADER_ID, ShaderAsset()))
 	{
@@ -165,8 +163,7 @@ void Droplet::Graphics::Vulkan::TextPass::BeginFrame(uint32_t p_frameSlot, const
 	const vk::DeviceSize glyphBytes = p_frame.glyphInstances.size() * sizeof(Common::GlyphInstance);
 	
 	// the glyphs through the storage buffer table; written before the table's BeginFrame (Renderer.cpp)
-	m_glyphBuffer = m_perFrameBuffers->Write(m_glyphs, p_frameSlot,
-	                                  std::span<const Common::GlyphInstance>(p_frame.glyphInstances));
+	m_glyphBuffer = m_glyphs.Write(p_frameSlot, p_frame.glyphInstances);
 	
 	if (glyphBytes == 0)
 	{
