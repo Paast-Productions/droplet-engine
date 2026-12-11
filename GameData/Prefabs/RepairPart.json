@@ -35,7 +35,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2798,
+            "id": 1542,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -81,7 +81,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2799,
+            "id": 1543,
             "name": "Hintlight",
             "transform": {
                 "position": [
@@ -124,15 +124,24 @@
             },
             "id": 2,
             "type": "ScriptComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "Upgrades/EnginePart.lua"
+            },
+            "id": 3,
+            "type": "ScriptComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 2797,
+    "id": 1541,
     "name": "RepairPart",
     "transform": {
         "position": [
             41.67134094238281,
-            -38.89655303955078,
+            -37.785552978515625,
             -197.25901794433594
         ],
         "rotation": [
@@ -142,9 +151,9 @@
             0.0
         ],
         "scale": [
-            1.0,
-            1.0,
-            1.0
+            2.5,
+            2.5,
+            2.5
         ]
     },
     "worldSpace": false

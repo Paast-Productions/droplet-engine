@@ -42,7 +42,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 13879,
+            "id": 2553,
             "name": "HeaterGlass",
             "transform": {
                 "position": [
@@ -112,10 +112,19 @@
             },
             "id": 3,
             "type": "ScriptComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "Upgrades/FreezeUpgrade.lua"
+            },
+            "id": 4,
+            "type": "ScriptComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 13878,
+    "id": 2552,
     "name": "freeze upgrade",
     "transform": {
         "position": [

@@ -48,17 +48,54 @@ namespace Droplet::Scene
 #endif
 	}
 
-	glm::vec3 LightComponent::GetColor()
+	glm::vec3 LightComponent::GetColor() const
 	{
 		return m_color;
 	}
-	float LightComponent::GetIntensity()
+	
+	void LightComponent::SetColor(const glm::vec3 p_color)
+	{
+		m_color = p_color;
+	}
+	
+	float LightComponent::GetIntensity() const
 	{
 		return m_intensity;
 	}
-	float LightComponent::GetRange()
+
+	void LightComponent::SetIntensity(const float p_intensity)
+	{
+		m_intensity = p_intensity;
+	}
+
+	float LightComponent::GetRange() const
 	{
 		return m_range;
+	}
+
+	void LightComponent::SetRange(const float p_range)
+	{
+		m_range = p_range;
+	}
+
+	float LightComponent::GetInnerAngle() const
+	{
+		return m_innerAngle;
+	}
+
+	void LightComponent::SetInnerAngle(const float p_innerAngle)
+	{
+		m_innerAngle = p_innerAngle;
+	}
+
+	float LightComponent::GetOuterAngle() const
+	{
+		return m_outerAngle;
+	}
+
+	void LightComponent::SetOuterAngle(const float p_outerAngle)
+	{
+		m_outerAngle = p_outerAngle;
 	}
 
 	void LightComponent::QueueRenderImpl()

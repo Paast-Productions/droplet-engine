@@ -14,10 +14,7 @@ local respawnTime = 2 -- TODO render UI
 
 
 function MoveOrbit(dt)
-    tracy.ZoneBeginN("FishOrbit MoveOrbit")
-
     if trans == nil or startPosition == nil then
-        tracy.ZoneEnd()
         return
     end
 
@@ -43,35 +40,24 @@ function MoveOrbit(dt)
         CurrentRotation = 0
         timerActive = true
     end
-
-    tracy.ZoneEnd()
 end
 
 function OnStart()
-    tracy.ZoneBeginN("FishOrbit OnStart")
     jit.on()
     jit.flush()
 
-	print("New orbit fish")
-
 	trans = self:GetTransform()
     if trans == nil then
-        tracy.ZoneEnd()
         return
     end
 
     startPosition = trans:GetPosition(TransformSpace.Local)
-
-    tracy.ZoneEnd()
 end
 
 function OnUpdate(dt)
-    tracy.ZoneBeginN("FishOrbit OnUpdate")
-
     if timerActive then
         respawnTimerCount = respawnTimerCount + dt
         if respawnTimerCount < respawnTime then
-            tracy.ZoneEnd()
             return
         end
         respawnTimerCount = 0
@@ -79,12 +65,9 @@ function OnUpdate(dt)
     end
 
     MoveOrbit(dt)
-
-    tracy.ZoneEnd()
 end
 
 function RenderUI()
-    tracy.ZoneBeginN("Fih RenderUI")
 	trans = self:GetTransform()
 	ImGui.Spacing()
 
@@ -154,8 +137,6 @@ function RenderUI()
             true
         )
     end
-
-    tracy.ZoneEnd()
 end
 
 function Serialize()

@@ -16,8 +16,6 @@ local WalkSoundStopDelay = 0.25
 -- Wait for first input after player blocked
 
 function OnStart()
-    tracy.ZoneBeginN("PlayerController OnStart")
-
     print("New PlayerController")
 	trans = self:GetTransform()
 
@@ -27,15 +25,11 @@ function OnStart()
     end
 
     StoppedMovingTime = 0
-	
-    tracy.ZoneEnd()
 end
 
 
 
 function OnUpdate(dt)
-    tracy.ZoneBeginN("PlayerController OnUpdate")
-
     if MovementModifiers.GetCameraLock() then
         return
     end
@@ -49,7 +43,6 @@ function OnUpdate(dt)
     
     local physComp = self:GetPhysicsComponent()
     if physComp == nil then
-        tracy.ZoneEnd()
         return
     end
     
@@ -104,8 +97,6 @@ function OnUpdate(dt)
             AudioPlayer:Play()
         end
     end
-    
-    tracy.ZoneEnd()
 end
 
 function RenderUI()

@@ -10,19 +10,15 @@ function OnDestroy()
 end
 
 function OnTrigger(dt, node)
-    tracy.ZoneBeginN("RepairBench OnTrigger")
-
     local player = node:GetPlayerComponent()
 
     if player == nil then
-        tracy.ZoneEnd()
         return
     end
 
     local pb = player:GetPlayerBehaviour()
 
     if pb == nil then
-        tracy.ZoneEnd()
         return
     end
 
@@ -30,7 +26,6 @@ function OnTrigger(dt, node)
 
     if registry == nil then
         print("Item registry is unavailable!")
-        tracy.ZoneEnd()
         return
     end
 
@@ -43,7 +38,6 @@ function OnTrigger(dt, node)
         or not woodId:IsValid() then
 
         print("One or more required item IDs are invalid!")
-        tracy.ZoneEnd()
         return
     end
 
@@ -64,8 +58,6 @@ function OnTrigger(dt, node)
     else
         print("You don't have a broken engine part")
     end
-
-    tracy.ZoneEnd()
 end
 
 function RenderUI()

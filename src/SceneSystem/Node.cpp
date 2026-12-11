@@ -82,6 +82,11 @@ void Node::Destroy()
 
 void Node::Start()
 {
+	if (this == nullptr)
+	{
+		return;
+	}
+
 	if (!m_active || m_started)
 	{
 		return;

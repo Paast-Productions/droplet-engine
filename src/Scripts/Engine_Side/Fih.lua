@@ -59,8 +59,6 @@ function WrapAngle(angle)
 end
 
 function NewTargetPoint()
-    tracy.ZoneBeginN("NewTargetPoint")
-    
 	-- Random point on a sphere using spherical coordinates
 	local theta = math.random() * 2 * math.pi
     local phi = math.acos(2 * math.random() - 1)
@@ -74,22 +72,16 @@ function NewTargetPoint()
     v.z = r * math.cos(phi)
 
 	targetPoint = GLM.V3Add(orbitPoint, v)
-
-    tracy.ZoneEnd()
 end
 
 function IsWithinTarget()
-    tracy.ZoneBeginN("IsWithinTarget")
-    
 	local pos = trans:GetPosition(TransformSpace.World)
 	local dist = GLM.V3Distance(pos, targetPoint)
     
-    tracy.ZoneEnd()
 	return (dist <= targetAcceptanceRadius)
 end
 
 function UpdateVelocity(dt)
-    tracy.ZoneBeginN("UpdateVelocity")
 	-- TODO: Steering behavior to move forwards and turn towards target point
 	 local pos = trans:GetPosition(TransformSpace.World)
 
@@ -203,8 +195,6 @@ function UpdateVelocity(dt)
 		desiredMoveSpeed,
 		moveSpeedRateOfChange * dt
 	)
-    
-    tracy.ZoneEnd()
 end
 
 function ApplyVelocity(dt)
@@ -228,7 +218,6 @@ end
 --
 
 function OnStart()
-    tracy.ZoneBeginN("Fih OnStart")
     jit.on()
     jit.flush()
 
@@ -237,13 +226,9 @@ function OnStart()
 	trans = self:GetTransform()
 	orbitPoint = trans:GetPosition(TransformSpace.World)
 	NewTargetPoint()
-
-    tracy.ZoneEnd()
 end
 
 function OnUpdate(dt)
-    tracy.ZoneBeginN("Fih OnUpdate")
-    
 	if IsWithinTarget() then
 		NewTargetPoint()
 	end
@@ -258,12 +243,9 @@ function OnUpdate(dt)
     --local fishPos = trans:GetPosition(TransformSpace.World)
     --local movement = GLM.V3MulF(trans:GetForward(TransformSpace.World), moveSpeed)
     --DebugDraw.DrawCurveQuadratic(fishPos, movement, targetPoint, Vec4.new(1.0, 0.0, 1.0, 0.7), 32)
-
-    tracy.ZoneEnd()
 end
 
 function RenderUI()
-    tracy.ZoneBeginN("Fih RenderUI")
 	trans = self:GetTransform()
 	orbitPoint = trans:GetPosition(TransformSpace.World)
 	ImGui.Spacing()
@@ -340,8 +322,6 @@ function RenderUI()
             true
         )
     end
-
-    tracy.ZoneEnd()
 end
 
 function OnDestroy()

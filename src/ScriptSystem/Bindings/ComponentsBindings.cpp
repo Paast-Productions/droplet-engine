@@ -5,6 +5,7 @@
 #include <SceneSystem/Components/HealthComponent.hpp>
 #include <SceneSystem/Components/HazardComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
+#include <SceneSystem/Components/LightComponent.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Components/InteractableComponent.hpp>
 #include <SceneSystem/Components/CollectibleTypeComponent.hpp>
@@ -64,8 +65,8 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
     RegisterPhysicsComponent(p_luaState);
     RegisterTextComponent(p_luaState);
     RegisterAudioPlayerComponent(p_luaState);
+    RegisterLightComponent(p_luaState);
 	RegisterPauseBehaviour(p_luaState);
-    
     RegisterAudioBehaviour(p_luaState);
     RegisterAudioEmitterComponent(p_luaState);
 	RegisterMeshComponent(p_luaState);
@@ -1013,6 +1014,55 @@ void Bindings::RegisterAudioBehaviour(sol::state_view p_luaState)
 	};
 
 	LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterLightComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_enum<LightComponent::LightType>(
+        "LightType",
+        {
+            {"Point", LightComponent::LightType::Point},
+            {"Spot", LightComponent::LightType::Spot},
+            {"Directional", LightComponent::LightType::Directional}
+        });
+    
+    p_luaState.new_usertype<LightComponent>(
+        "LightComponent",
+        "GetColor", &LightComponent::GetColor,
+        "SetColor", &LightComponent::SetColor,
+        "GetIntensity", &LightComponent::GetIntensity,
+        "SetIntensity", &LightComponent::SetIntensity,
+        "GetRange", &LightComponent::GetRange,
+        "SetRange", &LightComponent::SetRange,
+        "GetInnerAngle", &LightComponent::GetInnerAngle,
+        "SetInnerAngle", &LightComponent::SetInnerAngle,
+        "GetOuterAngle", &LightComponent::GetOuterAngle,
+        "SetOuterAngle", &LightComponent::SetOuterAngle
+        );
+    
+    
+    const LuaClassDefinition classDef
+    {
+        .name = "LightComponent",
+        .functions = 
+        {
+            {
+                {"GetColor", "vec3", {}},
+                {"SetColor", "void", {{"p_color", "vec3"}}},
+                {"GetIntensity", "float", {}},
+                {"SetIntensity", "void", {{"p_intensity", "number"}}},
+                {"GetRange", "float", {}},
+                {"SetRange", "void", {{"p_range", "number"}}},
+                {"GetInnerAngle", "float", {}},
+                {"SetInnerAngle", "void", {{"p_innerAngle", "number"}}},
+                {"GetOuterAngle", "float", {}},
+                {"SetOuterAngle", "void", {{"p_outerAngle", "number"}}},
+            },
+        },
+        .properties = {}
+    };
+    
+    LuaBindings::PushLuaClassDefinition(classDef);
 }
 
 void Bindings::RegisterAudioEmitterComponent(sol::state_view p_luaState)

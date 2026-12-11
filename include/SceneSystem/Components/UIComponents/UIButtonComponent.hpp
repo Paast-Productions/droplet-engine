@@ -35,6 +35,7 @@ namespace Droplet::Scene
 		Common::RenderData GetRenderDataImpl() override;
 		nlohmann::json SerializeImpl() override;
 		void DeserializeImpl(const nlohmann::json p_compJson) override;
+		void ActiveChangedImpl(const bool p_active) override;
 
 	private:
 		///@brief Adjust the scale of the UI element based on the size of the provided texture.

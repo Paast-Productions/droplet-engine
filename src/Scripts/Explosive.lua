@@ -2,25 +2,25 @@ local InteractableSystem = require("InteractableSystem")
 local MeshToggleSystem = require("MeshToggleSystem")
 local GameFlags = require("GameFlags")
 local UpgradeRecipes = require("UpgradeRecipes")
+local ExplosiveButtonSystem = require("ExplosiveButtonSystem")
 
 local bomb
-local bombPlaced = false
 
 local explosionActive = false
 local explosionTimer = 0.0
 local explosionIgnition = 5.0
 local explosionDuration = 1.5
 local explostionStrength = 15.0
-local explosionFrequency = 3.0
+local explosionFrequency = 3.0  
 
 local previousPitch = 0.0
 local previousYaw = 0.0
 
 local playerNode = nil
+local player = nil
+local timer = 0.0
 
-local function StartExplosion(node)
-    playerNode = node
-
+local function StartExplosion()
     explosionActive = true
     explosionTimer = 0.0
 
@@ -38,6 +38,26 @@ end
 
 -- Called every frame
 function OnUpdate(dt)
+    timer = timer - dt
+    if timer > 0 then
+        if (ExplosiveButtonSystem.GetCanExplode() and Input:KeyPressed(Key.E)) then
+            print("Bomb placed!")
+
+            local Children = self:GetChildren()
+            for index, value in ipairs(Children) do
+                print(value:GetName()) 
+                if (value:GetName() == "SeaMine") then
+                    print("it do something?")
+                    value:SetActiveSelf(true)
+                end
+            end
+            -- Play schhhhh sound
+            StartExplosion()
+        end
+    else
+        ExplosiveButtonSystem.SetCanExplode(false)
+    end
+
     if not explosionActive then
         return
     end
@@ -77,12 +97,9 @@ function OnUpdate(dt)
 end
 
 function OnTrigger(dt, node)
-    tracy.ZoneBeginN("Lab explosion")
-    
-    local player = node:GetPlayerComponent()
-    
+    player = node:GetPlayerComponent()
+    playerNode = node
     if player == nil then
-        tracy.ZoneEnd()
         return
     end
 
@@ -90,7 +107,6 @@ function OnTrigger(dt, node)
 
     if pb == nil then
         print("pb nil?")
-        tracy.ZoneEnd()
         return
     end
 
@@ -104,23 +120,9 @@ function OnTrigger(dt, node)
 
     local canBomb = UpgradeRecipes.IsUpgradeCrafted("BombUpgrade")
 
-    if (canBomb or bombPlaced) then
-        print("Bomb placed!")
-        pb:RemoveItem(InventoryType.Player, bombID, 1)
+    ExplosiveButtonSystem.SetCanExplode(canBomb)
 
-        local Children = self:GetChildren()
-        for index, value in ipairs(Children) do
-            print(value:GetName()) 
-            if (value:GetName() == "SeaMine") then
-                print("it do something?")
-                value:SetActiveSelf(true)
-            end
-        end
-        -- Play schhhhh sound
-        StartExplosion(node)
-    end
-
-    tracy.ZoneEnd()
+    timer = 0.5
 end
 
 

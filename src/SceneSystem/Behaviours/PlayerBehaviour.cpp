@@ -309,7 +309,7 @@ namespace Droplet::Scene
 			ImGui::RadioButton(label.c_str(), &m_level, x);
 			ImGui::SameLine();
 		}
-		m_data.pressureLevel = static_cast<float>(m_level);
+		//m_data.pressureLevel = static_cast<float>(m_level);
 
 		ImGui::Spacing();
 		ImGui::Separator();

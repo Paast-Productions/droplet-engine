@@ -35,7 +35,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1580,
+            "id": 2256,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -81,7 +81,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1581,
+            "id": 2257,
             "name": "Hintlight",
             "transform": {
                 "position": [
@@ -124,10 +124,19 @@
             },
             "id": 2,
             "type": "ScriptComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "Upgrades/HeatUpgrade.lua"
+            },
+            "id": 3,
+            "type": "ScriptComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 1579,
+    "id": 2255,
     "name": "HeatUpgrade",
     "transform": {
         "position": [

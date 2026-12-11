@@ -17,8 +17,8 @@ local keyUp      = Key.Space   -- was Key.SPACE in one place, Key.Space in anoth
 local keyDown    = Key.LCTRL   -- was Key.CTRL in one place, Key.LCTRL in another
 
 -- Movement settings
-local maxSpeed = 20.0
-local acceleration = 10.0     -- speeding up along the input direction
+local maxSpeed = 8.0
+local acceleration = 8.0     -- speeding up along the input direction
 local deceleration = 6.0     -- no input: slowing to a stop
 local braking = 6.0          -- input opposes current motion: turning around
 
@@ -81,7 +81,7 @@ local mouseSmoothTime = 0.04         -- seconds, 0 = raw input
 local smoothDX = 0.0
 local smoothDY = 0.0
 
-local pulseChargeFrames = 0
+local pulseChargeTime = 0
 local maxVelocityDifference = 0.5
 local lastVelocity = Vec3.new(0.0, 0.0, 0.0)
 
@@ -253,7 +253,7 @@ function ReleasePulse()
     -- FOV punch on release
     fovKick = Lerp(minFovKick, maxFovKick, chargeT) * pulseFailFovKickModifier
 
-    pulseChargeFrames = 0
+    pulseChargeTime = 0
     pulseCharging = false
     pulseChargeTime = 0.0
     hasLatchedDirection = false
@@ -270,7 +270,7 @@ function ReleasePulse()
 end
 
 function UpdatePulseJet(dt)
-    pulseChargeFrames = pulseChargeFrames + 1
+    pulseChargeTime = pulseChargeTime + dt
 
     if not MovementModifiers.GetAllowPulse() then
         return
@@ -343,7 +343,7 @@ function CheckIfVelocityChanged()
     local velocityDiff = GLM.V3Sub(currentVelocity, lastVelocity)
     lastVelocity = currentVelocity
 
-    local pulseChargeLeniency = pulseChargeFrames < 100 
+    local pulseChargeLeniency = pulseChargeTime < 1.0
 
     local velocityDiffLength = GLM.V3Length(velocityDiff)
     if velocityDiffLength > maxVelocityDifference and not pulseChargeLeniency then
@@ -379,15 +379,12 @@ function UpdateCamera(dt)
 end
 
 function UpdateMovement(dt)
-    tracy.ZoneBeginN("DroneControl UpdateMovement")
-
     UpdatePulseJet(dt)
 
     if physicsComponent == nil then
         physicsComponent = self:GetPhysicsComponent()
         if physicsComponent == nil then
             print("No PhysicsComponent found in DroneControl.lua")
-            tracy.ZoneEnd()
             return
         end
     end
@@ -456,8 +453,6 @@ function UpdateMovement(dt)
     CheckIfVelocityChanged()
 
     physicsComponent:SetPlayerVelocity(GLM.V3Add(velocity, boostVelocity))
-
-    tracy.ZoneEnd()
 end
 
 --
@@ -465,8 +460,6 @@ end
 --
 
 function OnStart()
-    tracy.ZoneBeginN("Drone_movement OnStart")
-
     print("New Drone_movement")
     trans = self:GetTransform()
     moveSpeed = 2.5
@@ -499,13 +492,9 @@ function OnStart()
     end
 
     MovementModifiers.SetPulseClogged(false)
-
-    tracy.ZoneEnd()
 end
 
 function OnUpdate(dt)
-    tracy.ZoneBeginN("Drone_movement OnUpdate")
-
     if (MovementModifiers.GetDroneLock()) then
         return
     end
@@ -514,7 +503,6 @@ function OnUpdate(dt)
         trans = self:GetTransform()
         if trans == nil then
             print("No trans found in DroneControl.lua")
-            tracy.ZoneEnd()
             return
         end
     end
@@ -523,27 +511,21 @@ function OnUpdate(dt)
         physicsComponent = self:GetPhysicsComponent()
         if physicsComponent == nil then
             print("No PhysicsComponent found in DroneControl.lua")
-            tracy.ZoneEnd()
             return
         end
     end
 
     if not EnsureCamera() then
         print("No CameraComponent found in DroneControl.lua")
-        tracy.ZoneEnd()
         return
     end
 
     ApplyMouseLook(dt)
     UpdateMovement(dt)
     UpdateCamera(dt)
-
-    tracy.ZoneEnd()
 end
 
 function RenderUI()
-    tracy.ZoneBeginN("Drone_movement RenderUI")
-
     ImGui.Spacing()
     _, mouseSmoothTime = ImGui.DragFloat("Mouse Smoothing (s)", mouseSmoothTime, 0.005, 0.0, 0.3)
     _, acceleration = ImGui.SliderFloat("Acceleration", acceleration, 0.5, 20.0)
@@ -575,6 +557,4 @@ function RenderUI()
     ImGui.Text("Boost Speed: " .. string.format("%.2f", GLM.V3Length(boostVelocity)))
     ImGui.Text("Cooldown: " .. string.format("%.2f / %.2f s", currentPulseCooldown, pulseCooldownTotal))
     ImGui.Text("Current Move Speed: " .. moveSpeed)
-
-    tracy.ZoneEnd()
 end

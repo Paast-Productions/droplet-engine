@@ -22,19 +22,15 @@ function OnDestroy()
 end
 
 function OnTrigger(dt, node)
-    tracy.ZoneBeginN("RepairBench OnTrigger")
-
     local player = node:GetPlayerComponent()
 
     if player == nil then
-        tracy.ZoneEnd()
         return
     end
 
     local pb = player:GetPlayerBehaviour()
 
     if pb == nil then
-        tracy.ZoneEnd()
         return
     end
 
@@ -42,7 +38,6 @@ function OnTrigger(dt, node)
 
     if ladder == nil then
         print("ajsing")
-        tracy.ZoneEnd()
         return
     end
 
@@ -50,8 +45,6 @@ function OnTrigger(dt, node)
     print("Going upp the ladder!! YIPPIIII!!!!")
 
     WantToPlayHatchSound = true
-
-    tracy.ZoneEnd()
 end
 
 function GetSound()

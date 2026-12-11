@@ -48,7 +48,6 @@ end
 
 -- Called every frame
 function OnUpdate(dt)
-    tracy.ZoneBeginN("No need to be upset OnUpdate")
     if playing == false then
         audioEmitter:Play()
         playing = true;
@@ -70,7 +69,6 @@ function OnUpdate(dt)
             
         end
     end
-    tracy.ZoneEnd()
 end
 
 function RenderUI()

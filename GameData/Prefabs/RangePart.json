@@ -35,7 +35,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2537,
+            "id": 1281,
             "name": "mesh",
             "transform": {
                 "position": [
@@ -81,7 +81,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2538,
+            "id": 1282,
             "name": "Hintlight",
             "transform": {
                 "position": [
@@ -124,10 +124,19 @@
             },
             "id": 2,
             "type": "ScriptComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "Upgrades/RangeUpgrade.lua"
+            },
+            "id": 3,
+            "type": "ScriptComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 2536,
+    "id": 1280,
     "name": "RangePart",
     "transform": {
         "position": [

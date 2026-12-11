@@ -17,8 +17,6 @@ function OnStart()
 end
 
 function OnTrigger(dt, node)
-    tracy.ZoneBeginN("CurrentHazard OnTrigger")
-
     local player = node:GetPlayerComponent()
     local physicsComponent = nil
     
@@ -37,8 +35,6 @@ function OnTrigger(dt, node)
 			end
 		end
     end
-
-    tracy.ZoneEnd()
 end
 
 function OnTriggerExit(dt, node)

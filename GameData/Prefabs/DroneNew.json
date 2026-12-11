@@ -35,7 +35,7 @@
                 }
             ],
             "drawLayer": 64,
-            "id": 1012,
+            "id": 95559,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -53,401 +53,6 @@
                     0.5,
                     0.5,
                     0.5
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": false,
-                    "data": {
-                        "colorOverrideEnabled": false,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Plane",
-                        "meshGUID": 10065599574837318982,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "FreezeEffect_ver3_1",
-                        "textureGUID": 13378112930153838476,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "damage": 1.0,
-                        "direction": [
-                            0.0,
-                            0.0,
-                            1.0
-                        ],
-                        "zone": 1
-                    },
-                    "id": 3,
-                    "type": "HazardComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "ShowVisualFeedback.lua"
-                    },
-                    "id": 4,
-                    "type": "ScriptComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1013,
-            "name": "Freeze UI Level 1",
-            "transform": {
-                "position": [
-                    -0.02410888671875,
-                    -0.016134262084960938,
-                    1.0771045684814453
-                ],
-                "rotation": [
-                    0.499955415725708,
-                    -0.49995583295822144,
-                    0.5000444650650024,
-                    -0.5000442862510681
-                ],
-                "scale": [
-                    2.513322591781616,
-                    0.460999995470047,
-                    5.578161239624023
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": false,
-                    "data": {
-                        "colorOverrideEnabled": false,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Plane",
-                        "meshGUID": 10065599574837318982,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "FreezeEffect_ver3_2",
-                        "textureGUID": 16967291178797757359,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "ShowVisualFeedback.lua"
-                    },
-                    "id": 2,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "damage": 2.0,
-                        "direction": [
-                            0.0,
-                            0.0,
-                            1.0
-                        ],
-                        "zone": 1
-                    },
-                    "id": 3,
-                    "type": "HazardComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1014,
-            "name": "Freeze UI Level 2",
-            "transform": {
-                "position": [
-                    -0.0269927978515625,
-                    -0.015999794006347656,
-                    1.0789909362792969
-                ],
-                "rotation": [
-                    -0.5,
-                    0.5,
-                    -0.5,
-                    0.5
-                ],
-                "scale": [
-                    2.513000011444092,
-                    0.46063581109046936,
-                    5.578000068664551
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": false,
-                    "data": {
-                        "colorOverrideEnabled": false,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Plane",
-                        "meshGUID": 10065599574837318982,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "FreezeEffect_ver3_3",
-                        "textureGUID": 7860564897902025064,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "ShowVisualFeedback.lua"
-                    },
-                    "id": 2,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "damage": 3.0,
-                        "direction": [
-                            0.0,
-                            0.0,
-                            1.0
-                        ],
-                        "zone": 1
-                    },
-                    "id": 3,
-                    "type": "HazardComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1015,
-            "name": "Freeze UI Level 3",
-            "transform": {
-                "position": [
-                    -0.0269927978515625,
-                    -0.015999794006347656,
-                    1.0789909362792969
-                ],
-                "rotation": [
-                    -0.5,
-                    0.5,
-                    -0.5,
-                    0.5
-                ],
-                "scale": [
-                    2.513000011444092,
-                    0.46063581109046936,
-                    5.578000068664551
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": false,
-                    "data": {
-                        "colorOverrideEnabled": false,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Plane",
-                        "meshGUID": 10065599574837318982,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "FreezeEffect_ver3_4",
-                        "textureGUID": 7653706612453229096,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "ShowVisualFeedback.lua"
-                    },
-                    "id": 2,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "damage": 4.0,
-                        "direction": [
-                            0.0,
-                            0.0,
-                            1.0
-                        ],
-                        "zone": 1
-                    },
-                    "id": 3,
-                    "type": "HazardComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1016,
-            "name": "Freeze UI Level 4",
-            "transform": {
-                "position": [
-                    -0.0269927978515625,
-                    -0.015999794006347656,
-                    1.0789909362792969
-                ],
-                "rotation": [
-                    0.5,
-                    -0.5,
-                    0.5,
-                    -0.5
-                ],
-                "scale": [
-                    2.513000011444092,
-                    0.46063581109046936,
-                    5.578000068664551
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": false,
-                    "data": {
-                        "colorOverrideEnabled": false,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Plane",
-                        "meshGUID": 10065599574837318982,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "FreezeEffect_ver3_5",
-                        "textureGUID": 4120819183314893811,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "ShowVisualFeedback.lua"
-                    },
-                    "id": 2,
-                    "type": "ScriptComponent"
-                },
-                {
-                    "active": true,
-                    "data": {
-                        "damage": 5.0,
-                        "direction": [
-                            0.0,
-                            0.0,
-                            1.0
-                        ],
-                        "zone": 1
-                    },
-                    "id": 3,
-                    "type": "HazardComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1017,
-            "name": "Freeze UI Level 5",
-            "transform": {
-                "position": [
-                    -0.0269927978515625,
-                    -0.015999794006347656,
-                    1.0789909362792969
-                ],
-                "rotation": [
-                    -0.5,
-                    0.5,
-                    -0.5,
-                    0.5
-                ],
-                "scale": [
-                    2.513000011444092,
-                    0.46063581109046936,
-                    5.578000068664551
                 ]
             },
             "worldSpace": false
@@ -509,7 +114,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 1018,
+            "id": 95560,
             "name": "Brine UI",
             "transform": {
                 "position": [
@@ -561,7 +166,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 1020,
+                    "id": 95562,
                     "name": "ConnectionLostText",
                     "transform": {
                         "position": [
@@ -610,7 +215,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 1021,
+                    "id": 95563,
                     "name": "RetrievingDroneText",
                     "transform": {
                         "position": [
@@ -673,7 +278,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 1022,
+                    "id": 95564,
                     "name": "DeathBackground",
                     "transform": {
                         "position": [
@@ -722,7 +327,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 1023,
+                    "id": 95565,
                     "name": "ConnectionLost1Text",
                     "transform": {
                         "position": [
@@ -791,7 +396,7 @@
                 }
             ],
             "drawLayer": 16,
-            "id": 1019,
+            "id": 95561,
             "name": "DeathScreen",
             "transform": {
                 "position": [
@@ -837,7 +442,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1024,
+            "id": 95566,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -883,7 +488,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1025,
+            "id": 95567,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -945,8 +550,8 @@
                     "type": "MeshComponent"
                 }
             ],
-            "drawLayer": 1,
-            "id": 1026,
+            "drawLayer": 8,
+            "id": 95568,
             "name": "SuctionPipe",
             "transform": {
                 "position": [
@@ -1058,8 +663,8 @@
                         "gsGUID": 698209572438075209,
                         "inheritVelocity": 0.0,
                         "lifetimeRange": [
-                            0.20000000298023224,
-                            0.6000000238418579
+                            0.699999988079071,
+                            0.8999999761581421
                         ],
                         "looping": true,
                         "maxParticles": 10000,
@@ -1232,13 +837,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1027,
+            "id": 95569,
             "name": "Suction Particles",
             "transform": {
                 "position": [
                     0.0,
-                    0.0,
-                    7.999956130981445
+                    -1.9073486328125e-06,
+                    7.9999542236328125
                 ],
                 "rotation": [
                     -0.00348300370387733,
@@ -1278,7 +883,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1028,
+            "id": 95570,
             "name": "DroneAmbienceLight",
             "transform": {
                 "position": [
@@ -1303,8 +908,8 @@
         {
             "active": true,
             "collisionLayerMask": 1,
-            "drawLayer": 8,
-            "id": 1029,
+            "drawLayer": 16,
+            "id": 95571,
             "name": "Orthographic drone HUD",
             "prefab": "Orthographic drone HUD.json",
             "transform": {
@@ -1323,6 +928,68 @@
                     0.09999944269657135,
                     0.09999960660934448,
                     0.09999912232160568
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 75.49099731445313,
+                            "orthographic": false,
+                            "orthographicHeight": 10.0,
+                            "planes": [
+                                0.10000000149011612,
+                                100.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "debugDraw": false,
+                        "drawLayerMask": 8,
+                        "overlayCameras": [],
+                        "postEffects": [],
+                        "priority": 2,
+                        "resolution": [
+                            1920,
+                            1080
+                        ],
+                        "targetId": 3112828124379837114
+                    },
+                    "id": 1,
+                    "type": "CameraComponent"
+                }
+            ],
+            "drawLayer": 8,
+            "id": 95601,
+            "name": "PipeOverlay",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.9999946355819702,
+                    0.9999998807907104,
+                    0.9999945163726807
                 ]
             },
             "worldSpace": false
@@ -1352,21 +1019,17 @@
                 "debugDraw": false,
                 "drawLayerMask": 65287,
                 "overlayCameras": [
-                    1029,
-                    1019
+                    95601,
+                    95571,
+                    95561
                 ],
-                "postEffects": [
-                    {
-                        "amount": 1.0,
-                        "effect": "Crt"
-                    }
-                ],
+                "postEffects": [],
                 "priority": 0,
                 "resolution": [
                     1920,
                     1080
                 ],
-                "targetId": 8875174627141629338
+                "targetId": 4711589783059453500
             },
             "id": 9,
             "type": "CameraComponent"
@@ -1498,7 +1161,7 @@
         {
             "active": true,
             "data": {
-                "data": "{\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5}",
+                "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
                 "filepath": "TempControl.lua"
             },
             "id": 18,
@@ -1576,13 +1239,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1011,
+    "id": 95558,
     "name": "DroneNew",
     "transform": {
         "position": [
-            0.0,
-            0.0,
-            0.0
+            116.30899810791016,
+            -22.42300033569336,
+            68.28907012939453
         ],
         "rotation": [
             1.0,

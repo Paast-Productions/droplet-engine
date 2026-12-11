@@ -8,9 +8,9 @@ local freezeConfig = {}
 freezeConfig.maxFreeze = 1000.0
 freezeConfig.minSpeedMultiplier = 0.8
 
-local freezeRate = 50
-local damageScaling = 20
-local recoveryDelay = 3.0
+local freezeRate = 150
+local damageScaling = 10
+local recoveryDelay = 0.5
 
 -- Temperature configuration
 local temperatureChangeRate = 4.0
@@ -124,7 +124,7 @@ function OnTrigger(dt, node)
             local damagePerSecond = 1.0 +
                 damageScaling * freezeSeverity * freezeSeverity
 
-            --health:TakeDamage(damagePerSecond * dt)
+            health:TakeDamage(damagePerSecond * dt)
         end
 
         -- Prevent immediate recovery after leaving the hazard.

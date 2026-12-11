@@ -2,7 +2,7 @@ function OnStart()
     local pb = self:GetPlayerBehaviour()
     local itemRegistry = pb:GetItemRegistry()
     if pb ~= nil then
-        local resourceName = "upgrade:" .. string.lower("broken_engine_part")
+        local resourceName = "upgrade:" .. string.lower("repaired_engine_part")
         local item = itemRegistry:Find(resourceName)
 
         if item == nil then

@@ -112,24 +112,19 @@ function SelectedScene()
 end
 
 function OnTrigger(dt, node)
-    tracy.ZoneBeginN("BoatEngine OnTrigger")
-
     if GameFlags.GetEngineRepairStatus() == false then
-        tracy.ZoneEnd()
         return
     end
         
     local player = node:GetPlayerComponent()
 
     if player == nil then
-        tracy.ZoneEnd()
         return
     end
 
     local pb = player:GetPlayerBehaviour()
 
     if pb == nil then
-        tracy.ZoneEnd()
         return
     end
 
@@ -141,7 +136,6 @@ function OnTrigger(dt, node)
 
     SelectedScene()
     currentScene.SetCurrentScene(diveSite)
-    tracy.ZoneEnd()
 end 
 
 function RenderUI()
@@ -156,7 +150,6 @@ function Serialize()
 end
 
 function Deserialize(data)
-    print("Deserialize raw:", type(data), data)
     if data == nil or data == "" then
         print("No saved data, defaulting to 0")
         diveSite = 0
@@ -170,6 +163,5 @@ function Deserialize(data)
         return
     end
 
-    print("decoded.currentSite =", decoded.currentSite)
     diveSite = decoded.currentSite or 0
 end

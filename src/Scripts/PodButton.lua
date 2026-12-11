@@ -10,11 +10,7 @@ function OnDestroy()
 end
 
 function OnTrigger(dt, node)
-    tracy.ZoneBeginN("BoatEngine OnTrigger")
-
     PodButtonSystem.SetGoingUp(true)
-
-    tracy.ZoneEnd()
 end
 
 function RenderUI()
