@@ -30,7 +30,7 @@ bool UIButtonComponent::UpdateInteraction()
 		m_pressed = true;
 	}
 
-	if (GameInput::Get().MouseReleased(Mouse::LMB))
+	if (!GameInput::Get().MouseHeld(Mouse::LMB))
 	{
 		m_pressed = false;
 	}
@@ -227,7 +227,6 @@ void UIButtonComponent::SetPressedGUID(GUID p_guid)
 nlohmann::json UIButtonComponent::SerializeImpl()
 {
 	nlohmann::json json = UIElementComponent::SerializeImpl();
-	json["pressed"] = m_pressed;
 	json["PressedGUID"] = m_texturePressed.GetGUID();
 	json["texturePressedName"] = m_texturePressedName;
 	return json;
@@ -237,9 +236,18 @@ void UIButtonComponent::DeserializeImpl(const nlohmann::json p_compJson)
 {
 	UIElementComponent::DeserializeImpl(p_compJson);
 
-	if (p_compJson.contains("pressed")) m_pressed = p_compJson["pressed"];
 	if (p_compJson.contains("PressedGUID")) SetPressedGUID(p_compJson["PressedGUID"].get<GUID>());
 	if (p_compJson.contains("texturePressedName")) m_texturePressedName = p_compJson["texturePressedName"];
+}
+
+void UIButtonComponent::ActiveChangedImpl(const bool p_active)
+{
+	UIElementComponent::ActiveChangedImpl(p_active);
+	
+	if (!p_active)
+	{
+		m_pressed = false;
+	}
 }
 
 
