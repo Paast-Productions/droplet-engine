@@ -19,6 +19,25 @@ using namespace Droplet::Scene;
 
 namespace
 {
+    /// @brief Text colour for prefab instance roots in the hierarchy
+    constexpr ImVec4 C_PREFAB_COLOR = ImVec4(0.7f, 0.7f, 0.1f, 1.0f);
+    /// @brief How far the text of nodes inside a prefab instance is tinted
+    /// towards C_PREFAB_COLOR (0 = normal text, 1 = full prefab colour)
+    constexpr float C_PREFAB_CHILD_TINT = 0.35f;
+
+    /// @brief Gets the closest ancestor of p_node that is a prefab instance, or nullptr if there is none
+    std::shared_ptr<Node> FindPrefabAncestor(const Node &p_node)
+    {
+        for (auto parent = p_node.GetParent().lock(); parent; parent = parent->GetParent().lock())
+        {
+            if (parent->IsPrefab())
+            {
+                return parent;
+            }
+        }
+        return nullptr;
+    }
+
     /// @brief Gets the nodes a drag of p_dragged should move. If the dragged node is part of a multi-selection, all
     /// selected nodes are moved.
     std::vector<std::weak_ptr<Node>> GetDraggedNodes(
@@ -746,7 +765,53 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
         flags |= ImGuiTreeNodeFlags_Selected;
     }
 
-    const bool opened = ImGui::TreeNodeEx(p_node.lock().get(), flags, "%s", p_node.lock()->GetName().c_str());
+    // Prefab instances only save their path, name, transform and active state in the scene,
+    // so the root gets an icon and colour and the nodes inside it match is slightly
+    const std::shared_ptr<Node> drawnNode = p_node.lock();
+    const bool isPrefabRoot = drawnNode->IsPrefab();
+    const std::shared_ptr<Node> prefabAncestor = isPrefabRoot ? nullptr : FindPrefabAncestor(*drawnNode);
+
+    if (isPrefabRoot)
+    {
+        ImGui::PushStyleColor(ImGuiCol_Text, C_PREFAB_COLOR);
+    }
+    else if (prefabAncestor)
+    {
+      // Blends the normal text colour towards the prefab colour to make it stand out a bit
+      const ImVec4 &textColor = ImGui::GetStyleColorVec4(ImGuiCol_Text);
+      ImGui::PushStyleColor(
+          ImGuiCol_Text, ImVec4(textColor.x + (C_PREFAB_COLOR.x - textColor.x) *
+                                                  C_PREFAB_CHILD_TINT,
+                                textColor.y + (C_PREFAB_COLOR.y - textColor.y) *
+                                                  C_PREFAB_CHILD_TINT,
+                                textColor.z + (C_PREFAB_COLOR.z - textColor.z) *
+                                                  C_PREFAB_CHILD_TINT,
+                                textColor.w));
+    }
+
+    const bool opened = ImGui::TreeNodeEx(drawnNode.get(), flags, 
+    isPrefabRoot 
+        ? ICON_LC_BOXES " %s" 
+        : "%s", 
+    drawnNode->GetName().c_str());
+
+    if (isPrefabRoot || prefabAncestor)
+    {
+        ImGui::PopStyleColor();
+    }
+
+    if (isPrefabRoot)
+    {
+        ImGui::SetItemTooltip(
+            "Prefab: %s\nOnly name, transform and active state are saved in the scene.\nEdit the prefab to change its components or children.",
+            drawnNode->GetPrefabPath().c_str());
+    }
+    else if (prefabAncestor)
+    {
+        ImGui::SetItemTooltip(
+            "Part of prefab '%s' (%s)\nChanges here are not saved in the scene. Edit the prefab instead.",
+            prefabAncestor->GetName().c_str(), prefabAncestor->GetPrefabPath().c_str());
+    }
 
 	// Right side of the row, where the active button is drawn. Clicks there must not select or focus the node.
     const ImVec2 rowMin = ImGui::GetItemRectMin();

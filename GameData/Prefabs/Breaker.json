@@ -42,7 +42,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5496,
+            "id": 119,
             "name": "Base",
             "transform": {
                 "position": [
@@ -105,7 +105,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 5497,
+            "id": 120,
             "name": "Lever",
             "transform": {
                 "position": [
@@ -114,8 +114,8 @@
                     -0.47991323471069336
                 ],
                 "rotation": [
-                    0.9218631386756897,
-                    0.3875155746936798,
+                    0.9218632578849792,
+                    0.3875156342983246,
                     0.0,
                     0.0
                 ],
@@ -135,10 +135,33 @@
             "data": null,
             "id": 1,
             "type": "InteractableComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "friction": 0.20000000298023224,
+                "gravityFactor": 1.0,
+                "h": 0.0,
+                "halfExtentsX": 0.5,
+                "halfExtentsY": 0.5,
+                "halfExtentsZ": 0.5,
+                "layer": 0,
+                "mass": 1.0,
+                "meshGUID": 0,
+                "motionType": 0,
+                "offsetX": 0.0,
+                "offsetY": 0.0,
+                "offsetZ": 0.0,
+                "r": 0.0,
+                "restitution": 0.0,
+                "shapeType": 1
+            },
+            "id": 2,
+            "type": "PhysicsComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 5495,
+    "id": 118,
     "name": "Breaker",
     "transform": {
         "position": [

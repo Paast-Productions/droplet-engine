@@ -6,7 +6,7 @@ local trans = nil
 local mouseSensitivity = 0.0025   -- radians per pixel
 
 -- Movement
-local moveSpeed = 5.0
+local moveSpeed = 2.5
 
 -- Variables for stepping sound
 local AudioPlayer = nil
