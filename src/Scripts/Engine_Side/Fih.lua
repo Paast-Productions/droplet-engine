@@ -18,6 +18,8 @@ local ffi = require("ffi")
 -- Points are plain numbers so the per-frame math does not cross into C++
 local orbitX, orbitY, orbitZ = 0.0, 0.0, 0.0
 local targetX, targetY, targetZ = 0.0, 0.0, 0.0
+local fishX, fishY, fishZ = 0.0, 0.0, 0.0
+local fishQW, fishQX, fishQY, fishQZ = 1.0, 0.0, 0.0, 0.0
 local targetRadius = 6.0
 local targetAcceptanceRadius = 0.5
 
@@ -186,14 +188,12 @@ function UpdateVelocity(dt, dx, dy, dz, distance, forwardX, forwardY, forwardZ)
 	)
 end
 
-function ApplyVelocity(dt, posX, posY, posZ, qw, qx, qy, qz, forwardX, forwardY, forwardZ, rightX, rightY, rightZ)
-    tracy.ZoneBeginN("ApplyVelocity")
-
+function ApplyVelocity(dt, rightX, rightY, rightZ, forwardX, forwardY, forwardZ)
 	-- Move along the forward axis
 	local moveStep = moveSpeed * dt
-	local newX = posX + forwardX * moveStep
-	local newY = posY + forwardY * moveStep
-	local newZ = posZ + forwardZ * moveStep
+	fishX = fishX + forwardX * moveStep
+	fishY = fishY + forwardY * moveStep
+	fishZ = fishZ + forwardZ * moveStep
 
 	-- Pitch around the local right axis, then yaw around the global Y axis
 	local halfPitch = turnSpeedY * dt * 0.5
@@ -203,13 +203,11 @@ function ApplyVelocity(dt, posX, posY, posZ, qw, qx, qy, qz, forwardX, forwardY,
 	local halfYaw = turnSpeedX * dt * 0.5
 	local sinYaw = math.sin(halfYaw)
 
-	local w1, x1, y1, z1 = QuatMul(pw, px, py, pz, qw, qx, qy, qz)
-	local nw, nx, ny, nz = QuatMul(math.cos(halfYaw), 0.0, sinYaw, 0.0, w1, x1, y1, z1)
+	local w1, x1, y1, z1 = QuatMul(pw, px, py, pz, fishQW, fishQX, fishQY, fishQZ)
+	fishQW, fishQX, fishQY, fishQZ = QuatMul(math.cos(halfYaw), 0.0, sinYaw, 0.0, w1, x1, y1, z1)
 
-	trans:SetPosition(Vec3.new(newX, newY, newZ), TransformSpace.World)
-	trans:SetRotation(Quat.new(nw, nx, ny, nz), TransformSpace.Local)
-
-    tracy.ZoneEnd()
+	trans:SetPosition(Vec3.new(fishX, fishY, fishZ), TransformSpace.World)
+	trans:SetRotation(Quat.new(fishQW, fishQX, fishQY, fishQZ), TransformSpace.Local)
 end
 
 
@@ -226,14 +224,19 @@ function OnStart()
 	trans = self:GetTransform()
 	local orbit = trans:GetPosition(TransformSpace.World)
 	orbitX, orbitY, orbitZ = orbit.x, orbit.y, orbit.z
+
+	local rot = trans:GetRotation(TransformSpace.Local)
+	fishX, fishY, fishZ = orbit.x, orbit.y, orbit.z
+	fishQW, fishQX, fishQY, fishQZ = rot.w, rot.x, rot.y, rot.z
+
 	NewTargetPoint()
 end
 
 function OnUpdate(dt)
-	local pos = trans:GetPosition(TransformSpace.World)
-	local rot = trans:GetRotation(TransformSpace.Local)
-	local posX, posY, posZ = pos.x, pos.y, pos.z
-	local qw, qx, qy, qz = rot.w, rot.x, rot.y, rot.z
+	-- The fish has no physics, so its transform is only written from here.
+	-- Pose is cached in Lua and pushed to C++ once per frame.
+	local posX, posY, posZ = fishX, fishY, fishZ
+	local qw, qx, qy, qz = fishQW, fishQX, fishQY, fishQZ
 
 	local dx, dy, dz = targetX - posX, targetY - posY, targetZ - posZ
 	local distance = math.sqrt(dx*dx + dy*dy + dz*dz)
@@ -254,7 +257,7 @@ function OnUpdate(dt)
 
 	UpdateVelocity(dt, dx, dy, dz, distance, forwardX, forwardY, forwardZ)
 
-	ApplyVelocity(dt, posX, posY, posZ, qw, qx, qy, qz, forwardX, forwardY, forwardZ, rightX, rightY, rightZ)
+	ApplyVelocity(dt, rightX, rightY, rightZ, forwardX, forwardY, forwardZ)
 
     --local sphere = Sphere.new(targetPoint, targetAcceptanceRadius)
     --DebugDraw.DrawSphere(sphere, Vec4.new(1.0, 1.0, 0.0, 0.3), 2, nil)
