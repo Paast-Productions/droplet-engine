@@ -362,7 +362,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 573,
+            "id": 574,
             "name": "Head",
             "transform": {
                 "position": [
@@ -398,13 +398,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 574,
+    "id": 573,
     "name": "SharkSilhouette",
     "transform": {
         "position": [
-            0.0,
-            0.0,
-            0.0
+            116.2331314086914,
+            -11.702566146850586,
+            72.5448226928711
         ],
         "rotation": [
             1.0,
