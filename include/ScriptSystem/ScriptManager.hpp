@@ -226,6 +226,11 @@ namespace Droplet::Script
 		/// @return ScriptInstance 
 		ScriptInstance *GetComponentsScript(Droplet::Scene::Component *p_scriptComponent);
 
+		/// @brief Get the Lua environment of the script attached to a component
+		/// @param p_scriptComponent Component whose script environment is requested
+		/// @return Environment table, or an empty optional if no script is attached
+		sol::optional<sol::table> GetComponentEnvironment(Droplet::Scene::Component *p_scriptComponent);
+
 		/// @brief Get script instance corresponding to given behaviours
 		/// @param p_scriptComponent 
 		/// @return ScriptInstance 

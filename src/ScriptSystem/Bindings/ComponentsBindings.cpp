@@ -13,6 +13,7 @@
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
 #include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+#include <SceneSystem/Components/ScriptComponent.hpp>
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
@@ -59,6 +60,7 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
     RegisterAudioPlayerComponent(p_luaState);
     RegisterUIElementComponent(p_luaState);
     RegisterUIButtonComponent(p_luaState);
+    RegisterScriptComponent(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
@@ -995,4 +997,23 @@ void Bindings::RegisterUIButtonComponent(sol::state_view p_luaState)
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterScriptComponent(sol::state_view p_luaState)
+{
+	p_luaState.new_usertype<ScriptComponent>(
+		"ScriptComponent",
+		"GetScriptPath", &ScriptComponent::GetScriptPath,
+		"GetEnvironment", &ScriptComponent::GetEnvironment
+	);
+
+	LuaClassDefinition classDef;
+	classDef.name = "ScriptComponent";
+	classDef.functions =
+	{
+		{ "GetScriptPath", "string", {} },
+		{ "GetEnvironment", "table", {} }
+	};
+
+	LuaBindings::PushLuaClassDefinition(classDef);
 }

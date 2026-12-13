@@ -99,6 +99,10 @@ namespace Droplet::Script
 		/// @return The path to the associated Lua script.
 		[[nodiscard]] std::string GetScriptPath();
 
+		/// @brief Gets the Lua environment that holds the script's variables and functions.
+		/// @return Reference to the environment of this script instance.
+		[[nodiscard]] sol::environment &GetEnvironment();
+
 	private:
 		/// @brief ScriptComponent associated with this script instance.
 		Droplet::Scene::Node *m_owner = nullptr;

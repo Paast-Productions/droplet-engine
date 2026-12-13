@@ -281,3 +281,8 @@ std::string ScriptInstance::GetScriptPath()
 {
 	return m_scriptPath;
 }
+
+sol::environment &ScriptInstance::GetEnvironment()
+{
+	return m_environment;
+}
