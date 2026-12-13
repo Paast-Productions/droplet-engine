@@ -430,6 +430,25 @@ function UpdateMovement(dt)
     physicsComponent:SetPlayerVelocity(GLM.V3Add(velocity, boostVelocity))
 end
 
+function OnDeath()
+    velocity = Vec3.new(0.0, 0.0, 0.0)
+    boostVelocity = Vec3.new(0.0, 0.0, 0.0)
+    currentPulseCooldown = 0.0
+    pulseCharging = false
+
+    if pulseChargeSound ~= nil then
+        pulseChargeSound:Stop()
+    end
+
+    if pulseJetSound ~= nil then
+        pulseJetSound:Stop()
+    end
+    
+    if pulseFailSound ~= nil then
+        pulseFailSound:Stop()
+    end
+end
+
 --
 -- Auto Functions
 --

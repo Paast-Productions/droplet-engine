@@ -83,6 +83,7 @@ function OnUpdate(dt)
         if health:GetHealth() <= 0 then
             state = "DYING"
             deathTimer = 0.0
+            movementScript:Call("OnDeath")
             movementScript:SetActiveSelf(false)
         end
 
