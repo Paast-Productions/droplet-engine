@@ -49,7 +49,31 @@ void Droplet::Physics::UnregisterBodyComponent(const JPH::BodyID p_bodyID)
 void Droplet::Physics::CollisionListener::OnContactAdded(const JPH::Body &p_body1, const JPH::Body &p_body2,
 	const JPH::ContactManifold &p_manifold, [[maybe_unused]] JPH::ContactSettings &p_settings)
 {
+	QueueManifoldEvent(CollisionEventType::Enter, p_body1, p_body2, p_manifold);
+}
+
+void Droplet::Physics::CollisionListener::OnContactPersisted(const JPH::Body &p_body1, const JPH::Body &p_body2,
+	const JPH::ContactManifold &p_manifold, [[maybe_unused]] JPH::ContactSettings &p_settings)
+{
+	QueueManifoldEvent(CollisionEventType::Stay, p_body1, p_body2, p_manifold);
+}
+
+void Droplet::Physics::CollisionListener::OnContactRemoved(const JPH::SubShapeIDPair &p_subShapePair)
+{
 	CollisionEvent event;
+	event.type = CollisionEventType::Exit;
+	event.body1 = p_subShapePair.GetBody1ID();
+	event.body2 = p_subShapePair.GetBody2ID();
+
+	std::lock_guard<std::mutex> lock(m_owner.m_collisionEventsMutex);
+	m_owner.m_pendingCollisionEvents.push_back(std::move(event));
+}
+
+void Droplet::Physics::CollisionListener::QueueManifoldEvent(CollisionEventType p_type, const JPH::Body &p_body1, const JPH::Body &p_body2,
+	const JPH::ContactManifold &p_manifold)
+{
+	CollisionEvent event;
+	event.type = p_type;
 	event.body1 = p_body1.GetID();
 	event.body2 = p_body2.GetID();
 	event.normal = JPHtoGLM(p_manifold.mWorldSpaceNormal);
@@ -101,7 +125,18 @@ void Droplet::Physics::DispatchCollisions()
 			std::shared_ptr<Scene::Node> otherNode = otherComponent->GetOwner();
 			if (Scene::PhysicsComponent *selfComponent = findComponent(selfID))
 			{
-				selfComponent->OnCollision(otherNode, info);
+				switch (event.type)
+				{
+				case CollisionEventType::Enter:
+					selfComponent->OnCollisionEnter(otherNode, info);
+					break;
+				case CollisionEventType::Stay:
+					selfComponent->OnCollisionStay(otherNode, info);
+					break;
+				case CollisionEventType::Exit:
+					selfComponent->OnCollisionExit(otherNode, info);
+					break;
+				}
 			}
 		}
 	}
