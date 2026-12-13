@@ -351,8 +351,8 @@ function CheckIfVelocityChanged()
 
         --local breakStrength = velocityDiffLength
 
-        velocity = GLM.V3MulF(velocity, 0.9)
-        boostVelocity = GLM.V3MulF(boostVelocity, 0.9)
+        --velocity = GLM.V3MulF(velocity, 0.9)
+        --boostVelocity = GLM.V3MulF(boostVelocity, 0.9)
     end
 end
 
@@ -525,6 +525,32 @@ function OnUpdate(dt)
     UpdateCamera(dt)
 end
 
+function OnCollision(dt, otherNode, info)
+    local normal = info.normal
+
+    --print("Collision detected in DroneControl.lua with node: " .. tostring(otherNode:GetName()))
+
+    -- Diminish velocity along normal
+    local velAlongNormal = GLM.V3Dot(velocity, normal)
+    if velAlongNormal > 0 then
+        local correction = GLM.V3MulF(normal, velAlongNormal)
+        velocity = GLM.V3Sub(velocity, correction)
+    end
+
+    --[[
+    local pulseChargeLeniency = pulseChargeTime < 1.0
+    if pulseChargeLeniency then
+        return
+    end
+
+    local boostVelAlongNormal = GLM.V3Dot(boostVelocity, normal)
+    if boostVelAlongNormal < 0 then
+        local correction = GLM.V3MulF(normal, -boostVelAlongNormal * 0.5)
+        boostVelocity = GLM.V3Sub(boostVelocity, correction)
+    end
+    --]]
+end
+
 function RenderUI()
     ImGui.Spacing()
     _, mouseSmoothTime = ImGui.DragFloat("Mouse Smoothing (s)", mouseSmoothTime, 0.005, 0.0, 0.3)
@@ -557,4 +583,6 @@ function RenderUI()
     ImGui.Text("Boost Speed: " .. string.format("%.2f", GLM.V3Length(boostVelocity)))
     ImGui.Text("Cooldown: " .. string.format("%.2f / %.2f s", currentPulseCooldown, pulseCooldownTotal))
     ImGui.Text("Current Move Speed: " .. moveSpeed)
+    ImGui.Text("Current Velocity: " .. string.format("%.2f", GLM.V3Length(velocity)))
+    ImGui.Text("Boost Velocity: " .. string.format("%.2f", GLM.V3Length(boostVelocity)))
 end

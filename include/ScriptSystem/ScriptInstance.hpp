@@ -72,6 +72,7 @@ namespace Droplet::Script
 		void OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
 		/// @copydoc OnTriggerStay()
 		void OnTriggerExit(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+
 		/// @brief Calls the script's OnCollision function when a physics body starts colliding with another body
 		/// @param p_deltaTime The fixed delta time
 		/// @param p_otherNode The Node owning the other body
