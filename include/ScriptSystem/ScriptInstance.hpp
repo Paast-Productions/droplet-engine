@@ -72,11 +72,15 @@ namespace Droplet::Script
 		void OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
 		/// @copydoc OnTriggerStay()
 		void OnTriggerExit(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
-		/// @brief Calls the script's OnCollision function when a physics body starts colliding with another body
+		/// @brief Calls the script's OnCollisionEnter function when a physics body starts colliding with another body
 		/// @param p_deltaTime The fixed delta time
 		/// @param p_otherNode The Node owning the other body
 		/// @param p_info Collision information, passed to Lua as a table with normal, penetrationDepth and contactPoints
-		void OnCollision(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
+		void OnCollisionEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
+		/// @copydoc OnCollisionEnter()
+		void OnCollisionStay(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
+		/// @copydoc OnCollisionEnter()
+		void OnCollisionExit(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
 
 		/// @brief Serializes the script instance's state to a string.
 		/// @return Serialized string representation of the script instance's state.
@@ -128,7 +132,14 @@ namespace Droplet::Script
 
 		sol::protected_function m_onTriggerExit;
 
-		sol::protected_function m_onCollision;
+		sol::protected_function m_onCollisionEnter;
+
+		sol::protected_function m_onCollisionStay;
+
+		sol::protected_function m_onCollisionExit;
+
+		/// @brief Builds the Lua table passed to collision callbacks from the collision information
+		sol::table CreateCollisionInfoTable(const Droplet::Physics::CollisionInfo &p_info);
 	};
 
 	/// @brief Calls a Lua function in the script instance's environment.

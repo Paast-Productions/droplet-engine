@@ -134,11 +134,27 @@ void Droplet::Script::ScriptManager::TriggerExitComponentScript(Droplet::Scene::
 	}
 }
 
-void Droplet::Script::ScriptManager::CollisionComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info)
+void Droplet::Script::ScriptManager::CollisionEnterComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info)
 {
 	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
 	{
-		instance->OnCollision(p_deltaTime, p_otherNode, p_info);
+		instance->OnCollisionEnter(p_deltaTime, p_otherNode, p_info);
+	}
+}
+
+void Droplet::Script::ScriptManager::CollisionStayComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info)
+{
+	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
+	{
+		instance->OnCollisionStay(p_deltaTime, p_otherNode, p_info);
+	}
+}
+
+void Droplet::Script::ScriptManager::CollisionExitComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info)
+{
+	if (ScriptInstance *instance = GetComponentsScript(p_scriptComponent))
+	{
+		instance->OnCollisionExit(p_deltaTime, p_otherNode, p_info);
 	}
 }
 
