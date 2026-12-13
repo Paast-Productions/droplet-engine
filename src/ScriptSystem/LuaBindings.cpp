@@ -24,6 +24,7 @@
 #include <SceneSystem/Components/HazardComponent.hpp>
 #include <SceneSystem/Components/CollectibleTypeComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
+#include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
@@ -211,6 +212,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return p_node.GetComponent<Scene::LightComponent>();
 		},
+		"GetScriptComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::ScriptComponent>();
+		},
 		"GetPlayerBehaviour",
 		[](Scene::Node &node) -> std::shared_ptr<Scene::PlayerBehaviour>
 		{
@@ -363,6 +369,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetPhysicsComponent", "PhysicsComponent", {}},
 		{"GetHealthComponent", "HealthComponent", {}},
 		{"GetPlayerComponent", "PlayerComponent", {}},
+		{"GetScriptComponent", "ScriptComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
 		{"GetAudioBehaviour", "AudioBehaviour", {}},
 		{"GetPauseBehaviour", "PauseBehaviour", {}},

@@ -1178,14 +1178,18 @@ void Bindings::RegisterScriptComponent(sol::state_view p_luaState)
     p_luaState.new_usertype<ScriptComponent>(
         "ScriptComponent",
         "GetScriptPath", &Scene::ScriptComponent::GetScriptPath,
-        "SetActiveSelf", &Scene::ScriptComponent::SetActiveSelf
-        );
+        "SetActiveSelf", &Scene::ScriptComponent::SetActiveSelf,
+        "GetEnvironment", &Scene::ScriptComponent::GetEnvironment
+    );
+
     LuaClassDefinition classDef;
     classDef.name = "ScriptComponent";
 
     classDef.functions =
     {
-        {"SetActiveSelf", "void", {{"active", "boolean"}}}
+		{"GetScriptPath", "string", {}},
+        {"SetActiveSelf", "void", {{"active", "boolean"}}},
+        {"GetEnvironment", "table", {}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
