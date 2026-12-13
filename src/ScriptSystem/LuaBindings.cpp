@@ -156,9 +156,9 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			p_node.Destroy();
 		},
 		"GetChildren", 
-		[](Scene::Node &node)
+		[](Scene::Node &node, sol::optional<bool> p_recursive)
 		{
-			auto childrenShared = node.GetChildren();
+			auto childrenShared = node.GetChildren(p_recursive.value_or(false));
 			std::vector<Scene::Node *> children;
 			children.reserve(childrenShared.size());
 
@@ -357,7 +357,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"IsActiveSelf", "bool", {} },
 		{"SetActiveSelf", "void", {{ "state", "bool" }} },
 		{"GetParent", "Node", {}},
-		{"GetChildren", "table", {} },
+		{"GetChildren", "table", {{ "recursive", "bool", true }} },
 		{"GetCameraComponent", "CameraComponent", {}},
 		{"GetMeshComponent", "MeshComponent", {}},
 		{"GetPhysicsComponent", "PhysicsComponent", {}},
