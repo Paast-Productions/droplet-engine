@@ -1,19 +1,21 @@
 
 -- Tunables
-local swimRadius = 25.0
-local swimSpeed = 2.5
-local maxTurnRate = 0.8        -- Max yaw rate in radians per second
+local swimRadius = 35.0
+local swimSpeed = 5.0
+local maxTurnRate = 1.0        -- Max yaw rate in radians per second
 local maxTurnAccel = 1.5       -- Max change in yaw rate per second; keeps turns smooth
-local steerGain = 2.0          -- Desired yaw rate per radian of heading error
-local slowWhileTurning = 0.7   -- Fraction of speed lost at full turn rate
-local arrivalDistance = 1.0
-local edgeSteerFraction = 0.8  -- Beyond this fraction of swimRadius the shark steers back toward home
+local slowWhileTurning = 0.0   -- Fraction of speed lost at full turn rate
+local minArcRadius = 6.0       -- Tightest arc the shark swims, in world units
+local maxArcRadius = 16.0       -- Widest arc the shark swims, in world units
+local minArcDuration = 1.0     -- Seconds a single arc is held before picking another
+local maxArcDuration = 4.0
+local edgeSteerFraction = 0.75 -- Beyond this fraction of swimRadius arcs curl back toward home
 local waveFrequency = 3.0      -- Radians per second
-local waveSpread = 0.9         -- Phase offset between neighbouring sections
-local maxBendAngle = 0.35      -- Radians of wave bend at the tail tip
+local waveSpread = 0.8         -- Phase offset between neighbouring sections
+local maxBendAngle = 0.25      -- Radians of wave bend at the tail tip
 local turnBendAngle = 0.25     -- Extra bow of the body at full turn rate, curling into the turn
-local turnWaveBoost = 1.0      -- Multiplier on wave amplitude at full turn rate
-local debugDraw = true
+local turnWaveBoost = 0.7      -- Multiplier on wave amplitude at full turn rate
+local debugDraw = false
 
 -- State
 -- The nose points along local -Z (sections chain along +Z toward the tail)
@@ -27,8 +29,8 @@ local homePosition = nil
 local heading = 0.0            -- World yaw of the nose, rotating about +Y
 local angularVel = 0.0         -- Current yaw rate in radians per second
 local turnAmount = 0.0         -- angularVel normalised to -1..1
-local targetX = 0.0
-local targetZ = 0.0
+local arcRate = 0.0            -- Yaw rate of the current arc, signed
+local arcRemaining = 0.0       -- Seconds left on the current arc
 local wavePhase = 0.0
 
 -- Sections are the chain of child nodes under this node, ordered head to tail.
@@ -48,15 +50,28 @@ local function WrapAngle(angle)
     return math.atan2(math.sin(angle), math.cos(angle))
 end
 
-local function PickWanderTarget()
-    local angle = math.random() * 2.0 * math.pi
-    local dist = swimRadius * math.sqrt(math.random())
-    targetX = homePosition.x + math.cos(angle) * dist
-    targetZ = homePosition.z + math.sin(angle) * dist
-end
-
 local function NoseDirection(h)
     return Vec3.new(-math.sin(h), 0.0, -math.cos(h))
+end
+
+-- Chooses a new arc: a random radius and direction, held for a random duration.
+-- Outside the edge band, the arc turns toward home instead.
+local function PickArc(pos)
+    local radius = minArcRadius + (maxArcRadius - minArcRadius) * math.random()
+    local rate = math.min(swimSpeed / radius, maxTurnRate)
+    local sign = math.random() < 0.5 and -1.0 or 1.0
+
+    local homeDx = homePosition.x - pos.x
+    local homeDz = homePosition.z - pos.z
+    if math.sqrt(homeDx * homeDx + homeDz * homeDz) > swimRadius * edgeSteerFraction then
+        -- Turn in the direction that brings the nose toward home, with the tightest arc
+        local homeError = WrapAngle(math.atan2(-homeDx, -homeDz) - heading)
+        sign = homeError >= 0.0 and 1.0 or -1.0
+        rate = maxTurnRate
+    end
+
+    arcRate = sign * rate
+    arcRemaining = minArcDuration + (maxArcDuration - minArcDuration) * math.random()
 end
 
 local function Initialize()
@@ -74,38 +89,34 @@ local function Initialize()
     end
 
     heading = 0.0
-    PickWanderTarget()
+    PickArc(homePosition)
 
     initialized = true
 end
 
--- Steers with a slew-limited yaw rate so the path curves into smooth circles
--- and swims forward, keeping within swimRadius of home
+-- Swims along committed arcs. The yaw rate is slew-limited toward the arc rate,
+-- so the shark never swims straight and never snaps into a turn.
 local function UpdateWander(dt)
     local pos = trans:GetPosition(TransformSpace.World)
 
-    local dx = targetX - pos.x
-    local dz = targetZ - pos.z
-    if math.sqrt(dx * dx + dz * dz) < arrivalDistance then
-        PickWanderTarget()
-        dx = targetX - pos.x
-        dz = targetZ - pos.z
+    arcRemaining = arcRemaining - dt
+    if arcRemaining <= 0.0 then
+        PickArc(pos)
     end
 
-    -- Near the edge, steer back toward home so turns stay circular instead of sliding along the boundary
-    local homeDx = homePosition.x - pos.x
-    local homeDz = homePosition.z - pos.z
-    if math.sqrt(homeDx * homeDx + homeDz * homeDz) > swimRadius * edgeSteerFraction then
-        dx = homeDx
-        dz = homeDz
+    -- Inside the edge band, keep the arc turning toward home at the tightest rate
+    local offX = pos.x - homePosition.x
+    local offZ = pos.z - homePosition.z
+    if math.sqrt(offX * offX + offZ * offZ) > swimRadius * edgeSteerFraction then
+        local homeError = WrapAngle(math.atan2(offX, offZ) - heading)
+        local wantRate = (homeError >= 0.0 and 1.0 or -1.0) * maxTurnRate
+        if arcRate ~= wantRate then
+            PickArc(pos)
+        end
     end
-    -- Nose direction is (-sin h, -cos h), so the heading that faces (dx, dz) is atan2(-dx, -dz)
-    local desired = math.atan2(-dx, -dz)
-    local headingError = WrapAngle(desired - heading)
 
-    local desiredYawRate = math.max(-maxTurnRate, math.min(maxTurnRate, headingError * steerGain))
     local maxDelta = maxTurnAccel * dt
-    local yawChange = math.max(-maxDelta, math.min(maxDelta, desiredYawRate - angularVel))
+    local yawChange = math.max(-maxDelta, math.min(maxDelta, arcRate - angularVel))
     angularVel = angularVel + yawChange
 
     local yawStep = angularVel * dt
@@ -155,18 +166,15 @@ local function DrawDebug()
     local pos = trans:GetPosition(TransformSpace.World)
     local nose = NoseDirection(heading)
     local headPos = sectionTrans[1]:GetPosition(TransformSpace.World)
-    local target = Vec3.new(targetX, pos.y, targetZ)
 
-    -- Swim boundary and wander target
+    -- Swim boundary
     DebugDraw.DrawCircle(homePosition, UP, swimRadius, Vec4.new(0.0, 1.0, 1.0, 0.5), 48, true, true)
-    DebugDraw.DrawSphere(Sphere.new(target, arrivalDistance), Vec4.new(0.0, 1.0, 0.0, 0.4), 1, true)
-    DebugDraw.DrawLine(pos, target, Vec4.new(1.0, 0.0, 1.0, 1.0), true)
 
     -- Heading ray from the nose
     DebugDraw.DrawLine(headPos, Vec3.new(headPos.x + nose.x * 2.0, headPos.y, headPos.z + nose.z * 2.0),
         Vec4.new(1.0, 1.0, 0.0, 1.0), true)
 
-    -- Turn circle: radius = speed / yaw rate, centred toward the side the shark is turning
+    -- Current arc: centre lies on the inside of the turn, radius = speed / yaw rate
     local yawRate = math.abs(angularVel)
     if yawRate > 0.05 then
         local speed = swimSpeed * (1.0 - slowWhileTurning * math.abs(turnAmount))
@@ -174,6 +182,7 @@ local function DrawDebug()
         local side = angularVel > 0.0 and 1.0 or -1.0
         local center = Vec3.new(pos.x - math.cos(heading) * radius * side, pos.y, pos.z + math.sin(heading) * radius * side)
         DebugDraw.DrawCircle(center, UP, radius, Vec4.new(1.0, 0.5, 0.0, 0.6), 48, true, true)
+        DebugDraw.DrawSphere(Sphere.new(center, 0.1), Vec4.new(1.0, 0.5, 0.0, 0.8), 1, true)
     end
 
     -- Body chain
@@ -210,9 +219,11 @@ function RenderUI()
     _, swimSpeed = ImGui.DragFloat("Swim Speed", swimSpeed, 0.1)
     _, maxTurnRate = ImGui.DragFloat("Max Turn Rate", maxTurnRate, 0.05)
     _, maxTurnAccel = ImGui.DragFloat("Max Turn Accel", maxTurnAccel, 0.05)
-    _, steerGain = ImGui.DragFloat("Steer Gain", steerGain, 0.05)
     _, slowWhileTurning = ImGui.DragFloat("Slow While Turning", slowWhileTurning, 0.01)
-    _, arrivalDistance = ImGui.DragFloat("Arrival Distance", arrivalDistance, 0.05)
+    _, minArcRadius = ImGui.DragFloat("Min Arc Radius", minArcRadius, 0.05)
+    _, maxArcRadius = ImGui.DragFloat("Max Arc Radius", maxArcRadius, 0.05)
+    _, minArcDuration = ImGui.DragFloat("Min Arc Duration", minArcDuration, 0.1)
+    _, maxArcDuration = ImGui.DragFloat("Max Arc Duration", maxArcDuration, 0.1)
     _, edgeSteerFraction = ImGui.DragFloat("Edge Steer Fraction", edgeSteerFraction, 0.01)
     _, waveFrequency = ImGui.DragFloat("Wave Frequency", waveFrequency, 0.1)
     _, waveSpread = ImGui.DragFloat("Wave Spread", waveSpread, 0.05)
@@ -225,9 +236,11 @@ function RenderUI()
     swimSpeed = math.max(0.0, swimSpeed)
     maxTurnRate = math.max(0.001, maxTurnRate)
     maxTurnAccel = math.max(0.001, maxTurnAccel)
-    steerGain = math.max(0.0, steerGain)
     slowWhileTurning = math.max(0.0, slowWhileTurning)
-    arrivalDistance = math.max(0.001, arrivalDistance)
+    minArcRadius = math.max(0.001, minArcRadius)
+    maxArcRadius = math.max(0.001, maxArcRadius)
+    minArcDuration = math.max(0.001, minArcDuration)
+    maxArcDuration = math.max(0.001, maxArcDuration)
     edgeSteerFraction = math.max(0.0, edgeSteerFraction)
     waveFrequency = math.max(0.001, waveFrequency)
     waveSpread = math.max(0.0, waveSpread)
