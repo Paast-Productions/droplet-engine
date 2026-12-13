@@ -15,8 +15,9 @@ local ffi = require("ffi")
 --double sqrt(double x);
 --]]
 
-local orbitPoint = Vec3.new(0.0, 0.0, 0.0)
-local targetPoint = Vec3.new(0.0, 0.0, 0.0)
+-- Points are plain numbers so the per-frame math does not cross into C++
+local orbitX, orbitY, orbitZ = 0.0, 0.0, 0.0
+local targetX, targetY, targetZ = 0.0, 0.0, 0.0
 local targetRadius = 6.0
 local targetAcceptanceRadius = 0.5
 
@@ -58,6 +59,14 @@ function WrapAngle(angle)
     return angle
 end
 
+-- Hamilton product of quaternions given as (w, x, y, z)
+function QuatMul(aw, ax, ay, az, bw, bx, by, bz)
+    return aw*bw - ax*bx - ay*by - az*bz,
+           aw*bx + ax*bw + ay*bz - az*by,
+           aw*by - ax*bz + ay*bw + az*bx,
+           aw*bz + ax*by - ay*bx + az*bw
+end
+
 function NewTargetPoint()
 	-- Random point on a sphere using spherical coordinates
 	local theta = math.random() * 2 * math.pi
@@ -66,31 +75,14 @@ function NewTargetPoint()
     -- Random distance, uniform by volume
     local r = targetRadius * math.random()^(1/3)
 
-	local v = Vec3.new(0.0, 0.0, 0.0)
-    v.x = r * math.sin(phi) * math.cos(theta)
-    v.y = r * math.sin(phi) * math.sin(theta)
-    v.z = r * math.cos(phi)
-
-	targetPoint = GLM.V3Add(orbitPoint, v)
+    local sinPhi = math.sin(phi)
+    targetX = orbitX + r * sinPhi * math.cos(theta)
+    targetY = orbitY + r * sinPhi * math.sin(theta)
+    targetZ = orbitZ + r * math.cos(phi)
 end
 
-function IsWithinTarget()
-	local pos = trans:GetPosition(TransformSpace.World)
-	local dist = GLM.V3Distance(pos, targetPoint)
-    
-	return (dist <= targetAcceptanceRadius)
-end
-
-function UpdateVelocity(dt)
+function UpdateVelocity(dt, dx, dy, dz, distance, forwardX, forwardY, forwardZ)
 	-- TODO: Steering behavior to move forwards and turn towards target point
-	 local pos = trans:GetPosition(TransformSpace.World)
-
-    -- Direction towards the target
-    local dx = targetPoint.x - pos.x
-    local dy = targetPoint.y - pos.y
-    local dz = targetPoint.z - pos.z
-    local distance = math.sqrt(dx*dx + dy*dy + dz*dz)
-
     if distance < 0.0001 then
         moveSpeed = MoveTowards(
             moveSpeed, 0.0, moveSpeedRateOfChange * dt
@@ -108,19 +100,16 @@ function UpdateVelocity(dt)
     dx = dx * invDistance
     dy = dy * invDistance
     dz = dz * invDistance
-    
-    local forward = trans:GetForward()
-    
 
-    local currentYaw = math.atan2(forward.x, forward.z)
+    local currentYaw = math.atan2(forwardX, forwardZ)
     local targetYaw = math.atan2(dx, dz)
-    
+
     local yawError = WrapAngle(targetYaw - currentYaw)
 
     -- Calculate pitch error.
     local currentPitch = math.atan2(
-        forward.y,
-        math.sqrt(forward.x * forward.x + forward.z * forward.z)
+        forwardY,
+        math.sqrt(forwardX * forwardX + forwardZ * forwardZ)
     )
 
     local targetPitch = math.atan2(
@@ -197,17 +186,28 @@ function UpdateVelocity(dt)
 	)
 end
 
-function ApplyVelocity(dt)
+function ApplyVelocity(dt, posX, posY, posZ, qw, qx, qy, qz, forwardX, forwardY, forwardZ, rightX, rightY, rightZ)
     tracy.ZoneBeginN("ApplyVelocity")
 
-	local toMove = GLM.V3MulF(trans:GetForward(), moveSpeed * dt)
-	trans:Move(toMove, TransformSpace.World)
+	-- Move along the forward axis
+	local moveStep = moveSpeed * dt
+	local newX = posX + forwardX * moveStep
+	local newY = posY + forwardY * moveStep
+	local newZ = posZ + forwardZ * moveStep
 
-	local toRotateY = GLM.AngleAxis(trans:GetRight(), turnSpeedY * dt)
-	trans:Rotate(toRotateY)
+	-- Pitch around the local right axis, then yaw around the global Y axis
+	local halfPitch = turnSpeedY * dt * 0.5
+	local sinPitch = math.sin(halfPitch)
+	local pw, px, py, pz = math.cos(halfPitch), rightX * sinPitch, rightY * sinPitch, rightZ * sinPitch
 
-	local toRotateX = GLM.AngleAxis(Vec3.new(0.0, 1.0, 0.0), turnSpeedX * dt)
-	trans:Rotate(toRotateX, TransformSpace.World)
+	local halfYaw = turnSpeedX * dt * 0.5
+	local sinYaw = math.sin(halfYaw)
+
+	local w1, x1, y1, z1 = QuatMul(pw, px, py, pz, qw, qx, qy, qz)
+	local nw, nx, ny, nz = QuatMul(math.cos(halfYaw), 0.0, sinYaw, 0.0, w1, x1, y1, z1)
+
+	trans:SetPosition(Vec3.new(newX, newY, newZ), TransformSpace.World)
+	trans:SetRotation(Quat.new(nw, nx, ny, nz), TransformSpace.Local)
 
     tracy.ZoneEnd()
 end
@@ -224,18 +224,37 @@ function OnStart()
     suctionSystem.RegisterCollectible(self)
 
 	trans = self:GetTransform()
-	orbitPoint = trans:GetPosition(TransformSpace.World)
+	local orbit = trans:GetPosition(TransformSpace.World)
+	orbitX, orbitY, orbitZ = orbit.x, orbit.y, orbit.z
 	NewTargetPoint()
 end
 
 function OnUpdate(dt)
-	if IsWithinTarget() then
+	local pos = trans:GetPosition(TransformSpace.World)
+	local rot = trans:GetRotation(TransformSpace.Local)
+	local posX, posY, posZ = pos.x, pos.y, pos.z
+	local qw, qx, qy, qz = rot.w, rot.x, rot.y, rot.z
+
+	local dx, dy, dz = targetX - posX, targetY - posY, targetZ - posZ
+	local distance = math.sqrt(dx*dx + dy*dy + dz*dz)
+
+	if distance <= targetAcceptanceRadius then
 		NewTargetPoint()
+		dx, dy, dz = targetX - posX, targetY - posY, targetZ - posZ
+		distance = math.sqrt(dx*dx + dy*dy + dz*dz)
 	end
 
-	UpdateVelocity(dt)
+	-- Local forward (+Z) and right (+X) axes, taken from the rotation quaternion
+	local forwardX = 2.0 * (qx*qz + qw*qy)
+	local forwardY = 2.0 * (qy*qz - qw*qx)
+	local forwardZ = 1.0 - 2.0 * (qx*qx + qy*qy)
+	local rightX = 1.0 - 2.0 * (qy*qy + qz*qz)
+	local rightY = 2.0 * (qx*qy + qw*qz)
+	local rightZ = 2.0 * (qx*qz - qw*qy)
 
-	ApplyVelocity(dt)
+	UpdateVelocity(dt, dx, dy, dz, distance, forwardX, forwardY, forwardZ)
+
+	ApplyVelocity(dt, posX, posY, posZ, qw, qx, qy, qz, forwardX, forwardY, forwardZ, rightX, rightY, rightZ)
 
     --local sphere = Sphere.new(targetPoint, targetAcceptanceRadius)
     --DebugDraw.DrawSphere(sphere, Vec4.new(1.0, 1.0, 0.0, 0.3), 2, nil)
@@ -247,10 +266,11 @@ end
 
 function RenderUI()
 	trans = self:GetTransform()
-	orbitPoint = trans:GetPosition(TransformSpace.World)
 	ImGui.Spacing()
 
+	local orbitPoint = Vec3.new(orbitX, orbitY, orbitZ)
 	_, orbitPoint = ImGui.DragFloat3("Orbit Point", orbitPoint, 0.2)
+	orbitX, orbitY, orbitZ = orbitPoint.x, orbitPoint.y, orbitPoint.z
 	_, targetRadius = ImGui.DragFloat("Target Radius", targetRadius, 0.1)
 	_, targetAcceptanceRadius = ImGui.DragFloat("Target Acceptance Radius", targetAcceptanceRadius, 0.1)
 
@@ -260,6 +280,7 @@ function RenderUI()
 	_, maxTurnSpeed = ImGui.DragFloat("Turn Speed", maxTurnSpeed, 0.01)
 	_, turnSpeedRateOfChange = ImGui.DragFloat("Turn Rate of Change", turnSpeedRateOfChange, 0.01)
 
+	local targetPoint = Vec3.new(targetX, targetY, targetZ)
 	ImGui.Text("Current Move Speed: " .. moveSpeed)
 	ImGui.Text("Current Turn Speed: (" .. turnSpeedX .. ", " .. turnSpeedY .. ")")
 	ImGui.Text("Current Target Point: (" .. targetPoint.x .. ", " .. targetPoint.y .. ", " .. targetPoint.z .. ")")
