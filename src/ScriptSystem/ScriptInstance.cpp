@@ -41,6 +41,7 @@ ScriptInstance::ScriptInstance(Scene::Node *p_owner, GameInput &p_input, LuaStat
 	m_onTriggerStay = m_environment["OnTrigger"];
 	m_onTriggerEnter = m_environment["OnTriggerEnter"];
 	m_onTriggerExit = m_environment["OnTriggerExit"];
+	m_onCollision = m_environment["OnCollision"];
 }
 
 ScriptInstance::~ScriptInstance()
@@ -102,6 +103,7 @@ void Droplet::Script::ScriptInstance::OnDestroy()
 	m_onTriggerStay = sol::nil;
 	m_onTriggerEnter = sol::nil;
 	m_onTriggerExit = sol::nil;
+	m_onCollision = sol::nil;
 	m_onDestroy = sol::nil;
 }
 
@@ -149,6 +151,34 @@ void ScriptInstance::OnTriggerExit(float p_deltaTime, const std::shared_ptr<Drop
 		{
 			sol::error err = result;
 			std::print("ScriptInstance: Error in OnTriggerExit for script {}\n", m_scriptPath, err.what());
+		}
+	}
+}
+
+void ScriptInstance::OnCollision(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info)
+{
+	if (m_onCollision.valid())
+	{
+		ZoneScoped;
+		ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
+		
+		sol::state_view lua(m_environment.lua_state());
+		sol::table info = lua.create_table();
+		info["normal"] = p_info.normal;
+		info["penetrationDepth"] = p_info.penetrationDepth;
+
+		sol::table points = lua.create_table();
+		for (std::size_t i = 0; i < p_info.contactPoints.size(); i++)
+		{
+			points[i + 1] = p_info.contactPoints[i];
+		}
+		info["contactPoints"] = points;
+
+		sol::protected_function_result result = m_onCollision(p_deltaTime, p_otherNode, info);
+		if (!result.valid())
+		{
+			sol::error err = result;
+			std::print("ScriptInstance: Error in OnCollision for script {}\n", m_scriptPath, err.what());
 		}
 	}
 }
@@ -222,6 +252,7 @@ bool ScriptInstance::Reload(sol::load_result &p_script)
 	m_onTriggerStay = m_environment["OnTrigger"];
 	m_onTriggerEnter = m_environment["OnTriggerEnter"];
 	m_onTriggerExit = m_environment["OnTriggerExit"];
+	m_onCollision = m_environment["OnCollision"];
 
 	return true;
 }

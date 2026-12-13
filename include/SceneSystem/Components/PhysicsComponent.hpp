@@ -90,6 +90,11 @@ namespace Droplet::Scene
 		
 		/// @brief Removes the collider body from the physics simulation
 		void RemoveCollider();
+
+		/// @brief Called when this component's body starts colliding with another body
+		/// @param p_otherNode The Node owning the other body
+		/// @param p_info Information about the collision, the normal points from this body towards the other body
+		virtual void OnCollision(std::shared_ptr<Node> p_otherNode, const Physics::CollisionInfo &p_info);
 		
 		/// @brief Gets the type name of the component.
 		/// @return The type name of the component.
