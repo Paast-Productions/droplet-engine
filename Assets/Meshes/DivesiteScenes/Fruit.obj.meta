@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Fruit",
+            "guid": 2309707451744121091,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Fruit",
+            "type": 3
+        }
+    ]
+}
