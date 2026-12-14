@@ -213,11 +213,6 @@ function SuctionEnd(target)
         --HACK -- This is for the game test, picking up the engine starts music
     end
 
-    if collectible.node == nil then
-        print("node is nil??")
-        return
-    end
-
     suctionSystem.UnregisterCollectible(collectible.node)
     scene:RemoveNode(collectible.node)
 end

@@ -118,15 +118,11 @@ function UpgradeRecipes.SetUpgradeCrafted(pb, upgradeName, owned)
     elseif upgradeName == "FreezeUpgrade" then
         pb:SetFreezeResistance(150)
     elseif upgradeName == "RangeUpgrade" then
-        if not UpgradeRecipes.completedUpgrades["RangeUpgrade2"] then
-            pb:SetDroneMaxRange(1)
-        end
+        pb:SetDroneMaxRange(1)
     elseif upgradeName == "RangeUpgrade2" then
         pb:SetDroneMaxRange(2)
     elseif upgradeName == "PressureUpgrade" then
-        if not UpgradeRecipes.completedUpgrades["PressureUpgrade2"] then
-            pb:SetPressureLevel(2)
-        end
+        pb:SetPressureLevel(2)
     elseif upgradeName == "PressureUpgrade2" then
         print("Set pressure2")
         pb:SetPressureLevel(5)

@@ -55,10 +55,6 @@ function TryApplyUpgrade(selectedUpgrade)
         return false
     end
 
-    if not upgradeRecipes.IsUpgradeOwned(selectedUpgrade) then
-        return
-    end
-
     if upgradeRecipes.IsUpgradeCrafted(selectedUpgrade) then
         return
     end
@@ -136,7 +132,6 @@ function CanUpgrade(selectedUpgrade)
     local recipe = upgradeRecipes.GetRecipes(selectedUpgrade)
 
     if not upgradeRecipes.IsUpgradeOwned(selectedUpgrade) then
-        print(upgradeRecipes.IsUpgradeOwned(selectedUpgrade))
         SetUpgradeButtonColor(0.3, 0.3, 0.3, 1)
         SetUpgradeText(false)
         return false
@@ -211,9 +206,9 @@ function SetRecipeText()
                         elseif upgradeName == "FreezeUpgrade" then
                             displayName = "Freeze Resist"
                         elseif upgradeName == "RangeUpgrade" then
-                            displayName = "Connection"
+                            displayName = "Range"
                         elseif upgradeName == "RangeUpgrade2" then
-                            displayName = "Connection 2"
+                            displayName = "Range 2"
                         elseif upgradeName == "PressureUpgrade" then
                             displayName = "Pressure"
                         elseif upgradeName == "PressureUpgrade2" then
@@ -285,9 +280,9 @@ function SetInventoryText()
                         elseif nodeName == "FreezeUpgrade" then
                             displayName = "Freeze Resist"
                         elseif nodeName == "RangeUpgrade" then
-                            displayName = "Connection"
+                            displayName = "Range"
                         elseif nodeName == "RangeUpgrade2" then
-                            displayName = "Connection 2"
+                            displayName = "Range 2"
                         elseif nodeName == "PressureUpgrade" then
                             displayName = "Pressure"
                         elseif nodeName == "PressureUpgrade2" then
@@ -458,7 +453,7 @@ function OnUpdate(dt)
         end
     end
 
-    if Input:KeyPressed(Key.Escape) then
+    if Input:KeyPressed(Key.Q) then
         local ladder = self:GetLadderComponent()
 
         if ladder == nil then
