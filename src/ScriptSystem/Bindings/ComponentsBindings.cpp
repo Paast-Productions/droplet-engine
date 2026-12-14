@@ -21,6 +21,10 @@
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
 #include <SceneSystem/Component.hpp>
+#include <SceneSystem/Behaviour.hpp>
+#include <SceneSystem/SceneManager.hpp>
+#include <SceneSystem/Node.hpp>
+#include <Core/Transform.hpp>
 
 #include "ItemRegistry.hpp"
 #include "PauseBehaviour.hpp"
@@ -36,7 +40,19 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 		sol::no_constructor,
 		"GetTypeName", &Component::GetTypeName,
 		"GetID", &Component::GetID,
-		"GetOwner", &Component::GetOwner
+		"GetOwner", &Component::GetOwner,
+		"IsActive", &Component::IsActive,
+		"IsActiveSelf", &Component::IsActiveSelf,
+		"SetActiveSelf", &Component::SetActiveSelf,
+		"GetTransform",
+		[](Component &p_component) -> Transform *
+		{
+			// The owner's transform, or nil for a component without an owner
+			const auto owner = p_component.GetOwner();
+			return owner 
+		           ? &owner->GetTransform() 
+		           : nullptr;
+		}
 	);
 
 	LuaClassDefinition componentDef;
@@ -45,9 +61,36 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	{
 		{ "GetTypeName", "string", {} },
 		{ "GetID", "integer", {} },
-		{ "GetOwner", "Node | nil", {} }
+		{ "GetOwner", "Node | nil", {} },
+		{ "IsActive", "boolean", {} },
+		{ "IsActiveSelf", "boolean", {} },
+		{ "SetActiveSelf", "void", {{ "active", "boolean" }} },
+		{ "GetTransform", "Transform | nil", {} }
 	};
 	LuaBindings::PushLuaClassDefinition(componentDef);
+
+	// Create as base of every behaviour usertype, so these are available on all of them
+	p_luaState.new_usertype<Behaviour>(
+		"Behaviour",
+		sol::no_constructor,
+		"GetTypeName", &Behaviour::GetTypeName,
+		"IsSingleton", &Behaviour::IsSingleton,
+		"IsActive", &Behaviour::IsActive,
+		"SetActive", &Behaviour::SetActive,
+		"GetSceneManager", &Behaviour::GetSceneManager
+	);
+
+	LuaClassDefinition behaviourDef;
+	behaviourDef.name = "Behaviour";
+	behaviourDef.functions =
+	{
+		{ "GetTypeName", "string", {} },
+		{ "IsSingleton", "boolean", {} },
+		{ "IsActive", "boolean", {} },
+		{ "SetActive", "void", {{ "active", "boolean" }} },
+		{ "GetSceneManager", "SceneManager | nil", {} }
+	};
+	LuaBindings::PushLuaClassDefinition(behaviourDef);
 
 	RegisterCameraComponent(p_luaState);
 	RegisterMeshComponent(p_luaState);
@@ -103,6 +146,7 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 
 	p_luaState.new_usertype<Scene::CameraComponent>(
 		"CameraComponent",
+		sol::base_classes, sol::bases<Component>(),
 		"GetCamera",
         [](Scene::CameraComponent &p_component) -> Common::Camera &
         {
@@ -246,6 +290,7 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 
     classDef = {};
     classDef.name = "CameraComponent";
+    classDef.base = "Component";
 
     classDef.functions =
     {
@@ -384,6 +429,7 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
 {
 	p_luaState.new_usertype<Scene::MeshComponent>(
 		"MeshComponent",
+		sol::base_classes, sol::bases<Component>(),
 		"SetMeshGUID", &Scene::MeshComponent::SetMeshGUID,
 		"GetMeshGUID", &Scene::MeshComponent::GetMeshGUID,
 		"SetTextureGUID", &Scene::MeshComponent::SetTextureGUID,
@@ -399,16 +445,13 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
 		"HasBoundsOverride", &Scene::MeshComponent::HasBoundsOverride,
 		"GetBounds", &Scene::MeshComponent::GetBounds,
 
-		// Inherited Component functionality.
-		"SetActiveSelf", &Scene::Component::SetActiveSelf,
-		"IsActive", &Scene::Component::IsActive,
-
 		"ShowCamera", &Scene::MeshComponent::ShowCamera,
 		"StopShowingCamera", &Scene::MeshComponent::StopShowingCamera
 	);
 
     LuaClassDefinition classDef;
     classDef.name = "MeshComponent";
+    classDef.base = "Component";
 
     classDef.functions = {
         {"GetTypeName", "string", {}},
@@ -437,8 +480,6 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
         {"HasBoundsOverride", "boolean", {}},
         {"GetBounds", "NodeBounds", {}},
 
-        {"SetActiveSelf", "void", {{"active", "boolean"}}},
-        {"IsActive", "boolean", {}},
         {"ShowCamera", "void", {{"camera", "CameraComponent"}, {"displayName", "string"}}},
         {"StopShowingCamera", "void", {}}
     };
@@ -464,6 +505,7 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
 
     p_luaState.new_usertype<PhysicsComponent>(
         "PhysicsComponent",
+        sol::base_classes, sol::bases<Component>(),
 
         "GetTypeName", &PhysicsComponent::GetTypeName,
 
@@ -549,12 +591,16 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
         "SetVelocity", &PhysicsComponent::SetVelocity,
         "GetVelocity", &PhysicsComponent::GetVelocity,
         "AddVelocity", &PhysicsComponent::AddVelocity,
-        "AddForce", &PhysicsComponent::AddForce
+        "AddForce", &PhysicsComponent::AddForce,
+
+        "SetGravityFactor", &PhysicsComponent::SetGravityFactor,
+        "GetGravityFactor", &PhysicsComponent::GetGravityFactor
     );
 
 
     LuaClassDefinition classDef;
     classDef.name = "PhysicsComponent";
+    classDef.base = "Component";
 
     classDef.functions = {
         {"GetTypeName", "string", {}},
@@ -618,7 +664,13 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
 
         {"AddForce", "void", {
             {"force", "Vec3"}
-        }}
+        }},
+
+        {"SetGravityFactor", "void", {
+            {"gravityFactor", "number"}
+        }},
+
+        {"GetGravityFactor", "float", {}}
     };
 
 	LuaBindings::PushLuaClassDefinition(classDef);
@@ -628,6 +680,7 @@ void Bindings::RegisterHealthComponent(sol::state_view p_luaState)
 {
 	p_luaState.new_usertype<Scene::HealthComponent>(
 		"HealthComponent",
+		sol::base_classes, sol::bases<Component>(),
         "GetHealth", &Scene::HealthComponent::GetHealth,
 		"GetMaxHealth", &Scene::HealthComponent::GetMaxHealth,
 		"TakeDamage", &Scene::HealthComponent::TakeDamage,
@@ -638,6 +691,7 @@ void Bindings::RegisterHealthComponent(sol::state_view p_luaState)
 
 	LuaClassDefinition classDef;
 	classDef.name = "HealthComponent";
+	classDef.base = "Component";
 
 	classDef.functions =
 	{
@@ -657,11 +711,13 @@ void Bindings::RegisterDamageComponent(sol::state_view p_luaState)
 {
 	p_luaState.new_usertype<Scene::DamageComponent>(
 		"DamageComponent",
+		sol::base_classes, sol::bases<Component>(),
 		"GetDamage", &Scene::DamageComponent::GetDamageLua
 	);
 
     LuaClassDefinition classDef;
     classDef.name = "DamageComponent";
+    classDef.base = "Component";
 
     classDef.functions =
     {
@@ -675,11 +731,13 @@ void Bindings::RegisterPlayerComponent(sol::state_view p_luaState)
 {
 	p_luaState.new_usertype<Scene::PlayerComponent>(
 		"PlayerComponent",
+		sol::base_classes, sol::bases<Component>(),
 		"GetPlayerBehaviour", &Scene::PlayerComponent::GetPlayerBehaviourLua
 	);
 
 	LuaClassDefinition classDef;
 	classDef.name = "PlayerComponent";
+	classDef.base = "Component";
 
 	classDef.functions =
 	{
@@ -719,6 +777,7 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
 	
 	p_luaState.new_usertype<Scene::PlayerBehaviour>(
 		"PlayerBehaviour",
+		sol::base_classes, sol::bases<Behaviour>(),
 		
 		"GetPlayerNode", &Scene::PlayerBehaviour::GetPlayer,
 		
@@ -763,6 +822,7 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
     // PlayerBehaviour API metadata.
     LuaClassDefinition classDef;
     classDef.name = "PlayerBehaviour";
+    classDef.base = "Behaviour";
     classDef.functions =
     {
     	{ "GetPlayerNode", "Node", {} },
@@ -819,6 +879,7 @@ void Bindings::RegisterTextComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<Scene::TextComponent>(
         "TextComponent",
+        sol::base_classes, sol::bases<Component>(),
         "SetText", &Scene::TextComponent::SetText,
         "SetFontGUID", &Scene::TextComponent::SetFontGUID,
         "SetColorVec", &Scene::TextComponent::SetColorVec,
@@ -828,6 +889,7 @@ void Bindings::RegisterTextComponent(sol::state_view p_luaState)
 
     LuaClassDefinition classDef;
     classDef.name = "TextComponent";
+    classDef.base = "Component";
 
     classDef.functions = {
             {"GetTypeName", "string", {}},
@@ -846,6 +908,7 @@ void Bindings::RegisterPauseBehaviour(sol::state_view p_luaState)
 {
 	p_luaState.new_usertype<Scene::PauseBehaviour>(
 		"PauseBehaviour",
+		sol::base_classes, sol::bases<Behaviour>(),
 		
 		"EnablePausing", &Scene::PauseBehaviour::EnablePausing,
 		"IsPaused", &Scene::PauseBehaviour::IsPaused,
@@ -855,6 +918,7 @@ void Bindings::RegisterPauseBehaviour(sol::state_view p_luaState)
     // PlayerBehaviour API metadata.
     LuaClassDefinition classDef;
     classDef.name = "PauseBehaviour";
+    classDef.base = "Behaviour";
     classDef.functions =
     {
     	{ "EnablePausing", "void", {{"enable", "boolean"}} },
@@ -869,6 +933,7 @@ void Bindings::RegisterAudioBehaviour(sol::state_view p_luaState)
 {
 	p_luaState.new_usertype<AudioBehaviour>(
 		"AudioBehaviour",
+		sol::base_classes, sol::bases<Behaviour>(),
 		"PlayTrack", &AudioBehaviour::PlayTrack,
 		"StopTracks", &AudioBehaviour::StopTracks,
 		"SetTargetVolumeDb", &AudioBehaviour::SetTargetVolumeDb
@@ -877,6 +942,7 @@ void Bindings::RegisterAudioBehaviour(sol::state_view p_luaState)
     // AudioBehaviour API metadata.
     LuaClassDefinition classDef;
     classDef.name = "AudioBehaviour";
+    classDef.base = "Behaviour";
     classDef.functions =
     {
         // { "PlayTrack", "void", {} },
@@ -896,9 +962,10 @@ void Bindings::RegisterLightComponent(sol::state_view p_luaState)
             {"Spot", LightComponent::LightType::Spot},
             {"Directional", LightComponent::LightType::Directional}
         });
-    
+
     p_luaState.new_usertype<LightComponent>(
         "LightComponent",
+        sol::base_classes, sol::bases<Component>(),
         "GetColor", &LightComponent::GetColor,
         "SetColor", &LightComponent::SetColor,
         "GetIntensity", &LightComponent::GetIntensity,
@@ -909,30 +976,26 @@ void Bindings::RegisterLightComponent(sol::state_view p_luaState)
         "SetInnerAngle", &LightComponent::SetInnerAngle,
         "GetOuterAngle", &LightComponent::GetOuterAngle,
         "SetOuterAngle", &LightComponent::SetOuterAngle
-        );
-    
-    
-    const LuaClassDefinition classDef
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "LightComponent";
+    classDef.base = "Component";
+
+    classDef.functions =
     {
-        .name = "LightComponent",
-        .functions = 
-        {
-            {
-                {"GetColor", "vec3", {}},
-                {"SetColor", "void", {{"p_color", "vec3"}}},
-                {"GetIntensity", "float", {}},
-                {"SetIntensity", "void", {{"p_intensity", "number"}}},
-                {"GetRange", "float", {}},
-                {"SetRange", "void", {{"p_range", "number"}}},
-                {"GetInnerAngle", "float", {}},
-                {"SetInnerAngle", "void", {{"p_innerAngle", "number"}}},
-                {"GetOuterAngle", "float", {}},
-                {"SetOuterAngle", "void", {{"p_outerAngle", "number"}}},
-            },
-        },
-        .properties = {}
+        {"GetColor", "Vec3", {}},
+        {"SetColor", "void", {{"color", "Vec3"}}},
+        {"GetIntensity", "float", {}},
+        {"SetIntensity", "void", {{"intensity", "number"}}},
+        {"GetRange", "float", {}},
+        {"SetRange", "void", {{"range", "number"}}},
+        {"GetInnerAngle", "float", {}},
+        {"SetInnerAngle", "void", {{"innerAngle", "number"}}},
+        {"GetOuterAngle", "float", {}},
+        {"SetOuterAngle", "void", {{"outerAngle", "number"}}}
     };
-    
+
     LuaBindings::PushLuaClassDefinition(classDef);
 }
 
@@ -940,48 +1003,82 @@ void Bindings::RegisterScriptComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<ScriptComponent>(
         "ScriptComponent",
-        "GetScriptPath", &Scene::ScriptComponent::GetScriptPath,
-        "SetActiveSelf", &Scene::ScriptComponent::SetActiveSelf
-        );
+        sol::base_classes, sol::bases<Component>(),
+        "GetScriptPath", &ScriptComponent::GetScriptPath
+    );
+
     LuaClassDefinition classDef;
     classDef.name = "ScriptComponent";
+    classDef.base = "Component";
 
     classDef.functions =
     {
-        {"SetActiveSelf", "void", {{"active", "boolean"}}}
+        {"GetScriptPath", "string", {}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
 }
 
-void Droplet::Script::Bindings::RegisterParticleEmitterComponent(sol::state_view p_luaState)
+void Bindings::RegisterParticleEmitterComponent(sol::state_view p_luaState)
 {
-	p_luaState.new_usertype<Scene::ParticleEmitterComponent>(
-		"ParticleEmitterComponent",
-		"Play", &Scene::ParticleEmitterComponent::Play,
-		"Pause", &Scene::ParticleEmitterComponent::Pause,
-        "Stop", [](ParticleEmitterComponent &emitter, bool clearParticles)
+    p_luaState.new_enum<ParticleEmitterComponent::DirectionMode>(
+        "ParticleDirectionMode",
         {
-            emitter.Stop(clearParticles);
+            {"Shape", ParticleEmitterComponent::DirectionMode::Shape},
+            {"Fixed", ParticleEmitterComponent::DirectionMode::Fixed},
+            {"TowardsPoint", ParticleEmitterComponent::DirectionMode::TowardsPoint},
+            {"RandomPointInShape", ParticleEmitterComponent::DirectionMode::RandomPointInShape},
+            {"Random", ParticleEmitterComponent::DirectionMode::Random}
+        });
+
+    p_luaState.new_usertype<ParticleEmitterComponent>(
+        "ParticleEmitterComponent",
+        sol::base_classes, sol::bases<Component>(),
+        "Play", &ParticleEmitterComponent::Play,
+        "Pause", &ParticleEmitterComponent::Pause,
+        "Stop",
+        [](ParticleEmitterComponent &p_emitter, sol::optional<bool> p_clearParticles)
+        {
+            p_emitter.Stop(p_clearParticles.value_or(true));
         },
-		"Emit", &Scene::ParticleEmitterComponent::Emit,
-		"SetPlaying", &Scene::ParticleEmitterComponent::SetPlaying,
-		"IsPlaying", &Scene::ParticleEmitterComponent::IsPlaying,
-		"IsPaused", &Scene::ParticleEmitterComponent::IsPaused,
-        "GetDirectionMode", &Scene::ParticleEmitterComponent::GetDirectionMode,
-        "SetTargetPoint", &Scene::ParticleEmitterComponent::SetTargetPoint,
-        "SetLifetimeRange", [](ParticleEmitterComponent &emitter, float min, float max)
+        "Emit", &ParticleEmitterComponent::Emit,
+        "SetPlaying", &ParticleEmitterComponent::SetPlaying,
+        "IsPlaying", &ParticleEmitterComponent::IsPlaying,
+        "IsPaused", &ParticleEmitterComponent::IsPaused,
+        "GetDirectionMode", &ParticleEmitterComponent::GetDirectionMode,
+        "SetTargetPoint", &ParticleEmitterComponent::SetTargetPoint,
+        "SetLifetimeRange",
+        [](ParticleEmitterComponent &p_emitter, float p_min, float p_max)
         {
-            emitter.SetLifetimeRange(Scene::ParticleEmitterComponent::FloatRange{ min, max });
+            p_emitter.SetLifetimeRange(ParticleEmitterComponent::FloatRange{ p_min, p_max });
         },
         "SetTargetWorldMatrix",
-        [](ParticleEmitterComponent &emitter, const glm::mat4 &matrix)
+        [](ParticleEmitterComponent &p_emitter, const glm::mat4 &p_matrix)
         {
-            emitter.SetTargetWorldMatrix(matrix);
+            p_emitter.SetTargetWorldMatrix(p_matrix);
         }
+    );
 
-	); 
+    LuaClassDefinition classDef;
+    classDef.name = "ParticleEmitterComponent";
+    classDef.base = "Component";
 
+    classDef.functions =
+    {
+        {"Play", "void", {}},
+        {"Pause", "void", {}},
+        {"Stop", "void", {{"clearParticles", "boolean?"}}},
+        {"Emit", "void", {{"count", "integer"}}},
+        {"SetPlaying", "void", {{"playing", "boolean"}}},
+        {"IsPlaying", "boolean", {}},
+        {"IsPaused", "boolean", {}},
+        {"GetDirectionMode", "ParticleDirectionMode", {}},
+        {"SetTargetPoint", "void", {{"point", "Vec3"}}},
+        {"SetLifetimeRange", "void", {{"min", "number"}, {"max", "number"}}},
+        {"SetTargetWorldMatrix", "void", {{"matrix", "Mat4"}}}
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
 }
 
 void Bindings::RegisterAudioEmitterComponent(sol::state_view p_luaState)
@@ -997,6 +1094,7 @@ void Bindings::RegisterAudioEmitterComponent(sol::state_view p_luaState)
 
     p_luaState.new_usertype<AudioEmitterComponent>(
         "AudioEmitterComponent",
+        sol::base_classes, sol::bases<Component>(),
         "Play", &AudioEmitterComponent::Play,
         "Pause", &AudioEmitterComponent::Pause,
         "Resume", &AudioEmitterComponent::Resume,
@@ -1021,6 +1119,7 @@ void Bindings::RegisterAudioEmitterComponent(sol::state_view p_luaState)
 
     LuaClassDefinition classDef;
     classDef.name = "AudioEmitterComponent";
+    classDef.base = "Component";
 
     classDef.functions =
     {
@@ -1051,6 +1150,7 @@ void Bindings::RegisterAudioPlayerComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<AudioPlayerComponent>(
         "AudioPlayerComponent",
+        sol::base_classes, sol::bases<Component>(),
         "Play", &AudioPlayerComponent::Play,
         "Pause", &AudioPlayerComponent::Pause,
         "Resume", &AudioPlayerComponent::Resume,
@@ -1070,6 +1170,7 @@ void Bindings::RegisterAudioPlayerComponent(sol::state_view p_luaState)
 
     LuaClassDefinition classDef;
     classDef.name = "AudioPlayerComponent";
+    classDef.base = "Component";
 
     classDef.functions =
     {
@@ -1096,6 +1197,7 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<UIElementComponent>(
         "UIElementComponent",
+        sol::base_classes, sol::bases<Component>(),
         //"UpdateInteraction", &UIElementComponent::UpdateInteraction,
         "GetSize", &UIElementComponent::GetSize,
         "SetSize", &UIElementComponent::SetSize,
@@ -1106,6 +1208,7 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
 
     LuaClassDefinition classDef;
     classDef.name = "UIElementComponent";
+    classDef.base = "Component";
 
     classDef.functions =
     {
@@ -1121,11 +1224,13 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
 
     p_luaState.new_usertype<UIQuitComponent>(
         "UIQuitComponent",
+        sol::base_classes, sol::bases<Component>(),
         "Quit", &UIQuitComponent::Quit
     );
 
     classDef = {};
     classDef.name = "UIQuitComponent";
+    classDef.base = "Component";
 
     classDef.functions =
     {
@@ -1139,11 +1244,13 @@ void Bindings::RegisterUIButtonComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<UIButtonComponent>(
         "UIButtonComponent",
+        sol::base_classes, sol::bases<UIElementComponent, Component>(),
         "UpdateInteraction", &UIButtonComponent::UpdateInteraction
     );
 
     LuaClassDefinition classDef;
     classDef.name = "UIButtonComponent";
+    classDef.base = "UIElementComponent";
     classDef.functions =
     {
         { "UpdateInteraction", "bool",{} }

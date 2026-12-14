@@ -108,7 +108,12 @@ void LuaApiGenerator::GenerateClasses(
 
 	for (const LuaClassDefinition &luaClass : p_classes)
 	{
-		p_file << "---@class " << luaClass.name << "\n";
+		p_file << "---@class " << luaClass.name;
+		if (!luaClass.base.empty())
+		{
+			p_file << " : " << luaClass.base;
+		}
+		p_file << "\n";
 
 		for (const LuaParameterDefinition &luaProperty : luaClass.properties)
 		{

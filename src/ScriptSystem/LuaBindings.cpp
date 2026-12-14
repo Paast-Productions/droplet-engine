@@ -109,6 +109,13 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 {
 	ZoneScoped;
 
+	// Transform shortcuts on Node default to world space, which is what scripts almost always want.
+	// Transform's own methods still default to local space.
+	using Space = Scene::Transform::Space;
+	using OptSpace = sol::optional<Space>;
+	
+	static constexpr Space C_DEFAULT_NODE_SPACE = Space::World;
+
 	p_luaState.new_usertype<Scene::Node>(
 		"Node",
 		"GetName", &Scene::Node::GetName,
@@ -116,6 +123,53 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		"GetPlayerComponent", &Scene::Node::GetPlayerComponent,
 		"GetID", &Scene::Node::GetID,
 		"GetTransform", static_cast<Scene::Transform & (Scene::Node:: *)()>(&Scene::Node::GetTransform),
+
+		// Transform shortcuts, defaults to world space
+		"GetPosition",
+		[](Scene::Node &p_node, OptSpace p_space)
+		{
+			return p_node.GetTransform().GetPosition(p_space.value_or(C_DEFAULT_NODE_SPACE));
+		},
+		"SetPosition",
+		[](Scene::Node &p_node, const glm::vec3 &p_position, OptSpace p_space)
+		{
+			p_node.GetTransform().SetPosition(p_position, p_space.value_or(C_DEFAULT_NODE_SPACE));
+		},
+		"GetRotation",
+		[](Scene::Node &p_node, OptSpace p_space)
+		{
+			return p_node.GetTransform().GetRotation(p_space.value_or(C_DEFAULT_NODE_SPACE));
+		},
+		"SetRotation",
+		[](Scene::Node &p_node, const glm::quat &p_rotation, OptSpace p_space)
+		{
+			p_node.GetTransform().SetRotation(p_rotation, p_space.value_or(C_DEFAULT_NODE_SPACE));
+		},
+		"GetForward",
+		[](Scene::Node &p_node)
+		{
+			return p_node.GetTransform().GetForward(Space::World);
+		},
+		"GetRight",
+		[](Scene::Node &p_node)
+		{
+			return p_node.GetTransform().GetRight(Space::World);
+		},
+		"GetUp",
+		[](Scene::Node &p_node)
+		{
+			return p_node.GetTransform().GetUp(Space::World);
+		},
+		"Move",
+		[](Scene::Node &p_node, const glm::vec3 &p_delta, OptSpace p_space)
+		{
+			p_node.GetTransform().Move(p_delta, p_space.value_or(C_DEFAULT_NODE_SPACE));
+		},
+		"LookAt",
+		[](Scene::Node &p_node, const glm::vec3 &p_target, sol::optional<glm::vec3> p_up)
+		{
+			p_node.GetTransform().LookAt(p_target, p_up.value_or(glm::vec3(0.0f, 1.0f, 0.0f)), Space::World);
+		},
 		"GetParent",
 		[](Scene::Node &p_node) -> Scene::Node *
 		{
@@ -187,18 +241,17 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetComponent<Scene::ParticleEmitterComponent>();
 		},
-        "GetScriptComponent",
-        [](Scene::Node &node, const std::string &p_name)
-        {
-            auto scripts = node.GetComponents<Scene::ScriptComponent>();
-        
-			for (const auto &script : scripts)
+		"GetScriptComponent",
+		[](Scene::Node &node, const std::string &p_scriptPath) -> std::shared_ptr<Scene::ScriptComponent>
+		{
+			for (const auto &script : node.GetComponents<Scene::ScriptComponent>())
 			{
-				if (script->GetScriptPath() == p_name)
+				if (script && script->GetScriptPath() == p_scriptPath)
 				{
 					return script;
 				}
 			}
+			return nullptr;
 		},
 
 		"GetHealthComponent",
@@ -279,7 +332,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			return node.GetUIButtonComponent();
 		},
 		"GetUIQuitComponent",
-		[](Scene::Node& node)
+		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::UIQuitComponent>();
 		}
@@ -296,15 +349,27 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetName", "string", {}},
 		{"GetID", "integer", {}},
 		{"GetTransform", "Transform", {}},
-		{"IsActive", "bool", {} },
-		{"IsActiveSelf", "bool", {} },
-		{"SetActiveSelf", "void", {{ "state", "bool" }} },
-		{"GetParent", "Node", {}},
-		{"GetChildren", "table", {} },
+		{"GetPosition", "Vec3", {{"space", "TransformSpace", true}}},
+		{"SetPosition", "void", {{"position", "Vec3"}, {"space", "TransformSpace", true}}},
+		{"GetRotation", "Quat", {{"space", "TransformSpace", true}}},
+		{"SetRotation", "void", {{"rotation", "Quat"}, {"space", "TransformSpace", true}}},
+		{"GetForward", "Vec3", {}},
+		{"GetRight", "Vec3", {}},
+		{"GetUp", "Vec3", {}},
+		{"Move", "void", {{"delta", "Vec3"}, {"space", "TransformSpace", true}}},
+		{"LookAt", "void", {{"target", "Vec3"}, {"up", "Vec3", true}}},
+		{"GetParent", "Node | nil", {}},
+		{"GetChildren", "Node[]", {}},
+		{"IsActive", "boolean", {}},
+		{"IsActiveSelf", "boolean", {}},
+		{"SetActiveSelf", "void", {{"active", "boolean"}}},
+		{"GetScene", "Scene", {}},
 		{"GetCameraComponent", "CameraComponent", {}},
 		{"GetMeshComponent", "MeshComponent", {}},
 		{"GetPhysicsComponent", "PhysicsComponent", {}},
 		{"GetLightComponent", "LightComponent", {}},
+		{"GetParticleEmitterComponent", "ParticleEmitterComponent", {}},
+		{"GetScriptComponent", "ScriptComponent | nil", {{"scriptPath", "string"}}},
 		{"GetHealthComponent", "HealthComponent", {}},
 		{"GetPlayerComponent", "PlayerComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
@@ -312,7 +377,8 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetPauseBehaviour", "PauseBehaviour", {}},
 		{"GetTextComponent", "TextComponent", {}},
 		{"GetUIElementComponent", "UIElementComponent", {}},
-		{"GetUIButtonComponent", "UIButtonComponent",{} }
+		{"GetUIButtonComponent", "UIButtonComponent", {}},
+		{"GetUIQuitComponent", "UIQuitComponent", {}}
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);
@@ -2318,6 +2384,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 		{ "GetCursorX", "number", {} },
 		{ "GetCursorY", "number", {} },
+		{ "HideCursor", "nil", {{ "hidden", "boolean" }} },
 		{ "GetDeltaMouseX", "number", {} },
 		{ "GetDeltaMouseY", "number", {} },
 		{ "IsCursorLocked", "boolean", {} },
