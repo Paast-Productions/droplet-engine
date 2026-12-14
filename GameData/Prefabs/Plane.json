@@ -31,7 +31,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3,
+                    "id": 315,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -85,7 +85,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2,
+            "id": 314,
             "name": "Metal",
             "transform": {
                 "position": [
@@ -137,7 +137,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 5,
+                    "id": 317,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -191,7 +191,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 4,
+            "id": 316,
             "name": "Wood",
             "transform": {
                 "position": [
@@ -243,7 +243,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 7,
+                    "id": 319,
                     "name": "UpgradeText",
                     "transform": {
                         "position": [
@@ -269,7 +269,7 @@
                     "active": true,
                     "children": [
                         {
-                            "active": false,
+                            "active": true,
                             "children": [],
                             "collisionLayerMask": 1,
                             "components": [
@@ -278,7 +278,7 @@
                                     "data": {
                                         "alignment": 0,
                                         "anchor": 0,
-                                        "displayText": "+",
+                                        "displayText": "L",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
                                         "lineHeight": 1.0,
@@ -295,24 +295,24 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 9,
+                            "id": 321,
                             "name": "Mark",
                             "transform": {
                                 "position": [
-                                    -0.5,
-                                    0.0,
-                                    -2.7837870675284648e-08
-                                ],
-                                "rotation": [
-                                    1.0,
-                                    0.0,
-                                    0.0,
+                                    -0.25675010681152344,
+                                    0.08464312553405762,
                                     0.0
                                 ],
+                                "rotation": [
+                                    4.222196281489232e-08,
+                                    0.2588191032409668,
+                                    0.9659258127212524,
+                                    1.1313352921149544e-08
+                                ],
                                 "scale": [
-                                    1.0,
-                                    1.0,
-                                    1.0
+                                    0.5997800230979919,
+                                    0.9999997615814209,
+                                    0.9999997615814209
                                 ]
                             },
                             "worldSpace": false
@@ -342,7 +342,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8,
+                    "id": 320,
                     "name": "HeatUpgrade",
                     "transform": {
                         "position": [
@@ -394,7 +394,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 11,
+                            "id": 323,
                             "name": "Mark",
                             "transform": {
                                 "position": [
@@ -441,7 +441,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 10,
+                    "id": 322,
                     "name": "FreezeUpgrade",
                     "transform": {
                         "position": [
@@ -490,7 +490,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 12,
+                    "id": 324,
                     "name": "Inventory",
                     "transform": {
                         "position": [
@@ -542,7 +542,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 14,
+                            "id": 326,
                             "name": "Mark",
                             "transform": {
                                 "position": [
@@ -589,7 +589,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 13,
+                    "id": 325,
                     "name": "RangeUpgrade",
                     "transform": {
                         "position": [
@@ -641,7 +641,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 16,
+                            "id": 328,
                             "name": "Mark",
                             "transform": {
                                 "position": [
@@ -688,7 +688,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 15,
+                    "id": 327,
                     "name": "RangeUpgrade2",
                     "transform": {
                         "position": [
@@ -740,7 +740,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 18,
+                            "id": 330,
                             "name": "Mark",
                             "transform": {
                                 "position": [
@@ -787,7 +787,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 17,
+                    "id": 329,
                     "name": "PressureUpgrade",
                     "transform": {
                         "position": [
@@ -839,7 +839,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 20,
+                            "id": 332,
                             "name": "Mark",
                             "transform": {
                                 "position": [
@@ -886,7 +886,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 19,
+                    "id": 331,
                     "name": "PressureUpgrade2",
                     "transform": {
                         "position": [
@@ -938,7 +938,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 22,
+                            "id": 334,
                             "name": "Mark",
                             "transform": {
                                 "position": [
@@ -985,7 +985,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 21,
+                    "id": 333,
                     "name": "BombUpgrade",
                     "transform": {
                         "position": [
@@ -1011,7 +1011,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 6,
+            "id": 318,
             "name": "Recipes",
             "transform": {
                 "position": [
@@ -1063,7 +1063,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 24,
+                    "id": 336,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -1112,7 +1112,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 25,
+                    "id": 337,
                     "name": "HelpText",
                     "transform": {
                         "position": [
@@ -1166,7 +1166,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 23,
+            "id": 335,
             "name": "UpgradeButton",
             "transform": {
                 "position": [
@@ -1218,7 +1218,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 27,
+                    "id": 339,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -1272,7 +1272,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 26,
+            "id": 338,
             "name": "Tin",
             "transform": {
                 "position": [
@@ -1324,7 +1324,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 29,
+                    "id": 341,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -1378,7 +1378,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 28,
+            "id": 340,
             "name": "Copper",
             "transform": {
                 "position": [
@@ -1427,7 +1427,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 30,
+            "id": 342,
             "name": "EscText",
             "transform": {
                 "position": [
@@ -1479,7 +1479,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 32,
+                    "id": 344,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -1533,7 +1533,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 31,
+            "id": 343,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -1585,7 +1585,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 34,
+                    "id": 346,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -1639,7 +1639,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 33,
+            "id": 345,
             "name": "ExplosiveShell",
             "transform": {
                 "position": [
@@ -1691,7 +1691,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 36,
+                    "id": 348,
                     "name": "Text",
                     "transform": {
                         "position": [
@@ -1745,7 +1745,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 35,
+            "id": 347,
             "name": "Gunpowder",
             "transform": {
                 "position": [
@@ -1816,7 +1816,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1,
+    "id": 313,
     "name": "Plane",
     "transform": {
         "position": [
