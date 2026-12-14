@@ -26,6 +26,9 @@
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
+#include <SceneSystem/Components/LightComponent.hpp>
+#include <SceneSystem/Components/ScriptComponent.hpp>
+#include <SceneSystem/Components/ParticleEmitterComponent.hpp>
 #include <SceneSystem/Behaviour.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
@@ -34,6 +37,7 @@
 #include <SceneSystem/Components/TextComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
 #include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 
@@ -113,11 +117,12 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		"GetID", &Scene::Node::GetID,
 		"GetTransform", static_cast<Scene::Transform & (Scene::Node:: *)()>(&Scene::Node::GetTransform),
 		"GetParent",
-		[](Scene::Node &node) -> Scene::Node *
+		[](Scene::Node &p_node) -> Scene::Node *
 		{
-			auto parentShared = node.GetParent().lock();
-			if (parentShared)
-				return parentShared.get();
+			if (const auto parent = p_node.GetParent().lock())
+			{
+				return parent.get();
+			}
 			return nullptr;
 		},
 		"RemoveChild",
@@ -171,6 +176,29 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::PhysicsComponent>();
+		},
+		"GetLightComponent",
+		[](Scene::Node &p_node)
+		{
+			return p_node.GetComponent<Scene::LightComponent>();
+		},
+		"GetParticleEmitterComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::ParticleEmitterComponent>();
+		},
+        "GetScriptComponent",
+        [](Scene::Node &node, const std::string &p_name)
+        {
+            auto scripts = node.GetComponents<Scene::ScriptComponent>();
+        
+			for (const auto &script : scripts)
+			{
+				if (script->GetScriptPath() == p_name)
+				{
+					return script;
+				}
+			}
 		},
 
 		"GetHealthComponent",
@@ -249,6 +277,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node)
 		{
 			return node.GetUIButtonComponent();
+		},
+		"GetUIQuitComponent",
+		[](Scene::Node& node)
+		{
+			return node.GetComponent<Scene::UIQuitComponent>();
 		}
 	);
 
@@ -263,10 +296,15 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetName", "string", {}},
 		{"GetID", "integer", {}},
 		{"GetTransform", "Transform", {}},
+		{"IsActive", "bool", {} },
+		{"IsActiveSelf", "bool", {} },
+		{"SetActiveSelf", "void", {{ "state", "bool" }} },
 		{"GetParent", "Node", {}},
+		{"GetChildren", "table", {} },
 		{"GetCameraComponent", "CameraComponent", {}},
 		{"GetMeshComponent", "MeshComponent", {}},
 		{"GetPhysicsComponent", "PhysicsComponent", {}},
+		{"GetLightComponent", "LightComponent", {}},
 		{"GetHealthComponent", "HealthComponent", {}},
 		{"GetPlayerComponent", "PlayerComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
@@ -2173,6 +2211,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 		"MouseReleased", &GameInput::MouseReleased,
 		"GetCursorX", &GameInput::GetCursorX,
 		"GetCursorY", &GameInput::GetCursorY,
+		"HideCursor", &GameInput::HideCursor,
 		// scripts only see mouse movement while the game owns the mouse (locked, no menu open)
 		"GetDeltaMouseX", [](const GameInput& p_input) { return p_input.GameOwnsMouse() ? p_input.GetDeltaMouseX() : 0.0f; },
 		"GetDeltaMouseY", [](const GameInput& p_input) { return p_input.GameOwnsMouse() ? p_input.GetDeltaMouseY() : 0.0f; },

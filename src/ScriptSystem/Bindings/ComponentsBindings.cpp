@@ -13,6 +13,10 @@
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
 #include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
+#include <SceneSystem/Components/LightComponent.hpp>
+#include <SceneSystem/Components/ScriptComponent.hpp>
+#include <SceneSystem/Components/ParticleEmitterComponent.hpp>
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
@@ -46,6 +50,10 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	LuaBindings::PushLuaClassDefinition(componentDef);
 
 	RegisterCameraComponent(p_luaState);
+	RegisterMeshComponent(p_luaState);
+	RegisterLightComponent(p_luaState);
+	RegisterScriptComponent(p_luaState);
+	RegisterParticleEmitterComponent(p_luaState);
 	RegisterHealthComponent(p_luaState);
 	RegisterPlayerComponent(p_luaState);
 	RegisterPlayerBehaviour(p_luaState);
@@ -79,6 +87,19 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 		"SetPosition", &Common::Camera::SetPosition,
 		"SetFOV", &Common::Camera::SetFOV
 	);
+
+    p_luaState.new_usertype<Common::RenderTargetDesc>(
+        "RenderTargetDesc",
+        "id", &Common::RenderTargetDesc::id,
+        "extent", &Common::RenderTargetDesc::extent,
+        "format", &Common::RenderTargetDesc::format
+    );
+
+    p_luaState.new_usertype<Common::Extent2D>(
+        "Extent2D",
+        "width", &Common::Extent2D::width,
+        "height", &Common::Extent2D::height
+    );
 
 	p_luaState.new_usertype<Scene::CameraComponent>(
 		"CameraComponent",
@@ -376,7 +397,14 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
 		"SetGSGUID", &Scene::MeshComponent::SetGSGUID,
 		"GetGSGUID", &Scene::MeshComponent::GetGSGUID,
 		"HasBoundsOverride", &Scene::MeshComponent::HasBoundsOverride,
-		"GetsBounds", &Scene::MeshComponent::GetBounds
+		"GetBounds", &Scene::MeshComponent::GetBounds,
+
+		// Inherited Component functionality.
+		"SetActiveSelf", &Scene::Component::SetActiveSelf,
+		"IsActive", &Scene::Component::IsActive,
+
+		"ShowCamera", &Scene::MeshComponent::ShowCamera,
+		"StopShowingCamera", &Scene::MeshComponent::StopShowingCamera
 	);
 
     LuaClassDefinition classDef;
@@ -407,7 +435,12 @@ void Bindings::RegisterMeshComponent(sol::state_view p_luaState)
         {"GetFSGUID", "GUID", {}},
 
         {"HasBoundsOverride", "boolean", {}},
-        {"GetBounds", "NodeBounds", {}}
+        {"GetBounds", "NodeBounds", {}},
+
+        {"SetActiveSelf", "void", {{"active", "boolean"}}},
+        {"IsActive", "boolean", {}},
+        {"ShowCamera", "void", {{"camera", "CameraComponent"}, {"displayName", "string"}}},
+        {"StopShowingCamera", "void", {}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
@@ -514,7 +547,9 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
         "RemoveCollider", &PhysicsComponent::RemoveCollider,
         
         "SetVelocity", &PhysicsComponent::SetVelocity,
-        "GetVelocity", &PhysicsComponent::GetVelocity
+        "GetVelocity", &PhysicsComponent::GetVelocity,
+        "AddVelocity", &PhysicsComponent::AddVelocity,
+        "AddForce", &PhysicsComponent::AddForce
     );
 
 
@@ -575,7 +610,15 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
             {"velocity", "Vec3"}
         }},
                 
-        {"GetVelocity", "Vec3", {}}
+        {"GetVelocity", "Vec3", {}},
+
+        {"AddVelocity", "void", {
+            {"velocity", "Vec3"}
+        }},
+
+        {"AddForce", "void", {
+            {"force", "Vec3"}
+        }}
     };
 
 	LuaBindings::PushLuaClassDefinition(classDef);
@@ -844,6 +887,103 @@ void Bindings::RegisterAudioBehaviour(sol::state_view p_luaState)
 	LuaBindings::PushLuaClassDefinition(classDef);
 }
 
+void Bindings::RegisterLightComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_enum<LightComponent::LightType>(
+        "LightType",
+        {
+            {"Point", LightComponent::LightType::Point},
+            {"Spot", LightComponent::LightType::Spot},
+            {"Directional", LightComponent::LightType::Directional}
+        });
+    
+    p_luaState.new_usertype<LightComponent>(
+        "LightComponent",
+        "GetColor", &LightComponent::GetColor,
+        "SetColor", &LightComponent::SetColor,
+        "GetIntensity", &LightComponent::GetIntensity,
+        "SetIntensity", &LightComponent::SetIntensity,
+        "GetRange", &LightComponent::GetRange,
+        "SetRange", &LightComponent::SetRange,
+        "GetInnerAngle", &LightComponent::GetInnerAngle,
+        "SetInnerAngle", &LightComponent::SetInnerAngle,
+        "GetOuterAngle", &LightComponent::GetOuterAngle,
+        "SetOuterAngle", &LightComponent::SetOuterAngle
+        );
+    
+    
+    const LuaClassDefinition classDef
+    {
+        .name = "LightComponent",
+        .functions = 
+        {
+            {
+                {"GetColor", "vec3", {}},
+                {"SetColor", "void", {{"p_color", "vec3"}}},
+                {"GetIntensity", "float", {}},
+                {"SetIntensity", "void", {{"p_intensity", "number"}}},
+                {"GetRange", "float", {}},
+                {"SetRange", "void", {{"p_range", "number"}}},
+                {"GetInnerAngle", "float", {}},
+                {"SetInnerAngle", "void", {{"p_innerAngle", "number"}}},
+                {"GetOuterAngle", "float", {}},
+                {"SetOuterAngle", "void", {{"p_outerAngle", "number"}}},
+            },
+        },
+        .properties = {}
+    };
+    
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterScriptComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<ScriptComponent>(
+        "ScriptComponent",
+        "GetScriptPath", &Scene::ScriptComponent::GetScriptPath,
+        "SetActiveSelf", &Scene::ScriptComponent::SetActiveSelf
+        );
+    LuaClassDefinition classDef;
+    classDef.name = "ScriptComponent";
+
+    classDef.functions =
+    {
+        {"SetActiveSelf", "void", {{"active", "boolean"}}}
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Droplet::Script::Bindings::RegisterParticleEmitterComponent(sol::state_view p_luaState)
+{
+	p_luaState.new_usertype<Scene::ParticleEmitterComponent>(
+		"ParticleEmitterComponent",
+		"Play", &Scene::ParticleEmitterComponent::Play,
+		"Pause", &Scene::ParticleEmitterComponent::Pause,
+        "Stop", [](ParticleEmitterComponent &emitter, bool clearParticles)
+        {
+            emitter.Stop(clearParticles);
+        },
+		"Emit", &Scene::ParticleEmitterComponent::Emit,
+		"SetPlaying", &Scene::ParticleEmitterComponent::SetPlaying,
+		"IsPlaying", &Scene::ParticleEmitterComponent::IsPlaying,
+		"IsPaused", &Scene::ParticleEmitterComponent::IsPaused,
+        "GetDirectionMode", &Scene::ParticleEmitterComponent::GetDirectionMode,
+        "SetTargetPoint", &Scene::ParticleEmitterComponent::SetTargetPoint,
+        "SetLifetimeRange", [](ParticleEmitterComponent &emitter, float min, float max)
+        {
+            emitter.SetLifetimeRange(Scene::ParticleEmitterComponent::FloatRange{ min, max });
+        },
+        "SetTargetWorldMatrix",
+        [](ParticleEmitterComponent &emitter, const glm::mat4 &matrix)
+        {
+            emitter.SetTargetWorldMatrix(matrix);
+        }
+
+	); 
+
+}
+
 void Bindings::RegisterAudioEmitterComponent(sol::state_view p_luaState)
 {
     p_luaState.new_enum<dalia::AttenuationCurve>(
@@ -975,6 +1115,21 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
         {"GetScale", "vec2", {}},
         {"SetScale", "void", {{"scale","ImVec2"}}},
         {"CropImage", "void", {}},
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+
+    p_luaState.new_usertype<UIQuitComponent>(
+        "UIQuitComponent",
+        "Quit", &UIQuitComponent::Quit
+    );
+
+    classDef = {};
+    classDef.name = "UIQuitComponent";
+
+    classDef.functions =
+    {
+        {"Quit", "void", {}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

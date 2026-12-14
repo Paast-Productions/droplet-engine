@@ -13,6 +13,9 @@ namespace Droplet::Script::Bindings
 	void RegisterPlayerComponent(sol::state_view p_luaState);
 	void RegisterPlayerBehaviour(sol::state_view p_luaState);
 	void RegisterTextComponent(sol::state_view p_luaState);
+	void RegisterLightComponent(sol::state_view p_luaState);
+	void RegisterScriptComponent(sol::state_view p_luaState);
+	void RegisterParticleEmitterComponent(sol::state_view p_luaState);
 	void RegisterPauseBehaviour(sol::state_view p_luaState);
     
     void RegisterAudioBehaviour(sol::state_view p_luaState);
