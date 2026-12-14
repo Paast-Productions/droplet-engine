@@ -1,6 +1,7 @@
 
 local suctionSystem = require("SuctionSystem")
 local suctionParticles = require("SuctionParticles")
+--local pickedUpItem = require("PickedUpItem")
 local scene
 
 local interactionRange = 8.0
@@ -199,6 +200,7 @@ function SuctionEnd(target)
             collectible.amount
         )
         audioplayerCollect:Play()
+        --pickedUpItem.SetItem(collectible.item)
         print("Collected item:", collectible.amount)
     else
         print("Collectible has invalid ItemId", collectible.item)
