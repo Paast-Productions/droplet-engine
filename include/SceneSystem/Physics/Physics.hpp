@@ -24,7 +24,8 @@ namespace Droplet
 	{
 	public:
 
-		/// @brief Information about a collision passed to OnCollision callbacks
+		/// @brief Information about a collision passed to OnCollisionEnter, OnCollisionStay and OnCollisionExit callbacks
+		/// @note On exit the normal and penetration depth are zero and there are no contact points
 		struct CollisionInfo
 		{
 			/// @brief Normal pointing from the component's body towards the other body
@@ -59,7 +60,7 @@ namespace Droplet
 			const std::uint32_t p_maxBodyPairs = 1024, const std::uint32_t p_maxContactConstraints = 1024);
 		void Initialize(const Initializer p_initializer);
 
-		/// @brief Updates the physics system and runs the OnCollision callbacks of the bodies that started touching
+		/// @brief Updates the physics system and runs the OnCollisionEnter, OnCollisionStay and OnCollisionExit callbacks
 		void FixedUpdate();
 
 		/// @brief Associates a body with the PhysicsComponent that owns it, so collisions can be dispatched to it
@@ -84,9 +85,18 @@ namespace Droplet
 		[[nodiscard]] JPH::BodyInterface *GetBodyInterface();
 
 	private:
-		/// @brief A contact that started between two bodies during the last simulation step
+		/// @brief The kind of contact change a CollisionEvent describes
+		enum class CollisionEventType : std::uint8_t
+		{
+			Enter,
+			Stay,
+			Exit
+		};
+
+		/// @brief A contact change between two bodies reported during a simulation step
 		struct CollisionEvent
 		{
+			CollisionEventType type = CollisionEventType::Enter;
 			JPH::BodyID body1{};
 			JPH::BodyID body2{};
 			glm::vec3 normal = glm::vec3(0.0f);
@@ -102,12 +112,19 @@ namespace Droplet
 
 			void OnContactAdded(const JPH::Body &p_body1, const JPH::Body &p_body2,
 				const JPH::ContactManifold &p_manifold, JPH::ContactSettings &p_settings) override;
+			void OnContactPersisted(const JPH::Body &p_body1, const JPH::Body &p_body2,
+				const JPH::ContactManifold &p_manifold, JPH::ContactSettings &p_settings) override;
+			void OnContactRemoved(const JPH::SubShapeIDPair &p_subShapePair) override;
 
 		private:
+			/// @brief Converts a manifold into a CollisionEvent of the given type and queues it
+			void QueueManifoldEvent(CollisionEventType p_type, const JPH::Body &p_body1, const JPH::Body &p_body2,
+				const JPH::ContactManifold &p_manifold);
+
 			Physics &m_owner;
 		};
 
-		/// @brief Runs OnCollision on the components of all queued collision events
+		/// @brief Runs the collision callbacks on the components of all queued collision events
 		void DispatchCollisions();
 
 		std::unique_ptr<JPH::TempAllocatorImpl> m_tempAllocator{};
