@@ -4,7 +4,7 @@
 local playerNode = nil
 
 -- Variables
-local explosionDamage = 25
+local explosionDamage = 40
 local explosionTimer = 0.0
 local explosionTimeout = 0.3
 local hasExploded = false
@@ -69,14 +69,14 @@ function OnTrigger()
             print("Damaged player")
             hasExploded = true
             
-            local parent = self:GetParent() 
-            if parent ~= nil then
-                parent:RemoveChild(self, true, true)
-                parent:Destroy()
-                print("Disconnected from- and destroyed parent")
-            else
-                print("Failed to destroy parent")
-            end
+            -- local parent = self:GetParent() 
+            -- if parent ~= nil then
+            --     parent:RemoveChild(self, true, true)
+            --     parent:Destroy()
+            --     print("Disconnected from- and destroyed parent")
+            -- else
+            --     print("Failed to destroy parent")
+            -- end
         else
             print("Falied to get player node")
         end
