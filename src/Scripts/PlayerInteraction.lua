@@ -5,6 +5,11 @@ local interactionAngle = 5.0
 local scene
 local debugDrawEnabled = false
 
+-- Interactables show a child node named InteractPrompt (e.g. a "Press E" text) while they are the target.
+-- Kept as an ID: the prompt's node can be destroyed (e.g. picked up) between frames.
+-- to enable prompts, interactables
+local currentPromptId = nil
+
 local function Normalize(v)
     local length = math.sqrt(
         v.x * v.x +
@@ -101,6 +106,44 @@ local function GetInteractionTarget()
     return bestTarget
 end
 
+local function FindPrompt(target)
+    for _, child in ipairs(target:GetChildren()) do
+        if child:GetName() == "InteractPrompt" then
+            return child
+        end
+    end
+
+    return nil
+end
+
+local function UpdatePrompt(target)
+    local prompt = nil
+
+    if target ~= nil then
+        prompt = FindPrompt(target)
+    end
+
+    local promptId = prompt and prompt:GetID() or nil
+
+    if promptId == currentPromptId then
+        return
+    end
+
+    if currentPromptId ~= nil then
+        local oldPrompt = scene:FindNodeById(currentPromptId)
+
+        if oldPrompt ~= nil then
+            oldPrompt:SetActiveSelf(false)
+        end
+    end
+
+    if prompt ~= nil then
+        prompt:SetActiveSelf(true)
+    end
+
+    currentPromptId = promptId
+end
+
 function OnStart()
     scene = self:GetScene()
 end
@@ -127,11 +170,13 @@ function OnUpdate(dt)
         end
     end
 
+    local target = GetInteractionTarget()
+
+    UpdatePrompt(target)
+
     if not Input:KeyPressed(Key.E) then
         return
     end
-
-    local target = GetInteractionTarget()
 
     if target ~= nil then
         local interactable = target:GetInteractableComponent()
