@@ -88,10 +88,13 @@ local function Initialize()
         appliedBends[i] = 0.0
     end
 
-    heading = 0.0
+    heading = math.random() * 2.0 * math.pi
     PickArc(homePosition)
 
     initialized = true
+
+    -- Set starting rotation based on the initial heading
+    trans:RotateAxis(heading, UP, TransformSpace.World)
 end
 
 -- Swims along committed arcs. The yaw rate is slew-limited toward the arc rate,
