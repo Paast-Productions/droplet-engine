@@ -526,6 +526,39 @@ const std::vector<std::shared_ptr<Node>> Node::GetChildren(bool p_recursive) con
 	return recursiveChildren;
 }
 
+std::shared_ptr<Node> Droplet::Scene::Node::GetChildByName(const std::string &p_name, bool p_recursive) const
+{
+	if (!p_recursive)
+	{
+		for (const auto &child : m_children)
+		{
+			if (child->GetName() == p_name)
+			{
+				return child;
+			}
+		}
+	}
+	else
+	{
+		auto child = GetChildByName(p_name, false);
+		if (child)
+		{
+			return child;
+		}
+
+		for (const auto &child : m_children)
+		{
+			auto recursiveChild = child->GetChildByName(p_name, true);
+			if (recursiveChild)
+			{
+				return recursiveChild;
+			}
+		}
+	}
+
+	return nullptr;
+}
+
 std::shared_ptr<Scene> Node::GetScene() const // TODO: (SCENE) Make weak pointer
 {
 	return m_scene.lock();

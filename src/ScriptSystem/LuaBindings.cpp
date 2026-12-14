@@ -168,6 +168,16 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			}
 			return sol::as_table(std::move(children));
 		},
+		"GetChildByName",
+		[](Scene::Node &node, const std::string &p_name, sol::optional<bool> p_recursive)
+		{
+			auto child = node.GetChildByName(p_name, p_recursive.value_or(false));
+			if (child)
+			{
+				return child.get();
+			}
+			return static_cast<Scene::Node *>(nullptr);
+		},
 		"IsActive", &Scene::Node::IsActive,
 		"IsActiveSelf", &Scene::Node::IsActiveSelf,
 		"SetActiveSelf", &Scene::Node::SetActiveSelf,

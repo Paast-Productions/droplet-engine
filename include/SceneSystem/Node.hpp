@@ -217,6 +217,8 @@ namespace Droplet::Scene
 		/// @return A const reference to this Node's direct children.
 		[[nodiscard]] const std::vector<std::shared_ptr<Node>> &GetDirectChildren() const noexcept { return m_children; }
 
+		[[nodiscard]] std::shared_ptr<Node> GetChildByName(const std::string &p_name, bool p_recursive = false) const;
+
 		/// @brief Gets the Scene that owns this Node.
 		///
 		/// @return A shared pointer to the Scene, or nullptr if the Node
