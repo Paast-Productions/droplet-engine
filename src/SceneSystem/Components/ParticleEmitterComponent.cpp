@@ -195,6 +195,7 @@ void ParticleEmitterComponent::SortAlongVector(const glm::vec3 &p_vec, int p_ite
 void ParticleEmitterComponent::StartImpl()
 {
 	SetRenderable();
+
 	if (m_playOnAwake)
 		Play();
 }
@@ -229,6 +230,7 @@ void ParticleEmitterComponent::Stop(bool clearParticles)
 {
 	m_playing = false;
 	m_paused = false;
+	m_playInEditor = false;
 	m_systemTime = 0.0f;
 	m_delayElapsed = 0.0f;
 	m_emissionAccumulator = 0.0f;
@@ -718,6 +720,11 @@ void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 
 	if (!m_playing)
 		return;
+
+#ifdef _EDITOR
+	if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode) && !m_playInEditor)
+		return;
+#endif
 
 	if (m_delayElapsed < m_startDelay)
 	{
@@ -1756,12 +1763,23 @@ void ParticleEmitterComponent::RenderUIImpl()
 			SortColorStops(stops);
 	};
 
-	if (Button(m_playing ? "Pause" : "Play"))
+	bool isPlaying = m_playing;
+	if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode))
+		isPlaying = m_playInEditor && isPlaying;
+
+	if (Button(isPlaying ? "Pause" : "Play"))
 	{
-		if (m_playing)
+		if (isPlaying)
+		{
 			Pause();
+			m_playInEditor = false;
+		}
 		else
+		{
 			Play();
+			if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode))
+				m_playInEditor = true;
+		}
 	}
 	SetItemTooltip("Start the emitter, or pause it while it is playing.");
 
