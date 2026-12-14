@@ -368,7 +368,18 @@ void MeshComponent::RenderUIImpl()
 
 		TreePop();
 	}
-	
+
+	BeginDisabled(!m_mesh.IsValid());
+	if (Button("Apply Mesh Transform"))
+	{
+		if (const MeshResource *mesh = m_mesh.Get())
+		{
+			const glm::mat4 meshTransform = mesh->GetTransform();
+			GetOwner()->GetTransform().SetMatrix(meshTransform, Transform::Space::Local);
+		}
+	}
+	EndDisabled();
+
 	PopID();
 #endif
 }
