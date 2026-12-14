@@ -46,7 +46,7 @@
                         }
                     ],
                     "drawLayer": 64,
-                    "id": 2336,
+                    "id": 5958,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -125,7 +125,7 @@
                         }
                     ],
                     "drawLayer": 2,
-                    "id": 2337,
+                    "id": 5959,
                     "name": "Brine UI",
                     "transform": {
                         "position": [
@@ -177,7 +177,7 @@
                                 }
                             ],
                             "drawLayer": 16,
-                            "id": 2339,
+                            "id": 5961,
                             "name": "ConnectionLostText",
                             "transform": {
                                 "position": [
@@ -226,7 +226,7 @@
                                 }
                             ],
                             "drawLayer": 16,
-                            "id": 2340,
+                            "id": 5962,
                             "name": "RetrievingDroneText",
                             "transform": {
                                 "position": [
@@ -289,7 +289,7 @@
                                 }
                             ],
                             "drawLayer": 16,
-                            "id": 2341,
+                            "id": 5963,
                             "name": "DeathBackground",
                             "transform": {
                                 "position": [
@@ -338,7 +338,7 @@
                                 }
                             ],
                             "drawLayer": 16,
-                            "id": 2342,
+                            "id": 5964,
                             "name": "ConnectionLost1Text",
                             "transform": {
                                 "position": [
@@ -407,7 +407,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 2338,
+                    "id": 5960,
                     "name": "DeathScreen",
                     "transform": {
                         "position": [
@@ -453,7 +453,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2343,
+                    "id": 5965,
                     "name": "Headlight",
                     "transform": {
                         "position": [
@@ -499,7 +499,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2344,
+                    "id": 5966,
                     "name": "Headlight",
                     "transform": {
                         "position": [
@@ -562,7 +562,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 2345,
+                    "id": 5967,
                     "name": "SuctionPipe",
                     "transform": {
                         "position": [
@@ -848,7 +848,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2346,
+                    "id": 5968,
                     "name": "Suction Particles",
                     "transform": {
                         "position": [
@@ -894,7 +894,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2347,
+                    "id": 5969,
                     "name": "DroneAmbienceLight",
                     "transform": {
                         "position": [
@@ -920,7 +920,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 16,
-                    "id": 2348,
+                    "id": 5970,
                     "name": "Orthographic drone HUD",
                     "prefab": "Orthographic drone HUD.json",
                     "transform": {
@@ -983,7 +983,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 2378,
+                    "id": 6000,
                     "name": "PipeOverlay",
                     "transform": {
                         "position": [
@@ -1030,9 +1030,9 @@
                         "debugDraw": false,
                         "drawLayerMask": 65287,
                         "overlayCameras": [
-                            2378,
-                            2348,
-                            2338
+                            6000,
+                            5970,
+                            5960
                         ],
                         "postEffects": [],
                         "priority": 0,
@@ -1172,7 +1172,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5}",
+                        "data": "{\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30}",
                         "filepath": "TempControl.lua"
                     },
                     "id": 18,
@@ -1250,7 +1250,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2335,
+            "id": 5957,
             "name": "DroneNew",
             "transform": {
                 "position": [
@@ -1332,7 +1332,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2380,
+                    "id": 6002,
                     "name": "mapMesh",
                     "transform": {
                         "position": [
@@ -1358,7 +1358,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2379,
+            "id": 6001,
             "name": "Map",
             "transform": {
                 "position": [
@@ -1417,7 +1417,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2382,
+                    "id": 6004,
                     "name": "Freeze",
                     "transform": {
                         "position": [
@@ -1521,7 +1521,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2381,
+            "id": 6003,
             "name": "Freeze",
             "transform": {
                 "position": [
@@ -1550,7 +1550,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2384,
+                    "id": 6006,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -1577,7 +1577,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2385,
+                    "id": 6007,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -1604,7 +1604,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2386,
+                    "id": 6008,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -1634,7 +1634,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2388,
+                            "id": 6010,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -1661,7 +1661,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2389,
+                            "id": 6011,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -1688,7 +1688,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2390,
+                            "id": 6012,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -1715,7 +1715,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2391,
+                            "id": 6013,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -1742,7 +1742,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2392,
+                            "id": 6014,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -1769,7 +1769,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2387,
+                    "id": 6009,
                     "name": "StalagmiteGroup",
                     "transform": {
                         "position": [
@@ -1795,7 +1795,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2393,
+                    "id": 6015,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -1825,7 +1825,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2395,
+                            "id": 6017,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -1852,7 +1852,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2396,
+                            "id": 6018,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -1879,7 +1879,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2397,
+                            "id": 6019,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -1906,7 +1906,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2398,
+                            "id": 6020,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -1933,7 +1933,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2399,
+                            "id": 6021,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -1960,7 +1960,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2394,
+                    "id": 6016,
                     "name": "StalagmiteGroup",
                     "transform": {
                         "position": [
@@ -1989,7 +1989,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2401,
+                            "id": 6023,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -2016,7 +2016,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2402,
+                            "id": 6024,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -2043,7 +2043,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2403,
+                            "id": 6025,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -2070,7 +2070,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2404,
+                            "id": 6026,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -2097,7 +2097,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2405,
+                            "id": 6027,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -2124,7 +2124,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2400,
+                    "id": 6022,
                     "name": "StalagmiteGroup",
                     "transform": {
                         "position": [
@@ -2150,7 +2150,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2406,
+                    "id": 6028,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2160,10 +2160,10 @@
                             -15.97585678100586
                         ],
                         "rotation": [
-                            0.965290904045105,
-                            0.20880907773971558,
-                            0.05811762064695358,
-                            0.1457207053899765
+                            0.9652910232543945,
+                            0.20880910754203796,
+                            0.05811762809753418,
+                            0.1457207202911377
                         ],
                         "scale": [
                             0.3260117471218109,
@@ -2177,7 +2177,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2407,
+                    "id": 6029,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2204,7 +2204,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2408,
+                    "id": 6030,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2234,7 +2234,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2410,
+                            "id": 6032,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -2261,7 +2261,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2411,
+                            "id": 6033,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -2288,7 +2288,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2412,
+                            "id": 6034,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -2315,7 +2315,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2413,
+                            "id": 6035,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -2342,7 +2342,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2414,
+                            "id": 6036,
                             "name": "Stalagmite",
                             "prefab": "Stalagmite.json",
                             "transform": {
@@ -2369,7 +2369,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2409,
+                    "id": 6031,
                     "name": "StalagmiteGroup",
                     "transform": {
                         "position": [
@@ -2395,7 +2395,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2415,
+                    "id": 6037,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2422,7 +2422,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2416,
+                    "id": 6038,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2432,10 +2432,10 @@
                             21.988834381103516
                         ],
                         "rotation": [
-                            0.9994943141937256,
+                            0.9994944334030151,
                             0.0,
                             0.0,
-                            0.03179784491658211
+                            0.031797848641872406
                         ],
                         "scale": [
                             0.6370000243186951,
@@ -2449,7 +2449,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2417,
+                    "id": 6039,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2476,7 +2476,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2418,
+                    "id": 6040,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2503,7 +2503,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2419,
+                    "id": 6041,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2530,7 +2530,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2420,
+                    "id": 6042,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2557,7 +2557,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2421,
+                    "id": 6043,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2584,7 +2584,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2422,
+                    "id": 6044,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2594,10 +2594,10 @@
                             60.46546173095703
                         ],
                         "rotation": [
-                            -0.03560983017086983,
-                            0.09853938221931458,
-                            0.003528534434735775,
-                            0.9944896697998047
+                            -0.03560982644557953,
+                            0.09853936731815338,
+                            0.0035285339690744877,
+                            0.9944895505905151
                         ],
                         "scale": [
                             5.520064353942871,
@@ -2611,7 +2611,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2423,
+                    "id": 6045,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2638,7 +2638,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2424,
+                    "id": 6046,
                     "name": "Stalagmite",
                     "prefab": "Stalagmite.json",
                     "transform": {
@@ -2665,7 +2665,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2383,
+            "id": 6005,
             "name": "Stalagmites",
             "transform": {
                 "position": [
@@ -2694,7 +2694,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2426,
+                    "id": 6048,
                     "name": "VolcanoSmallWeak",
                     "prefab": "VolcanoSmallWeak.json",
                     "transform": {
@@ -2721,7 +2721,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2431,
+                    "id": 6053,
                     "name": "VolcanoSmallWeak",
                     "prefab": "VolcanoSmallWeak.json",
                     "transform": {
@@ -2748,7 +2748,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2436,
+                    "id": 6058,
                     "name": "VolcanoSmallWeak",
                     "prefab": "VolcanoSmallWeak.json",
                     "transform": {
@@ -2775,7 +2775,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2441,
+                    "id": 6063,
                     "name": "VolcanoSmallWeak",
                     "prefab": "VolcanoSmallWeak.json",
                     "transform": {
@@ -2802,7 +2802,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2446,
+                    "id": 6068,
                     "name": "VolcanoSmallWeak",
                     "prefab": "VolcanoSmallWeak.json",
                     "transform": {
@@ -2829,7 +2829,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2451,
+                    "id": 6073,
                     "name": "VolcanoSmallWeak",
                     "prefab": "VolcanoSmallWeak.json",
                     "transform": {
@@ -2856,7 +2856,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2456,
+                    "id": 6078,
                     "name": "VolcanoSmallWeak",
                     "prefab": "VolcanoSmallWeak.json",
                     "transform": {
@@ -2883,7 +2883,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2461,
+                    "id": 6083,
                     "name": "VolcanoSmallWeak",
                     "prefab": "VolcanoSmallWeak.json",
                     "transform": {
@@ -2910,7 +2910,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2466,
+                    "id": 6088,
                     "name": "VolcanoSmallWeak",
                     "prefab": "VolcanoSmallWeak.json",
                     "transform": {
@@ -2920,10 +2920,10 @@
                             -46.337913513183594
                         ],
                         "rotation": [
-                            -0.13294705748558044,
-                            0.8428738117218018,
-                            0.35996007919311523,
-                            0.37724989652633667
+                            -0.13294707238674164,
+                            0.8428739309310913,
+                            0.3599601089954376,
+                            0.37724995613098145
                         ],
                         "scale": [
                             1.415010929107666,
@@ -2937,7 +2937,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2471,
+                    "id": 6093,
                     "name": "VolcanoSmallWeak",
                     "prefab": "VolcanoSmallWeak.json",
                     "transform": {
@@ -2964,7 +2964,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2425,
+            "id": 6047,
             "name": "Volcanos",
             "transform": {
                 "position": [
@@ -3062,7 +3062,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"damageScaling\":5,\"outsideTemp\":100,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012}",
+                        "data": "{\"temperatureScaling\":0.050000000745058,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"activeTimeMax\":7,\"overlayGracePeriod\":0.10000000149012,\"temperatureChangeRate\":2,\"outsideTemp\":100,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -3070,7 +3070,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2476,
+            "id": 6098,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -3079,10 +3079,10 @@
                     -114.20114135742188
                 ],
                 "rotation": [
-                    0.9999988675117493,
-                    -1.1805424549038435e-07,
-                    0.0015633796574547887,
-                    -7.459121320607665e-07
+                    0.9999987483024597,
+                    -1.1805423127952963e-07,
+                    0.001563379424624145,
+                    -7.459120183739287e-07
                 ],
                 "scale": [
                     8.802632331848145,
@@ -3168,7 +3168,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"damageScaling\":5,\"outsideTemp\":100,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012}",
+                        "data": "{\"temperatureScaling\":0.050000000745058,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"activeTimeMax\":7,\"overlayGracePeriod\":0.10000000149012,\"temperatureChangeRate\":2,\"outsideTemp\":100,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -3176,7 +3176,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2477,
+            "id": 6099,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -3185,10 +3185,10 @@
                     -122.90802764892578
                 ],
                 "rotation": [
-                    0.9999988675117493,
-                    -1.1806957900262205e-07,
-                    0.0015637477627024055,
-                    -7.459624953298771e-07
+                    0.9999987483024597,
+                    -1.1806956479176733e-07,
+                    0.0015637475298717618,
+                    -7.459623816430394e-07
                 ],
                 "scale": [
                     8.802632331848145,
@@ -3274,7 +3274,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"damageScaling\":5,\"outsideTemp\":100,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012}",
+                        "data": "{\"temperatureScaling\":0.050000000745058,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"activeTimeMax\":7,\"overlayGracePeriod\":0.10000000149012,\"temperatureChangeRate\":2,\"outsideTemp\":100,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -3282,7 +3282,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2478,
+            "id": 6100,
             "name": "Heat",
             "transform": {
                 "position": [
@@ -3291,10 +3291,10 @@
                     -46.03512954711914
                 ],
                 "rotation": [
-                    0.9999988675117493,
-                    -1.181055182541968e-07,
-                    0.0015645449748262763,
-                    -7.462164148819284e-07
+                    0.9999987483024597,
+                    -1.1810550404334208e-07,
+                    0.0015645447419956326,
+                    -7.462163011950906e-07
                 ],
                 "scale": [
                     8.802632331848145,
@@ -3311,7 +3311,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2480,
+                    "id": 6102,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3338,7 +3338,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2484,
+                    "id": 6106,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3365,7 +3365,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2488,
+                    "id": 6110,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3392,7 +3392,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2492,
+                    "id": 6114,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3419,7 +3419,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2496,
+                    "id": 6118,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3446,7 +3446,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2500,
+                    "id": 6122,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3473,7 +3473,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2504,
+                    "id": 6126,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3500,7 +3500,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2508,
+                    "id": 6130,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3527,7 +3527,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2512,
+                    "id": 6134,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3554,7 +3554,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2516,
+                    "id": 6138,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3581,7 +3581,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2520,
+                    "id": 6142,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3608,7 +3608,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2524,
+                    "id": 6146,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3635,7 +3635,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2528,
+                    "id": 6150,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3662,7 +3662,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2532,
+                    "id": 6154,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3689,7 +3689,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2536,
+                    "id": 6158,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3716,7 +3716,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2540,
+                    "id": 6162,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3743,7 +3743,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2544,
+                    "id": 6166,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3770,7 +3770,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2548,
+                    "id": 6170,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3797,7 +3797,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2552,
+                    "id": 6174,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3824,7 +3824,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2556,
+                    "id": 6178,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3851,7 +3851,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2560,
+                    "id": 6182,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3878,7 +3878,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2564,
+                    "id": 6186,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3905,7 +3905,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2568,
+                    "id": 6190,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3932,7 +3932,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2572,
+                    "id": 6194,
                     "name": "Mine",
                     "prefab": "Mine.json",
                     "transform": {
@@ -3992,7 +3992,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2577,
+                            "id": 6199,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -4063,7 +4063,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2578,
+                            "id": 6200,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -4119,7 +4119,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2579,
+                            "id": 6201,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -4145,7 +4145,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2576,
+                    "id": 6198,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -4204,7 +4204,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2581,
+                            "id": 6203,
                             "name": "MineMesh",
                             "transform": {
                                 "position": [
@@ -4275,7 +4275,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2582,
+                            "id": 6204,
                             "name": "MineTrigger",
                             "transform": {
                                 "position": [
@@ -4338,7 +4338,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2583,
+                            "id": 6205,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -4347,9 +4347,9 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9002253413200378,
+                                    0.9002252221107483,
                                     0.0,
-                                    0.4354245960712433,
+                                    0.4354245364665985,
                                     0.0
                                 ],
                                 "scale": [
@@ -4364,7 +4364,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2580,
+                    "id": 6202,
                     "name": "Mine",
                     "transform": {
                         "position": [
@@ -4390,7 +4390,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2479,
+            "id": 6101,
             "name": "mines",
             "transform": {
                 "position": [
@@ -4419,7 +4419,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2585,
+                    "id": 6207,
                     "name": "freeze upgrade",
                     "prefab": "freeze upgrade.json",
                     "transform": {
@@ -4446,7 +4446,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2587,
+                    "id": 6209,
                     "name": "bomb part 1",
                     "prefab": "bomb part 1.json",
                     "transform": {
@@ -4456,8 +4456,8 @@
                             1.072113037109375
                         ],
                         "rotation": [
-                            0.9951211214065552,
-                            -0.0986618772149086,
+                            0.9951210021972656,
+                            -0.0986618623137474,
                             0.0,
                             0.0
                         ],
@@ -4531,7 +4531,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2588,
+                    "id": 6210,
                     "name": "Depth upgrade",
                     "transform": {
                         "position": [
@@ -4557,7 +4557,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2584,
+            "id": 6206,
             "name": "upgrades",
             "transform": {
                 "position": [
@@ -4583,7 +4583,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 2589,
+            "id": 6211,
             "name": "Stone",
             "prefab": "Stone.json",
             "transform": {
@@ -4610,7 +4610,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 2590,
+            "id": 6212,
             "name": "Stone",
             "prefab": "Stone.json",
             "transform": {
@@ -4637,7 +4637,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 2591,
+            "id": 6213,
             "name": "Stone",
             "prefab": "Stone.json",
             "transform": {
@@ -4664,7 +4664,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 2592,
+            "id": 6214,
             "name": "Stone",
             "prefab": "Stone.json",
             "transform": {
@@ -4694,7 +4694,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2594,
+                    "id": 6216,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -4721,7 +4721,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2596,
+                    "id": 6218,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -4748,7 +4748,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2598,
+                    "id": 6220,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -4775,7 +4775,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2600,
+                    "id": 6222,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -4802,7 +4802,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2602,
+                    "id": 6224,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -4829,7 +4829,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2604,
+                    "id": 6226,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -4856,7 +4856,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2606,
+                    "id": 6228,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -4883,7 +4883,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2608,
+                    "id": 6230,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -4910,7 +4910,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2610,
+                    "id": 6232,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -4937,7 +4937,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2612,
+                    "id": 6234,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -4964,7 +4964,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2614,
+                    "id": 6236,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -4991,7 +4991,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2616,
+                    "id": 6238,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -5018,7 +5018,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2618,
+                    "id": 6240,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -5045,7 +5045,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2620,
+                    "id": 6242,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -5072,7 +5072,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2622,
+                    "id": 6244,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -5099,7 +5099,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2624,
+                    "id": 6246,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -5126,7 +5126,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2626,
+                    "id": 6248,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -5153,7 +5153,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2628,
+                    "id": 6250,
                     "name": "Fish_Metal",
                     "prefab": "Fish_Metal.json",
                     "transform": {
@@ -5180,7 +5180,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2630,
+                    "id": 6252,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -5207,7 +5207,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2632,
+                    "id": 6254,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -5234,7 +5234,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2634,
+                    "id": 6256,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -5261,7 +5261,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2636,
+                    "id": 6258,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -5288,7 +5288,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2638,
+                    "id": 6260,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -5315,7 +5315,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2640,
+                    "id": 6262,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -5342,7 +5342,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2642,
+                    "id": 6264,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -5369,7 +5369,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 2644,
+                    "id": 6266,
                     "name": "TinFish",
                     "prefab": "TinFish.json",
                     "transform": {
@@ -5396,7 +5396,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2593,
+            "id": 6215,
             "name": "Fish",
             "transform": {
                 "position": [
@@ -5439,7 +5439,7 @@
                                 "obbOffX0": 0.0,
                                 "obbOffY0": 0.0,
                                 "obbOffZ0": 0.0,
-                                "obbRotX0": 0.5427972674369812,
+                                "obbRotX0": 0.542797327041626,
                                 "obbRotY0": -0.684169352054596,
                                 "obbRotZ0": 5.7686055043859596e-08,
                                 "scaleTriggersWithNode": false
@@ -5506,7 +5506,7 @@
                                 ],
                                 "bursts": [],
                                 "collisionLayerMask": 65535,
-                                "collisionRaycastEnabled": false,
+                                "collisionRaycastEnabled": true,
                                 "collisionRaycastFrequency": 10.0,
                                 "colorOverLifetime": [
                                     {
@@ -5544,8 +5544,8 @@
                                     15.0
                                 ],
                                 "emissionShape": 3,
-                                "fsDisplayName": "Light.FS",
-                                "fsGUID": 5121821445021654134,
+                                "fsDisplayName": "Particle.FS",
+                                "fsGUID": 1836046263311467133,
                                 "gravityModifier": 0.0,
                                 "gsDisplayName": "Particle.GS",
                                 "gsGUID": 698209572438075209,
@@ -5656,13 +5656,13 @@
                                         1.0,
                                         1.0,
                                         1.0,
-                                        1.0
+                                        0.3921568691730499
                                     ],
                                     [
                                         1.0,
                                         1.0,
                                         1.0,
-                                        1.0
+                                        0.7843137383460999
                                     ]
                                 ],
                                 "startDelay": 0.0,
@@ -5725,22 +5725,22 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2647,
+                    "id": 6269,
                     "name": "CurrentHazard",
                     "transform": {
                         "position": [
-                            -4.828571319580078,
-                            -4.800664901733398,
-                            -2.6671981811523438
+                            -3.8806114196777344,
+                            -3.895841598510742,
+                            -3.8295516967773438
                         ],
                         "rotation": [
                             0.9075751900672913,
                             0.25254595279693604,
-                            -0.32317301630973816,
-                            0.08992757648229599
+                            -0.32317304611206055,
+                            0.08992759138345718
                         ],
                         "scale": [
-                            1.0,
+                            0.9999998211860657,
                             1.0,
                             1.0
                         ]
@@ -5751,7 +5751,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2646,
+            "id": 6268,
             "name": "Currents",
             "transform": {
                 "position": [
@@ -5777,7 +5777,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 2648,
+            "id": 6270,
             "name": "TinFish",
             "prefab": "TinFish.json",
             "transform": {
@@ -5860,7 +5860,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2651,
+                    "id": 6273,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -5942,7 +5942,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2653,
+                            "id": 6275,
                             "name": "Door",
                             "transform": {
                                 "position": [
@@ -5968,7 +5968,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2652,
+                    "id": 6274,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -5996,7 +5996,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2654,
+                    "id": 6276,
                     "name": "InteractionButton",
                     "transform": {
                         "position": [
@@ -6059,7 +6059,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2655,
+                    "id": 6277,
                     "name": "PodChain",
                     "transform": {
                         "position": [
@@ -6087,7 +6087,7 @@
                 {
                     "active": true,
                     "data": {
-                        "drone": 2335,
+                        "drone": 5957,
                         "hasTransitionPeriod": false,
                         "reach": 1.0,
                         "targetSceneName": "BoatScene"
@@ -6097,7 +6097,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2650,
+            "id": 6272,
             "name": "DivesitePod",
             "transform": {
                 "position": [
@@ -6128,7 +6128,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2657,
+                    "id": 6279,
                     "name": "RangeLimit",
                     "transform": {
                         "position": [
@@ -6154,7 +6154,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2656,
+            "id": 6278,
             "name": "RangeLimits",
             "transform": {
                 "position": [
@@ -6188,7 +6188,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 2660,
+                            "id": 6282,
                             "name": "Zone",
                             "transform": {
                                 "position": [
@@ -6216,7 +6216,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 2661,
+                            "id": 6283,
                             "name": "Zone",
                             "transform": {
                                 "position": [
@@ -6242,7 +6242,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2659,
+                    "id": 6281,
                     "name": "Range_0",
                     "transform": {
                         "position": [
@@ -6278,7 +6278,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2658,
+            "id": 6280,
             "name": "PlayableArea",
             "transform": {
                 "position": [
@@ -6330,7 +6330,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2664,
+                            "id": 6286,
                             "name": "Light",
                             "transform": {
                                 "position": [
@@ -6339,8 +6339,8 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9659258127212524,
-                                    0.258819043636322,
+                                    0.965925931930542,
+                                    0.2588190734386444,
                                     0.0,
                                     0.0
                                 ],
@@ -6391,7 +6391,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2663,
+                    "id": 6285,
                     "name": "BoatSpotlight",
                     "transform": {
                         "position": [
@@ -6400,10 +6400,10 @@
                             -0.886383056640625
                         ],
                         "rotation": [
-                            0.8236008882522583,
-                            -0.22820036113262177,
-                            -0.5027924180030823,
-                            0.12963862717151642
+                            0.8236007690429688,
+                            -0.22820033133029938,
+                            -0.5027923583984375,
+                            0.12963861227035522
                         ],
                         "scale": [
                             3.704145669937134,
@@ -6440,7 +6440,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2666,
+                            "id": 6288,
                             "name": "Light",
                             "transform": {
                                 "position": [
@@ -6449,10 +6449,10 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9659258127212524,
-                                    0.2588195204734802,
-                                    6.528579632458786e-08,
-                                    1.3359720441030731e-08
+                                    0.9659256935119629,
+                                    0.25881949067115784,
+                                    6.52857892191605e-08,
+                                    1.3359718664673892e-08
                                 ],
                                 "scale": [
                                     1.0000197887420654,
@@ -6501,7 +6501,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2665,
+                    "id": 6287,
                     "name": "BoatSpotlight",
                     "transform": {
                         "position": [
@@ -6578,7 +6578,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2662,
+            "id": 6284,
             "name": "Workshop",
             "transform": {
                 "position": [
@@ -6637,7 +6637,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2668,
+                    "id": 6290,
                     "name": "Sign",
                     "transform": {
                         "position": [
@@ -6686,7 +6686,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2670,
+                            "id": 6292,
                             "name": "Light",
                             "transform": {
                                 "position": [
@@ -6695,10 +6695,10 @@
                                     0.0
                                 ],
                                 "rotation": [
-                                    0.9579716324806213,
-                                    0.2868632972240448,
-                                    6.649048600593233e-07,
-                                    3.764149880680634e-07
+                                    0.9579715132713318,
+                                    0.2868632674217224,
+                                    6.649048032159044e-07,
+                                    3.7641493122464453e-07
                                 ],
                                 "scale": [
                                     1.0000207424163818,
@@ -6747,7 +6747,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2669,
+                    "id": 6291,
                     "name": "BoatSpotlight",
                     "transform": {
                         "position": [
@@ -6773,7 +6773,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2667,
+            "id": 6289,
             "name": "Signs",
             "transform": {
                 "position": [
