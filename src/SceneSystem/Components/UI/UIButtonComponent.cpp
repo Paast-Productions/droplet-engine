@@ -226,7 +226,6 @@ void UIButtonComponent::SetPressedGUID(GUID p_guid)
 nlohmann::json UIButtonComponent::SerializeImpl()
 {
 	nlohmann::json json = UIElementComponent::SerializeImpl();
-	json["pressed"] = m_pressed;
 	json["PressedGUID"] = m_texturePressed.GetGUID();
 	json["texturePressedName"] = m_texturePressedName;
 	return json;
@@ -236,7 +235,8 @@ void UIButtonComponent::DeserializeImpl(const nlohmann::json p_compJson)
 {
 	UIElementComponent::DeserializeImpl(p_compJson);
 
-	if (p_compJson.contains("pressed")) m_pressed = p_compJson["pressed"];
 	if (p_compJson.contains("PressedGUID")) SetPressedGUID(p_compJson["PressedGUID"].get<GUID>());
 	if (p_compJson.contains("texturePressedName")) m_texturePressedName = p_compJson["texturePressedName"];
 }
+
+void Droplet::Scene::UIButtonComponent::ActiveChangedImpl(const bool p_active){}

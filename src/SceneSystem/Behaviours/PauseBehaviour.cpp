@@ -1,0 +1,130 @@
+#include "PauseBehaviour.hpp"
+
+#include "GameInput.hpp"
+#include "Scene.hpp"
+
+void Droplet::Scene::PauseBehaviour::PreUpdateImpl()
+{
+	GameInput &gameInput = GameInput::Get();
+	
+	if (m_enablePausing && gameInput.KeyPressed(Key::KeyEscape))
+	{
+		SetPaused(!m_isPaused);
+	}
+}
+
+void Droplet::Scene::PauseBehaviour::RenderUIImpl()
+{
+#ifdef _EDITOR
+	ImGui::TextUnformatted("Pausing is only possible if the prefab is present in the scene.\nUse this to disable this check completely.");
+		
+	ImGui::Checkbox("Enable pausing", &m_enablePausing);
+	
+	ImGui::Separator();
+	
+	ImGui::TextUnformatted("Pause Menu Prefab");
+	
+	ImGui::PushID("PauseMenuPrefab");
+	
+	const std::string label = m_pauseMenuPrefab.empty()
+		? "Drop prefab here"
+		: std::filesystem::path(m_pauseMenuPrefab).filename().string();
+	
+	ImGui::Button(label.c_str(), ImVec2(ImGui::GetContentRegionAvail().x, 0.0f));
+	
+	if (ImGui::BeginDragDropTarget())
+	{
+		if (const ImGuiPayload *payload = ImGui::AcceptDragDropPayload("PREFAB_PATH"))
+		{
+			if (payload->Data && payload->DataSize > 0)
+			{
+				m_pauseMenuPrefab = static_cast<const char *>(payload->Data);
+			}
+		}
+		ImGui::EndDragDropTarget();
+	}
+	
+	if (ImGui::BeginPopupContextItem("PrefabItem"))
+	{
+		if (ImGui::MenuItem("Clear"))
+		{
+			m_pauseMenuPrefab.clear();
+		}
+		ImGui::EndPopup();
+	}
+	
+	ImGui::PopID();
+#endif
+}
+
+nlohmann::json Droplet::Scene::PauseBehaviour::SerializeImpl()
+{
+	nlohmann::json json;
+	json["pauseMenuPrefab"] = m_pauseMenuPrefab;
+	return json;
+}
+
+void Droplet::Scene::PauseBehaviour::DeserializeImpl(const nlohmann::json p_behJson)
+{
+	if (p_behJson.contains("pauseMenuPrefab"))
+	{
+		m_pauseMenuPrefab = p_behJson["pauseMenuPrefab"].get<std::string>();
+	}
+}
+
+std::shared_ptr<Droplet::Scene::Node> Droplet::Scene::PauseBehaviour::FindPauseMenu() const
+{
+	if (m_pauseMenuPrefab.empty())
+		return nullptr;
+	
+	const auto prefabName = std::filesystem::path(m_pauseMenuPrefab).filename();
+	
+	const auto MatchesPrefab = [&](const Node &p_node)
+	{
+		return p_node.IsPrefab() && std::filesystem::path(p_node.GetPrefabPath()).filename() == prefabName;
+	};
+	
+	for (const auto &weakScene : GetSceneManager()->GetActiveScenes())
+	{
+		auto scene = weakScene.lock();
+		if (!scene)
+			continue;
+		
+		for (const auto &root : scene->GetRoots())
+		{
+			if (MatchesPrefab(*root))
+				return root;
+			
+			for (const auto &child : root->GetChildren(true))
+			{
+				if (MatchesPrefab(*child))
+					return child;
+			}
+		}
+	}
+	return nullptr;
+}
+
+void Droplet::Scene::PauseBehaviour::EnablePausing(bool p_enable)
+{
+	m_enablePausing = p_enable;
+}
+
+void Droplet::Scene::PauseBehaviour::SetPaused(bool p_paused)
+{
+	auto menu = FindPauseMenu();
+	
+	if (p_paused && !menu)
+		return;
+	
+	m_isPaused = p_paused;
+	
+	if (menu)
+	{
+		menu->SetActiveSelf(m_isPaused);
+	}
+	
+	GameInput &gameInput = GameInput::Get();
+	gameInput.LockCursor(!m_isPaused, gameInput.GetCursorX(), gameInput.GetCursorY());
+	EngineFlagsOwner::SetUpdateFlagBits(UpdateFlags::GamePaused, m_isPaused);
+}

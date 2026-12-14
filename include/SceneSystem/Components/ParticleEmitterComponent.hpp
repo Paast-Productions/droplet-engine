@@ -5,6 +5,7 @@
 #include <Resource/Types/Texture2DResource.hpp>
 #include <Resource/Types/ShaderResource.hpp>
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
+#include <SceneSystem/Physics/CollisionLayer.hpp>
 #include <SceneSystem/Serialization/SceneSerializer.hpp>
 
 #include <glm/glm.hpp>
@@ -118,6 +119,9 @@ namespace Droplet::Scene
 			float age = 0.0f;
 			float lifetime = 1.0f;
 			float tileRoll = 0.0f;	///< Random in [0, 1], chosen at spawn to pick a tile from the tile range
+			glm::vec3 lastRaycastPosition = glm::vec3(0.0f);
+			float raycastTimer = 0.0f;
+			bool hasLastRaycastPosition = false;
 		};
 
 		using ScalarCurve = Droplet::Math::Curves::Curve<glm::vec2>;
@@ -148,6 +152,9 @@ namespace Droplet::Scene
 		[[nodiscard]] float GetStartDelay() const { return m_startDelay; }
 		[[nodiscard]] float GetTimeScale() const { return m_timeScale; }
 		[[nodiscard]] float GetUpdateRate() const { return m_updateRate; }
+		[[nodiscard]] bool GetCollisionRaycastEnabled() const { return m_collisionRaycastEnabled; }
+		[[nodiscard]] float GetCollisionRaycastFrequency() const { return m_collisionRaycastFrequency; }
+		[[nodiscard]] CollisionLayer GetCollisionLayerMask() const { return m_collisionLayerMask; }
 		[[nodiscard]] uint32_t GetMaxParticles() const { return m_maxParticles; }
 		[[nodiscard]] float GetEmissionRate() const { return m_emissionRate; }
 		[[nodiscard]] float GetEmissionRateOverDistance() const { return m_emissionRateOverDistance; }
@@ -158,6 +165,9 @@ namespace Droplet::Scene
 		void SetDuration(float duration);
 		void SetTimeScale(float timeScale);
 		void SetUpdateRate(float updatesPerSecond);
+		void SetCollisionRaycastEnabled(bool enabled);
+		void SetCollisionRaycastFrequency(float raycastsPerSecond);
+		void SetCollisionLayerMask(CollisionLayer layerMask) { m_collisionLayerMask = layerMask; }
 		void SetLooping(bool looping);
 		void SetPlayOnAwake(bool playOnAwake);
 		void SetStartDelay(float startDelay);
@@ -322,6 +332,9 @@ namespace Droplet::Scene
 		float m_timeScale = 1.0f;
 		float m_updateRate = 0.0f;
 		float m_updateAccumulator = 0.0f;
+		bool m_collisionRaycastEnabled = false;
+		float m_collisionRaycastFrequency = 10.0f;
+		CollisionLayer m_collisionLayerMask = CollisionLayer::All;
 		float m_delayElapsed = 0.0f;
 		float m_systemTime = 0.0f;
 		float m_emissionAccumulator = 0.0f;

@@ -21,7 +21,7 @@ namespace Droplet::Graphics::Render
 namespace Droplet::Bridge
 {
     /// @brief A mesh to upload. The spans point at CPU-owned data that only has to live until the upload call
-    ///        returns: uploads are synchronous and the receiver keeps its own copy.
+    ///        returns: a copy is kept until upload is complete.
     struct MeshUpload
     {
         GUID id{C_INVALID_GUID};
@@ -90,7 +90,7 @@ namespace Droplet::Bridge
         std::uint64_t revision{0};
     };
 
-    /// @brief What the renderer holds, for the uploader to compare with the rscMan resources.
+    /// @brief Resources the renderer already holds, to be compared with by the uploader to see what needs to be uploaded from the rscMan
     struct ResidentResources
     {
         std::vector<ResidentResource> meshes;

@@ -16,6 +16,8 @@
 
 namespace Droplet::Scene
 {
+    class CameraComponent; // forward declare
+    
     /// @brief Component that attaches a mesh to a Node.
     /// 
     /// an example of a MeshComponent could be a 3D model of a character, an object, or an environment element.
@@ -48,10 +50,17 @@ namespace Droplet::Scene
 
         // Material overrides
 
-        /// @brief Sets the 2D texture resource using its GUID.
+        /// @brief Sets the 2D texture resource using its GUID. Sets m_textureIsTarget to false
         /// @param p_guid GUID identifying the texture resource to load.
         void SetTextureGUID(GUID p_guid);
 
+        /// @brief Shows a camera's render target as a texture
+        /// @note this needs to be done because lua can't handle GUIDs
+        void ShowCamera(const CameraComponent& p_camera, const std::string& p_displayName);
+        /// @brief Puts back a texture replaced by ShowCamera
+        void StopShowingCamera();
+
+        GUID m_textureBeforeCamera = C_INVALID_GUID; ///< the texture ShowCamera replaced
         /// @brief Gets the GUID of the assigned 2D texture resource.
         /// @return GUID of the assigned texture resource, or the invalid GUID if none is assigned.
         [[nodiscard]] GUID GetTextureGUID() const { return m_textureIsTarget ? m_textureTarget : m_2dTexture.GetGUID(); }
@@ -59,6 +68,8 @@ namespace Droplet::Scene
         /// @brief Shows a camera's output (its target id) instead of a texture resource
         void SetTextureTarget(GUID p_targetId, const std::string &p_displayName);
         [[nodiscard]] bool IsTextureRenderTarget() const { return m_textureIsTarget; }
+        
+        
         
         void SetVSGUID(GUID p_guid);
         [[nodiscard]] GUID GetVSGUID() const { return m_shaderData.vs.GetGUID(); }

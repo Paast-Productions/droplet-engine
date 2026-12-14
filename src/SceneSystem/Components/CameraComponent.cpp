@@ -65,7 +65,7 @@ namespace
     /// The renderer's built-in effects, in the order the inspector lists them
     constexpr PostEffect C_POST_EFFECTS[] = {
         PostEffect::Grayscale, PostEffect::Contrast, PostEffect::Invert, PostEffect::Blur, PostEffect::AutoExposure,
-        PostEffect::Noise
+        PostEffect::Noise, PostEffect::Crt
     };
 
     /// What an effect's amount means; nullptr if the effect has no amount
@@ -77,6 +77,7 @@ namespace
         case PostEffect::Blur: return "Radius (px)";
         case PostEffect::AutoExposure: return "Brightness"; // 1 = mid grey
         case PostEffect::Noise: return "Noise";
+        case PostEffect::Crt: return "Crt";
         default: return nullptr;
         }
     }
@@ -279,18 +280,6 @@ std::vector<std::weak_ptr<Node>> CameraComponent::GetOverlayCameras() const
         nodes.push_back(reference.GetTarget());
     }
     return nodes;
-}
-
-void CameraComponent::ResolveReferences(SerializationContext& p_context)
-{
-    for (SceneReference<Node>& reference : m_overlayCameras)
-    {
-        // a saved id that hasn't been resolved yet
-        if (!reference.GetTarget() && reference.serializedID.nodeID != 0)
-        {
-            reference.ResolveReferences(p_context);
-        }
-    }
 }
 
 void CameraComponent::StartImpl()
@@ -729,7 +718,22 @@ void CameraComponent::SetResolution(glm::ivec2 p_resolution)
 void CameraComponent::CullRenderables(
     const std::vector<std::pair<std::shared_ptr<Node>, std::shared_ptr<Component>>>& p_renderables)
 {
+    ZoneScoped;
+    ZoneText(GetOwner()->GetName().c_str(), GetOwner()->GetName().size());
+
     auto visibleComponents = GetOwner()->GetScene()->GetNodesIntersectingFrustum(m_frustum);
+
+    ZoneNamedN(filterRenderablesZone, "Filter Renderables", true);
+
+    std::unordered_set<const Node *> visibleNodes;
+    visibleNodes.reserve(visibleComponents.size());
+    for (const auto &weakNode : visibleComponents)
+    {
+        if (auto sharedNode = weakNode.lock())
+        {
+            visibleNodes.insert(sharedNode.get());
+        }
+    }
 
     // Filter the renderables to only include those that are visible in the camera's frustum
     for (const auto& [node, component] : p_renderables)
@@ -744,18 +748,8 @@ void CameraComponent::CullRenderables(
             continue;
         }
 
-        // Check if the node is in the list of visible components
-        auto it = std::find_if(
-            visibleComponents.begin(),
-            visibleComponents.end(),
-            [&node](const std::weak_ptr<Droplet::Scene::Node>& weakNode)
-            {
-                auto sharedNode = weakNode.lock();
-                return sharedNode && sharedNode == node;
-            }
-        );
-
-        if (it != visibleComponents.end())
+		// Check if the node is visible in the camera's frustum
+        if (visibleNodes.contains(node.get()))
         {
             m_renderData.push_back(component->GetRenderData());
         }
@@ -936,6 +930,18 @@ void CameraComponent::DeserializeImpl(nlohmann::json p_compJson)
     }
 
     m_dirty = true;
+}
+
+void CameraComponent::ResolveReferences(SerializationContext &p_context)
+{
+    for (SceneReference<Node> &reference : m_overlayCameras)
+    {
+        // a saved id that hasn't been resolved yet
+        if (!reference.GetTarget() && reference.serializedID.nodeID != 0)
+        {
+            reference.ResolveReferences(p_context);
+        }
+    }
 }
 
 std::vector<GUID> CameraComponent::GetOverlayTargets() const

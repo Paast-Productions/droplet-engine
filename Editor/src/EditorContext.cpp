@@ -62,12 +62,21 @@ EditorContext::EditorContext(Droplet::Engine &p_engine)
 		}
 	}
 	SetActiveScene(activeScene);
+
+	Common::DrawLayer drawLayerMask = static_cast<Common::DrawLayer>(EditorConfig::LoadInt("Camera.DrawLayerMask", static_cast<uint16_t>(Common::DrawLayer::All)));
+	m_editorCamera.SetDrawLayerMask(drawLayerMask);
+}
+
+EditorContext::~EditorContext()
+{
+	EditorConfig::StoreInt("Camera.DrawLayerMask", static_cast<uint16_t>(m_editorCamera.GetDrawLayerMask()));
 }
 
 void EditorContext::SetActiveScene(std::string p_sceneName)
 {
 	auto &sceneManager = m_engine.GetSceneManager();
 	auto newScene = sceneManager.GetScene(p_sceneName);
+	
 	const auto prefabEditScene = m_prefabEditScene.lock();
 	if (!m_prefabEditPath.empty() && (!prefabEditScene || newScene != prefabEditScene))
 	{

@@ -54,6 +54,7 @@ project "Engine"
         "json",
         "tracy",
         "VulkanMemoryAllocator",
+        "SPIRV-Cross",
         "Jolt",
         "Assimp",
         "SDL",

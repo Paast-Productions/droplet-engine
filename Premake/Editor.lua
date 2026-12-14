@@ -99,6 +99,7 @@ project "Editor"
         "ImGui",
         "ImGuizmo",
         "VulkanMemoryAllocator",
+        "SPIRV-Cross",
         "tracy",
         "IconFontCppHeaders",
         "PortableFileDialogs",

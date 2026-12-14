@@ -31,6 +31,7 @@ namespace Droplet::Graphics::Vulkan
                 { Effect::ApplyExposure, effect.amount, EffectTechnique::Compute, true, StepBufferUse::Reads }
             };
         case Common::PostEffect::Noise: return { { Effect::Noise, effect.amount, EffectTechnique::Fragment } };
+        case Common::PostEffect::Crt: return { { Effect::Crt, effect.amount, EffectTechnique::Fragment } };
         }
         return {};
     }

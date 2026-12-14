@@ -35,6 +35,8 @@ namespace Droplet::IO
 	{
 	public:
 		ShaderCompiler();
+		~ShaderCompiler() = default;
+		
 		ShaderCompiler(const ShaderCompiler &) = delete;
 		ShaderCompiler &operator=(const ShaderCompiler &) = delete;
 		ShaderCompiler(ShaderCompiler &&) = delete;

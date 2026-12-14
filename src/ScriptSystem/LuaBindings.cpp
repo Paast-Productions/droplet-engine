@@ -43,6 +43,8 @@
 #include <algorithm>
 #include <vector>
 
+#include "PauseBehaviour.hpp"
+
 using namespace Droplet::Script;
 using namespace Droplet::Script::Bindings;
 
@@ -110,7 +112,14 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		"GetPlayerComponent", &Scene::Node::GetPlayerComponent,
 		"GetID", &Scene::Node::GetID,
 		"GetTransform", static_cast<Scene::Transform & (Scene::Node:: *)()>(&Scene::Node::GetTransform),
-		"GetParent", &Scene::Node::GetParent,
+		"GetParent",
+		[](Scene::Node &node) -> Scene::Node *
+		{
+			auto parentShared = node.GetParent().lock();
+			if (parentShared)
+				return parentShared.get();
+			return nullptr;
+		},
 		"RemoveChild",
 		[](Scene::Node& p_node, Scene::Node* p_child, sol::optional<bool> p_keepWorldPos, sol::optional<bool> p_makeRoot)
 		{
@@ -208,6 +217,14 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			
 			return nullptr;
 		},
+		"GetPauseBehaviour",
+		[](Scene::Node &node) -> std::shared_ptr<Scene::PauseBehaviour>
+		{
+			auto scene = node.GetScene();
+			if (!scene)
+				return nullptr;
+			return scene->GetBehaviour<Scene::PauseBehaviour>();
+		},
 		"GetAudioEmitter",
 		[](Scene::Node &node, const std::string& p_name)
 		{
@@ -254,6 +271,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetPlayerComponent", "PlayerComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
 		{"GetAudioBehaviour", "AudioBehaviour", {}},
+		{"GetPauseBehaviour", "PauseBehaviour", {}},
 		{"GetTextComponent", "TextComponent", {}},
 		{"GetUIElementComponent", "UIElementComponent", {}},
 		{"GetUIButtonComponent", "UIButtonComponent",{} }

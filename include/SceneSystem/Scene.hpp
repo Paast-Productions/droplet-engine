@@ -223,7 +223,8 @@ namespace Droplet::Scene
         /// that has not been loaded.
         void SetActive(bool p_active);
 
-        [[nodiscard]] std::weak_ptr<Node> FindNodeById(std::uint64_t p_id) const;
+    	[[nodiscard]] std::weak_ptr<Node> FindNodeById(std::uint64_t p_id) const;
+        [[nodiscard]] std::weak_ptr<Node> FindNodeByName(const std::string &p_name) const;
 
     	/// @brief Initializes the octree
     	/// @param p_extents The extent length of the octree

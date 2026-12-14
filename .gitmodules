@@ -52,3 +52,6 @@
 [submodule "External/SDL"]
 	path = External/SDL
 	url = git@github.com:libsdl-org/SDL.git
+[submodule "External/SPIRV-Cross"]
+	path = External/SPIRV-Cross
+	url = https://github.com/KhronosGroup/SPIRV-Cross.git
