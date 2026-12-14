@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "Item.FS",
+            "guid": 1656300073366585003,
+            "loadFlags": 3,
+            "loadSettings": {
+                "shader_type": 1
+            },
+            "sourceName": "Item.FS",
+            "type": 6
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "WhaleCorpse",
+            "guid": 4243065985766476043,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "WhaleCorpse",
+            "type": 1
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "seaMine_base",
+            "guid": 7680149582958023238,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "seaMine_base",
+            "type": 1
+        }
+    ]
+}

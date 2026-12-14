@@ -1,0 +1,20 @@
+{
+    "resources": [
+        {
+            "displayName": "NavigationBase",
+            "guid": 3640286784816954838,
+            "loadFlags": 3,
+            "loadSettings": {
+                "filter": 0,
+                "generate_mipmaps": true,
+                "max_anisotropy": 8.0,
+                "mip_filter": 0,
+                "mip_lod_bias": 0.0,
+                "wrap_u": 2,
+                "wrap_v": 2
+            },
+            "sourceName": "NavigationBase",
+            "type": 1
+        }
+    ]
+}

@@ -1,0 +1,56 @@
+{
+    "active": true,
+    "children": [],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 0,
+                "fsName": "",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "Underwater",
+                "materialGUID": 8102858456146739519,
+                "meshDisplayName": "NormalKelp",
+                "meshGUID": 4377293591607535964,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "kelp_base",
+                "textureGUID": 14395557324987730134,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 0,
+                "vsName": ""
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 1777,
+    "name": "Kelp",
+    "transform": {
+        "position": [
+            5.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.5,
+            1.5,
+            1.5
+        ]
+    },
+    "worldSpace": false
+}

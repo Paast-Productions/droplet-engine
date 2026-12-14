@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "UpgradeTable",
+            "guid": 772515943135333057,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "UpgradeTable",
+            "type": 1
+        }
+    ]
+}

@@ -21,21 +21,39 @@
 #include <tracy/public/tracy/TracyLua.hpp>
 #include <Component.hpp>
 #include <SceneSystem/Components/HealthComponent.hpp>
-#include <SceneSystem/Components/DamageComponent.hpp>
+#include <SceneSystem/Components/HazardComponent.hpp>
+#include <SceneSystem/Components/CollectibleTypeComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
+#include <SceneSystem/Components/PodComponent.hpp>
+#include <SceneSystem/Components/LightComponent.hpp>
 #include <SceneSystem/Behaviour.hpp>
+#include <HealthComponent.hpp>
+#include <HazardComponent.hpp>
+#include <PlayerComponent.hpp>
+#include <CameraComponent.hpp>
+#include <MeshComponent.hpp>
+#include <PhysicsComponent.hpp>
+#include <CollectibleTypeComponent.hpp>
+#include <Behaviour.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/TextComponent.hpp>
+#include <SceneSystem/Components/InteractableComponent.hpp>
+#include <SceneSystem/Components/LadderComponent.hpp>
+#include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
 #include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
+#include <SceneSystem/Components/ParticleEmitterComponent.hpp>
+#include <SceneSystem/Components/NavComponent.hpp>
+#include <SceneSystem/Behaviours/PodBehaviour.hpp>
 
 #include <print>
 #include <filesystem>
@@ -113,11 +131,12 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		"GetID", &Scene::Node::GetID,
 		"GetTransform", static_cast<Scene::Transform & (Scene::Node:: *)()>(&Scene::Node::GetTransform),
 		"GetParent",
-		[](Scene::Node &node) -> Scene::Node *
+		[](Scene::Node &p_node) -> Scene::Node *
 		{
-			auto parentShared = node.GetParent().lock();
-			if (parentShared)
-				return parentShared.get();
+			if (const auto parent = p_node.GetParent().lock())
+			{
+				return parent.get();
+			}
 			return nullptr;
 		},
 		"RemoveChild",
@@ -156,7 +175,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &p_node) -> Scene::Scene *
 		{
 			return p_node.GetScene().get();
-		}, 
+		},
 		"GetCameraComponent",
 		[](Scene::Node &node)
 		{
@@ -172,24 +191,28 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetComponent<Scene::PhysicsComponent>();
 		},
-
 		"GetHealthComponent",
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::HealthComponent>();
 		},
-		"GetDamageComponent",
+		"GetHazardComponent",
 		[](Scene::Node &node)
 		{
-			return node.GetComponent<Scene::DamageComponent>();
+			return node.GetComponent<Scene::HazardComponent>();
 		},
 		"GetPlayerComponent",
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::PlayerComponent>();
 		},
+		"GetLightComponent",
+		[](Scene::Node &p_node)
+		{
+			return p_node.GetComponent<Scene::LightComponent>();
+		},
 		"GetPlayerBehaviour",
-		[](Scene::Node& node) -> std::shared_ptr<Scene::PlayerBehaviour>
+		[](Scene::Node &node) -> std::shared_ptr<Scene::PlayerBehaviour>
 		{
 			auto scene = node.GetScene();
 			if (!scene)
@@ -217,6 +240,31 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			
 			return nullptr;
 		},
+		"GetInteractableComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::InteractableComponent>();
+		},
+		"GetLadderComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::LadderComponent>();
+		},
+		"GetCollectibleTypeComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::CollectibleTypeComponent>();
+		},
+		"GetInteractableComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::InteractableComponent>();
+		},
+		"GetCollectibleTypeComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::CollectibleTypeComponent>();
+		},
 		"GetPauseBehaviour",
 		[](Scene::Node &node) -> std::shared_ptr<Scene::PauseBehaviour>
 		{
@@ -226,29 +274,71 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			return scene->GetBehaviour<Scene::PauseBehaviour>();
 		},
 		"GetAudioEmitter",
-		[](Scene::Node &node, const std::string& p_name)
-		{
-			return node.GetAudioEmitter(p_name).lock();
-		},
-		"GetAudioPlayer",
-		[](Scene::Node &node, const std::string &p_name)
-		{
-			return node.GetAudioPlayer(p_name).lock();
+        [](Scene::Node &node, const std::string& p_name)
+        {
+            return node.GetAudioEmitter(p_name).lock();
+        },
+        "GetAudioPlayer",
+        [](Scene::Node &node, const std::string &p_name)
+        {
+            return node.GetAudioPlayer(p_name).lock();
+        },
+        "GetScriptComponent",
+        [](Scene::Node &node, const std::string &p_name)
+        {
+            auto scripts = node.GetComponents<Scene::ScriptComponent>();
+        
+			for (const auto &script : scripts)
+			{
+				if (script->GetScriptPath() == p_name)
+				{
+					return script;
+				}
+			}
 		},
 		"GetTextComponent",
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::TextComponent>();
+        },	
+		"GetParticleEmitterComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::ParticleEmitterComponent>();
+		},
+		"GetPodComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::PodComponent>();
+		},
+		"GetNavComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::NavComponent>();
 		},
 		"GetUIElementComponent",
 		[](Scene::Node& node)
 		{
 			return node.GetUIElementComponent();
 		},
+		"GetUIQuitComponent",
+		[](Scene::Node& node)
+		{
+			return node.GetComponent<Scene::UIQuitComponent>();
+		},
 		"GetUIButtonComponent",
 		[](Scene::Node &node)
 		{
 			return node.GetUIButtonComponent();
+		},
+		"GetPodBehaviour",
+		[](Scene::Node &node) -> std::shared_ptr<Scene::PodBehaviour>
+		{
+			auto scene = node.GetScene();
+			if (!scene)
+				return nullptr;
+
+			return scene->GetBehaviour<Scene::PodBehaviour>();
 		}
 	);
 
@@ -263,7 +353,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetName", "string", {}},
 		{"GetID", "integer", {}},
 		{"GetTransform", "Transform", {}},
+		{"IsActive", "bool", {} },
+		{"IsActiveSelf", "bool", {} },
+		{"SetActiveSelf", "void", {{ "state", "bool" }} },
 		{"GetParent", "Node", {}},
+		{"GetChildren", "table", {} },
 		{"GetCameraComponent", "CameraComponent", {}},
 		{"GetMeshComponent", "MeshComponent", {}},
 		{"GetPhysicsComponent", "PhysicsComponent", {}},
@@ -273,8 +367,10 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetAudioBehaviour", "AudioBehaviour", {}},
 		{"GetPauseBehaviour", "PauseBehaviour", {}},
 		{"GetTextComponent", "TextComponent", {}},
+		{"GetLightComponent", "LightComponent", {}},
 		{"GetUIElementComponent", "UIElementComponent", {}},
-		{"GetUIButtonComponent", "UIButtonComponent",{} }
+		{"GetUIButtonComponent", "UIButtonComponent",{}},
+		{"GetPodComponent", "PodComponent",{} }
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);
@@ -2173,6 +2269,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 		"MouseReleased", &GameInput::MouseReleased,
 		"GetCursorX", &GameInput::GetCursorX,
 		"GetCursorY", &GameInput::GetCursorY,
+		"HideCursor", &GameInput::HideCursor,
 		// scripts only see mouse movement while the game owns the mouse (locked, no menu open)
 		"GetDeltaMouseX", [](const GameInput& p_input) { return p_input.GameOwnsMouse() ? p_input.GetDeltaMouseX() : 0.0f; },
 		"GetDeltaMouseY", [](const GameInput& p_input) { return p_input.GameOwnsMouse() ? p_input.GetDeltaMouseY() : 0.0f; },

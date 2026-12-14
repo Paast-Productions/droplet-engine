@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "FatGrass",
+            "guid": 3897229123891091484,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Cube.001",
+            "type": 3
+        }
+    ]
+}

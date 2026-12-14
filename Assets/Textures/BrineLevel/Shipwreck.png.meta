@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "Shipwreck",
+            "guid": 10947916968924601967,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "Shipwreck",
+            "type": 1
+        }
+    ]
+}

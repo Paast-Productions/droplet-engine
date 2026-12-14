@@ -68,7 +68,6 @@ function ApplyMouseLook(dt)
 end
 
 function UpdateMovement(dt)
-    tracy.ZoneBeginN("Drone_movement UpdateMovement")
     -- Build the movement input directions
     local inputDirection = Vec3.new(0.0, 0.0, 0.0)
 
@@ -154,27 +153,20 @@ function UpdateMovement(dt)
     local movement = GLM.V3MulF(velocity, dt)
 
     trans:Move(movement, TransformSpace.World)
-
-    tracy.ZoneEnd()
 end
 --
 -- Auto Functions
 --
 
 function OnStart()
-    tracy.ZoneBeginN("Drone_movement OnStart")
-
     print("New Drone_movement")
 	trans = self:GetTransform()
     moveSpeed = 2.5
     mouseSmoothTime = 0.050
     velocity = Vec3.new(0.0, 0.0, 0.0)
-    tracy.ZoneEnd()
 end
 
 function OnUpdate(dt)
-    tracy.ZoneBeginN("Drone_movement OnUpdate")
-
     ApplyMouseLook(dt)
     if Input:KeyPressed(Key.Tab) then
         if (mouseLock == false) then
@@ -185,13 +177,9 @@ function OnUpdate(dt)
     end
 	
     UpdateMovement(dt)
-
-    tracy.ZoneEnd()
 end
 
 function RenderUI()
-    tracy.ZoneBeginN("Drone_movement RenderUI")
-
 	ImGui.Spacing()
     _, mouseSmoothTime = ImGui.DragFloat("Mouse Smoothing (s)", mouseSmoothTime, 0.005, 0.0, 0.3)
     _, acceleration = ImGui.SliderFloat("Acceleration", acceleration, 0.5, 20.0)
@@ -199,6 +187,4 @@ function RenderUI()
     _, drag = ImGui.SliderFloat("Drag", drag, 0.0, 5.0)
 
 	ImGui.Text("Current Move Speed: " .. moveSpeed)
-
-    tracy.ZoneEnd()
 end

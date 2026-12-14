@@ -162,7 +162,7 @@ std::unique_ptr<MeshResource> Droplet::IO::AssimpFormat::LoadMesh(const std::fil
 
 	MeshResource mesh{};
 	mesh.SetMeshData(vertexData, indexData, vertexByteSize, vertexLayout);
-		
+
 	s_importer.FreeScene();
 
 	mesh.GenerateBVH();

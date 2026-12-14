@@ -1,0 +1,3456 @@
+{
+    "name": "Divesite22",
+    "octreeExt": 500.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
+    "roots": [
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 583,
+            "name": "Pod",
+            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Pod.json",
+            "transform": {
+                "position": [
+                    -27.638080596923828,
+                    -40.830928802490234,
+                    51.54881286621094
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 33,
+            "drawLayer": 1,
+            "id": 596,
+            "name": "Drone",
+            "prefab": "Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\Build\\Target\\release\\Editor\\GameData\\Prefabs\\Drone.json",
+            "transform": {
+                "position": [
+                    -26.418123245239258,
+                    -36.43571472167969,
+                    51.375282287597656
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0000039339065552,
+                    1.0000039339065552
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 4700928726894490275,
+                                        "fsName": "Screen.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Geyser",
+                                        "meshGUID": 15770750368057616550,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "Geyser",
+                                        "textureGUID": 1546286907408242686,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 608,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.5,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": false,
+                                    "data": {
+                                        "fs": 4700928726894490275,
+                                        "fsName": "Screen.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 17470227938033865898,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "collisionLayerMask": 32,
+                                        "numAabb": 0,
+                                        "numObb": 1,
+                                        "numSphere": 0,
+                                        "obbExtX0": 1.0,
+                                        "obbExtY0": 4.0,
+                                        "obbExtZ0": 1.0,
+                                        "obbOffX0": 0.0,
+                                        "obbOffY0": 0.0,
+                                        "obbOffZ0": 0.0,
+                                        "obbRotX0": 0.0,
+                                        "obbRotY0": -0.0,
+                                        "obbRotZ0": 0.0
+                                    },
+                                    "id": 5,
+                                    "type": "TriggerComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "damage": 1.0,
+                                        "direction": [
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ],
+                                        "zone": 1
+                                    },
+                                    "id": 4,
+                                    "type": "HazardComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"outsideTemp\":100,\"inactiveTimeMax\":0,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMin\":0}",
+                                        "filepath": "Heat.lua"
+                                    },
+                                    "id": 6,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 609,
+                            "name": "Heat",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    4.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    4.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 611,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 612,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 613,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 614,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 615,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 616,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "{\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}},\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"velRange\":{\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5},\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5}},\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232}}",
+                                        "filepath": "HazardEffect.lua"
+                                    },
+                                    "id": 1,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 610,
+                            "name": "Heat ParticleSystem",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    1.07149338722229,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    0.9999991059303284,
+                                    0.9999997019767761,
+                                    0.9999983906745911
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 607,
+                    "name": "VolcanoWeak",
+                    "transform": {
+                        "position": [
+                            -5.62677001953125,
+                            18.8525447845459,
+                            171.79103088378906
+                        ],
+                        "rotation": [
+                            0.9770439863204956,
+                            0.1579473912715912,
+                            -0.022814569994807243,
+                            -0.14112825691699982
+                        ],
+                        "scale": [
+                            0.650000810623169,
+                            0.6500006318092346,
+                            0.6499996185302734
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 4700928726894490275,
+                                        "fsName": "Screen.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Geyser",
+                                        "meshGUID": 15770750368057616550,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "Geyser",
+                                        "textureGUID": 1546286907408242686,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 618,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.5,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": false,
+                                    "data": {
+                                        "fs": 4700928726894490275,
+                                        "fsName": "Screen.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 17470227938033865898,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "collisionLayerMask": 32,
+                                        "numAabb": 0,
+                                        "numObb": 1,
+                                        "numSphere": 0,
+                                        "obbExtX0": 1.0,
+                                        "obbExtY0": 4.0,
+                                        "obbExtZ0": 1.0,
+                                        "obbOffX0": 0.0,
+                                        "obbOffY0": 0.0,
+                                        "obbOffZ0": 0.0,
+                                        "obbRotX0": 0.0,
+                                        "obbRotY0": -0.0,
+                                        "obbRotZ0": 0.0
+                                    },
+                                    "id": 5,
+                                    "type": "TriggerComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "damage": 1.0,
+                                        "direction": [
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ],
+                                        "zone": 1
+                                    },
+                                    "id": 4,
+                                    "type": "HazardComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"outsideTemp\":100,\"inactiveTimeMax\":0,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMin\":0}",
+                                        "filepath": "Heat.lua"
+                                    },
+                                    "id": 6,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 619,
+                            "name": "Heat",
+                            "transform": {
+                                "position": [
+                                    -0.0002384185791015625,
+                                    4.054985046386719,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    4.0,
+                                    1.0000001192092896
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 621,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 622,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 623,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 624,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 625,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 626,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "{\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}},\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"velRange\":{\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5},\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5}},\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232}}",
+                                        "filepath": "HazardEffect.lua"
+                                    },
+                                    "id": 1,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 620,
+                            "name": "Heat ParticleSystem",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    1.07149338722229,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    0.9999991059303284,
+                                    0.9999997019767761,
+                                    0.9999983906745911
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 617,
+                    "name": "VolcanoWeak",
+                    "transform": {
+                        "position": [
+                            -15.677238464355469,
+                            21.681833267211914,
+                            188.357177734375
+                        ],
+                        "rotation": [
+                            0.1871412843465805,
+                            0.0,
+                            0.0,
+                            0.9823330044746399
+                        ],
+                        "scale": [
+                            0.6750015616416931,
+                            0.6750016808509827,
+                            0.675000011920929
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 4700928726894490275,
+                                        "fsName": "Screen.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Geyser",
+                                        "meshGUID": 15770750368057616550,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "Geyser",
+                                        "textureGUID": 1546286907408242686,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 628,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.5,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": false,
+                                    "data": {
+                                        "fs": 4700928726894490275,
+                                        "fsName": "Screen.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 17470227938033865898,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "collisionLayerMask": 32,
+                                        "numAabb": 0,
+                                        "numObb": 1,
+                                        "numSphere": 0,
+                                        "obbExtX0": 1.0,
+                                        "obbExtY0": 4.0,
+                                        "obbExtZ0": 1.0,
+                                        "obbOffX0": 0.0,
+                                        "obbOffY0": 0.0,
+                                        "obbOffZ0": 0.0,
+                                        "obbRotX0": 0.0,
+                                        "obbRotY0": -0.0,
+                                        "obbRotZ0": 0.0
+                                    },
+                                    "id": 5,
+                                    "type": "TriggerComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "damage": 1.0,
+                                        "direction": [
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ],
+                                        "zone": 1
+                                    },
+                                    "id": 4,
+                                    "type": "HazardComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"outsideTemp\":100,\"inactiveTimeMax\":0,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMin\":0}",
+                                        "filepath": "Heat.lua"
+                                    },
+                                    "id": 6,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 629,
+                            "name": "Heat",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    4.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    4.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 631,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 632,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 633,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 634,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 635,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 636,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "{\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}},\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"velRange\":{\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5},\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5}},\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232}}",
+                                        "filepath": "HazardEffect.lua"
+                                    },
+                                    "id": 1,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 630,
+                            "name": "Heat ParticleSystem",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    1.07149338722229,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    0.9999991059303284,
+                                    0.9999997019767761,
+                                    0.9999983906745911
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 627,
+                    "name": "VolcanoWeak",
+                    "transform": {
+                        "position": [
+                            -18.272872924804688,
+                            17.57731056213379,
+                            186.05555725097656
+                        ],
+                        "rotation": [
+                            0.8206030130386353,
+                            0.1647060662508011,
+                            -0.10769259929656982,
+                            -0.5365490317344666
+                        ],
+                        "scale": [
+                            0.5750017166137695,
+                            0.5750006437301636,
+                            0.5750002861022949
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 4700928726894490275,
+                                        "fsName": "Screen.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Geyser",
+                                        "meshGUID": 15770750368057616550,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "Geyser",
+                                        "textureGUID": 1546286907408242686,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 638,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.5,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": false,
+                                    "data": {
+                                        "fs": 4700928726894490275,
+                                        "fsName": "Screen.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 17470227938033865898,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "collisionLayerMask": 32,
+                                        "numAabb": 0,
+                                        "numObb": 1,
+                                        "numSphere": 0,
+                                        "obbExtX0": 1.0,
+                                        "obbExtY0": 4.0,
+                                        "obbExtZ0": 1.0,
+                                        "obbOffX0": 0.0,
+                                        "obbOffY0": 0.0,
+                                        "obbOffZ0": 0.0,
+                                        "obbRotX0": 0.0,
+                                        "obbRotY0": -0.0,
+                                        "obbRotZ0": 0.0
+                                    },
+                                    "id": 5,
+                                    "type": "TriggerComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "damage": 1.0,
+                                        "direction": [
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ],
+                                        "zone": 1
+                                    },
+                                    "id": 4,
+                                    "type": "HazardComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"outsideTemp\":100,\"inactiveTimeMax\":0,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMin\":0}",
+                                        "filepath": "Heat.lua"
+                                    },
+                                    "id": 6,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 639,
+                            "name": "Heat",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    4.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    4.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 641,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 642,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 643,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 644,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 645,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 646,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "{\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}},\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"velRange\":{\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5},\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5}},\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232}}",
+                                        "filepath": "HazardEffect.lua"
+                                    },
+                                    "id": 1,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 640,
+                            "name": "Heat ParticleSystem",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    1.07149338722229,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    0.9999991059303284,
+                                    0.9999997019767761,
+                                    0.9999983906745911
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 637,
+                    "name": "VolcanoWeak",
+                    "transform": {
+                        "position": [
+                            21.119783401489258,
+                            7.599521636962891,
+                            194.3921661376953
+                        ],
+                        "rotation": [
+                            -0.0012331929756328464,
+                            -0.0064456830732524395,
+                            0.9821646213531494,
+                            0.18790847063064575
+                        ],
+                        "scale": [
+                            1.000001072883606,
+                            1.000001072883606,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 4700928726894490275,
+                                        "fsName": "Screen.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Geyser",
+                                        "meshGUID": 15770750368057616550,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "Geyser",
+                                        "textureGUID": 1546286907408242686,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 648,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.5,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": false,
+                                    "data": {
+                                        "fs": 4700928726894490275,
+                                        "fsName": "Screen.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 17470227938033865898,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "collisionLayerMask": 32,
+                                        "numAabb": 0,
+                                        "numObb": 1,
+                                        "numSphere": 0,
+                                        "obbExtX0": 1.0,
+                                        "obbExtY0": 4.0,
+                                        "obbExtZ0": 1.0,
+                                        "obbOffX0": 0.0,
+                                        "obbOffY0": 0.0,
+                                        "obbOffZ0": 0.0,
+                                        "obbRotX0": 0.0,
+                                        "obbRotY0": -0.0,
+                                        "obbRotZ0": 0.0
+                                    },
+                                    "id": 5,
+                                    "type": "TriggerComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "damage": 1.0,
+                                        "direction": [
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ],
+                                        "zone": 1
+                                    },
+                                    "id": 4,
+                                    "type": "HazardComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"outsideTemp\":100,\"inactiveTimeMax\":0,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMin\":0}",
+                                        "filepath": "Heat.lua"
+                                    },
+                                    "id": 6,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 649,
+                            "name": "Heat",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    4.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    4.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 651,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 652,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 653,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 654,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 655,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 656,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "{\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}},\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"velRange\":{\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5},\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5}},\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232}}",
+                                        "filepath": "HazardEffect.lua"
+                                    },
+                                    "id": 1,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 650,
+                            "name": "Heat ParticleSystem",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    1.07149338722229,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    0.9999991059303284,
+                                    0.9999997019767761,
+                                    0.9999983906745911
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 647,
+                    "name": "VolcanoWeak",
+                    "transform": {
+                        "position": [
+                            21.523120880126953,
+                            5.864660263061523,
+                            233.55630493164063
+                        ],
+                        "rotation": [
+                            0.6803544759750366,
+                            0.0,
+                            0.0,
+                            -0.7328832149505615
+                        ],
+                        "scale": [
+                            1.000001072883606,
+                            1.000001072883606,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 4700928726894490275,
+                                        "fsName": "Screen.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Geyser",
+                                        "meshGUID": 15770750368057616550,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "Geyser",
+                                        "textureGUID": 1546286907408242686,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 658,
+                            "name": "Mesh",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.5,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": false,
+                                    "data": {
+                                        "fs": 4700928726894490275,
+                                        "fsName": "Screen.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Cube",
+                                        "meshGUID": 17470227938033865898,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "collisionLayerMask": 32,
+                                        "numAabb": 0,
+                                        "numObb": 1,
+                                        "numSphere": 0,
+                                        "obbExtX0": 1.0,
+                                        "obbExtY0": 4.0,
+                                        "obbExtZ0": 1.0,
+                                        "obbOffX0": 0.0,
+                                        "obbOffY0": 0.0,
+                                        "obbOffZ0": 0.0,
+                                        "obbRotX0": 0.0,
+                                        "obbRotY0": -0.0,
+                                        "obbRotZ0": 0.0
+                                    },
+                                    "id": 5,
+                                    "type": "TriggerComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "damage": 1.0,
+                                        "direction": [
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ],
+                                        "zone": 1
+                                    },
+                                    "id": 4,
+                                    "type": "HazardComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"outsideTemp\":100,\"inactiveTimeMax\":0,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMin\":0}",
+                                        "filepath": "Heat.lua"
+                                    },
+                                    "id": 6,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 659,
+                            "name": "Heat",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    4.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    4.0,
+                                    1.0
+                                ]
+                            }
+                        },
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 661,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 662,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 663,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 664,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 665,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "fs": 4700928726894490275,
+                                                "fsName": "Screen.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "meshDisplayName": "Particle",
+                                                "meshGUID": 1127962353778719569,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "White",
+                                                "textureGUID": 13855953862202670664,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 4,
+                                    "id": 666,
+                                    "name": "Heat Particle",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    }
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "{\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}},\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"velRange\":{\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5},\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5}},\"space\":0,\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232}}",
+                                        "filepath": "HazardEffect.lua"
+                                    },
+                                    "id": 1,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 660,
+                            "name": "Heat ParticleSystem",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    1.07149338722229,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    0.9999991059303284,
+                                    0.9999997019767761,
+                                    0.9999983906745911
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 657,
+                    "name": "VolcanoSmall",
+                    "transform": {
+                        "position": [
+                            23.914505004882813,
+                            2.4566287994384766,
+                            248.4414825439453
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    }
+                },
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "fs": 9759910495874114300,
+                                        "fsName": "FreezeZone.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "meshDisplayName": "Sphere",
+                                        "meshGUID": 4479448817565862415,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "Freeze_Transperency_color",
+                                        "textureGUID": 8122894306574146974,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": true,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "aabbExtX0": 4.800000190734863,
+                                        "aabbExtY0": 3.9000000953674316,
+                                        "aabbExtZ0": 9.300000190734863,
+                                        "aabbOffX0": 0.0,
+                                        "aabbOffY0": 0.0,
+                                        "aabbOffZ0": 0.0,
+                                        "collisionLayerMask": 65535,
+                                        "numAabb": 1,
+                                        "numObb": 0,
+                                        "numSphere": 0
+                                    },
+                                    "id": 4,
+                                    "type": "TriggerComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "damage": 1.0,
+                                        "direction": [
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ],
+                                        "zone": 1
+                                    },
+                                    "id": 5,
+                                    "type": "HazardComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": ""
+                                    },
+                                    "id": 6,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 668,
+                            "name": "Freeze",
+                            "transform": {
+                                "position": [
+                                    5.960464477539063e-08,
+                                    2.9103830456733704e-11,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    0.0,
+                                    -0.0,
+                                    1.0,
+                                    -0.0
+                                ],
+                                "scale": [
+                                    -1.0,
+                                    -0.99998939037323,
+                                    -1.0
+                                ]
+                            }
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "fs": 9759910495874114300,
+                                "fsName": "FreezeZone.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "meshDisplayName": "Sphere",
+                                "meshGUID": 4479448817565862415,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "Freeze_Transperency_color",
+                                "textureGUID": 8122894306574146974,
+                                "textureIsRenderTarget": false,
+                                "transparent": true,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "aabbExtX0": 4.800000190734863,
+                                "aabbExtY0": 3.9000000953674316,
+                                "aabbExtZ0": 9.300000190734863,
+                                "aabbOffX0": 0.0,
+                                "aabbOffY0": 0.0,
+                                "aabbOffZ0": 0.0,
+                                "collisionLayerMask": 65535,
+                                "numAabb": 1,
+                                "numObb": 1,
+                                "numSphere": 0,
+                                "obbExtX0": 96.38604736328125,
+                                "obbExtY0": 61.60670852661133,
+                                "obbExtZ0": 109.09617614746094,
+                                "obbOffX0": 0.0,
+                                "obbOffY0": 0.0,
+                                "obbOffZ0": 0.0,
+                                "obbRotX0": 0.0,
+                                "obbRotY0": -0.0,
+                                "obbRotZ0": 0.0
+                            },
+                            "id": 4,
+                            "type": "TriggerComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "damage": 1.0,
+                                "direction": [
+                                    0.0,
+                                    0.0,
+                                    1.0
+                                ],
+                                "zone": 1
+                            },
+                            "id": 5,
+                            "type": "HazardComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": "Freeze.lua"
+                            },
+                            "id": 6,
+                            "type": "ScriptComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 667,
+                    "name": "Freeze",
+                    "transform": {
+                        "position": [
+                            23.805282592773438,
+                            5.5814619064331055,
+                            152.08493041992188
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            96.38604736328125,
+                            61.60670852661133,
+                            109.09617614746094
+                        ]
+                    }
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 1,
+            "id": 605,
+            "name": "Map",
+            "transform": {
+                "position": [
+                    -22.15082550048828,
+                    -19.758644104003906,
+                    -249.05191040039063
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            }
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Divesite2",
+                        "meshGUID": 14885139381323770206,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Divesite2",
+                        "textureGUID": 7934478325690915029,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "h": 0.0,
+                        "halfExtentsX": 0.0,
+                        "halfExtentsY": 0.0,
+                        "halfExtentsZ": 0.0,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 14885139381323770206,
+                        "motionType": 0,
+                        "offsetX": 0.0,
+                        "offsetY": 0.0,
+                        "offsetZ": 0.0,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 4
+                    },
+                    "id": 2,
+                    "type": "PhysicsComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 606,
+            "name": "mapMesh",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    -13.888397216796875
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.20000000298023224,
+                    0.20000000298023224,
+                    0.20000000298023224
+                ]
+            }
+        }
+    ],
+    "version": 1
+}

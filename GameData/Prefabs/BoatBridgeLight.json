@@ -1,0 +1,97 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.8941176533699036,
+                            0.6392157077789307
+                        ],
+                        "innerAngle": 60.0,
+                        "intensity": 1.0,
+                        "outerAngle": 89.0,
+                        "range": 10.0,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 470,
+            "name": "SpotLight",
+            "transform": {
+                "position": [
+                    4.106937012693379e-12,
+                    0.0,
+                    0.052816152572631836
+                ],
+                "rotation": [
+                    1.0,
+                    2.9802322387695313e-08,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0000001192092896,
+                    1.0000001192092896
+                ]
+            }
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "fs": 13680123319807966343,
+                "fsName": "Base.FS",
+                "gs": 0,
+                "gsName": "",
+                "meshDisplayName": "Wall_Lamp",
+                "meshGUID": 16838197134552661534,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "WallLamp",
+                "textureGUID": 5818360496612006174,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 469,
+    "name": "BoatBridgeLight",
+    "transform": {
+        "position": [
+            -1.3516198160701265e-09,
+            1.7000000476837158,
+            -0.5793396234512329
+        ],
+        "rotation": [
+            -4.371138828673793e-08,
+            0.0,
+            1.0,
+            5.960464477539063e-08
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    }
+}

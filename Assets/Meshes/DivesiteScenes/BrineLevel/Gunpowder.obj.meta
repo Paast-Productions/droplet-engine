@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Gunpowder",
+            "guid": 2208644655644570476,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Gunpowder",
+            "type": 3
+        }
+    ]
+}

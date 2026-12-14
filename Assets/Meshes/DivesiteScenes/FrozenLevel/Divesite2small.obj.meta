@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Divesite2",
+            "guid": 3907574364783263975,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Divesite2",
+            "type": 3
+        }
+    ]
+}

@@ -1,0 +1,78 @@
+{
+    "active": true,
+    "children": [],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 0,
+                "fsName": "",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "Underwater",
+                "materialGUID": 8102858456146739519,
+                "meshDisplayName": "Ribcage",
+                "meshGUID": 1815136682044988145,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "Bone",
+                "textureGUID": 7164848427476581689,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 0,
+                "vsName": ""
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "friction": 0.20000000298023224,
+                "h": 0.0,
+                "halfExtentsX": 0.0,
+                "halfExtentsY": 0.0,
+                "halfExtentsZ": 0.0,
+                "layer": 0,
+                "mass": 1.0,
+                "meshGUID": 1815136682044988145,
+                "motionType": 0,
+                "offsetX": 0.0,
+                "offsetY": 0.0,
+                "offsetZ": 0.0,
+                "r": 0.0,
+                "restitution": 0.0,
+                "shapeType": 5
+            },
+            "id": 2,
+            "type": "PhysicsComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 311,
+    "name": "Ribcage",
+    "transform": {
+        "position": [
+            110.01121520996094,
+            -4.549387454986572,
+            166.7424774169922
+        ],
+        "rotation": [
+            -0.4062477648258209,
+            -0.21589596569538116,
+            0.8814224600791931,
+            0.10698652267456055
+        ],
+        "scale": [
+            2.4100139141082764,
+            2.410188913345337,
+            2.4102165699005127
+        ]
+    },
+    "worldSpace": false
+}

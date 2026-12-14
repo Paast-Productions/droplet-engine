@@ -14,13 +14,18 @@ project "Game"
     defines{ 
         "IMGUI_DISABLE",
         "_GAME",
-		"TRACY_ENABLE", 
-		"TRACY_ON_DEMAND",
-		"TRACY_FIBERS",
-		"TRACY_MEMORY",
         "GLM_ENABLE_EXPERIMENTAL",
         "ROOT_PATH=" .. AddQuotation(rootPath)
 	}
+
+    if not _OPTIONS["game"] then
+        defines{
+            "TRACY_ENABLE", 
+            "TRACY_ON_DEMAND",
+            "TRACY_FIBERS",
+            "TRACY_MEMORY"
+        }
+    end
 
     if _TARGET_OS == "windows" then
 

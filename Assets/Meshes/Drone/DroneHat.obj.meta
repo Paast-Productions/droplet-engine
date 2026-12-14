@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "DroneHat",
+            "guid": 7579230180171768502,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "DroneHat",
+            "type": 3
+        }
+    ]
+}

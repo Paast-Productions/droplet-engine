@@ -140,12 +140,12 @@ public float4 apply(float4 color, float2 uv, Parameters parameters)
 // Yoinked and modified from https://github.com/hanachiru/wt-crt-effect/blob/main/shaders/crt.hlsl
 // CRT settings
 static const float2 RESOLUTION = float2(1920.0 / 2.0, 1080.0 / 2.0); //Presumes resolution of the camera
-static const float FISHEYE_STRENGTH = 0.05;     // Fisheye bulge. 0 = flat, ~0.5 = strong sphere
+static const float FISHEYE_STRENGTH = 0.02;     // Fisheye bulge. 0 = flat, ~0.5 = strong sphere
 static const float ZOOM = 1.00;                 // Shrink to compensate for edge clipping (0.85-1.0). Higher = narrower bezel
 static const float SCANLINE_STRENGTH = 0.40;    // Scanline intensity 0..1 (higher = more pronounced)
-static const float SCANLINE_DENSITY = 0.6;      // Scanline density (smaller = thicker, more visible)
+static const float SCANLINE_DENSITY = 0.8;      // Scanline density (smaller = thicker, more visible)
 static const float SCANLINE_DRIFT = 0.02;       // Time-varying scanline frequency; makes the moire rings drift/breathe. 0 = static
-static const float SCANLINE_DRIFT_SPEED = 0.04; // Speed of the breathing wobble. Lower = slower
+static const float SCANLINE_DRIFT_SPEED = 0.02; // Speed of the breathing wobble. Lower = slower
 static const float SATURATION = 1.0;           // Saturation. 1 = unchanged, >1 = more vivid
 static const float MASK_STRENGTH = 0.00;        // Aperture-grille (RGB stripe) strength 0..1
 static const float CHROMA_OFFSET = 0.0;      // Chromatic aberration (RGB shift)
@@ -153,10 +153,10 @@ static const float BLUR_AMOUNT = 0.50;          // Soft focus. 0 = sharp, 1 = fu
 static const float BLUR_RADIUS = 1.1;           // Blur kernel radius, in pixels
 static const float VIGNETTE_POWER = 0.22;       // Vignette strength
 static const float VIGNETTE_MIN = 0.70;         // Floor brightness at the edges (higher = brighter)
-static const float FLICKER_AMOUNT = 0.03;       // Brightness flicker
+static const float FLICKER_AMOUNT = 0.01;       // Brightness flicker
 static const float GRAIN_AMOUNT = 0.06;         // Film noise amount
 static const float BLOOM_AMOUNT = 0.00;         // Phosphor glow (bleed)
-static const float BRIGHTNESS = 1.32;           // Overall brightness compensation (offsets the losses above)
+static const float BRIGHTNESS = 1.10;           // Overall brightness compensation (offsets the losses above)
 static const float SCREEN_GRAY = 0.05;          // Screen black level. 0 = pure black background, higher = grayer
 
 static const float PI = 3.14159265;

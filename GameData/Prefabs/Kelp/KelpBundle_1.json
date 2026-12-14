@@ -1,0 +1,812 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18712,
+            "name": "VeryTallKelp",
+            "prefab": "Kelp\\VeryTallKelp.json",
+            "transform": {
+                "position": [
+                    -0.913027286529541,
+                    1.0,
+                    -0.8139481544494629
+                ],
+                "rotation": [
+                    0.9542403221130371,
+                    0.0,
+                    -0.2990407645702362,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18713,
+            "name": "VeryTallKelp",
+            "prefab": "Kelp\\VeryTallKelp.json",
+            "transform": {
+                "position": [
+                    -0.6489753723144531,
+                    0.0,
+                    -0.7827672958374023
+                ],
+                "rotation": [
+                    0.9128342866897583,
+                    2.2052560666452337e-08,
+                    0.408330500125885,
+                    2.2052560666452337e-08
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18714,
+            "name": "TallKelp",
+            "prefab": "Kelp\\TallKelp.json",
+            "transform": {
+                "position": [
+                    -0.4232306480407715,
+                    -0.09805178642272949,
+                    -0.7532386779785156
+                ],
+                "rotation": [
+                    0.9702957272529602,
+                    0.0,
+                    -0.24192188680171967,
+                    0.0
+                ],
+                "scale": [
+                    0.21428576111793518,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18715,
+            "name": "VeryTallKelp",
+            "prefab": "Kelp\\VeryTallKelp.json",
+            "transform": {
+                "position": [
+                    -0.19043827056884766,
+                    1.0,
+                    -0.7032532691955566
+                ],
+                "rotation": [
+                    0.9265286326408386,
+                    0.0,
+                    0.3762242794036865,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18716,
+            "name": "VeryTallKelp",
+            "prefab": "Kelp\\VeryTallKelp.json",
+            "transform": {
+                "position": [
+                    0.07771873474121094,
+                    0.14567697048187256,
+                    -0.5733804702758789
+                ],
+                "rotation": [
+                    0.9900237321853638,
+                    0.0,
+                    -0.14090140163898468,
+                    0.0
+                ],
+                "scale": [
+                    0.21428576111793518,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18717,
+            "name": "TallKelp",
+            "prefab": "Kelp\\TallKelp.json",
+            "transform": {
+                "position": [
+                    0.3653111457824707,
+                    1.0000009536743164,
+                    -0.7014908790588379
+                ],
+                "rotation": [
+                    0.9961947202682495,
+                    0.0,
+                    -0.08715573698282242,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18718,
+            "name": "TallKelp",
+            "prefab": "Kelp\\TallKelp.json",
+            "transform": {
+                "position": [
+                    0.6067023277282715,
+                    1.0,
+                    -0.671597957611084
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18719,
+            "name": "VeryTallKelp",
+            "prefab": "Kelp\\VeryTallKelp.json",
+            "transform": {
+                "position": [
+                    0.8868288993835449,
+                    1.0000009536743164,
+                    -0.8053488731384277
+                ],
+                "rotation": [
+                    0.9952273964881897,
+                    0.0,
+                    0.09758289903402328,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18720,
+            "name": "TallKelp",
+            "prefab": "Kelp\\TallKelp.json",
+            "transform": {
+                "position": [
+                    -0.8817386627197266,
+                    1.0000009536743164,
+                    -0.3857388496398926
+                ],
+                "rotation": [
+                    0.9890158772468567,
+                    0.0,
+                    0.14780940115451813,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18721,
+            "name": "VeryTallKelp",
+            "prefab": "Kelp\\VeryTallKelp.json",
+            "transform": {
+                "position": [
+                    -0.5897889137268066,
+                    -0.16956782341003418,
+                    -0.41064882278442383
+                ],
+                "rotation": [
+                    0.9912155866622925,
+                    0.0,
+                    -0.132256418466568,
+                    0.0
+                ],
+                "scale": [
+                    0.21428576111793518,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18722,
+            "name": "TallKelp",
+            "prefab": "Kelp\\TallKelp.json",
+            "transform": {
+                "position": [
+                    -0.3547186851501465,
+                    0.5511084794998169,
+                    -0.40131330490112305
+                ],
+                "rotation": [
+                    0.9961947202682495,
+                    0.0,
+                    0.08715572953224182,
+                    0.0
+                ],
+                "scale": [
+                    0.21428576111793518,
+                    1.5,
+                    0.4999999403953552
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18723,
+            "name": "TallKelp",
+            "prefab": "Kelp\\TallKelp.json",
+            "transform": {
+                "position": [
+                    -0.14322710037231445,
+                    1.0542635917663574,
+                    -0.2564772963523865
+                ],
+                "rotation": [
+                    0.9929655194282532,
+                    0.0,
+                    -0.11840397119522095,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18724,
+            "name": "Kelp",
+            "prefab": "Kelp\\Kelp.json",
+            "transform": {
+                "position": [
+                    0.09810876846313477,
+                    1.0397891998291016,
+                    -0.11043264716863632
+                ],
+                "rotation": [
+                    0.991894543170929,
+                    0.0,
+                    0.12706463038921356,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18725,
+            "name": "TallKelp",
+            "prefab": "Kelp\\TallKelp.json",
+            "transform": {
+                "position": [
+                    0.35149526596069336,
+                    1.0,
+                    -0.29355764389038086
+                ],
+                "rotation": [
+                    0.991894543170929,
+                    0.0,
+                    -0.12706463038921356,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18726,
+            "name": "Kelp",
+            "prefab": "Kelp\\Kelp.json",
+            "transform": {
+                "position": [
+                    0.7247629165649414,
+                    1.0,
+                    -0.2844574451446533
+                ],
+                "rotation": [
+                    0.9935718774795532,
+                    0.0,
+                    -0.11320321261882782,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18727,
+            "name": "TallKelp",
+            "prefab": "Kelp\\TallKelp.json",
+            "transform": {
+                "position": [
+                    -0.810849666595459,
+                    0.9999990463256836,
+                    0.11029481887817383
+                ],
+                "rotation": [
+                    0.972369909286499,
+                    0.0,
+                    0.23344536125659943,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18728,
+            "name": "Kelp",
+            "prefab": "Kelp\\Kelp.json",
+            "transform": {
+                "position": [
+                    -0.5425705909729004,
+                    1.0,
+                    0.09226250648498535
+                ],
+                "rotation": [
+                    0.9969174265861511,
+                    0.0,
+                    -0.07845910638570786,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18729,
+            "name": "Kelp",
+            "prefab": "Kelp\\Kelp.json",
+            "transform": {
+                "position": [
+                    -0.3059849739074707,
+                    0.4628340005874634,
+                    -0.008142948150634766
+                ],
+                "rotation": [
+                    0.9950556755065918,
+                    0.0,
+                    -0.09931974858045578,
+                    0.0
+                ],
+                "scale": [
+                    0.21428576111793518,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18730,
+            "name": "TallKelp",
+            "prefab": "Kelp\\TallKelp.json",
+            "transform": {
+                "position": [
+                    -0.07473421096801758,
+                    0.9999990463256836,
+                    0.008280515670776367
+                ],
+                "rotation": [
+                    0.9884939789772034,
+                    0.0,
+                    -0.15126082301139832,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18731,
+            "name": "TallKelp",
+            "prefab": "Kelp\\TallKelp.json",
+            "transform": {
+                "position": [
+                    0.2854499816894531,
+                    1.0,
+                    0.036608219146728516
+                ],
+                "rotation": [
+                    0.9943380355834961,
+                    0.0,
+                    0.10626407712697983,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18732,
+            "name": "Kelp",
+            "prefab": "Kelp\\Kelp.json",
+            "transform": {
+                "position": [
+                    0.6080765724182129,
+                    -0.22504019737243652,
+                    0.004488706588745117
+                ],
+                "rotation": [
+                    0.9929655194282532,
+                    0.0,
+                    0.11840403079986572,
+                    0.0
+                ],
+                "scale": [
+                    0.21428576111793518,
+                    1.5,
+                    0.4999999701976776
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18733,
+            "name": "Kelp",
+            "prefab": "Kelp\\Kelp.json",
+            "transform": {
+                "position": [
+                    0.887143611907959,
+                    0.9999990463256836,
+                    -0.03524637222290039
+                ],
+                "rotation": [
+                    0.9871363639831543,
+                    0.0,
+                    0.15988120436668396,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18734,
+            "name": "Kelp",
+            "prefab": "Kelp\\Kelp.json",
+            "transform": {
+                "position": [
+                    -0.8448085784912109,
+                    0.40388166904449463,
+                    0.4654557704925537
+                ],
+                "rotation": [
+                    0.9969174265861511,
+                    0.0,
+                    0.07845921814441681,
+                    0.0
+                ],
+                "scale": [
+                    0.21428580582141876,
+                    1.5,
+                    0.4999999701976776
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18735,
+            "name": "SmallKelp",
+            "prefab": "Kelp\\SmallKelp.json",
+            "transform": {
+                "position": [
+                    -0.6273713111877441,
+                    0.5931419134140015,
+                    0.4416015148162842
+                ],
+                "rotation": [
+                    0.994880735874176,
+                    0.0,
+                    -0.1010562926530838,
+                    0.0
+                ],
+                "scale": [
+                    0.21428576111793518,
+                    1.5,
+                    0.5000000596046448
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18736,
+            "name": "SmallKelp",
+            "prefab": "Kelp\\SmallKelp.json",
+            "transform": {
+                "position": [
+                    -0.3717770576477051,
+                    1.0000004768371582,
+                    0.4291861057281494
+                ],
+                "rotation": [
+                    0.997185230255127,
+                    0.0,
+                    -0.07497873902320862,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18737,
+            "name": "SmallKelp",
+            "prefab": "Kelp\\SmallKelp.json",
+            "transform": {
+                "position": [
+                    -0.07843399047851563,
+                    1.0,
+                    0.5005686283111572
+                ],
+                "rotation": [
+                    0.9884939789772034,
+                    0.0,
+                    -0.15126082301139832,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18738,
+            "name": "SmallKelp",
+            "prefab": "Kelp\\SmallKelp.json",
+            "transform": {
+                "position": [
+                    0.21300888061523438,
+                    0.2573798894882202,
+                    0.4515554904937744
+                ],
+                "rotation": [
+                    0.9914448857307434,
+                    0.0,
+                    -0.13052621483802795,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18739,
+            "name": "Kelp",
+            "prefab": "Kelp\\Kelp.json",
+            "transform": {
+                "position": [
+                    0.442659854888916,
+                    0.7552574872970581,
+                    0.39983534812927246
+                ],
+                "rotation": [
+                    0.983571469783783,
+                    0.0,
+                    -0.18051913380622864,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.4999999403953552
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 18740,
+            "name": "SmallKelp",
+            "prefab": "Kelp\\SmallKelp.json",
+            "transform": {
+                "position": [
+                    0.699643611907959,
+                    1.0,
+                    0.4815795421600342
+                ],
+                "rotation": [
+                    0.997185230255127,
+                    0.0,
+                    0.07497873902320862,
+                    0.0
+                ],
+                "scale": [
+                    0.2142857313156128,
+                    1.5,
+                    0.5
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [],
+    "drawLayer": 1,
+    "id": 18711,
+    "name": "KelpBundle_1",
+    "transform": {
+        "position": [
+            35.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            7.0,
+            1.0,
+            3.0
+        ]
+    },
+    "worldSpace": false
+}

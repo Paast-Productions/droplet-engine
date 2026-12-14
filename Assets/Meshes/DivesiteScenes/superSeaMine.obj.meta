@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "SeaMine",
+            "guid": 3372102626026040085,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "SeaMine",
+            "type": 3
+        }
+    ]
+}

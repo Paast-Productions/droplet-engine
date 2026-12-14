@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "Bottle",
+            "guid": 5869256413193916620,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "Bottle",
+            "type": 1
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "WhiteboardPenBase",
+            "guid": 2958713682341538436,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "WhiteboardPenBase",
+            "type": 3
+        }
+    ]
+}
