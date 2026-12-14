@@ -549,7 +549,10 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
         "SetVelocity", &PhysicsComponent::SetVelocity,
         "GetVelocity", &PhysicsComponent::GetVelocity,
         "AddVelocity", &PhysicsComponent::AddVelocity,
-        "AddForce", &PhysicsComponent::AddForce
+        "AddForce", &PhysicsComponent::AddForce,
+
+        "SetGravityFactor", &PhysicsComponent::SetGravityFactor,
+        "GetGravityFactor", &PhysicsComponent::GetGravityFactor
     );
 
 
@@ -618,7 +621,13 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
 
         {"AddForce", "void", {
             {"force", "Vec3"}
-        }}
+        }},
+
+        {"SetGravityFactor", "void", {
+            {"gravityFactor", "number"}
+        }},
+
+        {"GetGravityFactor", "float", {}}
     };
 
 	LuaBindings::PushLuaClassDefinition(classDef);
@@ -896,7 +905,7 @@ void Bindings::RegisterLightComponent(sol::state_view p_luaState)
             {"Spot", LightComponent::LightType::Spot},
             {"Directional", LightComponent::LightType::Directional}
         });
-    
+
     p_luaState.new_usertype<LightComponent>(
         "LightComponent",
         "GetColor", &LightComponent::GetColor,
@@ -909,30 +918,25 @@ void Bindings::RegisterLightComponent(sol::state_view p_luaState)
         "SetInnerAngle", &LightComponent::SetInnerAngle,
         "GetOuterAngle", &LightComponent::GetOuterAngle,
         "SetOuterAngle", &LightComponent::SetOuterAngle
-        );
-    
-    
-    const LuaClassDefinition classDef
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "LightComponent";
+
+    classDef.functions =
     {
-        .name = "LightComponent",
-        .functions = 
-        {
-            {
-                {"GetColor", "vec3", {}},
-                {"SetColor", "void", {{"p_color", "vec3"}}},
-                {"GetIntensity", "float", {}},
-                {"SetIntensity", "void", {{"p_intensity", "number"}}},
-                {"GetRange", "float", {}},
-                {"SetRange", "void", {{"p_range", "number"}}},
-                {"GetInnerAngle", "float", {}},
-                {"SetInnerAngle", "void", {{"p_innerAngle", "number"}}},
-                {"GetOuterAngle", "float", {}},
-                {"SetOuterAngle", "void", {{"p_outerAngle", "number"}}},
-            },
-        },
-        .properties = {}
+        {"GetColor", "Vec3", {}},
+        {"SetColor", "void", {{"color", "Vec3"}}},
+        {"GetIntensity", "float", {}},
+        {"SetIntensity", "void", {{"intensity", "number"}}},
+        {"GetRange", "float", {}},
+        {"SetRange", "void", {{"range", "number"}}},
+        {"GetInnerAngle", "float", {}},
+        {"SetInnerAngle", "void", {{"innerAngle", "number"}}},
+        {"GetOuterAngle", "float", {}},
+        {"SetOuterAngle", "void", {{"outerAngle", "number"}}}
     };
-    
+
     LuaBindings::PushLuaClassDefinition(classDef);
 }
 
@@ -940,48 +944,82 @@ void Bindings::RegisterScriptComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<ScriptComponent>(
         "ScriptComponent",
-        "GetScriptPath", &Scene::ScriptComponent::GetScriptPath,
-        "SetActiveSelf", &Scene::ScriptComponent::SetActiveSelf
-        );
+        "GetScriptPath", &ScriptComponent::GetScriptPath,
+        "SetActiveSelf", &ScriptComponent::SetActiveSelf,
+        "IsActive", &ScriptComponent::IsActive
+    );
+
     LuaClassDefinition classDef;
     classDef.name = "ScriptComponent";
 
     classDef.functions =
     {
-        {"SetActiveSelf", "void", {{"active", "boolean"}}}
+        {"GetScriptPath", "string", {}},
+        {"SetActiveSelf", "void", {{"active", "boolean"}}},
+        {"IsActive", "boolean", {}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
 }
 
-void Droplet::Script::Bindings::RegisterParticleEmitterComponent(sol::state_view p_luaState)
+void Bindings::RegisterParticleEmitterComponent(sol::state_view p_luaState)
 {
-	p_luaState.new_usertype<Scene::ParticleEmitterComponent>(
-		"ParticleEmitterComponent",
-		"Play", &Scene::ParticleEmitterComponent::Play,
-		"Pause", &Scene::ParticleEmitterComponent::Pause,
-        "Stop", [](ParticleEmitterComponent &emitter, bool clearParticles)
+    p_luaState.new_enum<ParticleEmitterComponent::DirectionMode>(
+        "ParticleDirectionMode",
         {
-            emitter.Stop(clearParticles);
+            {"Shape", ParticleEmitterComponent::DirectionMode::Shape},
+            {"Fixed", ParticleEmitterComponent::DirectionMode::Fixed},
+            {"TowardsPoint", ParticleEmitterComponent::DirectionMode::TowardsPoint},
+            {"RandomPointInShape", ParticleEmitterComponent::DirectionMode::RandomPointInShape},
+            {"Random", ParticleEmitterComponent::DirectionMode::Random}
+        });
+
+    p_luaState.new_usertype<ParticleEmitterComponent>(
+        "ParticleEmitterComponent",
+        "Play", &ParticleEmitterComponent::Play,
+        "Pause", &ParticleEmitterComponent::Pause,
+        "Stop",
+        [](ParticleEmitterComponent &p_emitter, sol::optional<bool> p_clearParticles)
+        {
+            p_emitter.Stop(p_clearParticles.value_or(true));
         },
-		"Emit", &Scene::ParticleEmitterComponent::Emit,
-		"SetPlaying", &Scene::ParticleEmitterComponent::SetPlaying,
-		"IsPlaying", &Scene::ParticleEmitterComponent::IsPlaying,
-		"IsPaused", &Scene::ParticleEmitterComponent::IsPaused,
-        "GetDirectionMode", &Scene::ParticleEmitterComponent::GetDirectionMode,
-        "SetTargetPoint", &Scene::ParticleEmitterComponent::SetTargetPoint,
-        "SetLifetimeRange", [](ParticleEmitterComponent &emitter, float min, float max)
+        "Emit", &ParticleEmitterComponent::Emit,
+        "SetPlaying", &ParticleEmitterComponent::SetPlaying,
+        "IsPlaying", &ParticleEmitterComponent::IsPlaying,
+        "IsPaused", &ParticleEmitterComponent::IsPaused,
+        "GetDirectionMode", &ParticleEmitterComponent::GetDirectionMode,
+        "SetTargetPoint", &ParticleEmitterComponent::SetTargetPoint,
+        "SetLifetimeRange",
+        [](ParticleEmitterComponent &p_emitter, float p_min, float p_max)
         {
-            emitter.SetLifetimeRange(Scene::ParticleEmitterComponent::FloatRange{ min, max });
+            p_emitter.SetLifetimeRange(ParticleEmitterComponent::FloatRange{ p_min, p_max });
         },
         "SetTargetWorldMatrix",
-        [](ParticleEmitterComponent &emitter, const glm::mat4 &matrix)
+        [](ParticleEmitterComponent &p_emitter, const glm::mat4 &p_matrix)
         {
-            emitter.SetTargetWorldMatrix(matrix);
+            p_emitter.SetTargetWorldMatrix(p_matrix);
         }
+    );
 
-	); 
+    LuaClassDefinition classDef;
+    classDef.name = "ParticleEmitterComponent";
 
+    classDef.functions =
+    {
+        {"Play", "void", {}},
+        {"Pause", "void", {}},
+        {"Stop", "void", {{"clearParticles", "boolean?"}}},
+        {"Emit", "void", {{"count", "integer"}}},
+        {"SetPlaying", "void", {{"playing", "boolean"}}},
+        {"IsPlaying", "boolean", {}},
+        {"IsPaused", "boolean", {}},
+        {"GetDirectionMode", "ParticleDirectionMode", {}},
+        {"SetTargetPoint", "void", {{"point", "Vec3"}}},
+        {"SetLifetimeRange", "void", {{"min", "number"}, {"max", "number"}}},
+        {"SetTargetWorldMatrix", "void", {{"matrix", "Mat4"}}}
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
 }
 
 void Bindings::RegisterAudioEmitterComponent(sol::state_view p_luaState)

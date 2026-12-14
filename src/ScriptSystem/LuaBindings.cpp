@@ -187,18 +187,17 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetComponent<Scene::ParticleEmitterComponent>();
 		},
-        "GetScriptComponent",
-        [](Scene::Node &node, const std::string &p_name)
-        {
-            auto scripts = node.GetComponents<Scene::ScriptComponent>();
-        
-			for (const auto &script : scripts)
+		"GetScriptComponent",
+		[](Scene::Node &node, const std::string &p_scriptPath) -> std::shared_ptr<Scene::ScriptComponent>
+		{
+			for (const auto &script : node.GetComponents<Scene::ScriptComponent>())
 			{
-				if (script->GetScriptPath() == p_name)
+				if (script && script->GetScriptPath() == p_scriptPath)
 				{
 					return script;
 				}
 			}
+			return nullptr;
 		},
 
 		"GetHealthComponent",
@@ -279,7 +278,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			return node.GetUIButtonComponent();
 		},
 		"GetUIQuitComponent",
-		[](Scene::Node& node)
+		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::UIQuitComponent>();
 		}
@@ -296,15 +295,18 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetName", "string", {}},
 		{"GetID", "integer", {}},
 		{"GetTransform", "Transform", {}},
-		{"IsActive", "bool", {} },
-		{"IsActiveSelf", "bool", {} },
-		{"SetActiveSelf", "void", {{ "state", "bool" }} },
-		{"GetParent", "Node", {}},
-		{"GetChildren", "table", {} },
+		{"GetParent", "Node | nil", {}},
+		{"GetChildren", "Node[]", {}},
+		{"IsActive", "boolean", {}},
+		{"IsActiveSelf", "boolean", {}},
+		{"SetActiveSelf", "void", {{"active", "boolean"}}},
+		{"GetScene", "Scene", {}},
 		{"GetCameraComponent", "CameraComponent", {}},
 		{"GetMeshComponent", "MeshComponent", {}},
 		{"GetPhysicsComponent", "PhysicsComponent", {}},
 		{"GetLightComponent", "LightComponent", {}},
+		{"GetParticleEmitterComponent", "ParticleEmitterComponent", {}},
+		{"GetScriptComponent", "ScriptComponent | nil", {{"scriptPath", "string"}}},
 		{"GetHealthComponent", "HealthComponent", {}},
 		{"GetPlayerComponent", "PlayerComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
@@ -312,7 +314,8 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetPauseBehaviour", "PauseBehaviour", {}},
 		{"GetTextComponent", "TextComponent", {}},
 		{"GetUIElementComponent", "UIElementComponent", {}},
-		{"GetUIButtonComponent", "UIButtonComponent",{} }
+		{"GetUIButtonComponent", "UIButtonComponent", {}},
+		{"GetUIQuitComponent", "UIQuitComponent", {}}
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);
@@ -2318,6 +2321,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 		{ "GetCursorX", "number", {} },
 		{ "GetCursorY", "number", {} },
+		{ "HideCursor", "nil", {{ "hidden", "boolean" }} },
 		{ "GetDeltaMouseX", "number", {} },
 		{ "GetDeltaMouseY", "number", {} },
 		{ "IsCursorLocked", "boolean", {} },
