@@ -25,12 +25,14 @@ namespace Droplet
 		/// @param p_vertexByteSize The byte size of a single vertex.
 		/// @param p_vertexLayout The vertex layout for the mesh data.
 		void SetMeshData(const std::vector<std::byte> &p_vertexData, const std::vector<std::uint32_t> &p_indexData,
-						 std::size_t p_vertexByteSize, const std::vector<VertexAttribute> &p_vertexLayout)
+						 std::size_t p_vertexByteSize, const std::vector<VertexAttribute> &p_vertexLayout,
+						 glm::mat4 p_transform)
 		{
 			m_vertexData = p_vertexData;
 			m_indexData = p_indexData;
 			m_vertexByteSize = p_vertexByteSize;
 			m_vertexLayout = p_vertexLayout;
+			m_transform = p_transform;
 		}
 
 		/// @brief Generates a bounding volume hierarchy (BVH) for the mesh resource.
@@ -65,12 +67,16 @@ namespace Droplet
 		/// @return True if the vertex attribute was found in the vertex layout, otherwise false.
 		[[nodiscard]] bool FindVertexAttribute(const std::string &p_attribute, std::size_t &p_offset, std::size_t &p_size) const;
 
+		[[nodiscard]] const glm::mat4 &GetTransform() const { return m_transform; }
+
 	protected:
 		std::vector<std::byte>			m_vertexData{};			// Vertex data
 		std::vector<std::uint32_t>		m_indexData{};			// Index data
 
 		std::size_t						m_vertexByteSize = 0;	// Byte size of a single vertex
 		std::vector<VertexAttribute>	m_vertexLayout{};		// List of attribute names and their byte sizes
+
+		glm::mat4						m_transform{ 1.0f };	// Transform matrix for the mesh resource
 
 		Math::MeshBVH					m_bvh{};				// Bounding volume hierarchy for the mesh
 	};
