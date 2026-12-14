@@ -114,7 +114,6 @@ void UIElementComponent::RenderUIImpl()
 			dirty = true;
 		}
 
-
 		if (ImGui::SliderFloat("Fill amount Y ", &m_scale.y, 0.0f, 1.0f, "%3f"))
 		{
 			SetScale(m_scale);
@@ -214,12 +213,10 @@ void Droplet::Scene::UIElementComponent::SetTextureGUID(GUID p_guid)
 		}
 	);
 
-
 	if (MetaEntry entry; resMan.GetResourceMetaEntry(p_guid, entry))
 	{
 		m_textureDisplayName = entry.displayName;
 	}
-
 }
 
 void Droplet::Scene::UIElementComponent::SetSize(glm::vec2 p_size)

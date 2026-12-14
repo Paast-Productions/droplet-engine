@@ -180,12 +180,19 @@ void UIButtonComponent::RenderUIImpl()
 		ImGui::EndTable();
 	}
 	ImGui::PopID();
+
+	ImGui::Checkbox("Invisible", &m_Invisble);
 #endif
 }
 
 Droplet::Common::RenderData UIButtonComponent::GetRenderDataImpl()
 {
 	Common::RenderData renderData = UIElementComponent::GetRenderDataImpl();
+
+	if (m_Invisble)
+	{
+		renderData.color = glm::vec4(0.0f, 0.0f, 0.0f, 0.0f);
+	}
 
 	const bool usePressed = m_pressed && (m_texturePressed.GetGUID() != C_INVALID_GUID);
 	if (usePressed)
@@ -233,6 +240,3 @@ void UIButtonComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	if (p_compJson.contains("PressedGUID")) SetPressedGUID(p_compJson["PressedGUID"].get<GUID>());
 	if (p_compJson.contains("texturePressedName")) m_texturePressedName = p_compJson["texturePressedName"];
 }
-
-
-//OnUpdate -> OnPressed 

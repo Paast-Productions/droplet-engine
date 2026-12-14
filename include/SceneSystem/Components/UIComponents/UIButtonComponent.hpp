@@ -49,5 +49,6 @@ namespace Droplet::Scene
 		std::string m_texturePressedName;
 
 		bool m_pressed = false;
+		bool m_Invisble = false;
 	};
 }

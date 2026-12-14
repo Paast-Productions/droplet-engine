@@ -87,7 +87,7 @@
                                             1.0,
                                             0.5625
                                         ],
-                                        "pivotpoint": 3,
+                                        "pivotpoint": 4,
                                         "pressed": false,
                                         "scale": [
                                             1.0,
@@ -109,7 +109,7 @@
                                     "active": true,
                                     "data": {
                                         "data": "",
-                                        "filepath": ""
+                                        "filepath": "UIPressed.lua"
                                     },
                                     "id": 2,
                                     "type": "ScriptComponent"
@@ -121,7 +121,7 @@
                             "transform": {
                                 "position": [
                                     1.2502566576004028,
-                                    2.8668570518493652,
+                                    2.7895376682281494,
                                     -5.143971920013428
                                 ],
                                 "rotation": [
@@ -230,7 +230,7 @@
                             1920,
                             1080
                         ],
-                        "targetId": 6022640160840695659
+                        "targetId": 2514800954018413985
                     },
                     "id": 1,
                     "type": "CameraComponent"
