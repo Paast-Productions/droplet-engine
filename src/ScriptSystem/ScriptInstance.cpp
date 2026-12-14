@@ -41,7 +41,9 @@ ScriptInstance::ScriptInstance(Scene::Node *p_owner, GameInput &p_input, LuaStat
 	m_onTriggerStay = m_environment["OnTrigger"];
 	m_onTriggerEnter = m_environment["OnTriggerEnter"];
 	m_onTriggerExit = m_environment["OnTriggerExit"];
-	m_onCollision = m_environment["OnCollision"];
+	m_onCollisionEnter = m_environment["OnCollisionEnter"];
+	m_onCollisionStay = m_environment["OnCollisionStay"];
+	m_onCollisionExit = m_environment["OnCollisionExit"];
 }
 
 ScriptInstance::~ScriptInstance()
@@ -103,7 +105,9 @@ void Droplet::Script::ScriptInstance::OnDestroy()
 	m_onTriggerStay = sol::nil;
 	m_onTriggerEnter = sol::nil;
 	m_onTriggerExit = sol::nil;
-	m_onCollision = sol::nil;
+	m_onCollisionEnter = sol::nil;
+	m_onCollisionStay = sol::nil;
+	m_onCollisionExit = sol::nil;
 	m_onDestroy = sol::nil;
 }
 
@@ -155,30 +159,67 @@ void ScriptInstance::OnTriggerExit(float p_deltaTime, const std::shared_ptr<Drop
 	}
 }
 
-void ScriptInstance::OnCollision(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info)
+sol::table ScriptInstance::CreateCollisionInfoTable(const Droplet::Physics::CollisionInfo &p_info)
 {
-	if (m_onCollision.valid())
+	sol::state_view lua(m_environment.lua_state());
+	sol::table info = lua.create_table();
+	info["normal"] = p_info.normal;
+	info["penetrationDepth"] = p_info.penetrationDepth;
+
+	sol::table points = lua.create_table();
+	for (std::size_t i = 0; i < p_info.contactPoints.size(); i++)
+	{
+		points[i + 1] = p_info.contactPoints[i];
+	}
+	info["contactPoints"] = points;
+
+	return info;
+}
+
+void ScriptInstance::OnCollisionEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info)
+{
+	if (m_onCollisionEnter.valid())
 	{
 		ZoneScoped;
 		ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
-		
-		sol::state_view lua(m_environment.lua_state());
-		sol::table info = lua.create_table();
-		info["normal"] = p_info.normal;
-		info["penetrationDepth"] = p_info.penetrationDepth;
 
-		sol::table points = lua.create_table();
-		for (std::size_t i = 0; i < p_info.contactPoints.size(); i++)
-		{
-			points[i + 1] = p_info.contactPoints[i];
-		}
-		info["contactPoints"] = points;
-
-		sol::protected_function_result result = m_onCollision(p_deltaTime, p_otherNode, info);
+		sol::protected_function_result result = m_onCollisionEnter(p_deltaTime, p_otherNode, CreateCollisionInfoTable(p_info));
 		if (!result.valid())
 		{
 			sol::error err = result;
-			std::print("ScriptInstance: Error in OnCollision for script {}\n", m_scriptPath, err.what());
+			std::print("ScriptInstance: Error in OnCollisionEnter for script {}: {}\n", m_scriptPath, err.what());
+		}
+	}
+}
+
+void ScriptInstance::OnCollisionStay(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info)
+{
+	if (m_onCollisionStay.valid())
+	{
+		ZoneScoped;
+		ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
+
+		sol::protected_function_result result = m_onCollisionStay(p_deltaTime, p_otherNode, CreateCollisionInfoTable(p_info));
+		if (!result.valid())
+		{
+			sol::error err = result;
+			std::print("ScriptInstance: Error in OnCollisionStay for script {}: {}\n", m_scriptPath, err.what());
+		}
+	}
+}
+
+void ScriptInstance::OnCollisionExit(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info)
+{
+	if (m_onCollisionExit.valid())
+	{
+		ZoneScoped;
+		ZoneText(m_scriptPath.c_str(), m_scriptPath.size());
+
+		sol::protected_function_result result = m_onCollisionExit(p_deltaTime, p_otherNode, CreateCollisionInfoTable(p_info));
+		if (!result.valid())
+		{
+			sol::error err = result;
+			std::print("ScriptInstance: Error in OnCollisionExit for script {}: {}\n", m_scriptPath, err.what());
 		}
 	}
 }
@@ -252,7 +293,9 @@ bool ScriptInstance::Reload(sol::load_result &p_script)
 	m_onTriggerStay = m_environment["OnTrigger"];
 	m_onTriggerEnter = m_environment["OnTriggerEnter"];
 	m_onTriggerExit = m_environment["OnTriggerExit"];
-	m_onCollision = m_environment["OnCollision"];
+	m_onCollisionEnter = m_environment["OnCollisionEnter"];
+	m_onCollisionStay = m_environment["OnCollisionStay"];
+	m_onCollisionExit = m_environment["OnCollisionExit"];
 
 	return true;
 }

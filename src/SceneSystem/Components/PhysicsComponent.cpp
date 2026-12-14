@@ -34,13 +34,33 @@ void PhysicsComponent::Initialize(const std::weak_ptr<Physics> p_physics, Transf
 	m_physics = p_physics.lock();
 }
 
-void PhysicsComponent::OnCollision(std::shared_ptr<Node> p_otherNode, const Physics::CollisionInfo &p_info)
+void PhysicsComponent::OnCollisionEnter(std::shared_ptr<Node> p_otherNode, const Physics::CollisionInfo &p_info)
 {
 	std::vector<std::shared_ptr<ScriptComponent>> scripts = GetOwner()->GetComponents<ScriptComponent>();
 
 	for (const auto &script : scripts)
 	{
-		Script::ScriptSystem::Get().CollisionComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), p_otherNode, p_info);
+		Script::ScriptSystem::Get().CollisionEnterComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), p_otherNode, p_info);
+	}
+}
+
+void PhysicsComponent::OnCollisionStay(std::shared_ptr<Node> p_otherNode, const Physics::CollisionInfo &p_info)
+{
+	std::vector<std::shared_ptr<ScriptComponent>> scripts = GetOwner()->GetComponents<ScriptComponent>();
+
+	for (const auto &script : scripts)
+	{
+		Script::ScriptSystem::Get().CollisionStayComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), p_otherNode, p_info);
+	}
+}
+
+void PhysicsComponent::OnCollisionExit(std::shared_ptr<Node> p_otherNode, const Physics::CollisionInfo &p_info)
+{
+	std::vector<std::shared_ptr<ScriptComponent>> scripts = GetOwner()->GetComponents<ScriptComponent>();
+
+	for (const auto &script : scripts)
+	{
+		Script::ScriptSystem::Get().CollisionExitComponentScript(script.get(), Droplet::Time::Get().GetFixedDeltaTime(), p_otherNode, p_info);
 	}
 }
 
