@@ -4,8 +4,8 @@ local deathScreen = nil
 local deathScreenCamera = nil
 local connectionLostText = nil
 local deathTimer = 0.0
-local deathDuration = 15.0
-local endScreenFadeInStart = 3.0
+local deathDuration = 8.0
+local endScreenFadeInStart = 2.0
 local endScreenFadeInDuration = 1.0
 local sinkSpeed = 0.0
 local respawnPos = nil
@@ -83,6 +83,7 @@ function OnUpdate(dt)
         if health:GetHealth() <= 0 then
             state = "DYING"
             deathTimer = 0.0
+            movementScript:Call("OnDeath")
             movementScript:SetActiveSelf(false)
         end
 

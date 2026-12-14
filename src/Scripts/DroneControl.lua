@@ -82,8 +82,6 @@ local smoothDX = 0.0
 local smoothDY = 0.0
 
 local pulseChargeTime = 0
-local maxVelocityDifference = 0.5
-local lastVelocity = Vec3.new(0.0, 0.0, 0.0)
 
 local MovementModifiers = require("MovementModifiers")
 --
@@ -335,27 +333,6 @@ function UpdatePulseJet(dt)
     end
 end
 
-function CheckIfVelocityChanged()
-    -- If the body's current velocity is very different from the last requested velocity,
-    -- a collision likely occurred, and the velocity was altered externally.
-    -- We therefore want to detect this and respond accordingly by breaking our internal velocity.
-    local currentVelocity = physicsComponent:GetVelocity()
-    local velocityDiff = GLM.V3Sub(currentVelocity, lastVelocity)
-    lastVelocity = currentVelocity
-
-    local pulseChargeLeniency = pulseChargeTime < 1.0
-
-    local velocityDiffLength = GLM.V3Length(velocityDiff)
-    if velocityDiffLength > maxVelocityDifference and not pulseChargeLeniency then
-        --print("Velocity changed externally, breaking internal velocity.")
-
-        --local breakStrength = velocityDiffLength
-
-        velocity = GLM.V3MulF(velocity, 0.9)
-        boostVelocity = GLM.V3MulF(boostVelocity, 0.9)
-    end
-end
-
 -- FOV is set in one place, every frame, so it can never get stuck.
 function UpdateCamera(dt)
     if not EnsureCamera() then
@@ -450,9 +427,26 @@ function UpdateMovement(dt)
         velocity = GLM.V3MulF(GLM.V3Normalize(velocity), effectiveMaxSpeed)
     end
 
-    CheckIfVelocityChanged()
-
     physicsComponent:SetPlayerVelocity(GLM.V3Add(velocity, boostVelocity))
+end
+
+function OnDeath()
+    velocity = Vec3.new(0.0, 0.0, 0.0)
+    boostVelocity = Vec3.new(0.0, 0.0, 0.0)
+    currentPulseCooldown = 0.0
+    pulseCharging = false
+
+    if pulseChargeSound ~= nil then
+        pulseChargeSound:Stop()
+    end
+
+    if pulseJetSound ~= nil then
+        pulseJetSound:Stop()
+    end
+    
+    if pulseFailSound ~= nil then
+        pulseFailSound:Stop()
+    end
 end
 
 --
@@ -525,6 +519,25 @@ function OnUpdate(dt)
     UpdateCamera(dt)
 end
 
+function OnCollisionStay(dt, otherNode, info)
+    local normal = info.normal
+
+    --print("Collision detected in DroneControl.lua with node: " .. tostring(otherNode:GetName()))
+
+    -- Diminish velocity along normal
+    local velAlongNormal = GLM.V3Dot(velocity, normal)
+    if velAlongNormal > 0 then
+        local correction = GLM.V3MulF(normal, velAlongNormal)
+        velocity = GLM.V3Sub(velocity, correction)
+    end
+
+    local boostVelAlongNormal = GLM.V3Dot(boostVelocity, normal)
+    if boostVelAlongNormal > 0 then
+        local correction = GLM.V3MulF(normal, boostVelAlongNormal * 0.1)
+        boostVelocity = GLM.V3Sub(boostVelocity, correction)
+    end
+end
+
 function RenderUI()
     ImGui.Spacing()
     _, mouseSmoothTime = ImGui.DragFloat("Mouse Smoothing (s)", mouseSmoothTime, 0.005, 0.0, 0.3)
@@ -557,4 +570,6 @@ function RenderUI()
     ImGui.Text("Boost Speed: " .. string.format("%.2f", GLM.V3Length(boostVelocity)))
     ImGui.Text("Cooldown: " .. string.format("%.2f / %.2f s", currentPulseCooldown, pulseCooldownTotal))
     ImGui.Text("Current Move Speed: " .. moveSpeed)
+    ImGui.Text("Current Velocity: " .. string.format("%.2f", GLM.V3Length(velocity)))
+    ImGui.Text("Boost Velocity: " .. string.format("%.2f", GLM.V3Length(boostVelocity)))
 end
