@@ -748,7 +748,7 @@
                         "inheritVelocity": 0.4699999988079071,
                         "lifetimeRange": [
                             1.0,
-                            3.2249999046325684
+                            1.5750000476837158
                         ],
                         "looping": false,
                         "maxParticles": 1055,
@@ -885,8 +885,8 @@
                         ],
                         "sortIterations": 10,
                         "speedRange": [
-                            5.0,
-                            5.0
+                            12.300000190734863,
+                            12.300000190734863
                         ],
                         "startColorMode": 1,
                         "startColorRange": [
@@ -1023,8 +1023,12 @@
                         "collisionLayerMask": 64544,
                         "numAabb": 0,
                         "numObb": 0,
-                        "numSphere": 0,
-                        "scaleTriggersWithNode": true
+                        "numSphere": 1,
+                        "scaleTriggersWithNode": true,
+                        "sphereOffX0": 0.0,
+                        "sphereOffY0": 0.0,
+                        "sphereOffZ0": 0.0,
+                        "sphereRadZ0": 2.5
                     },
                     "id": 3,
                     "type": "TriggerComponent"
@@ -1110,7 +1114,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1390,
+    "id": 309,
     "name": "Triggerfish_Patrol",
     "transform": {
         "position": [
