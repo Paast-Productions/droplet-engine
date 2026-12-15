@@ -42,7 +42,7 @@ local resources = {
     },
     {
         name = "resource:ExplosiveShell",
-        inventoryKey = "explosiveShell".
+        inventoryKey = "explosiveShell",
         node = nil
     },
     {
@@ -128,7 +128,7 @@ function UnAssignResource(slotIndex)
     index.occupied = false
     index.resourceType = nil
 
-    -- move the previous resource away from here so we don't see it
+    -- todo move the previous resource away from here so we don't see it
 end
 
 function CheckAlreadyAssigned(resourceName)
@@ -187,8 +187,10 @@ function SetElementAtSlot()
             if not isAssigned then
                 local freeSlot = FindFreeSlot()
                 if not freeSlot then
-                    print("Max slot capacity reached (UI-Inventory-Controler)")
+                    print("Max slot capacity reached (UI-Inventory-Controler)") -- Will probably never happen, we have 8 slots so we would need 9 unique items for this to happen, outside of in editor us giving ourself every resource
                     return
+                else
+                    AssignResource(freeSlot,resource)
                 end
             end
 
@@ -215,9 +217,9 @@ function FindResourceNodes(resourceRoot)
     end
 
     -- find children with the names 
-    for _child in ipairs(children) do 
+    for _,child in ipairs(children) do 
         local childName = child:GetName()
-        for _, resource in ipairs(resources) do
+        for _, resource in ipairs(resources) do 
             if childName == resource.name then
                 resource.node = child
             end
