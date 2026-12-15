@@ -21,10 +21,10 @@ local fishNames = {
 local availableTabs = {
     "Inventory",
     "HeatUpgrade",
-    "FreezeUpgrade",
     "RangeUpgrade",
-    "RangeUpgrade2",
+    "FreezeUpgrade",
     "PressureUpgrade",
+    "RangeUpgrade2",
     "PressureUpgrade2",
     "BombUpgrade"
 }
@@ -310,6 +310,43 @@ function SetInventoryText()
     SetUpgradeButtonColor(0, 0, 0, 0)
 end
 
+function UpdateDescriptionText()
+
+    for _, child in ipairs(self:GetChildren()) do
+        if child:GetName() == "Description" then
+            for _, child2 in ipairs(child:GetChildren()) do
+                if child2:GetName() == "Text" then
+
+                    local text = ""
+                    if selectedUpgrade == "HeatUpgrade" then
+                        text = "This heat shield helps\n the drone avoid damage to\n internal drone components,\n allowing it to withstand\n temperatures up to 100°C"
+                    elseif selectedUpgrade == "FreezeUpgrade" then
+                        text = "This freeze resistance helps\n the drone avoid damage to\n internal drone components,\n allowing it to withstand \n temperatures up to -38°C"
+                    elseif selectedUpgrade == "RangeUpgrade" then
+                        text = "This connection upgrade makes\n the drone capable to reach\n further areas without\n loosing connection"
+                    elseif selectedUpgrade == "RangeUpgrade2" then
+                        text = "This connection upgrade makes\n the drone capable to reach\n EVEN further areas without\n loosing connection"
+                    elseif selectedUpgrade == "PressureUpgrade" then
+                        text = "This upgrade makes the drone\n tolerate higher pressure\n in deeper areas without taking\n critical damage"
+                    elseif selectedUpgrade == "PressureUpgrade2" then
+                        text = "This upgrade makes the drone\n tolerate EVEN higher pressure\n in deeper areas without taking\n critical damage"
+                    elseif selectedUpgrade == "BombUpgrade" then
+                        text = "BOMBA"
+                    else
+                        text = ""
+                    end
+
+                    if not upgradeRecipes.IsUpgradeOwned(selectedUpgrade) then
+                        text = ""
+                    end
+
+                    child2:GetTextComponent():SetText(text)
+                end
+            end
+        end
+    end
+end
+
 function UpdateFishVisibility(upgradeName)
     for _, node in pairs(fishNodes) do
         node:SetActiveSelf(false)
@@ -382,6 +419,7 @@ function UpdateSelectedTab()
         UpdateActiveFish(selectedUpgrade)
         SetRecipeText()
     end
+    UpdateDescriptionText()
 end
 
 function OnStart()
