@@ -2,7 +2,7 @@
     "active": true,
     "children": [
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -65,7 +65,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -128,7 +128,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -191,7 +191,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -254,7 +254,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -317,7 +317,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -380,7 +380,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -443,7 +443,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -506,7 +506,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -569,7 +569,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -632,7 +632,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -695,7 +695,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -758,7 +758,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -821,7 +821,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -884,7 +884,7 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
             "collisionLayerMask": 64,
             "components": [
@@ -945,12 +945,148 @@
                 ]
             },
             "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9647058844566345,
+                            0.45490196347236633
+                        ],
+                        "innerAngle": 0.0,
+                        "intensity": 45.0,
+                        "outerAngle": 18.299999237060547,
+                        "range": 106.0999984741211,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.9128788113594055,
+                            0.8754708766937256,
+                            0.5013917684555054,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 2,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 118,
+            "name": "Moon",
+            "transform": {
+                "position": [
+                    73.29624938964844,
+                    12.079231262207031,
+                    31.431325912475586
+                ],
+                "rotation": [
+                    0.49567553400993347,
+                    0.7841998338699341,
+                    -0.37327101826667786,
+                    0.0022686084266752005
+                ],
+                "scale": [
+                    1.0298130512237549,
+                    1.029811143875122,
+                    1.029811143875122
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 2.799999952316284,
+                        "outerAngle": 30.0,
+                        "range": 83.9000015258789,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 119,
+            "name": "Light",
+            "transform": {
+                "position": [
+                    -5.051149368286133,
+                    -7.005893707275391,
+                    -44.45802307128906
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.029813528060913,
+                    1.029813528060913,
+                    1.029813528060913
+                ]
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 8,
-    "components": [],
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "RemoveFog.lua"
+            },
+            "id": 1,
+            "type": "ScriptComponent"
+        }
+    ],
     "drawLayer": 1,
-    "id": 102,
+    "id": 94,
     "name": "Fog above",
     "transform": {
         "position": [

@@ -49,7 +49,7 @@ function OnUpdate(dt)
             local Children = self:GetChildren()
             for index, value in ipairs(Children) do
                 print(value:GetName()) 
-                if (value:GetName() == "SeaMine") then
+                if (value:GetName() == "bomb") then
                     print("it do something?")
                     value:SetActiveSelf(true)
                 end
