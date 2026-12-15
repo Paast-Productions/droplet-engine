@@ -31,6 +31,7 @@
 local json = require("../Include/json")
 
 local deathTimer = 0
+local connectionTimeout = 3 -- Grace period before drone is destroyed due to "connection lost"
 
 local player = nil
 local playerBehaviour = nil
@@ -354,11 +355,14 @@ function OnUpdate(dt)
     if clearance == 0 then
         deathTimer = deathTimer + dt
 
-        -- Player lost connection
-        if deathTimer > 3 then
+        -- Once connection lost has exceeded the allowed time, destroy the drone
+        if deathTimer > connectionTimeout then
             playerBehaviour:GetPlayerNode():GetHealthComponent():SetHealth(0)
             deathTimer = 0
         end
+    else
+        -- Reset the timer once the player is back inside
+        deathTimer = 0.0
     end
 end
 
@@ -367,6 +371,7 @@ function RenderUI()
 
     _, fadeDistance = ImGui.DragFloat("Fade distance", fadeDistance, 0.1, 0.01, 100.0)
     _, maxNoise = ImGui.DragFloat("Maximum noise", maxNoise, 0.01, 0.0, 1.0)
+    _, connectionTimeout = ImGui.DragFloat("Connection timeout grace period", connectionTimeout, 0.01, 0.0, 10.0)
 
     ImGui.Separator()
     ImGui.Text("Range Progression")
@@ -409,7 +414,8 @@ function Serialize()
         drawAreas = drawAreas,
         sampleCount = sampleCount,
         previewRange = previewRange,
-        showLockedAreas = showLockedAreas
+        showLockedAreas = showLockedAreas,
+        connectionTimeout = connectionTimeout
     }
     return json.encode(data)
 end
@@ -447,5 +453,9 @@ function Deserialize(data)
 
     if decoded.showLockedAreas ~= nil then
         showLockedAreas = decoded.showLockedAreas
+    end
+
+    if decoded.connectionTimeout ~= nil then
+        connectionTimeout = decoded.connectionTimeout
     end
 end
