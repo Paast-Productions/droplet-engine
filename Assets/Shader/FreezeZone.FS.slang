@@ -1,4 +1,6 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
+import "Modules/View.md.slang";
+
 
 struct FSInput 
 {
@@ -74,7 +76,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     
     float3 pos = vertIn.wPos.xyz;
     
-    float3 animatedPos = pos * 0.65 + float3(0.0, pc.time * 0.2, 0.0);
+    float3 animatedPos = pos * 0.65 + float3(0.0, camera.time * 0.2, 0.0);
     //float noise = ValueNoise(animatedPos);
 
     float fracNoise = FractalNoise(animatedPos);
@@ -84,7 +86,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y));
     
     float3 normal = normalize(vertIn.fragNormal.xyz);
-    float3 viewDir = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
+    float3 viewDir = normalize(camera.position.xyz - vertIn.wPos.xyz);
 
     //float3 camToFrag = normalize(pc.cameraPos.xyz - vertIn.wPos.xyz);
     float viewDotNormal = dot(normal, viewDir);

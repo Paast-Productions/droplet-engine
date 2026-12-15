@@ -39,6 +39,13 @@ namespace Droplet::Scene
 		/// @param p_scriptPath Path to the Lua script to associate with this component.
 		void SetScriptPath(const std::string &p_scriptPath);
 
+        /// @brief Gets the Lua environment of the attached script.
+        ///
+        /// The returned table is the script's own environment, so reading and
+        /// writing its fields reads and writes the script's variables.
+        /// @return Environment table, or an empty optional if no script is attached.
+        [[nodiscard]] sol::optional<sol::table> GetEnvironment();
+
         /// @brief Detaches the script from this component.
         ///
         /// Removes the relationship between this component and its associated

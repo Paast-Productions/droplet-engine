@@ -27,6 +27,7 @@ local isRedEyeActive = false
 
 local bodyNode = nil
 local gooNode = nil
+local detonatorNode = nil
 local patrolConfigNode = nil
 
 local playerNode = nil
@@ -44,7 +45,7 @@ local eyeIdleOffsetY = 0.0
 local eyeLookTarget = Vec3.new(0.0, 0.0, 0.0)
 
 -- Detection
-local detectRadius = 30.0
+local detectRadius = 40.0
 local chargeRadius = 15.0      -- Starts windup when player enters this range
 local playerHitRadius = 2.0    -- Explodes mid-charge if it rams within this distance of the player
 local blindSpotAngle = 120.0   -- Total rear blind-spot cone in degrees
@@ -144,6 +145,8 @@ local function GetChildNodes()
                     gooNode = child
                 elseif name == "PatrolConfig" and patrolConfigNode == nil then
                     patrolConfigNode = child
+                elseif name == "Detonator" and detonatorNode == nil then
+                    detonatorNode = child
                 end
             end
         end
@@ -430,9 +433,16 @@ local function Explode()
     alive = false
     GetChildNodes()
 
+    -- Disconnect and activate goo
     if gooNode ~= nil then
         self:RemoveChild(gooNode, true, true)
         gooNode:SetActiveSelf(true)
+    end
+
+    -- Disconnect and activate detonator
+    if detonatorNode ~= nil then
+        self:RemoveChild(detonatorNode, true, true)
+        detonatorNode:SetActiveSelf(true)
     end
 
     self:Destroy()

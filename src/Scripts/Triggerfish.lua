@@ -27,6 +27,7 @@ local isRedEyeActive = false -- Keeps track of which eye is active
 
 local bodyNode = nil
 local gooNode = nil
+local detonatorNode = nil
 
 local playerNode = nil
 
@@ -43,9 +44,8 @@ local eyeIdleOffsetY = 0.0
 local eyeLookTarget = Vec3.new(0.0, 0.0, 0.0)
 
 -- Detection
-local detectRadius = 30.0
+local detectRadius = 40.0
 local chargeRadius = 15.0      -- Starts windup when player enters this range
-local playerHitRadius = 2.0    -- Explodes mid-charge if it rams within this distance of the player
 local blindSpotAngle = 120.0   -- Total rear blind-spot cone in degrees
 local inBlindSpot = false
 local hasLineOfSight = false
@@ -138,6 +138,8 @@ local function GetChildNodes()
                     bodyNode = child
                 elseif name == "Goo" and gooNode == nil then
                     gooNode = child
+                elseif name == "Detonator" and detonatorNode == nil then
+                    detonatorNode = child
                 end
             end
         end
@@ -401,9 +403,16 @@ local function Explode()
     alive = false
     GetChildNodes()
 
+    -- Disconnect and activate goo
     if gooNode ~= nil then
         self:RemoveChild(gooNode, true, true)
         gooNode:SetActiveSelf(true)
+    end
+
+    -- Disconnect and activate detonator
+    if detonatorNode ~= nil then
+        self:RemoveChild(detonatorNode, true, true)
+        detonatorNode:SetActiveSelf(true)
     end
 
     self:Destroy()
@@ -482,10 +491,7 @@ local function UpdateAI(dt)
     elseif currentState == State.Charge then
         chargeTimer = chargeTimer + dt
 
-        if (playerPos ~= nil and distToPlayer <= playerHitRadius)
-            or chargeDistanceTraveled >= (chargeTargetDistance - 0.05)
-            or chargeTimer >= maxChargeDuration
-        then
+        if chargeDistanceTraveled >= (chargeTargetDistance - 0.05) or chargeTimer >= maxChargeDuration then
             Explode()
         end
     end
@@ -509,7 +515,7 @@ local function UpdateVelocity(dt)
     dx = dx * invDistance
     dy = dy * invDistance
     dz = dz * invDistance
-
+    
     local forward = trans:GetForward(TransformSpace.World)
 
     local currentYaw = math.atan2(forward.x, forward.z)
@@ -656,7 +662,6 @@ function RenderUI()
     _, detectRadius = ImGui.DragFloat("Detect Radius", detectRadius, 0.2, 1.0, 100.0)
     _, blindSpotAngle = ImGui.DragFloat("Blind Spot Angle", blindSpotAngle, 1.0, 0.0, 180.0)
     _, chargeRadius = ImGui.DragFloat("Charge Trigger Radius", chargeRadius, 0.2, 1.0, 50.0)
-    _, playerHitRadius = ImGui.DragFloat("Player Hit Radius", playerHitRadius, 0.1, 0.5, 10.0)
     ImGui.Separator()
 
     _, windupDuration = ImGui.DragFloat("Windup Duration", windupDuration, 0.05, 0.2, 3.0)
