@@ -13,7 +13,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 16,
-            "id": 110,
+            "id": 1,
             "name": "Orthographic drone HUD",
             "overrides": [
                 {
@@ -27,23 +27,809 @@
                         "9013",
                         "9019",
                         "9023",
-                        "new:143"
+                        "new:34"
                     ]
                 },
                 {
                     "op": "remove",
-                    "path": "/children/21871"
+                    "path": "/children/34"
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/9000/children/9001/children/$order/2",
+                    "value": "new:56"
                 },
                 {
                     "op": "add",
-                    "path": "/children/new:143",
+                    "path": "/children/9000/children/9001/children/$order/-",
+                    "value": "new:67"
+                },
+                {
+                    "op": "add",
+                    "path": "/children/9000/children/9001/children/$order/-",
+                    "value": "new:73"
+                },
+                {
+                    "op": "add",
+                    "path": "/children/9000/children/9001/children/$order/-",
+                    "value": "new:84"
+                },
+                {
+                    "op": "add",
+                    "path": "/children/9000/children/9001/children/$order/-",
+                    "value": "new:82"
+                },
+                {
+                    "op": "add",
+                    "path": "/children/9000/children/9001/children/$order/-",
+                    "value": "new:71"
+                },
+                {
+                    "op": "remove",
+                    "path": "/children/9000/children/9001/children/56"
+                },
+                {
+                    "op": "add",
+                    "path": "/children/9000/children/9001/children/new:56",
                     "value": {
                         "active": true,
                         "children": {
                             "$order": [
-                                "new:144"
+                                "new:57",
+                                "new:58",
+                                "new:59",
+                                "new:60",
+                                "new:61",
+                                "new:62",
+                                "new:63",
+                                "new:64",
+                                "new:65",
+                                "new:66"
                             ],
-                            "new:144": {
+                            "new:57": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [],
+                                "drawLayer": 1,
+                                "name": "Slot",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            },
+                            "new:58": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [],
+                                "drawLayer": 1,
+                                "name": "Slot",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            },
+                            "new:59": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [],
+                                "drawLayer": 1,
+                                "name": "Slot",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            },
+                            "new:60": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [],
+                                "drawLayer": 1,
+                                "name": "Slot",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            },
+                            "new:61": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [],
+                                "drawLayer": 1,
+                                "name": "Slot",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            },
+                            "new:62": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [],
+                                "drawLayer": 1,
+                                "name": "Slot",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            },
+                            "new:63": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [],
+                                "drawLayer": 1,
+                                "name": "Slot",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            },
+                            "new:64": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [],
+                                "drawLayer": 1,
+                                "name": "Slot",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            },
+                            "new:65": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [],
+                                "drawLayer": 1,
+                                "name": "Slot",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            },
+                            "new:66": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [],
+                                "drawLayer": 1,
+                                "name": "Slot",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            }
+                        },
+                        "collisionLayerMask": 1,
+                        "components": [],
+                        "drawLayer": 1,
+                        "name": "ElementSlots",
+                        "transform": {
+                            "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "rotation": [
+                                1.0,
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "scale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "worldSpace": false
+                    }
+                },
+                {
+                    "op": "add",
+                    "path": "/children/9000/children/9001/children/new:67",
+                    "value": {
+                        "active": true,
+                        "children": {
+                            "$order": [
+                                "new:68",
+                                "new:69"
+                            ],
+                            "new:68": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [
+                                    {
+                                        "active": true,
+                                        "data": {
+                                            "color": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "colorOverrideEnabled": true,
+                                            "effectStrength": 1.0,
+                                            "effectStrengthOverrideEnabled": true,
+                                            "fs": 0,
+                                            "fsName": "",
+                                            "gs": 0,
+                                            "gsName": "",
+                                            "materialDisplayName": "",
+                                            "materialGUID": 0,
+                                            "meshDisplayName": "metal_fish",
+                                            "meshGUID": 5755047849884764840,
+                                            "tcs": 0,
+                                            "tcsName": "",
+                                            "tes": 0,
+                                            "tesName": "",
+                                            "textureDisplayName": "metal_fish_base",
+                                            "textureGUID": 10717291864087825473,
+                                            "textureIsRenderTarget": false,
+                                            "transparent": false,
+                                            "vs": 0,
+                                            "vsName": ""
+                                        },
+                                        "id": 1,
+                                        "type": "MeshComponent"
+                                    }
+                                ],
+                                "drawLayer": 1,
+                                "name": "resource:Metal",
+                                "transform": {
+                                    "position": [
+                                        1.90081787109375,
+                                        7.104873657226563e-05,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            },
+                            "new:69": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [],
+                                "drawLayer": 1,
+                                "name": "New Node",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            }
+                        },
+                        "collisionLayerMask": 1,
+                        "components": [],
+                        "drawLayer": 1,
+                        "name": "resourceElements",
+                        "transform": {
+                            "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "rotation": [
+                                1.0,
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "scale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "worldSpace": false
+                    }
+                },
+                {
+                    "op": "add",
+                    "path": "/children/9000/children/9001/children/new:71",
+                    "value": {
+                        "active": true,
+                        "collisionLayerMask": 1,
+                        "drawLayer": 1,
+                        "name": "TinFish",
+                        "overrides": [
+                            {
+                                "op": "replace",
+                                "path": "/children/1130/components/0/data/materialDisplayName",
+                                "value": ""
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1130/components/0/data/materialGUID",
+                                "value": 0
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1130/transform/position/0",
+                                "value": -2.0770010948181152
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1130/transform/position/1",
+                                "value": -1.7881393432617188e-06
+                            },
+                            {
+                                "op": "remove",
+                                "path": "/components/1"
+                            }
+                        ],
+                        "prefab": "TinFish.json",
+                        "transform": {
+                            "position": [
+                                -5.122047424316406,
+                                -4.400053024291992,
+                                1.7619495391845703
+                            ],
+                            "rotation": [
+                                -4.371138828673793e-08,
+                                0.0,
+                                0.0,
+                                1.0
+                            ],
+                            "scale": [
+                                4.048581600189209,
+                                4.048581600189209,
+                                4.048581600189209
+                            ]
+                        },
+                        "worldSpace": false
+                    }
+                },
+                {
+                    "op": "add",
+                    "path": "/children/9000/children/9001/children/new:73",
+                    "value": {
+                        "active": true,
+                        "collisionLayerMask": 1,
+                        "drawLayer": 1,
+                        "name": "Triggerfish",
+                        "overrides": [
+                            {
+                                "op": "replace",
+                                "path": "/children/$order",
+                                "value": [
+                                    "1173"
+                                ]
+                            },
+                            {
+                                "op": "remove",
+                                "path": "/children/107"
+                            },
+                            {
+                                "op": "remove",
+                                "path": "/children/1168"
+                            },
+                            {
+                                "op": "remove",
+                                "path": "/children/1170"
+                            },
+                            {
+                                "op": "remove",
+                                "path": "/children/1172"
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1173/active",
+                                "value": true
+                            },
+                            {
+                                "op": "remove",
+                                "path": "/children/1174"
+                            },
+                            {
+                                "op": "remove",
+                                "path": "/components/2"
+                            },
+                            {
+                                "op": "remove",
+                                "path": "/components/1"
+                            },
+                            {
+                                "op": "remove",
+                                "path": "/components/0"
+                            }
+                        ],
+                        "prefab": "Triggerfish.json",
+                        "transform": {
+                            "position": [
+                                -12.933055877685547,
+                                -4.669267654418945,
+                                -5.257267951965332
+                            ],
+                            "rotation": [
+                                1.0,
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "scale": [
+                                8.097163200378418,
+                                8.097163200378418,
+                                8.097163200378418
+                            ]
+                        },
+                        "worldSpace": false
+                    }
+                },
+                {
+                    "op": "add",
+                    "path": "/children/9000/children/9001/children/new:82",
+                    "value": {
+                        "active": true,
+                        "collisionLayerMask": 1,
+                        "drawLayer": 1,
+                        "name": "WoodFish",
+                        "overrides": [
+                            {
+                                "op": "replace",
+                                "path": "/children/1424/components/0/data/materialDisplayName",
+                                "value": ""
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1424/components/0/data/materialGUID",
+                                "value": 0
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1424/transform/position/0",
+                                "value": -6.202851295471191
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1424/transform/position/1",
+                                "value": -6.556510925292969e-06
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1424/transform/position/2",
+                                "value": -2.535646677017212
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1424/transform/rotation/0",
+                                "value": -6.182753509165195e-08
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1424/transform/rotation/1",
+                                "value": 0.7071067094802856
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1424/transform/rotation/2",
+                                "value": 6.182637690699266e-08
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1424/transform/scale/0",
+                                "value": 0.7999778985977173
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1424/transform/scale/1",
+                                "value": 0.8000064492225647
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1424/transform/scale/2",
+                                "value": 0.7999791502952576
+                            },
+                            {
+                                "op": "remove",
+                                "path": "/components/1"
+                            }
+                        ],
+                        "prefab": "WoodFish.json",
+                        "transform": {
+                            "position": [
+                                -8.88447380065918,
+                                -2.91167950630188,
+                                0.227508544921875
+                            ],
+                            "rotation": [
+                                -4.371138828673793e-08,
+                                0.0,
+                                0.0,
+                                1.0
+                            ],
+                            "scale": [
+                                4.048581600189209,
+                                4.048581600189209,
+                                4.048581600189209
+                            ]
+                        },
+                        "worldSpace": false
+                    }
+                },
+                {
+                    "op": "add",
+                    "path": "/children/9000/children/9001/children/new:84",
+                    "value": {
+                        "active": true,
+                        "collisionLayerMask": 1,
+                        "drawLayer": 1,
+                        "name": "CopperFish",
+                        "overrides": [
+                            {
+                                "op": "replace",
+                                "path": "/children/1434/components/0/data/materialDisplayName",
+                                "value": ""
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1434/components/0/data/materialGUID",
+                                "value": 0
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1434/transform/position/0",
+                                "value": -1.3920488357543945
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1434/transform/position/1",
+                                "value": -7.510185241699219e-06
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1434/transform/rotation/1",
+                                "value": 4.208726296888853e-15
+                            },
+                            {
+                                "op": "replace",
+                                "path": "/children/1434/transform/rotation/2",
+                                "value": -9.628443109477303e-08
+                            },
+                            {
+                                "op": "remove",
+                                "path": "/components/1"
+                            }
+                        ],
+                        "prefab": "CopperFish.json",
+                        "transform": {
+                            "position": [
+                                -3.3348655700683594,
+                                -0.12923908233642578,
+                                1.7619514465332031
+                            ],
+                            "rotation": [
+                                -4.371138828673793e-08,
+                                0.0,
+                                0.0,
+                                1.0
+                            ],
+                            "scale": [
+                                4.048581600189209,
+                                4.048581600189209,
+                                4.048581600189209
+                            ]
+                        },
+                        "worldSpace": false
+                    }
+                },
+                {
+                    "op": "add",
+                    "path": "/children/new:34",
+                    "value": {
+                        "active": true,
+                        "children": {
+                            "$order": [
+                                "new:35"
+                            ],
+                            "new:35": {
                                 "active": true,
                                 "children": {
                                     "$order": []
@@ -128,11 +914,6 @@
                         },
                         "worldSpace": false
                     }
-                },
-                {
-                    "op": "replace",
-                    "path": "/components/0/data/targetId",
-                    "value": 7843234305573422151
                 }
             ],
             "prefab": "Orthographic drone HUD.json",
@@ -197,7 +978,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 145,
+            "id": 36,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -246,7 +1027,7 @@
                         "debugDraw": false,
                         "drawLayerMask": 65535,
                         "overlayCameras": [
-                            110
+                            1
                         ],
                         "postEffects": [],
                         "priority": 0,
@@ -311,7 +1092,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"droneTempRecoveryRate\":70,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50}",
+                        "data": "{\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":70,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12}",
                         "filepath": "TempControl.lua"
                     },
                     "id": 7,
@@ -319,391 +1100,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 146,
+            "id": 37,
             "name": "TestPlayer",
             "transform": {
                 "position": [
                     -12.387056350708008,
                     -3.1837029457092285,
                     -8.579261779785156
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 0,
-                        "fsName": "",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Toe.001",
-                        "meshGUID": 2719175114284423147,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "",
-                        "textureGUID": 0,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 0,
-                        "vsName": ""
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 147,
-            "name": "Mesh Node",
-            "transform": {
-                "position": [
-                    -31.231901168823242,
-                    -20.95719337463379,
-                    15.75671672821045
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 0,
-                        "fsName": "",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Toe.001",
-                        "meshGUID": 2719175114284423147,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "",
-                        "textureGUID": 0,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 0,
-                        "vsName": ""
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 148,
-            "name": "Mesh Node",
-            "transform": {
-                "position": [
-                    -22.112991333007813,
-                    1.5027027130126953,
-                    29.19155502319336
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 0,
-                        "fsName": "",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Toe.001",
-                        "meshGUID": 2719175114284423147,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "",
-                        "textureGUID": 0,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 0,
-                        "vsName": ""
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 149,
-            "name": "Mesh Node",
-            "transform": {
-                "position": [
-                    -11.707505226135254,
-                    -14.827043533325195,
-                    18.977415084838867
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 0,
-                        "fsName": "",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Toe.001",
-                        "meshGUID": 2719175114284423147,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "",
-                        "textureGUID": 0,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 0,
-                        "vsName": ""
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 150,
-            "name": "Mesh Node",
-            "transform": {
-                "position": [
-                    -12.6294584274292,
-                    -4.953249931335449,
-                    25.012765884399414
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 0,
-                        "fsName": "",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Toe.001",
-                        "meshGUID": 2719175114284423147,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "",
-                        "textureGUID": 0,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 0,
-                        "vsName": ""
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 151,
-            "name": "Mesh Node",
-            "transform": {
-                "position": [
-                    -12.6294584274292,
-                    -4.953249931335449,
-                    25.012765884399414
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 0,
-                        "fsName": "",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Toe.001",
-                        "meshGUID": 2719175114284423147,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "",
-                        "textureGUID": 0,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 0,
-                        "vsName": ""
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 152,
-            "name": "Mesh Node",
-            "transform": {
-                "position": [
-                    -38.361412048339844,
-                    -4.953249931335449,
-                    25.012765884399414
                 ],
                 "rotation": [
                     1.0,
@@ -810,7 +1213,7 @@
                 }
             ],
             "drawLayer": 8,
-            "id": 153,
+            "id": 44,
             "name": "Freeze",
             "transform": {
                 "position": [
@@ -876,7 +1279,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 155,
+                    "id": 46,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -975,7 +1378,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"inactiveTimeMax\":20,\"outsideTemp\":150,\"inactiveTimeMin\":12,\"overlayGracePeriod\":0.10000000149012,\"activeTimeMax\":7,\"damageScaling\":5}",
+                                "data": "{\"inactiveTimeMax\":20,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMin\":12,\"activeTimeMax\":7,\"damageScaling\":5,\"outsideTemp\":150,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058}",
                                 "filepath": "Heat.lua"
                             },
                             "id": 6,
@@ -983,7 +1386,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 156,
+                    "id": 47,
                     "name": "Heat",
                     "transform": {
                         "position": [
@@ -1049,7 +1452,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 158,
+                            "id": 49,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1112,7 +1515,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 159,
+                            "id": 50,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1175,7 +1578,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 160,
+                            "id": 51,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1238,7 +1641,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 161,
+                            "id": 52,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1301,7 +1704,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 162,
+                            "id": 53,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1364,7 +1767,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 163,
+                            "id": 54,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1392,7 +1795,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"sizeRange\":{\"max\":0.69999998807907,\"min\":0.30000001192093},\"lifetimeRange\":{\"max\":5,\"min\":2},\"space\":0,\"velRange\":{\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5},\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5}},\"spawnBox\":{\"max\":{\"z\":0,\"x\":0,\"y\":0},\"min\":{\"z\":0,\"x\":0,\"y\":0}},\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232}}",
+                                "data": "{\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"space\":0,\"velRange\":{\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5},\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5}},\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}},\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232}}",
                                 "filepath": "HazardEffect.lua"
                             },
                             "id": 1,
@@ -1400,7 +1803,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 157,
+                    "id": 48,
                     "name": "Heat ParticleSystem",
                     "transform": {
                         "position": [
@@ -1426,7 +1829,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 154,
+            "id": 45,
             "name": "VolcanoSmall",
             "transform": {
                 "position": [
@@ -1452,7 +1855,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 166,
+            "id": 55,
             "name": "Pressure",
             "overrides": [
                 {

@@ -286,7 +286,7 @@
             "active": true,
             "children": [
                 {
-                    "active": false,
+                    "active": true,
                     "children": [
                         {
                             "active": true,
@@ -388,6 +388,1196 @@
                                 ]
                             },
                             "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [],
+                                    "drawLayer": 1,
+                                    "id": 57,
+                                    "name": "Slot",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            -0.8643178939819336,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [],
+                                    "drawLayer": 1,
+                                    "id": 58,
+                                    "name": "Slot",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            -1.8764634132385254,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [],
+                                    "drawLayer": 1,
+                                    "id": 59,
+                                    "name": "Slot",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            -2.888608694076538,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [],
+                                    "drawLayer": 1,
+                                    "id": 60,
+                                    "name": "Slot",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            -3.900753974914551,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [],
+                                    "drawLayer": 1,
+                                    "id": 61,
+                                    "name": "Slot",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            -4.912899017333984,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [],
+                                    "drawLayer": 1,
+                                    "id": 62,
+                                    "name": "Slot",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [],
+                                    "drawLayer": 1,
+                                    "id": 63,
+                                    "name": "Slot",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            -5.925044536590576,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [],
+                                    "drawLayer": 1,
+                                    "id": 64,
+                                    "name": "Slot",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            -6.937190055847168,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [],
+                                    "drawLayer": 1,
+                                    "id": 65,
+                                    "name": "Slot",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            -7.94933557510376,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [],
+                                    "drawLayer": 1,
+                                    "id": 66,
+                                    "name": "Slot",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            -8.961481094360352,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 56,
+                            "name": "ElementSlots",
+                            "transform": {
+                                "position": [
+                                    -0.6407966613769531,
+                                    6.29425048828125e-05,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 0,
+                                                "fsName": "",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "metal_fish",
+                                                "meshGUID": 5755047849884764840,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "metal_fish_base",
+                                                "textureGUID": 10717291864087825473,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 0,
+                                                "vsName": ""
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 68,
+                                    "name": "resource:Metal",
+                                    "transform": {
+                                        "position": [
+                                            -0.9009532928466797,
+                                            -0.9161515235900879,
+                                            0.017610549926757813
+                                        ],
+                                        "rotation": [
+                                            0.709297239780426,
+                                            0.0,
+                                            -0.7049095034599304,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            3.1100008487701416,
+                                            3.109999895095825,
+                                            3.1100008487701416
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [
+                                        {
+                                            "active": true,
+                                            "children": [],
+                                            "collisionLayerMask": 1,
+                                            "components": [
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "color": [
+                                                            1.0,
+                                                            1.0,
+                                                            1.0,
+                                                            1.0
+                                                        ],
+                                                        "colorOverrideEnabled": true,
+                                                        "effectStrength": 1.0,
+                                                        "effectStrengthOverrideEnabled": true,
+                                                        "fs": 5121821445021654134,
+                                                        "fsName": "Light.FS",
+                                                        "gs": 0,
+                                                        "gsName": "",
+                                                        "materialDisplayName": "",
+                                                        "materialGUID": 0,
+                                                        "meshDisplayName": "Eye",
+                                                        "meshGUID": 7961923086477388643,
+                                                        "tcs": 0,
+                                                        "tcsName": "",
+                                                        "tes": 0,
+                                                        "tesName": "",
+                                                        "textureDisplayName": "Goo",
+                                                        "textureGUID": 8596615282985059524,
+                                                        "textureIsRenderTarget": false,
+                                                        "transparent": false,
+                                                        "vs": 14984259795497788457,
+                                                        "vsName": "ocean.VS"
+                                                    },
+                                                    "id": 1,
+                                                    "type": "MeshComponent"
+                                                },
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "acceleration": [
+                                                            0.0,
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "angularVelocityRange": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "aspectRange": [
+                                                            1.0,
+                                                            1.0
+                                                        ],
+                                                        "billboardOffset": [
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "bursts": [],
+                                                        "collisionLayerMask": 65535,
+                                                        "collisionRaycastEnabled": false,
+                                                        "collisionRaycastFrequency": 10.0,
+                                                        "colorOverLifetime": [
+                                                            {
+                                                                "color": [
+                                                                    0.0,
+                                                                    0.6274510025978088,
+                                                                    0.6470588445663452,
+                                                                    1.0
+                                                                ],
+                                                                "time": 1.0
+                                                            }
+                                                        ],
+                                                        "coneAngle": 25.0,
+                                                        "direction": [
+                                                            0.0,
+                                                            1.0,
+                                                            0.0
+                                                        ],
+                                                        "directionMode": 2,
+                                                        "directionSpread": 0.0,
+                                                        "duration": 5.0,
+                                                        "emissionRate": 12.25,
+                                                        "emissionRateOverDistance": 0.0,
+                                                        "emissionRateRange": [
+                                                            5.0,
+                                                            15.0
+                                                        ],
+                                                        "emissionShape": 3,
+                                                        "fsDisplayName": "Base.FS",
+                                                        "fsGUID": 0,
+                                                        "gravityModifier": 0.019999999552965164,
+                                                        "gsDisplayName": "Particle.GS",
+                                                        "gsGUID": 698209572438075209,
+                                                        "inheritVelocity": 0.0,
+                                                        "lifetimeRange": [
+                                                            1.0,
+                                                            7.150000095367432
+                                                        ],
+                                                        "looping": true,
+                                                        "maxParticles": 787,
+                                                        "orbitPoints": [],
+                                                        "particleSheet": false,
+                                                        "playOnAwake": true,
+                                                        "randomSeed": 220246503,
+                                                        "randomSeedEachPlay": false,
+                                                        "randomizeEmissionRate": false,
+                                                        "rotationOverLifetime": {
+                                                            "points": [
+                                                                {
+                                                                    "controlPoint1": [
+                                                                        0.0,
+                                                                        0.0
+                                                                    ],
+                                                                    "controlPoint2": [
+                                                                        0.0,
+                                                                        0.0
+                                                                    ],
+                                                                    "position": [
+                                                                        0.0,
+                                                                        0.0
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "controlPoint1": [
+                                                                        1.0,
+                                                                        0.0
+                                                                    ],
+                                                                    "controlPoint2": [
+                                                                        1.0,
+                                                                        0.0
+                                                                    ],
+                                                                    "position": [
+                                                                        1.0,
+                                                                        0.0
+                                                                    ]
+                                                                }
+                                                            ],
+                                                            "type": 0
+                                                        },
+                                                        "rotationRange": [
+                                                            0.0,
+                                                            360.0
+                                                        ],
+                                                        "shapeBoxSize": [
+                                                            0.25,
+                                                            0.2750000059604645,
+                                                            0.2750000059604645
+                                                        ],
+                                                        "shapeRadius": 0.05000000074505806,
+                                                        "sheetColumns": 1,
+                                                        "sheetRows": 1,
+                                                        "simulationSpace": 1,
+                                                        "sizeOverLifetime": {
+                                                            "points": [
+                                                                {
+                                                                    "controlPoint1": [
+                                                                        0.0,
+                                                                        0.19607847929000854
+                                                                    ],
+                                                                    "controlPoint2": [
+                                                                        0.0,
+                                                                        0.19607847929000854
+                                                                    ],
+                                                                    "position": [
+                                                                        0.0,
+                                                                        0.19607847929000854
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "controlPoint1": [
+                                                                        1.0,
+                                                                        0.07843142747879028
+                                                                    ],
+                                                                    "controlPoint2": [
+                                                                        1.0,
+                                                                        0.07843142747879028
+                                                                    ],
+                                                                    "position": [
+                                                                        1.0,
+                                                                        0.07843142747879028
+                                                                    ]
+                                                                }
+                                                            ],
+                                                            "type": 0
+                                                        },
+                                                        "sizeRange": [
+                                                            1.0099999904632568,
+                                                            1.0099999904632568
+                                                        ],
+                                                        "sortIterations": 10,
+                                                        "speedRange": [
+                                                            1.0,
+                                                            4.0
+                                                        ],
+                                                        "startColorMode": 1,
+                                                        "startColorRange": [
+                                                            [
+                                                                0.012975770980119705,
+                                                                0.513762354850769,
+                                                                0.529411792755127,
+                                                                1.0
+                                                            ],
+                                                            [
+                                                                0.0,
+                                                                0.8784313797950745,
+                                                                0.7490196228027344,
+                                                                1.0
+                                                            ]
+                                                        ],
+                                                        "startDelay": 0.0,
+                                                        "targetPoint": [
+                                                            0.0,
+                                                            5.0,
+                                                            0.0
+                                                        ],
+                                                        "textureDisplayName": "Particle1",
+                                                        "textureGUID": 6844390474633232327,
+                                                        "tileIndex": 0,
+                                                        "tileRange": [
+                                                            0,
+                                                            0
+                                                        ],
+                                                        "tileSelection": 0,
+                                                        "timeScale": 1.0,
+                                                        "transparent": true,
+                                                        "turbulenceFrequency": 1.0,
+                                                        "turbulenceStrength": 0.0,
+                                                        "updateRate": 0.0,
+                                                        "velocityOverLifetime": {
+                                                            "points": [
+                                                                {
+                                                                    "controlPoint1": [
+                                                                        0.0,
+                                                                        0.03921573981642723
+                                                                    ],
+                                                                    "controlPoint2": [
+                                                                        0.0,
+                                                                        0.03921573981642723
+                                                                    ],
+                                                                    "position": [
+                                                                        0.0,
+                                                                        0.03921573981642723
+                                                                    ]
+                                                                },
+                                                                {
+                                                                    "controlPoint1": [
+                                                                        1.0,
+                                                                        0.11764705181121826
+                                                                    ],
+                                                                    "controlPoint2": [
+                                                                        1.0,
+                                                                        0.11764705181121826
+                                                                    ],
+                                                                    "position": [
+                                                                        1.0,
+                                                                        0.11764705181121826
+                                                                    ]
+                                                                }
+                                                            ],
+                                                            "type": 0
+                                                        },
+                                                        "vsDisplayName": "Particle.VS",
+                                                        "vsGUID": 697027261207849031
+                                                    },
+                                                    "id": 2,
+                                                    "type": "ParticleEmitterComponent"
+                                                },
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "amount": 1,
+                                                        "collectibleType": 0,
+                                                        "itemId": 5
+                                                    },
+                                                    "id": 3,
+                                                    "type": "CollectibleTypeComponent"
+                                                },
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "data": "",
+                                                        "filepath": "CollectibleItem.lua"
+                                                    },
+                                                    "id": 4,
+                                                    "type": "ScriptComponent"
+                                                }
+                                            ],
+                                            "drawLayer": 1,
+                                            "id": 1173,
+                                            "name": "Goo",
+                                            "transform": {
+                                                "position": [
+                                                    0.0,
+                                                    0.07989501953125,
+                                                    -0.03331184387207031
+                                                ],
+                                                "rotation": [
+                                                    1.0,
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "scale": [
+                                                    2.016335964202881,
+                                                    2.016335964202881,
+                                                    2.016335964202881
+                                                ]
+                                            },
+                                            "worldSpace": false
+                                        }
+                                    ],
+                                    "collisionLayerMask": 1,
+                                    "components": [],
+                                    "drawLayer": 1,
+                                    "id": 73,
+                                    "name": "resource:goo",
+                                    "transform": {
+                                        "position": [
+                                            -12.933055877685547,
+                                            -4.669266700744629,
+                                            -5.257266998291016
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            8.097163200378418,
+                                            8.097163200378418,
+                                            8.097163200378418
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [
+                                        {
+                                            "active": true,
+                                            "children": [],
+                                            "collisionLayerMask": 1,
+                                            "components": [
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "colorOverrideEnabled": false,
+                                                        "effectStrengthOverrideEnabled": false,
+                                                        "fs": 0,
+                                                        "fsName": "",
+                                                        "gs": 0,
+                                                        "gsName": "",
+                                                        "materialDisplayName": "",
+                                                        "materialGUID": 0,
+                                                        "meshDisplayName": "TinFish",
+                                                        "meshGUID": 7889729473442955758,
+                                                        "tcs": 0,
+                                                        "tcsName": "",
+                                                        "tes": 0,
+                                                        "tesName": "",
+                                                        "textureDisplayName": "TinFish",
+                                                        "textureGUID": 4141520958137428914,
+                                                        "textureIsRenderTarget": false,
+                                                        "transparent": false,
+                                                        "vs": 0,
+                                                        "vsName": ""
+                                                    },
+                                                    "id": 1,
+                                                    "type": "MeshComponent"
+                                                }
+                                            ],
+                                            "drawLayer": 1,
+                                            "id": 1130,
+                                            "name": "Mesh",
+                                            "transform": {
+                                                "position": [
+                                                    -4.261458873748779,
+                                                    -2.3422655885951826e-06,
+                                                    0.0
+                                                ],
+                                                "rotation": [
+                                                    3.090862321641907e-08,
+                                                    0.7071068286895752,
+                                                    3.090862321641907e-08,
+                                                    -0.7071068286895752
+                                                ],
+                                                "scale": [
+                                                    5.0,
+                                                    5.0,
+                                                    5.0
+                                                ]
+                                            },
+                                            "worldSpace": false
+                                        }
+                                    ],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "amount": 1,
+                                                "collectibleType": 0,
+                                                "itemId": 4
+                                            },
+                                            "id": 1,
+                                            "type": "CollectibleTypeComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 71,
+                                    "name": "resource:Tin",
+                                    "transform": {
+                                        "position": [
+                                            -13.115084648132324,
+                                            -6.532268047332764,
+                                            -19.071386337280273
+                                        ],
+                                        "rotation": [
+                                            -4.371138828673793e-08,
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ],
+                                        "scale": [
+                                            4.048581600189209,
+                                            4.048581600189209,
+                                            4.048581600189209
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [
+                                        {
+                                            "active": true,
+                                            "children": [],
+                                            "collisionLayerMask": 1,
+                                            "components": [
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "colorOverrideEnabled": false,
+                                                        "effectStrengthOverrideEnabled": false,
+                                                        "fs": 0,
+                                                        "fsName": "",
+                                                        "gs": 0,
+                                                        "gsName": "",
+                                                        "materialDisplayName": "",
+                                                        "materialGUID": 0,
+                                                        "meshDisplayName": "CopperFish",
+                                                        "meshGUID": 2035614468309008187,
+                                                        "tcs": 0,
+                                                        "tcsName": "",
+                                                        "tes": 0,
+                                                        "tesName": "",
+                                                        "textureDisplayName": "CopperFish_base_base",
+                                                        "textureGUID": 6827747194239608760,
+                                                        "textureIsRenderTarget": false,
+                                                        "transparent": false,
+                                                        "vs": 0,
+                                                        "vsName": ""
+                                                    },
+                                                    "id": 1,
+                                                    "type": "MeshComponent"
+                                                }
+                                            ],
+                                            "drawLayer": 1,
+                                            "id": 1434,
+                                            "name": "Mesh",
+                                            "transform": {
+                                                "position": [
+                                                    -6.672003444521679e-13,
+                                                    -7.631881999259349e-06,
+                                                    0.0
+                                                ],
+                                                "rotation": [
+                                                    9.899200392737839e-08,
+                                                    0.7071068286895752,
+                                                    9.899200392737839e-08,
+                                                    -0.7071068286895752
+                                                ],
+                                                "scale": [
+                                                    2.5,
+                                                    2.5,
+                                                    2.5
+                                                ]
+                                            },
+                                            "worldSpace": false
+                                        }
+                                    ],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "amount": 1,
+                                                "collectibleType": 0,
+                                                "itemId": 3
+                                            },
+                                            "id": 2,
+                                            "type": "CollectibleTypeComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 84,
+                                    "name": "resource:Copper",
+                                    "transform": {
+                                        "position": [
+                                            8.550639152526855,
+                                            -6.532050609588623,
+                                            -19.071386337280273
+                                        ],
+                                        "rotation": [
+                                            -4.371138828673793e-08,
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ],
+                                        "scale": [
+                                            4.048581600189209,
+                                            4.048581600189209,
+                                            4.048581600189209
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [
+                                        {
+                                            "active": true,
+                                            "children": [],
+                                            "collisionLayerMask": 1,
+                                            "components": [
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "colorOverrideEnabled": false,
+                                                        "effectStrengthOverrideEnabled": false,
+                                                        "fs": 0,
+                                                        "fsName": "",
+                                                        "gs": 0,
+                                                        "gsName": "",
+                                                        "materialDisplayName": "",
+                                                        "materialGUID": 0,
+                                                        "meshDisplayName": "WoodFish",
+                                                        "meshGUID": 6481581784789812350,
+                                                        "tcs": 0,
+                                                        "tcsName": "",
+                                                        "tes": 0,
+                                                        "tesName": "",
+                                                        "textureDisplayName": "WoodFish",
+                                                        "textureGUID": 6336747157072107903,
+                                                        "textureIsRenderTarget": false,
+                                                        "transparent": false,
+                                                        "vs": 0,
+                                                        "vsName": ""
+                                                    },
+                                                    "id": 1,
+                                                    "type": "MeshComponent"
+                                                }
+                                            ],
+                                            "drawLayer": 1,
+                                            "id": 1424,
+                                            "name": "Mesh",
+                                            "transform": {
+                                                "position": [
+                                                    -4.431373596191406,
+                                                    -2.2029855699656764e-06,
+                                                    2.7475767135620117
+                                                ],
+                                                "rotation": [
+                                                    3.552713678800501e-15,
+                                                    4.371138828673793e-08,
+                                                    -4.371138828673793e-08,
+                                                    1.0
+                                                ],
+                                                "scale": [
+                                                    0.7999416589736938,
+                                                    0.8000064492225647,
+                                                    0.7999429106712341
+                                                ]
+                                            },
+                                            "worldSpace": false
+                                        }
+                                    ],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "amount": 1,
+                                                "collectibleType": 0,
+                                                "itemId": 1
+                                            },
+                                            "id": 2,
+                                            "type": "CollectibleTypeComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 82,
+                                    "name": "resource:Wood",
+                                    "transform": {
+                                        "position": [
+                                            -13.115084648132324,
+                                            -6.532268047332764,
+                                            -19.071386337280273
+                                        ],
+                                        "rotation": [
+                                            -4.371138828673793e-08,
+                                            0.0,
+                                            0.0,
+                                            1.0
+                                        ],
+                                        "scale": [
+                                            4.048581600189209,
+                                            4.048581600189209,
+                                            4.048581600189209
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 0,
+                                                "fsName": "",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "SeaMine",
+                                                "meshGUID": 3372102626026040085,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "superMine",
+                                                "textureGUID": 6372566356883416320,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 0,
+                                                "vsName": ""
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 86,
+                                    "name": "resource:ExplosiveShell",
+                                    "transform": {
+                                        "position": [
+                                            3.3001813888549805,
+                                            5.7697296142578125e-05,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 0,
+                                                "fsName": "",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Gunpowder",
+                                                "meshGUID": 2208644655644570476,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "Gunpowder",
+                                                "textureGUID": 2118047617152696706,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 0,
+                                                "vsName": ""
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        },
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 0,
+                                                "fsName": "",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Bottle",
+                                                "meshGUID": 6673055508455939510,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "Bottle",
+                                                "textureGUID": 5869256413193916620,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": true,
+                                                "vs": 0,
+                                                "vsName": ""
+                                            },
+                                            "id": 2,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 88,
+                                    "name": "resource:Gunpowder",
+                                    "transform": {
+                                        "position": [
+                                            2.374728202819824,
+                                            8.630752563476563e-05,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 67,
+                            "name": "resourceElements",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
                         }
                     ],
                     "collisionLayerMask": 1,
@@ -396,7 +1586,7 @@
                             "active": true,
                             "data": {
                                 "data": "",
-                                "filepath": ""
+                                "filepath": "UI-Inventory-Control.lua"
                             },
                             "id": 1,
                             "type": "ScriptComponent"
@@ -426,7 +1616,7 @@
                     "worldSpace": false
                 },
                 {
-                    "active": true,
+                    "active": false,
                     "children": [
                         {
                             "active": true,
@@ -1510,7 +2700,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 21872,
+                    "id": 35,
                     "name": "TextElement",
                     "transform": {
                         "position": [
@@ -1546,7 +2736,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 21871,
+            "id": 34,
             "name": "PressureWarning",
             "transform": {
                 "position": [
@@ -1604,7 +2794,7 @@
                     1920,
                     1080
                 ],
-                "targetId": 3585567660594944021
+                "targetId": 7843234305573422151
             },
             "id": 1,
             "type": "CameraComponent"
@@ -1645,24 +2835,24 @@
         }
     ],
     "drawLayer": 16,
-    "id": 236,
+    "id": 1,
     "name": "Orthographic drone HUD",
     "transform": {
         "position": [
-            -149.2946014404297,
-            -36.16086196899414,
-            -126.2366943359375
+            0.0,
+            0.0,
+            -0.014058291912078857
         ],
         "rotation": [
-            0.9936181306838989,
-            -0.07968084514141083,
-            -0.0795828253030777,
-            0.006382066290825605
+            1.0,
+            0.0,
+            0.0,
+            0.0
         ],
         "scale": [
-            0.09999944269657135,
-            0.09999960660934448,
-            0.09999912232160568
+            0.10000002384185791,
+            0.10000002384185791,
+            0.10000002384185791
         ]
     },
     "worldSpace": false

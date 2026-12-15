@@ -11,7 +11,7 @@ local maxSlots = 8
 local playerBehaviour = nil
 
 local itemRegistry = nil
-
+local pendingRecount = true
 
 resourceNames = {
     "resource:Metal",
@@ -66,6 +66,50 @@ function RecountInventory()
     inventory.pressure = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:pressure"))
     inventory.pressure2 = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:pressure2"))
     inventory.bomb = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:bomb"))
+    print("Recounted inventory")
+    pendingRecount = false
+end
+
+function AssignResource(slotIndex,name)
+    local index = elementSlots[slotIndex]
+
+    index.occupied = true
+    index.resourceType = name
+end
+
+function CheckAlreadyAssigned(name)
+    for i = 1, #elementSlots do
+        if name == elementSlots[i].resourceType then
+            return true
+        end
+    end
+    return false
+end
+
+function FindFreeSlot()
+
+    for i = 1 , #elementSlots do
+        if not elementSlots[i].occupied then
+            return i
+        end
+    end
+
+    return nil
+
+end
+
+function SetElementAtSlot()
+    for name, count in pairs(inventory) do
+        --Check if the element has more than 0 items, and also if the item already has been assigned in that case
+
+        if count > 0 then
+            if not CheckAlreadyAssigned(name) then
+                local freeSlot = FindFreeSlot()
+                AssignResource(freeSlot, name)
+            end
+        end
+
+    end
 end
 
 
@@ -104,8 +148,20 @@ function OnStart()
         return
     end
 
+    local slots = ElementSlotNode:GetChildren()
+    if not slots then
+        print("GetChildren returned nil value (UI-Inventory-Control)")
+        return
+    end
 
-
+    for i, slot in ipairs(slots) do
+        elementSlots[i] = 
+        {
+            transform = slot:GetTransform(),
+            occupied = false,
+            resourceType = nil
+        }
+    end
 
 end
 
@@ -116,6 +172,11 @@ function OnUpdate(dt)
         UpdateUI(dt)
         pickedUpItem.SetHasItem(false)
     end
+
+    if pendingRecount then
+        UpdateUI()
+    end
+
 end
 
 -- Called to render variables in the script
