@@ -167,6 +167,18 @@ void PodComponent::RenderUIImpl()
 		m_doorNode.SetTarget(doorNode.lock());
 	}
 
+	std::weak_ptr<Node> deathUINode = m_deathUINode.GetTarget();
+	if (Editor::NodeSlot("Death UI", deathUINode, ImVec2(buttonWidth, 0)))
+	{
+		m_deathUINode.SetTarget(deathUINode.lock());
+	}
+
+	std::weak_ptr<Node> monitorNode = m_monitorNode.GetTarget();
+	if (Editor::NodeSlot("Monitor", monitorNode, ImVec2(buttonWidth, 0)))
+	{
+		m_monitorNode.SetTarget(monitorNode.lock());
+	}
+
 	ImGui::InputText("Target Scene Name", &m_targetSceneName);
 
 	ImGui::DragFloat("Button Reach", &m_transitionButtonReach, 0.05f, 0.2f);
@@ -211,6 +223,16 @@ nlohmann::json PodComponent::SerializeImpl()
 	if (m_doorNode.GetTarget())
 	{
 		json["door"] = m_doorNode.GetTarget()->GetID();
+	}
+
+	if (m_deathUINode.GetTarget())
+	{
+		json["deathUI"] = m_deathUINode.GetTarget()->GetID();
+	}
+
+	if (m_monitorNode.GetTarget())
+	{
+		json["monitor"] = m_monitorNode.GetTarget()->GetID();
 	}
 
 	json["reach"] = m_transitionButtonReach;
@@ -260,6 +282,20 @@ void PodComponent::DeserializeImpl(const nlohmann::json p_compJson)
 		SceneObjectID doorID;
 		doorID.nodeID = p_compJson["door"].get<uint64_t>();
 		m_doorNode.SetSerializedID(doorID);
+	}
+
+	if (p_compJson.contains("deathUI"))
+	{
+		SceneObjectID deathUIID;
+		deathUIID.nodeID = p_compJson["deathUI"].get<uint64_t>();
+		m_deathUINode.SetSerializedID(deathUIID);
+	}
+
+	if (p_compJson.contains("monitor"))
+	{
+		SceneObjectID monitorID;
+		monitorID.nodeID = p_compJson["monitor"].get<uint64_t>();
+		m_monitorNode.SetSerializedID(monitorID);
 	}
 
 	if (p_compJson.contains("reach"))
@@ -312,6 +348,18 @@ void PodComponent::ResolveReferences(SerializationContext &p_context)
 	if (door)
 	{
 		m_doorNode.SetTarget(door);
+	}
+
+	auto deathUI = p_context.FindNode(m_deathUINode.serializedID.nodeID);
+	if (deathUI)
+	{
+		m_deathUINode.SetTarget(deathUI);
+	}
+
+	auto monitor = p_context.FindNode(m_monitorNode.serializedID.nodeID);
+	if (monitor)
+	{
+		m_monitorNode.SetTarget(monitor);
 	}
 }
 

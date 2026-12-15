@@ -10,15 +10,21 @@ using namespace Droplet::Editor::Graphics;
 
 float RenderSettings::m_clearColor[3] = {0,0,0};
 
-RenderSettings::~RenderSettings()
-{
-
-}
-
 void RenderSettings::InitImpl()
 {
 	SetName("Render Settings");
-	ToggleToolbar(false);
+
+    ShaderOverride::SetVertexFlag((VertexFlag)EditorConfig::LoadUint("RenderSettings.VertexFlag", (unsigned int)VertexFlag::None));
+    ShaderOverride::SetFragmentFlag((FragmentFlag)EditorConfig::LoadUint("RenderSettings.FragmentFlag", (unsigned int)FragmentFlag::None));
+
+	glm::vec3 clearColor = EditorConfig::LoadVec3("RenderSettings.ClearColor", glm::vec3(0.0f, 0.0f, 0.0f));
+	m_clearColor[0] = clearColor.r;
+    m_clearColor[1] = clearColor.g;
+	m_clearColor[2] = clearColor.b;
+
+    Droplet::Editor::Scene::EditorCamera &editorCamera = m_editorContext->GetEditorCamera();
+    editorCamera.SetFOV(EditorConfig::LoadFloat("RenderSettings.FOV", 75.0f));
+    editorCamera.SetClearColor3(m_clearColor[0], m_clearColor[1], m_clearColor[2]);
 }
 
 void RenderSettings::RenderImpl()
@@ -95,9 +101,8 @@ void RenderSettings::RenderImpl()
 
     editorCamera.SetFOV(fov);
     editorCamera.SetClearColor3(m_clearColor[0], m_clearColor[1], m_clearColor[2]);
-}
 
-void RenderSettings::RenderToolbar()
-{
-
+	EditorConfig::StoreUint("RenderSettings.VertexFlag", (unsigned int)vFlag);
+	EditorConfig::StoreUint("RenderSettings.FragmentFlag", (unsigned int)fFlag);
+	EditorConfig::StoreVec3("RenderSettings.ClearColor", glm::vec3(m_clearColor[0], m_clearColor[1], m_clearColor[2]));
 }

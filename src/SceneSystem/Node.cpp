@@ -1,7 +1,5 @@
 #include "Node.hpp"
 
-#include <HazardComponent.hpp>
-
 #include "Scene.hpp"
 #include "Component.hpp"
 #include "ComponentFactory.hpp"
@@ -13,6 +11,8 @@
 #include <SceneSystem/Components/PlayerComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
 #include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+#include <SceneSystem/Bounds/NodeBounds.hpp>
+#include <Common/RenderData.hpp>
 
 #include <tracy/public/tracy/Tracy.hpp>
 #include <stdexcept>

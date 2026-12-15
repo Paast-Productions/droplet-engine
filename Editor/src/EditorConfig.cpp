@@ -168,6 +168,26 @@ void EditorConfig::StoreInt(const std::string &p_key, int p_value)
 	(*parent)[lastKey] = p_value;
 }
 
+void EditorConfig::StoreUint(const std::string &p_key, unsigned int p_value)
+{
+	[[unlikely]]
+	if (p_key.empty())
+	{
+		throw std::invalid_argument("Key cannot be empty.");
+	}
+
+	std::vector<std::string> splitKeys = SplitKey(p_key);
+	const std::string lastKey = splitKeys.back();
+	splitKeys.pop_back();
+
+	json &config = GetConfigData();
+
+	json *parent = nullptr;
+	TraverseToKey(config, parent, splitKeys, true);
+
+	(*parent)[lastKey] = p_value;
+}
+
 void EditorConfig::StoreLong(const std::string &p_key, long p_value)
 {
 	[[unlikely]]
@@ -468,6 +488,34 @@ void EditorConfig::StoreVec4Array(const std::string &p_key, const std::vector<gl
 
 
 int EditorConfig::LoadInt(const std::string &p_key, int p_default)
+{
+	[[unlikely]]
+	if (p_key.empty())
+	{
+		throw std::invalid_argument("Key cannot be empty.");
+	}
+
+	std::vector<std::string> splitKeys = SplitKey(p_key);
+	const std::string lastKey = splitKeys.back();
+	splitKeys.pop_back();
+
+	json &config = GetConfigData();
+
+	json *parent = nullptr;
+	if (!TraverseToKey(config, parent, splitKeys))
+	{
+		return p_default;
+	}
+
+	if (!parent->contains(lastKey))
+	{
+		return p_default;
+	}
+
+	return (*parent).value(lastKey, p_default);
+}
+
+unsigned int EditorConfig::LoadUint(const std::string &p_key, unsigned int p_default)
 {
 	[[unlikely]]
 	if (p_key.empty())

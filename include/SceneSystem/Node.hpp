@@ -14,8 +14,8 @@
 #include <glm/gtc/quaternion.hpp>
 
 #include <Core/Transform.hpp>
-#include <SceneSystem/Bounds/NodeBounds.hpp>
-#include <Common/RenderData.hpp>
+//#include <SceneSystem/Bounds/NodeBounds.hpp>
+//#include <Common/RenderData.hpp>
 #include <Common/DrawLayer.hpp>
 #include <SceneSystem/Physics/CollisionLayer.hpp>
 
@@ -36,6 +36,7 @@ namespace Droplet::Scene
 	};
 
 	/// Forward declarations to avoid circular dependencies
+	class NodeBounds;
 	class Component;
 	class Scene;
 	class HealthComponent;

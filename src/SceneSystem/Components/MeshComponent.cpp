@@ -71,14 +71,14 @@ MeshComponent::MeshComponent() : m_bounds(this)
 	{
 		// Set default resources
 
-		ResourceManager &rsMan = ResourceManager::GetInstance();
+		/*ResourceManager &rsMan = ResourceManager::GetInstance();
 		MetaEntry entry; 
 
 		// Mesh
 		if (rsMan.GetResourceMetaEntry("Cube", entry))
 		{
 			SetMeshGUID(entry.guid);
-		}
+		}*/
 	}
 }
 
