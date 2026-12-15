@@ -9,7 +9,7 @@ local GameFlags = require("GameFlags")
 --
 local podBehaviour = nil
 
-local transitionDuration = 3.0
+local transitionDuration = 1.5
 local transitionTimer = 0.0
 local isTransitioning = false
 local cameraNode = nil
@@ -43,6 +43,7 @@ local siteReturnDistance = 5.0
 local targetDrone = nil
 local isLoading = true
 local pb = nil
+local droneDead = false
 
 local releaseCameraTime = 5.0
 
@@ -273,6 +274,7 @@ function OnStart()
 end
 
 function OnUpdate(dt)
+    print(GameFlags.GetGameEnd())
     if podBehaviour == nil then
         podBehaviour = self:GetPodBehaviour()
     end
@@ -283,9 +285,6 @@ function OnUpdate(dt)
     else
         if isLoading == true then
             isLoading = false
-            if GameFlags.GetGameEnd() then
-                return
-            end
             PodSounds.SetIsTraveling(false)
             movementModifiers.SetDroneLock(true)
             if pod == nil then
@@ -316,6 +315,10 @@ function OnUpdate(dt)
                 print("monitorScreenMesh nil")
                 return
             end
+            if GameFlags.GetGameEnd() then
+                droneDead = true
+                return
+            end
             monitorScreenMesh:ShowCamera(siteCamera, "siteCamera")
         end
     end
@@ -324,7 +327,9 @@ function OnUpdate(dt)
         if isLoading == false then
             --going up to boat
             print("going up to boat")
-            monitorScreenMesh:StopShowingCamera()
+            if droneDead == false then
+                monitorScreenMesh:StopShowingCamera()
+            end
             PodSounds.SetIsTraveling(true)
             sitePod:OnTransitionFromThisPod()
             PodButtonSystem.SetGoingUp(false)
@@ -352,7 +357,7 @@ function OnUpdate(dt)
     local distance = GLM.V3Length(GLM.V3Sub(dronePos, podPos))
     if distance < siteReturnDistance then
         PodButtonSystem.SetCanEnterPod(true)
-        if Input:KeyPressed(Key.X) then
+        if Input:KeyPressed(Key.E) then
             print("Return key pressed, distance:", distance)
             StartReturn()
         end

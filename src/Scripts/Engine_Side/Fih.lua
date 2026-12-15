@@ -233,6 +233,12 @@ function OnStart()
 end
 
 function OnUpdate(dt)
+
+    local pos = trans:GetPosition(TransformSpace.World)
+    fishX = pos.x
+    fishY = pos.y
+    fishZ = pos.z
+
 	-- The fish has no physics, so its transform is only written from here.
 	-- Pose is cached in Lua and pushed to C++ once per frame.
 	local posX, posY, posZ = fishX, fishY, fishZ

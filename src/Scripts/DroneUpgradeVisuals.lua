@@ -1,4 +1,5 @@
 local upgradeRecipes = require("UpgradeRecipes")
+local GameFlags = require("GameFlags")
 
 function OnStart()
 
@@ -11,6 +12,12 @@ function OnUpdate(dt)
         else
             upgrade:SetActiveSelf(false)
         end
+    end
+
+    if GameFlags.GetGameEnd() then
+        local drone = self:GetParent()
+        local scene = self:GetScene()
+        scene:RemoveNode(drone)
     end
 end
 

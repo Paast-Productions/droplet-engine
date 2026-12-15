@@ -25,6 +25,7 @@
 #include <Math/Curves.hpp>
 #include <Editor/ImGuiCurve.hpp>
 #include <Core/Layer.hpp>
+#include <Core/Layer.hpp>
 
 using namespace Droplet::Editor;
 
@@ -657,5 +658,4 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 	}
 
 	return 0;
-	
 }

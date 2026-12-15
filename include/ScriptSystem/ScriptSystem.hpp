@@ -120,6 +120,13 @@ namespace Droplet::Script
 		void TriggerEnterComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
 
 		void TriggerExitComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+
+		/// @brief Runs the OnCollisionEnter function of a script component
+		void CollisionEnterComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
+		/// @brief Runs the OnCollisionStay function of a script component
+		void CollisionStayComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
+		/// @brief Runs the OnCollisionExit function of a script component
+		void CollisionExitComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
 		
 		/// @brief Loads a Lua script from a file.
 		/// @param p_scriptFile Path to the Lua script file.
@@ -148,6 +155,13 @@ namespace Droplet::Script
 		/// @brief Get path for where the scripts is
 		/// return String path for scripts		
 		std::string GetScriptPath();
+
+		/// @brief Gets the Lua environment of the script attached to a component.
+		/// Reading and writing fields on the returned table reads and writes the
+		/// script's variables.
+		/// @param p_scriptComponent Script component whose environment is requested.
+		/// @return Environment table, or an empty optional if no script is attached.
+		[[nodiscard]] sol::optional<sol::table> GetComponentEnvironment(Droplet::Scene::Component *p_scriptComponent);
 
 		/// @brief Calls a Lua function on a script component.
 		/// The supplied arguments are forwarded to the Lua function. The result
