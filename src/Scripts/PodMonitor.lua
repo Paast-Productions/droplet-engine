@@ -9,7 +9,7 @@ local GameFlags = require("GameFlags")
 --
 local podBehaviour = nil
 
-local transitionDuration = 1.5
+local transitionDuration = 1.2
 local transitionTimer = 0.0
 local isTransitioning = false
 local cameraNode = nil
@@ -26,7 +26,7 @@ local currentPlayer = nil
 local sitePod = nil
 local pod = nil
 
-local returnDuration = 3.0
+local returnDuration = 1.0
 local returnTimer = 0.0
 local returnProgress = 0.0
 local isReturning = false
