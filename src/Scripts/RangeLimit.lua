@@ -95,18 +95,15 @@ end
 -- PipeOverlay is overlayed on the main camera, so we want this camera
 -- to have the effect apply on the pipe as well.
 local function FindCamera(node)
-    local camera = node:GetCameraComponent()
-
-    for _, child in ipairs(node:GetChildren()) do
-        camera = FindCamera(child)
-        if child:GetName() == "PipeOverlay" then
-            camera = FindCamera(child)
-            return camera
-        end
+    if node:GetName() == "PipeOverlay" then
+        return node:GetCameraComponent()
     end
 
-    if camera then
-        return camera
+    for _, child in ipairs(node:GetChildren()) do
+        local camera = FindCamera(child)
+        if camera then
+            return camera
+        end
     end
 
     return nil
@@ -386,18 +383,18 @@ function RenderUI()
 
     if playerBehaviour then
         ImGui.Text("Current range: " .. playerBehaviour:GetDroneMaxRange())
-    end
 
-    -- Modify the player range level, for testing purposes
-    if (ImGui.Button("Increase range level")) then
-        local current = playerBehaviour:GetDroneMaxRange()
-        playerBehaviour:SetDroneMaxRange(current + 1.0)
-    end
+        -- Modify the player range level, for testing purposes
+        if (ImGui.Button("Increase range level")) then
+            local current = playerBehaviour:GetDroneMaxRange()
+            playerBehaviour:SetDroneMaxRange(current + 1.0)
+        end
 
-    if (ImGui.Button("Decrease range level")) then
-        local current = playerBehaviour:GetDroneMaxRange()
-        if current > 0 then
-            playerBehaviour:SetDroneMaxRange(current - 1.0)
+        if (ImGui.Button("Decrease range level")) then
+            local current = playerBehaviour:GetDroneMaxRange()
+            if current > 0 then
+                playerBehaviour:SetDroneMaxRange(current - 1.0)
+            end
         end
     end
 
@@ -444,7 +441,8 @@ function Deserialize(data)
     end
 
     if decoded.sampleCount ~= nil then
-        sampleCount = decoded.sampleCount
+        sampleCount = math.max(1, math.floor(decoded.sampleCount))
+        directions = BuildDirections(sampleCount)
     end
 
     if decoded.previewRange ~= nil then
