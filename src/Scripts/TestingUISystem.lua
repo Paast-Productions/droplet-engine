@@ -1,7 +1,6 @@
 
 -- Called when script starts
 function OnStart()
-    print("UITest")
 end
 
 -- Called every frame

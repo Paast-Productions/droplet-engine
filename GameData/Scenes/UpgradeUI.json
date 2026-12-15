@@ -8,7 +8,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 3847,
+            "id": 499,
             "name": "Plane",
             "overrides": [
                 {
@@ -25,8 +25,18 @@
                         "3756",
                         "3758",
                         "3760",
-                        "new:3883"
+                        "new:535"
                     ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/3756/components/0/data/fs",
+                    "value": 13680123319807966343
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/3756/components/0/data/fsName",
+                    "value": "Base.FS"
                 },
                 {
                     "op": "remove",
@@ -34,15 +44,15 @@
                 },
                 {
                     "op": "add",
-                    "path": "/children/new:3883",
+                    "path": "/children/new:535",
                     "value": {
                         "active": true,
                         "children": {
                             "$order": [
-                                "new:3884",
-                                "new:3885"
+                                "new:536",
+                                "new:537"
                             ],
-                            "new:3884": {
+                            "new:536": {
                                 "active": true,
                                 "children": {
                                     "$order": []
@@ -92,7 +102,7 @@
                                 },
                                 "worldSpace": false
                             },
-                            "new:3885": {
+                            "new:537": {
                                 "active": true,
                                 "children": {
                                     "$order": []
@@ -258,7 +268,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 3886,
+            "id": 538,
             "name": "Camera Node",
             "transform": {
                 "position": [

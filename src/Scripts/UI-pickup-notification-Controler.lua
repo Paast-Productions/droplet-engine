@@ -84,7 +84,6 @@ function OnUpdate(dt)
         if IsItemUpgrade(item) then
             hasPickedUpItem = true
             activationDuration = duration
-            print("Picked Up Upgrade")
         end
         
         pickedUpItem.SetItem(nil)
