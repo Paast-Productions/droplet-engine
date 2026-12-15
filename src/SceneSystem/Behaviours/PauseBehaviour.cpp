@@ -7,9 +7,18 @@ void Droplet::Scene::PauseBehaviour::PreUpdateImpl()
 {
 	GameInput &gameInput = GameInput::Get();
 	
-	if (m_enablePausing && gameInput.KeyPressed(Key::KeyEscape))
+	if (!gameInput.KeyPressed(Key::KeyEscape))
+		return;
+	
+	if (IsPaused())
 	{
-		SetPaused(!m_isPaused);
+		SetPaused(false);
+		return;
+	}
+	
+	if (CanPause())
+	{
+		SetPaused(true);
 	}
 }
 
@@ -18,7 +27,7 @@ void Droplet::Scene::PauseBehaviour::RenderUIImpl()
 #ifdef _EDITOR
 	ImGui::TextUnformatted("Pausing is only possible if the prefab is present in the scene.\nUse this to disable this check completely.");
 		
-	ImGui::Checkbox("Enable pausing", &m_enablePausing);
+	ImGui::Checkbox("Enable pausing", &m_pausingEnabled);
 	
 	ImGui::Separator();
 	
@@ -107,7 +116,7 @@ std::shared_ptr<Droplet::Scene::Node> Droplet::Scene::PauseBehaviour::FindPauseM
 
 void Droplet::Scene::PauseBehaviour::EnablePausing(bool p_enable)
 {
-	m_enablePausing = p_enable;
+	m_pausingEnabled = p_enable;
 }
 
 void Droplet::Scene::PauseBehaviour::SetPaused(bool p_paused)
@@ -117,14 +126,11 @@ void Droplet::Scene::PauseBehaviour::SetPaused(bool p_paused)
 	if (p_paused && !menu)
 		return;
 	
-	m_isPaused = p_paused;
+	EngineFlagsOwner::SetUpdateFlagBits(UpdateFlags::GamePaused, p_paused);
 	
-	if (menu)
-	{
-		menu->SetActiveSelf(m_isPaused);
-	}
+	// We've already checked if the menu is not null, safe to call.
+	menu->SetActiveSelf(p_paused);
 	
 	GameInput &gameInput = GameInput::Get();
-	gameInput.LockCursor(!m_isPaused, gameInput.GetCursorX(), gameInput.GetCursorY());
-	EngineFlagsOwner::SetUpdateFlagBits(UpdateFlags::GamePaused, m_isPaused);
+	gameInput.LockCursor(!p_paused, gameInput.GetCursorX(), gameInput.GetCursorY());
 }
