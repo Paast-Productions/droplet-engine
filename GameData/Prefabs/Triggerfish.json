@@ -28,24 +28,24 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 7123,
+                    "id": 1169,
                     "name": "light",
                     "transform": {
                         "position": [
-                            -13.684494018554688,
-                            -1.6927719116210938e-05,
-                            0.017335891723632813
+                            0.0,
+                            -7.814168930053711e-05,
+                            -0.0001983642578125
                         ],
                         "rotation": [
-                            0.9999998807907104,
-                            8.564374002162367e-05,
-                            0.0006355451187118888,
-                            5.121608026570357e-08
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
                         ],
                         "scale": [
-                            1.0000168085098267,
+                            1.0000864267349243,
                             1.0,
-                            1.0000168085098267
+                            1.0000864267349243
                         ]
                     },
                     "worldSpace": false
@@ -56,21 +56,14 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Eye",
                         "meshGUID": 7961923086477388643,
                         "tcs": 0,
@@ -89,7 +82,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7122,
+            "id": 1168,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -138,7 +131,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 7125,
+                    "id": 1171,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -166,21 +159,14 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Eye",
                         "meshGUID": 7961923086477388643,
                         "tcs": 0,
@@ -199,7 +185,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7124,
+            "id": 1170,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -229,13 +215,7 @@
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.5,
-                            1.5,
-                            1.5,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
+                        "colorOverrideEnabled": false,
                         "effectStrengthOverrideEnabled": false,
                         "fs": 0,
                         "fsName": "",
@@ -261,7 +241,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7126,
+            "id": 1172,
             "name": "Body",
             "transform": {
                 "position": [
@@ -573,7 +553,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7127,
+            "id": 1173,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -619,7 +599,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7128,
+            "id": 1174,
             "name": "light",
             "transform": {
                 "position": [
@@ -1032,7 +1012,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 7129,
+            "id": 107,
             "name": "Detonator",
             "transform": {
                 "position": [
@@ -1082,16 +1062,30 @@
             },
             "id": 3,
             "type": "AudioEmitterComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "busName": "WaterSFX",
+                "looping": false,
+                "pitch": 0.8899999856948853,
+                "soundGuid": 5895683476442344610,
+                "startTimeSeconds": 0.015,
+                "stereoPan": 0.0,
+                "volumeDb": -5.25
+            },
+            "id": 4,
+            "type": "AudioPlayerComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 7121,
+    "id": 19647,
     "name": "Triggerfish",
     "transform": {
         "position": [
-            115.98037719726563,
-            -13.648683547973633,
-            43.00816345214844
+            -155.7946319580078,
+            -76.11034393310547,
+            -168.2358856201172
         ],
         "rotation": [
             1.0,
