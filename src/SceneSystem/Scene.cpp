@@ -184,7 +184,8 @@ void Scene::FixedUpdate()
     ZoneScoped;
     ZoneText(m_name.c_str(), m_name.size());
     
-    if (m_physics != nullptr)
+    const bool isPaused = EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::GamePaused);
+    if (m_physics != nullptr && !isPaused)
     {
         m_physics->FixedUpdate();
     }
