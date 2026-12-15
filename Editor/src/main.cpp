@@ -43,8 +43,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 	Droplet::EngineConfig config{
 		.WindowConfig = {
 			.title = "Droplet Editor",
-			.width = static_cast<int>(windowSize.x),
-			.height = static_cast<int>(windowSize.y)
+			.width = static_cast<int>(2560),
+			.height = static_cast<int>(1440)
 		},
 		.UpdateFlags = Droplet::UpdateFlags::EditorFlags
 	};
@@ -55,6 +55,9 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 	{
 		return 1;
 	}
+	
+	SDL_SetWindowFullscreenMode(wnd, nullptr);
+	SDL_SetWindowFullscreen(wnd, true);
     
 	// Set the script path for where the engine will look for scripts.
 	Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/src/Scripts");
