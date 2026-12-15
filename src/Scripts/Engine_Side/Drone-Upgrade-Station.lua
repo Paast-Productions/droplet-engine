@@ -18,7 +18,6 @@ local upgrades = {
 local selected = nil
 
 function OnStart()
-    print("Drone Upgrade Station")
 end
 
 function Upgrades()

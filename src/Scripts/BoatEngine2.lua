@@ -11,7 +11,6 @@ local function ApplyRepairedVisuals(engineMesh)
     end
     local Children = self:GetChildren()
     for index, value in ipairs(Children) do
-        print(value:GetName())
         if(value:GetName() == "BlackParticleSystem") then
             value:SetActiveSelf(false)
         end
