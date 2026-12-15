@@ -699,6 +699,18 @@ ScriptInstance *Droplet::Script::ScriptManager::GetComponentsScript(Droplet::Sce
 	return it->second;
 }
 
+sol::optional<sol::table> Droplet::Script::ScriptManager::GetComponentEnvironment(Droplet::Scene::Component *p_scriptComponent)
+{
+	ScriptInstance *instance = GetComponentsScript(p_scriptComponent);
+
+	if (instance == nullptr)
+	{
+		return sol::nullopt;
+	}
+
+	return sol::table(instance->GetEnvironment());
+}
+
 ScriptInstance *Droplet::Script::ScriptManager::GetBehaviourScript(Droplet::Scene::Behaviour *p_scriptBehaviour)
 {
 	if (p_scriptBehaviour == nullptr)

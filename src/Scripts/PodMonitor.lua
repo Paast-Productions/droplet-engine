@@ -357,7 +357,7 @@ function OnUpdate(dt)
     local distance = GLM.V3Length(GLM.V3Sub(dronePos, podPos))
     if distance < siteReturnDistance then
         PodButtonSystem.SetCanEnterPod(true)
-        if Input:KeyPressed(Key.X) then
+        if Input:KeyPressed(Key.E) then
             print("Return key pressed, distance:", distance)
             StartReturn()
         end
