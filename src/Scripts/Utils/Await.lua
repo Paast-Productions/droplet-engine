@@ -1,7 +1,7 @@
 --[[
     Blocking helpers. 
     
-    Call inside a routine started with Await.Start
+    Call inside a routine started with Await.Start.
 ]]
 
 local Await = {}

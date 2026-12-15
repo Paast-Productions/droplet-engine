@@ -65,7 +65,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 609,
+            "id": 687,
             "name": "Pod Exterior",
             "transform": {
                 "position": [
@@ -91,8 +91,290 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 610,
+            "id": 688,
             "name": "Pod Interior",
+            "overrides": [
+                {
+                    "op": "add",
+                    "path": "/children/319/children/320/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/320/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/320/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/320/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/320/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/321/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/321/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/321/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/321/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/321/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/children/324/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/children/324/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/children/324/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/children/324/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/children/324/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/325/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/325/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/325/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/325/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/325/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/326/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/326/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/326/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/326/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/326/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/327/children/328/active",
+                    "value": false
+                },
+                {
+                    "op": "remove",
+                    "path": "/children/327/children/328/components/0/data/color"
+                },
+                {
+                    "op": "remove",
+                    "path": "/children/327/children/328/components/0/data/innerAngle"
+                },
+                {
+                    "op": "remove",
+                    "path": "/children/327/children/328/components/0/data/intensity"
+                },
+                {
+                    "op": "remove",
+                    "path": "/children/327/children/328/components/0/data/outerAngle"
+                },
+                {
+                    "op": "remove",
+                    "path": "/children/327/children/328/components/0/data/range"
+                },
+                {
+                    "op": "remove",
+                    "path": "/children/327/children/328/components/0/data/type"
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/children/328/components/0/data/light",
+                    "value": {
+                        "color": [
+                            1.0,
+                            0.8933102488517761,
+                            0.6372548937797546
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 0.5,
+                        "outerAngle": 30.0,
+                        "range": 20.0,
+                        "type": 0
+                    }
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/children/328/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/components/1/data/gravityFactor",
+                    "value": 1.0
+                }
+            ],
             "prefab": "Pod Interior.json",
             "transform": {
                 "position": [
@@ -120,7 +402,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 8,
-            "id": 621,
+            "id": 699,
             "name": "Interaction Button",
             "transform": {
                 "position": [
@@ -207,7 +489,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"state\":false,\"curvePower\":0.75,\"closedAngle\":0,\"openAngle\":140.72099304199}",
+                        "data": "{\"curvePower\":0.75,\"closedAngle\":0,\"openAngle\":140.72099304199,\"state\":false}",
                         "filepath": "PodDoor.lua"
                     },
                     "id": 3,
@@ -215,7 +497,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 622,
+            "id": 700,
             "name": "Pod Door",
             "transform": {
                 "position": [
@@ -244,9 +526,10 @@
             "active": true,
             "data": {
                 "bufferTime": 0.5,
-                "button": 621,
-                "door": 622,
+                "button": 699,
+                "door": 700,
                 "hasTransitionPeriod": true,
+                "player": 682,
                 "reach": 1.0,
                 "targetSceneName": "Divesite1",
                 "timeToCloseDoor": 0.5,
@@ -257,7 +540,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 608,
+    "id": 686,
     "name": "IntroPod",
     "transform": {
         "position": [
