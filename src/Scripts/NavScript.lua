@@ -3,7 +3,7 @@ local currentScene = require("CurrentScene")
 local json = require("../Include/json")
 local GameFlags = require("GameFlags")
 
-local Updated = false
+local Flags = { updated = false }
 
 local diveSite = currentScene.GetCurrentScene()
 local Nav = nil
@@ -19,6 +19,8 @@ function OnStart()
         print("Nav component is unavailable!")
         return
     end
+
+    print("OnStart - " .. diveSite)
 
     local Children = self:GetChildren()
 
@@ -66,14 +68,27 @@ function OnStart()
             return
         end
     end
-
-    Nav:SetTargetSceneName("Divesite1")
+    if Flags.updated == false then
+        Nav:SetTargetSceneName("Divesite1")
+    else
+        SelectedScene()
+    end
+    currentScene.SetCurrentScene(diveSite)
 end
 
 function OnUpdate()
+    --print(diveSite)
 
-    if (GameFlags.GetEngineRepairStatus() == true and Updated == false) then
-        Updated = true
+    Nav = self:GetNavComponent()
+    if Nav == nil then
+        print("Nav component is unavailable!")
+        return
+    end
+
+    if (GameFlags.GetEngineRepairStatus() == true and Flags.updated == false) then
+        print("OnUpdate (InLoop) - " .. diveSite)
+        diveSite = currentScene.GetCurrentScene()
+        Flags.updated = true
 
         Meshes[1]:SetActiveSelf(false)
         Meshes[2]:SetActiveSelf(true)
@@ -83,7 +98,6 @@ function OnUpdate()
         end
         
         diveSite = 1
-        
         SelectedScene()
         currentScene.SetCurrentScene(diveSite)
     end 
@@ -107,8 +121,6 @@ function SelectedScene()
     end
 
     Meshes[diveSite + 1]:SetActiveSelf(true)
-
-    print("scene set:", Nav:GetTargetSceneName())
 end
 
 function OnTrigger(dt, node)
@@ -127,6 +139,8 @@ function OnTrigger(dt, node)
     if pb == nil then
         return
     end
+
+    print(diveSite)
 
     if diveSite < 3 then
         diveSite = diveSite + 1
