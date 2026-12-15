@@ -1,8 +1,10 @@
 local MovementModifiers = require("MovementModifiers")
+local PressureStatus = require("PressureStatus")
 local damageHull = nil
 local damageHealth = nil
 local baseDamage = nil
 local haz = nil
+local timer = 0
 
 local PressureZones =
 {
@@ -26,6 +28,14 @@ function CheckPressureZone(zone)
     end
 end
 
+function OnUpdate(dt)
+    if timer >= 0 then
+        timer = timer - dt
+    elseif PressureStatus.GetStatus() == true then
+        PressureStatus.SetStatus(false)
+    end
+end
+
 function OnStart()
     print("Pressure")
 
@@ -34,6 +44,10 @@ function OnStart()
 end
 
 function OnTrigger(dt, node)
+    if PressureStatus.GetStatus() == false then
+        PressureStatus.SetStatus(true)
+    end
+    
     local trans = node:GetTransform() 
     --see if i can remove this one
     -- local health = node:GetHealthComponent()
@@ -73,6 +87,7 @@ function OnTrigger(dt, node)
         local givinDamage = damageHealth * dt
         health:TakeDamage(givinDamage)
     end
+    timer = 0.5
 
     -- This function applies pressure, however this cannot be disable after leaving zone so I just leave this for now
     --MovementModifiers.SetGravityPull(5)
