@@ -101,10 +101,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
             run = false;
             break;
         }
-
-        std::vector<Droplet::Common::CameraRenderData> cameras = engine.GetSceneManager().GetRenderData();
-
-        switch (engine.Render(cameras))
+        
+        switch (engine.Render())
         {
         case Droplet::DROPLET_RETURNTYPE::OK:
             break;

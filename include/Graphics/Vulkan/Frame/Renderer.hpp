@@ -104,6 +104,8 @@ namespace Droplet::Graphics::Vulkan
         /// @brief The window is visible again.
         void OnRestore() { m_wsi.OnRestore(); }
         [[nodiscard]] bool IsMinimized() const noexcept { return m_wsi.IsMinimized(); }
+        /// @brief Gets the size of the swapchain images presented to the window.
+        [[nodiscard]] vk::Extent2D SwapchainExtent() const noexcept { return m_wsi.SwapchainExtent(); }
 
         /// @brief false: the composite only clears the window instead of showing the presented view (editor mode,
         ///        where viewport windows show the cameras); true by default

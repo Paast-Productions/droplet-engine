@@ -55,9 +55,16 @@ namespace
     {
         assert(std::ranges::find(availableModes, vk::PresentModeKHR::eFifo) != availableModes.end());
 
-        return std::ranges::find(availableModes, vk::PresentModeKHR::eMailbox) != availableModes.end()
-                   ? vk::PresentModeKHR::eMailbox
-                   : vk::PresentModeKHR::eFifo;
+        if (std::ranges::find(availableModes, vk::PresentModeKHR::eMailbox) !=
+            availableModes.end())
+          return vk::PresentModeKHR::eMailbox;
+
+        // TODO: this can cause screen tearing. Add function to set and track vsync on/off internally
+        if (std::ranges::find(availableModes, vk::PresentModeKHR::eImmediate) !=
+            availableModes.end())
+          return vk::PresentModeKHR::eImmediate;
+
+        return vk::PresentModeKHR::eFifo;
     }
 
     /**
