@@ -10,13 +10,31 @@ project "Game"
     local vkPath = os.getenv("VULKAN_SDK")
 
     UseGamePCH()
-
+    
     defines{ 
         "IMGUI_DISABLE",
         "_GAME",
         "GLM_ENABLE_EXPERIMENTAL",
-        "ROOT_PATH=" .. AddQuotation(rootPath)
 	}
+
+    if _OPTIONS["portable"] then
+        defines{
+            "ROOT_PATH=" .. AddQuotation(".")
+        }
+        
+        local portablePath = rootPath .. "/PortableBuild"
+        
+        postbuildcommands{
+            "{MKDIR} " .. AddQuotation(portablePath),
+            "{COPYFILE} " .. AddQuotation(targetBuildPath .. "/%{prj.name}/Game.exe") .. " " .. AddQuotation(portablePath),
+            "{COPYDIR} " .. AddQuotation(rootPath .. "/Assets") .. " " .. AddQuotation(portablePath .. "/Assets"),
+            "{COPYDIR} " .. AddQuotation(rootPath .. "/GameData") .. " " .. AddQuotation(portablePath .. "/GameData"),
+        }
+    else
+        defines{
+            "ROOT_PATH=" .. AddQuotation(rootPath)
+        }
+    end
 
     if not _OPTIONS["game"] then
         defines{
