@@ -1,0 +1,105 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
+                        "meshDisplayName": "WoodFish",
+                        "meshGUID": 6481581784789812350,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WoodFish",
+                        "textureGUID": 6336747157072107903,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 687,
+            "name": "Mesh",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    -0.10000000149011612
+                ],
+                "rotation": [
+                    0.7071068286895752,
+                    0.0,
+                    -0.7071068286895752,
+                    0.0
+                ],
+                "scale": [
+                    0.19999749958515167,
+                    0.19999757409095764,
+                    0.1999995857477188
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 512,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "AddToSuctionSystem.lua"
+            },
+            "id": 2,
+            "type": "ScriptComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "amount": 1,
+                "collectibleType": 0,
+                "itemId": 1
+            },
+            "id": 3,
+            "type": "CollectibleTypeComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 686,
+    "name": "Fish-Woid",
+    "transform": {
+        "position": [
+            -44.056236267089844,
+            0.5290241241455078,
+            -13.820419311523438
+        ],
+        "rotation": [
+            0.5643576979637146,
+            0.0,
+            -0.8255303502082825,
+            0.0
+        ],
+        "scale": [
+            2.009999990463257,
+            2.0100061893463135,
+            2.009999990463257
+        ]
+    },
+    "worldSpace": false
+}

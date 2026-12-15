@@ -8,8 +8,195 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 786,
+            "id": 3847,
             "name": "Plane",
+            "overrides": [
+                {
+                    "op": "replace",
+                    "path": "/children/$order",
+                    "value": [
+                        "3727",
+                        "3729",
+                        "3731",
+                        "3748",
+                        "3751",
+                        "3753",
+                        "3755",
+                        "3756",
+                        "3758",
+                        "3760",
+                        "new:3883"
+                    ]
+                },
+                {
+                    "op": "remove",
+                    "path": "/children/3883"
+                },
+                {
+                    "op": "add",
+                    "path": "/children/new:3883",
+                    "value": {
+                        "active": true,
+                        "children": {
+                            "$order": [
+                                "new:3884",
+                                "new:3885"
+                            ],
+                            "new:3884": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [
+                                    {
+                                        "active": true,
+                                        "data": {
+                                            "alignment": 1,
+                                            "anchor": 1,
+                                            "displayText": "This connection upgrade makes\nthe drone capable to reach \nfurther areas without \nloosing connection",
+                                            "emSize": 0.5,
+                                            "fontGUID": 4747963063066069149,
+                                            "lineHeight": 1.0,
+                                            "spacing": 1.0,
+                                            "textColor": [
+                                                0.6961326003074646,
+                                                0.6961326003074646,
+                                                0.6961326003074646,
+                                                1.0
+                                            ]
+                                        },
+                                        "id": 1,
+                                        "type": "TextComponent"
+                                    }
+                                ],
+                                "drawLayer": 1,
+                                "name": "Text",
+                                "transform": {
+                                    "position": [
+                                        -0.019901441410183907,
+                                        0.580015242099762,
+                                        -1.3833669424057007
+                                    ],
+                                    "rotation": [
+                                        -2.467092308222618e-08,
+                                        0.0,
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        0.20000001788139343,
+                                        0.48611125349998474,
+                                        0.1382792741060257
+                                    ]
+                                },
+                                "worldSpace": false
+                            },
+                            "new:3885": {
+                                "active": true,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [
+                                    {
+                                        "active": true,
+                                        "data": {
+                                            "alignment": 0,
+                                            "anchor": 0,
+                                            "displayText": "Upgrade Description",
+                                            "emSize": 0.5,
+                                            "fontGUID": 4747963063066069149,
+                                            "lineHeight": 1.0,
+                                            "spacing": 1.0,
+                                            "textColor": [
+                                                0.0,
+                                                0.0,
+                                                0.0,
+                                                1.0
+                                            ]
+                                        },
+                                        "id": 1,
+                                        "type": "TextComponent"
+                                    }
+                                ],
+                                "drawLayer": 1,
+                                "name": "HelpText",
+                                "transform": {
+                                    "position": [
+                                        0.5847105383872986,
+                                        -1.2423042058944702,
+                                        -1.0862230062484741
+                                    ],
+                                    "rotation": [
+                                        -2.4670915976798824e-08,
+                                        0.0,
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        0.20000001788139343,
+                                        0.48611125349998474,
+                                        0.1382792741060257
+                                    ]
+                                },
+                                "worldSpace": false
+                            }
+                        },
+                        "collisionLayerMask": 1,
+                        "components": [
+                            {
+                                "active": true,
+                                "data": {
+                                    "colorOverrideEnabled": false,
+                                    "effectStrengthOverrideEnabled": false,
+                                    "fs": 13680123319807966343,
+                                    "fsName": "Base.FS",
+                                    "gs": 0,
+                                    "gsName": "",
+                                    "materialDisplayName": "",
+                                    "materialGUID": 0,
+                                    "meshDisplayName": "Cube",
+                                    "meshGUID": 17470227938033865898,
+                                    "tcs": 0,
+                                    "tcsName": "",
+                                    "tes": 0,
+                                    "tesName": "",
+                                    "textureDisplayName": "grayBackground",
+                                    "textureGUID": 4904896953919705794,
+                                    "textureIsRenderTarget": false,
+                                    "transparent": false,
+                                    "vs": 7809030845991192100,
+                                    "vsName": "Base.VS"
+                                },
+                                "id": 1,
+                                "type": "MeshComponent"
+                            }
+                        ],
+                        "drawLayer": 1,
+                        "name": "Description",
+                        "transform": {
+                            "position": [
+                                0.07050367444753647,
+                                -0.6000000238418579,
+                                -0.39050984382629395
+                            ],
+                            "rotation": [
+                                1.0,
+                                0.0,
+                                2.53765247645876e-15,
+                                0.0
+                            ],
+                            "scale": [
+                                0.3500000238418579,
+                                0.18000002205371857,
+                                0.6201220154762268
+                            ]
+                        },
+                        "worldSpace": false
+                    }
+                }
+            ],
             "prefab": "Plane.json",
             "transform": {
                 "position": [
@@ -64,14 +251,14 @@
                             1920,
                             1080
                         ],
-                        "targetId": 1629993531697601129
+                        "targetId": 3528129393596565252
                     },
                     "id": 1,
                     "type": "CameraComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 822,
+            "id": 3886,
             "name": "Camera Node",
             "transform": {
                 "position": [
