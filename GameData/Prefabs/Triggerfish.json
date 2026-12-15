@@ -28,24 +28,24 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1169,
+                    "id": 7123,
                     "name": "light",
                     "transform": {
                         "position": [
-                            0.0,
-                            0.0,
-                            0.0
+                            -13.684494018554688,
+                            -1.6927719116210938e-05,
+                            0.017335891723632813
                         ],
                         "rotation": [
                             0.9999998807907104,
-                            8.564133895561099e-05,
-                            0.0006355224759317935,
-                            5.1215817364891336e-08
+                            8.564374002162367e-05,
+                            0.0006355451187118888,
+                            5.121608026570357e-08
                         ],
                         "scale": [
-                            1.0000001192092896,
+                            1.0000168085098267,
                             1.0,
-                            1.0000001192092896
+                            1.0000168085098267
                         ]
                     },
                     "worldSpace": false
@@ -89,7 +89,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1168,
+            "id": 7122,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -138,7 +138,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1171,
+                    "id": 7125,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -199,7 +199,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1170,
+            "id": 7124,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -261,7 +261,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1172,
+            "id": 7126,
             "name": "Body",
             "transform": {
                 "position": [
@@ -573,7 +573,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1173,
+            "id": 7127,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -619,11 +619,11 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 1174,
+            "id": 7128,
             "name": "light",
             "transform": {
                 "position": [
-                    -0.006195068359375,
+                    -40.60884094238281,
                     0.2666240334510803,
                     0.4312763214111328
                 ],
@@ -1032,7 +1032,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 107,
+            "id": 7129,
             "name": "Detonator",
             "transform": {
                 "position": [
@@ -1082,30 +1082,16 @@
             },
             "id": 3,
             "type": "AudioEmitterComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "busName": "WaterSFX",
-                "looping": false,
-                "pitch": 0.8899999856948853,
-                "soundGuid": 5895683476442344610,
-                "startTimeSeconds": 0.015,
-                "stereoPan": 0.0,
-                "volumeDb": -5.25
-            },
-            "id": 4,
-            "type": "AudioPlayerComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 298,
+    "id": 7121,
     "name": "Triggerfish",
     "transform": {
         "position": [
-            -9.274553298950195,
-            16.349775314331055,
-            -24.607492446899414
+            115.98037719726563,
+            -13.648683547973633,
+            43.00816345214844
         ],
         "rotation": [
             1.0,
@@ -1114,9 +1100,9 @@
             0.0
         ],
         "scale": [
-            1.0,
-            1.0,
-            1.0
+            2.0,
+            2.0,
+            2.0
         ]
     },
     "worldSpace": false
