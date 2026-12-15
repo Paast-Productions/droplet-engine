@@ -39,7 +39,7 @@ void PodComponent::ConstructImpl()
 
 void PodComponent::UpdateImpl()
 {
-	if (auto podBeh = m_podBehaviour.lock(); podBeh && GetOwner()->GetScene()->GetName() != "PodScene")
+	/*if (auto podBeh = m_podBehaviour.lock(); podBeh && GetOwner()->GetScene()->GetName() != "PodScene")
 	{
 		// If the pod scene is not loaded, load it.
 		auto podScene = podBeh->GetPodInScene("PodScene");
@@ -49,7 +49,7 @@ void PodComponent::UpdateImpl()
 		{
 			GetScene()->GetSceneManager()->ActivateScene("PodScene");		
 		}
-	}
+	}*/
 
 	if (m_transitionState == Idle)
 	{
