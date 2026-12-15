@@ -246,6 +246,14 @@ function SetRecipeText()
     UpdateFishVisibility(selectedUpgrade)
 end
 
+function ShowcaseButtons(visible)
+    for  _, child in ipairs(self:GetChildren()) do
+        if child:GetName() == "UpgradeButton" or child:GetName() == "Description" then
+            child:SetActiveSelf(visible)
+        end
+    end
+end
+
 function SetAmountText(node, countInventory, countRecipe, inventoryOnly)
     for _, child in ipairs(node:GetChildren()) do
         if child:GetName() == "Text" then
@@ -327,9 +335,9 @@ function UpdateDescriptionText()
                     elseif selectedUpgrade == "RangeUpgrade2" then
                         text = "This connection upgrade makes\n the drone capable to reach\n EVEN further areas without\n loosing connection"
                     elseif selectedUpgrade == "PressureUpgrade" then
-                        text = "This upgrade makes the drone\n tolerate higher pressure\n in deeper areas without taking\n critical damage"
+                        text = "This pressure upgrade makes\n the drone capable to reach\n deeper areas without\n taking any damage"
                     elseif selectedUpgrade == "PressureUpgrade2" then
-                        text = "This upgrade makes the drone\n tolerate EVEN higher pressure\n in deeper areas without taking\n critical damage"
+                        text = "This pressure upgrade makes\n the drone capable to reach\n EVEN deeper areas without\n taking any damage"
                     elseif selectedUpgrade == "BombUpgrade" then
                         text = "BOMBA"
                     else
@@ -415,9 +423,11 @@ function UpdateSelectedTab()
     if selectedUpgrade == "Inventory" then
         UpdateInventoryDisplay()
         SetInventoryText()
+        ShowcaseButtons(false)
     else
         UpdateActiveFish(selectedUpgrade)
         SetRecipeText()
+        ShowcaseButtons(true)
     end
     UpdateDescriptionText()
 end
