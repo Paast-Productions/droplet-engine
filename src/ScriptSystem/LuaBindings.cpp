@@ -169,6 +169,16 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			}
 			return sol::as_table(std::move(children));
 		},
+		"GetChildByName",
+		[](Scene::Node &node, const std::string &p_name, sol::optional<bool> p_recursive)
+		{
+			auto child = node.GetChildByName(p_name, p_recursive.value_or(false));
+			if (child)
+			{
+				return child.get();
+			}
+			return static_cast<Scene::Node *>(nullptr);
+		},
 		"IsActive", &Scene::Node::IsActive,
 		"IsActiveSelf", &Scene::Node::IsActiveSelf,
 		"SetActiveSelf", &Scene::Node::SetActiveSelf,
@@ -225,6 +235,15 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 				return nullptr;
 
 			return scene->GetBehaviour<Scene::PlayerBehaviour>();
+		},
+		"GetPodBehaviour",
+		[](Scene::Node &node) -> std::shared_ptr<Scene::PodBehaviour>
+		{
+			auto scene = node.GetScene();
+			if (!scene)
+				return nullptr;
+
+			return scene->GetBehaviour<Scene::PodBehaviour>();
 		},
 		"GetAudioBehaviour",
 		[](Scene::Node &node, const std::string &p_name) -> Scene::AudioBehaviour*
@@ -359,6 +378,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetName", "string", {}},
 		{"GetID", "integer", {}},
 		{"GetTransform", "Transform", {}},
+		{"GetScene", "Scene",{} },
 		{"IsActive", "bool", {} },
 		{"IsActiveSelf", "bool", {} },
 		{"SetActiveSelf", "void", {{ "state", "bool" }} },
@@ -377,7 +397,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetLightComponent", "LightComponent", {}},
 		{"GetUIElementComponent", "UIElementComponent", {}},
 		{"GetUIButtonComponent", "UIButtonComponent",{}},
-		{"GetPodComponent", "PodComponent",{} }
+		{"GetPodComponent", "PodComponent",{} },
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);
