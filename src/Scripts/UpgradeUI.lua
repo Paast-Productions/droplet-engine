@@ -327,19 +327,19 @@ function UpdateDescriptionText()
 
                     local text = ""
                     if selectedUpgrade == "HeatUpgrade" then
-                        text = "This heat shield helps\n the drone avoid damage to\n internal drone components,\n allowing it to withstand\n temperatures up to 100°C"
+                        text = "This heat shield helps\n the drone avoid damage to\n internal drone components,\n allowing it to withstand\n temperatures up to 100°C."
                     elseif selectedUpgrade == "FreezeUpgrade" then
-                        text = "This freeze resistance helps\n the drone avoid damage to\n internal drone components,\n allowing it to withstand \n temperatures up to -38°C"
+                        text = "This mounted heater helps\n the drone avoid damage to\n internal drone components,\n allowing it to withstand \n temperatures as low as -38°C."
                     elseif selectedUpgrade == "RangeUpgrade" then
-                        text = "This connection upgrade makes\n the drone capable to reach\n further areas without\n loosing connection"
+                        text = "This connection upgrade makes\n the drone capable of reaching\n further areas without\n losing connection."
                     elseif selectedUpgrade == "RangeUpgrade2" then
-                        text = "This connection upgrade makes\n the drone capable to reach\n EVEN further areas without\n loosing connection"
+                        text = "This connection upgrade makes\n the drone capable of reaching\n EVEN further areas without\n losing connection."
                     elseif selectedUpgrade == "PressureUpgrade" then
-                        text = "This pressure upgrade makes\n the drone capable to reach\n deeper areas without\n taking any damage"
+                        text = "This pressure upgrade makes\n the drone capable of reaching\n deeper areas without\n taking any damage."
                     elseif selectedUpgrade == "PressureUpgrade2" then
-                        text = "This pressure upgrade makes\n the drone capable to reach\n EVEN deeper areas without\n taking any damage"
+                        text = "This pressure upgrade makes\n the drone capable of reaching\n EVEN deeper areas without\n taking any damage."
                     elseif selectedUpgrade == "BombUpgrade" then
-                        text = "BOMBA"
+                        text = "A present for Dr. One"
                     else
                         text = ""
                     end
