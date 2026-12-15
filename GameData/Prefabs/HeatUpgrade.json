@@ -11,8 +11,8 @@
                     "data": {
                         "colorOverrideEnabled": false,
                         "effectStrengthOverrideEnabled": false,
-                        "fs": 0,
-                        "fsName": "",
+                        "fs": 1656300073366585003,
+                        "fsName": "Item.FS",
                         "gs": 0,
                         "gsName": "",
                         "materialDisplayName": "Underwater",
@@ -136,7 +136,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 2255,
+    "id": 9222,
     "name": "HeatUpgrade",
     "transform": {
         "position": [
