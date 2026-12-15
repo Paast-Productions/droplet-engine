@@ -13,15 +13,45 @@ local playerBehaviour = nil
 local itemRegistry = nil
 local pendingRecount = true
 
-resourceNames = {
-    "resource:Metal",
-    "resource:Wood",
-    "resource:Copper",
-    "resource:Tin",
-    "resource:Goo",
-    "resource:ExplosiveShell",
-    "resource:Gunpowder"
+-- ultimate resource table
+local resources = {
+    {
+        name = "resource:Metal",
+        inventoryKey = "metal",
+        node = nil
+    },
+    {
+        name = "resource:Wood",
+        inventoryKey = "wood",
+        node = nil
+    },
+    {
+        name = "resource:Copper",
+        inventoryKey = "copper",
+        node = nil
+    },
+    {
+        name = "resource:Tin",
+        inventoryKey = "tin",
+        node = nil
+    },
+    {
+        name = "resource:Goo",
+        inventoryKey = "goo",
+        node = nil
+    },
+    {
+        name = "resource:ExplosiveShell",
+        inventoryKey = "explosiveShell".
+        node = nil
+    },
+    {
+        name = "resource:Gunpowder",
+        inventoryKey = "gunpowder",
+        node = nil
+    }
 }
+
 
 upgradeNames = {
     "upgrade:heat",
@@ -66,20 +96,44 @@ function RecountInventory()
     inventory.pressure = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:pressure"))
     inventory.pressure2 = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:pressure2"))
     inventory.bomb = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:bomb"))
-    print("Recounted inventory")
+
     pendingRecount = false
 end
 
-function AssignResource(slotIndex,name)
+
+
+function AssignResource(slotIndex,resource)
     local index = elementSlots[slotIndex]
 
+    if not index then
+        print("Invalid index (UI-Inventory-controler, AssignResource)")
+        return
+    end
+    
     index.occupied = true
-    index.resourceType = name
+    index.resourceType = resource.name
+
+    --todo find the resourceElement with that name and move it's position to the indexes transform
+
 end
 
-function CheckAlreadyAssigned(name)
+function UnAssignResource(slotIndex)
+
+    local index = elementSlots[slotIndex]
+    if not index then
+        print("Invalid index (UI-Inventory-controler, UnAssignResource)")
+        return
+    end
+
+    index.occupied = false
+    index.resourceType = nil
+
+    -- move the previous resource away from here so we don't see it
+end
+
+function CheckAlreadyAssigned(resourceName)
     for i = 1, #elementSlots do
-        if name == elementSlots[i].resourceType then
+        if resourceName == elementSlots[i].resourceType then
             return true
         end
     end
@@ -99,23 +153,88 @@ function FindFreeSlot()
 end
 
 function SetElementAtSlot()
-    for name, count in pairs(inventory) do
-        --Check if the element has more than 0 items, and also if the item already has been assigned in that case
 
-        if count > 0 then
-            if not CheckAlreadyAssigned(name) then
-                local freeSlot = FindFreeSlot()
-                AssignResource(freeSlot, name)
+    -- Remove resources first
+    --i don't know a scenario where this happens - Gupta
+
+    for i, slot in ipairs(elementSlots) do
+        if slot.occupied then
+            local shouldUnAssign = true
+
+            for _, resource in ipairs(resources) do
+                if resource.name == slot.resourceType then
+                    local count = inventory[resource.inventoryKey]
+                    if count > 0 then
+                        shouldUnAssign = false
+                    end
+                    
+                end
             end
+
+            if shouldUnAssign then
+                UnAssignResource(i)
+            end
+        end
+    end
+
+    --display resources that are not displayed
+    for _,resource in ipairs(resources) do
+        local count = inventory[resource.inventoryKey]
+        if count > 0 then
+            
+            local isAssigned = CheckAlreadyAssigned(resource.name)
+            -- Has more than 0 items and has no slots means it needs it must be assigned a free slot
+            if not isAssigned then
+                local freeSlot = FindFreeSlot()
+                if not freeSlot then
+                    print("Max slot capacity reached (UI-Inventory-Controler)")
+                    return
+                end
+            end
+
         end
 
     end
+
 end
 
 
 function UpdateUI(dt)
     RecountInventory()
 end
+
+function FindResourceNodes(resourceRoot)
+    local succeded = true
+
+    -- collect the children, yes collect (:
+    local children = resourceRoot:GetChildren()
+    if not children then
+        print("GetChildren returned nil value (UI-Inventory-Controler, FindResourceNodes)")
+        succeded = false
+        return succeded
+    end
+
+    -- find children with the names 
+    for _child in ipairs(children) do 
+        local childName = child:GetName()
+        for _, resource in ipairs(resources) do
+            if childName == resource.name then
+                resource.node = child
+            end
+        end
+    end
+
+    -- check if we found all the children, no one can get away
+    for _, resource in ipairs(resources) do
+        if not resource.node then
+            print("Could not find resource node: ".. resource.name)
+            succeded = false
+        end
+    end
+
+    return succeded 
+end
+
 
 -- Called when script starts
 function OnStart()
@@ -137,11 +256,21 @@ function OnStart()
         return
     end
 
+    local resourceNode = nil
     for _,child in ipairs(children) do
         if child:GetName() == "ElementSlots" then
             ElementSlotNode = child
+        elseif child:GetName() == "resourceElements" then
+            resourceNode = child
         end
+
     end
+
+    if not resourceNode then
+        print("Could not find resourceElement node child (UI-Inventory-Controler)")
+        return
+    end
+
 
     if not ElementSlotNode then
         print("Could not find element slot node child (UI-Inventory-Controler)")
@@ -163,18 +292,24 @@ function OnStart()
         }
     end
 
+    local succeded = FindResourceNodes(resourceNode)
+    if not succeded then
+        print("Did not find all resourceNodes (UI-Inventory-Controler)")
+        return
+    end
 end
 
 -- Called every frame
 function OnUpdate(dt)
 
     if pickedUpItem.GetHasItem() then 
-        UpdateUI(dt)
+        pendingRecount = true
         pickedUpItem.SetHasItem(false)
     end
 
     if pendingRecount then
         UpdateUI()
+        pendingRecount = false
     end
 
 end
