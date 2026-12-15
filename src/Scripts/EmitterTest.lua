@@ -15,7 +15,6 @@ function OnUpdate(dt)
 
     if Input:KeyPressed(Key.P) then
         audioEmitter:Play()
-        print("P was pressed - Playing emitter")
     end
 end
 

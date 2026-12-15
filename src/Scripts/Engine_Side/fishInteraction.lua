@@ -19,8 +19,6 @@ function OnStart()
     local ray = Ray.new(origin, direction)
     local hits = scene:RaycastNodes(ray)
 
-    print("Raycast returned " .. #hits .. " nodes")
-
     for _, node in ipairs(hits) do
         if node ~= self then
             print("Ray hit node: " .. node:GetName())
@@ -36,11 +34,6 @@ function OnUpdate(dt)
 
     local ray = Ray(origin, direction)
     local node, hit = scene:RaycastNode(ray)
-
-    if node and hit.didHit then
-        print("Hit: " .. node:GetName())
-        print("Distance: " .. hit.distance)
-    end
 end
 
 function RenderUI()

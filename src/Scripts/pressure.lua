@@ -1,8 +1,10 @@
 local MovementModifiers = require("MovementModifiers")
+local PressureStatus = require("PressureStatus")
 local damageHull = nil
 local damageHealth = nil
 local baseDamage = nil
 local haz = nil
+local timer = -1
 
 local PressureZones =
 {
@@ -26,14 +28,23 @@ function CheckPressureZone(zone)
     end
 end
 
+function OnUpdate(dt)
+    if timer >= 0 then
+        timer = timer - dt
+    elseif PressureStatus.GetStatus() == true and timer > -0.5 then
+        PressureStatus.SetStatus(false)
+        timer = -1
+    end
+end
+
 function OnStart()
-    print("Pressure")
 
     haz = self:GetHazardComponent()
     baseDamage = haz:GetDamage()
 end
 
 function OnTrigger(dt, node)
+
     local trans = node:GetTransform() 
     --see if i can remove this one
     -- local health = node:GetHealthComponent()
@@ -70,6 +81,10 @@ function OnTrigger(dt, node)
     health:TakeDamageHullIntergrity(givinDamage)
 
     if higher then
+        timer = 0.05
+        if PressureStatus.GetStatus() == false then
+            PressureStatus.SetStatus(true)
+        end
         local givinDamage = damageHealth * dt
         health:TakeDamage(givinDamage)
     end

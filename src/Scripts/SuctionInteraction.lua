@@ -214,7 +214,6 @@ function SuctionEnd(target)
         audioplayerCollect:Play()
 
         SetPickedUpItem(target)
-        print("Collected item:", collectible.amount)
     else
         print("Collectible has invalid ItemId", collectible.item)
     end
@@ -253,14 +252,12 @@ function UpdateSuctionSound()
         if not playingSucction then
             audioplayerSucction:Play()
             playingSucction = true
-            print("start suction sound")
         end
 
     else
         if playingSucction then
             audioplayerSucction:Stop()
             playingSucction = false
-            print("Stopping suction sound")
         end
     end
 end
