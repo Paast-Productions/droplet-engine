@@ -343,8 +343,11 @@ function OnUpdate(dt)
 
     local noise = Clamp(1.0 - clearance / fade, 0.0, 1.0)
 
-    -- Apply noise with smoothstep
-    noise = noise * noise * (3.0 - 2.0 * noise)
+    -- Apply noise with a smoothstep curve
+    -- noise = noise * noise * (3.0 - 2.0 * noise)
+
+    -- Apply noise with a easeInCubic curve
+    noise = noise * noise * noise
 
     playerCam:SetEffectAmount("Noise", noise * maxNoise)
 
