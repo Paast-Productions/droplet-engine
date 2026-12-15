@@ -75,7 +75,7 @@ MeshComponent::MeshComponent() : m_bounds(this)
 		MetaEntry entry; 
 
 		// Mesh
-		if (rsMan.GetResourceMetaEntry("Cube", entry))
+		if (rsMan.GetResourceMetaEntry("FallbackCube", entry))
 		{
 			SetMeshGUID(entry.guid);
 		}

@@ -24,7 +24,7 @@ namespace Droplet::Platform::SDL
             int width{ 1280 };  ///< window width
             int height{ 720 };  ///< window height
             float dpiScale {1.0f}; ///< set on window creation. Automatically set if highDpi flag is set to true
-            SDL_WindowFlags flags{ SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_BORDERLESS  }; ///< at leastSDL_WINDOW_VULKAN is required for Vulkan rendering
+            SDL_WindowFlags flags{ SDL_WINDOW_VULKAN | SDL_WINDOW_RESIZABLE }; ///< at leastSDL_WINDOW_VULKAN is required for Vulkan rendering
             bool highDpi {true}; ///< bool flags, these override creation flags
         };
     public:

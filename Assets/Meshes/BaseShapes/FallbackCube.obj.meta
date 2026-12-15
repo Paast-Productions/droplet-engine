@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "FallbackCube",
+            "guid": 6065510533110976307,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "FallbackCube",
+            "type": 3
+        }
+    ]
+}
