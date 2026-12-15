@@ -63,7 +63,7 @@ function OnTrigger(dt, node)
 
         if (partReplaced == false) then
             MeshToggleSystem.SetActive(repairedEngine, true)
-            pb:RemoveItem(InventoryType.Player, repairedPartId, 1)
+            --pb:RemoveItem(InventoryType.Player, repairedPartId, 1)
             engineRepairSound:Play()
             partReplaced = true
         end
