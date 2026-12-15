@@ -1,5 +1,8 @@
 {
     "name": "New Scene",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
     "roots": [
         {
             "active": true,
@@ -9,34 +12,46 @@
                 {
                     "active": true,
                     "data": {
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "meshDisplayName": "SeafloorCave",
-                        "meshGUID": 16937296202268335800,
+                        "materialDisplayName": "Lit",
+                        "materialGUID": 7091189363617213607,
+                        "meshDisplayName": "Boat",
+                        "meshGUID": 6902259134965776716,
                         "tcs": 0,
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
-                        "textureDisplayName": "White",
-                        "textureGUID": 13855953862202670664,
+                        "textureDisplayName": "Boat",
+                        "textureGUID": 11383334654866500563,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
+                        "vs": 0,
+                        "vsName": ""
                     },
                     "id": 1,
                     "type": "MeshComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 162,
-            "name": "Mesh Node",
+            "id": 26527,
+            "name": "Empty Node",
             "transform": {
                 "position": [
-                    -0.9390332102775574,
-                    3.2897682189941406,
-                    0.9048120975494385
+                    0.0,
+                    0.0,
+                    0.0
                 ],
                 "rotation": [
                     1.0,
@@ -49,33 +64,125 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
+            "children": [],
             "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 1.0,
+                        "outerAngle": 30.0,
+                        "range": 20.0,
+                        "type": 1
+                    },
+                    "id": 2,
+                    "type": "LightComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "LightPulse.lua"
+                    },
+                    "id": 3,
+                    "type": "ScriptComponent"
+                }
+            ],
             "drawLayer": 1,
-            "id": 163,
-            "name": "BaseDrone",
-            "prefab": "GameData\\Prefabs\\BaseDrone.json",
+            "id": 26528,
+            "name": "Empty Node",
             "transform": {
                 "position": [
-                    -33.07468795776367,
-                    111.66069030761719,
-                    109.67279815673828
+                    -0.00014019012451171875,
+                    2.4832510948181152,
+                    2.522702693939209
                 ],
                 "rotation": [
-                    1.0,
-                    0.0,
+                    0.7071067094802856,
+                    0.7071068286895752,
                     0.0,
                     0.0
                 ],
                 "scale": [
                     1.0,
-                    1.0000039339065552,
-                    1.0000039339065552
+                    0.9999856352806091,
+                    0.9999856352806091
                 ]
-            }
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 90.0,
+                            "orthographic": false,
+                            "orthographicHeight": 10.0,
+                            "planes": [
+                                0.10000000149011612,
+                                100.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.0,
+                            0.0,
+                            0.30000001192092896,
+                            1.0
+                        ],
+                        "debugDraw": false,
+                        "drawLayerMask": 65535,
+                        "overlayCameras": [],
+                        "postEffects": [],
+                        "priority": 0,
+                        "resolution": [
+                            1920,
+                            1080
+                        ],
+                        "targetId": 3686565256631967991
+                    },
+                    "id": 1,
+                    "type": "CameraComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 26529,
+            "name": "Camera Node",
+            "transform": {
+                "position": [
+                    -5.074177265167236,
+                    3.2990000247955322,
+                    6.999054431915283
+                ],
+                "rotation": [
+                    0.4648420512676239,
+                    -1.8382893429702563e-08,
+                    0.8853936195373535,
+                    -1.8382889876988884e-08
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
         }
     ],
     "version": 1
