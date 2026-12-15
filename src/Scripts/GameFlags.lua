@@ -6,7 +6,7 @@ GameFlags.EndingTriggered = false
 GameFlags.GameEnd = false
 
 function GameFlags.RepairEngine()
-    GameFlags.engineRepaired = true 
+    GameFlags.engineRepaired = true
 end
 
 function GameFlags.GetEngineRepairStatus()

@@ -324,6 +324,7 @@ namespace Droplet::Scene
 		bool m_playing = false;
 		bool m_paused = false;
 		bool m_playOnAwake = false;
+		bool m_playInEditor = false;
 		bool m_looping = true;
 		bool m_clearOnStop = false;
 		bool m_transparent = true;
