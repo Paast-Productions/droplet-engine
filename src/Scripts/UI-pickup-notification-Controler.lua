@@ -1,4 +1,5 @@
-local PickedUpItem = require("PickedUpitem")
+local pickedUpItem = require("PickedUpitem")
+local suctionSystem = require("SuctionSystem")
 
 local hasPickedUpItem = false
 local showUI = false
@@ -9,7 +10,28 @@ local backgroundChild = nil
 local textComponent = nil
 local uiComponent = nil
 
-local standardString = "Picked up: "
+local activationDuration = 0.0
+local duration = 3.0
+function SetMode(value)
+    textChild:SetActiveSelf(value)
+    backgroundChild:SetActiveSelf(value)
+end
+
+function IsItemUpgrade(item)
+
+    if item == CollectibleType.Upgrade then
+        textComponent:SetText("Picked up upgrade part")
+        return true
+    end
+
+    if item == CollectibleType.BrokenPart then
+        textComponent:SetText("Engine part found!")
+        return true
+    end
+
+    return false
+end
+
 
 
 -- Called when script starts
@@ -55,10 +77,33 @@ end
 -- Called every frame
 function OnUpdate(dt)
 
-    if hasPickedUpItem or PickedUpItem.GetItem() then
+    if pickedUpItem.GetItem() then
+
+        item = pickedUpItem.GetItem()
+        --Check if item is an upgrade part
+        if IsItemUpgrade(item) then
+            hasPickedUpItem = true
+            activationDuration = duration
+            print("Picked Up Upgrade")
+        end
+        
+        pickedUpItem.SetItem(nil)
         --If we have picked up item show text and background in a certain amount of time
-        print("Picked up item and show ui")
     end
+
+    if hasPickedUpItem then
+        --show notification
+        SetMode(true)
+        activationDuration = activationDuration - dt
+        if activationDuration <= 0.0 then
+            hasPickedUpItem = false
+        end
+    else
+        SetMode(false)
+    end
+
+
+    --duration timer, hasPickedUpItem should be set to false it is true after a certain time
 
 end
 

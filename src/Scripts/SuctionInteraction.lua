@@ -1,7 +1,7 @@
 
 local suctionSystem = require("SuctionSystem")
 local suctionParticles = require("SuctionParticles")
---local pickedUpItem = require("PickedUpItem")
+local pickedUpItem = require("PickedUpItem")
 local scene
 
 local interactionRange = 8.0
@@ -17,6 +17,18 @@ local audioplayerMusic
 local audioplayerCollect
 local audioplayerSucction
 local playingSucction = false
+
+function SetPickedUpItem(target)
+    
+    collectibleComponent = target.node:GetCollectibleTypeComponent()
+    if not collectibleComponent then
+        print("GetCollectibleTypeComponent returned a nil value (SuctionInteraction, SetPickedUpItem)")
+        return
+    end
+    
+    name = collectibleComponent:GetCollectibleType()
+    pickedUpItem.SetItem(name)
+end
 
 function FindNewTargets()
 
@@ -110,7 +122,7 @@ end
 
 function TryAddtarget(target)
 
-    if #activeTargets >= 3 then
+    if #activeTargets >= 5 then
         return
     end
 
@@ -174,13 +186,13 @@ function SuctionUpdateTarget(target, dt)
     return false
 end
 
-function SuctionUpdateAll(dt, suctionTarget)
+function SuctionUpdateAll(dt)
 
     for i = #activeTargets, 1, -1 do
         
         local target = activeTargets[i]
 
-        if SuctionUpdateTarget(target, dt, suctionTarget) then
+        if SuctionUpdateTarget(target, dt) then
 
             SuctionEnd(target)
             table.remove(activeTargets, i)
@@ -200,7 +212,8 @@ function SuctionEnd(target)
             collectible.amount
         )
         audioplayerCollect:Play()
-        --pickedUpItem.SetItem(collectible.item)
+
+        SetPickedUpItem(target)
         print("Collected item:", collectible.amount)
     else
         print("Collectible has invalid ItemId", collectible.item)
