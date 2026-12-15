@@ -47,6 +47,10 @@ namespace Droplet::Scene
 		void OnTransitionToThisPod();
 
 		void OnTransitionFromThisPod();
+
+		void TriggerDeath(std::shared_ptr<Node> p_drone);
+		void TriggerRespawn();
+
 	protected:
 		void ConstructImpl() override;
 
@@ -67,6 +71,7 @@ namespace Droplet::Scene
 		SceneReference<Node> m_monitorNode;
 
 		std::string m_targetSceneName = "";
+		std::string m_respawnSceneName = "";
 
 		SceneReference<Node> m_transitionButton;
 		float m_transitionButtonReach = 1.0f;

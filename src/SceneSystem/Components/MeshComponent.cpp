@@ -35,7 +35,6 @@ namespace
 		{
 			if (const auto scene = weakScene.lock())
 			{
-
 				const auto addCameras = [&choices](const std::shared_ptr<Node> &p_node)
 					{
 						for (const auto &camera : p_node->GetComponents<CameraComponent>())
@@ -112,10 +111,10 @@ Droplet::Common::RenderData MeshComponent::GetRenderDataImpl()
 		}
 	}
 
-	const auto resolveMaterialOverride = [](GUID p_override, GUID p_materialValue)
-	{
+	const auto resolveMaterialOverride = [](GUID p_override, GUID p_materialValue) {
 		return p_override != C_INVALID_GUID ? p_override : p_materialValue;
 	};
+
 	const MaterialResource::Properties emptyMaterial{};
 	const MaterialResource::Properties &properties = materialProperties ? *materialProperties : emptyMaterial;
 	renderData.fsData.guid = resolveMaterialOverride(m_shaderData.fs.GetGUID(), properties.fsGUID);
@@ -454,6 +453,7 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	if (p_compJson.contains("textureGUID"))
 	{
 		const GUID textureGUID = p_compJson["textureGUID"].get<GUID>();
+
 		if (p_compJson.value("textureIsRenderTarget", false))
 		{
 			SetTextureTarget(textureGUID, p_compJson.value("textureDisplayName", std::string{}));

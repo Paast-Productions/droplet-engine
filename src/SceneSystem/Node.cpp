@@ -17,6 +17,7 @@
 #include <tracy/public/tracy/Tracy.hpp>
 #include <stdexcept>
 #include <glm/gtc/matrix_transform.hpp>
+#include <ScriptComponent.hpp>
 
 
 using namespace Droplet::Scene;
@@ -872,6 +873,26 @@ bool Node::IsDescendantOf(const std::shared_ptr<Node> &p_node) const // TODO: (S
 	}
 
 	return false;
+}
+
+std::shared_ptr<ScriptComponent> Node::GetScriptComponent(const std::string &p_scriptName)
+{
+	std::string scriptName = p_scriptName;
+
+	if (!scriptName.ends_with(".lua"))
+	{
+		scriptName += ".lua";
+	}
+
+	const auto components = GetComponents<ScriptComponent>();
+	for (const auto &component : components)
+	{
+		if (component->GetScriptPath() == scriptName)
+		{
+			return component;
+		}
+	}
+	return nullptr;
 }
 
 std::shared_ptr<HealthComponent> Node::GetHealthComponent()

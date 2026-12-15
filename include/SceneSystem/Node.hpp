@@ -14,8 +14,6 @@
 #include <glm/gtc/quaternion.hpp>
 
 #include <Core/Transform.hpp>
-//#include <SceneSystem/Bounds/NodeBounds.hpp>
-//#include <Common/RenderData.hpp>
 #include <Common/DrawLayer.hpp>
 #include <SceneSystem/Physics/CollisionLayer.hpp>
 #include <json/json.hpp>
@@ -40,6 +38,7 @@ namespace Droplet::Scene
 	class NodeBounds;
 	class Component;
 	class Scene;
+	class ScriptComponent;
 	class HealthComponent;
 	class PlayerComponent;
 	class HazardComponent;
@@ -462,6 +461,8 @@ namespace Droplet::Scene
 
 			return nullptr;
 		}
+
+		[[nodiscard]] std::shared_ptr<ScriptComponent> GetScriptComponent(const std::string &p_scriptName);
 
 		/// @brief Gets the HealthComponent attached to this Node.
 		/// @return The HealthComponent, or nullptr if none is attached.

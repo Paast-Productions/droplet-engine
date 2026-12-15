@@ -602,7 +602,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 						}
 					}
 
-					camRenderData.renderData.reserve(std::min(visibleNodes.size(), renderables.size()));
+					static size_t lastDrawCount = 0;
+					camRenderData.renderData.reserve(lastDrawCount * 1.2f);
 
 					// Filter the renderables to only include those that are visible in the editor camera's frustum
 					for (const auto &[node, component] : renderables)
@@ -623,6 +624,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 							camRenderData.renderData.push_back(component->GetRenderData());
 						}
 					}
+
+					lastDrawCount = static_cast<size_t>(camRenderData.renderData.size());
 
 					if (renderEditorView)
 						queuedEditorCameras.push_back(camRenderData);
