@@ -26,7 +26,6 @@ function OnStart()
 end
 
 function OnTrigger(dt, node)
-    print("yo")
     local health = node:GetHealthComponent()
     local player = node:GetPlayerComponent()
 
