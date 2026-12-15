@@ -39,6 +39,7 @@ namespace Droplet::Scene
 	/// Forward declarations to avoid circular dependencies
 	class Component;
 	class Scene;
+	class SceneSerializer;
 	class HealthComponent;
 	class PlayerComponent;
 	class DamageComponent;
@@ -544,6 +545,7 @@ namespace Droplet::Scene
 		// Scene
 		  
 		friend class Scene;
+		friend class SceneSerializer;
 
 		/// @brief Weak reference to the Scene containing this Node.
 		///

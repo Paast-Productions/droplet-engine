@@ -54,6 +54,8 @@ void SceneSerializer::DeserializeScene(const nlohmann::json &p_json,std::shared_
     ZoneScoped;
 	ZoneText(p_json["name"].get<std::string>().c_str(), p_json["name"].get<std::string>().size());
 
+	p_scene->m_beingDeserialized = true;
+
     SerializationContext context;
     if (!p_scene)
     {
@@ -94,6 +96,21 @@ void SceneSerializer::DeserializeScene(const nlohmann::json &p_json,std::shared_
 		DeserializeNode(rootJson, nullptr, p_scene, context);
     }
     context.ResolveAllReferences();
+
+    p_scene->m_beingDeserialized = false;
+
+    if (p_scene->m_active)
+    {
+        for (const auto &root : p_scene->GetRoots())
+        {
+            if (root == nullptr)
+            {
+                continue;
+            }
+
+            root->ActiveChanged(true);
+        }
+	}
 }
 
 std::shared_ptr<Node> Droplet::Scene::SceneSerializer::DeserializeLonsesomeNode(const nlohmann::json &p_json, Droplet::Scene::Scene& p_scene, std::optional<glm::vec3> p_overridePosition)

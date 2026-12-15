@@ -26,6 +26,11 @@ void Component::Construct()
 
 void Component::Start()
 {
+	if (GetScene()->IsBeingDeserialized())
+	{
+		return;
+	}
+
 	[[unlikely]]
 	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
 	{
@@ -207,6 +212,11 @@ void Component::SetActiveSelf(bool p_active)
 
 void Component::ActiveChanged(const bool p_active)
 {
+	if (GetScene()->IsBeingDeserialized())
+	{
+		return;
+	}
+
 	if (p_active && !m_started)
 	{
 		Start();
