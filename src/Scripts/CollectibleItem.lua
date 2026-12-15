@@ -20,5 +20,5 @@ function RenderUI()
 end
 
 function OnDestroy()
-    suctionSystem.UnRegisterCollectible(self)
+    suctionSystem.UnregisterCollectible(self)
 end

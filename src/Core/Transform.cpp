@@ -818,6 +818,7 @@ void Transform::UpdateLocalMatrix()
 bool Transform::HasParent() const
 {
 	assert(m_owner != nullptr && "Transform must have an owner Node.");
+	if (m_owner == nullptr) return false;
 	std::weak_ptr<Node> parent = m_owner->GetParent();
 	return m_owner->GetParent().lock() != nullptr;
 }

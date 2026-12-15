@@ -124,6 +124,10 @@ namespace Droplet::Script
 		void TriggerEnterComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
 
 		void TriggerExitComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+
+		void CollisionEnterComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
+		void CollisionStayComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
+		void CollisionExitComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
 		
 		/// @brief Creates a script instance and associates it with a component.
 		/// The created ScriptInstance establishes the relationship between the
@@ -201,6 +205,11 @@ namespace Droplet::Script
 		/// @return String of the directory Path
 		std::string GetScriptDirectory();
 
+		/// @brief Get the Lua environment of the script attached to a component
+		/// @param p_scriptComponent Component whose script environment is requested
+		/// @return Environment table, or an empty optional if no script is attached
+		sol::optional<sol::table> GetComponentEnvironment(Droplet::Scene::Component *p_scriptComponent);
+
 	private:
 		/// @brief Finds the path to a Lua script
 		/// Searches for a script using its file name and returns the path to the corresponding file
@@ -218,7 +227,6 @@ namespace Droplet::Script
 		/// otherwise false.
 		[[nodiscard]] bool HasScriptFileChanged(const std::string &p_scriptFile);
 
-	private:
 		/// @brief Get script instance corresponding to given components
 		/// @param p_scriptComponent 
 		/// @return ScriptInstance 

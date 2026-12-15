@@ -76,6 +76,7 @@ void EditorContext::SetActiveScene(std::string p_sceneName)
 {
 	auto &sceneManager = m_engine.GetSceneManager();
 	auto newScene = sceneManager.GetScene(p_sceneName);
+	
 	const auto prefabEditScene = m_prefabEditScene.lock();
 	if (!m_prefabEditPath.empty() && (!prefabEditScene || newScene != prefabEditScene))
 	{
