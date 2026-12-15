@@ -21,6 +21,11 @@
 using namespace Droplet::Scene;
 using namespace Droplet;
 
+UIButtonComponent::UIButtonComponent()
+{
+	SetUpdateWhilePaused(true);
+}
+
 bool UIButtonComponent::UpdateInteraction()
 {
 	const bool hit = Raycast();

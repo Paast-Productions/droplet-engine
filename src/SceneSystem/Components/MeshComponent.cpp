@@ -67,6 +67,7 @@ namespace
 
 MeshComponent::MeshComponent() : m_bounds(this)
 {
+	SetUpdateWhilePaused(true);
 	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor) && !EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode))
 	{
 		// Set default resources
