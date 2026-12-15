@@ -127,10 +127,21 @@ void Droplet::Scene::PauseBehaviour::SetPaused(bool p_paused)
 		return;
 	
 	EngineFlagsOwner::SetUpdateFlagBits(UpdateFlags::GamePaused, p_paused);
+
+	Audio::AudioSystem::GetInstance().SetGamePaused(p_paused);
 	
 	// We've already checked if the menu is not null, safe to call.
-	menu->SetActiveSelf(p_paused);
+	if (menu)
+		menu->SetActiveSelf(p_paused);
 	
 	GameInput &gameInput = GameInput::Get();
-	gameInput.LockCursor(!p_paused, gameInput.GetCursorX(), gameInput.GetCursorY());
+	if (p_paused)
+	{
+		gameInput.LockCursor(false, 0.0f, 0.0f);
+		gameInput.HideCursor(false);
+	}
+	else
+	{
+		gameInput.SetGameCursorLocked(gameInput.GetGameCursorLocked());
+	}
 }

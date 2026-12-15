@@ -951,28 +951,28 @@ void ParticleEmitterComponent::UpdateBurstEmission()
 
 void ParticleEmitterComponent::UpdateImpl()
 {
-	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
-		return;
-
 	const float deltaTime = Time::Get().GetDeltaTime();
 	UpdateEmitter(deltaTime);
 }
 
 void ParticleEmitterComponent::EditorUpdateImpl()
 {
-	if (!EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
-		return;
-
 	if (!IsActive())
 		return;
 
-	const float deltaTime = Time::Get().GetDeltaTime();
-	UpdateEmitter(deltaTime);
-
+	const bool inPlayMode = EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode);
+	
+	if (!inPlayMode)
+	{
+		const float deltaTime = Time::Get().GetDeltaTime();
+		UpdateEmitter(deltaTime);
+	}
+	
 	if (m_uiSelected)
 	{
 		DrawDebugEmitter();
 	}
+	
 	m_uiSelected = false;
 }
 
