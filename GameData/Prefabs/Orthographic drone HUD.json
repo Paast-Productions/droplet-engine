@@ -156,15 +156,15 @@
                             "data": {
                                 "alignment": 0,
                                 "anchor": 0,
-                                "displayText": "-100°C",
+                                "displayText": "5°C",
                                 "emSize": 2.2200000286102295,
                                 "fontGUID": 4747963063066069149,
                                 "lineHeight": 1.0,
                                 "spacing": 1.0,
                                 "textColor": [
-                                    1.0,
-                                    0.0,
-                                    0.0,
+                                    0.8999999761581421,
+                                    0.8999999761581421,
+                                    0.8999999761581421,
                                     1.0
                                 ]
                             },
@@ -438,7 +438,7 @@
                                     "data": {
                                         "alignment": 0,
                                         "anchor": 0,
-                                        "displayText": "Items: 00x",
+                                        "displayText": "Items: 3x",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
                                         "lineHeight": 1.0,
@@ -769,7 +769,7 @@
                                     "data": {
                                         "alignment": 0,
                                         "anchor": 0,
-                                        "displayText": "Return: E",
+                                        "displayText": "Press E to return",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
                                         "lineHeight": 1.0,
@@ -1173,7 +1173,7 @@
             "active": true,
             "children": [
                 {
-                    "active": true,
+                    "active": false,
                     "children": [
                         {
                             "active": true,
@@ -1344,7 +1344,7 @@
             "active": true,
             "children": [
                 {
-                    "active": true,
+                    "active": false,
                     "children": [],
                     "collisionLayerMask": 1,
                     "components": [
@@ -1393,7 +1393,7 @@
                     "worldSpace": false
                 },
                 {
-                    "active": true,
+                    "active": false,
                     "children": [],
                     "collisionLayerMask": 1,
                     "components": [
@@ -1516,7 +1516,7 @@
                     1920,
                     1080
                 ],
-                "targetId": 208422420455113691
+                "targetId": 8482331012835751822
             },
             "id": 1,
             "type": "CameraComponent"
@@ -1557,7 +1557,7 @@
         }
     ],
     "drawLayer": 16,
-    "id": 8993,
+    "id": 2071,
     "name": "Orthographic drone HUD",
     "transform": {
         "position": [
