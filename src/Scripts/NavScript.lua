@@ -68,11 +68,7 @@ function OnStart()
             return
         end
     end
-    if Flags.updated == false then
-        Nav:SetTargetSceneName("Divesite1")
-    else
-        SelectedScene()
-    end
+    SelectedScene()
     currentScene.SetCurrentScene(diveSite)
 end
 
@@ -97,7 +93,6 @@ function OnUpdate()
             value:SetActiveSelf(true)
         end
         
-        diveSite = 1
         SelectedScene()
         currentScene.SetCurrentScene(diveSite)
     end 
@@ -119,8 +114,11 @@ function SelectedScene()
     for _, value in ipairs(Meshes) do
         value:SetActiveSelf(false)
     end
-
-    Meshes[diveSite + 1]:SetActiveSelf(true)
+    if GameFlags.GetEngineRepairStatus() == false then
+        Meshes[diveSite]:SetActiveSelf(true)
+    else
+        Meshes[diveSite + 1]:SetActiveSelf(true)
+    end
 end
 
 function OnTrigger(dt, node)
