@@ -1,6 +1,4 @@
-local CurrentScene = {}
-
-CurrentScene.CurrentScene = 1
+local CurrentScene = { CurrentScene = 1 }
 
 function CurrentScene.GetCurrentScene()
     return CurrentScene.CurrentScene
