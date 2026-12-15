@@ -1,5 +1,5 @@
 
-local interactionRange = 2.0
+local interactionRange = 1.0 -- 2 is quite far with 90 fov, adjust as needed
 local interactionAngle = 5.0
 
 local scene
