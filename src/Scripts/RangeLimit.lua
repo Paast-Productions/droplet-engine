@@ -256,7 +256,7 @@ local function GetClearance(position, areas, fadeDistance)
         -- A positive clearance means that the player is inside the sphere
         local clearance = area.radius - math.sqrt(distanceSquared)
 
-        -- A single sphere provides enough clearance, there is no need to sample directions
+        -- A single sphere provides enough clearance - there is no need to sample directions
         if clearance >= fadeDistance then
             return fadeDistance
         end
@@ -271,22 +271,24 @@ local function GetClearance(position, areas, fadeDistance)
                 x = x,
                 y = y, 
                 z = z,
-                c = distanceSquared - area.radius * area.radius
+                c = distanceSquared - area.radius * area.radius -- Precompute the constant term of the ray-sphere intersection
             }
         end
     end
 
+    -- The player is not inside any accessible sphere
     if not inside then
         return 0.0
     end
 
-    -- Check only distances inside the fadeDistance
+    -- Clearance larger than the fade distance does not affect noise
     local shortest = fadeDistance
 
-    -- Check the player's distance to each of the points on the area spheres
+    -- Sample directions to estimate the nearest exit from the combined area
     for _, direction in ipairs(directions) do
         local exitDistance = GetRayExitDistance(direction, spheres, shortest)
 
+        -- Restrict searches to only save the shortest distance encountered
         shortest = math.min(shortest, exitDistance)
 
         if shortest <= 0.0 then
@@ -332,15 +334,19 @@ function OnUpdate(dt)
         end
     end
 
+    -- Get the current range upgrade level
     local currentRange = playerBehaviour:GetDroneMaxRange()
 
     local playerPos = player:GetTransform():GetPosition(TransformSpace.World)
     
     local areas = GetAreas(currentRange)
+
+    -- Prevent division by zero
     local fade = math.max(fadeDistance, 0.001)
 
     local clearance = GetClearance(playerPos, areas, fade)
 
+    -- Normalize the noise level, where 0 is far enough away, and 1 is at or outside a boundary
     local noise = Clamp(1.0 - clearance / fade, 0.0, 1.0)
 
     -- Apply noise with a smoothstep curve
@@ -351,7 +357,7 @@ function OnUpdate(dt)
 
     playerCam:SetEffectAmount("Noise", noise * maxNoise)
 
-    -- Death timer
+    -- Accumulate the time spent with max noise
     if clearance == 0 then
         deathTimer = deathTimer + dt
 
