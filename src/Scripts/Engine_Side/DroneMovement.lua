@@ -121,7 +121,6 @@ function OnStart()
         return
     end
 
-    print("New Drone_movement")
 	trans = self:GetTransform()
     velocity = Vec3.new(0.0, 0.0, 0.0)
 end

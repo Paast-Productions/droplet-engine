@@ -454,7 +454,6 @@ end
 --
 
 function OnStart()
-    print("New Drone_movement")
     trans = self:GetTransform()
     moveSpeed = 2.5
     mouseSmoothTime = 0.050
@@ -522,7 +521,6 @@ end
 function OnCollisionStay(dt, otherNode, info)
     local normal = info.normal
 
-    --print("Collision detected in DroneControl.lua with node: " .. tostring(otherNode:GetName()))
 
     -- Diminish velocity along normal
     local velAlongNormal = GLM.V3Dot(velocity, normal)

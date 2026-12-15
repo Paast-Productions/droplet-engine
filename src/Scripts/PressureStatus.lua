@@ -3,8 +3,8 @@ local PressureStatus = {}
 
 PressureStatus.Status = false
 
-function PressureStatus.SetStatus()
-    PressureStatus.Status = true
+function PressureStatus.SetStatus(value)
+    PressureStatus.Status = value
 end
 
 function PressureStatus.GetStatus()
