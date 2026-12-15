@@ -75,7 +75,7 @@ std::unique_ptr<SkinnedMeshResource> SkinnedMeshResource::CreateFallback()
         {"BONE_WEIGHTS",    sizeof(float) * 4}
     };
     
-    fallback->SetMeshData(vertexData, indices, vertexByteSize, layout);
+    fallback->SetMeshData(vertexData, indices, vertexByteSize, layout, glm::mat4(1.0f));
     try
     {
         int index = fallback->AddBone("root", -1, glm::mat4(1.0f));

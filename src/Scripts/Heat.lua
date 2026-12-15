@@ -108,11 +108,9 @@ function OnUpdate(dt)
 end
 
 function OnTriggerEnter(dt, node)
-    print("Heat Entered")
 end
 
 function OnTriggerExit(dt, node)
-    print("Heat Exited")
 end
 
 function OnTrigger(dt, node)

@@ -1,8 +1,10 @@
 #pragma once
 #include <EditorWindow.hpp>
 #include <SceneSystem/Node.hpp>
+#include <SceneSystem/Serialization/SceneSerializer.hpp>
 #include "InteractionState.hpp"
 #include <EditorContext.hpp>
+#include <vector>
 
 namespace Droplet::Editor
 {
@@ -52,5 +54,17 @@ namespace Droplet::Editor
 			glm::vec3 value{};
 			glm::vec3 start{};
 		} m_snapDrag;
+
+		/// @brief Shows the overrides of the displayed prefab instance, with options to apply or revert them.
+		void RenderPrefabOverrides();
+
+		/// @brief The overrides of m_prefabOverridesNode, refreshed periodically and after each change.
+		std::vector<Droplet::Scene::SceneSerializer::PrefabOverride> m_prefabOverrides;
+
+		/// @brief The node m_prefabOverrides was read for.
+		std::weak_ptr<Droplet::Scene::Node> m_prefabOverridesNode;
+
+		/// @brief The ImGui time of the last refresh of m_prefabOverrides. Negative forces a refresh.
+		double m_prefabOverridesRefreshTime = -1.0;
 	};
 }

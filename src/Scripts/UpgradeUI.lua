@@ -21,10 +21,10 @@ local fishNames = {
 local availableTabs = {
     "Inventory",
     "HeatUpgrade",
-    "FreezeUpgrade",
     "RangeUpgrade",
-    "RangeUpgrade2",
+    "FreezeUpgrade",
     "PressureUpgrade",
+    "RangeUpgrade2",
     "PressureUpgrade2",
     "BombUpgrade"
 }
@@ -53,6 +53,10 @@ end
 function TryApplyUpgrade(selectedUpgrade)
     if selectedUpgrade == nil then
         return false
+    end
+
+    if not upgradeRecipes.IsUpgradeOwned(selectedUpgrade) then
+        return
     end
 
     if upgradeRecipes.IsUpgradeCrafted(selectedUpgrade) then
@@ -132,6 +136,7 @@ function CanUpgrade(selectedUpgrade)
     local recipe = upgradeRecipes.GetRecipes(selectedUpgrade)
 
     if not upgradeRecipes.IsUpgradeOwned(selectedUpgrade) then
+        print(upgradeRecipes.IsUpgradeOwned(selectedUpgrade))
         SetUpgradeButtonColor(0.3, 0.3, 0.3, 1)
         SetUpgradeText(false)
         return false
@@ -206,9 +211,9 @@ function SetRecipeText()
                         elseif upgradeName == "FreezeUpgrade" then
                             displayName = "Freeze Resist"
                         elseif upgradeName == "RangeUpgrade" then
-                            displayName = "Range"
+                            displayName = "Connection"
                         elseif upgradeName == "RangeUpgrade2" then
-                            displayName = "Range 2"
+                            displayName = "Connection 2"
                         elseif upgradeName == "PressureUpgrade" then
                             displayName = "Pressure"
                         elseif upgradeName == "PressureUpgrade2" then
@@ -239,6 +244,14 @@ function SetRecipeText()
     end
 
     UpdateFishVisibility(selectedUpgrade)
+end
+
+function ShowcaseButtons(visible)
+    for  _, child in ipairs(self:GetChildren()) do
+        if child:GetName() == "UpgradeButton" or child:GetName() == "Description" then
+            child:SetActiveSelf(visible)
+        end
+    end
 end
 
 function SetAmountText(node, countInventory, countRecipe, inventoryOnly)
@@ -280,9 +293,9 @@ function SetInventoryText()
                         elseif nodeName == "FreezeUpgrade" then
                             displayName = "Freeze Resist"
                         elseif nodeName == "RangeUpgrade" then
-                            displayName = "Range"
+                            displayName = "Connection"
                         elseif nodeName == "RangeUpgrade2" then
-                            displayName = "Range 2"
+                            displayName = "Connection 2"
                         elseif nodeName == "PressureUpgrade" then
                             displayName = "Pressure"
                         elseif nodeName == "PressureUpgrade2" then
@@ -303,6 +316,43 @@ function SetInventoryText()
     end
 
     SetUpgradeButtonColor(0, 0, 0, 0)
+end
+
+function UpdateDescriptionText()
+
+    for _, child in ipairs(self:GetChildren()) do
+        if child:GetName() == "Description" then
+            for _, child2 in ipairs(child:GetChildren()) do
+                if child2:GetName() == "Text" then
+
+                    local text = ""
+                    if selectedUpgrade == "HeatUpgrade" then
+                        text = "This heat shield helps\n the drone avoid damage to\n internal drone components,\n allowing it to withstand\n temperatures up to 100°C."
+                    elseif selectedUpgrade == "FreezeUpgrade" then
+                        text = "This mounted heater helps\n the drone avoid damage to\n internal drone components,\n allowing it to withstand \n temperatures as low as -38°C."
+                    elseif selectedUpgrade == "RangeUpgrade" then
+                        text = "This connection upgrade makes\n the drone capable of reaching\n further areas without\n losing connection."
+                    elseif selectedUpgrade == "RangeUpgrade2" then
+                        text = "This connection upgrade makes\n the drone capable of reaching\n EVEN further areas without\n losing connection."
+                    elseif selectedUpgrade == "PressureUpgrade" then
+                        text = "This pressure upgrade makes\n the drone capable of reaching\n deeper areas without\n taking any damage."
+                    elseif selectedUpgrade == "PressureUpgrade2" then
+                        text = "This pressure upgrade makes\n the drone capable of reaching\n EVEN deeper areas without\n taking any damage."
+                    elseif selectedUpgrade == "BombUpgrade" then
+                        text = "A present for Dr. One"
+                    else
+                        text = ""
+                    end
+
+                    if not upgradeRecipes.IsUpgradeOwned(selectedUpgrade) then
+                        text = ""
+                    end
+
+                    child2:GetTextComponent():SetText(text)
+                end
+            end
+        end
+    end
 end
 
 function UpdateFishVisibility(upgradeName)
@@ -373,10 +423,13 @@ function UpdateSelectedTab()
     if selectedUpgrade == "Inventory" then
         UpdateInventoryDisplay()
         SetInventoryText()
+        ShowcaseButtons(false)
     else
         UpdateActiveFish(selectedUpgrade)
         SetRecipeText()
+        ShowcaseButtons(true)
     end
+    UpdateDescriptionText()
 end
 
 function OnStart()
@@ -453,7 +506,7 @@ function OnUpdate(dt)
         end
     end
 
-    if Input:KeyPressed(Key.Q) then
+    if Input:KeyPressed(Key.Escape) then
         local ladder = self:GetLadderComponent()
 
         if ladder == nil then

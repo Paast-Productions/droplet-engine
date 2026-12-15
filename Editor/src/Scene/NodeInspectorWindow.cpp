@@ -130,6 +130,180 @@ void NodeInspectorWindow::RenderToolbar()
 	}
 }
 
+void NodeInspectorWindow::RenderPrefabOverrides()
+{
+	const std::shared_ptr<Droplet::Scene::Node> node = m_currentNode.lock();
+	if (!node || !node->IsPrefab())
+	{
+		return;
+	}
+
+	// The overrides are read from the prefab file, so they are refreshed regularly and after each change
+	constexpr double refreshInterval = 0.5;
+	const double now = ImGui::GetTime();
+	if (m_prefabOverridesNode.lock() != node || now - m_prefabOverridesRefreshTime > refreshInterval)
+	{
+		m_prefabOverridesNode = node;
+		m_prefabOverridesRefreshTime = now;
+		try
+		{
+			m_prefabOverrides = Droplet::Scene::SceneSerializer().GetPrefabOverrides(*node);
+		}
+		catch (const std::exception &p_error)
+		{
+			m_prefabOverrides.clear();
+			Droplet::Debug::Log(Droplet::Debug::LogType::Error, std::string("Could not read prefab overrides: ") + p_error.what());
+		}
+	}
+
+	if (!ImGui::TreeNode(std::format("Prefab Overrides ({})", m_prefabOverrides.size()).c_str()))
+	{
+		return;
+	}
+
+	if (m_prefabOverrides.empty())
+	{
+		ImGui::TextDisabled("No overrides");
+		ImGui::TreePop();
+		return;
+	}
+
+	// Editing a prefab saves the prefab itself, so the instance's overrides cannot be written to a scene
+	if (m_editorContext->IsEditingPrefab())
+	{
+		ImGui::TextDisabled("Overrides cannot be changed while editing a prefab");
+		ImGui::TreePop();
+		return;
+	}
+
+	// Buttons only record the request. The change runs after the list, since it replaces the node being drawn
+	const int count = static_cast<int>(m_prefabOverrides.size());
+	bool applyAll = false;
+	bool revertAll = false;
+	int applyIndex = -1;
+	int revertIndex = -1;
+
+	if (ImGui::Button("Apply All"))
+	{
+		applyAll = true;
+	}
+	if (ImGui::IsItemHovered())
+	{
+		ImGui::SetTooltip("Writes all overrides into the prefab file, so every instance receives them");
+	}
+
+	ImGui::SameLine();
+
+	if (ImGui::Button("Revert All"))
+	{
+		revertAll = true;
+	}
+	if (ImGui::IsItemHovered())
+	{
+		ImGui::SetTooltip("Removes all overrides from the scene file. They are reverted when the scene is saved and reloaded");
+	}
+
+	for (int i = 0; i < count; ++i)
+	{
+		const auto &entry = m_prefabOverrides[i];
+
+		ImGui::PushID(i);
+		ImGui::Separator();
+
+		ImGui::TextColored(ImVec4(0.85f, 0.8f, 0.0f, 1.0f), "%s: ", entry.target.c_str());
+
+		// Color based on whether the override is pending a revert or not
+		if (entry.field.empty())
+		{
+			ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(0.8f, 0.2f, 0.2f, 1.0f));
+			ImGui::TextWrapped("%s", entry.change.c_str());
+		}
+		else
+		{
+			ImGui::PushStyleColor(ImGuiCol_Text, entry.isPendingRevert ? ImVec4(0.2f, 0.7f, 0.9f, 1.0f) : ImVec4(0.2f, 0.8f, 0.2f, 1.0f));
+			ImGui::TextWrapped("%s %s", entry.field.c_str(), entry.change.c_str());
+		}
+		ImGui::PopStyleColor();
+
+		if (entry.isPendingRevert)
+		{
+			ImGui::TextDisabled("Reverted in the scene file, applies when the scene is saved and reloaded");
+		}
+		else
+		{
+			if (ImGui::Button("Apply"))
+			{
+				applyIndex = i;
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Writes this override into the prefab file");
+			}
+
+			ImGui::SameLine();
+
+			if (ImGui::Button("Revert"))
+			{
+				revertIndex = i;
+			}
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Removes this override from the scene file. It is reverted when the scene is saved and reloaded");
+			}
+		}
+		ImGui::PopID();
+	}
+
+	ImGui::TreePop();
+
+	if (!applyAll && !revertAll && applyIndex < 0 && revertIndex < 0)
+	{
+		return;
+	}
+
+	try
+	{
+		Droplet::Scene::SceneSerializer serializer;
+		const std::shared_ptr<Droplet::Scene::Scene> scene = node->GetScene();
+		const std::string scenePath = std::string(ROOT_PATH "/GameData/Scenes/") + (scene ? scene->GetName() : std::string()) + ".json";
+
+		if (applyAll || applyIndex >= 0)
+		{
+			nlohmann::json operations = nlohmann::json::array();
+			for (int i = 0; i < count; ++i)
+			{
+				if (!m_prefabOverrides[i].isPendingRevert && (applyAll || i == applyIndex))
+				{
+					operations.push_back(m_prefabOverrides[i].operation);
+				}
+			}
+
+			serializer.CommitPrefabOverrides(*node, operations);
+			// The prefab changed, so the scene entry's overrides are relative to it again
+			serializer.UpdateSceneFileOverrides(*node, scenePath);
+		}
+		else
+		{
+			nlohmann::json reverted = nlohmann::json::array();
+			for (int i = 0; i < count; ++i)
+			{
+				if (!m_prefabOverrides[i].isPendingRevert && (revertAll || i == revertIndex))
+				{
+					reverted.push_back(m_prefabOverrides[i].operation);
+				}
+			}
+
+			serializer.RevertPrefabOverrides(*node, reverted, scenePath);
+		}
+
+		m_prefabOverridesRefreshTime = -1.0;
+	}
+	catch (const std::exception &p_error)
+	{
+		Droplet::Debug::Log(Droplet::Debug::LogType::Error, std::string("Prefab override failed: ") + p_error.what());
+	}
+}
+
 void NodeInspectorWindow::RenderImpl()
 {
 	const auto &selectedNodes = m_editorContext->GetInteractionState().GetSelectedNodes();
@@ -201,8 +375,12 @@ void NodeInspectorWindow::RenderImpl()
 	{
 		std::string prefabPath = m_currentNode.lock()->GetPrefabPath();
 
-		float savePrefabButtonPosX = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - iconButtonWidth * 2;
-		float undoPrefabButtonPosX = savePrefabButtonPosX + iconButtonWidth;
+		float spacing = ImGui::GetStyle().ItemSpacing.x;
+		float saveButtonWidth = ImGui::CalcTextSize(ICON_LC_SAVE).x + spacing;
+		float undoButtonWidth = ImGui::CalcTextSize(ICON_LC_X).x + spacing;
+
+		float undoPrefabButtonPosX = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - undoButtonWidth;
+		float savePrefabButtonPosX = undoPrefabButtonPosX - spacing - saveButtonWidth;
 
 		std::string prefabName = std::format("Prefab: {}", prefabPath);
 		float textWidth = ImGui::CalcTextSize(prefabName.c_str()).x;
@@ -244,6 +422,8 @@ void NodeInspectorWindow::RenderImpl()
 		}
 
 		ImGui::PopStyleColor(3);
+
+		RenderPrefabOverrides();
 	}
 
 	// Transform

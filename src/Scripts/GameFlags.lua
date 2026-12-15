@@ -18,7 +18,7 @@ function GameFlags.SetIntroFinished(state)
 end
 
 function GameFlags.RepairEngine()
-    GameFlags.engineRepaired = true 
+    GameFlags.engineRepaired = true
 end
 
 function GameFlags.GetEngineRepairStatus()

@@ -24,6 +24,7 @@
 #include <SceneSystem/Components/HazardComponent.hpp>
 #include <SceneSystem/Components/CollectibleTypeComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
+#include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
@@ -156,9 +157,9 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			p_node.Destroy();
 		},
 		"GetChildren", 
-		[](Scene::Node &node)
+		[](Scene::Node &node, sol::optional<bool> p_recursive)
 		{
-			auto childrenShared = node.GetChildren();
+			auto childrenShared = node.GetChildren(p_recursive.value_or(false));
 			std::vector<Scene::Node *> children;
 			children.reserve(childrenShared.size());
 
@@ -167,6 +168,16 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 				children.push_back(child.get());
 			}
 			return sol::as_table(std::move(children));
+		},
+		"GetChildByName",
+		[](Scene::Node &node, const std::string &p_name, sol::optional<bool> p_recursive)
+		{
+			auto child = node.GetChildByName(p_name, p_recursive.value_or(false));
+			if (child)
+			{
+				return child.get();
+			}
+			return static_cast<Scene::Node *>(nullptr);
 		},
 		"IsActive", &Scene::Node::IsActive,
 		"IsActiveSelf", &Scene::Node::IsActiveSelf,
@@ -211,6 +222,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return p_node.GetComponent<Scene::LightComponent>();
 		},
+		"GetScriptComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::ScriptComponent>();
+		},
 		"GetPlayerBehaviour",
 		[](Scene::Node &node) -> std::shared_ptr<Scene::PlayerBehaviour>
 		{
@@ -219,6 +235,15 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 				return nullptr;
 
 			return scene->GetBehaviour<Scene::PlayerBehaviour>();
+		},
+		"GetPodBehaviour",
+		[](Scene::Node &node) -> std::shared_ptr<Scene::PodBehaviour>
+		{
+			auto scene = node.GetScene();
+			if (!scene)
+				return nullptr;
+
+			return scene->GetBehaviour<Scene::PodBehaviour>();
 		},
 		"GetAudioBehaviour",
 		[](Scene::Node &node, const std::string &p_name) -> Scene::AudioBehaviour*
@@ -353,16 +378,18 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetName", "string", {}},
 		{"GetID", "integer", {}},
 		{"GetTransform", "Transform", {}},
+		{"GetScene", "Scene",{} },
 		{"IsActive", "bool", {} },
 		{"IsActiveSelf", "bool", {} },
 		{"SetActiveSelf", "void", {{ "state", "bool" }} },
 		{"GetParent", "Node", {}},
-		{"GetChildren", "table", {} },
+		{"GetChildren", "table", {{ "recursive", "bool", true }} },
 		{"GetCameraComponent", "CameraComponent", {}},
 		{"GetMeshComponent", "MeshComponent", {}},
 		{"GetPhysicsComponent", "PhysicsComponent", {}},
 		{"GetHealthComponent", "HealthComponent", {}},
 		{"GetPlayerComponent", "PlayerComponent", {}},
+		{"GetScriptComponent", "ScriptComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
 		{"GetAudioBehaviour", "AudioBehaviour", {}},
 		{"GetPauseBehaviour", "PauseBehaviour", {}},
@@ -370,7 +397,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetLightComponent", "LightComponent", {}},
 		{"GetUIElementComponent", "UIElementComponent", {}},
 		{"GetUIButtonComponent", "UIButtonComponent",{}},
-		{"GetPodComponent", "PodComponent",{} }
+		{"GetPodComponent", "PodComponent",{} },
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);

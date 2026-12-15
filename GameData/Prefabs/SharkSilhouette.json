@@ -1,0 +1,422 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [
+                                        {
+                                            "active": true,
+                                            "children": [
+                                                {
+                                                    "active": true,
+                                                    "children": [],
+                                                    "collisionLayerMask": 64,
+                                                    "components": [
+                                                        {
+                                                            "active": true,
+                                                            "data": {
+                                                                "color": [
+                                                                    0.019607843831181526,
+                                                                    0.03921568766236305,
+                                                                    0.11372549086809158,
+                                                                    1.0
+                                                                ],
+                                                                "colorOverrideEnabled": true,
+                                                                "effectStrength": 250.0,
+                                                                "effectStrengthOverrideEnabled": true,
+                                                                "fs": 0,
+                                                                "fsName": "",
+                                                                "gs": 0,
+                                                                "gsName": "",
+                                                                "materialDisplayName": "Underwater",
+                                                                "materialGUID": 8102858456146739519,
+                                                                "meshDisplayName": "SharkSilhouetteTailLower",
+                                                                "meshGUID": 5705681650711124405,
+                                                                "tcs": 0,
+                                                                "tcsName": "",
+                                                                "tes": 0,
+                                                                "tesName": "",
+                                                                "textureDisplayName": "",
+                                                                "textureGUID": 0,
+                                                                "textureIsRenderTarget": false,
+                                                                "transparent": false,
+                                                                "vs": 0,
+                                                                "vsName": ""
+                                                            },
+                                                            "id": 1,
+                                                            "type": "MeshComponent"
+                                                        }
+                                                    ],
+                                                    "drawLayer": 1,
+                                                    "id": 579,
+                                                    "name": "TailLower",
+                                                    "transform": {
+                                                        "position": [
+                                                            -1.1920928955078125e-07,
+                                                            -4.58654156321181e-11,
+                                                            0.5505599975585938
+                                                        ],
+                                                        "rotation": [
+                                                            1.0,
+                                                            0.0,
+                                                            0.0,
+                                                            0.0
+                                                        ],
+                                                        "scale": [
+                                                            1.000000238418579,
+                                                            1.0,
+                                                            0.9999998807907104
+                                                        ]
+                                                    },
+                                                    "worldSpace": false
+                                                }
+                                            ],
+                                            "collisionLayerMask": 64,
+                                            "components": [
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "color": [
+                                                            0.019607843831181526,
+                                                            0.03921568766236305,
+                                                            0.11372549086809158,
+                                                            1.0
+                                                        ],
+                                                        "colorOverrideEnabled": true,
+                                                        "effectStrength": 250.0,
+                                                        "effectStrengthOverrideEnabled": true,
+                                                        "fs": 0,
+                                                        "fsName": "",
+                                                        "gs": 0,
+                                                        "gsName": "",
+                                                        "materialDisplayName": "Underwater",
+                                                        "materialGUID": 8102858456146739519,
+                                                        "meshDisplayName": "SharkSilhouetteTailMiddle",
+                                                        "meshGUID": 5783890579914814817,
+                                                        "tcs": 0,
+                                                        "tcsName": "",
+                                                        "tes": 0,
+                                                        "tesName": "",
+                                                        "textureDisplayName": "",
+                                                        "textureGUID": 0,
+                                                        "textureIsRenderTarget": false,
+                                                        "transparent": false,
+                                                        "vs": 0,
+                                                        "vsName": ""
+                                                    },
+                                                    "id": 1,
+                                                    "type": "MeshComponent"
+                                                }
+                                            ],
+                                            "drawLayer": 1,
+                                            "id": 578,
+                                            "name": "TailMiddle",
+                                            "transform": {
+                                                "position": [
+                                                    -3.5762786865234375e-07,
+                                                    1.0907165795548401e-11,
+                                                    0.7969683408737183
+                                                ],
+                                                "rotation": [
+                                                    1.0,
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "scale": [
+                                                    1.0000004768371582,
+                                                    1.0,
+                                                    1.000000238418579
+                                                ]
+                                            },
+                                            "worldSpace": false
+                                        }
+                                    ],
+                                    "collisionLayerMask": 64,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    0.019607843831181526,
+                                                    0.03921568766236305,
+                                                    0.11372549086809158,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 250.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 0,
+                                                "fsName": "",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "Underwater",
+                                                "materialGUID": 8102858456146739519,
+                                                "meshDisplayName": "SharkSilhouetteTailUpper",
+                                                "meshGUID": 7981204684240486349,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "",
+                                                "textureGUID": 0,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 0,
+                                                "vsName": ""
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 577,
+                                    "name": "TailUpper",
+                                    "transform": {
+                                        "position": [
+                                            1.1920928955078125e-07,
+                                            3.704243509150551e-12,
+                                            0.31809937953948975
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            0.9999991059303284,
+                                            1.0,
+                                            0.9999992847442627
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                }
+                            ],
+                            "collisionLayerMask": 64,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            0.019607843831181526,
+                                            0.03921568766236305,
+                                            0.11372549086809158,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 250.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 0,
+                                        "fsName": "",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "Underwater",
+                                        "materialGUID": 8102858456146739519,
+                                        "meshDisplayName": "SharkSilhouetteBodyLower",
+                                        "meshGUID": 3717912688944845463,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "",
+                                        "textureGUID": 0,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 0,
+                                        "vsName": ""
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 576,
+                            "name": "BodyLower",
+                            "transform": {
+                                "position": [
+                                    -3.203749656677246e-07,
+                                    9.094946475628196e-13,
+                                    0.5056238174438477
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0000001192092896,
+                                    1.0,
+                                    1.0000001192092896
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 64,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    0.019607843831181526,
+                                    0.03921568766236305,
+                                    0.11372549086809158,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 250.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Underwater",
+                                "materialGUID": 8102858456146739519,
+                                "meshDisplayName": "SharkSilhouetteBodyUpper",
+                                "meshGUID": 2115303184432115748,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "",
+                                "textureGUID": 0,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 575,
+                    "name": "BodyUpper",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            0.27243804931640625
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.9999997615814209,
+                            1.0,
+                            0.9999999403953552
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.018238170072436333,
+                            0.03769547864794731,
+                            0.11274510622024536,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 250.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 3658838734074951198,
+                        "fsName": "BlueTint.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
+                        "meshDisplayName": "SharkSilhouetteHead",
+                        "meshGUID": 3327055300282733432,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 574,
+            "name": "Head",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0000005960464478,
+                    1.0000005960464478,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 64,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "AnimatedSectionedShark.lua"
+            },
+            "id": 2,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 573,
+    "name": "SharkSilhouette",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -2.23517560016262e-07,
+            0.0,
+            0.0,
+            1.0
+        ],
+        "scale": [
+            4.000000476837158,
+            4.0,
+            4.000001430511475
+        ]
+    },
+    "worldSpace": false
+}

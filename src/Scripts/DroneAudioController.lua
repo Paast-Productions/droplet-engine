@@ -32,7 +32,6 @@ end
 function OnUpdate(dt)
     -- Ambiance Sound
     if playingAmbiance == false then
-        print("Playing sound")
         underwaterAmbianceSound:Play()
         playingAmbiance = true
     end

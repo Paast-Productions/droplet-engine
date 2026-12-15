@@ -27,6 +27,7 @@ local isRedEyeActive = false
 
 local bodyNode = nil
 local gooNode = nil
+local detonatorNode = nil
 local patrolConfigNode = nil
 
 local playerNode = nil
@@ -44,9 +45,9 @@ local eyeIdleOffsetY = 0.0
 local eyeLookTarget = Vec3.new(0.0, 0.0, 0.0)
 
 -- Detection
-local detectRadius = 30.0
+local detectRadius = 40.0
 local chargeRadius = 15.0      -- Starts windup when player enters this range
-local playerHitRadius = 2.0    -- Explodes mid-charge if it rams within this distance of the player
+local playerHitRadius = 2.0    -- Explodes mid-charge if it goes within this distance of the player
 local blindSpotAngle = 120.0   -- Total rear blind-spot cone in degrees
 local inBlindSpot = false
 local hasLineOfSight = false
@@ -80,10 +81,9 @@ local windupAimLocked = false
 local chargeDir = Vec3.new(0.0, 0.0, 1.0)
 local chargeTargetPoint = Vec3.new(0.0, 0.0, 0.0)
 local chargeTargetDistance = 0.0
-local chargeMoveSpeed = 20.0
+local chargeMoveSpeed = 30.0
 local chargeTurnSpeed = 8.0
-local chargeAcceleration = 45.0
-local maxChargeDuration = 2.0
+local maxChargeDuration = 2.5
 
 local chargeTimer = 0.0
 local chargeDistanceTraveled = 0.0
@@ -123,7 +123,7 @@ local function WrapAngle(angle)
 end
 
 local function GetChildNodes()
-    if eyeNode ~= nil and eyeRedNode ~= nil and gooNode ~= nil and patrolConfigNode ~= nil then
+    if eyeNode ~= nil and eyeRedNode ~= nil and gooNode ~= nil and patrolConfigNode ~= nil and detonatorNode ~= nil then
         return
     end
 
@@ -144,6 +144,8 @@ local function GetChildNodes()
                     gooNode = child
                 elseif name == "PatrolConfig" and patrolConfigNode == nil then
                     patrolConfigNode = child
+                elseif name == "Detonator" and detonatorNode == nil then
+                    detonatorNode = child
                 end
             end
         end
@@ -218,7 +220,7 @@ local function UpdateEye(dt, playerPos, distToPlayer)
 
     local eyePos = activeEyeTrans:GetPosition(TransformSpace.World)
     local fishUp = trans:GetUp(TransformSpace.World)
-    local trackingPlayer = (playerPos ~= nil and distToPlayer <= detectRadius and not inBlindSpot)
+    local trackingPlayer = (playerPos ~= nil and hasLineOfSight)
         or currentState == State.Windup
     local turnSpeed = eyeIdleSpeed
 
@@ -334,6 +336,8 @@ local function HasLineOfSight(origin, targetPos, targetNode)
             if hitNode ~= nil
                 and not IsNodeOrChild(hitNode, self)
                 and not IsNodeOrChild(hitNode, targetNode)
+                and hitNode:GetName() ~= "WaterParticles"
+                and hitNode:GetName() ~= "Zone"
             then
                 local hitTransform = hitNode:GetTransform()
                 if hitTransform ~= nil then
@@ -418,7 +422,7 @@ local function LaunchCharge()
     currentState = State.Charge
     chargeTimer = 0.0
     chargeDistanceTraveled = 0.0
-    moveSpeed = math.max(moveSpeed, chargeMoveSpeed * 0.4)
+    moveSpeed = chargeMoveSpeed
     targetPoint = chargeTargetPoint
 end
 
@@ -430,9 +434,16 @@ local function Explode()
     alive = false
     GetChildNodes()
 
+    -- Disconnect and activate goo
     if gooNode ~= nil then
         self:RemoveChild(gooNode, true, true)
         gooNode:SetActiveSelf(true)
+    end
+
+    -- Disconnect and activate detonator
+    if detonatorNode ~= nil then
+        self:RemoveChild(detonatorNode, true, true)
+        detonatorNode:SetActiveSelf(true)
     end
 
     self:Destroy()
@@ -455,14 +466,19 @@ local function UpdateAI(dt)
 
             local activeDetectRange = (currentState == State.Chase) and (detectRadius * 1.2) or detectRadius
             if distToPlayer <= activeDetectRange then
-                inBlindSpot = IsInBlindSpot(pos, playerPos)
+                -- Only use the blind spot while patrolling
+                inBlindSpot = (currentState == State.Patrol) and IsInBlindSpot(pos, playerPos)
                 if inBlindSpot then
                     losBlockerName = "Blind Spot"
                 else
                     hasLineOfSight = HasLineOfSight(pos, playerPos, playerNode)
                 end
+            else
+                losBlockerName = "Out of Range"
             end
         end
+    else
+        losBlockerName = "No Player"
     end
 
     UpdateEye(dt, playerPos, distToPlayer)
@@ -590,10 +606,9 @@ local function UpdateVelocity(dt)
         desiredMoveSpeed = 0.0
         activeAccel = 12.0
     elseif isCharging then
-        desiredMoveSpeed = chargeMoveSpeed
-        activeAccel = chargeAcceleration
+        moveSpeed = chargeMoveSpeed
+        return
     elseif currentState == State.Patrol then
-        -- Smooth constant-speed orbit without braking at waypoints
         desiredMoveSpeed = maxMoveSpeed * math.max(0.25, alignment)
     else
         local brakingDistance = math.max(targetAcceptanceRadius * 2.0, 0.5)
@@ -621,14 +636,17 @@ local function ApplyVelocity(dt)
         trans:Move(GLM.V3MulF(chargeDir, step), TransformSpace.World)
         chargeDistanceTraveled = chargeDistanceTraveled + step
     else
-        local toMove = GLM.V3MulF(trans:GetForward(), moveSpeed * dt)
+        local toMove = GLM.V3MulF(trans:GetForward(TransformSpace.World), moveSpeed * dt)
         trans:Move(toMove, TransformSpace.World)
     end
 
     local worldUp = Vec3.new(0.0, 1.0, 0.0)
-    local fwd = trans:GetForward()
-    local toRotateY = GLM.AngleAxis(GLM.V3Cross(fwd, worldUp), turnSpeedY * dt)
-    trans:Rotate(toRotateY)
+    local fwd = trans:GetForward(TransformSpace.World)
+    local pitchAxis = GLM.V3Cross(fwd, worldUp)
+    if GLM.V3Length(pitchAxis) > 0.001 then
+        local toRotateY = GLM.AngleAxis(GLM.V3Normalize(pitchAxis), turnSpeedY * dt)
+        trans:Rotate(toRotateY, TransformSpace.World)
+    end
 
     local toRotateX = GLM.AngleAxis(worldUp, turnSpeedX * dt)
     trans:Rotate(toRotateX, TransformSpace.World)

@@ -46,7 +46,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 665,
+                    "id": 1919,
                     "name": "Pipes",
                     "transform": {
                         "position": [
@@ -128,7 +128,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 667,
+                            "id": 1921,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -207,7 +207,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 668,
+                            "id": 1922,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -273,7 +273,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 669,
+                            "id": 1923,
                             "name": "InteractionNode",
                             "transform": {
                                 "position": [
@@ -329,7 +329,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 670,
+                            "id": 1924,
                             "name": "Ladderhatch",
                             "transform": {
                                 "position": [
@@ -355,7 +355,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 666,
+                    "id": 1920,
                     "name": "Ladder",
                     "transform": {
                         "position": [
@@ -381,7 +381,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 671,
+                    "id": 1925,
                     "name": "BoatBridgeLight",
                     "prefab": "BoatBridgeLight.json",
                     "transform": {
@@ -408,7 +408,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 673,
+                    "id": 1927,
                     "name": "BoatBridgeLight",
                     "prefab": "BoatBridgeLight.json",
                     "transform": {
@@ -435,7 +435,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 675,
+                    "id": 1929,
                     "name": "BoatBridgeLight",
                     "prefab": "BoatBridgeLight.json",
                     "transform": {
@@ -513,7 +513,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 664,
+            "id": 1918,
             "name": "BoatInside",
             "transform": {
                 "position": [
@@ -575,7 +575,7 @@
                                 }
                             ],
                             "drawLayer": 32,
-                            "id": 679,
+                            "id": 1933,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -601,7 +601,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 678,
+                    "id": 1932,
                     "name": "Body",
                     "transform": {
                         "position": [
@@ -660,7 +660,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 681,
+                            "id": 1935,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -715,7 +715,7 @@
                                             2560,
                                             1440
                                         ],
-                                        "targetId": 6815241548012262846
+                                        "targetId": 5549932465788360647
                                     },
                                     "id": 1,
                                     "type": "CameraComponent"
@@ -737,7 +737,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 682,
+                            "id": 1936,
                             "name": "Camera",
                             "transform": {
                                 "position": [
@@ -763,7 +763,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 680,
+                    "id": 1934,
                     "name": "Head",
                     "transform": {
                         "position": [
@@ -851,7 +851,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 677,
+            "id": 1931,
             "name": "BasePlayer",
             "transform": {
                 "position": [
@@ -919,7 +919,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 684,
+                    "id": 1938,
                     "name": "wheel",
                     "transform": {
                         "position": [
@@ -975,7 +975,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 685,
+                    "id": 1939,
                     "name": "enginePart1",
                     "transform": {
                         "position": [
@@ -1031,7 +1031,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 686,
+                    "id": 1940,
                     "name": "Postit",
                     "transform": {
                         "position": [
@@ -1057,7 +1057,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 687,
+                    "id": 1941,
                     "name": "BlackParticleSystem",
                     "prefab": "BlackParticleSystem.json",
                     "transform": {
@@ -1084,7 +1084,7 @@
                     "active": false,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 695,
+                    "id": 1949,
                     "name": "WhiteParticleSystem",
                     "prefab": "WhiteParticleSystem.json",
                     "transform": {
@@ -1141,7 +1141,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 703,
+                    "id": 1957,
                     "name": "EnginePart2",
                     "transform": {
                         "position": [
@@ -1267,7 +1267,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 683,
+            "id": 1937,
             "name": "engine",
             "transform": {
                 "position": [
@@ -1323,7 +1323,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 704,
+            "id": 1958,
             "name": "Postit",
             "transform": {
                 "position": [
@@ -1405,7 +1405,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 706,
+                    "id": 1960,
                     "name": "Crate Mesh",
                     "transform": {
                         "position": [
@@ -1434,7 +1434,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 708,
+                            "id": 1962,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1461,7 +1461,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 709,
+                            "id": 1963,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1488,7 +1488,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 710,
+                            "id": 1964,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1515,7 +1515,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 711,
+                            "id": 1965,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1542,7 +1542,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 712,
+                            "id": 1966,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1569,7 +1569,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 713,
+                            "id": 1967,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1596,7 +1596,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 714,
+                            "id": 1968,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1623,7 +1623,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 715,
+                            "id": 1969,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1650,7 +1650,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 716,
+                            "id": 1970,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1677,7 +1677,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 717,
+                            "id": 1971,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1704,7 +1704,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 718,
+                            "id": 1972,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1731,7 +1731,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 719,
+                            "id": 1973,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1758,7 +1758,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 720,
+                            "id": 1974,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1785,7 +1785,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 721,
+                            "id": 1975,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1812,7 +1812,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 722,
+                            "id": 1976,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1839,7 +1839,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 723,
+                            "id": 1977,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1866,7 +1866,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 724,
+                            "id": 1978,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1893,7 +1893,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 725,
+                            "id": 1979,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1920,7 +1920,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 726,
+                            "id": 1980,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1947,7 +1947,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 727,
+                            "id": 1981,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -1974,7 +1974,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 728,
+                            "id": 1982,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2001,7 +2001,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 729,
+                            "id": 1983,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2028,7 +2028,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 730,
+                            "id": 1984,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2055,7 +2055,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 731,
+                            "id": 1985,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2082,7 +2082,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 732,
+                            "id": 1986,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2109,7 +2109,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 733,
+                            "id": 1987,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2136,7 +2136,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 734,
+                            "id": 1988,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2163,7 +2163,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 735,
+                            "id": 1989,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2190,7 +2190,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 736,
+                            "id": 1990,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2217,223 +2217,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 737,
-                            "name": "Cog",
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    -0.24932074546813965,
-                                    0.7982883453369141,
-                                    -0.063720703125
-                                ],
-                                "rotation": [
-                                    0.5772697329521179,
-                                    0.5503585934638977,
-                                    0.5665916800498962,
-                                    -0.20697566866874695
-                                ],
-                                "scale": [
-                                    0.9999882578849792,
-                                    0.9999896287918091,
-                                    1.000001311302185
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 738,
-                            "name": "Cog",
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 739,
-                            "name": "Cog",
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 740,
-                            "name": "Cog",
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 741,
-                            "name": "Cog",
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 742,
-                            "name": "Cog",
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 743,
-                            "name": "Cog",
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 744,
-                            "name": "Cog",
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 745,
+                            "id": 1991,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2460,7 +2244,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 746,
+                            "id": 1992,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2487,7 +2271,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 747,
+                            "id": 1993,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2514,7 +2298,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 748,
+                            "id": 1994,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2541,7 +2325,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 749,
+                            "id": 1995,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2568,7 +2352,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 750,
+                            "id": 1996,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2595,7 +2379,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 751,
+                            "id": 1997,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2622,7 +2406,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 752,
+                            "id": 1998,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2649,7 +2433,223 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 753,
+                            "id": 1999,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    -0.24932074546813965,
+                                    0.7982883453369141,
+                                    -0.063720703125
+                                ],
+                                "rotation": [
+                                    0.5772697329521179,
+                                    0.5503585934638977,
+                                    0.5665916800498962,
+                                    -0.20697566866874695
+                                ],
+                                "scale": [
+                                    0.9999882578849792,
+                                    0.9999896287918091,
+                                    1.000001311302185
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 2000,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 2001,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 2002,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 2003,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 2004,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 2005,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 2006,
+                            "name": "Cog",
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 2007,
                             "name": "Cog",
                             "prefab": "Cog.json",
                             "transform": {
@@ -2676,7 +2676,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 707,
+                    "id": 1961,
                     "name": "Contents",
                     "transform": {
                         "position": [
@@ -2702,7 +2702,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 705,
+            "id": 1959,
             "name": "Crate",
             "transform": {
                 "position": [
@@ -2758,7 +2758,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 754,
+            "id": 2008,
             "name": "Boots",
             "transform": {
                 "position": [
@@ -2837,7 +2837,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 755,
+            "id": 2009,
             "name": "Desk",
             "transform": {
                 "position": [
@@ -2916,7 +2916,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 756,
+            "id": 2010,
             "name": "Chair",
             "transform": {
                 "position": [
@@ -2995,7 +2995,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 757,
+            "id": 2011,
             "name": "Bed",
             "transform": {
                 "position": [
@@ -3051,7 +3051,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 758,
+            "id": 2012,
             "name": "NoteBoard",
             "transform": {
                 "position": [
@@ -3077,7 +3077,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 759,
+            "id": 2013,
             "name": "UpgradeTable",
             "prefab": "UpgradeTable.json",
             "transform": {
@@ -3104,7 +3104,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 763,
+            "id": 2017,
             "name": "Bookshelf",
             "prefab": "Bookshelf.json",
             "transform": {
@@ -3161,7 +3161,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 780,
+            "id": 2034,
             "name": "Coat",
             "transform": {
                 "position": [
@@ -3217,7 +3217,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 781,
+            "id": 2035,
             "name": "Postit",
             "transform": {
                 "position": [
@@ -3273,7 +3273,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 782,
+            "id": 2036,
             "name": "Postit",
             "transform": {
                 "position": [
@@ -3291,6 +3291,69 @@
                     0.17998597025871277,
                     0.1787218302488327,
                     0.17874205112457275
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.30000001192092896,
+                            0.2199999988079071,
+                            0.15000000596046448,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Cube",
+                        "meshGUID": 17470227938033865898,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 2037,
+            "name": "Hatch",
+            "transform": {
+                "position": [
+                    1.6910951137542725,
+                    2.4273173809051514,
+                    4.066327095031738
+                ],
+                "rotation": [
+                    -0.5,
+                    0.5,
+                    0.5,
+                    -0.5
+                ],
+                "scale": [
+                    0.07944492995738983,
+                    0.7806618213653564,
+                    0.726947009563446
                 ]
             },
             "worldSpace": false

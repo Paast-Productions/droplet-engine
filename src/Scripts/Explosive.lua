@@ -5,10 +5,10 @@ local UpgradeRecipes = require("UpgradeRecipes")
 local ExplosiveButtonSystem = require("ExplosiveButtonSystem")
 
 local bomb
-
+local bombDetonated = false
 local explosionActive = false
 local explosionTimer = 0.0
-local explosionIgnition = 5.0
+local explosionIgnition = 0.5
 local explosionDuration = 1.5
 local explostionStrength = 15.0
 local explosionFrequency = 3.0  
@@ -22,10 +22,13 @@ local timer = 0.0
 
 local function StartExplosion()
     explosionActive = true
+    bombDetonated = true
     explosionTimer = 0.0
 
     previousPitch = 0.0
     previousYaw = 0.0
+
+    ExplosiveButtonSystem.SetCanExplode(false)
 end
 
 -- Called when script starts
@@ -39,7 +42,7 @@ end
 -- Called every frame
 function OnUpdate(dt)
     timer = timer - dt
-    if timer > 0 then
+    if timer > 0  and explosionActive == false then
         if (ExplosiveButtonSystem.GetCanExplode() and Input:KeyPressed(Key.E)) then
             print("Bomb placed!")
 
@@ -119,10 +122,10 @@ function OnTrigger(dt, node)
     end
 
     local canBomb = UpgradeRecipes.IsUpgradeCrafted("BombUpgrade")
-
-    ExplosiveButtonSystem.SetCanExplode(canBomb)
-
-    timer = 0.5
+   if not explosionActive and not bombDetonated then
+        ExplosiveButtonSystem.SetCanExplode(canBomb)
+        timer = 0.5
+    end
 end
 
 
