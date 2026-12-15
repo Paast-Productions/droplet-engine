@@ -1,14 +1,13 @@
-
-local interactionRange = 1.0 -- 2 is quite far with 90 fov, adjust as needed
+local interactionRange = 2.0 -- 2 is quite far with 90 fov imo
 local interactionAngle = 5.0
 
 local scene
 local debugDrawEnabled = false
+local view -- rays are cast from the player's camera, measuring range from the player. If no valid camera is found it works like before
 
--- Interactables show a child node named InteractPrompt (e.g. a "Press E" text) while they are the target.
--- Kept as an ID: the prompt's node can be destroyed (e.g. picked up) between frames.
--- to enable prompts, interactables
-local currentPromptId = nil
+-- When interactables are in range to be interacted with they will show any of its children that are called 'Prompt'
+local currentTargetId = nil  -- id of the interactable looked at, if any
+local currentPromptsIds = {} -- children of target that have 'Prompt' in their names
 
 local function Normalize(v)
     local length = math.sqrt(
@@ -29,7 +28,7 @@ local function Normalize(v)
 end
 
 local function GetRayDirections()
-    local transform = self:GetTransform()
+    local transform = view:GetTransform()
 
     local forward = transform:GetForward(TransformSpace.World)
     local right = transform:GetRight(TransformSpace.World)
@@ -67,6 +66,7 @@ local function GetRayDirections()
 end
 
 local function GetInteractionTarget()
+    local rayOrigin = view:GetTransform():GetPosition(TransformSpace.World)
     local origin = self:GetTransform():GetPosition(TransformSpace.World)
     local directions = GetRayDirections()
 
@@ -74,7 +74,7 @@ local function GetInteractionTarget()
     local bestDistance = interactionRange
 
     for _, direction in ipairs(directions) do
-        local ray = Ray.new(origin, direction)
+        local ray = Ray.new(rayOrigin, direction)
         local targets = scene:RaycastNodes(ray)
 
         for _, target in ipairs(targets) do
@@ -106,46 +106,59 @@ local function GetInteractionTarget()
     return bestTarget
 end
 
-local function FindPrompt(target)
-    for _, child in ipairs(target:GetChildren()) do
-        if child:GetName() == "InteractPrompt" then
-            return child
-        end
-    end
+local function UpdatePrompts(target)
+    local targetId = target and target:GetID() or nil
 
-    return nil
-end
-
-local function UpdatePrompt(target)
-    local prompt = nil
-
-    if target ~= nil then
-        prompt = FindPrompt(target)
-    end
-
-    local promptId = prompt and prompt:GetID() or nil
-
-    if promptId == currentPromptId then
+    -- early out if target hasn't changed
+    if targetId == currentTargetId then
         return
     end
 
-    if currentPromptId ~= nil then
-        local oldPrompt = scene:FindNodeById(currentPromptId)
+    for _, id in ipairs(currentPromptsIds) do
+        local oldPrompt = scene:FindNodeById(id)
 
         if oldPrompt ~= nil then
             oldPrompt:SetActiveSelf(false)
         end
     end
 
-    if prompt ~= nil then
-        prompt:SetActiveSelf(true)
+    currentTargetId = targetId
+    currentPromptsIds = {}
+
+    if target == nil then
+        return
     end
 
-    currentPromptId = promptId
+    -- look for children with "Prompt" anywhere in their name
+    for _, child in ipairs(target:GetChildren()) do
+        if string.find(child:GetName(), "Prompt", 1, true) then
+            child:SetActiveSelf(true)
+            table.insert(currentPromptsIds, child:GetID())
+        end
+    end
+end
+
+-- Find the first node on the player named Camera that has a camera component and set that to view
+local function FindCamera(node)
+    for _, child in ipairs(node:GetChildren()) do
+        if child:GetName() == "Camera" and child:GetCameraComponent() ~= nil then
+            return child
+        end
+
+        local found = FindCamera(child)
+        if found ~= nil then
+            return found
+        end
+    end
+
+    return nil
 end
 
 function OnStart()
     scene = self:GetScene()
+
+    -- where to cast rays from
+    view = FindCamera(self) or self
 end
 
 function OnUpdate(dt)
@@ -155,7 +168,7 @@ function OnUpdate(dt)
         print("Interaction debug draw:", debugDrawEnabled)
     end
 
-    local origin = self:GetTransform():GetPosition(TransformSpace.World)
+    local origin = view:GetTransform():GetPosition(TransformSpace.World)
     local directions = GetRayDirections()
 
     if debugDrawEnabled then
@@ -172,7 +185,7 @@ function OnUpdate(dt)
 
     local target = GetInteractionTarget()
 
-    UpdatePrompt(target)
+    UpdatePrompts(target)
 
     if not Input:KeyPressed(Key.E) then
         return
