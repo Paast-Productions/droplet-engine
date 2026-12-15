@@ -25,6 +25,7 @@
 #include <Math/Curves.hpp>
 #include <Editor/ImGuiCurve.hpp>
 #include <Core/Layer.hpp>
+#include <Core/Layer.hpp>
 
 using namespace Droplet::Editor;
 

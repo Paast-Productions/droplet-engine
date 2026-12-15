@@ -238,6 +238,14 @@ void ScriptSystem::SetScriptPath(const std::string &p_directoryPath)
 	m_scriptManager.SetScriptDirectory(p_directoryPath);
 }
 
+sol::optional<sol::table> ScriptSystem::GetComponentEnvironment(Droplet::Scene::Component *p_scriptComponent)
+{
+	ZoneScoped;
+	std::lock_guard<std::recursive_mutex> lock(m_mutex);
+
+	return m_scriptManager.GetComponentEnvironment(p_scriptComponent);
+}
+
 std::string ScriptSystem::GetScriptPath()
 {
 	std::lock_guard<std::recursive_mutex> lock(m_mutex);
