@@ -1,24 +1,34 @@
 local GameFlags = require("GameFlags")
-
+-- RootNode that hold important nodes
 local endingRoot = nil
 local playerNode = nil
 local playerTransform = nil
 
+-- Cameras and waypoints for the cutscene
 local playerCamera = nil
 local cinematicCamera = nil
 local cinematicCameraTransform = nil
 local wayPointA = nil
 local wayPointB = nil
 
+-- Start values that the player lerps to, for correct cutscene
 local startPosition = nil
 local startRotation = nil
 local timer = 0.0
 
+-- The values of where the player is when starting the cutscene
+local initialPosition = nil
+local initialRotation = nil
+local targetRotation = nil
+local MoveToStartDuration = 4.0
+
+-- Values for how we look around the boat before entering the driveseat
 local lookDuration = 8.0
 local lookAmplitude = math.rad(55.0)
 local doorDuration = 3.0
 local steeringDuration = 2.0
 
+-- Values that enables in how we move the boat
 local boatNode = nil
 local boatTransform = nil
 local boatPosition = nil
@@ -27,14 +37,16 @@ local podTransform = nil
 local podPosition = nil
 local driveDuration = 10.0
 
+-- Fade variables
 local fadeDuration = 6.0
 local fadeAlpha = 0.0
 
-local initialPosition = nil
-local initialRotation = nil
-local targetRotation = nil
-local MoveToStartDuration = 2.0
+local rotationLeft = nil
+local turnDuration = 0.8
 
+-- Set the first state to Idle to ensure that OnUpdate don't run when
+-- initialization has gone wrong
+local currentState = State.Idle
 -- These states represents a part of the cutscene different states makes it more 
 -- modular to create a cutscene by dividing it to clear parts that are easy to control
 local State = {
@@ -65,9 +77,6 @@ local function FindNodeByName(node, name)
     return nil
 end
 
-
-local currentState = State.Idle
-local duration = 3.0
 
 local function ChangeState(newState)
     currentState = newState
@@ -100,17 +109,20 @@ function OnStart()
 
     playerNode = FindNodeByName(endingRoot, "Player")
 
-    if playerNode ~= nil then
-        print("HurraY!")
+    if playerNode == nil then
+        return
     end
 
     local playerLanternNode = FindNodeByName(endingRoot, "Lantern")
+    if playerLanternNode == nil then
+        return
+    end
     playerLanternNode:SetActiveSelf(false)
 
     local playerCameraNode = FindNodeByName(endingRoot, "Camera")
     local cinematicCameraNode = FindNodeByName(endingRoot, "CinematicCamera")
 
-    if cinematicCameraNode == nil then
+    if playerCameraNode == nil or cinematicCameraNode == nil then
         print("EndingAnimation: Missing cameras")
     end
 
@@ -118,33 +130,37 @@ function OnStart()
     cinematicCamera = cinematicCameraNode:GetCameraComponent()
     cinematicCameraTransform = cinematicCameraNode:GetTransform()
 
-    local pointA = FindNodeByName(endingRoot, "WaypointA")
-    local pointB = FindNodeByName(endingRoot, "WaypointB")
-
-    if playerNode == nil then
-        print("EndingAnimation: Missing nodes!")
+    if playerCamera == nil or cinematicCamera == nil or cinematicCameraTransform == nil then
         return
     end
 
-    playerTransform = playerNode:GetTransform()
+    local pointA = FindNodeByName(endingRoot, "WaypointA")
+    local pointB = FindNodeByName(endingRoot, "WaypointB")
 
+    playerTransform = playerNode:GetTransform()
     if playerTransform == nil then
         print("EndingAnimation: Could not find player transform")
     end
 
     wayPointA = pointA:GetTransform():GetPosition(TransformSpace.World)
-    wayPointB =pointB:GetTransform():GetPosition(TransformSpace.World)
-    
+    wayPointB = pointB:GetTransform():GetPosition(TransformSpace.World)
+    rotationLeft = pointA:GetTransform():GetRotation(TransformSpace.World)
+
+    if wayPointA == nil or wayPointB == nil or rotationLeft == nil then
+        return
+    end
     
     local startNode = FindNodeByName(endingRoot, "WaypointStart")
-    
     if startNode == nil then
         print("EndingAnimation: Missing WaypointStart")
         return
     end
     
     local startTransform = startNode:GetTransform()
-    
+    if startTransform == nil then
+        return
+    end
+
     initialPosition = playerTransform:GetPosition(TransformSpace.World)
     initialRotation = playerTransform:GetRotation(TransformSpace.World)
 
@@ -163,8 +179,7 @@ function OnStart()
     podFinish = GLM.V3Add(podPosition, Vec3.new(0.0, 0.0, -15.0))
     
     ChangeState(State.MoveToStart)
-
-    print("EndingAnimation: All nodes found")
+    
 end
  
 -- Called every frame
@@ -174,6 +189,7 @@ function OnUpdate(dt)
     end
     timer = timer + dt
     
+    -- Move player to start point
     if currentState == State.MoveToStart then
         local t = SmoothStep(timer / MoveToStartDuration)
 
@@ -189,7 +205,6 @@ function OnUpdate(dt)
         end
     
     elseif currentState == State.LookAround then
-    -- do camera thingies   
         if startRotation == nil then
             startRotation = playerTransform:GetEuler()
         end
@@ -197,37 +212,58 @@ function OnUpdate(dt)
         
         local phase = t * 2.0 * math.pi
         local yaw = math.sin(phase) * lookAmplitude
+        local pitch = math.sin(phase) * (lookAmplitude / 3)
         
-        playerTransform:SetEuler(Vec3.new(startRotation.x, startRotation.y + yaw, startRotation.z))
+        playerTransform:SetEuler(Vec3.new(startRotation.x, startRotation.y + yaw, startRotation.z + pitch))
         if timer >= lookDuration then
             ChangeState(State.WalkToDriverSeat)
         end
-    
+        
+    -- Walk to the steeringwheel
     elseif currentState == State.WalkToDriverSeat then
         local position = nil
-
+        local turnEnd = doorDuration + turnDuration
+        local totalDuration = turnEnd + steeringDuration
+        -- Walk to the door
         if timer < doorDuration then
             local t = SmoothStep(timer / doorDuration)
             position = GLM.V3Lerp(startPosition, wayPointA, t)
+        -- rotate camera to the left 
+        elseif timer < turnEnd then
             
-        else
-            local t = SmoothStep((timer - doorDuration) / steeringDuration) 
-            position = GLM.V3Lerp(wayPointA, wayPointB, t)
+            local t = SmoothStep((timer - doorDuration)/ turnDuration)
+            
+            position = wayPointA
 
+            playerTransform:SetRotation(targetRotation, TransformSpace.World)
+            playerTransform:SlerpRotation(rotationLeft, t, TransformSpace.World)
+        -- Walk to the steeringwheel
+        elseif timer < totalDuration then
+            local t = SmoothStep((timer - turnEnd) / steeringDuration) 
+            position = GLM.V3Lerp(wayPointA, wayPointB, t)
+            playerTransform:SetRotation(rotationLeft, TransformSpace.World)
+        -- Rotate back and look forward
+        else
+            local t = SmoothStep((timer - totalDuration)/ turnDuration)
+            
+            position = wayPointB
+
+            playerTransform:SetRotation(rotationLeft, TransformSpace.World)
+            playerTransform:SlerpRotation(targetRotation, t, TransformSpace.World)
         end
         playerTransform:SetPosition(position, TransformSpace.World)
             
-        if timer >= doorDuration + steeringDuration then
+        if timer >= (totalDuration + turnDuration) then
             ChangeState(State.StartEngine)
         end
-    
+    -- Start engine
     elseif currentState == State.StartEngine then
         -- play motor sound
         if timer >= 1 then
             SwitchCamera()
             ChangeState(State.DriveBoat)
         end
-    
+    -- Change camera and move the boat
     elseif currentState == State.DriveBoat then
         local t = SmoothStep(timer / driveDuration)
         local boatPos =  GLM.V3Lerp(boatPosition, boatFinish, t)
@@ -242,8 +278,9 @@ function OnUpdate(dt)
 
         if timer >= 10 then
             ChangeState(State.Credits)
+            GameFlags.SetGameEnd(false)
         end
-
+    -- Play the EndCredits
     elseif currentState == State.Credits then
 
         SceneManagerInstance:LoadFromFile("EndCredits")
