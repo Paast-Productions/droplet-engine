@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "FogVolumetric.FS",
+            "guid": 5620085258276613888,
+            "loadFlags": 3,
+            "loadSettings": {
+                "shader_type": 1
+            },
+            "sourceName": "FogVolumetric.FS",
+            "type": 6
+        }
+    ]
+}

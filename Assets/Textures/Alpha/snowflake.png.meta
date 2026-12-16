@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "snowflake",
+            "guid": 394315787583554938,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "snowflake",
+            "type": 1
+        }
+    ]
+}

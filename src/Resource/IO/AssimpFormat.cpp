@@ -160,9 +160,16 @@ std::unique_ptr<MeshResource> Droplet::IO::AssimpFormat::LoadMesh(const std::fil
 	std::vector<std::byte> vertexData = BuildVertexData(meshData, vertexByteSize);
 	std::vector<std::uint32_t> indexData = BuildIndexData(meshData);
 
+	glm::mat4 transform(1.0f);
+
+	if (meshData->mRootNode != nullptr)
+	{
+		transform = ConvertMatrix(meshData->mRootNode->mTransformation);
+	}
+
 	MeshResource mesh{};
-	mesh.SetMeshData(vertexData, indexData, vertexByteSize, vertexLayout);
-		
+	mesh.SetMeshData(vertexData, indexData, vertexByteSize, vertexLayout, transform);
+
 	s_importer.FreeScene();
 
 	mesh.GenerateBVH();
@@ -302,7 +309,13 @@ std::unique_ptr<SkinnedMeshResource> Droplet::IO::AssimpFormat::LoadSkinnedMesh(
 		skinnedMesh.UpdateBone(thisIndex, parentIndex, transform, offset);
 	}
 
-	skinnedMesh.SetMeshData(vertexData, indexData, vertexByteSize, vertexLayout);
+	glm::mat4 transform(1.0f);
+	if (meshData->mRootNode != nullptr)
+	{
+		transform = ConvertMatrix(meshData->mRootNode->mTransformation);
+	}
+
+	skinnedMesh.SetMeshData(vertexData, indexData, vertexByteSize, vertexLayout, transform);
 
 	assert(skinnedMesh.ValidateSkinnedVertexLayout() && "Vertex layout is invalid for skinned mesh.");
 

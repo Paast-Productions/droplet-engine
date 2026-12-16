@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "UpgradeTable",
+            "guid": 8302473273848247889,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "UpgradeTable",
+            "type": 3
+        }
+    ]
+}

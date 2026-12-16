@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Frame",
+            "guid": 2746918576598907257,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Frame",
+            "type": 3
+        }
+    ]
+}

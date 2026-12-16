@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "WhiteboardTray",
+            "guid": 4261145680147038069,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "WhiteboardTray",
+            "type": 3
+        }
+    ]
+}

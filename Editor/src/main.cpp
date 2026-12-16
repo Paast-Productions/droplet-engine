@@ -25,6 +25,7 @@
 #include <Math/Curves.hpp>
 #include <Editor/ImGuiCurve.hpp>
 #include <Core/Layer.hpp>
+#include <Core/Layer.hpp>
 
 using namespace Droplet::Editor;
 
@@ -588,7 +589,18 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 
 					auto visibleComponents = activeScene->GetNodesIntersectingFrustum(frustum);
 
-					std::vector<std::weak_ptr<Droplet::Scene::Component>> componentsToRender;
+					std::unordered_set<const Droplet::Scene::Node *> visibleNodes;
+					visibleNodes.reserve(visibleComponents.size());
+					for (const auto &weakNode : visibleComponents)
+					{
+						if (auto sharedNode = weakNode.lock())
+						{
+							visibleNodes.insert(sharedNode.get());
+						}
+					}
+
+					static size_t lastDrawCount = 0;
+					camRenderData.renderData.reserve(lastDrawCount * 1.2f);
 
 					// Filter the renderables to only include those that are visible in the editor camera's frustum
 					for (const auto &[node, component] : renderables)
@@ -604,30 +616,14 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 							continue;
 						}
 
-						// Check if the node is in the list of visible components
-						auto it = std::find_if(visibleComponents.begin(), visibleComponents.end(),
-							[&node](const std::weak_ptr<Droplet::Scene::Node> &weakNode) {
-								auto sharedNode = weakNode.lock();
-								return sharedNode && sharedNode == node;
-							});
-
-						if (it != visibleComponents.end())
+						// Check if the node is visible in the camera's frustum
+						if (visibleNodes.contains(node.get()))
 						{
-							componentsToRender.emplace_back(component);
+							camRenderData.renderData.push_back(component->GetRenderData());
 						}
 					}
 
-					camRenderData.renderData.reserve(componentsToRender.size());
-					for (const auto &componentWeak : componentsToRender)
-					{
-						auto component = componentWeak.lock();
-						if (!component)
-						{
-							continue;
-						}
-
-						camRenderData.renderData.emplace_back(component->GetRenderData());
-					}
+					lastDrawCount = static_cast<size_t>(camRenderData.renderData.size());
 
 					if (renderEditorView)
 						queuedEditorCameras.push_back(camRenderData);

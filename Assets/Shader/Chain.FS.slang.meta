@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "Chain.FS",
+            "guid": 5327152176202975995,
+            "loadFlags": 3,
+            "loadSettings": {
+                "shader_type": 1
+            },
+            "sourceName": "Chain.FS",
+            "type": 6
+        }
+    ]
+}

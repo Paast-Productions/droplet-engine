@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "droneHull5",
+            "guid": 3482584411544638331,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "droneHull5",
+            "type": 1
+        }
+    ]
+}

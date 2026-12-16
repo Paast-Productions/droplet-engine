@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "TriggerFish",
+            "guid": 1261705618152263802,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "TriggerFish",
+            "type": 3
+        }
+    ]
+}

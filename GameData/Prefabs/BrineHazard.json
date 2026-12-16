@@ -1,0 +1,150 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "fs": 7015514721383411364,
+                        "fsName": "BrineLayer2.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Fallback",
+                        "textureGUID": 8992647015157923392,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 348,
+            "name": "Brine",
+            "transform": {
+                "position": [
+                    5.960464477539063e-08,
+                    2.9103830456733704e-11,
+                    0.0
+                ],
+                "rotation": [
+                    0.0,
+                    -0.0,
+                    1.0,
+                    -0.0
+                ],
+                "scale": [
+                    -1.0,
+                    -0.99998939037323,
+                    -1.0
+                ]
+            }
+        }
+    ],
+    "collisionLayerMask": 256,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "fs": 7015514721383411364,
+                "fsName": "BrineLayer2.FS",
+                "gs": 0,
+                "gsName": "",
+                "meshDisplayName": "Sphere",
+                "meshGUID": 4479448817565862415,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "Fallback",
+                "textureGUID": 8992647015157923392,
+                "textureIsRenderTarget": false,
+                "transparent": true,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "collisionLayerMask": 32,
+                "numAabb": 0,
+                "numObb": 1,
+                "numSphere": 1,
+                "obbExtX0": 0.0,
+                "obbExtY0": 0.0,
+                "obbExtZ0": 0.0,
+                "obbOffX0": 0.0,
+                "obbOffY0": 0.0,
+                "obbOffZ0": 0.0,
+                "obbRotX0": 0.0,
+                "obbRotY0": -0.0,
+                "obbRotZ0": 0.0,
+                "sphereOffX0": 0.0,
+                "sphereOffY0": 0.0,
+                "sphereOffZ0": 0.0,
+                "sphereRadZ0": 11.5
+            },
+            "id": 4,
+            "type": "TriggerComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "damage": 1.0,
+                "direction": [
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "zone": 3
+            },
+            "id": 5,
+            "type": "HazardComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "Brine.lua"
+            },
+            "id": 6,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 2,
+    "id": 347,
+    "name": "BrineHazard",
+    "transform": {
+        "position": [
+            -18.662372589111328,
+            12.096725463867188,
+            17.384180068969727
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            12.0,
+            11.999999046325684,
+            11.999999046325684
+        ]
+    }
+}

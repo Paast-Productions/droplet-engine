@@ -1,0 +1,62 @@
+{
+    "active": true,
+    "children": [],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "color": [
+                    0.5098038911819458,
+                    0.3797803819179535,
+                    0.3573625385761261,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 0,
+                "fsName": "",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "Lit",
+                "materialGUID": 7091189363617213607,
+                "meshDisplayName": "WhiteboardEraser",
+                "meshGUID": 3353239589233205910,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "WhiteboardMisc",
+                "textureGUID": 3092231900851150166,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 0,
+                "vsName": ""
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 102,
+    "name": "WhiteboardEraser",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "worldSpace": false
+}

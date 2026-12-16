@@ -1,19 +1,23 @@
 #include "Node.hpp"
+
 #include "Scene.hpp"
 #include "Component.hpp"
 #include "ComponentFactory.hpp"
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
-#include <SceneSystem/Components/DamageComponent.hpp>
+#include <SceneSystem/Components/HazardComponent.hpp>
 #include <SceneSystem/Components/HealthComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
 #include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+#include <SceneSystem/Bounds/NodeBounds.hpp>
+#include <Common/RenderData.hpp>
 
 #include <tracy/public/tracy/Tracy.hpp>
 #include <stdexcept>
 #include <glm/gtc/matrix_transform.hpp>
+#include <ScriptComponent.hpp>
 
 
 using namespace Droplet::Scene;
@@ -79,6 +83,11 @@ void Node::Destroy()
 
 void Node::Start()
 {
+	if (this == nullptr)
+	{
+		return;
+	}
+
 	if (!m_active || m_started)
 	{
 		return;
@@ -535,6 +544,39 @@ const std::vector<std::shared_ptr<Node>> Node::GetChildren(bool p_recursive) con
 	return recursiveChildren;
 }
 
+std::shared_ptr<Node> Droplet::Scene::Node::GetChildByName(const std::string &p_name, bool p_recursive) const
+{
+	if (!p_recursive)
+	{
+		for (const auto &child : m_children)
+		{
+			if (child->GetName() == p_name)
+			{
+				return child;
+			}
+		}
+	}
+	else
+	{
+		auto child = GetChildByName(p_name, false);
+		if (child)
+		{
+			return child;
+		}
+
+		for (const auto &child : m_children)
+		{
+			auto recursiveChild = child->GetChildByName(p_name, true);
+			if (recursiveChild)
+			{
+				return recursiveChild;
+			}
+		}
+	}
+
+	return nullptr;
+}
+
 std::shared_ptr<Scene> Node::GetScene() const // TODO: (SCENE) Make weak pointer
 {
 	return m_scene.lock();
@@ -843,6 +885,26 @@ bool Node::IsDescendantOf(const std::shared_ptr<Node> &p_node) const // TODO: (S
 	return false;
 }
 
+std::shared_ptr<ScriptComponent> Node::GetScriptComponent(const std::string &p_scriptName)
+{
+	std::string scriptName = p_scriptName;
+
+	if (!scriptName.ends_with(".lua"))
+	{
+		scriptName += ".lua";
+	}
+
+	const auto components = GetComponents<ScriptComponent>();
+	for (const auto &component : components)
+	{
+		if (component->GetScriptPath() == scriptName)
+		{
+			return component;
+		}
+	}
+	return nullptr;
+}
+
 std::shared_ptr<HealthComponent> Node::GetHealthComponent()
 {
 	const auto components = GetComponents<HealthComponent>();
@@ -855,9 +917,9 @@ std::shared_ptr<PlayerComponent> Node::GetPlayerComponent()
 	return components.empty() ? nullptr : components.front();
 }
 
-std::shared_ptr<DamageComponent> Node::GetDamageComponent()
+std::shared_ptr<HazardComponent> Node::GetHazardComponent()
 {
-	const auto components = GetComponents<DamageComponent>();
+	const auto components = GetComponents<HazardComponent>();
 	return components.empty() ? nullptr : components.front();
 }
 

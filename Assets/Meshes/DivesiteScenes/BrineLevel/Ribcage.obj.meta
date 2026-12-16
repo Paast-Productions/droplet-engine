@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Ribcage",
+            "guid": 1815136682044988145,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Ribcage",
+            "type": 3
+        }
+    ]
+}

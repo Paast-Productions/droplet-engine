@@ -39,6 +39,7 @@ namespace Droplet::Editor
 		static void ClearValue(const std::string &p_key);
 
 		static void						StoreInt(const std::string &p_key,			int p_value);
+		static void						StoreUint(const std::string &p_key,			unsigned int p_value);
 		static void						StoreLong(const std::string &p_key,			long p_value);
 		static void						StoreFloat(const std::string &p_key,		float p_value);
 		static void						StoreBool(const std::string &p_key,			bool p_value);
@@ -55,7 +56,8 @@ namespace Droplet::Editor
 		static void						StoreVec4Array(const std::string &p_key,	const std::vector<glm::vec4> &p_value);
 
 		static int						LoadInt(const std::string &p_key,			int p_default = 0);
-		static long						LoadLong(const std::string &p_key,			long p_default = 0);
+		static unsigned int				LoadUint(const std::string &p_key,			unsigned int p_default = 0u);
+		static long						LoadLong(const std::string &p_key,			long p_default = 0l);
 		static float					LoadFloat(const std::string &p_key,			float p_default = 0.0f);
 		static bool						LoadBool(const std::string &p_key,			bool p_default = false);
 		static std::string				LoadString(const std::string &p_key,		const std::string &p_default = "");

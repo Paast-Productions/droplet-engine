@@ -1,0 +1,62 @@
+{
+    "active": true,
+    "children": [],
+    "collisionLayerMask": 1024,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "color": [
+                    0.7411764860153198,
+                    0.5607843399047852,
+                    0.49803921580314636,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrengthOverrideEnabled": false,
+                "fs": 0,
+                "fsName": "",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "Underwater",
+                "materialGUID": 8102858456146739519,
+                "meshDisplayName": "Seagrass_3_2",
+                "meshGUID": 5306949902321538126,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "Seagrass_3",
+                "textureGUID": 15167935096566136744,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 6846475175127286139,
+                "vsName": "wavy.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        }
+    ],
+    "drawLayer": 1024,
+    "id": 14643,
+    "name": "Seagrass_3_2",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "worldSpace": false
+}

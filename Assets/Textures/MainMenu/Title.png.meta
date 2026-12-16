@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "Title",
+            "guid": 5959232863275236301,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "Title",
+            "type": 1
+        }
+    ]
+}

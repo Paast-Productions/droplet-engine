@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "SantaHat",
+            "guid": 9050879820876502163,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Cylinder",
+            "type": 3
+        }
+    ]
+}

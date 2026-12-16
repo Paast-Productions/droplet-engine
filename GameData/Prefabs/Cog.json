@@ -1,0 +1,73 @@
+{
+    "active": true,
+    "children": [],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "fs": 5121821445021654134,
+                "fsName": "Light.FS",
+                "gs": 0,
+                "gsName": "",
+                "meshDisplayName": "Cog",
+                "meshGUID": 13355020082004525987,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "Cog",
+                "textureGUID": 14398772776344451943,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "friction": 0.20000000298023224,
+                "h": 0.0,
+                "halfExtentsX": 0.0,
+                "halfExtentsY": 0.0,
+                "halfExtentsZ": 0.0,
+                "layer": 1,
+                "mass": 1.0,
+                "meshGUID": 13355020082004525987,
+                "motionType": 2,
+                "offsetX": 0.0,
+                "offsetY": 0.0,
+                "offsetZ": 0.0,
+                "r": 0.0,
+                "restitution": 0.0,
+                "shapeType": 5
+            },
+            "id": 5,
+            "type": "PhysicsComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 314,
+    "name": "Cog",
+    "transform": {
+        "position": [
+            -0.03775334358215332,
+            1.2518336772918701,
+            -0.14955711364746094
+        ],
+        "rotation": [
+            0.9587096571922302,
+            -0.002223010640591383,
+            -0.20077165961265564,
+            0.20139914751052856
+        ],
+        "scale": [
+            0.9999876022338867,
+            0.9999884963035583,
+            0.9999996423721313
+        ]
+    }
+}

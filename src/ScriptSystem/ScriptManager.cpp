@@ -552,7 +552,7 @@ LoadedScript *Droplet::Script::ScriptManager::GetLoadedScriptInfo(const std::str
 
 void ScriptManager::SetScriptDirectory(const std::string& p_directoryPath)
 {
-	std::filesystem::path scriptDirectory = std::filesystem::current_path() / p_directoryPath;
+	std::filesystem::path scriptDirectory = p_directoryPath;
 
 	if (!std::filesystem::exists(scriptDirectory) || !std::filesystem::is_directory(scriptDirectory))
 	{
@@ -697,6 +697,18 @@ ScriptInstance *Droplet::Script::ScriptManager::GetComponentsScript(Droplet::Sce
 	}
 
 	return it->second;
+}
+
+sol::optional<sol::table> Droplet::Script::ScriptManager::GetComponentEnvironment(Droplet::Scene::Component *p_scriptComponent)
+{
+	ScriptInstance *instance = GetComponentsScript(p_scriptComponent);
+
+	if (instance == nullptr)
+	{
+		return sol::nullopt;
+	}
+
+	return sol::table(instance->GetEnvironment());
 }
 
 ScriptInstance *Droplet::Script::ScriptManager::GetBehaviourScript(Droplet::Scene::Behaviour *p_scriptBehaviour)

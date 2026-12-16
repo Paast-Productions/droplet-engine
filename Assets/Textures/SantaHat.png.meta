@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "SantaHat",
+            "guid": 526232598460953106,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "SantaHat",
+            "type": 1
+        }
+    ]
+}

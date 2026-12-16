@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "TinFish",
+            "guid": 7889729473442955758,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "TinFish",
+            "type": 3
+        }
+    ]
+}

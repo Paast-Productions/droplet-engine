@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "UnderwaterLab_base",
+            "guid": 3762111224955377677,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "UnderwaterLab_base",
+            "type": 1
+        }
+    ]
+}
