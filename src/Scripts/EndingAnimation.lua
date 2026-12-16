@@ -14,8 +14,8 @@ local startPosition = nil
 local startRotation = nil
 local timer = 0.0
 
-local lookDuration = 4.0
-local lookAmplitude = math.rad(70.0)
+local lookDuration = 8.0
+local lookAmplitude = math.rad(55.0)
 local doorDuration = 3.0
 local steeringDuration = 2.0
 
@@ -217,7 +217,7 @@ function OnUpdate(dt)
         end
         playerTransform:SetPosition(position, TransformSpace.World)
             
-        if timer >= 5.0 then
+        if timer >= doorDuration + steeringDuration then
             ChangeState(State.StartEngine)
         end
     
@@ -241,8 +241,15 @@ function OnUpdate(dt)
         cinematicCamera:SetEffectAmount("Fade", fadeAlpha)
 
         if timer >= 10 then
-            ChangeState(State.Fadout)
+            ChangeState(State.Credits)
         end
+
+    elseif currentState == State.Credits then
+
+        SceneManagerInstance:LoadFromFile("EndCredits")
+        SceneManagerInstance:ActivateScene("EndCredits")
+        SceneManagerInstance:DeactivateScene("BoatScene")
+        ChangeState(State.Idle)
     end
 end
 
