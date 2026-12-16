@@ -1,7 +1,7 @@
 {
     "active": true,
     "children": [],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 3,
     "components": [
         {
             "active": true,
@@ -55,13 +55,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 3558,
+    "id": 16464,
     "name": "Stone",
     "transform": {
         "position": [
-            16.551443099975586,
-            1.9661493301391602,
-            121.68927764892578
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             0.8310875296592712,

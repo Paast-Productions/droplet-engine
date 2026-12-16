@@ -1,7 +1,7 @@
 {
     "active": true,
     "children": [],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 1024,
     "components": [
         {
             "active": true,
@@ -31,14 +31,14 @@
             "type": "MeshComponent"
         }
     ],
-    "drawLayer": 1,
-    "id": 1774,
+    "drawLayer": 1024,
+    "id": 11147,
     "name": "FatGrass_1",
     "transform": {
         "position": [
             0.0,
-            -7.450580596923828e-08,
-            50.0
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,

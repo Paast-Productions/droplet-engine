@@ -1,7 +1,7 @@
 {
     "active": true,
     "children": [],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 1024,
     "components": [
         {
             "active": true,
@@ -31,20 +31,20 @@
             "type": "MeshComponent"
         }
     ],
-    "drawLayer": 1,
-    "id": 3559,
+    "drawLayer": 1024,
+    "id": 16479,
     "name": "Scallop",
     "transform": {
         "position": [
-            16.69247055053711,
-            1.7661542892456055,
-            121.02532958984375
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
-            0.7443128824234009,
-            -0.1096191257238388,
-            0.6536892056465149,
-            -0.08168509602546692
+            1.0,
+            0.0,
+            0.0,
+            0.0
         ],
         "scale": [
             1.0000009536743164,

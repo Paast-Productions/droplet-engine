@@ -4,15 +4,19 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 132,
             "components": [
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 4700928726894490275,
                         "fsName": "Screen.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Fish",
                         "meshGUID": 13422515732780036519,
                         "tcs": 0,
@@ -21,6 +25,7 @@
                         "tesName": "",
                         "textureDisplayName": "WoodTexture",
                         "textureGUID": 1466059150086384494,
+                        "textureIsRenderTarget": false,
                         "transparent": false,
                         "vs": 7809030845991192100,
                         "vsName": "Base.VS"
@@ -49,10 +54,11 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 132,
     "components": [
         {
             "active": true,
@@ -74,8 +80,8 @@
             "type": "ScriptComponent"
         }
     ],
-    "drawLayer": 1,
-    "id": 3384,
+    "drawLayer": 128,
+    "id": 16386,
     "name": "WoodRoach",
     "transform": {
         "position": [
@@ -94,5 +100,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }

@@ -1,7 +1,7 @@
 {
     "active": true,
     "children": [],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 3,
     "components": [
         {
             "active": true,
@@ -34,6 +34,7 @@
             "active": true,
             "data": {
                 "friction": 0.20000000298023224,
+                "gravityFactor": 1.0,
                 "h": 0.0,
                 "halfExtentsX": 0.0,
                 "halfExtentsY": 0.0,
@@ -53,20 +54,20 @@
             "type": "PhysicsComponent"
         }
     ],
-    "drawLayer": 1,
-    "id": 311,
+    "drawLayer": 1024,
+    "id": 16488,
     "name": "Ribcage",
     "transform": {
         "position": [
-            110.01121520996094,
-            -4.549387454986572,
-            166.7424774169922
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
-            -0.4062477648258209,
-            -0.21589596569538116,
-            0.8814224600791931,
-            0.10698652267456055
+            1.0,
+            0.0,
+            0.0,
+            0.0
         ],
         "scale": [
             2.4100139141082764,
