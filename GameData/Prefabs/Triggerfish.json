@@ -7,7 +7,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 0,
                     "components": [
                         {
                             "active": true,
@@ -27,7 +27,7 @@
                             "type": "LightComponent"
                         }
                     ],
-                    "drawLayer": 1,
+                    "drawLayer": 2,
                     "id": 1169,
                     "name": "light",
                     "transform": {
@@ -51,7 +51,7 @@
                     "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 64,
             "components": [
                 {
                     "active": true,
@@ -110,7 +110,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 0,
                     "components": [
                         {
                             "active": true,
@@ -130,7 +130,7 @@
                             "type": "LightComponent"
                         }
                     ],
-                    "drawLayer": 1,
+                    "drawLayer": 2,
                     "id": 1171,
                     "name": "light",
                     "transform": {
@@ -154,7 +154,7 @@
                     "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 64,
             "components": [
                 {
                     "active": true,
@@ -210,7 +210,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 132,
             "components": [
                 {
                     "active": true,
@@ -266,7 +266,7 @@
         {
             "active": false,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 68,
             "components": [
                 {
                     "active": true,
@@ -369,7 +369,7 @@
                         "particleSheet": false,
                         "playOnAwake": true,
                         "randomSeed": 220246503,
-                        "randomSeedEachPlay": false,
+                        "randomSeedEachPlay": true,
                         "randomizeEmissionRate": false,
                         "rotationOverLifetime": {
                             "points": [
@@ -492,7 +492,7 @@
                         "transparent": true,
                         "turbulenceFrequency": 1.0,
                         "turbulenceStrength": 0.0,
-                        "updateRate": 0.0,
+                        "updateRate": 60.0,
                         "velocityOverLifetime": {
                             "points": [
                                 {
@@ -552,7 +552,7 @@
                     "type": "ScriptComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 4,
             "id": 1173,
             "name": "Goo",
             "transform": {
@@ -578,7 +578,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 64,
+            "collisionLayerMask": 0,
             "components": [
                 {
                     "active": true,
@@ -598,7 +598,7 @@
                     "type": "LightComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 2,
             "id": 1174,
             "name": "light",
             "transform": {
@@ -624,7 +624,7 @@
         {
             "active": false,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 80,
             "components": [
                 {
                     "active": true,
@@ -707,7 +707,7 @@
                         "particleSheet": false,
                         "playOnAwake": false,
                         "randomSeed": 220246503,
-                        "randomSeedEachPlay": false,
+                        "randomSeedEachPlay": true,
                         "randomizeEmissionRate": false,
                         "rotationOverLifetime": {
                             "points": [
@@ -872,7 +872,7 @@
                         "transparent": true,
                         "turbulenceFrequency": 1.0,
                         "turbulenceStrength": 0.0,
-                        "updateRate": 0.0,
+                        "updateRate": 75.0,
                         "velocityOverLifetime": {
                             "points": [
                                 {
@@ -1011,7 +1011,7 @@
                     "type": "AudioEmitterComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 4,
             "id": 107,
             "name": "Detonator",
             "transform": {
@@ -1035,7 +1035,7 @@
             "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 132,
     "components": [
         {
             "active": true,
@@ -1079,13 +1079,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 19647,
+    "id": 16627,
     "name": "Triggerfish",
     "transform": {
         "position": [
-            -155.7946319580078,
-            -76.11034393310547,
-            -168.2358856201172
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,

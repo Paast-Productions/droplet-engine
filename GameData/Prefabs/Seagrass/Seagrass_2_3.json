@@ -1,12 +1,18 @@
 {
     "active": true,
     "children": [],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 1024,
     "components": [
         {
             "active": true,
             "data": {
-                "colorOverrideEnabled": false,
+                "color": [
+                    0.7411764860153198,
+                    0.5607843399047852,
+                    0.49803921580314636,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
                 "effectStrengthOverrideEnabled": false,
                 "fs": 0,
                 "fsName": "",
@@ -31,14 +37,14 @@
             "type": "MeshComponent"
         }
     ],
-    "drawLayer": 1,
-    "id": 1767,
+    "drawLayer": 1024,
+    "id": 14641,
     "name": "Seagrass_2_3",
     "transform": {
         "position": [
             0.0,
             0.0,
-            25.0
+            0.0
         ],
         "rotation": [
             1.0,

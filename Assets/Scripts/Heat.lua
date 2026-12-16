@@ -67,7 +67,7 @@ function OnStart()
     audioEmitter = self:GetAudioEmitter("Thermal-vents")
 
     if audioEmitter == nil then
-        print("Unable to find emitter (Heat.lua)")
+        --print("Unable to find emitter (Heat.lua)")
     end
 end
 
@@ -94,6 +94,8 @@ function OnUpdate(dt)
             audioEmitter:Stop()
             isPlayingSound = false
         end
+    else
+        audioEmitter = self:GetAudioEmitter("Thermal-vents")
     end
 
     -- Handle heat overlay.

@@ -2,14 +2,14 @@
     "active": true,
     "children": [
         {
-            "active": true,
+            "active": false,
             "children": [
                 {
-                    "active": true,
+                    "active": false,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 0,
                     "components": [],
-                    "drawLayer": 1,
+                    "drawLayer": 128,
                     "id": 1724,
                     "name": "Zone",
                     "transform": {
@@ -29,12 +29,13 @@
                             15.0,
                             15.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 0,
             "components": [],
-            "drawLayer": 1,
+            "drawLayer": 128,
             "id": 1723,
             "name": "Range_0",
             "transform": {
@@ -54,17 +55,18 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [
                 {
-                    "active": true,
+                    "active": false,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 0,
                     "components": [],
-                    "drawLayer": 1,
+                    "drawLayer": 128,
                     "id": 1726,
                     "name": "Zone",
                     "transform": {
@@ -84,12 +86,13 @@
                             15.0,
                             15.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 0,
             "components": [],
-            "drawLayer": 1,
+            "drawLayer": 128,
             "id": 1725,
             "name": "Range_1",
             "transform": {
@@ -109,17 +112,18 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [
                 {
-                    "active": true,
+                    "active": false,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 0,
                     "components": [],
-                    "drawLayer": 1,
+                    "drawLayer": 128,
                     "id": 1728,
                     "name": "Zone",
                     "transform": {
@@ -139,12 +143,13 @@
                             15.0,
                             15.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 0,
             "components": [],
-            "drawLayer": 1,
+            "drawLayer": 128,
             "id": 1727,
             "name": "Range_2",
             "transform": {
@@ -164,29 +169,30 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 0,
     "components": [
         {
             "active": true,
             "data": {
-                "data": "{\"sampleCount\":128,\"previewRange\":0,\"showLockedAreas\":true,\"fadeDistance\":5,\"maxNoise\":1,\"drawAreas\":true}",
+                "data": "{\"drawAreas\":true,\"showLockedAreas\":true,\"previewRange\":0,\"connectionTimeout\":3,\"fadeDistance\":5,\"maxNoise\":1,\"sampleCount\":128}",
                 "filepath": "RangeLimit.lua"
             },
             "id": 1,
             "type": "ScriptComponent"
         }
     ],
-    "drawLayer": 1,
-    "id": 1722,
+    "drawLayer": 128,
+    "id": 16503,
     "name": "PlayableArea",
     "transform": {
         "position": [
-            33.989013671875,
-            30.778594970703125,
-            -24.657686233520508
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,
@@ -199,5 +205,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }

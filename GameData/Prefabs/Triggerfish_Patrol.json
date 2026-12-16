@@ -7,7 +7,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 0,
                     "components": [
                         {
                             "active": true,
@@ -27,7 +27,7 @@
                             "type": "LightComponent"
                         }
                     ],
-                    "drawLayer": 1,
+                    "drawLayer": 2,
                     "id": 16733,
                     "name": "light",
                     "transform": {
@@ -51,7 +51,7 @@
                     "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 64,
             "components": [
                 {
                     "active": true,
@@ -110,7 +110,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 0,
                     "components": [
                         {
                             "active": true,
@@ -130,7 +130,7 @@
                             "type": "LightComponent"
                         }
                     ],
-                    "drawLayer": 1,
+                    "drawLayer": 2,
                     "id": 16735,
                     "name": "light",
                     "transform": {
@@ -154,7 +154,7 @@
                     "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 64,
             "components": [
                 {
                     "active": true,
@@ -210,7 +210,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 132,
             "components": [
                 {
                     "active": true,
@@ -269,7 +269,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 80,
                     "components": [
                         {
                             "active": true,
@@ -352,7 +352,7 @@
                                 "particleSheet": false,
                                 "playOnAwake": false,
                                 "randomSeed": 220246503,
-                                "randomSeedEachPlay": false,
+                                "randomSeedEachPlay": true,
                                 "randomizeEmissionRate": false,
                                 "rotationOverLifetime": {
                                     "points": [
@@ -517,7 +517,7 @@
                                 "transparent": true,
                                 "turbulenceFrequency": 1.0,
                                 "turbulenceStrength": 0.0,
-                                "updateRate": 0.0,
+                                "updateRate": 75.0,
                                 "velocityOverLifetime": {
                                     "points": [
                                         {
@@ -616,7 +616,7 @@
                         {
                             "active": true,
                             "data": {
-                                "collisionLayerMask": 64544,
+                                "collisionLayerMask": 32,
                                 "numAabb": 0,
                                 "numObb": 0,
                                 "numSphere": 1,
@@ -656,7 +656,7 @@
                             "type": "AudioEmitterComponent"
                         }
                     ],
-                    "drawLayer": 1,
+                    "drawLayer": 4,
                     "id": 16738,
                     "name": "Detonator",
                     "transform": {
@@ -680,7 +680,7 @@
                     "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 68,
             "components": [
                 {
                     "active": true,
@@ -783,7 +783,7 @@
                         "particleSheet": false,
                         "playOnAwake": true,
                         "randomSeed": 220246503,
-                        "randomSeedEachPlay": false,
+                        "randomSeedEachPlay": true,
                         "randomizeEmissionRate": false,
                         "rotationOverLifetime": {
                             "points": [
@@ -906,7 +906,7 @@
                         "transparent": true,
                         "turbulenceFrequency": 1.0,
                         "turbulenceStrength": 0.0,
-                        "updateRate": 0.0,
+                        "updateRate": 60.0,
                         "velocityOverLifetime": {
                             "points": [
                                 {
@@ -966,7 +966,7 @@
                     "type": "ScriptComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 4,
             "id": 16737,
             "name": "Goo",
             "transform": {
@@ -990,11 +990,11 @@
             "worldSpace": false
         },
         {
-            "active": true,
+            "active": false,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 0,
             "components": [],
-            "drawLayer": 1,
+            "drawLayer": 128,
             "id": 16739,
             "name": "PatrolConfig",
             "transform": {
@@ -1018,7 +1018,7 @@
             "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 132,
     "components": [
         {
             "active": true,
@@ -1048,13 +1048,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 19672,
+    "id": 16636,
     "name": "Triggerfish_Patrol",
     "transform": {
         "position": [
-            -64.19788360595703,
-            -23.657400131225586,
-            71.04102325439453
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,

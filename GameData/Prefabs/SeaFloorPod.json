@@ -4,15 +4,19 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 3,
             "components": [
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 4700928726894490275,
                         "fsName": "Screen.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Pod_Exterior",
                         "meshGUID": 7445482948709711179,
                         "tcs": 0,
@@ -33,6 +37,7 @@
                     "active": true,
                     "data": {
                         "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
                         "h": 0.0,
                         "halfExtentsX": 0.0,
                         "halfExtentsY": 0.0,
@@ -72,7 +77,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -80,15 +86,19 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 3,
                     "components": [
                         {
                             "active": true,
                             "data": {
+                                "colorOverrideEnabled": false,
+                                "effectStrengthOverrideEnabled": false,
                                 "fs": 4700928726894490275,
                                 "fsName": "Screen.FS",
                                 "gs": 0,
                                 "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
                                 "meshDisplayName": "Pod_Door",
                                 "meshGUID": 10773550875263732350,
                                 "tcs": 0,
@@ -109,6 +119,7 @@
                             "active": true,
                             "data": {
                                 "friction": 0.20000000298023224,
+                                "gravityFactor": 1.0,
                                 "h": 0.0,
                                 "halfExtentsX": 0.0,
                                 "halfExtentsY": 0.0,
@@ -148,12 +159,13 @@
                             1.0,
                             1.0
                         ]
-                    }
+                    },
+                    "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 0,
             "components": [],
-            "drawLayer": 1,
+            "drawLayer": 128,
             "id": 35,
             "name": "Pod Door",
             "transform": {
@@ -173,14 +185,15 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 16,
             "components": [],
-            "drawLayer": 1,
+            "drawLayer": 128,
             "id": 37,
             "name": "InteractionButton",
             "transform": {
@@ -200,16 +213,16 @@
                     2.7722299098968506,
                     2.7104671001434326
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 0,
     "components": [
         {
             "active": true,
             "data": {
-                "button": 37,
-                "drone": 86,
+                "button": 16478,
                 "hasTransitionPeriod": false,
                 "reach": 3.0,
                 "targetSceneName": "BoatScene"
@@ -218,8 +231,8 @@
             "type": "PodComponent"
         }
     ],
-    "drawLayer": 1,
-    "id": 33,
+    "drawLayer": 128,
+    "id": 16474,
     "name": "SeaFloorPod",
     "transform": {
         "position": [
@@ -238,5 +251,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }

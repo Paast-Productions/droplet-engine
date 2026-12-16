@@ -145,23 +145,21 @@ local function GetAreas(currentRange)
         -- Extract the minimum range requirement from the group name
         local requiredRange = tonumber(string.match(group:GetName(), "^Range_(%d+)$"))
 
-        if requiredRange ~= nil and group:IsActive() then
+        if requiredRange ~= nil then
             if currentRange >= requiredRange then
 
                 for _, child in ipairs(group:GetChildren()) do
-                    if child:IsActive() then
-                        local transform = child:GetTransform()
-                        local center = transform:GetPosition(TransformSpace.World) -- The node position defines the sphere center
-                        local radius = transform:GetScale().x -- The x-axis defines the sphere radius
-            
-                        -- Cache valid spheres
-                        if radius > 0.0 then
-                            areas[#areas+1] = {
-                                center = center,
-                                radius = radius,
-                                requiredRange = requiredRange
-                            }
-                        end
+                    local transform = child:GetTransform()
+                    local center = transform:GetPosition(TransformSpace.World) -- The node position defines the sphere center
+                    local radius = transform:GetScale().x -- The x-axis defines the sphere radius
+        
+                    -- Cache valid spheres
+                    if radius > 0.0 then
+                        areas[#areas+1] = {
+                            center = center,
+                            radius = radius,
+                            requiredRange = requiredRange
+                        }
                     end
                 end
             end
