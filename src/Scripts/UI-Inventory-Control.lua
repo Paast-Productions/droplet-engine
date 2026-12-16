@@ -175,6 +175,8 @@ function ResizeBackground()
     local count = countOccupiedSlots()
 
     if count == 0 then
+        backgroundSize = Vec2.new(1.0,1.0)
+        backgroundComponent:SetSize(backgroundSize)
         return
     end
 
@@ -204,13 +206,16 @@ function AssignResource(slotIndex,resource)
     index.resourceType = resource.name
 
     --todo find the resourceElement with that name and move it's position to the indexes transform
-    
-    resource.node:GetTransform():SetPosition(index.position,TransformSpace.Local)
 
-    print("Assigned: '"..resource.name.."' ")
+    
+   
     if not resource.node then
         print("Hasn't found node")
     end
+
+    resource.node:SetActiveSelf(true)
+    resource.node:GetTransform():SetPosition(index.position,TransformSpace.Local)
+
     ResizeBackground()
 end
 
@@ -222,8 +227,15 @@ function UnAssignResource(slotIndex)
         return
     end
 
+    for _, resource in ipairs(resources) do
+        if resource.name == index.resourceType then
+            resource.node:SetActiveSelf(false)
+        end
+    end
+
     index.occupied = false
     index.resourceType = nil
+    index.textComp:SetActiveSelf(false)
 
     -- todo move the previous resource away from here so we don't see it
 end
@@ -297,11 +309,29 @@ function SetElementAtSlot()
 
 end
 
+function Reset()
+    for _, slot in ipairs(elementSlots) do
+        slot.occupied = false
+        slot.resourceType = nil
+        slot.textComp:SetActiveSelf(false)
+    end
+
+    --Hide 
+    for _,resource in ipairs(resources) do
+        if resource.node then
+            resource.node:SetActiveSelf(false)
+        end
+    end
+
+    backgroundSize = Vec2.new(1.0,1.0)
+    backgroundComponent:SetSize(backgroundSize)
+end
 
 function UpdateUI(dt)
     RecountInventory()
     SetElementAtSlot()
     UpdateText()
+    ResizeBackground()
 end
 
 function FindResourceNodes()
@@ -440,12 +470,13 @@ function OnStart()
         return
     end
 
-    
+    Reset()
+    pendingRecount = true
 end
 
 -- Called every frame
 function OnUpdate(dt)
-   
+    
     if pickedUpItem.GetHasItem() then 
         pendingRecount = true
         pickedUpItem.SetHasItem(false)
