@@ -56,34 +56,19 @@ void Behaviour::Start()
 
 void Behaviour::PreUpdate()
 {
-	if (!m_isStarted)
-	{
+	if (ShouldSkipUpdate())
 		return;
-	}
-
-	if (!m_isActive)
-	{
-		return;
-	}
 
 	ZoneScoped;
 	ZoneText(GetTypeName().data(), GetTypeName().size());
-
 
 	PreUpdateImpl();
 }
 
 void Behaviour::PostUpdate()
 {
-	if (!m_isStarted)
-	{
+	if (ShouldSkipUpdate())
 		return;
-	}
-
-	if (!m_isActive)
-	{
-		return;
-	}
 
 	ZoneScoped;
 	ZoneText(GetTypeName().data(), GetTypeName().size());
@@ -101,8 +86,17 @@ void Behaviour::RenderUI()
 
 	ImGuiChildFlags childFlags = ImGuiChildFlags_Borders | ImGuiChildFlags_AutoResizeY;
 	if (ImGui::BeginChild("ComponentUI", ImVec2(0, 0), childFlags))
-	{
-
+	{	
+		// The pause behavior should always run
+		if (GetTypeName() != "PauseBehaviour")
+		{
+			ImGui::Checkbox("Update while paused", &m_updateWhilePaused);
+			if (ImGui::IsItemHovered())
+			{
+				ImGui::SetTooltip("Allows runtime updates to execute while the game is paused.");
+			}
+		}
+		
 		ImGui::Dummy(ImVec2(0, 8.0f));
 
 		ImGui::Separator();
@@ -126,11 +120,31 @@ nlohmann::json Behaviour::Serialize()
 	behJson["type"] = GetTypeName();
 
 	behJson["data"] = SerializeImpl();
+	
+	behJson["updateWhilePaused"] = m_updateWhilePaused;
 
 	return behJson;
 }
 
 void Behaviour::Deserialize(const nlohmann::json p_behJson)
 {
+	if (p_behJson.contains("updateWhilePaused"))
+	{
+		m_updateWhilePaused = p_behJson["updateWhilePaused"].get<bool>();
+	}
+	
 	DeserializeImpl(p_behJson["data"]);
+}
+
+void Behaviour::SetUpdateWhilePaused(const bool p_updateWhilePaused)
+{
+	m_updateWhilePaused = p_updateWhilePaused;
+}
+
+bool Behaviour::ShouldSkipUpdate() const
+{
+	if (!m_isActive || !m_isStarted)
+		return true;
+	
+	return EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::GamePaused) && !GetUpdateWhilePaused();
 }

@@ -160,6 +160,11 @@ void CameraComponent::SetEffectAmount(const std::string& p_effect, float p_amoun
     }
 }
 
+CameraComponent::CameraComponent()
+{
+    SetUpdateWhilePaused(true);
+}
+
 CameraComponent::~CameraComponent()
 {
     ReleaseTargetId(); // free up this camera's target id

@@ -309,7 +309,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
             return node.GetAudioPlayer(p_name).lock();
         },
         "GetScriptComponent",
-        [](Scene::Node &node, const std::string &p_name)
+        [](Scene::Node &node, const std::string &p_name) -> std::shared_ptr<Scene::ScriptComponent>
         {
             auto scripts = node.GetComponents<Scene::ScriptComponent>();
         
@@ -320,6 +320,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 					return script;
 				}
 			}
+        	return nullptr;
 		},
 		"GetTextComponent",
 		[](Scene::Node &node)
@@ -387,17 +388,19 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetCameraComponent", "CameraComponent", {}},
 		{"GetMeshComponent", "MeshComponent", {}},
 		{"GetPhysicsComponent", "PhysicsComponent", {}},
+		{"GetLightComponent", "LightComponent", {}},
+		{"GetParticleEmitterComponent", "ParticleEmitterComponent", {}},
+		{"GetScriptComponent", "ScriptComponent", {{"scriptPath", "string"}}},
 		{"GetHealthComponent", "HealthComponent", {}},
 		{"GetPlayerComponent", "PlayerComponent", {}},
-		{"GetScriptComponent", "ScriptComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
 		{"GetAudioBehaviour", "AudioBehaviour", {}},
 		{"GetPauseBehaviour", "PauseBehaviour", {}},
 		{"GetTextComponent", "TextComponent", {}},
-		{"GetLightComponent", "LightComponent", {}},
 		{"GetUIElementComponent", "UIElementComponent", {}},
-		{"GetUIButtonComponent", "UIButtonComponent",{}},
-		{"GetPodComponent", "PodComponent",{} },
+		{"GetUIButtonComponent", "UIButtonComponent", {}},
+		{"GetUIQuitComponent", "UIQuitComponent", {}},
+		{"GetPodComponent", "PodComponent",{}},
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);
@@ -2403,6 +2406,7 @@ void LuaBindings::RegisterInput(sol::state_view p_luaState)
 
 		{ "GetCursorX", "number", {} },
 		{ "GetCursorY", "number", {} },
+		{ "HideCursor", "nil", {{ "hidden", "boolean" }} },
 		{ "GetDeltaMouseX", "number", {} },
 		{ "GetDeltaMouseY", "number", {} },
 		{ "IsCursorLocked", "boolean", {} },
