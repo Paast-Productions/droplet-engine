@@ -309,7 +309,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
             return node.GetAudioPlayer(p_name).lock();
         },
         "GetScriptComponent",
-        [](Scene::Node &node, const std::string &p_name)
+        [](Scene::Node &node, const std::string &p_name) -> std::shared_ptr<Scene::ScriptComponent>
         {
             auto scripts = node.GetComponents<Scene::ScriptComponent>();
         
