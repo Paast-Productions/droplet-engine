@@ -7,8 +7,18 @@ project "Engine"
         "GLM_ENABLE_EXPERIMENTAL",
 		"IMGUI_DEFINE_MATH_OPERATORS",
         "VULKAN_HPP_NO_CONSTRUCTORS",
-        "ROOT_PATH=" .. AddQuotation("../../../..")
     }
+
+    if _OPTIONS["portable"] then
+        defines{
+            "ROOT_PATH=" .. AddQuotation(".")
+        }
+    else
+        defines{
+            -- Should this be relative?
+            "ROOT_PATH=" .. AddQuotation("../../../..")
+        }
+    end
 
     if not _OPTIONS["game"] then
         defines{

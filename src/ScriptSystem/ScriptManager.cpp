@@ -552,7 +552,7 @@ LoadedScript *Droplet::Script::ScriptManager::GetLoadedScriptInfo(const std::str
 
 void ScriptManager::SetScriptDirectory(const std::string& p_directoryPath)
 {
-	std::filesystem::path scriptDirectory = std::filesystem::current_path() / p_directoryPath;
+	std::filesystem::path scriptDirectory = p_directoryPath;
 
 	if (!std::filesystem::exists(scriptDirectory) || !std::filesystem::is_directory(scriptDirectory))
 	{
