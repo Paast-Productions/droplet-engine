@@ -422,6 +422,18 @@ void PodComponent::OnTransitionFromThisPod()
 
 void PodComponent::TriggerDeath(std::shared_ptr<Node> p_drone)
 {
+	if (!GetOwner())
+	{
+		std::print("PodComponent::TriggerDeath: GetOwner() is nullptr.\n");
+		return;
+	}
+
+	if (!GetOwner()->GetScene())
+	{
+		std::print("PodComponent::TriggerDeath: GetOwner()->GetScene() is nullptr.\n");
+		return;
+	}
+
 	if (!p_drone)
 	{
 		std::print("PodComponent::TriggerDeath (Scene: {}): p_drone is nullptr.\n", GetOwner()->GetScene()->GetName()); 
