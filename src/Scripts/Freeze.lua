@@ -8,7 +8,7 @@ local freezeConfig = {}
 freezeConfig.maxFreeze = 1000.0
 freezeConfig.minSpeedMultiplier = 0.8
 
-local freezeRate = 150
+local freezeRate = 250
 local damageScaling = 10
 local recoveryDelay = 0.5
 

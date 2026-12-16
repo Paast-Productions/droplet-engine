@@ -54,7 +54,7 @@ local camera = nil
 local defaultFov = 90.0
 local fovInitialised = false
 
-local pulseChargeFov = -5.0          -- FOV offset at full charge (negative = pull in, positive = widen)
+local pulseChargeFov = 12.0          -- FOV offset at full charge (negative = pull in, positive = widen)
 local chargeFovSmoothing = 10.0      -- how quickly the charge offset follows its target
 local minFovKick = 6.0               -- FOV punch on a tap release
 local maxFovKick = 16.0              -- FOV punch on a full-charge release
