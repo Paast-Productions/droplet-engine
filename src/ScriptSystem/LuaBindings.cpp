@@ -22,13 +22,11 @@
 #include <Component.hpp>
 #include <SceneSystem/Components/HealthComponent.hpp>
 #include <SceneSystem/Components/HazardComponent.hpp>
-#include <SceneSystem/Components/CollectibleTypeComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
-#include <SceneSystem/Components/PodComponent.hpp>
 #include <SceneSystem/Components/LightComponent.hpp>
 #include <SceneSystem/Behaviour.hpp>
 #include <HealthComponent.hpp>
@@ -37,15 +35,12 @@
 #include <CameraComponent.hpp>
 #include <MeshComponent.hpp>
 #include <PhysicsComponent.hpp>
-#include <CollectibleTypeComponent.hpp>
 #include <Behaviour.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/TextComponent.hpp>
-#include <SceneSystem/Components/InteractableComponent.hpp>
-#include <SceneSystem/Components/LadderComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
 #include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
@@ -53,8 +48,6 @@
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
-#include <SceneSystem/Components/NavComponent.hpp>
-#include <SceneSystem/Behaviours/PodBehaviour.hpp>
 
 #include <print>
 #include <filesystem>
@@ -236,15 +229,6 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 
 			return scene->GetBehaviour<Scene::PlayerBehaviour>();
 		},
-		"GetPodBehaviour",
-		[](Scene::Node &node) -> std::shared_ptr<Scene::PodBehaviour>
-		{
-			auto scene = node.GetScene();
-			if (!scene)
-				return nullptr;
-
-			return scene->GetBehaviour<Scene::PodBehaviour>();
-		},
 		"GetAudioBehaviour",
 		[](Scene::Node &node, const std::string &p_name) -> Scene::AudioBehaviour*
 		{
@@ -264,31 +248,6 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		    }
 			
 			return nullptr;
-		},
-		"GetInteractableComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::InteractableComponent>();
-		},
-		"GetLadderComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::LadderComponent>();
-		},
-		"GetCollectibleTypeComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::CollectibleTypeComponent>();
-		},
-		"GetInteractableComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::InteractableComponent>();
-		},
-		"GetCollectibleTypeComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::CollectibleTypeComponent>();
 		},
 		"GetPauseBehaviour",
 		[](Scene::Node &node) -> std::shared_ptr<Scene::PauseBehaviour>
@@ -332,16 +291,6 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetComponent<Scene::ParticleEmitterComponent>();
 		},
-		"GetPodComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::PodComponent>();
-		},
-		"GetNavComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::NavComponent>();
-		},
 		"GetUIElementComponent",
 		[](Scene::Node& node)
 		{
@@ -356,15 +305,6 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node)
 		{
 			return node.GetUIButtonComponent();
-		},
-		"GetPodBehaviour",
-		[](Scene::Node &node) -> std::shared_ptr<Scene::PodBehaviour>
-		{
-			auto scene = node.GetScene();
-			if (!scene)
-				return nullptr;
-
-			return scene->GetBehaviour<Scene::PodBehaviour>();
 		}
 	);
 

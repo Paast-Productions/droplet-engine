@@ -8,6 +8,7 @@
 #include <Graphics/Debug/DebugDraw.hpp>
 #include <resource/meta/MetaData.hpp>
 #include <SceneSystem/Node.hpp>
+#include <SceneSystem/Bounds/NodeBounds.hpp>
 
 namespace Droplet::Editor
 {

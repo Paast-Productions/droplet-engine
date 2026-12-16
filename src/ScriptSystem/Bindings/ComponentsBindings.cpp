@@ -64,16 +64,10 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
     RegisterAudioBehaviour(p_luaState);
     RegisterAudioEmitterComponent(p_luaState);
 	RegisterMeshComponent(p_luaState);
-    RegisterInteractableComponent(p_luaState);
-	RegisterLadderComponent(p_luaState);
-	RegisterCollectibleTypeComponent(p_luaState);
     RegisterScriptComponent(p_luaState);
 	RegisterParticleEmitterComponent(p_luaState);
-    RegisterPodComponent(p_luaState);
-	RegisterNavComponent(p_luaState);
 	RegisterUIElementComponent(p_luaState);
     RegisterUIButtonComponent(p_luaState);
-    RegisterPodBehaviour(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
