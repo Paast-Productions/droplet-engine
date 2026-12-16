@@ -370,14 +370,21 @@ void EditorContext::PausePlayMode()
 
 	if (m_isPaused)
 	{
-		EngineFlagsOwner::SetUpdateFlags(UpdateFlags::PlayModeFlags);
+		bool gameIsPaused = EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::GamePaused);
+		
+		const UpdateFlags flags = gameIsPaused ? UpdateFlags::PlayModeFlags | UpdateFlags::GamePaused : UpdateFlags::PlayModeFlags; // Restore the GamePaused flag
+		
+		EngineFlagsOwner::SetUpdateFlags(flags);
 		m_isPaused = false;
 	}
 	else
 	{
+		const bool gameIsPaused = EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::GamePaused);
+
 		auto flags = UpdateFlags::EditorFlags;
 		flags |= UpdateFlags::InPlayMode;		// Enable InPlayMode flag so that the game state is preserved when paused
 		flags &= ~UpdateFlags::SkipAutoRender;	// Disable SkipAutoRender flag so that the game state is still rendered while paused
+		flags |= gameIsPaused ? UpdateFlags::GamePaused : UpdateFlags::None; // Restore the GamePaused flag
 
 		EngineFlagsOwner::SetUpdateFlags(flags);
 		m_isPaused = true;
