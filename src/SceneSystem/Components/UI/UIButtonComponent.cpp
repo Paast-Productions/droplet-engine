@@ -10,7 +10,8 @@
 #include <Common/DisplayedTargets.hpp>
 
 #include <algorithm>
-#include <cmath>
+
+#include <vector>
 
 #ifdef _EDITOR
 #include <Editor/ResourceSlot.hpp>
@@ -67,6 +68,80 @@ glm::vec2 UIButtonComponent::GetCursorNormalize()
 	return m_cursor = { normX, normY };
 }
 
+bool UIButtonComponent::ResolveOverlap(const glm::vec3 &p_hit)
+{
+	std::shared_ptr<Node> owner = GetOwner();
+	if (!owner)
+	{
+		Droplet::Debug::Log(Debug::LogType::Error, "No owner found.");
+		return false;
+	}
+
+	std::shared_ptr<CameraComponent> cameraComp = FindingCamera();
+	if (!cameraComp)
+	{
+		Droplet::Debug::Log(Debug::LogType::Error, "No camera component found.");
+		return false;
+	}
+
+	owner = cameraComp->GetOwner();
+	std::vector<std::shared_ptr<UIButtonComponent>> buttons;
+	CollectButtonsRecursive(owner, buttons);
+	const glm::vec3 myWorldPos = owner->GetTransform().GetPosition(Transform::Space::World);
+	const float myDistSq = glm::dot(p_hit - myWorldPos, p_hit - myWorldPos);
+	
+	for (const auto& button : buttons)
+	{
+		glm::vec3 pos = button->GetOwner()->GetTransform().GetPosition(Transform::Space::World);
+		const glm::vec3 center = button->m_bounds.GetAABB().GetCenter();
+		const glm::vec3 extent = button->m_bounds.GetAABB().GetExtents();
+
+		const glm::mat4 invWorld = glm::inverse(button->GetOwner()->GetTransform().GetMatrix(Transform::Space::World));
+		const glm::vec3 localHit = glm::vec3(invWorld * glm::vec4(p_hit, 1.0f));
+		const bool hitOther =
+			(std::abs(localHit.x - center.x) <= extent.x) &&
+			(std::abs(localHit.y - center.y) <= extent.y) &&
+			(std::abs(localHit.z - center.z) <= extent.z);
+
+		if (!hitOther)
+		{
+			continue;
+		}
+
+		pos.y = (std::abs(pos.y) < 1e-5f) ? 0.0f : pos.y;
+
+		const glm::vec3 otherWorldPos = pos;
+		const float otherDistSq = glm::dot(p_hit - otherWorldPos, p_hit - otherWorldPos);
+
+		if (otherDistSq < myDistSq)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+void UIButtonComponent::CollectButtonsRecursive(std::shared_ptr<Node> owner,
+	std::vector<std::shared_ptr<UIButtonComponent>>& buttons)
+{
+
+	std::vector<std::shared_ptr<Node>>children = owner->GetChildren();
+	for (const auto& child : children)
+	{
+		if (!child->GetComponent<UIButtonComponent>())
+		{
+			CollectButtonsRecursive(child, buttons);
+		}
+		else
+		{
+			if (auto buttonComp = child->GetComponent<UIButtonComponent>())
+			{
+				buttons.push_back(buttonComp);
+			}
+		}
+	}
+}
+
 std::shared_ptr<CameraComponent> UIButtonComponent::FindingCamera()
 {
 	std::shared_ptr<Node> owner = GetOwner();
@@ -95,26 +170,26 @@ bool UIButtonComponent::Raycast()
 	std::shared_ptr<Node> owner = GetOwner();
 	if (!owner)
 	{
-		Droplet::Debug::Log(Droplet::Debug::LogType::Error, "The owner of the UI button is null.");
+		Droplet::Debug::Log(Debug::LogType::Error, "The owner of the UI button is null.");
 		return false;
 	}
 
 	std::shared_ptr<CameraComponent> cameraComp = FindingCamera();
 	if (!cameraComp)
 	{
-		Droplet::Debug::Log(Droplet::Debug::LogType::Error, "No camera component found.");
+		Droplet::Debug::Log(Debug::LogType::Error, "No camera component found.");
 		return false;
 	}
 
-	const Math::Ray ray = cameraComp->GetCamera().GetViewRay(cursor);
-	const glm::vec3 rayOrigin = ray.pos;
-	const glm::vec3 rayDir = ray.dir;
+	const Math::Ray ray			= cameraComp->GetCamera().GetViewRay(cursor);
+	const glm::vec3 rayOrigin	= ray.pos;
+	const glm::vec3 rayDir		= ray.dir;
 
-	Transform& transform = owner->GetTransform();
+	Transform& transform		= owner->GetTransform();
 	const glm::vec3 planeOrigin = transform.GetPosition(Transform::Space::World);
-	const glm::vec3 right = glm::normalize(transform.GetRight(Transform::Space::World));
-	const glm::vec3 up = glm::normalize(transform.GetUp(Transform::Space::World));
-	const glm::vec3 normal = glm::normalize(glm::cross(right, up));
+	const glm::vec3 right		= glm::normalize(transform.GetRight(Transform::Space::World));
+	const glm::vec3 up			= glm::normalize(transform.GetUp(Transform::Space::World));
+	const glm::vec3 normal		= glm::normalize(glm::cross(right, up));
 
 	const float denom = glm::dot(rayDir, normal);
 	if (std::abs(denom) < 1e-6f)
@@ -128,18 +203,28 @@ bool UIButtonComponent::Raycast()
 		return false;
 	}
 
-	const glm::vec3 hitPoint = rayOrigin + rayDir * t;
+	const glm::vec3 hitPoint	= rayOrigin + rayDir * t;
 	const glm::mat4 invWorldMat = glm::inverse(transform.GetMatrix(Transform::Space::World));
-	const glm::vec3 localHit = glm::vec3(invWorldMat * glm::vec4(hitPoint, 1.0f));
+	const glm::vec3 localHit	= glm::vec3(invWorldMat * glm::vec4(hitPoint, 1.0f));
 
 	const glm::vec3 center = m_bounds.GetLocalOBB().GetCenter();
 	const glm::vec3 extents = m_bounds.GetLocalOBB().GetExtents();
 
 	const float diffX = std::abs(localHit.x - center.x);
 	const float diffY = std::abs(localHit.y - center.y);
+
+
 	const float limitX = std::max(0.0f, extents.x);
 	const float limitY = std::max(0.0f, extents.y);
 	bool result = (diffX <= limitX) && (diffY <= limitY);
+
+	if (result)
+	{
+		if (!ResolveOverlap(hitPoint))
+		{
+			return false;
+		}
+	}
 
 	return result;
 }
@@ -239,4 +324,4 @@ void UIButtonComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	if (p_compJson.contains("texturePressedName")) m_texturePressedName = p_compJson["texturePressedName"];
 }
 
-void Droplet::Scene::UIButtonComponent::ActiveChangedImpl(const bool p_active){}
+void UIButtonComponent::ActiveChangedImpl(const bool p_active){}

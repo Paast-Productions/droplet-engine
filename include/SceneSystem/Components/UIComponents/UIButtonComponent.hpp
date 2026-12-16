@@ -5,18 +5,19 @@
 #include <Resource/Types/Texture2DResource.hpp>
 #include "GameInput.hpp"
 
-#include <glm/glm.hpp>
 #include <memory>
 #include <string>
 #include <string_view>
 
 namespace Droplet::Scene
 {
-	class CameraComponent;
 
 	class UIButtonComponent : public UIElementComponent
 	{
 	public:
+		UIButtonComponent() = default;
+		~UIButtonComponent() = default;
+
 		[[nodiscard]] std::string_view GetTypeName() const override { return "UIButtonComponent"; }
 
 		/// @brief Updates button press state from mouse input and raycasting.
@@ -27,6 +28,7 @@ namespace Droplet::Scene
 
 		/// @brief Gets the cursor position normalized to the game view rectangle or window.
 		glm::vec2 GetCursorNormalize();
+
 
 	protected:
 		
@@ -44,6 +46,9 @@ namespace Droplet::Scene
 
 		///@brief Finds the nearest camera component in the parent hierarchy of the node that owns this button component.
 		std::shared_ptr<CameraComponent> FindingCamera();
+
+		bool ResolveOverlap(const glm::vec3 &p_hit);
+		void CollectButtonsRecursive(std::shared_ptr<Node> owner, std::vector<std::shared_ptr<UIButtonComponent>>& buttons);
 
 		glm::vec2 m_cursor = { 0,0 };
 		StaticResourceHandle<Texture2DResource> m_texturePressed{};

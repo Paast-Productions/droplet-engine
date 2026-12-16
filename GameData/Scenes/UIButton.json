@@ -24,7 +24,6 @@
                                             0.5625
                                         ],
                                         "pivotpoint": 4,
-                                        "pressed": false,
                                         "scale": [
                                             1.0,
                                             1.0
@@ -52,12 +51,12 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 9,
+                            "id": 10,
                             "name": "UI node",
                             "transform": {
                                 "position": [
                                     1.2502566576004028,
-                                    2.6091251373291016,
+                                    2.7637646198272705,
                                     -5.143971920013428
                                 ],
                                 "rotation": [
@@ -88,7 +87,6 @@
                                             0.5625
                                         ],
                                         "pivotpoint": 4,
-                                        "pressed": false,
                                         "scale": [
                                             1.0,
                                             1.0
@@ -116,7 +114,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 10,
+                            "id": 11,
                             "name": "UI node",
                             "transform": {
                                 "position": [
@@ -134,6 +132,69 @@
                                     0.5,
                                     0.20000000298023224,
                                     0.26600000262260437
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "PressedGUID": 7393664924385117438,
+                                        "aspectRatio": [
+                                            1.0,
+                                            0.5625
+                                        ],
+                                        "pivotpoint": 4,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "ToeTexture",
+                                        "textureGUID": 10275265648664819601,
+                                        "texturePressedName": "EvilToeTexture",
+                                        "transparency": false
+                                    },
+                                    "id": 2,
+                                    "type": "UIButtonComponent"
+                                },
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "data": "",
+                                        "filepath": "UIPressed.lua"
+                                    },
+                                    "id": 3,
+                                    "type": "ScriptComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 12,
+                            "name": "UI node",
+                            "transform": {
+                                "position": [
+                                    1.2502566576004028,
+                                    2.6091248989105225,
+                                    -5.143971920013428
+                                ],
+                                "rotation": [
+                                    -4.371138828673793e-08,
+                                    1.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    0.25773194432258606,
+                                    0.10309278219938278,
+                                    0.25773194432258606
                                 ]
                             },
                             "worldSpace": false
@@ -177,7 +238,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8,
+                    "id": 9,
                     "name": "UI prop canvas",
                     "transform": {
                         "position": [
@@ -230,14 +291,14 @@
                             1920,
                             1080
                         ],
-                        "targetId": 2514800954018413985
+                        "targetId": 4588371792902157514
                     },
                     "id": 1,
                     "type": "CameraComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 7,
+            "id": 8,
             "name": "Camera Node",
             "transform": {
                 "position": [
@@ -300,7 +361,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 11,
+            "id": 13,
             "name": "cameraMesh",
             "transform": {
                 "position": [
@@ -363,7 +424,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 12,
+            "id": 14,
             "name": "Output",
             "transform": {
                 "position": [
