@@ -6,8 +6,8 @@ local playerBehaviour = nil
 local showFullInventory = false
 
 
-function SwitchMode()
-    if showFullInventory then
+function SwitchMode(value)
+    if value then
         fullInventoryNode:SetActiveSelf(true)
         compactedInventoryNode:SetActiveSelf(false)
 
@@ -16,7 +16,6 @@ function SwitchMode()
         compactedInventoryNode:SetActiveSelf(true)        
     end
 
-    print("Switched mode")
 end
 
 -- Called when script starts
@@ -55,9 +54,10 @@ end
 -- Called every frame
 function OnUpdate(dt)
 
-    if Input:KeyPressed(Key.Tab) then
-        showFullInventory = (not showFullInventory)
-        SwitchMode()
+    if Input:KeyHeld(Key.Tab) then
+        SwitchMode(true)
+    else
+        SwitchMode(false)
     end
 end
 

@@ -14,6 +14,8 @@ local playerBehaviour = nil
 local itemRegistry = nil
 local pendingRecount = true
 
+local backgroundNode = nil
+local resourceNode = nil
 -- ultimate resource table
 local resources = {
     {
@@ -104,11 +106,24 @@ function RecountInventory()
     pendingRecount = false
 end
 
-function updateText()
+function UpdateText()
     for _,slot in ipairs(elementSlots) do
+
         if slot.occupied then
+
+            local count = 0
+
+            for _,resource in ipairs(resources) do
+                if resource.name == slot.resourceType then
+                    count = inventory[resource.inventoryKey]
+                    break
+                end
+            end
+
             slot.textComp:SetActiveSelf(true)
-            slot.textComp:SetText(string.format("%d"))
+            local comp = slot.textComp:GetTextComponent()
+            comp:SetText(string.format("%dx", count))
+            print(count)
         else
             slot.textComp:SetActiveSelf(false)
         end
@@ -159,7 +174,7 @@ function AssignResource(slotIndex,resource)
 
     --todo find the resourceElement with that name and move it's position to the indexes transform
     
-    resource.node:GetTransform():SetPosition(index.position,TransformSpace.World)
+    resource.node:GetTransform():SetPosition(index.position,TransformSpace.Local)
     ResizeBackground()
 end
 
@@ -250,6 +265,7 @@ end
 function UpdateUI(dt)
     RecountInventory()
     SetElementAtSlot()
+    UpdateText()
 end
 
 function FindResourceNodes(resourceRoot)
@@ -304,8 +320,7 @@ function OnStart()
         print("GetChildren returned nil value (UI-Inventory-Control)")
         return
     end
-    local backgroundNode = nil
-    local resourceNode = nil
+
     for _,child in ipairs(children) do
         if child:GetName() == "ElementSlots" then
             ElementSlotNode = child
@@ -357,10 +372,10 @@ function OnStart()
 
         elementSlots[i] = 
         {
-            position = slot:GetTransform():GetPosition(TransformSpace.World),
+            position = slot:GetTransform():GetPosition(TransformSpace.Local),
             occupied = false,
             resourceType = nil,
-            textComp = textNode:GetTextComponent()
+            textComp = textNode
         }
     end
 
@@ -375,9 +390,9 @@ end
 
 -- Called every frame
 function OnUpdate(dt)
-    pendingRecount = true -- HACK FOR EDITOR
+   
     if pickedUpItem.GetHasItem() then 
-        
+        pendingRecount = true
         pickedUpItem.SetHasItem(false)
     end
 

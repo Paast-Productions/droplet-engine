@@ -28,7 +28,7 @@ function SetPickedUpItem(target)
     
     name = collectibleComponent:GetCollectibleType()
     pickedUpItem.SetItem(name)
-    pickedupItem.SetHasItem(true)
+    pickedUpItem.SetHasItem(true)
 end
 
 function FindNewTargets()

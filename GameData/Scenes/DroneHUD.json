@@ -11,468 +11,6 @@
     "roots": [
         {
             "active": true,
-            "collisionLayerMask": 1,
-            "drawLayer": 16,
-            "id": 187,
-            "name": "Orthographic drone HUD",
-            "overrides": [
-                {
-                    "op": "replace",
-                    "path": "/children/$order",
-                    "value": [
-                        "8994",
-                        "8997",
-                        "9000",
-                        "9009",
-                        "9013",
-                        "9019",
-                        "9023",
-                        "new:250",
-                        "69",
-                        "209",
-                        "79",
-                        "72",
-                        "683",
-                        "161",
-                        "301"
-                    ]
-                },
-                {
-                    "op": "remove",
-                    "path": "/children/157"
-                },
-                {
-                    "op": "replace",
-                    "path": "/children/9000/children/9001/children/$order/2",
-                    "value": "new:198"
-                },
-                {
-                    "op": "remove",
-                    "path": "/children/9000/children/9001/children/105"
-                },
-                {
-                    "op": "replace",
-                    "path": "/children/9000/children/9001/children/9002/components/0/data/displayText",
-                    "value": "Inventory"
-                },
-                {
-                    "op": "replace",
-                    "path": "/children/9000/children/9001/children/9003/transform/position/1",
-                    "value": 0.4858555793762207
-                },
-                {
-                    "op": "replace",
-                    "path": "/children/9000/children/9001/children/9003/transform/rotation/0",
-                    "value": -1.910704946922492e-15
-                },
-                {
-                    "op": "replace",
-                    "path": "/children/9000/children/9001/children/9003/transform/rotation/1",
-                    "value": -4.371152328985772e-08
-                },
-                {
-                    "op": "replace",
-                    "path": "/children/9000/children/9001/children/9003/transform/scale/0",
-                    "value": 3.0604095458984375
-                },
-                {
-                    "op": "add",
-                    "path": "/children/9000/children/9001/children/new:198",
-                    "value": {
-                        "active": true,
-                        "children": {
-                            "$order": [
-                                "new:199",
-                                "new:200",
-                                "new:201",
-                                "new:202",
-                                "new:203",
-                                "new:204",
-                                "new:205",
-                                "new:206"
-                            ],
-                            "new:199": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [],
-                                "drawLayer": 1,
-                                "name": "Slot",
-                                "transform": {
-                                    "position": [
-                                        0.0,
-                                        -0.863886833190918,
-                                        0.0
-                                    ],
-                                    "rotation": [
-                                        1.0,
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ]
-                                },
-                                "worldSpace": false
-                            },
-                            "new:200": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [],
-                                "drawLayer": 1,
-                                "name": "Slot",
-                                "transform": {
-                                    "position": [
-                                        0.0,
-                                        -2.07692289352417,
-                                        0.0
-                                    ],
-                                    "rotation": [
-                                        1.0,
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ]
-                                },
-                                "worldSpace": false
-                            },
-                            "new:201": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [],
-                                "drawLayer": 1,
-                                "name": "Slot",
-                                "transform": {
-                                    "position": [
-                                        0.0,
-                                        -3.291497230529785,
-                                        0.0
-                                    ],
-                                    "rotation": [
-                                        1.0,
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ]
-                                },
-                                "worldSpace": false
-                            },
-                            "new:202": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [],
-                                "drawLayer": 1,
-                                "name": "Slot",
-                                "transform": {
-                                    "position": [
-                                        0.0,
-                                        -4.506072044372559,
-                                        0.0
-                                    ],
-                                    "rotation": [
-                                        1.0,
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ]
-                                },
-                                "worldSpace": false
-                            },
-                            "new:203": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [],
-                                "drawLayer": 1,
-                                "name": "Slot",
-                                "transform": {
-                                    "position": [
-                                        -4.048581123352051,
-                                        -0.8623485565185547,
-                                        0.0
-                                    ],
-                                    "rotation": [
-                                        1.0,
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ]
-                                },
-                                "worldSpace": false
-                            },
-                            "new:204": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [],
-                                "drawLayer": 1,
-                                "name": "Slot",
-                                "transform": {
-                                    "position": [
-                                        -4.048581123352051,
-                                        -2.07692289352417,
-                                        0.0
-                                    ],
-                                    "rotation": [
-                                        1.0,
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ]
-                                },
-                                "worldSpace": false
-                            },
-                            "new:205": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [],
-                                "drawLayer": 1,
-                                "name": "Slot",
-                                "transform": {
-                                    "position": [
-                                        -4.048581123352051,
-                                        -3.291496992111206,
-                                        0.0
-                                    ],
-                                    "rotation": [
-                                        1.0,
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ]
-                                },
-                                "worldSpace": false
-                            },
-                            "new:206": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [],
-                                "drawLayer": 1,
-                                "name": "Slot",
-                                "transform": {
-                                    "position": [
-                                        -4.048581123352051,
-                                        -4.506072044372559,
-                                        0.0
-                                    ],
-                                    "rotation": [
-                                        1.0,
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ]
-                                },
-                                "worldSpace": false
-                            }
-                        },
-                        "collisionLayerMask": 1,
-                        "components": [],
-                        "drawLayer": 1,
-                        "name": "ElementSlots",
-                        "transform": {
-                            "position": [
-                                -1.818990707397461,
-                                -0.0018177032470703125,
-                                0.0
-                            ],
-                            "rotation": [
-                                1.0,
-                                0.0,
-                                0.0,
-                                0.0
-                            ],
-                            "scale": [
-                                1.0,
-                                1.0,
-                                1.0
-                            ]
-                        },
-                        "worldSpace": false
-                    }
-                },
-                {
-                    "op": "add",
-                    "path": "/children/new:250",
-                    "value": {
-                        "active": true,
-                        "children": {
-                            "$order": [
-                                "new:251"
-                            ],
-                            "new:251": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [
-                                    {
-                                        "active": true,
-                                        "data": {
-                                            "alignment": 1,
-                                            "anchor": 1,
-                                            "displayText": "! WARNING !\nCRITICAL PRESSURE LIMIT REACHED",
-                                            "emSize": 0.5,
-                                            "fontGUID": 4747963063066069149,
-                                            "lineHeight": 1.0,
-                                            "spacing": 1.0,
-                                            "textColor": [
-                                                0.6629834175109863,
-                                                0.014651559293270111,
-                                                0.014651559293270111,
-                                                1.0
-                                            ]
-                                        },
-                                        "id": 1,
-                                        "type": "TextComponent"
-                                    }
-                                ],
-                                "drawLayer": 8,
-                                "name": "TextElement",
-                                "transform": {
-                                    "position": [
-                                        0.0,
-                                        0.0,
-                                        15.759149551391602
-                                    ],
-                                    "rotation": [
-                                        -4.371145223558415e-08,
-                                        0.0,
-                                        1.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        2.878000020980835,
-                                        2.877997398376465,
-                                        2.877997398376465
-                                    ]
-                                },
-                                "worldSpace": false
-                            }
-                        },
-                        "collisionLayerMask": 1,
-                        "components": [
-                            {
-                                "active": true,
-                                "data": {
-                                    "data": "",
-                                    "filepath": "PressureUI.lua"
-                                },
-                                "id": 1,
-                                "type": "ScriptComponent"
-                            }
-                        ],
-                        "drawLayer": 1,
-                        "name": "PressureWarning",
-                        "transform": {
-                            "position": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ],
-                            "rotation": [
-                                1.0,
-                                0.0,
-                                0.0,
-                                0.0
-                            ],
-                            "scale": [
-                                1.0,
-                                1.0,
-                                1.0
-                            ]
-                        },
-                        "worldSpace": false
-                    }
-                },
-                {
-                    "op": "replace",
-                    "path": "/components/0/data/targetId",
-                    "value": 5171666984163139843
-                }
-            ],
-            "prefab": "Orthographic drone HUD.json",
-            "transform": {
-                "position": [
-                    0.0,
-                    0.0,
-                    -0.014058291912078857
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    0.10000002384185791,
-                    0.10000002384185791,
-                    0.10000002384185791
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
             "children": [],
             "collisionLayerMask": 1,
             "components": [
@@ -512,7 +50,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 266,
+            "id": 5779,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -536,7 +74,155 @@
         },
         {
             "active": true,
-            "children": [],
+            "children": [
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 16,
+                    "id": 5781,
+                    "name": "Orthographic drone HUD",
+                    "overrides": [
+                        {
+                            "op": "replace",
+                            "path": "/children/$order",
+                            "value": [
+                                "8994",
+                                "8997",
+                                "9000",
+                                "9009",
+                                "9013",
+                                "9019",
+                                "9023",
+                                "new:5846"
+                            ]
+                        },
+                        {
+                            "op": "remove",
+                            "path": "/children/3589"
+                        },
+                        {
+                            "op": "add",
+                            "path": "/children/new:5846",
+                            "value": {
+                                "active": true,
+                                "children": {
+                                    "$order": [
+                                        "new:5847"
+                                    ],
+                                    "new:5847": {
+                                        "active": true,
+                                        "children": {
+                                            "$order": []
+                                        },
+                                        "collisionLayerMask": 1,
+                                        "components": [
+                                            {
+                                                "active": true,
+                                                "data": {
+                                                    "alignment": 1,
+                                                    "anchor": 1,
+                                                    "displayText": "! WARNING !\nCRITICAL PRESSURE LIMIT REACHED",
+                                                    "emSize": 0.5,
+                                                    "fontGUID": 4747963063066069149,
+                                                    "lineHeight": 1.0,
+                                                    "spacing": 1.0,
+                                                    "textColor": [
+                                                        0.6629834175109863,
+                                                        0.014651559293270111,
+                                                        0.014651559293270111,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "id": 1,
+                                                "type": "TextComponent"
+                                            }
+                                        ],
+                                        "drawLayer": 8,
+                                        "name": "TextElement",
+                                        "transform": {
+                                            "position": [
+                                                0.0,
+                                                0.0,
+                                                15.759149551391602
+                                            ],
+                                            "rotation": [
+                                                -4.371145223558415e-08,
+                                                0.0,
+                                                1.0,
+                                                0.0
+                                            ],
+                                            "scale": [
+                                                2.878000020980835,
+                                                2.877997398376465,
+                                                2.877997398376465
+                                            ]
+                                        },
+                                        "worldSpace": false
+                                    }
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [
+                                    {
+                                        "active": true,
+                                        "data": {
+                                            "data": "",
+                                            "filepath": "PressureUI.lua"
+                                        },
+                                        "id": 1,
+                                        "type": "ScriptComponent"
+                                    }
+                                ],
+                                "drawLayer": 1,
+                                "name": "PressureWarning",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        1.0,
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "worldSpace": false
+                            }
+                        },
+                        {
+                            "op": "replace",
+                            "path": "/components/0/data/targetId",
+                            "value": 968604444615119727
+                        }
+                    ],
+                    "prefab": "Orthographic drone HUD.json",
+                    "transform": {
+                        "position": [
+                            12.387056350708008,
+                            3.1837029457092285,
+                            8.565203666687012
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.10000002384185791,
+                            0.10000002384185791,
+                            0.10000002384185791
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
             "collisionLayerMask": 32,
             "components": [
                 {
@@ -561,7 +247,7 @@
                         "debugDraw": false,
                         "drawLayerMask": 65535,
                         "overlayCameras": [
-                            187
+                            5781
                         ],
                         "postEffects": [],
                         "priority": 0,
@@ -569,7 +255,7 @@
                             1920,
                             1080
                         ],
-                        "targetId": 22806796296843241
+                        "targetId": 4287385856081207033
                     },
                     "id": 1,
                     "type": "CameraComponent"
@@ -634,7 +320,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 267,
+            "id": 5780,
             "name": "TestPlayer",
             "transform": {
                 "position": [
@@ -747,7 +433,7 @@
                 }
             ],
             "drawLayer": 8,
-            "id": 268,
+            "id": 5848,
             "name": "Freeze",
             "transform": {
                 "position": [
@@ -813,7 +499,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 270,
+                    "id": 5850,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -912,7 +598,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"outsideTemp\":150,\"inactiveTimeMin\":12,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMax\":20,\"activeTimeMax\":7,\"useRandomTiming\":true}",
+                                "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"temperatureScaling\":0.050000000745058,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"damageScaling\":5,\"activeTimeMax\":7,\"temperatureChangeRate\":2,\"overlayGracePeriod\":0.10000000149012,\"outsideTemp\":150}",
                                 "filepath": "Heat.lua"
                             },
                             "id": 6,
@@ -920,7 +606,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 271,
+                    "id": 5851,
                     "name": "Heat",
                     "transform": {
                         "position": [
@@ -986,7 +672,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 273,
+                            "id": 5853,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1049,7 +735,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 274,
+                            "id": 5854,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1112,7 +798,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 275,
+                            "id": 5855,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1175,7 +861,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 276,
+                            "id": 5856,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1238,7 +924,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 277,
+                            "id": 5857,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1301,7 +987,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 278,
+                            "id": 5858,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1329,7 +1015,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"sizeRange\":{\"max\":0.69999998807907,\"min\":0.30000001192093},\"grav\":{\"y\":0.075000002980232,\"z\":0,\"x\":0},\"velRange\":{\"max\":{\"y\":1.5,\"z\":0.20000000298023,\"x\":0.20000000298023},\"min\":{\"y\":0.5,\"z\":-0.20000000298023,\"x\":-0.20000000298023}},\"space\":0,\"lifetimeRange\":{\"max\":5,\"min\":2},\"spawnBox\":{\"max\":{\"y\":0,\"z\":0,\"x\":0},\"min\":{\"y\":0,\"z\":0,\"x\":0}}}",
+                                "data": "{\"sizeRange\":{\"max\":0.69999998807907,\"min\":0.30000001192093},\"lifetimeRange\":{\"max\":5,\"min\":2},\"grav\":{\"y\":0.075000002980232,\"z\":0,\"x\":0},\"velRange\":{\"max\":{\"y\":1.5,\"z\":0.20000000298023,\"x\":0.20000000298023},\"min\":{\"y\":0.5,\"z\":-0.20000000298023,\"x\":-0.20000000298023}},\"space\":0,\"spawnBox\":{\"max\":{\"y\":0,\"z\":0,\"x\":0},\"min\":{\"y\":0,\"z\":0,\"x\":0}}}",
                                 "filepath": "HazardEffect.lua"
                             },
                             "id": 1,
@@ -1337,7 +1023,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 272,
+                    "id": 5852,
                     "name": "Heat ParticleSystem",
                     "transform": {
                         "position": [
@@ -1363,7 +1049,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 269,
+            "id": 5849,
             "name": "VolcanoSmall",
             "transform": {
                 "position": [
@@ -1389,7 +1075,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 279,
+            "id": 5859,
             "name": "Pressure",
             "overrides": [
                 {
