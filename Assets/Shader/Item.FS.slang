@@ -22,7 +22,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     float3 camToFrag = normalize(camDist);
 
 //glint effect
-    float f = fract(camera.time / 4.0) * 4.0;
+    float f = fract(camera.time / 3.0) * 3.0;
 
     if (f < 2.1 && length(camDist) > 1.0)
     {

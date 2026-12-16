@@ -18,10 +18,6 @@ function OnUpdate(dt)
     if health == nil then
         health = parent:GetHealthComponent()
 
-        if health ~= nil then
-            print("SUCCESS: HealthComponent found!")
-        end
-
         return
     end
 

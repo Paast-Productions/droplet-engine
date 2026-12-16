@@ -8,6 +8,7 @@
 #include <Editor/NodeSlot.hpp>
 #include <GameInput.hpp>
 #include <Time.hpp>
+#include <MeshComponent.hpp>
 
 using namespace Droplet::Scene;
 
@@ -38,6 +39,18 @@ void PodComponent::ConstructImpl()
 
 void PodComponent::UpdateImpl()
 {
+	/*if (auto podBeh = m_podBehaviour.lock(); podBeh && GetOwner()->GetScene()->GetName() != "PodScene")
+	{
+		// If the pod scene is not loaded, load it.
+		auto podScene = podBeh->GetPodInScene("PodScene");
+
+		std::string currentSceneName = GetOwner()->GetScene()->GetName();
+		if (currentSceneName != "PodScene" && currentSceneName != "BoatScene")
+		{
+			GetScene()->GetSceneManager()->ActivateScene("PodScene");		
+		}
+	}*/
+
 	if (m_transitionState == Idle)
 	{
 		GameInput input = GameInput::Get();
@@ -167,6 +180,18 @@ void PodComponent::RenderUIImpl()
 		m_doorNode.SetTarget(doorNode.lock());
 	}
 
+	std::weak_ptr<Node> deathUINode = m_deathUINode.GetTarget();
+	if (Editor::NodeSlot("Death UI", deathUINode, ImVec2(buttonWidth, 0)))
+	{
+		m_deathUINode.SetTarget(deathUINode.lock());
+	}
+
+	std::weak_ptr<Node> monitorNode = m_monitorNode.GetTarget();
+	if (Editor::NodeSlot("Monitor", monitorNode, ImVec2(buttonWidth, 0)))
+	{
+		m_monitorNode.SetTarget(monitorNode.lock());
+	}
+
 	ImGui::InputText("Target Scene Name", &m_targetSceneName);
 
 	ImGui::DragFloat("Button Reach", &m_transitionButtonReach, 0.05f, 0.2f);
@@ -211,6 +236,16 @@ nlohmann::json PodComponent::SerializeImpl()
 	if (m_doorNode.GetTarget())
 	{
 		json["door"] = m_doorNode.GetTarget()->GetID();
+	}
+
+	if (m_deathUINode.GetTarget())
+	{
+		json["deathUI"] = m_deathUINode.GetTarget()->GetID();
+	}
+
+	if (m_monitorNode.GetTarget())
+	{
+		json["monitor"] = m_monitorNode.GetTarget()->GetID();
 	}
 
 	json["reach"] = m_transitionButtonReach;
@@ -260,6 +295,20 @@ void PodComponent::DeserializeImpl(const nlohmann::json p_compJson)
 		SceneObjectID doorID;
 		doorID.nodeID = p_compJson["door"].get<uint64_t>();
 		m_doorNode.SetSerializedID(doorID);
+	}
+
+	if (p_compJson.contains("deathUI"))
+	{
+		SceneObjectID deathUIID;
+		deathUIID.nodeID = p_compJson["deathUI"].get<uint64_t>();
+		m_deathUINode.SetSerializedID(deathUIID);
+	}
+
+	if (p_compJson.contains("monitor"))
+	{
+		SceneObjectID monitorID;
+		monitorID.nodeID = p_compJson["monitor"].get<uint64_t>();
+		m_monitorNode.SetSerializedID(monitorID);
 	}
 
 	if (p_compJson.contains("reach"))
@@ -313,6 +362,18 @@ void PodComponent::ResolveReferences(SerializationContext &p_context)
 	{
 		m_doorNode.SetTarget(door);
 	}
+
+	auto deathUI = p_context.FindNode(m_deathUINode.serializedID.nodeID);
+	if (deathUI)
+	{
+		m_deathUINode.SetTarget(deathUI);
+	}
+
+	auto monitor = p_context.FindNode(m_monitorNode.serializedID.nodeID);
+	if (monitor)
+	{
+		m_monitorNode.SetTarget(monitor);
+	}
 }
 
 void PodComponent::OnTransitionToThisPod()
@@ -357,4 +418,111 @@ void PodComponent::OnTransitionFromThisPod()
 	{
 		doorScript->Call("CloseDoor", m_timeToCloseDoor);
 	}
+}
+
+void PodComponent::TriggerDeath(std::shared_ptr<Node> p_drone)
+{
+	if (!p_drone)
+	{
+		std::print("PodComponent::TriggerDeath (Scene: {}): p_drone is nullptr.\n", GetOwner()->GetScene()->GetName()); 
+		return;
+	}
+
+	m_respawnSceneName = p_drone->GetScene()->GetName();
+
+	std::shared_ptr<CameraComponent> deathUICamera = nullptr;
+	std::shared_ptr<ScriptComponent> deathScreenScript = nullptr;
+	if (auto deathUINode = m_deathUINode.GetTarget())
+	{
+		deathUINode->SetActiveSelf(true);
+
+		if (deathUICamera = deathUINode->GetComponent<CameraComponent>(); !deathUICamera)
+		{
+			std::print("PodComponent::TriggerDeath (Scene: {}): Death UI node does not have a CameraComponent.\n", deathUINode->GetScene()->GetName());
+			return;
+		}
+
+		if (deathScreenScript = deathUINode->GetScriptComponent("DeathScreen"); !deathScreenScript)
+		{
+			std::print("PodComponent::TriggerDeath (Scene: {}): Death UI node does not have a DeathScreen script.\n", deathUINode->GetScene()->GetName());
+			return;
+		}
+	}
+	else
+	{
+		std::print("PodComponent::TriggerDeath (Scene: {}): Death UI node is not set.\n", GetOwner()->GetScene()->GetName());
+		return;
+	}
+
+	deathScreenScript->Call("OnDeath");
+
+	std::shared_ptr<MeshComponent> monitorMesh = nullptr;
+	if (auto monitorNode = m_monitorNode.GetTarget())
+	{
+		auto monitorParent = monitorNode->GetParent().lock();
+		auto monitorMeshNode = monitorParent->GetChildByName("MonitorScreen");
+
+		if (monitorMesh = monitorMeshNode->GetComponent<MeshComponent>(); !monitorMesh)
+		{
+			std::print("PodComponent::TriggerDeath (Scene: {}): Monitor node does not have a MeshComponent.\n", monitorMeshNode->GetScene()->GetName());
+			return;
+		}
+
+		if (auto monitorScript = monitorNode->GetScriptComponent("PodMonitor"))
+		{
+			monitorScript->SetActiveSelf(false);
+		}
+		else
+		{
+			std::print("PodComponent::TriggerDeath (Scene: {}): Monitor node does not have a PodMonitor script.\n", monitorNode->GetScene()->GetName());
+			return;
+		}
+	}
+	else
+	{
+		std::print("PodComponent::TriggerDeath (Scene: {}): Monitor node is not set.\n", GetOwner()->GetScene()->GetName());
+		return;
+	}
+
+	deathUICamera->GetOwner()->SetActiveSelf(true);
+
+	// Set the monitor texture to the death UI camera's render target
+	monitorMesh->ShowCamera(*deathUICamera, deathUICamera->GetOwner()->GetName());
+
+	// Reload the divesite scene
+	auto sceneManager = GetOwner()->GetScene()->GetSceneManager();
+	sceneManager->UnloadScene(m_respawnSceneName);
+	sceneManager->LoadFromFileAsync(ROOT_PATH "/GameData/Scenes/" + m_respawnSceneName + ".json");
+}
+
+void PodComponent::TriggerRespawn()
+{
+	// Activate the divesite scene
+	auto sceneManager = GetOwner()->GetScene()->GetSceneManager();
+	sceneManager->ActivateScene(m_respawnSceneName);
+
+	if (auto deathUINode = m_deathUINode.GetTarget())
+	{
+		deathUINode->SetActiveSelf(false);
+	}
+	else
+	{
+		std::print("PodComponent::TriggerRespawn (Scene: {}): Death UI node is not set.\n", GetOwner()->GetScene()->GetName());
+		return;
+	}
+
+	auto monitorScript = m_monitorNode.GetTarget()->GetScriptComponent("PodMonitor");
+	if (monitorScript)
+	{
+		monitorScript->SetActiveSelf(true);
+		monitorScript->Call("OnSpawn");
+		monitorScript->Call("ReInitTargetScene", m_respawnSceneName);
+	}
+	else
+	{
+		std::print("PodComponent::TriggerRespawn (Scene: {}): Monitor node does not have a PodMonitor script.\n", GetOwner()->GetScene()->GetName());
+		return;
+	}
+
+	m_respawnSceneName = "";
 }

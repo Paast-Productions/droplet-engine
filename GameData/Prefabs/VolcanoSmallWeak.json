@@ -32,6 +32,29 @@
                     },
                     "id": 1,
                     "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
+                        "h": 0.0,
+                        "halfExtentsX": 0.0,
+                        "halfExtentsY": 0.0,
+                        "halfExtentsZ": 0.0,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 15770750368057616550,
+                        "motionType": 0,
+                        "offsetX": 0.0,
+                        "offsetY": 0.0,
+                        "offsetZ": 0.0,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 5
+                    },
+                    "id": 2,
+                    "type": "PhysicsComponent"
                 }
             ],
             "drawLayer": 1,
@@ -127,7 +150,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"outsideTemp\":100,\"damageScaling\":5,\"temperatureChangeRate\":1,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMax\":0,\"useRandomTiming\":true,\"activeTime\":1,\"inactiveTime\":0,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0}",
+                        "data": "{\"outsideTemp\":100,\"damageScaling\":5,\"temperatureChangeRate\":1,\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":1,\"inactiveTime\":0,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"overlayGracePeriod\":0.10000000149012}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -475,13 +498,13 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 5282,
+    "id": 2144,
     "name": "VolcanoSmallWeak",
     "transform": {
         "position": [
-            15.235689163208008,
-            -10.166107177734375,
-            67.31477355957031
+            50.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,

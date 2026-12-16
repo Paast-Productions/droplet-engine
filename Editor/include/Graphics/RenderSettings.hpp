@@ -11,13 +11,11 @@ namespace Droplet::Editor::Graphics
 	{
 	public:
 		RenderSettings(EditorContext *p_editorContext) : EditorWindow(p_editorContext) {}
-		~RenderSettings();
+
 	protected:
 
 		/// @brief Initializes the resource browser window and sets its name.	
 		void InitImpl() override;
-
-		void RenderToolbar() override;
 
 		/// @brief Renders the resource browser window and handles user interactions within the window.
 		void RenderImpl() override;

@@ -14,8 +14,6 @@
 #include <glm/gtc/quaternion.hpp>
 
 #include <Core/Transform.hpp>
-#include <SceneSystem/Bounds/NodeBounds.hpp>
-#include <Common/RenderData.hpp>
 #include <Common/DrawLayer.hpp>
 #include <SceneSystem/Physics/CollisionLayer.hpp>
 #include <json/json.hpp>
@@ -37,8 +35,10 @@ namespace Droplet::Scene
 	};
 
 	/// Forward declarations to avoid circular dependencies
+	class NodeBounds;
 	class Component;
 	class Scene;
+	class ScriptComponent;
 	class HealthComponent;
 	class PlayerComponent;
 	class HazardComponent;
@@ -245,6 +245,8 @@ namespace Droplet::Scene
 		///
 		/// @return A const reference to this Node's direct children.
 		[[nodiscard]] const std::vector<std::shared_ptr<Node>> &GetDirectChildren() const noexcept { return m_children; }
+
+		[[nodiscard]] std::shared_ptr<Node> GetChildByName(const std::string &p_name, bool p_recursive = false) const;
 
 		/// @brief Gets the Scene that owns this Node.
 		///
@@ -459,6 +461,8 @@ namespace Droplet::Scene
 
 			return nullptr;
 		}
+
+		[[nodiscard]] std::shared_ptr<ScriptComponent> GetScriptComponent(const std::string &p_scriptName);
 
 		/// @brief Gets the HealthComponent attached to this Node.
 		/// @return The HealthComponent, or nullptr if none is attached.

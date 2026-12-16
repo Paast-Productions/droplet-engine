@@ -76,10 +76,9 @@ local windupAimLocked = false
 local chargeDir = Vec3.new(0.0, 0.0, 1.0)
 local chargeTargetPoint = Vec3.new(0.0, 0.0, 0.0)
 local chargeTargetDistance = 0.0
-local chargeMoveSpeed = 20.0
+local chargeMoveSpeed = 30.0
 local chargeTurnSpeed = 8.0
-local chargeAcceleration = 45.0
-local maxChargeDuration = 2.0
+local maxChargeDuration = 2.5
 
 local chargeTimer = 0.0
 local chargeDistanceTraveled = 0.0
@@ -119,7 +118,7 @@ local function WrapAngle(angle)
 end
 
 local function GetChildNodes()
-    if eyeNode ~= nil and eyeRedNode ~= nil and gooNode ~= nil then
+    if eyeNode ~= nil and eyeRedNode ~= nil and gooNode ~= nil and detonatorNode ~= nil then
         return
     end
 
@@ -198,7 +197,7 @@ local function UpdateEye(dt, playerPos, distToPlayer)
 
     local eyePos = activeEyeTrans:GetPosition(TransformSpace.World)
     local fishUp = trans:GetUp(TransformSpace.World)
-    local trackingPlayer = (playerPos ~= nil and distToPlayer <= detectRadius and not inBlindSpot)
+    local trackingPlayer = (playerPos ~= nil and hasLineOfSight)
         or currentState == State.Windup
     local turnSpeed = eyeIdleSpeed
 
@@ -314,6 +313,8 @@ local function HasLineOfSight(origin, targetPos, targetNode)
             if hitNode ~= nil
                 and not IsNodeOrChild(hitNode, self)
                 and not IsNodeOrChild(hitNode, targetNode)
+                and hitNode:GetName() ~= "WaterParticles"
+                and hitNode:GetName() ~= "Zone"
             then
                 local hitTransform = hitNode:GetTransform()
                 if hitTransform ~= nil then
@@ -384,14 +385,13 @@ local function LaunchCharge()
     if not windupAimLocked then
         LockChargeDirection(pos, targetPoint)
     else
-        -- Recalc direction/distance from launch position to the locked point
         LockChargeDirection(pos, chargeTargetPoint)
     end
 
     currentState = State.Charge
     chargeTimer = 0.0
     chargeDistanceTraveled = 0.0
-    moveSpeed = math.max(moveSpeed, chargeMoveSpeed * 0.4)
+    moveSpeed = chargeMoveSpeed
     targetPoint = chargeTargetPoint
 end
 
@@ -433,15 +433,21 @@ local function UpdateAI(dt)
             playerPos = playerTrans:GetPosition(TransformSpace.World)
             distToPlayer = GLM.V3Distance(pos, playerPos)
 
-            if distToPlayer <= detectRadius then
-                inBlindSpot = IsInBlindSpot(pos, playerPos)
+            local activeDetectRange = (currentState == State.Chase) and (detectRadius * 1.2) or detectRadius
+            if distToPlayer <= activeDetectRange then
+                -- Only use the blind spot while patrolling
+                inBlindSpot = (currentState == State.Patrol) and IsInBlindSpot(pos, playerPos)
                 if inBlindSpot then
                     losBlockerName = "Blind Spot"
                 else
                     hasLineOfSight = HasLineOfSight(pos, playerPos, playerNode)
                 end
+            else
+                losBlockerName = "Out of Range"
             end
         end
+    else
+        losBlockerName = "No Player"
     end
 
     UpdateEye(dt, playerPos, distToPlayer)
@@ -563,12 +569,13 @@ local function UpdateVelocity(dt)
     local activeAccel = moveSpeedRateOfChange
 
     if isWindup then
-        -- Brake cleanly to a hover while aiming
         desiredMoveSpeed = 0.0
         activeAccel = 12.0
     elseif isCharging then
-        desiredMoveSpeed = chargeMoveSpeed
-        activeAccel = chargeAcceleration
+        moveSpeed = chargeMoveSpeed
+        return
+    elseif currentState == State.Patrol then
+        desiredMoveSpeed = maxMoveSpeed * math.max(0.25, alignment)
     else
         local topSpeed = (currentState == State.Chase) and chaseMoveSpeed or maxMoveSpeed
         local brakingDistance = math.max(targetAcceptanceRadius * 2.0, 0.5)
@@ -596,14 +603,17 @@ local function ApplyVelocity(dt)
         trans:Move(GLM.V3MulF(chargeDir, step), TransformSpace.World)
         chargeDistanceTraveled = chargeDistanceTraveled + step
     else
-        local toMove = GLM.V3MulF(trans:GetForward(), moveSpeed * dt)
+        local toMove = GLM.V3MulF(trans:GetForward(TransformSpace.World), moveSpeed * dt)
         trans:Move(toMove, TransformSpace.World)
     end
 
     local worldUp = Vec3.new(0.0, 1.0, 0.0)
-    local fwd = trans:GetForward()
-    local toRotateY = GLM.AngleAxis(GLM.V3Cross(fwd, worldUp), turnSpeedY * dt)
-    trans:Rotate(toRotateY)
+    local fwd = trans:GetForward(TransformSpace.World)
+    local pitchAxis = GLM.V3Cross(fwd, worldUp)
+    if GLM.V3Length(pitchAxis) > 0.001 then
+        local toRotateY = GLM.AngleAxis(GLM.V3Normalize(pitchAxis), turnSpeedY * dt)
+        trans:Rotate(toRotateY, TransformSpace.World)
+    end
 
     local toRotateX = GLM.AngleAxis(worldUp, turnSpeedX * dt)
     trans:Rotate(toRotateX, TransformSpace.World)
