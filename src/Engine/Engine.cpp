@@ -530,7 +530,7 @@ void Engine::BeginFrame()
 #endif
 }
 
-DROPLET_RETURNTYPE Engine::Render()
+DROPLET_RETURNTYPE Engine::Render(std::span<const Common::CameraRenderData> p_extraCameras) 
 {
     using namespace Droplet::Graphics;
     ZoneScopedC(tracy::Color::SkyBlue1)
@@ -547,6 +547,7 @@ DROPLET_RETURNTYPE Engine::Render()
         .time = Time::Get().GetRuntime(), // seconds since start, for shaders
         .lights = m_sceneManager.GetLightData()
     };
+    world.cameras.insert(world.cameras.end(), p_extraCameras.begin(), p_extraCameras.end());
 
     // DebugDraw's meshes, in the cameras that show debug drawing
     const std::vector<std::shared_ptr<const Common::DynamicMeshData>> debugMeshes = Graphics::Debug::DebugDraw::GetFrameMeshes();
