@@ -358,6 +358,17 @@ namespace Droplet::Scene
 		/// @throws std::runtime_error if the Component is not attached to this Node.
 		void RemoveComponent(const Component *p_component);
 
+		/// @brief Attaches a Component that was previously removed from a Node, keeping the same instance.
+		///
+		/// The Component receives a new ID on this Node. Its active state is not changed.
+		///
+		/// @param p_component The Component to attach.
+		/// @param p_index The position in the component list to insert the Component at. Clamped to the end of the list.
+		///
+		/// @throws std::invalid_argument if p_component is nullptr.
+		/// @throws std::runtime_error if the Component is already attached to this Node.
+		void ReattachComponent(const std::shared_ptr<Component> &p_component, std::size_t p_index);
+
 		/// @brief Moves a Component to a position on this Node or another Node.
 		///
 		/// When moving to another Node, the Component receives a new ID unique

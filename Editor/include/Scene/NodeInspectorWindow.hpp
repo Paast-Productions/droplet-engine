@@ -38,6 +38,11 @@ namespace Droplet::Editor
 		/// @return True if the value changed.
 		bool DragFloat3Snapped(const char *p_label, glm::vec3 &p_value, float p_speed, float p_snapIncrement, bool p_relative, int *p_changedAxis = nullptr);
 
+		/// @brief Gets the selected nodes other than the inspected node.
+		/// @details Empty unless the inspected node is part of the selection, so a locked inspector edits only its own node.
+		/// @return The nodes that receive the edits made to the inspected node.
+		[[nodiscard]] std::vector<std::shared_ptr<Droplet::Scene::Node>> GetOtherSelectedNodes() const;
+
 		/// @brief The node that is currently displayed.
 		std::weak_ptr<Droplet::Scene::Node> m_currentNode;
 

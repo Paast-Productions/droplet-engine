@@ -1420,10 +1420,12 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 		};
 	}
 
-	ClearBursts();
 	if (p_compJson.contains("bursts"))
+	{
+		ClearBursts();
 		for (const nlohmann::json &burst : p_compJson["bursts"])
 			AddBurst(burst["time"].get<float>(), burst["count"].get<uint32_t>());
+	}
 
 	DeserializeCurve(p_compJson, "sizeOverLifetime", m_sizeOverLifetime);
 	DeserializeCurve(p_compJson, "velocityOverLifetime", m_velocityOverLifetime);
@@ -1463,8 +1465,9 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 		SetColorOverLifetime(std::move(stops));
 	}
 
-	ClearOrbitPoints();
 	if (p_compJson.contains("orbitPoints"))
+	{
+		ClearOrbitPoints();
 		for (const nlohmann::json &orbit : p_compJson["orbitPoints"])
 		{
 			const auto &p = orbit["position"];
@@ -1479,6 +1482,7 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 			point.softening = orbit.value("softening", 0.5f);
 			AddOrbitPoint(point);
 		}
+	}
 }
 
 void ParticleEmitterComponent::ResolveReferences(SerializationContext &p_context)

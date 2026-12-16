@@ -299,6 +299,19 @@ void Scene::SetRoot(const std::shared_ptr<Node> &p_node, bool p_makeRoot, bool p
     m_roots.push_back(p_node);
 }
    
+void Scene::SetRootIndex(const std::shared_ptr<Node> &p_node, std::size_t p_index)
+{
+    auto it = std::find(m_roots.begin(), m_roots.end(), p_node);
+
+    if (it == m_roots.end())
+    {
+        throw std::runtime_error("Cannot reorder Node '" + p_node->GetName() + "': Node is not a root of this Scene.");
+    }
+
+    m_roots.erase(it);
+    m_roots.insert(m_roots.begin() + std::min(p_index, m_roots.size()), p_node);
+}
+
 void Scene::RemoveRoot(const std::shared_ptr<Node> &p_node, bool p_skipActiveChange) // TODO: (SCENE) Make weak pointer
 {
     ZoneScoped;

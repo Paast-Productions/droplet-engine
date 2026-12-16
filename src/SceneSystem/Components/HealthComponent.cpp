@@ -66,10 +66,16 @@ namespace Droplet::Scene
 
     void HealthComponent::DeserializeImpl(const nlohmann::json p_compJson)
     {
-        m_maxHealth = p_compJson.value("maxHealth", 100.0f);
+        if (p_compJson.contains("maxHealth"))
+        {
+            m_maxHealth = p_compJson["maxHealth"];
+        }
         m_maxHealth = std::max(0.0f, m_maxHealth);
 
-        m_health = p_compJson.value("health", m_maxHealth);
+        if (p_compJson.contains("health"))
+        {
+            m_health = p_compJson["health"];
+        }
         m_health = std::clamp(m_health, 0.0f, m_maxHealth);
     }
 }
