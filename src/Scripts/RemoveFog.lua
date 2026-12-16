@@ -2,14 +2,13 @@ local GameFlags = require("GameFlags")
 
 -- Called when script starts
 function OnStart()
-    print("hallo dar")
-    if GameFlags.GetGameEnd() then
-        for _, child in ipairs(self:GetChildren()) do
-            if (child:GetName() == "fog") then
-                child:SetActiveSelf(false)
-            else
-                child:SetActiveSelf(true)
-            end
+    local gameEnded = GameFlags.GetGameEnd()
+    
+    for _, child in ipairs(self:GetChildren()) do
+        if (child:GetName() == "fog") then
+            child:SetActiveSelf(not gameEnded)
+        else
+            child:SetActiveSelf(gameEnded)
         end
     end
 end

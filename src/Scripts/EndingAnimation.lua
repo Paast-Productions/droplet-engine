@@ -30,18 +30,23 @@ local driveDuration = 10.0
 local fadeDuration = 6.0
 local fadeAlpha = 0.0
 
+local initialPosition = nil
+local initialRotation = nil
+local targetRotation = nil
+local MoveToStartDuration = 2.0
+
 -- These states represents a part of the cutscene different states makes it more 
 -- modular to create a cutscene by dividing it to clear parts that are easy to control
 local State = {
     Idle = 0,
-    LookAround = 1,
-    WalkToDriverSeat = 2,
-    StartEngine = 3,
-    DriveBoat = 4,
-    Fadout = 5,
-    Credits = 6
+    MoveToStart = 1,
+    LookAround = 2,
+    WalkToDriverSeat = 3,
+    StartEngine = 4,
+    DriveBoat = 5,
+    Fadout = 6,
+    Credits = 7
 }
-
 
 local function FindNodeByName(node, name)
     if node == nil then
@@ -91,7 +96,6 @@ function OnStart()
     if not GameFlags.GetGameEnd() then
         return
     end
-    
     endingRoot = self:GetParent()
 
     playerNode = FindNodeByName(endingRoot, "Player")
@@ -125,14 +129,27 @@ function OnStart()
     playerTransform = playerNode:GetTransform()
 
     if playerTransform == nil then
-        print("Kunde inte fínna transform")
+        print("EndingAnimation: Could not find player transform")
     end
 
     wayPointA = pointA:GetTransform():GetPosition(TransformSpace.World)
     wayPointB =pointB:GetTransform():GetPosition(TransformSpace.World)
     
-    startPosition = playerTransform:GetPosition(TransformSpace.World)
-    startRotation = playerTransform:GetEuler()
+    
+    local startNode = FindNodeByName(endingRoot, "WaypointStart")
+    
+    if startNode == nil then
+        print("EndingAnimation: Missing WaypointStart")
+        return
+    end
+    
+    local startTransform = startNode:GetTransform()
+    
+    initialPosition = playerTransform:GetPosition(TransformSpace.World)
+    initialRotation = playerTransform:GetRotation(TransformSpace.World)
+
+    startPosition = startTransform:GetPosition(TransformSpace.World)
+    targetRotation = startTransform:GetRotation(TransformSpace.World)
 
     boatNode = FindNodeByName(endingRoot, "Boat")
     podNode = FindNodeByName(endingRoot, "Pod")
@@ -145,7 +162,7 @@ function OnStart()
     boatFinish = GLM.V3Add(boatPosition, Vec3.new(0.0, 0.0, -15.0))
     podFinish = GLM.V3Add(podPosition, Vec3.new(0.0, 0.0, -15.0))
     
-    currentState = State.LookAround
+    ChangeState(State.MoveToStart)
 
     print("EndingAnimation: All nodes found")
 end
@@ -157,7 +174,21 @@ function OnUpdate(dt)
     end
     timer = timer + dt
     
-    if currentState == State.LookAround then
+    if currentState == State.MoveToStart then
+        local t = SmoothStep(timer / MoveToStartDuration)
+
+        local position = GLM.V3Lerp(initialPosition, startPosition, t)
+        playerTransform:SetPosition(position, TransformSpace.World)
+
+        playerTransform:SetRotation(initialRotation, TransformSpace.World)
+        playerTransform:SlerpRotation(targetRotation, t, TransformSpace.World)
+
+        if timer >= MoveToStartDuration then
+            startRotation = playerTransform:GetEuler()
+            ChangeState(State.LookAround)
+        end
+    
+    elseif currentState == State.LookAround then
     -- do camera thingies   
         if startRotation == nil then
             startRotation = playerTransform:GetEuler()
@@ -213,7 +244,6 @@ function OnUpdate(dt)
             ChangeState(State.Fadout)
         end
     end
-
 end
 
 -- Called to render variables in the script
