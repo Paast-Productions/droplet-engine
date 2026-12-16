@@ -16,6 +16,7 @@ local pendingRecount = true
 
 local backgroundNode = nil
 local resourceNode = nil
+local upgradeNode = nil
 -- ultimate resource table
 local resources = {
     {
@@ -52,19 +53,49 @@ local resources = {
         name = "resource:Gunpowder",
         inventoryKey = "gunpowder",
         node = nil
+    },
+    {
+        name = "upgrade:heat",
+        inventoryKey = "heat",
+        node = nil
+    },
+    {
+        name = "upgrade:freeze",
+        inventoryKey ="freeze",
+        node = nil
+    },
+    {
+        name = "upgrade:range",
+        inventoryKey= "range",
+        node = nil
+    },
+    {
+        name = "upgrade:range2",
+        inventoryKey = "range2",
+        node = nil
+    },
+    {
+        name = "upgrade:pressure",
+        inventoryKey = "pressure",
+        node = nil
+    },
+    {
+        name = "upgrade:pressure2",
+        inventoryKey = "pressure2",
+        node= nil
+    },
+    {
+        name = "upgrade:brokenEngine",
+        inventoryKey = "brokenEngine",
+        node = nil
     }
+
 }
 
+local upgrades = {
 
-upgradeNames = {
-    "upgrade:heat",
-    "upgrade:freeze",
-    "upgrade:range",
-    "upgrade:range2",
-    "upgrade:pressure",
-    "upgrade:pressure2",
-    "upgrade:bomb"
 }
+
 
 local inventory = 
 {
@@ -81,7 +112,7 @@ local inventory =
     range2 = 0,
     pressure = 0,
     pressure2 = 0,
-    bomb = 0
+    brokenEngine = 0
 }
 
 function RecountInventory()
@@ -101,7 +132,7 @@ function RecountInventory()
     inventory.range2 = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:range2"))
     inventory.pressure = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:pressure"))
     inventory.pressure2 = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:pressure2"))
-    inventory.bomb = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:bomb"))
+    inventory.brokenEngine = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:repaired_engine_part"))
 
     pendingRecount = false
 end
@@ -175,6 +206,11 @@ function AssignResource(slotIndex,resource)
     --todo find the resourceElement with that name and move it's position to the indexes transform
     
     resource.node:GetTransform():SetPosition(index.position,TransformSpace.Local)
+
+    print("Assigned: '"..resource.name.."' ")
+    if not resource.node then
+        print("Hasn't found node")
+    end
     ResizeBackground()
 end
 
@@ -268,26 +304,39 @@ function UpdateUI(dt)
     UpdateText()
 end
 
-function FindResourceNodes(resourceRoot)
+function FindResourceNodes()
     local succeded = true
 
-    -- collect the children, yes collect (:
-    local children = resourceRoot:GetChildren()
-    if not children then
-        print("GetChildren returned nil value (UI-Inventory-Controler, FindResourceNodes)")
-        succeded = false
-        return succeded
-    end
+    local roots = {
+        resourceNode,
+        upgradeNode
+    }
 
-    -- find children with the names 
-    for _,child in ipairs(children) do 
-        local childName = child:GetName()
-        for _, resource in ipairs(resources) do 
-            if childName == resource.name then
-                resource.node = child
+    for _, root in ipairs(roots) do
+        if not root then
+            print("Missing inventory element")
+            return false
+        end
+        
+        local children = root:GetChildren()
+        if not children then
+            print("GetChildren returned nil value (UI-Inventory-Controler, FindResourceNodes)")
+            succeded = false
+            return succeded
+        end
+
+        for _,child in ipairs(children) do 
+            local childName = child:GetName()
+            for _, resource in ipairs(resources) do 
+                if childName == resource.name then
+                    resource.node = child
+                end
             end
         end
+
+
     end
+
 
     -- check if we found all the children, no one can get away
     for _, resource in ipairs(resources) do
@@ -328,10 +377,16 @@ function OnStart()
             resourceNode = child
         elseif child:GetName() == "FullInventoryBackground" then
             backgroundNode = child
+        elseif child:GetName() == "upgradeElements" then
+            upgradeNode = child
         end
-
     end
 
+    if not upgradeNode then
+        print("Could not find upgradeElements node child (UI-Inventory-Controler)")
+        return
+    end
+    
     if not backgroundNode then
         print("Could not find FullInventoryBackground node child (UI-Inventory-Controler)")
         return
