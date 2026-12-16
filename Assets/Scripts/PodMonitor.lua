@@ -9,7 +9,7 @@ local GameFlags = require("GameFlags")
 --
 local podBehaviour = nil
 
-local transitionDuration = 1.5
+local transitionDuration = 1.2
 local transitionTimer = 0.0
 local isTransitioning = false
 local cameraNode = nil
@@ -26,7 +26,7 @@ local currentPlayer = nil
 local sitePod = nil
 local pod = nil
 
-local returnDuration = 3.0
+local returnDuration = 1.0
 local returnTimer = 0.0
 local returnProgress = 0.0
 local isReturning = false
@@ -87,8 +87,9 @@ function UpdateCameraTransition(dt)
         GLM.V3MulF(startPosition, 1.0 - t),
         GLM.V3MulF(targetPosition, t)
     )
+
     if cameraTransform == nil then
-        print("camera transform nil")
+        print("ERROR: camera transform not found")
         return
     end
     cameraTransform:SetPosition(position, TransformSpace.World)
@@ -139,14 +140,16 @@ function UpdateCameraTransition(dt)
         isTransitioning = false
 
         if currentPlayer == nil then
-            print("currentPlayer = nil")
+            print("ERROR: currentPlayer not found")
             return
         end
+
         currentPlayer:SetActiveSelf(false)
         if sitePod == nil then
-            print("sitepod nil")
+            print("ERROR: sitePod not found")
             return
         end
+
         local targetDrone = sitePod:GetDroneNode()
         movementModifiers.SetCameraLock(false)
         targetDrone:SetActiveSelf(true)
@@ -158,13 +161,13 @@ end
 
 local function StartReturn()
 
-    print("returning")
     if cameraNode == nil or cameraTransform == nil or currentPlayer == nil then
         return
     end
     pb:SetFreezeLevel(0)
     pb:SetDroneTemp(0)
     pb:SetOutsideTemp(0)
+
     awaitingReturn = false
     isReturning = true
     returnTimer = 0.0
@@ -241,58 +244,95 @@ end
 -- Auto Functions
 --
 
-function OnStart()
-    InteractableSystem.RegisterInteractable(self)
-
+function OnSpawn()
     local parent = self:GetParent()
-    print("Parent:", parent)
-
     local parent2 = parent:GetParent()
-    print("Parent2:", parent2)
     local parent3 = parent2:GetParent()
-    print ("Parent3", parent3)
     local parent4 = parent3:GetParent()
-    print("parent4", parent4)
+
     pod = parent4:GetPodComponent()
-    print("PodComponent:", pod)
     pb = self:GetPlayerBehaviour()
     podBehaviour = self:GetPodBehaviour()
-    print("PodBehaviour:", podBehaviour)
-    print("PodMonitor OnStart: Interactable registered")
+    
     local children = self:GetParent():GetChildren()
-    print("Children:", children)
 
     for index, value in ipairs(children) do
-        print("Child", index, ":", value:GetName())
-
         if value:GetName() == "MonitorScreen" then
             monitorScreenMesh = value:GetMeshComponent()
-            print("monitor screen node found:", monitorScreenMesh)
+            
+            if monitorScreenMesh == nil then
+                print("ERROR: MonitorScreen mesh component not found")
+            end
             break
         end
     end
 end
 
+function ReInitTargetScene(targetScene)
+    print("ReInitTargetScene: " .. targetScene)
+    
+    if podBehaviour == nil then
+        print("ERROR: PodBehaviour not found")
+        return
+    end
+
+    sitePod = podBehaviour:GetPodInScene(targetScene)
+
+    if sitePod == nil then
+        print("ERROR: No PodComponent found in target scene")
+        return
+    end
+
+    targetDrone = sitePod:GetDroneNode()
+    if targetDrone == nil then
+        print("ERROR: targetDrone not found")
+        return
+    end
+    
+    local siteCamera = targetDrone:GetCameraComponent()
+
+    if monitorScreenMesh == nil then
+        print("ERROR: monitorScreenMesh not found")
+        return
+    end
+
+    if GameFlags.GetGameEnd() then
+        droneDead = true
+        return
+    end
+
+    monitorScreenMesh:ShowCamera(siteCamera, "siteCamera")
+end
+
+function OnStart()
+    InteractableSystem.RegisterInteractable(self)
+
+    OnSpawn()
+end
+
 function OnUpdate(dt)
-    print(GameFlags.GetGameEnd())
     if podBehaviour == nil then
         podBehaviour = self:GetPodBehaviour()
     end
+
     UpdateCameraTransition(dt)
     UpdateReturn(dt)
+    
     if podBehaviour:GetTransitionTimer() > 0 then
         isLoading = true
     else
         if isLoading == true then
             isLoading = false
+
             PodSounds.SetIsTraveling(false)
             movementModifiers.SetDroneLock(true)
+
             if pod == nil then
-                print("pod = nil")
+                print("ERROR: pod not found")
                 return
             end
+
             local targetScene = pod:GetTargetSceneName()
-            print("Target scene:", targetScene)
 
             if podBehaviour == nil then
                 print("ERROR: PodBehaviour not found")
@@ -300,7 +340,6 @@ function OnUpdate(dt)
             end
 
             sitePod = podBehaviour:GetPodInScene(targetScene)
-            print("SitePod:", sitePod)
 
             if sitePod == nil then
                 print("ERROR: No PodComponent found in target scene")
@@ -308,17 +347,23 @@ function OnUpdate(dt)
             end
 
             targetDrone = sitePod:GetDroneNode()
-            print("target dron:", targetDrone)
-            local siteCamera = targetDrone:GetCameraComponent()
-            print("siteCamera", siteCamera)
-            if monitorScreenMesh == nil then
-                print("monitorScreenMesh nil")
+            if targetDrone == nil then
+                print("ERROR: targetDrone not found")
                 return
             end
+            
+            local siteCamera = targetDrone:GetCameraComponent()
+
+            if monitorScreenMesh == nil then
+                print("ERROR: monitorScreenMesh not found")
+                return
+            end
+
             if GameFlags.GetGameEnd() then
                 droneDead = true
                 return
             end
+
             monitorScreenMesh:ShowCamera(siteCamera, "siteCamera")
         end
     end
@@ -326,10 +371,10 @@ function OnUpdate(dt)
     if PodButtonSystem.IsGoingUp() then
         if isLoading == false then
             --going up to boat
-            print("going up to boat")
             if droneDead == false then
                 monitorScreenMesh:StopShowingCamera()
             end
+
             PodSounds.SetIsTraveling(true)
             sitePod:OnTransitionFromThisPod()
             PodButtonSystem.SetGoingUp(false)
@@ -343,6 +388,7 @@ function OnUpdate(dt)
         GameFlags.SetEndingTriggered(false)
         GameFlags.SetGameEnd(true)
     end
+
     if targetDrone == nil or sitePod == nil then
         return
     end
@@ -355,10 +401,10 @@ function OnUpdate(dt)
     local dronePos = targetDrone:GetTransform():GetPosition(TransformSpace.World)
     local podPos = podNode:GetTransform():GetPosition(TransformSpace.World)
     local distance = GLM.V3Length(GLM.V3Sub(dronePos, podPos))
-    if distance < siteReturnDistance then
+
+    if distance < siteReturnDistance and not isTransitioning then
         PodButtonSystem.SetCanEnterPod(true)
         if Input:KeyPressed(Key.E) then
-            print("Return key pressed, distance:", distance)
             StartReturn()
         end
     else
@@ -369,17 +415,15 @@ end
 
 function OnDestroy()
     InteractableSystem.UnregisterInteractable(self)
-    print("PodMonitor OnDestroy: Interactable unregistered")
 end
 
 function OnTrigger(dt, node)
-    print("PodMonitor OnTrigger")
+    print("OnTrigger called in PodMonitor")
 
     if isTransitioning or isReturning or isLoading or GameFlags.GetGameEnd() then
         return
     end
     currentPlayer = node
-    print("PodMonitor: Tracy zone started")
 
     if pod == nil then
         print("ERROR: PodComponent not found")
@@ -387,17 +431,11 @@ function OnTrigger(dt, node)
     end
 
     -- Get camera node
-    print("Searching for Camera child")
-
     local children = node:GetChildren()
-    print("Children:", children)
 
     for index, value in ipairs(children) do
-        print("Child", index, ":", value:GetName())
-
         if value:GetName() == "Camera" then
             cameraNode = value
-            print("Camera node found:", cameraNode)
             break
         end
     end
@@ -408,20 +446,16 @@ function OnTrigger(dt, node)
     end
 
     cameraTransform = cameraNode:GetTransform()
-    print("Camera transform:", cameraTransform)
 
     -- Store starting and target transforms
     local monitorTransform = self:GetTransform()
-    print("Monitor transform:", monitorTransform)
 
     startPosition = cameraTransform:GetPosition(TransformSpace.World)
-    print("Camera start position:", startPosition)
     
     originalLocalPosition = cameraTransform:GetPosition(TransformSpace.Local)
     originalLocalRotation = cameraTransform:GetRotation(TransformSpace.Local)
 
     targetPosition = monitorTransform:GetPosition(TransformSpace.World)
-    print("Monitor target position:", targetPosition)
 
     startPosition = cameraTransform:GetPosition(TransformSpace.World)
 
@@ -440,15 +474,13 @@ function OnTrigger(dt, node)
 
     targetPosition = GLM.V3Add(monitorPos, GLM.V3MulF(normal, stopDistance))
     lookDirection = GLM.V3MulF(normal, -1.0)
-    print("Starting camera transition")
 
     movementModifiers.SetCameraLock(true)
 
     StartCameraTransition()
 
-    print("PodMonitor OnTrigger completed")
-
 end
+
 
 function RenderUI()
 end

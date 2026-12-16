@@ -128,10 +128,8 @@ function UpgradeRecipes.SetUpgradeCrafted(pb, upgradeName, owned)
             pb:SetPressureLevel(2)
         end
     elseif upgradeName == "PressureUpgrade2" then
-        print("Set pressure2")
         pb:SetPressureLevel(5)
     elseif upgradeName == "BombUpgrade" then
-        print("Bomba")
     end
 
 end

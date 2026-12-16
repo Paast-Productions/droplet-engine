@@ -159,7 +159,6 @@ end
 --
 
 function OnStart()
-    print("New Drone_movement")
 	trans = self:GetTransform()
     moveSpeed = 2.5
     mouseSmoothTime = 0.050

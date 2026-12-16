@@ -25,14 +25,12 @@ function OnUpdate(dt)
         end
 
         if (engineIndicators[1] == nil or engineIndicators[2] == nil) then
-            print("here")
             return
         end
     end
 
     -- Initialise the engine indicator to be ON (happens once)
     if (GameFlags.GetEngineRepairStatus() == false and updates[1] == false) then
-        print("HERE")
 
         engineIndicators[1]:SetActiveSelf(true)
         engineIndicators[2]:SetActiveSelf(false)
@@ -41,7 +39,6 @@ function OnUpdate(dt)
 
     -- Turn engine indicator OFF (happens once)
     if (GameFlags.GetEngineRepairStatus() == true and updates[2] == false) then
-        print("HERE 2")
         engineIndicators[1]:SetActiveSelf(false)
         engineIndicators[2]:SetActiveSelf(true)
         updates[2] = true

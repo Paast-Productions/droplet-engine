@@ -45,14 +45,11 @@ function OnTrigger(dt, node)
 
         if pb:CountItem(InventoryType.Player, woodId) >= 5 then
 
-            print("Used 5 wood and repaired engine part")
 
             pb:RemoveItem(InventoryType.Player, woodId, 5)
             pb:RemoveItem(InventoryType.Player, brokenPartId, 1)
             pb:AddItem(InventoryType.Player, repairedPartId, 1)
 
-        else
-            print("Not enough wood")
         end
 
     else

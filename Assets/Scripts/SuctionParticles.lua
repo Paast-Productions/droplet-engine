@@ -26,8 +26,6 @@ function SuctionParticles.Initialize(node, child, range)
     local currentPosition = trans:GetPosition(TransformSpace.World)
     local forward = playerNode:GetTransform():GetForward(TransformSpace.World)
 
-    print("range", spawnOffset)
-    print("forward", forward.x, forward.y, forward.z)
     spawnPosition = Vec3.new(
         currentPosition.x + forward.x * spawnOffset,
         currentPosition.y + forward.y * spawnOffset,
