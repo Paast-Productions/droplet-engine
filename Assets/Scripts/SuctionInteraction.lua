@@ -2,6 +2,7 @@
 local suctionSystem = require("SuctionSystem")
 local suctionParticles = require("SuctionParticles")
 local pickedUpItem = require("PickedUpItem")
+local MovementModifiers = require("MovementModifiers")
 local scene
 
 local interactionRange = 8.0
@@ -312,6 +313,9 @@ function OnStart()
 end
 
 function OnUpdate(dt)
+    if MovementModifiers.GetDroneLock() == true then
+        return
+    end
     UpdateSuctionSound()
 
     if not Input:MouseHeld(Mouse.LMB) then
