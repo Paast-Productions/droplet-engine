@@ -2939,94 +2939,6 @@
                 ]
             },
             "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "alignment": 1,
-                                "anchor": 1,
-                                "displayText": "! WARNING !\nCRITICAL PRESSURE LIMIT REACHED",
-                                "emSize": 0.5,
-                                "fontGUID": 4747963063066069149,
-                                "lineHeight": 1.0,
-                                "spacing": 1.0,
-                                "textColor": [
-                                    0.6629834175109863,
-                                    0.014651559293270111,
-                                    0.014651559293270111,
-                                    1.0
-                                ]
-                            },
-                            "id": 1,
-                            "type": "TextComponent"
-                        }
-                    ],
-                    "drawLayer": 8,
-                    "id": 1041,
-                    "name": "TextElement",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            15.759149551391602
-                        ],
-                        "rotation": [
-                            -4.371145223558415e-08,
-                            0.0,
-                            1.0,
-                            0.0
-                        ],
-                        "scale": [
-                            2.878000020980835,
-                            2.877997398376465,
-                            2.877997398376465
-                        ]
-                    },
-                    "worldSpace": false
-                }
-            ],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "data": "",
-                        "filepath": "PressureUI.lua"
-                    },
-                    "id": 1,
-                    "type": "ScriptComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 1040,
-            "name": "PressureWarning",
-            "transform": {
-                "position": [
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
-                    0.0
-                ],
-                "scale": [
-                    1.0,
-                    1.0,
-                    1.0
-                ]
-            },
-            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
@@ -3064,7 +2976,7 @@
                     1920,
                     1080
                 ],
-                "targetId": 968604444615119727
+                "targetId": 1109589304083237612
             },
             "id": 1,
             "type": "CameraComponent"
@@ -3105,7 +3017,7 @@
         }
     ],
     "drawLayer": 16,
-    "id": 1381,
+    "id": 264,
     "name": "Orthographic drone HUD",
     "transform": {
         "position": [
