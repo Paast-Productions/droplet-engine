@@ -2622,6 +2622,20 @@ void LuaBindings::RegisterImGui(sol::state_view p_luaState)
 		);
 
 		imgui.set_function(
+			"InputTextMultiline",
+			[](const std::string &p_label, std::string p_text, sol::optional<ImVec2> p_size)
+			{
+				ImVec2 size = p_size.value_or(ImVec2(0.0f, 0.0f));
+				bool changed = ImGui::InputTextMultiline(
+					p_label.c_str(),
+					&p_text,
+					size
+				);
+				return std::make_tuple(std::move(p_text), changed);
+			}
+		);
+
+		imgui.set_function(
 			"Separator",
 			[]()
 			{
