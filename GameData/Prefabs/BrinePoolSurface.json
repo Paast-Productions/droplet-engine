@@ -219,7 +219,7 @@
                     "type": "ScriptComponent"
                 }
             ],
-            "drawLayer": 2,
+            "drawLayer": 128,
             "id": 22,
             "name": "BrineHazard",
             "transform": {
@@ -245,7 +245,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 0,
             "components": [
                 {
                     "active": true,
@@ -265,7 +265,7 @@
                     "type": "LightComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 2,
             "id": 23,
             "name": "Glow",
             "transform": {
@@ -277,28 +277,28 @@
                 "rotation": [
                     1.0,
                     0.0,
-                    -3.725290298461914e-08,
+                    -3.725292785361489e-08,
                     0.0
                 ],
                 "scale": [
+                    0.049280572682619095,
                     1.0,
-                    1.0,
-                    1.0000008344650269
+                    0.05643746256828308
                 ]
             },
             "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 64,
     "components": [],
-    "drawLayer": 1,
-    "id": 18,
+    "drawLayer": 128,
+    "id": 16620,
     "name": "BrinePoolSurface",
     "transform": {
         "position": [
-            151.67218017578125,
-            -63.825889587402344,
-            240.0719757080078
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,

@@ -5,20 +5,743 @@
         0.0
     ],
     "name": "PodScene",
-    "octreeExt": 100.0,
-    "octreeMaxDepth": 6,
-    "octreeMaxNodes": 32,
+    "octreeExt": 10.0,
+    "octreeMaxDepth": 2,
+    "octreeMaxNodes": 8,
     "roots": [
         {
             "active": true,
             "children": [
                 {
                     "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 5121821445021654134,
+                                                "fsName": "Light.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Dive_Button_Panel_Up_Button",
+                                                "meshGUID": 10887746034569240971,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "PodControls",
+                                                "textureGUID": 1704392341138977716,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 10414,
+                                    "name": "Button Up",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 5121821445021654134,
+                                                "fsName": "Light.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Dive_Button_Panel_Down_Button",
+                                                "meshGUID": 4160102955947918536,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "PodControls",
+                                                "textureGUID": 1704392341138977716,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 10415,
+                                    "name": "Button Down",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": null,
+                                            "id": 1,
+                                            "type": "InteractableComponent"
+                                        },
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "data": "",
+                                                "filepath": "PodButton.lua"
+                                            },
+                                            "id": 2,
+                                            "type": "ScriptComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 10416,
+                                    "name": "ButtonInteraction",
+                                    "transform": {
+                                        "position": [
+                                            -0.006719321012496948,
+                                            0.7637158632278442,
+                                            0.9751691818237305
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            0.3980841338634491,
+                                            1.3101980686187744,
+                                            0.8641334772109985
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Dive_Button_Panel",
+                                        "meshGUID": 17802790710848415372,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "PodControls",
+                                        "textureGUID": 1704392341138977716,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 10413,
+                            "name": "Dive Panel",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [
+                                        {
+                                            "active": true,
+                                            "children": [],
+                                            "collisionLayerMask": 1,
+                                            "components": [
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "colorOverrideEnabled": false,
+                                                        "effectStrengthOverrideEnabled": false,
+                                                        "fs": 0,
+                                                        "fsName": "",
+                                                        "gs": 0,
+                                                        "gsName": "",
+                                                        "materialDisplayName": "",
+                                                        "materialGUID": 0,
+                                                        "meshDisplayName": "Drone_Camera_Monitor_Screen",
+                                                        "meshGUID": 14897551395876017893,
+                                                        "tcs": 0,
+                                                        "tcsName": "",
+                                                        "tes": 0,
+                                                        "tesName": "",
+                                                        "textureDisplayName": "Black",
+                                                        "textureGUID": 12198342428369187073,
+                                                        "textureIsRenderTarget": false,
+                                                        "transparent": false,
+                                                        "vs": 7809030845991192100,
+                                                        "vsName": "Base.VS"
+                                                    },
+                                                    "id": 1,
+                                                    "type": "MeshComponent"
+                                                }
+                                            ],
+                                            "drawLayer": 1,
+                                            "id": 10419,
+                                            "name": "MonitorScreen",
+                                            "transform": {
+                                                "position": [
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "rotation": [
+                                                    1.0,
+                                                    0.0,
+                                                    0.0,
+                                                    0.0
+                                                ],
+                                                "scale": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ]
+                                            },
+                                            "worldSpace": false
+                                        },
+                                        {
+                                            "active": true,
+                                            "children": [],
+                                            "collisionLayerMask": 1,
+                                            "components": [
+                                                {
+                                                    "active": true,
+                                                    "data": null,
+                                                    "id": 1,
+                                                    "type": "InteractableComponent"
+                                                },
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "data": "",
+                                                        "filepath": "PodMonitor.lua"
+                                                    },
+                                                    "id": 2,
+                                                    "type": "ScriptComponent"
+                                                }
+                                            ],
+                                            "drawLayer": 1,
+                                            "id": 10420,
+                                            "name": "InteractNode",
+                                            "transform": {
+                                                "position": [
+                                                    0.8703934550285339,
+                                                    1.2326630353927612,
+                                                    0.0
+                                                ],
+                                                "rotation": [
+                                                    0.9981613755226135,
+                                                    0.0,
+                                                    0.0,
+                                                    -0.06061311438679695
+                                                ],
+                                                "scale": [
+                                                    0.13099971413612366,
+                                                    0.8289538025856018,
+                                                    0.3829999566078186
+                                                ]
+                                            },
+                                            "worldSpace": false
+                                        }
+                                    ],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 5121821445021654134,
+                                                "fsName": "Light.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Drone_Camera_Monitor",
+                                                "meshGUID": 1727540110432887223,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "PodControls",
+                                                "textureGUID": 1704392341138977716,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 10418,
+                                    "name": "Drone Monitor",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.3329999446868896
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 5121821445021654134,
+                                                "fsName": "Light.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Drone_Control_Keyboard",
+                                                "meshGUID": 231537602037856420,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "PodControls",
+                                                "textureGUID": 1704392341138977716,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 10421,
+                                    "name": "Keyboard",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 5121821445021654134,
+                                                "fsName": "Light.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Drone_Control_Joystick",
+                                                "meshGUID": 491672134965601999,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "PodControls",
+                                                "textureGUID": 1704392341138977716,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 10422,
+                                    "name": "Joystick",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [],
+                            "drawLayer": 1,
+                            "id": 10417,
+                            "name": "Drone Control",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    0.8933102488517761,
+                                                    0.6372548937797546
+                                                ],
+                                                "innerAngle": 20.0,
+                                                "intensity": 0.5,
+                                                "outerAngle": 30.0,
+                                                "range": 20.0,
+                                                "type": 0
+                                            },
+                                            "id": 2,
+                                            "type": "LightComponent"
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 10424,
+                                    "name": "PointLight",
+                                    "transform": {
+                                        "position": [
+                                            0.0,
+                                            1.9871333837509155,
+                                            0.0
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            0.0
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                }
+                            ],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "colorOverrideEnabled": true,
+                                        "effectStrength": 1.0,
+                                        "effectStrengthOverrideEnabled": true,
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "PodLamp",
+                                        "meshGUID": 12631460672734736476,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "PodLamp",
+                                        "textureGUID": 18386250871942055630,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 10423,
+                            "name": "Pod Lamp",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    0.0,
+                                    0.00016689300537109375
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
                     "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "Pod_Interior",
+                                "meshGUID": 1464719813823980015,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "PodInterior",
+                                "textureGUID": 5956185883982929326,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "friction": 0.20000000298023224,
+                                "gravityFactor": 1.0,
+                                "h": 0.0,
+                                "halfExtentsX": 0.0,
+                                "halfExtentsY": 0.0,
+                                "halfExtentsZ": 0.0,
+                                "layer": 0,
+                                "mass": 1.0,
+                                "meshGUID": 1464719813823980015,
+                                "motionType": 0,
+                                "offsetX": 0.0,
+                                "offsetY": 0.0,
+                                "offsetZ": 0.0,
+                                "r": 0.0,
+                                "restitution": 0.0,
+                                "shapeType": 4
+                            },
+                            "id": 2,
+                            "type": "PhysicsComponent"
+                        }
+                    ],
                     "drawLayer": 1,
-                    "id": 784,
+                    "id": 10412,
                     "name": "Interior",
-                    "prefab": "Interior.json",
                     "transform": {
                         "position": [
                             0.0,
@@ -103,7 +826,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 797,
+                    "id": 10425,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -155,7 +878,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 798,
+                    "id": 10426,
                     "name": "PodTransitionSound",
                     "transform": {
                         "position": [
@@ -184,8 +907,10 @@
                     "active": true,
                     "data": {
                         "bufferTime": 0.5,
+                        "deathUI": 10429,
                         "hasTransitionPeriod": true,
-                        "player": 799,
+                        "monitor": 10420,
+                        "player": 10427,
                         "reach": 1.0,
                         "targetSceneName": "BoatScene",
                         "timeToCloseDoor": 0.5,
@@ -196,7 +921,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 783,
+            "id": 10411,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -240,9 +965,9 @@
                                     ]
                                 },
                                 "clearColor": [
-                                    0.0,
-                                    0.0,
-                                    0.30000001192092896,
+                                    0.12156862765550613,
+                                    0.10980392247438431,
+                                    0.10588235408067703,
                                     1.0
                                 ],
                                 "debugDraw": false,
@@ -254,7 +979,7 @@
                                     2560,
                                     1440
                                 ],
-                                "targetId": 2503704897794008716
+                                "targetId": 4059114988524607403
                             },
                             "id": 1,
                             "type": "CameraComponent"
@@ -270,7 +995,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 800,
+                    "id": 10428,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -352,7 +1077,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 799,
+            "id": 10427,
             "name": "Player",
             "transform": {
                 "position": [
@@ -370,6 +1095,297 @@
                     1.0,
                     1.0,
                     1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 8,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 1,
+                                "anchor": 1,
+                                "displayText": "!!                 !!",
+                                "emSize": 0.125,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 0.8999999761581421,
+                                "textColor": [
+                                    1.0,
+                                    0.3093922734260559,
+                                    0.3093922734260559,
+                                    1.0
+                                ]
+                            },
+                            "id": 2,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 16,
+                    "id": 10430,
+                    "name": "ConnectionLostText",
+                    "transform": {
+                        "position": [
+                            0.0007476806640625,
+                            0.13957345485687256,
+                            1.4761810302734375
+                        ],
+                        "rotation": [
+                            1.910685253406468e-15,
+                            -4.371138828673793e-08,
+                            1.0,
+                            -4.371138828673793e-08
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 8,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 1,
+                                "anchor": 1,
+                                "displayText": "Retrieving Drone...",
+                                "emSize": 0.10000000149011612,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
+                                "textColor": [
+                                    0.6464087963104248,
+                                    0.6464087963104248,
+                                    0.6464087963104248,
+                                    1.0
+                                ]
+                            },
+                            "id": 2,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 16,
+                    "id": 10431,
+                    "name": "RetrievingDroneText",
+                    "transform": {
+                        "position": [
+                            0.0007781982421875,
+                            -0.019510328769683838,
+                            1.4761276245117188
+                        ],
+                        "rotation": [
+                            -4.1635695424702135e-07,
+                            -4.371148065729358e-08,
+                            1.0,
+                            -4.371134565417378e-08
+                        ],
+                        "scale": [
+                            0.6799983978271484,
+                            0.6800000071525574,
+                            0.6799975633621216
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 8,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    0.14215683937072754,
+                                    0.14215683937072754,
+                                    0.14215683937072754,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 1781302864085332600,
+                                "fsName": "Color.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "Plane",
+                                "meshGUID": 10065599574837318982,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "White",
+                                "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 16,
+                    "id": 10432,
+                    "name": "DeathBackground",
+                    "transform": {
+                        "position": [
+                            0.0003509521484375,
+                            -8.165836334228516e-06,
+                            1.5000076293945313
+                        ],
+                        "rotation": [
+                            0.7068625092506409,
+                            -0.70735102891922,
+                            1.8709078730694273e-09,
+                            -1.869459920200711e-09
+                        ],
+                        "scale": [
+                            1.7777754068374634,
+                            0.11111097037792206,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 8,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 1,
+                                "anchor": 1,
+                                "displayText": "Connection Lost",
+                                "emSize": 0.125,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 0.8999999761581421,
+                                "textColor": [
+                                    1.0,
+                                    0.3093922734260559,
+                                    0.3093922734260559,
+                                    1.0
+                                ]
+                            },
+                            "id": 2,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 16,
+                    "id": 10433,
+                    "name": "ConnectionLost1Text",
+                    "transform": {
+                        "position": [
+                            0.000762939453125,
+                            0.13957339525222778,
+                            1.4761734008789063
+                        ],
+                        "rotation": [
+                            -7.823111047855491e-08,
+                            -4.3711398944878965e-08,
+                            1.0,
+                            -4.371139183945161e-08
+                        ],
+                        "scale": [
+                            0.9999998211860657,
+                            1.0,
+                            1.000000238418579
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 8,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 45.0,
+                            "orthographic": true,
+                            "orthographicHeight": 1.0,
+                            "planes": [
+                                1.0,
+                                2.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.03921568766236305,
+                            0.03921568766236305,
+                            0.03921568766236305,
+                            1.0
+                        ],
+                        "debugDraw": false,
+                        "drawLayerMask": 16,
+                        "overlayCameras": [],
+                        "postEffects": [
+                            {
+                                "amount": 0.20000000298023224,
+                                "effect": "Noise"
+                            },
+                            {
+                                "amount": 1.0,
+                                "effect": "Crt"
+                            }
+                        ],
+                        "priority": 1,
+                        "resolution": [
+                            1920,
+                            1080
+                        ],
+                        "targetId": 7982032041842968993
+                    },
+                    "id": 1,
+                    "type": "CameraComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "DeathScreen.lua"
+                    },
+                    "id": 3,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 16,
+            "id": 10429,
+            "name": "DeathScreen",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    -1.4081563222134719e-06,
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "scale": [
+                    1.000002384185791,
+                    1.0,
+                    1.000002384185791
                 ]
             },
             "worldSpace": false

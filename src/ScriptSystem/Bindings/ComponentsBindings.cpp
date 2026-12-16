@@ -1238,7 +1238,17 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
         "GetPlayerNode", &Scene::PodComponent::GetPlayerNodeShared,
         "GetDroneNode", &Scene::PodComponent::GetDroneNodeShared,
         "GetOwner", &Scene::PodComponent::GetOwner,
-        "OnTransitionFromThisPod", &Scene::PodComponent::OnTransitionFromThisPod
+        "OnTransitionFromThisPod", &Scene::PodComponent::OnTransitionFromThisPod,
+		"TriggerDeath", [](Scene::PodComponent &component, Scene::Node *drone)
+		{
+			if (drone == nullptr)
+			{
+				return;
+			}
+            
+			component.TriggerDeath(drone->shared_from_this());
+		},
+		"TriggerRespawn", &Scene::PodComponent::TriggerRespawn
     );
 
     LuaClassDefinition classDef;
@@ -1248,7 +1258,11 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
     {
         { "GetTargetSceneName", "string", {} },
         { "GetPlayerNode", "Node", {} },
-        { "GetDroneNode", "Node", {} }
+        { "GetDroneNode", "Node", {} },
+		{ "GetOwner", "Node",{} },
+		{ "OnTransitionFromThisPod", "void",{} },
+        { "TriggerDeath", "void",{{"drone","Node"}} },
+		{ "TriggerRespawn", "void",{} }
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
@@ -1339,11 +1353,11 @@ void Bindings::RegisterPodBehaviour(sol::state_view p_luaState)
 
     classDef.functions =
     {
-        { "GetPodInScene", "PodComponent", {} },
+        { "GetPodInScene", "PodComponent", { {"p_sceneName", "string"} }},
         { "IsTransitioningToBoat", "bool", {} },
         { "SetTransitioningToBoat", "void", {{"value", "bool"}} },
         { "GetTransitionTime", "float", {} },
-        { "GetTransitationTimer", "float", {} },
+        { "GetTransitionTimer", "float", {} }
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

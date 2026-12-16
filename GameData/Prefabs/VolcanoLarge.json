@@ -86,40 +86,6 @@
             "collisionLayerMask": 256,
             "components": [
                 {
-                    "active": false,
-                    "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 4700928726894490275,
-                        "fsName": "Screen.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Cube",
-                        "meshGUID": 17470227938033865898,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "White",
-                        "textureGUID": 13855953862202670664,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
-                {
                     "active": true,
                     "data": {
                         "collisionLayerMask": 32,
@@ -127,7 +93,7 @@
                         "numObb": 1,
                         "numSphere": 0,
                         "obbExtX0": 7.0,
-                        "obbExtY0": 28.0,
+                        "obbExtY0": 35.0,
                         "obbExtZ0": 7.0,
                         "obbOffX0": 0.0,
                         "obbOffY0": 0.0,
@@ -157,7 +123,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"outsideTemp\":150,\"damageScaling\":7,\"temperatureChangeRate\":5,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15}",
+                        "data": "{\"outsideTemp\":150,\"inactiveTimeMin\":0,\"temperatureChangeRate\":5,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMax\":0,\"activeTimeMax\":7,\"damageScaling\":7,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":7}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -181,13 +147,13 @@
                     "type": "AudioEmitterComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 128,
             "id": 1752,
             "name": "Heat",
             "transform": {
                 "position": [
                     0.0,
-                    28.0,
+                    35.0,
                     0.0
                 ],
                 "rotation": [
@@ -207,7 +173,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 64,
             "components": [
                 {
                     "active": true,
@@ -245,10 +211,19 @@
                             },
                             {
                                 "color": [
-                                    0.03921568766236305,
-                                    0.03921568766236305,
-                                    0.03921568766236305,
+                                    0.05098039284348488,
+                                    0.05098039284348488,
+                                    0.05098039284348488,
                                     1.0
+                                ],
+                                "time": 0.8909657597541809
+                            },
+                            {
+                                "color": [
+                                    0.0235294122248888,
+                                    0.0235294122248888,
+                                    0.0235294122248888,
+                                    0.0
                                 ],
                                 "time": 1.0
                             }
@@ -256,11 +231,11 @@
                         "coneAngle": 25.0,
                         "direction": [
                             0.0,
-                            1.0,
-                            0.0
+                            0.0,
+                            1.0
                         ],
                         "directionMode": 1,
-                        "directionSpread": 14.0,
+                        "directionSpread": 10.0,
                         "duration": 5.0,
                         "emissionRate": 10.0,
                         "emissionRateOverDistance": 0.0,
@@ -268,7 +243,7 @@
                             5.0,
                             15.0
                         ],
-                        "emissionShape": 0,
+                        "emissionShape": 5,
                         "fsDisplayName": "Particle.FS",
                         "fsGUID": 1836046263311467133,
                         "gravityModifier": 0.0,
@@ -329,7 +304,7 @@
                             1.0,
                             1.0
                         ],
-                        "shapeRadius": 1.0,
+                        "shapeRadius": 2.0,
                         "sheetColumns": 1,
                         "sheetRows": 1,
                         "simulationSpace": 1,
@@ -367,8 +342,8 @@
                             "type": 0
                         },
                         "sizeRange": [
-                            0.699999988079071,
-                            1.100000023841858
+                            0.5,
+                            1.25
                         ],
                         "sortIterations": 10,
                         "speedRange": [
@@ -408,7 +383,7 @@
                         "transparent": true,
                         "turbulenceFrequency": 1.0,
                         "turbulenceStrength": 0.0,
-                        "updateRate": 0.0,
+                        "updateRate": 45.0,
                         "velocityOverLifetime": {
                             "points": [
                                 {
@@ -449,7 +424,7 @@
                     "type": "ParticleEmitterComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 4,
             "id": 1753,
             "name": "Particles",
             "transform": {
@@ -459,9 +434,9 @@
                     0.0
                 ],
                 "rotation": [
-                    1.0,
-                    0.0,
-                    0.0,
+                    0.7071068286895752,
+                    -0.7071068286895752,
+                    -0.0,
                     0.0
                 ],
                 "scale": [
@@ -475,7 +450,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 64,
             "components": [
                 {
                     "active": true,
@@ -495,7 +470,7 @@
                     "type": "LightComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 2,
             "id": 1754,
             "name": "Light",
             "transform": {
@@ -519,14 +494,14 @@
             "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 0,
     "components": [],
-    "drawLayer": 1,
-    "id": 1750,
+    "drawLayer": 128,
+    "id": 5575,
     "name": "VolcanoLarge",
     "transform": {
         "position": [
-            28.0,
+            0.0,
             0.0,
             0.0
         ],

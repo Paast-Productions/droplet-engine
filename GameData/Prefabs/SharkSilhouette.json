@@ -178,7 +178,7 @@
                                             "type": "MeshComponent"
                                         }
                                     ],
-                                    "drawLayer": 1,
+                                    "drawLayer": 1024,
                                     "id": 577,
                                     "name": "TailUpper",
                                     "transform": {
@@ -239,7 +239,7 @@
                                     "type": "MeshComponent"
                                 }
                             ],
-                            "drawLayer": 1,
+                            "drawLayer": 1024,
                             "id": 576,
                             "name": "BodyLower",
                             "transform": {
@@ -300,7 +300,7 @@
                             "type": "MeshComponent"
                         }
                     ],
-                    "drawLayer": 1,
+                    "drawLayer": 1024,
                     "id": 575,
                     "name": "BodyUpper",
                     "transform": {
@@ -361,7 +361,7 @@
                     "type": "MeshComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 1024,
             "id": 574,
             "name": "Head",
             "transform": {
@@ -397,8 +397,8 @@
             "type": "ScriptComponent"
         }
     ],
-    "drawLayer": 1,
-    "id": 573,
+    "drawLayer": 1024,
+    "id": 16467,
     "name": "SharkSilhouette",
     "transform": {
         "position": [

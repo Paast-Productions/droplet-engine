@@ -19,7 +19,8 @@ public enum Effect
     MeasureLuminance, // compute shader only (cMeasureLuminance)
     ApplyExposure,    // compute shader only (cApplyExposure); amount: target brightness relative to mid grey
     Noise,
-    Crt
+    Crt,
+    Fade
 }
 
 // parameters used for post-processing (update as needed)
@@ -130,7 +131,17 @@ public float4 apply(float4 color, float2 uv, Parameters parameters)
         {
             return float4(crt(uv, color.rgb, parameters.time));
         }
+        
+        case Effect::Fade:
+        {
+            
+            float fade = saturate(parameters.amount);
 
+            float3 result = lerp(color.rgb, float3(0.0, 0.0, 0.0), fade);
+
+            return float4(result, 1.0);
+        }
+        
         case Effect::Passthrough:
         default:
             return color;

@@ -7,7 +7,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 0,
                     "components": [
                         {
                             "active": true,
@@ -27,50 +27,43 @@
                             "type": "LightComponent"
                         }
                     ],
-                    "drawLayer": 1,
+                    "drawLayer": 2,
                     "id": 1169,
                     "name": "light",
                     "transform": {
                         "position": [
                             0.0,
+                            -7.814168930053711e-05,
+                            -0.0001983642578125
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
                             0.0,
                             0.0
                         ],
-                        "rotation": [
-                            0.9999998807907104,
-                            8.564133895561099e-05,
-                            0.0006355224759317935,
-                            5.1215817364891336e-08
-                        ],
                         "scale": [
-                            1.0000001192092896,
+                            1.0000864267349243,
                             1.0,
-                            1.0000001192092896
+                            1.0000864267349243
                         ]
                     },
                     "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 64,
             "components": [
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Eye",
                         "meshGUID": 7961923086477388643,
                         "tcs": 0,
@@ -117,7 +110,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 0,
                     "components": [
                         {
                             "active": true,
@@ -137,7 +130,7 @@
                             "type": "LightComponent"
                         }
                     ],
-                    "drawLayer": 1,
+                    "drawLayer": 2,
                     "id": 1171,
                     "name": "light",
                     "transform": {
@@ -161,26 +154,19 @@
                     "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 64,
             "components": [
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Eye",
                         "meshGUID": 7961923086477388643,
                         "tcs": 0,
@@ -224,18 +210,12 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 132,
             "components": [
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.5,
-                            1.5,
-                            1.5,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
+                        "colorOverrideEnabled": false,
                         "effectStrengthOverrideEnabled": false,
                         "fs": 0,
                         "fsName": "",
@@ -286,7 +266,7 @@
         {
             "active": false,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 68,
             "components": [
                 {
                     "active": true,
@@ -389,7 +369,7 @@
                         "particleSheet": false,
                         "playOnAwake": true,
                         "randomSeed": 220246503,
-                        "randomSeedEachPlay": false,
+                        "randomSeedEachPlay": true,
                         "randomizeEmissionRate": false,
                         "rotationOverLifetime": {
                             "points": [
@@ -512,7 +492,7 @@
                         "transparent": true,
                         "turbulenceFrequency": 1.0,
                         "turbulenceStrength": 0.0,
-                        "updateRate": 0.0,
+                        "updateRate": 60.0,
                         "velocityOverLifetime": {
                             "points": [
                                 {
@@ -572,7 +552,7 @@
                     "type": "ScriptComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 4,
             "id": 1173,
             "name": "Goo",
             "transform": {
@@ -598,7 +578,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 64,
+            "collisionLayerMask": 0,
             "components": [
                 {
                     "active": true,
@@ -618,12 +598,12 @@
                     "type": "LightComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 2,
             "id": 1174,
             "name": "light",
             "transform": {
                 "position": [
-                    -0.006195068359375,
+                    -40.60884094238281,
                     0.2666240334510803,
                     0.4312763214111328
                 ],
@@ -644,7 +624,7 @@
         {
             "active": false,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 80,
             "components": [
                 {
                     "active": true,
@@ -719,7 +699,7 @@
                         "inheritVelocity": 0.4699999988079071,
                         "lifetimeRange": [
                             1.0,
-                            3.2249999046325684
+                            1.5750000476837158
                         ],
                         "looping": false,
                         "maxParticles": 1055,
@@ -727,7 +707,7 @@
                         "particleSheet": false,
                         "playOnAwake": false,
                         "randomSeed": 220246503,
-                        "randomSeedEachPlay": false,
+                        "randomSeedEachPlay": true,
                         "randomizeEmissionRate": false,
                         "rotationOverLifetime": {
                             "points": [
@@ -856,8 +836,8 @@
                         ],
                         "sortIterations": 10,
                         "speedRange": [
-                            5.0,
-                            5.0
+                            12.300000190734863,
+                            12.300000190734863
                         ],
                         "startColorMode": 1,
                         "startColorRange": [
@@ -892,7 +872,7 @@
                         "transparent": true,
                         "turbulenceFrequency": 1.0,
                         "turbulenceStrength": 0.0,
-                        "updateRate": 0.0,
+                        "updateRate": 75.0,
                         "velocityOverLifetime": {
                             "points": [
                                 {
@@ -994,8 +974,12 @@
                         "collisionLayerMask": 64544,
                         "numAabb": 0,
                         "numObb": 0,
-                        "numSphere": 0,
-                        "scaleTriggersWithNode": true
+                        "numSphere": 1,
+                        "scaleTriggersWithNode": true,
+                        "sphereOffX0": 0.0,
+                        "sphereOffY0": 0.0,
+                        "sphereOffZ0": 0.0,
+                        "sphereRadZ0": 2.5
                     },
                     "id": 3,
                     "type": "TriggerComponent"
@@ -1027,14 +1011,14 @@
                     "type": "AudioEmitterComponent"
                 }
             ],
-            "drawLayer": 1,
-            "id": 1175,
+            "drawLayer": 4,
+            "id": 107,
             "name": "Detonator",
             "transform": {
                 "position": [
-                    0.0,
-                    0.07989501953125,
-                    -0.03331184387207031
+                    -0.014791488647460938,
+                    0.06046485900878906,
+                    -0.05344200134277344
                 ],
                 "rotation": [
                     1.0,
@@ -1043,15 +1027,15 @@
                     0.0
                 ],
                 "scale": [
-                    2.016335964202881,
-                    2.016335964202881,
-                    2.016335964202881
+                    1.0,
+                    1.0,
+                    1.0
                 ]
             },
             "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 132,
     "components": [
         {
             "active": true,
@@ -1095,13 +1079,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1167,
+    "id": 16627,
     "name": "Triggerfish",
     "transform": {
         "position": [
-            -9.274553298950195,
-            16.349775314331055,
-            -24.607492446899414
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,
@@ -1110,9 +1094,9 @@
             0.0
         ],
         "scale": [
-            1.0,
-            1.0,
-            1.0
+            2.0,
+            2.0,
+            2.0
         ]
     },
     "worldSpace": false

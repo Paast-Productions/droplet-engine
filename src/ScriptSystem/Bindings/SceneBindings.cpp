@@ -108,6 +108,7 @@ void Script::Bindings::RegisterScenes(sol::state_view p_luaState, Scene::SceneMa
      
 	p_luaState.new_usertype<Scene::Scene>(
 		"Scene",
+		"GetName", &Scene::Scene::GetName,
 		"RemoveNode",
 		[](Scene::Scene &p_scene, std::weak_ptr<Scene::Node> p_node)
 		{
@@ -181,6 +182,11 @@ void Script::Bindings::RegisterScenes(sol::state_view p_luaState, Scene::SceneMa
 
     classDef.functions =
     {
+		{
+			"GetName",
+			"string",
+			{}
+		},
 	    {
     		"RemoveNode",
 			"void",

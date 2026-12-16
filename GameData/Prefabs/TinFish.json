@@ -4,7 +4,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 132,
             "components": [
                 {
                     "active": true,
@@ -58,7 +58,7 @@
             "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 132,
     "components": [
         {
             "active": true,
@@ -81,13 +81,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1129,
+    "id": 16462,
     "name": "TinFish",
     "transform": {
         "position": [
-            52.0045051574707,
-            -16.253082275390625,
-            89.27439880371094
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             -4.371138828673793e-08,

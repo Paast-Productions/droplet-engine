@@ -4,12 +4,13 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 3,
             "components": [
                 {
                     "active": true,
                     "data": {
                         "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
                         "h": 0.0,
                         "halfExtentsX": 0.5,
                         "halfExtentsY": 0.5,
@@ -29,8 +30,8 @@
                     "type": "PhysicsComponent"
                 }
             ],
-            "drawLayer": 2,
-            "id": 308,
+            "drawLayer": 128,
+            "id": 1534,
             "name": "WhaleMouthHoleWall",
             "transform": {
                 "position": [
@@ -57,9 +58,9 @@
             "children": [
                 {
                     "active": true,
-                    "collisionLayerMask": 1,
-                    "drawLayer": 1,
-                    "id": 310,
+                    "collisionLayerMask": 3,
+                    "drawLayer": 1024,
+                    "id": 1536,
                     "name": "Ribcage",
                     "prefab": "Ribcage.json",
                     "transform": {
@@ -84,16 +85,16 @@
                 },
                 {
                     "active": true,
-                    "collisionLayerMask": 1,
-                    "drawLayer": 1,
-                    "id": 311,
+                    "collisionLayerMask": 3,
+                    "drawLayer": 1024,
+                    "id": 1537,
                     "name": "Ribcage",
                     "prefab": "Ribcage.json",
                     "transform": {
                         "position": [
-                            110.01121520996094,
-                            -4.549387454986572,
-                            166.7424774169922
+                            119.11404418945313,
+                            -4.521364688873291,
+                            168.50469970703125
                         ],
                         "rotation": [
                             -0.4062477648258209,
@@ -111,9 +112,9 @@
                 },
                 {
                     "active": true,
-                    "collisionLayerMask": 1,
-                    "drawLayer": 1,
-                    "id": 312,
+                    "collisionLayerMask": 3,
+                    "drawLayer": 1024,
+                    "id": 1538,
                     "name": "Ribcage",
                     "prefab": "Ribcage.json",
                     "transform": {
@@ -138,35 +139,8 @@
                 },
                 {
                     "active": true,
-                    "collisionLayerMask": 1,
-                    "drawLayer": 1,
-                    "id": 313,
-                    "name": "Ribcage",
-                    "prefab": "Ribcage.json",
-                    "transform": {
-                        "position": [
-                            56.51034164428711,
-                            -24.228296279907227,
-                            100.8227310180664
-                        ],
-                        "rotation": [
-                            0.04055844247341156,
-                            0.9437028169631958,
-                            -0.14311231672763824,
-                            -0.29546383023262024
-                        ],
-                        "scale": [
-                            3.603001832962036,
-                            3.6030189990997314,
-                            3.6029913425445557
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 1024,
                     "components": [
                         {
                             "active": true,
@@ -203,8 +177,8 @@
                             "type": "MeshComponent"
                         }
                     ],
-                    "drawLayer": 1,
-                    "id": 314,
+                    "drawLayer": 1024,
+                    "id": 1539,
                     "name": "BranchPile5",
                     "transform": {
                         "position": [
@@ -229,70 +203,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "color": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "colorOverrideEnabled": true,
-                                "effectStrength": 1.0,
-                                "effectStrengthOverrideEnabled": true,
-                                "fs": 5121821445021654134,
-                                "fsName": "Light.FS",
-                                "gs": 0,
-                                "gsName": "",
-                                "materialDisplayName": "Underwater",
-                                "materialGUID": 8102858456146739519,
-                                "meshDisplayName": "BranchPile4",
-                                "meshGUID": 5447359581123963605,
-                                "tcs": 0,
-                                "tcsName": "",
-                                "tes": 0,
-                                "tesName": "",
-                                "textureDisplayName": "DeadWood",
-                                "textureGUID": 10237492024983445003,
-                                "textureIsRenderTarget": false,
-                                "transparent": false,
-                                "vs": 7809030845991192100,
-                                "vsName": "Base.VS"
-                            },
-                            "id": 1,
-                            "type": "MeshComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 315,
-                    "name": "BranchPile5",
-                    "transform": {
-                        "position": [
-                            47.211551666259766,
-                            -26.10406494140625,
-                            95.408203125
-                        ],
-                        "rotation": [
-                            0.36455628275871277,
-                            -0.04248703643679619,
-                            0.9226128458976746,
-                            -0.11865581572055817
-                        ],
-                        "scale": [
-                            2.0000147819519043,
-                            1.9999988079071045,
-                            2.000011920928955
-                        ]
-                    },
-                    "worldSpace": false
-                },
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 1024,
                     "components": [
                         {
                             "active": true,
@@ -329,8 +240,8 @@
                             "type": "MeshComponent"
                         }
                     ],
-                    "drawLayer": 1,
-                    "id": 316,
+                    "drawLayer": 1024,
+                    "id": 1540,
                     "name": "BranchPile4",
                     "transform": {
                         "position": [
@@ -354,9 +265,9 @@
                 },
                 {
                     "active": true,
-                    "collisionLayerMask": 1,
-                    "drawLayer": 1,
-                    "id": 317,
+                    "collisionLayerMask": 3,
+                    "drawLayer": 1024,
+                    "id": 1541,
                     "name": "Ribcage",
                     "prefab": "Ribcage.json",
                     "transform": {
@@ -381,9 +292,9 @@
                 },
                 {
                     "active": true,
-                    "collisionLayerMask": 1,
-                    "drawLayer": 1,
-                    "id": 318,
+                    "collisionLayerMask": 3,
+                    "drawLayer": 1024,
+                    "id": 1542,
                     "name": "Ribcage",
                     "prefab": "Ribcage.json",
                     "transform": {
@@ -409,7 +320,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 1024,
                     "components": [
                         {
                             "active": true,
@@ -439,8 +350,8 @@
                             "type": "MeshComponent"
                         }
                     ],
-                    "drawLayer": 1,
-                    "id": 319,
+                    "drawLayer": 1024,
+                    "id": 1543,
                     "name": "TreeWood.012",
                     "transform": {
                         "position": [
@@ -468,12 +379,13 @@
                         {
                             "active": true,
                             "children": [],
-                            "collisionLayerMask": 1,
+                            "collisionLayerMask": 10,
                             "components": [
                                 {
                                     "active": true,
                                     "data": {
                                         "friction": 0.20000000298023224,
+                                        "gravityFactor": 1.0,
                                         "h": 0.0,
                                         "halfExtentsX": 0.5,
                                         "halfExtentsY": 0.5,
@@ -493,8 +405,8 @@
                                     "type": "PhysicsComponent"
                                 }
                             ],
-                            "drawLayer": 1,
-                            "id": 321,
+                            "drawLayer": 128,
+                            "id": 1545,
                             "name": "New Node",
                             "transform": {
                                 "position": [
@@ -519,12 +431,13 @@
                         {
                             "active": true,
                             "children": [],
-                            "collisionLayerMask": 1,
+                            "collisionLayerMask": 10,
                             "components": [
                                 {
                                     "active": true,
                                     "data": {
                                         "friction": 0.20000000298023224,
+                                        "gravityFactor": 1.0,
                                         "h": 0.0,
                                         "halfExtentsX": 0.5,
                                         "halfExtentsY": 0.5,
@@ -544,8 +457,8 @@
                                     "type": "PhysicsComponent"
                                 }
                             ],
-                            "drawLayer": 1,
-                            "id": 322,
+                            "drawLayer": 128,
+                            "id": 1546,
                             "name": "New Node",
                             "transform": {
                                 "position": [
@@ -568,7 +481,7 @@
                             "worldSpace": false
                         }
                     ],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 3,
                     "components": [
                         {
                             "active": true,
@@ -601,6 +514,7 @@
                             "active": true,
                             "data": {
                                 "friction": 0.20000000298023224,
+                                "gravityFactor": 1.0,
                                 "h": 0.0,
                                 "halfExtentsX": 0.0,
                                 "halfExtentsY": 0.0,
@@ -621,7 +535,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 320,
+                    "id": 1544,
                     "name": "Shipwreck",
                     "transform": {
                         "position": [
@@ -649,7 +563,7 @@
                         {
                             "active": true,
                             "children": [],
-                            "collisionLayerMask": 1,
+                            "collisionLayerMask": 1027,
                             "components": [
                                 {
                                     "active": true,
@@ -682,6 +596,7 @@
                                     "active": true,
                                     "data": {
                                         "friction": 0.20000000298023224,
+                                        "gravityFactor": 1.0,
                                         "h": 0.0,
                                         "halfExtentsX": 0.0,
                                         "halfExtentsY": 0.0,
@@ -701,8 +616,8 @@
                                     "type": "PhysicsComponent"
                                 }
                             ],
-                            "drawLayer": 1,
-                            "id": 403,
+                            "drawLayer": 1024,
+                            "id": 1548,
                             "name": "Interior",
                             "transform": {
                                 "position": [
@@ -725,7 +640,7 @@
                             "worldSpace": false
                         }
                     ],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 3,
                     "components": [
                         {
                             "active": true,
@@ -758,6 +673,7 @@
                             "active": true,
                             "data": {
                                 "friction": 0.20000000298023224,
+                                "gravityFactor": 1.0,
                                 "h": 0.0,
                                 "halfExtentsX": 0.0,
                                 "halfExtentsY": 0.0,
@@ -778,7 +694,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 400,
+                    "id": 1547,
                     "name": "Shipwreck",
                     "transform": {
                         "position": [
@@ -840,7 +756,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 407,
+                                    "id": 1551,
                                     "name": "RonnyFront",
                                     "transform": {
                                         "position": [
@@ -896,7 +812,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 408,
+                                    "id": 1552,
                                     "name": "RonnyBehind",
                                     "transform": {
                                         "position": [
@@ -922,7 +838,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 406,
+                            "id": 1550,
                             "name": "Cardboard",
                             "transform": {
                                 "position": [
@@ -978,7 +894,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 409,
+                            "id": 1553,
                             "name": "Cardboard Stand",
                             "transform": {
                                 "position": [
@@ -1034,7 +950,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 410,
+                            "id": 1554,
                             "name": "Cardboard Stand",
                             "transform": {
                                 "position": [
@@ -1090,7 +1006,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 411,
+                            "id": 1555,
                             "name": "Cardboard Stand",
                             "transform": {
                                 "position": [
@@ -1146,7 +1062,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 412,
+                            "id": 1556,
                             "name": "Cardboard Stand",
                             "transform": {
                                 "position": [
@@ -1192,7 +1108,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 413,
+                            "id": 1557,
                             "name": "New Node",
                             "transform": {
                                 "position": [
@@ -1216,9 +1132,29 @@
                         }
                     ],
                     "collisionLayerMask": 1,
-                    "components": [],
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "amount": 5,
+                                "collectibleType": 0,
+                                "itemId": 3
+                            },
+                            "id": 1,
+                            "type": "CollectibleTypeComponent"
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": "CollectibleItem.lua"
+                            },
+                            "id": 2,
+                            "type": "ScriptComponent"
+                        }
+                    ],
                     "drawLayer": 1,
-                    "id": 405,
+                    "id": 1549,
                     "name": "RonnyCutout",
                     "transform": {
                         "position": [
@@ -1241,10 +1177,10 @@
                     "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 0,
             "components": [],
-            "drawLayer": 1,
-            "id": 309,
+            "drawLayer": 128,
+            "id": 1535,
             "name": "Decor",
             "transform": {
                 "position": [
@@ -1267,10 +1203,10 @@
             "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 0,
     "components": [],
-    "drawLayer": 1,
-    "id": 307,
+    "drawLayer": 128,
+    "id": 16592,
     "name": "EdvinDivesite3",
     "transform": {
         "position": [

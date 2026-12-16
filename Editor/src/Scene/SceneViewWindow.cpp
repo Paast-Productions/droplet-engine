@@ -1366,6 +1366,10 @@ void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMa
 	glm::mat4 camProjMat = camera.GetProjectionMatrix();
 
 	std::weak_ptr<Droplet::Scene::Scene> selectedScene = m_editorContext->GetActiveScene();
+	if (selectedScene.lock() == nullptr)
+	{
+		return;
+	}
 	std::vector<std::shared_ptr<Droplet::Scene::Node>> nodes = selectedScene.lock()->GetRoots();
 
 	// DebugDraw wireframe around selected nodes by their bounds
