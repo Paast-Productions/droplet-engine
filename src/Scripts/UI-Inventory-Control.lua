@@ -3,6 +3,7 @@ local pickedUpItem = require("PickedUpItem")
 local backgroundComponent = nil
 local textComponent = nil
 
+local backgroundSize = Vec2.new(1.0,1.0)
 
 local ElementSlotNode = nil
 local elementSlots = {}
@@ -82,13 +83,16 @@ local inventory =
 }
 
 function RecountInventory()
-    inventory.metal = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:Metal"))
-    inventory.wood = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:Wood"))
-    inventory.copper = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:Copper"))
-    inventory.tin = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:Tin"))
-    inventory.goo = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:Goo"))
-    inventory.explosiveShell = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:ExplosiveShell"))
-    inventory.gunpowder = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:Gunpowder"))
+
+
+
+    inventory.metal = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:metal"))
+    inventory.wood = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:wood"))
+    inventory.copper = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:copper"))
+    inventory.tin = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:tin"))
+    inventory.goo = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:goo"))
+    inventory.explosiveShell = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:explosiveshell"))
+    inventory.gunpowder = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("resource:gunpowder"))
     inventory.heat = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:heat"))
     inventory.freeze = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:freeze"))
     inventory.range = playerBehaviour:CountItem(InventoryType.Drone,itemRegistry:Find("upgrade:range"))
@@ -100,7 +104,47 @@ function RecountInventory()
     pendingRecount = false
 end
 
+function updateText()
+    for _,slot in ipairs(elementSlots) do
+        if slot.occupied then
+            slot.textComp:SetActiveSelf(true)
+            slot.textComp:SetText(string.format("%d"))
+        else
+            slot.textComp:SetActiveSelf(false)
+        end
+    end
+end
 
+function countOccupiedSlots()
+    local occupiedCount = 0
+    for _, slot in ipairs(elementSlots) do
+        if slot.occupied then
+            occupiedCount = occupiedCount + 1
+        end
+    end
+    return occupiedCount
+end
+
+function ResizeBackground()
+    local count = countOccupiedSlots()
+
+    if count == 0 then
+        return
+    end
+
+    if count == 1 then
+        backgroundSize = Vec2.new(1.2,1.8)
+    elseif count == 2 then
+        backgroundSize = Vec2.new(1.2,2.5)
+    elseif count == 3 then
+        backgroundSize = Vec2.new(1.2,3.5)
+    elseif count == 4 then
+        backgroundSize = Vec2.new(1.2,4.5)
+    elseif count >= 5 then
+        backgroundSize = Vec2.new(2.5,4.5)
+    end
+    backgroundComponent:SetSize(backgroundSize)
+end
 
 function AssignResource(slotIndex,resource)
     local index = elementSlots[slotIndex]
@@ -114,7 +158,9 @@ function AssignResource(slotIndex,resource)
     index.resourceType = resource.name
 
     --todo find the resourceElement with that name and move it's position to the indexes transform
-
+    
+    resource.node:GetTransform():SetPosition(index.position,TransformSpace.World)
+    ResizeBackground()
 end
 
 function UnAssignResource(slotIndex)
@@ -203,6 +249,7 @@ end
 
 function UpdateUI(dt)
     RecountInventory()
+    SetElementAtSlot()
 end
 
 function FindResourceNodes(resourceRoot)
@@ -257,15 +304,22 @@ function OnStart()
         print("GetChildren returned nil value (UI-Inventory-Control)")
         return
     end
-
+    local backgroundNode = nil
     local resourceNode = nil
     for _,child in ipairs(children) do
         if child:GetName() == "ElementSlots" then
             ElementSlotNode = child
         elseif child:GetName() == "resourceElements" then
             resourceNode = child
+        elseif child:GetName() == "FullInventoryBackground" then
+            backgroundNode = child
         end
 
+    end
+
+    if not backgroundNode then
+        print("Could not find FullInventoryBackground node child (UI-Inventory-Controler)")
+        return
     end
 
     if not resourceNode then
@@ -279,6 +333,12 @@ function OnStart()
         return
     end
 
+    backgroundComponent = backgroundNode:GetUIElementComponent()
+    if not backgroundComponent then
+        print("GetUIElementComponent returned nil value (UI-Inventory-Controer)")
+        return 
+    end
+
     local slots = ElementSlotNode:GetChildren()
     if not slots then
         print("GetChildren returned nil value (UI-Inventory-Control)")
@@ -286,11 +346,21 @@ function OnStart()
     end
 
     for i, slot in ipairs(slots) do
+
+        local textChild = slot:GetChildren()
+        local textNode = nil
+        for _,child in ipairs(textChild) do
+            if child:GetName() == "TextSlot" then
+                textNode = child
+            end
+        end
+
         elementSlots[i] = 
         {
-            transform = slot:GetTransform(),
+            position = slot:GetTransform():GetPosition(TransformSpace.World),
             occupied = false,
-            resourceType = nil
+            resourceType = nil,
+            textComp = textNode:GetTextComponent()
         }
     end
 
@@ -299,13 +369,15 @@ function OnStart()
         print("Did not find all resourceNodes (UI-Inventory-Controler)")
         return
     end
+
+    
 end
 
 -- Called every frame
 function OnUpdate(dt)
-
+    pendingRecount = true -- HACK FOR EDITOR
     if pickedUpItem.GetHasItem() then 
-        pendingRecount = true
+        
         pickedUpItem.SetHasItem(false)
     end
 

@@ -13,7 +13,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 16,
-            "id": 1,
+            "id": 187,
             "name": "Orthographic drone HUD",
             "overrides": [
                 {
@@ -27,66 +27,71 @@
                         "9013",
                         "9019",
                         "9023",
-                        "new:34"
+                        "new:250",
+                        "69",
+                        "209",
+                        "79",
+                        "72",
+                        "683",
+                        "161",
+                        "301"
                     ]
                 },
                 {
                     "op": "remove",
-                    "path": "/children/34"
+                    "path": "/children/157"
                 },
                 {
                     "op": "replace",
                     "path": "/children/9000/children/9001/children/$order/2",
-                    "value": "new:56"
-                },
-                {
-                    "op": "add",
-                    "path": "/children/9000/children/9001/children/$order/-",
-                    "value": "new:67"
-                },
-                {
-                    "op": "add",
-                    "path": "/children/9000/children/9001/children/$order/-",
-                    "value": "new:73"
-                },
-                {
-                    "op": "add",
-                    "path": "/children/9000/children/9001/children/$order/-",
-                    "value": "new:84"
-                },
-                {
-                    "op": "add",
-                    "path": "/children/9000/children/9001/children/$order/-",
-                    "value": "new:82"
-                },
-                {
-                    "op": "add",
-                    "path": "/children/9000/children/9001/children/$order/-",
-                    "value": "new:71"
+                    "value": "new:198"
                 },
                 {
                     "op": "remove",
-                    "path": "/children/9000/children/9001/children/56"
+                    "path": "/children/9000/children/9001/children/105"
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/9000/children/9001/children/9002/components/0/data/displayText",
+                    "value": "Inventory"
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/9000/children/9001/children/9003/transform/position/1",
+                    "value": 0.4858555793762207
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/9000/children/9001/children/9003/transform/rotation/0",
+                    "value": -1.910704946922492e-15
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/9000/children/9001/children/9003/transform/rotation/1",
+                    "value": -4.371152328985772e-08
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/9000/children/9001/children/9003/transform/scale/0",
+                    "value": 3.0604095458984375
                 },
                 {
                     "op": "add",
-                    "path": "/children/9000/children/9001/children/new:56",
+                    "path": "/children/9000/children/9001/children/new:198",
                     "value": {
                         "active": true,
                         "children": {
                             "$order": [
-                                "new:57",
-                                "new:58",
-                                "new:59",
-                                "new:60",
-                                "new:61",
-                                "new:62",
-                                "new:63",
-                                "new:64",
-                                "new:65",
-                                "new:66"
+                                "new:199",
+                                "new:200",
+                                "new:201",
+                                "new:202",
+                                "new:203",
+                                "new:204",
+                                "new:205",
+                                "new:206"
                             ],
-                            "new:57": {
+                            "new:199": {
                                 "active": true,
                                 "children": {
                                     "$order": []
@@ -98,7 +103,7 @@
                                 "transform": {
                                     "position": [
                                         0.0,
-                                        0.0,
+                                        -0.863886833190918,
                                         0.0
                                     ],
                                     "rotation": [
@@ -115,7 +120,7 @@
                                 },
                                 "worldSpace": false
                             },
-                            "new:58": {
+                            "new:200": {
                                 "active": true,
                                 "children": {
                                     "$order": []
@@ -127,7 +132,7 @@
                                 "transform": {
                                     "position": [
                                         0.0,
-                                        0.0,
+                                        -2.07692289352417,
                                         0.0
                                     ],
                                     "rotation": [
@@ -144,7 +149,7 @@
                                 },
                                 "worldSpace": false
                             },
-                            "new:59": {
+                            "new:201": {
                                 "active": true,
                                 "children": {
                                     "$order": []
@@ -156,7 +161,7 @@
                                 "transform": {
                                     "position": [
                                         0.0,
-                                        0.0,
+                                        -3.291497230529785,
                                         0.0
                                     ],
                                     "rotation": [
@@ -173,7 +178,7 @@
                                 },
                                 "worldSpace": false
                             },
-                            "new:60": {
+                            "new:202": {
                                 "active": true,
                                 "children": {
                                     "$order": []
@@ -185,7 +190,7 @@
                                 "transform": {
                                     "position": [
                                         0.0,
-                                        0.0,
+                                        -4.506072044372559,
                                         0.0
                                     ],
                                     "rotation": [
@@ -202,7 +207,7 @@
                                 },
                                 "worldSpace": false
                             },
-                            "new:61": {
+                            "new:203": {
                                 "active": true,
                                 "children": {
                                     "$order": []
@@ -213,8 +218,8 @@
                                 "name": "Slot",
                                 "transform": {
                                     "position": [
-                                        0.0,
-                                        0.0,
+                                        -4.048581123352051,
+                                        -0.8623485565185547,
                                         0.0
                                     ],
                                     "rotation": [
@@ -231,7 +236,7 @@
                                 },
                                 "worldSpace": false
                             },
-                            "new:62": {
+                            "new:204": {
                                 "active": true,
                                 "children": {
                                     "$order": []
@@ -242,8 +247,8 @@
                                 "name": "Slot",
                                 "transform": {
                                     "position": [
-                                        0.0,
-                                        0.0,
+                                        -4.048581123352051,
+                                        -2.07692289352417,
                                         0.0
                                     ],
                                     "rotation": [
@@ -260,7 +265,7 @@
                                 },
                                 "worldSpace": false
                             },
-                            "new:63": {
+                            "new:205": {
                                 "active": true,
                                 "children": {
                                     "$order": []
@@ -271,8 +276,8 @@
                                 "name": "Slot",
                                 "transform": {
                                     "position": [
-                                        0.0,
-                                        0.0,
+                                        -4.048581123352051,
+                                        -3.291496992111206,
                                         0.0
                                     ],
                                     "rotation": [
@@ -289,7 +294,7 @@
                                 },
                                 "worldSpace": false
                             },
-                            "new:64": {
+                            "new:206": {
                                 "active": true,
                                 "children": {
                                     "$order": []
@@ -300,66 +305,8 @@
                                 "name": "Slot",
                                 "transform": {
                                     "position": [
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "rotation": [
-                                        1.0,
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ]
-                                },
-                                "worldSpace": false
-                            },
-                            "new:65": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [],
-                                "drawLayer": 1,
-                                "name": "Slot",
-                                "transform": {
-                                    "position": [
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "rotation": [
-                                        1.0,
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ]
-                                },
-                                "worldSpace": false
-                            },
-                            "new:66": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [],
-                                "drawLayer": 1,
-                                "name": "Slot",
-                                "transform": {
-                                    "position": [
-                                        0.0,
-                                        0.0,
+                                        -4.048581123352051,
+                                        -4.506072044372559,
                                         0.0
                                     ],
                                     "rotation": [
@@ -383,8 +330,8 @@
                         "name": "ElementSlots",
                         "transform": {
                             "position": [
-                                0.0,
-                                0.0,
+                                -1.818990707397461,
+                                -0.0018177032470703125,
                                 0.0
                             ],
                             "rotation": [
@@ -404,432 +351,14 @@
                 },
                 {
                     "op": "add",
-                    "path": "/children/9000/children/9001/children/new:67",
+                    "path": "/children/new:250",
                     "value": {
                         "active": true,
                         "children": {
                             "$order": [
-                                "new:68",
-                                "new:69"
+                                "new:251"
                             ],
-                            "new:68": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [
-                                    {
-                                        "active": true,
-                                        "data": {
-                                            "color": [
-                                                1.0,
-                                                1.0,
-                                                1.0,
-                                                1.0
-                                            ],
-                                            "colorOverrideEnabled": true,
-                                            "effectStrength": 1.0,
-                                            "effectStrengthOverrideEnabled": true,
-                                            "fs": 0,
-                                            "fsName": "",
-                                            "gs": 0,
-                                            "gsName": "",
-                                            "materialDisplayName": "",
-                                            "materialGUID": 0,
-                                            "meshDisplayName": "metal_fish",
-                                            "meshGUID": 5755047849884764840,
-                                            "tcs": 0,
-                                            "tcsName": "",
-                                            "tes": 0,
-                                            "tesName": "",
-                                            "textureDisplayName": "metal_fish_base",
-                                            "textureGUID": 10717291864087825473,
-                                            "textureIsRenderTarget": false,
-                                            "transparent": false,
-                                            "vs": 0,
-                                            "vsName": ""
-                                        },
-                                        "id": 1,
-                                        "type": "MeshComponent"
-                                    }
-                                ],
-                                "drawLayer": 1,
-                                "name": "resource:Metal",
-                                "transform": {
-                                    "position": [
-                                        1.90081787109375,
-                                        7.104873657226563e-05,
-                                        0.0
-                                    ],
-                                    "rotation": [
-                                        1.0,
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ]
-                                },
-                                "worldSpace": false
-                            },
-                            "new:69": {
-                                "active": true,
-                                "children": {
-                                    "$order": []
-                                },
-                                "collisionLayerMask": 1,
-                                "components": [],
-                                "drawLayer": 1,
-                                "name": "New Node",
-                                "transform": {
-                                    "position": [
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "rotation": [
-                                        1.0,
-                                        0.0,
-                                        0.0,
-                                        0.0
-                                    ],
-                                    "scale": [
-                                        1.0,
-                                        1.0,
-                                        1.0
-                                    ]
-                                },
-                                "worldSpace": false
-                            }
-                        },
-                        "collisionLayerMask": 1,
-                        "components": [],
-                        "drawLayer": 1,
-                        "name": "resourceElements",
-                        "transform": {
-                            "position": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ],
-                            "rotation": [
-                                1.0,
-                                0.0,
-                                0.0,
-                                0.0
-                            ],
-                            "scale": [
-                                1.0,
-                                1.0,
-                                1.0
-                            ]
-                        },
-                        "worldSpace": false
-                    }
-                },
-                {
-                    "op": "add",
-                    "path": "/children/9000/children/9001/children/new:71",
-                    "value": {
-                        "active": true,
-                        "collisionLayerMask": 1,
-                        "drawLayer": 1,
-                        "name": "TinFish",
-                        "overrides": [
-                            {
-                                "op": "replace",
-                                "path": "/children/1130/components/0/data/materialDisplayName",
-                                "value": ""
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1130/components/0/data/materialGUID",
-                                "value": 0
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1130/transform/position/0",
-                                "value": -2.0770010948181152
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1130/transform/position/1",
-                                "value": -1.7881393432617188e-06
-                            },
-                            {
-                                "op": "remove",
-                                "path": "/components/1"
-                            }
-                        ],
-                        "prefab": "TinFish.json",
-                        "transform": {
-                            "position": [
-                                -5.122047424316406,
-                                -4.400053024291992,
-                                1.7619495391845703
-                            ],
-                            "rotation": [
-                                -4.371138828673793e-08,
-                                0.0,
-                                0.0,
-                                1.0
-                            ],
-                            "scale": [
-                                4.048581600189209,
-                                4.048581600189209,
-                                4.048581600189209
-                            ]
-                        },
-                        "worldSpace": false
-                    }
-                },
-                {
-                    "op": "add",
-                    "path": "/children/9000/children/9001/children/new:73",
-                    "value": {
-                        "active": true,
-                        "collisionLayerMask": 1,
-                        "drawLayer": 1,
-                        "name": "Triggerfish",
-                        "overrides": [
-                            {
-                                "op": "replace",
-                                "path": "/children/$order",
-                                "value": [
-                                    "1173"
-                                ]
-                            },
-                            {
-                                "op": "remove",
-                                "path": "/children/107"
-                            },
-                            {
-                                "op": "remove",
-                                "path": "/children/1168"
-                            },
-                            {
-                                "op": "remove",
-                                "path": "/children/1170"
-                            },
-                            {
-                                "op": "remove",
-                                "path": "/children/1172"
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1173/active",
-                                "value": true
-                            },
-                            {
-                                "op": "remove",
-                                "path": "/children/1174"
-                            },
-                            {
-                                "op": "remove",
-                                "path": "/components/2"
-                            },
-                            {
-                                "op": "remove",
-                                "path": "/components/1"
-                            },
-                            {
-                                "op": "remove",
-                                "path": "/components/0"
-                            }
-                        ],
-                        "prefab": "Triggerfish.json",
-                        "transform": {
-                            "position": [
-                                -12.933055877685547,
-                                -4.669267654418945,
-                                -5.257267951965332
-                            ],
-                            "rotation": [
-                                1.0,
-                                0.0,
-                                0.0,
-                                0.0
-                            ],
-                            "scale": [
-                                8.097163200378418,
-                                8.097163200378418,
-                                8.097163200378418
-                            ]
-                        },
-                        "worldSpace": false
-                    }
-                },
-                {
-                    "op": "add",
-                    "path": "/children/9000/children/9001/children/new:82",
-                    "value": {
-                        "active": true,
-                        "collisionLayerMask": 1,
-                        "drawLayer": 1,
-                        "name": "WoodFish",
-                        "overrides": [
-                            {
-                                "op": "replace",
-                                "path": "/children/1424/components/0/data/materialDisplayName",
-                                "value": ""
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1424/components/0/data/materialGUID",
-                                "value": 0
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1424/transform/position/0",
-                                "value": -6.202851295471191
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1424/transform/position/1",
-                                "value": -6.556510925292969e-06
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1424/transform/position/2",
-                                "value": -2.535646677017212
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1424/transform/rotation/0",
-                                "value": -6.182753509165195e-08
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1424/transform/rotation/1",
-                                "value": 0.7071067094802856
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1424/transform/rotation/2",
-                                "value": 6.182637690699266e-08
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1424/transform/scale/0",
-                                "value": 0.7999778985977173
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1424/transform/scale/1",
-                                "value": 0.8000064492225647
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1424/transform/scale/2",
-                                "value": 0.7999791502952576
-                            },
-                            {
-                                "op": "remove",
-                                "path": "/components/1"
-                            }
-                        ],
-                        "prefab": "WoodFish.json",
-                        "transform": {
-                            "position": [
-                                -8.88447380065918,
-                                -2.91167950630188,
-                                0.227508544921875
-                            ],
-                            "rotation": [
-                                -4.371138828673793e-08,
-                                0.0,
-                                0.0,
-                                1.0
-                            ],
-                            "scale": [
-                                4.048581600189209,
-                                4.048581600189209,
-                                4.048581600189209
-                            ]
-                        },
-                        "worldSpace": false
-                    }
-                },
-                {
-                    "op": "add",
-                    "path": "/children/9000/children/9001/children/new:84",
-                    "value": {
-                        "active": true,
-                        "collisionLayerMask": 1,
-                        "drawLayer": 1,
-                        "name": "CopperFish",
-                        "overrides": [
-                            {
-                                "op": "replace",
-                                "path": "/children/1434/components/0/data/materialDisplayName",
-                                "value": ""
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1434/components/0/data/materialGUID",
-                                "value": 0
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1434/transform/position/0",
-                                "value": -1.3920488357543945
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1434/transform/position/1",
-                                "value": -7.510185241699219e-06
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1434/transform/rotation/1",
-                                "value": 4.208726296888853e-15
-                            },
-                            {
-                                "op": "replace",
-                                "path": "/children/1434/transform/rotation/2",
-                                "value": -9.628443109477303e-08
-                            },
-                            {
-                                "op": "remove",
-                                "path": "/components/1"
-                            }
-                        ],
-                        "prefab": "CopperFish.json",
-                        "transform": {
-                            "position": [
-                                -3.3348655700683594,
-                                -0.12923908233642578,
-                                1.7619514465332031
-                            ],
-                            "rotation": [
-                                -4.371138828673793e-08,
-                                0.0,
-                                0.0,
-                                1.0
-                            ],
-                            "scale": [
-                                4.048581600189209,
-                                4.048581600189209,
-                                4.048581600189209
-                            ]
-                        },
-                        "worldSpace": false
-                    }
-                },
-                {
-                    "op": "add",
-                    "path": "/children/new:34",
-                    "value": {
-                        "active": true,
-                        "children": {
-                            "$order": [
-                                "new:35"
-                            ],
-                            "new:35": {
+                            "new:251": {
                                 "active": true,
                                 "children": {
                                     "$order": []
@@ -914,6 +443,11 @@
                         },
                         "worldSpace": false
                     }
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/0/data/targetId",
+                    "value": 5171666984163139843
                 }
             ],
             "prefab": "Orthographic drone HUD.json",
@@ -978,7 +512,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 36,
+            "id": 266,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -1027,7 +561,7 @@
                         "debugDraw": false,
                         "drawLayerMask": 65535,
                         "overlayCameras": [
-                            1
+                            187
                         ],
                         "postEffects": [],
                         "priority": 0,
@@ -1035,7 +569,7 @@
                             1920,
                             1080
                         ],
-                        "targetId": 6332766855738836364
+                        "targetId": 22806796296843241
                     },
                     "id": 1,
                     "type": "CameraComponent"
@@ -1092,7 +626,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":70,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12}",
+                        "data": "{\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":70,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012}",
                         "filepath": "TempControl.lua"
                     },
                     "id": 7,
@@ -1100,7 +634,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 37,
+            "id": 267,
             "name": "TestPlayer",
             "transform": {
                 "position": [
@@ -1213,7 +747,7 @@
                 }
             ],
             "drawLayer": 8,
-            "id": 44,
+            "id": 268,
             "name": "Freeze",
             "transform": {
                 "position": [
@@ -1279,7 +813,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 46,
+                    "id": 270,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -1378,7 +912,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"inactiveTimeMax\":20,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMin\":12,\"activeTimeMax\":7,\"damageScaling\":5,\"outsideTemp\":150,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058}",
+                                "data": "{\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"outsideTemp\":150,\"inactiveTimeMin\":12,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMax\":20,\"activeTimeMax\":7,\"useRandomTiming\":true}",
                                 "filepath": "Heat.lua"
                             },
                             "id": 6,
@@ -1386,7 +920,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 47,
+                    "id": 271,
                     "name": "Heat",
                     "transform": {
                         "position": [
@@ -1452,7 +986,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 49,
+                            "id": 273,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1515,7 +1049,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 50,
+                            "id": 274,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1578,7 +1112,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 51,
+                            "id": 275,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1641,7 +1175,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 52,
+                            "id": 276,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1704,7 +1238,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 53,
+                            "id": 277,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1767,7 +1301,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 54,
+                            "id": 278,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -1795,7 +1329,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5},\"space\":0,\"velRange\":{\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5},\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5}},\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}},\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232}}",
+                                "data": "{\"sizeRange\":{\"max\":0.69999998807907,\"min\":0.30000001192093},\"grav\":{\"y\":0.075000002980232,\"z\":0,\"x\":0},\"velRange\":{\"max\":{\"y\":1.5,\"z\":0.20000000298023,\"x\":0.20000000298023},\"min\":{\"y\":0.5,\"z\":-0.20000000298023,\"x\":-0.20000000298023}},\"space\":0,\"lifetimeRange\":{\"max\":5,\"min\":2},\"spawnBox\":{\"max\":{\"y\":0,\"z\":0,\"x\":0},\"min\":{\"y\":0,\"z\":0,\"x\":0}}}",
                                 "filepath": "HazardEffect.lua"
                             },
                             "id": 1,
@@ -1803,7 +1337,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 48,
+                    "id": 272,
                     "name": "Heat ParticleSystem",
                     "transform": {
                         "position": [
@@ -1829,7 +1363,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 45,
+            "id": 269,
             "name": "VolcanoSmall",
             "transform": {
                 "position": [
@@ -1855,7 +1389,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 55,
+            "id": 279,
             "name": "Pressure",
             "overrides": [
                 {
