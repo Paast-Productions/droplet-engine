@@ -1,25 +1,36 @@
 ﻿local buttonComp = nil
-local keyScene = "Keybinds"
-local menuScene = "MainMenu"
+
+local uiNode = nil -- Node named "UI"
 
 function OnStart()
 	buttonComp = self:GetUIButtonComponent();
 	if buttonComp == nil then
 		print("Could not find UIButtonComponent in Keybinds.lua")
 	end
+
+	uiNode = self:GetParent():GetParent()
 end
 
 function OnUpdate(dt)
 	if buttonComp == nil then
-		print("Could not find UIButtonComponent in Keybinds.lua")
+		print("Could not find UIButtonComponent in MainMenu.lua")
 		return
 	end
 
 	if buttonComp:UpdateInteraction() == true then
-		print("Changed to Keybinds")
-		SceneManagerInstance:LoadFromFile(menuScene)
-		SceneManagerInstance:ActivateScene(menuScene)
-		SceneManagerInstance:DeactivateScene(keyScene)
+		local playNode = uiNode:GetChildByName("Play")
+		local keybindsNode = uiNode:GetChildByName("Keybinds")
+		local creditsNode = uiNode:GetChildByName("Credits")
+		local quitNode = uiNode:GetChildByName("Quit")
+		playNode:SetActiveSelf(true)
+		keybindsNode:SetActiveSelf(true)
+		creditsNode:SetActiveSelf(true)
+		quitNode:SetActiveSelf(true)
+		
+		local keybindListNode = uiNode:GetChildByName("KeybindsList")
+		local backNode = uiNode:GetChildByName("Back")
+		keybindListNode:SetActiveSelf(false)
+		backNode:SetActiveSelf(false)
 	end
 end
 
