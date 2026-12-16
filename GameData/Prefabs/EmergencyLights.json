@@ -1,0 +1,403 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": false,
+                                    "data": {
+                                        "light": {
+                                            "color": [
+                                                1.0,
+                                                0.29019609093666077,
+                                                0.21176470816135406
+                                            ],
+                                            "innerAngle": 30.0,
+                                            "intensity": 1.0,
+                                            "outerAngle": 61.79999923706055,
+                                            "range": 5.0,
+                                            "type": 1
+                                        }
+                                    },
+                                    "id": 1,
+                                    "type": "LightComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 136,
+                            "name": "SpotLight",
+                            "transform": {
+                                "position": [
+                                    0.016412973403930664,
+                                    3.170967102050781e-05,
+                                    -0.2587602138519287
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    1.001522420551737e-07,
+                                    4.371179684881099e-08,
+                                    1.362810451155383e-07
+                                ],
+                                "scale": [
+                                    0.9999909996986389,
+                                    0.9999914765357971,
+                                    0.9999996423721313
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": false,
+                                    "data": {
+                                        "light": {
+                                            "color": [
+                                                1.0,
+                                                0.33018720149993896,
+                                                0.20996439456939697
+                                            ],
+                                            "innerAngle": 20.0,
+                                            "intensity": 1.0,
+                                            "outerAngle": 60.0,
+                                            "range": 0.5,
+                                            "type": 1
+                                        }
+                                    },
+                                    "id": 1,
+                                    "type": "LightComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 137,
+                            "name": "SelfSpotLight",
+                            "transform": {
+                                "position": [
+                                    -0.07438099384307861,
+                                    -0.02086818218231201,
+                                    -0.022940635681152344
+                                ],
+                                "rotation": [
+                                    3.0950432119425386e-06,
+                                    0.707109808921814,
+                                    0.7071038484573364,
+                                    -3.130237018922344e-06
+                                ],
+                                "scale": [
+                                    1.0000081062316895,
+                                    0.9999999403953552,
+                                    1.000191569328308
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 135,
+                    "name": "Lights",
+                    "transform": {
+                        "position": [
+                            0.06723202764987946,
+                            6.556510925292969e-06,
+                            0.20807991921901703
+                        ],
+                        "rotation": [
+                            -1.0,
+                            -8.742277657347586e-08,
+                            3.552713678800501e-15,
+                            8.742277657347586e-08
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Wall_Lamp",
+                        "meshGUID": 16838197134552661534,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WallLamp",
+                        "textureGUID": 5818360496612006174,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 134,
+            "name": "IntroRedLight",
+            "transform": {
+                "position": [
+                    -2.893777370452881,
+                    3.4562160968780518,
+                    -1.3785438537597656
+                ],
+                "rotation": [
+                    0.4999999403953552,
+                    0.5000000596046448,
+                    0.4999999403953552,
+                    -0.5000000596046448
+                ],
+                "scale": [
+                    0.9999915957450867,
+                    0.9999915957450867,
+                    1.0000004768371582
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": false,
+                                    "data": {
+                                        "light": {
+                                            "color": [
+                                                1.0,
+                                                0.29019609093666077,
+                                                0.21176470816135406
+                                            ],
+                                            "innerAngle": 30.0,
+                                            "intensity": 1.0,
+                                            "outerAngle": 40.0,
+                                            "range": 8.0,
+                                            "type": 1
+                                        }
+                                    },
+                                    "id": 1,
+                                    "type": "LightComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 140,
+                            "name": "SpotLight",
+                            "transform": {
+                                "position": [
+                                    0.016412973403930664,
+                                    3.170967102050781e-05,
+                                    -0.2587602138519287
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    1.001522420551737e-07,
+                                    4.371179684881099e-08,
+                                    1.362810451155383e-07
+                                ],
+                                "scale": [
+                                    0.9999909996986389,
+                                    0.9999914765357971,
+                                    0.9999996423721313
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": false,
+                                    "data": {
+                                        "light": {
+                                            "color": [
+                                                1.0,
+                                                0.33018720149993896,
+                                                0.20996439456939697
+                                            ],
+                                            "innerAngle": 20.0,
+                                            "intensity": 1.0,
+                                            "outerAngle": 60.0,
+                                            "range": 0.5,
+                                            "type": 1
+                                        }
+                                    },
+                                    "id": 1,
+                                    "type": "LightComponent"
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 141,
+                            "name": "SelfSpotLight",
+                            "transform": {
+                                "position": [
+                                    -0.07438099384307861,
+                                    -0.02086818218231201,
+                                    -0.022940635681152344
+                                ],
+                                "rotation": [
+                                    3.0950432119425386e-06,
+                                    0.707109808921814,
+                                    0.7071038484573364,
+                                    -3.130237018922344e-06
+                                ],
+                                "scale": [
+                                    1.0000081062316895,
+                                    0.9999999403953552,
+                                    1.000191569328308
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [],
+                    "drawLayer": 1,
+                    "id": 139,
+                    "name": "Lights",
+                    "transform": {
+                        "position": [
+                            0.06723202764987946,
+                            6.556510925292969e-06,
+                            0.20807991921901703
+                        ],
+                        "rotation": [
+                            -1.0,
+                            -8.742277657347586e-08,
+                            3.552713678800501e-15,
+                            8.742277657347586e-08
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Wall_Lamp",
+                        "meshGUID": 16838197134552661534,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WallLamp",
+                        "textureGUID": 5818360496612006174,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 138,
+            "name": "IntroRedLight",
+            "transform": {
+                "position": [
+                    0.6074682474136353,
+                    3.4562151432037354,
+                    2.848001003265381
+                ],
+                "rotation": [
+                    0.4999999403953552,
+                    0.5000000596046448,
+                    0.4999999403953552,
+                    -0.5000000596046448
+                ],
+                "scale": [
+                    0.9999915957450867,
+                    0.9999915957450867,
+                    1.0000004768371582
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "PoweredLights.lua"
+            },
+            "id": 1,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 133,
+    "name": "EmergencyLights",
+    "transform": {
+        "position": [
+            0.9376717805862427,
+            -1.4710931777954102,
+            -3.2637319564819336
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "worldSpace": false
+}

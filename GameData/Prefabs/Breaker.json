@@ -106,7 +106,7 @@
             ],
             "drawLayer": 1,
             "id": 120,
-            "name": "Lever",
+            "name": "BreakerLever",
             "transform": {
                 "position": [
                     0.0,
@@ -129,74 +129,38 @@
         },
         {
             "active": true,
-            "children": [
-                {
-                    "active": false,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "alignment": 0,
-                                "anchor": 0,
-                                "displayText": "[E] Pull",
-                                "emSize": 0.5,
-                                "fontGUID": 4747963063066069149,
-                                "lineHeight": 1.0,
-                                "spacing": 1.0,
-                                "textColor": [
-                                    1.0,
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ]
-                            },
-                            "id": 1,
-                            "type": "TextComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 1768,
-                    "name": "BreakerPrompt",
-                    "transform": {
-                        "position": [
-                            0.6139044761657715,
-                            0.43111610412597656,
-                            9.5367431640625e-07
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            0.4000000059604645,
-                            0.4000001549720764,
-                            0.4000000059604645
-                        ]
-                    },
-                    "worldSpace": false
-                }
-            ],
+            "children": [],
             "collisionLayerMask": 1,
             "components": [
                 {
                     "active": true,
-                    "data": null,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 0,
+                        "displayText": "[E] Pull",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            0.5
+                        ]
+                    },
                     "id": 1,
-                    "type": "InteractableComponent"
+                    "type": "TextComponent"
                 }
             ],
             "drawLayer": 1,
-            "id": 1767,
-            "name": "BreakerInteractable",
+            "id": 1768,
+            "name": "BreakerPrompt",
             "transform": {
                 "position": [
-                    0.0,
-                    0.0,
-                    0.0
+                    0.6882433891296387,
+                    0.3801593780517578,
+                    3.814697265625e-06
                 ],
                 "rotation": [
                     1.0,
@@ -205,9 +169,9 @@
                     0.0
                 ],
                 "scale": [
-                    1.0,
-                    1.0,
-                    1.0
+                    0.4000000059604645,
+                    0.4000001549720764,
+                    0.4000000059604645
                 ]
             },
             "worldSpace": false
@@ -243,16 +207,25 @@
             },
             "id": 2,
             "type": "PhysicsComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "Breaker.lua"
+            },
+            "id": 3,
+            "type": "ScriptComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 1764,
+    "id": 670,
     "name": "Breaker",
     "transform": {
         "position": [
-            -2.0035860538482666,
-            1.4239224195480347,
-            -4.552091598510742
+            -2.0175673961639404,
+            1.407195806503296,
+            -4.5575056076049805
         ],
         "rotation": [
             1.0,

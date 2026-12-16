@@ -10,7 +10,6 @@
 ]]
 
 
-local PodDoor = require("PodDoor")
 local MovementModifiers = require("MovementModifiers")
 local Await = require("Utils.Await")
 local GameFlags = require("GameFlags")
@@ -30,7 +29,7 @@ local function IntroSequence()
     MovementModifiers.SetHasControl(true)
 
     -- Don't continue until intro is done
-    Await.Until(GameFlags.IsIntroFinished == true)
+    Await.Until(GameFlags.IsIntroFinished)
     print("Intro finished")
 
     -- TODO: post intro stuff
@@ -41,7 +40,7 @@ end
 -- ScriptComponent funcs
 -- ==========================================================
 function OnStart()
-    -- Module state survives scene reloads, so reset it here
+    -- Module state survives scene reloads, so we reset it here
     MovementModifiers.ResetFirstInput()
     MovementModifiers.SetHasControl(true)
 

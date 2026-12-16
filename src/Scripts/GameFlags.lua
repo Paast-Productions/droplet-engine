@@ -1,20 +1,29 @@
---[[
-    Flags to mark player progress in the game
-]]
+
 local GameFlags = {}
 
-local introFinished = false -- this makes more sense if we're using functions to check the state of flags
+
+-- intro flags
+GameFlags.introFinished = false
+GameFlags.powerOn = false -- the intro's breaker (Breaker.lua)
 
 GameFlags.engineRepaired = false
 GameFlags.EndingTriggered = false
 GameFlags.GameEnd = false
 
 function GameFlags.IsIntroFinished()
-    return introFinished
+    return GameFlags.introFinished
 end
 
 function GameFlags.SetIntroFinished(state)
-    introFinished = state
+    GameFlags.introFinished = state
+end
+
+function GameFlags.SetPowerOn(value)
+    GameFlags.powerOn = value
+end
+
+function GameFlags.IsPowerOn()
+    return GameFlags.powerOn
 end
 
 function GameFlags.RepairEngine()
