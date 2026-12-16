@@ -19,7 +19,8 @@ namespace Droplet::Graphics::Vulkan::PostProcess
         MeasureLuminance = 6, ///< compute shader only: writes the average luminance into the step buffer
         ApplyExposure = 7,    ///< compute shader only: reads the step buffer
         Noise = 8,
-        Crt = 9
+        Crt = 9,
+        Fade = 10
     };
 
     constexpr const char* ToString(Effect effect)
@@ -36,6 +37,7 @@ namespace Droplet::Graphics::Vulkan::PostProcess
         case Effect::ApplyExposure: return "ApplyExposure";
         case Effect::Noise: return "Noise";
         case Effect::Crt: return "Crt";
+        case Effect::Fade: return "Fade";
         }
         return "Unknown";
     }

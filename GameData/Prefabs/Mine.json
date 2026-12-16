@@ -4,7 +4,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 4,
             "components": [
                 {
                     "active": true,
@@ -60,7 +60,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 16,
             "components": [
                 {
                     "active": true,
@@ -105,7 +105,7 @@
                     "type": "AudioEmitterComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 128,
             "id": 5282,
             "name": "MineTrigger",
             "transform": {
@@ -131,7 +131,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 1024,
             "components": [
                 {
                     "active": true,
@@ -161,7 +161,7 @@
                     "type": "MeshComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 1024,
             "id": 5283,
             "name": "Mesh Node",
             "transform": {
@@ -171,9 +171,9 @@
                     0.0
                 ],
                 "rotation": [
-                    0.9002252221107483,
+                    0.9002253413200378,
                     0.0,
-                    0.4354245364665985,
+                    0.4354245960712433,
                     0.0
                 ],
                 "scale": [
@@ -188,13 +188,13 @@
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 5280,
+    "id": 16546,
     "name": "Mine",
     "transform": {
         "position": [
-            45.09490966796875,
-            -24.23853302001953,
-            -56.092254638671875
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,

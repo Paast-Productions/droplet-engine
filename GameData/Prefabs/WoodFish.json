@@ -4,7 +4,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 132,
             "components": [
                 {
                     "active": true,
@@ -58,7 +58,7 @@
             "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 132,
     "components": [
         {
             "active": true,
@@ -80,14 +80,14 @@
             "type": "ScriptComponent"
         }
     ],
-    "drawLayer": 1,
-    "id": 1423,
+    "drawLayer": 128,
+    "id": 16388,
     "name": "WoodFish",
     "transform": {
         "position": [
-            -1.8992195129394531,
-            -22.599628448486328,
-            -131.66944885253906
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             -4.371138828673793e-08,
