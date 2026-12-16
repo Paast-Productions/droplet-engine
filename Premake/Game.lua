@@ -27,8 +27,11 @@ project "Game"
         postbuildcommands{
             "{MKDIR} " .. AddQuotation(portablePath),
             "{COPYFILE} " .. AddQuotation(targetBuildPath .. "/%{prj.name}/Game.exe") .. " " .. AddQuotation(portablePath),
+            "{COPYFILE} " .. AddQuotation(vkPath .. "/Bin/slang-compiler.dll") .. " " .. AddQuotation(portablePath),
             "{COPYDIR} " .. AddQuotation(rootPath .. "/Assets") .. " " .. AddQuotation(portablePath .. "/Assets"),
             "{COPYDIR} " .. AddQuotation(rootPath .. "/GameData") .. " " .. AddQuotation(portablePath .. "/GameData"),
+            
+            "{DELETE} " .. AddQuotation(portablePath .. "/Assets/Fonts/*.ttf"),
         }
     else
         defines{
@@ -135,5 +138,11 @@ project "Game"
     filter "configurations:debug"
 		links { AddQuotation("Slangd"), AddQuotation("zlibstaticd"), AddQuotation("assimp-mtd") }
     filter "configurations:release or deploy"
-		links { AddQuotation("Slang"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt") }
+		links { AddQuotation("slang-compiler"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt") }
     filter {}
+    
+    if _OPTIONS["portable"] then
+        filter { "system:windows", "configurations:deploy" }
+            kind "WindowedApp"
+        filter {}
+    end
