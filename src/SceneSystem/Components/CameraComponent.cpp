@@ -65,7 +65,7 @@ namespace
     /// The renderer's built-in effects, in the order the inspector lists them
     constexpr PostEffect C_POST_EFFECTS[] = {
         PostEffect::Grayscale, PostEffect::Contrast, PostEffect::Invert, PostEffect::Blur, PostEffect::AutoExposure,
-        PostEffect::Noise, PostEffect::Crt
+        PostEffect::Noise, PostEffect::Crt, PostEffect::Fade
     };
 
     /// What an effect's amount means; nullptr if the effect has no amount
@@ -78,6 +78,7 @@ namespace
         case PostEffect::AutoExposure: return "Brightness"; // 1 = mid grey
         case PostEffect::Noise: return "Noise";
         case PostEffect::Crt: return "Crt";
+        case PostEffect::Fade: return "Fade";
         default: return nullptr;
         }
     }
@@ -157,6 +158,11 @@ void CameraComponent::SetEffectAmount(const std::string& p_effect, float p_amoun
             break;
         }
     }
+}
+
+CameraComponent::CameraComponent()
+{
+    SetUpdateWhilePaused(true);
 }
 
 CameraComponent::~CameraComponent()

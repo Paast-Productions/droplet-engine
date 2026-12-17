@@ -4,7 +4,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 132,
             "components": [
                 {
                     "active": true,
@@ -58,7 +58,7 @@
             "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 132,
     "components": [
         {
             "active": true,
@@ -81,13 +81,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1772,
+    "id": 16584,
     "name": "Fish_Metal",
     "transform": {
         "position": [
-            -199.371337890625,
-            19.15508270263672,
-            -211.74078369140625
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.1529472487836756e-08,

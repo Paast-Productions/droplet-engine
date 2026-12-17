@@ -24,7 +24,7 @@ namespace Droplet::Scene
 	class CanvasComponent : public Component
 	{
 	public:
-		CanvasComponent() = default;
+		CanvasComponent();
 		~CanvasComponent() = default;
 
 

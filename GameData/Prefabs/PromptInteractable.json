@@ -1,0 +1,85 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 1,
+                        "displayText": "[E] Prompt text is written here\n\nThe parent has to be an\ninteractablecomponent and the\ntext needs to have Prompt \nin its name or it doesn't work\n\nThe ChildNode holding the text component \nalso needs to be hidden",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 137,
+            "name": "PromptText",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.8488335013389587,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.20000000298023224,
+                    0.20000000298023224,
+                    0.20000000298023224
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": null,
+            "id": 1,
+            "type": "InteractableComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 135,
+    "name": "PromptInteractable",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "worldSpace": false
+}

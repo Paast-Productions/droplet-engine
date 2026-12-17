@@ -27,8 +27,6 @@
 #include <Core/Layer.hpp>
 #include <Core/Layer.hpp>
 
-#include <cstdio> // for lua
-
 using namespace Droplet::Editor;
 
 const glm::vec2 C_INITSIZE = { 1280, 720 };
@@ -57,13 +55,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 	{
 		return 1;
 	}
-	
-		// turn off buffering for stdio so lua prints go through
-		setvbuf(stdout, nullptr, _IONBF, 0); 
-		
-	// Set the script path for where the engine will look for scripts.
-	Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/src/Scripts");
-
+    
 	// Setup SDL polling listener (the engine passes every event to ImGui first)
 	engine.AddEventListener([](SDL_Event &event)
 	{
@@ -618,6 +610,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 							continue;
 						}
 
+						// Check if the node's draw layer is in the editor camera's draw layer mask
 						if (!Droplet::Core::LayerUtility::IsLayerEnabled(node->GetDrawLayer(), drawLayerMask))
 						{
 							continue;

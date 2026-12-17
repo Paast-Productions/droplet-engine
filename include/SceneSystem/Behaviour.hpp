@@ -100,6 +100,10 @@ namespace Droplet::Scene
                 OnDeactivate();
 			}
         }
+    	
+		/// @brief Set whether this behavior is updated when the GamePaused flag is set
+		/// @param p_updateWhilePaused True to allow the behavior to update when the GamePaused flag is set
+		void SetUpdateWhilePaused(bool p_updateWhilePaused);
 
     protected:
 
@@ -146,6 +150,10 @@ namespace Droplet::Scene
 		/// @brief Called when the Behaviour is deactivated.
 		virtual void OnDeactivate() {}
 
+		/// @brief Get whether the behavior will update when the GamePaused flag is set
+		/// @return boolean representing the above
+		[[nodiscard]] virtual bool GetUpdateWhilePaused() const { return m_updateWhilePaused; }
+
     private:
         /// @brief SceneManager associated with this Behaviour.
         ///
@@ -155,5 +163,9 @@ namespace Droplet::Scene
 
 		bool m_isActive = true;
 		bool m_isStarted = false;
+		bool m_updateWhilePaused = false;
+	
+		/// @brief Check if any condition which should cause this behavior's update to be skipped is true.
+		bool ShouldSkipUpdate() const;
     };
 }

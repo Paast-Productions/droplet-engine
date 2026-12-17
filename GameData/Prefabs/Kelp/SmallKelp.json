@@ -1,7 +1,7 @@
 {
     "active": true,
     "children": [],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 1024,
     "components": [
         {
             "active": true,
@@ -31,8 +31,8 @@
             "type": "MeshComponent"
         }
     ],
-    "drawLayer": 1,
-    "id": 1776,
+    "drawLayer": 1024,
+    "id": 11054,
     "name": "SmallKelp",
     "transform": {
         "position": [

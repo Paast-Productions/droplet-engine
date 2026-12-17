@@ -100,6 +100,11 @@ void Node::Start()
 		return;
 	}
 
+	if (GetScene()->IsBeingDeserialized())
+	{
+		return;
+	}
+
 	ZoneScoped;
 	ZoneText(m_name.c_str(), m_name.size());
 
@@ -836,6 +841,11 @@ void Node::SetScene(std::shared_ptr<Scene> p_scene) // TODO: (SCENE) Make weak p
 
 void Node::ActiveChanged(bool p_active)
 {
+	if (GetScene()->IsBeingDeserialized())
+	{
+		return;
+	}
+
 	if (p_active && !m_started)
 	{
 		Start();

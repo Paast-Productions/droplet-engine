@@ -32,6 +32,7 @@ namespace Droplet::Graphics::Vulkan
             };
         case Common::PostEffect::Noise: return { { Effect::Noise, effect.amount, EffectTechnique::Fragment } };
         case Common::PostEffect::Crt: return { { Effect::Crt, effect.amount, EffectTechnique::Fragment } };
+        case Common::PostEffect::Fade: return { { Effect::Fade, effect.amount, EffectTechnique::Fragment } };
         }
         return {};
     }

@@ -38,6 +38,7 @@ namespace Droplet::Scene
 	class NodeBounds;
 	class Component;
 	class Scene;
+	class SceneSerializer;
 	class ScriptComponent;
 	class HealthComponent;
 	class PlayerComponent;
@@ -541,13 +542,14 @@ namespace Droplet::Scene
 		Transform m_transform;
 
 		// Hierarchy
-		
+
 		std::weak_ptr<Node> m_parent;
 		std::vector<std::shared_ptr<Node>> m_children;
 
 		// Scene
 		  
 		friend class Scene;
+		friend class SceneSerializer;
 
 		/// @brief Weak reference to the Scene containing this Node.
 		///

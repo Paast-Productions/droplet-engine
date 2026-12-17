@@ -12,7 +12,7 @@
 !/include/**
 !/src
 !/src/**
-src/Scripts/LuaHelper.d.lua
+/src/Scripts/LuaHelper.d.lua
 
 # Premake
 !premake5.lua
@@ -35,7 +35,7 @@ src/Scripts/LuaHelper.d.lua
 !/Assets
 !/Assets/**
 /Assets/Fonts/*.ttf
-
+/Assets/Scripts/LuaHelper.d.lua
 
 # Test 
 !/Test
@@ -49,11 +49,6 @@ src/Scripts/LuaHelper.d.lua
 !/Docs
 !/Docs/Image
 !/Docs/**
-
-# Assets
-!/Assets
-!/Assets/Shader
-!/Assets/Shader/**
 
 # ////////////////////////////
 # |         SAMPLES          |
