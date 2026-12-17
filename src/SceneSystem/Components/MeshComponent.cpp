@@ -510,32 +510,26 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 
 	// Shader Names
 
-	if (!p_compJson.contains("vsName"))
+	if (p_compJson.contains("vsName"))
 	{
-		throw std::runtime_error("Meshcomponent missing required field 'textureDisplayName'");
+		m_vsDisplayName = p_compJson["vsName"].get<std::string>();
 	}
-	if (!p_compJson.contains("tcsName"))
+	if (p_compJson.contains("tcsName"))
 	{
-		throw std::runtime_error("Meshcomponent missing required field 'textureDisplayName'");
+		m_tcsDisplayName = p_compJson["tcsName"].get<std::string>();
 	}
-	if (!p_compJson.contains("tesName"))
+	if (p_compJson.contains("tesName"))
 	{
-		throw std::runtime_error("Meshcomponent missing required field 'textureDisplayName'");
+		m_tesDisplayName = p_compJson["tesName"].get<std::string>();
 	}
-	if (!p_compJson.contains("gsName"))
+	if (p_compJson.contains("gsName"))
 	{
-		throw std::runtime_error("Meshcomponent missing required field 'textureDisplayName'");
+		m_gsDisplayName = p_compJson["gsName"].get<std::string>();
 	}
-	if (!p_compJson.contains("fsName"))
+	if (p_compJson.contains("fsName"))
 	{
-		throw std::runtime_error("Meshcomponent missing required field 'textureDisplayName'");
+		m_fsDisplayName = p_compJson["fsName"].get<std::string>();
 	}
-
-	m_vsDisplayName = p_compJson["vsName"].get<std::string>();
-	m_tcsDisplayName = p_compJson["tcsName"].get<std::string>();
-	m_tesDisplayName = p_compJson["tesName"].get<std::string>();
-	m_gsDisplayName = p_compJson["gsName"].get<std::string>();
-	m_fsDisplayName = p_compJson["fsName"].get<std::string>();
 
 	// Settings
 	if (p_compJson.contains("transparent"))
@@ -543,43 +537,47 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 		m_transparent = p_compJson["transparent"].get<bool>();
 	}
 
-	const bool hasColorOverride = p_compJson.value("colorOverrideEnabled", p_compJson.contains("color"));
-	if (hasColorOverride)
+	if (p_compJson.contains("colorOverrideEnabled") || p_compJson.contains("color"))
 	{
-		if (!p_compJson.contains("color"))
+		const bool hasColorOverride = p_compJson.value("colorOverrideEnabled", p_compJson.contains("color"));
+		if (hasColorOverride)
 		{
-			throw std::runtime_error("MeshComponent color override is enabled but has no color value.");
+			if (p_compJson.contains("color"))
+			{
+				const auto &color = p_compJson["color"];
+				if (!color.is_array() || color.size() != 4)
+				{
+					throw std::runtime_error("MeshComponent color override must be an array of four values.");
+				}
+				m_colorOverride = glm::vec4(
+					color[0].get<float>(),
+					color[1].get<float>(),
+					color[2].get<float>(),
+					color[3].get<float>());
+			}
 		}
-		const auto &color = p_compJson["color"];
-		if (!color.is_array() || color.size() != 4)
+		else
 		{
-			throw std::runtime_error("MeshComponent color override must be an array of four values.");
+			m_colorOverride.reset();
 		}
-		m_colorOverride = glm::vec4(
-			color[0].get<float>(),
-			color[1].get<float>(),
-			color[2].get<float>(),
-			color[3].get<float>());
-	}
-	else
-	{
-		m_colorOverride.reset();
 	}
 
-	const bool hasEffectStrengthOverride =
-		p_compJson.value("effectStrengthOverrideEnabled", p_compJson.contains("effectStrength"));
+	if (p_compJson.contains("effectStrengthOverrideEnabled") || p_compJson.contains("effectStrength"))
+	{
+		const bool hasEffectStrengthOverride =
+			p_compJson.value("effectStrengthOverrideEnabled", p_compJson.contains("effectStrength"));
 
-	if (hasEffectStrengthOverride)
-	{
-		if (!p_compJson.contains("effectStrength"))
+		if (hasEffectStrengthOverride)
 		{
-			throw std::runtime_error("MeshComponent effect strength override is enabled but has no value.");
+			if (p_compJson.contains("effectStrength"))
+			{
+				m_effectStrengthOverride = p_compJson["effectStrength"].get<float>();
+			}
 		}
-		m_effectStrengthOverride = p_compJson["effectStrength"].get<float>();
-	}
-	else
-	{
-		m_effectStrengthOverride.reset();
+		else
+		{
+			m_effectStrengthOverride.reset();
+		}
 	}
 }
 

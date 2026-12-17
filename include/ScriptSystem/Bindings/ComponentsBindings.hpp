@@ -29,5 +29,4 @@ namespace Droplet::Script::Bindings
 	void RegisterUIElementComponent(sol::state_view p_luaState);
 	void RegisterUIButtonComponent(sol::state_view p_luaState);
 	void RegisterPodBehaviour(sol::state_view p_luaState);
-	void RegisterScriptComponent(sol::state_view p_luaState);
 }
