@@ -15,6 +15,122 @@
 
 using namespace Droplet::Editor;
 
+namespace
+{
+	void ApplyChangedAxes(glm::vec3 &p_target, const glm::vec3 &p_before, const glm::vec3 &p_after)
+	{
+		for (int i = 0; i < 3; ++i)
+		{
+			if (p_before[i] != p_after[i])
+			{
+				p_target[i] = p_after[i];
+			}
+		}
+	}
+
+	std::shared_ptr<Droplet::Scene::Component> FindComponentOfType(const Droplet::Scene::Node &p_node, std::string_view p_typeName, std::size_t p_ordinal)
+	{
+		std::size_t seen = 0;
+		for (const auto &component : p_node.GetAllComponents())
+		{
+			if (component && component->GetTypeName() == p_typeName)
+			{
+				if (seen == p_ordinal)
+				{
+					return component;
+				}
+				++seen;
+			}
+		}
+
+		return nullptr;
+	}
+
+	// Returns the changed active, updateWhilePaused and data fields of a component. Null if nothing changed
+	nlohmann::json BuildChangedFields(const nlohmann::json &p_before, const nlohmann::json &p_after)
+	{
+		nlohmann::json changes = nlohmann::json::object();
+		bool changed = false;
+
+		for (const char *key : { "active", "updateWhilePaused" })
+		{
+			if (p_after.contains(key) && (!p_before.contains(key) || p_before.at(key) != p_after.at(key)))
+			{
+				changes[key] = p_after.at(key);
+				changed = true;
+			}
+		}
+
+		const nlohmann::json &beforeData = p_before.at("data");
+		const nlohmann::json &afterData = p_after.at("data");
+
+		if (!beforeData.is_object() || !afterData.is_object())
+		{
+			if (beforeData != afterData)
+			{
+				changes["data"] = afterData;
+				changed = true;
+			}
+		}
+		else
+		{
+			nlohmann::json data = nlohmann::json::object();
+			for (const auto &[key, value] : afterData.items())
+			{
+				if (!beforeData.contains(key) || beforeData.at(key) != value)
+				{
+					data[key] = value;
+					changed = true;
+				}
+			}
+			if (!data.empty())
+			{
+				changes["data"] = data;
+			}
+		}
+
+		return changed ? changes : nlohmann::json();
+	}
+
+	void ApplyComponentChanges(const nlohmann::json &p_before, const nlohmann::json &p_after, std::string_view p_typeName, std::size_t p_typeOrdinal, const std::vector<std::shared_ptr<Droplet::Scene::Node>> &p_others)
+	{
+		const nlohmann::json changes = BuildChangedFields(p_before, p_after);
+		if (changes.is_null())
+		{
+			return;
+		}
+
+		for (const std::shared_ptr<Droplet::Scene::Node> &other : p_others)
+		{
+			const std::shared_ptr<Droplet::Scene::Component> match = FindComponentOfType(*other, p_typeName, p_typeOrdinal);
+			if (!match)
+			{
+				continue;
+			}
+
+			try
+			{
+				if (changes.contains("active"))
+				{
+					match->SetActiveSelf(changes.at("active").get<bool>());
+				}
+				if (changes.contains("updateWhilePaused"))
+				{
+					match->SetUpdateWhilePaused(changes.at("updateWhilePaused").get<bool>());
+				}
+				if (changes.contains("data"))
+				{
+					match->Deserialize({ { "data", changes.at("data") } });
+				}
+			}
+			catch (const std::exception &p_error)
+			{
+				Droplet::Debug::Log(Droplet::Debug::LogType::Error, std::string("Could not apply component change: ") + p_error.what());
+			}
+		}
+	}
+}
+
 void NodeInspectorWindow::SetCurrentNode(std::weak_ptr<Droplet::Scene::Node> p_nodeToInspect)
 {
 	if (!m_isLocked)
@@ -23,6 +139,34 @@ void NodeInspectorWindow::SetCurrentNode(std::weak_ptr<Droplet::Scene::Node> p_n
 	}
 
 	m_currentNode = p_nodeToInspect;
+}
+
+std::vector<std::shared_ptr<Droplet::Scene::Node>> NodeInspectorWindow::GetOtherSelectedNodes() const
+{
+	std::vector<std::shared_ptr<Droplet::Scene::Node>> others;
+
+	const std::shared_ptr<Droplet::Scene::Node> inspected = m_currentNode.lock();
+	const auto selected = m_editorContext->GetInteractionState().GetSelectedNodes();
+	const bool inspectedIsSelected = std::any_of(selected.begin(), selected.end(), [&inspected](const std::weak_ptr<Droplet::Scene::Node> &p_node)
+	{
+		return p_node.lock() == inspected;
+	});
+
+	if (!inspected || !inspectedIsSelected)
+	{
+		return others;
+	}
+
+	for (const std::weak_ptr<Droplet::Scene::Node> &weakNode : selected)
+	{
+		const std::shared_ptr<Droplet::Scene::Node> node = weakNode.lock();
+		if (node && node != inspected)
+		{
+			others.push_back(node);
+		}
+	}
+
+	return others;
 }
 
 void NodeInspectorWindow::InitImpl()
@@ -326,6 +470,8 @@ void NodeInspectorWindow::RenderImpl()
 		}
 	}
 
+	m_editorContext->SetInspectedNode(m_currentNode);
+
 	// No selected node
 	if (m_currentNode.expired())
 	{
@@ -338,16 +484,26 @@ void NodeInspectorWindow::RenderImpl()
 	std::string nodeString = std::to_string(nodeNumber);
 	ImGui::PushID(nodeString.c_str());
 
+	const std::vector<std::shared_ptr<Droplet::Scene::Node>> otherNodes = GetOtherSelectedNodes();
+
 	float availWidth = ImGui::GetContentRegionAvail().x;
 	float iconButtonWidth = ImGui::GetFrameHeight();
 
 	ImGui::SetNextItemWidth(availWidth - iconButtonWidth - ImGui::GetStyle().ItemSpacing.x);
 
-	// Name
-	std::string stringNodeName = m_currentNode.lock()->GetName();
-	if (ImGui::InputText("##Node Name", &stringNodeName))
+	// Name, which is only edited for a single node
+	if (otherNodes.empty())
 	{
-		m_currentNode.lock()->SetName(stringNodeName);
+		std::string stringNodeName = m_currentNode.lock()->GetName();
+		if (ImGui::InputText("##Node Name", &stringNodeName))
+		{
+			m_currentNode.lock()->SetName(stringNodeName);
+		}
+	}
+	else
+	{
+		std::string selectionLabel = std::format("{} nodes selected", otherNodes.size() + 1);
+		ImGui::InputText("##Node Name", &selectionLabel, ImGuiInputTextFlags_ReadOnly);
 	}
 
 	ImGui::SameLine();
@@ -357,21 +513,33 @@ void NodeInspectorWindow::RenderImpl()
 	if (ImGui::Checkbox("##Active", &active))
 	{
 		m_currentNode.lock()->SetActiveSelf(active);
+		for (const std::shared_ptr<Droplet::Scene::Node> &other : otherNodes)
+		{
+			other->SetActiveSelf(active);
+		}
 	}
 
 	Common::DrawLayer drawLayer = m_currentNode.lock()->GetDrawLayer();
 	if (Common::DrawLayerUtility::SetLayerUI("Draw Layer", drawLayer))
 	{
 		m_currentNode.lock()->SetDrawLayer(drawLayer);
+		for (const std::shared_ptr<Droplet::Scene::Node> &other : otherNodes)
+		{
+			other->SetDrawLayer(drawLayer);
+		}
 	}
 
 	CollisionLayer collisionLayerMask = m_currentNode.lock()->GetCollisionLayerMask();
 	if (CollisionLayerUtility::SetLayerMaskUI("Collision Layers", collisionLayerMask))
 	{
 		m_currentNode.lock()->SetCollisionLayerMask(collisionLayerMask);
+		for (const std::shared_ptr<Droplet::Scene::Node> &other : otherNodes)
+		{
+			other->SetCollisionLayerMask(collisionLayerMask);
+		}
 	}
 
-	if (m_currentNode.lock()->IsPrefab())
+	if (otherNodes.empty() && m_currentNode.lock()->IsPrefab())
 	{
 		std::string prefabPath = m_currentNode.lock()->GetPrefabPath();
 
@@ -443,10 +611,17 @@ void NodeInspectorWindow::RenderImpl()
 		float drag_speed = 0.005f;
 
 		glm::vec3 pos = transform.GetPosition(space);
+		const glm::vec3 prevPos = pos;
 		const bool snapRelative = !snapSettings.absolute;
 		if (DragFloat3Snapped("Position", pos, drag_speed, translateSnap, snapRelative))
 		{
 			transform.SetPosition(pos, space);
+			for (const std::shared_ptr<Droplet::Scene::Node> &other : otherNodes)
+			{
+				glm::vec3 otherPos = other->GetTransform().GetPosition(space);
+				ApplyChangedAxes(otherPos, prevPos, pos);
+				other->GetTransform().SetPosition(otherPos, space);
+			}
 		}
 		ImGui::LockToItem();
 
@@ -455,6 +630,10 @@ void NodeInspectorWindow::RenderImpl()
 			if (ImGui::MenuItem("Reset"))
 			{
 				transform.SetPosition(glm::vec3(0.0f), space);
+				for (const std::shared_ptr<Droplet::Scene::Node> &other : otherNodes)
+				{
+					other->GetTransform().SetPosition(glm::vec3(0.0f), space);
+				}
 			}
 			ImGui::EndPopup();
 		}
@@ -479,6 +658,13 @@ void NodeInspectorWindow::RenderImpl()
 				transform.RotateAxis(deltaRot, glm::vec3(0.0f, 0.0f, 1.0f), space);
 			}*/
 			transform.SetEuler(glm::radians(rot), space);
+			for (const std::shared_ptr<Droplet::Scene::Node> &other : otherNodes)
+			{
+				Transform &otherTransform = other->GetTransform();
+				glm::vec3 otherRot = glm::degrees(otherTransform.GetEuler(space));
+				ApplyChangedAxes(otherRot, prevRot, rot);
+				otherTransform.SetEuler(glm::radians(otherRot), space);
+			}
 		}
 		ImGui::LockToItem();
 
@@ -490,6 +676,10 @@ void NodeInspectorWindow::RenderImpl()
 			if (ImGui::MenuItem("Reset"))
 			{
 				transform.SetRotation(glm::quat(1.0f, 0.0f, 0.0f, 0.0f), space);
+				for (const std::shared_ptr<Droplet::Scene::Node> &other : otherNodes)
+				{
+					other->GetTransform().SetRotation(glm::quat(1.0f, 0.0f, 0.0f, 0.0f), space);
+				}
 			}
 			ImGui::EndPopup();
 		}
@@ -513,6 +703,13 @@ void NodeInspectorWindow::RenderImpl()
 			}
 
 			transform.SetScale(scl);
+			for (const std::shared_ptr<Droplet::Scene::Node> &other : otherNodes)
+			{
+				Transform &otherTransform = other->GetTransform();
+				glm::vec3 otherScl = otherTransform.GetScale();
+				ApplyChangedAxes(otherScl, oldScl, scl);
+				otherTransform.SetScale(otherScl);
+			}
 		}
 		ImGui::LockToItem();
 
@@ -521,6 +718,10 @@ void NodeInspectorWindow::RenderImpl()
 			if (ImGui::MenuItem("Reset"))
 			{
 				transform.SetScale(glm::vec3(1.0f));
+				for (const std::shared_ptr<Droplet::Scene::Node> &other : otherNodes)
+				{
+					other->GetTransform().SetScale(glm::vec3(1.0f));
+				}
 			}
 			ImGui::EndPopup();
 		}
@@ -543,6 +744,15 @@ void NodeInspectorWindow::RenderImpl()
 		if (!component)
 		{
 			continue;
+		}
+
+		std::size_t typeOrdinal = 0;
+		for (std::size_t i = 0; i < componentIndex; ++i)
+		{
+			if (components[i] && components[i]->GetTypeName() == component->GetTypeName())
+			{
+				++typeOrdinal;
+			}
 		}
 
 		uintptr_t thisNumber = (uintptr_t)(component.get());
@@ -621,6 +831,7 @@ void NodeInspectorWindow::RenderImpl()
 						: nullptr;
 					if (sourceNode && data.component)
 					{
+						m_editorContext->GetUndoRecorder().RecordComponentBeforeChange(FindAttachedComponent(*sourceNode, data.component));
 						sourceNode->MoveComponent(
 							data.component,
 							*m_currentNode.lock(),
@@ -636,7 +847,17 @@ void NodeInspectorWindow::RenderImpl()
 		{
 			if (ImGui::MenuItem("Remove Component"))
 			{
-				m_currentNode.lock()->RemoveComponent(component.get());
+				m_editorContext->GetUndoRecorder().RecordComponentBeforeChange(component);
+				DetachComponent(component);
+
+				for (const std::shared_ptr<Droplet::Scene::Node> &other : otherNodes)
+				{
+					if (const std::shared_ptr<Droplet::Scene::Component> match = FindComponentOfType(*other, component->GetTypeName(), typeOrdinal))
+					{
+						m_editorContext->GetUndoRecorder().RecordComponentBeforeChange(match);
+						DetachComponent(match);
+					}
+				}
 			}
 			ImGui::EndPopup();
 		}
@@ -644,7 +865,16 @@ void NodeInspectorWindow::RenderImpl()
 		// Rendering the component UI if header is open
 		if (isOpen)
 		{
-			component->RenderUI();
+			if (otherNodes.empty())
+			{
+				component->RenderUI();
+			}
+			else
+			{
+				const nlohmann::json before = component->Serialize();
+				component->RenderUI();
+				ApplyComponentChanges(before, component->Serialize(), component->GetTypeName(), typeOrdinal, otherNodes);
+			}
 		}
 
 		ImGui::PopID();
@@ -662,7 +892,19 @@ void NodeInspectorWindow::RenderImpl()
 	if (Scene::ShowComponentList(&selectedComponentName))
 	{
 		auto newComp = Droplet::Scene::ComponentFactory::CreateComponent(selectedComponentName);
-		m_currentNode.lock()->AttachComponent(newComp);
+		if (const std::shared_ptr<Droplet::Scene::Component> attached = m_currentNode.lock()->AttachComponent(newComp).lock())
+		{
+			m_editorContext->GetUndoRecorder().RecordComponentCreated(attached);
+		}
+
+		for (const std::shared_ptr<Droplet::Scene::Node> &other : otherNodes)
+		{
+			auto otherComp = Droplet::Scene::ComponentFactory::CreateComponent(selectedComponentName);
+			if (const std::shared_ptr<Droplet::Scene::Component> attached = other->AttachComponent(otherComp).lock())
+			{
+				m_editorContext->GetUndoRecorder().RecordComponentCreated(attached);
+			}
+		}
 	}
 
 	ImGui::PopID();

@@ -22,9 +22,8 @@ nlohmann::json DamageComponent::SerializeImpl()
 
 void DamageComponent::DeserializeImpl(const nlohmann::json p_compJson)
 {
-    if (!p_compJson.contains("damage"))
+    if (p_compJson.contains("damage"))
     {
-        throw std::runtime_error("DamageComponent missing required field 'damage'");
+        m_damage = p_compJson["damage"];
     }
-    m_damage = p_compJson["damage"];
 }

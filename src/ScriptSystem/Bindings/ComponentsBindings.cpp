@@ -3,23 +3,25 @@
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
 #include <SceneSystem/Components/HealthComponent.hpp>
-#include <SceneSystem/Components/DamageComponent.hpp>
+#include <SceneSystem/Components/HazardComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
+#include <SceneSystem/Components/LightComponent.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Components/TextComponent.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/AudioListenerComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
 #include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
 #include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
-#include <SceneSystem/Components/LightComponent.hpp>
-#include <SceneSystem/Components/ScriptComponent.hpp>
+
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
+#include <SceneSystem/Node.hpp>
 #include <SceneSystem/Component.hpp>
 
 #include "ItemRegistry.hpp"
@@ -50,22 +52,21 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
 	LuaBindings::PushLuaClassDefinition(componentDef);
 
 	RegisterCameraComponent(p_luaState);
-	RegisterMeshComponent(p_luaState);
-	RegisterLightComponent(p_luaState);
-	RegisterScriptComponent(p_luaState);
-	RegisterParticleEmitterComponent(p_luaState);
 	RegisterHealthComponent(p_luaState);
 	RegisterPlayerComponent(p_luaState);
 	RegisterPlayerBehaviour(p_luaState);
-	RegisterDamageComponent(p_luaState);
+	RegisterHazardComponent(p_luaState);
     RegisterPhysicsComponent(p_luaState);
     RegisterTextComponent(p_luaState);
+    RegisterAudioPlayerComponent(p_luaState);
+    RegisterLightComponent(p_luaState);
 	RegisterPauseBehaviour(p_luaState);
-    
     RegisterAudioBehaviour(p_luaState);
     RegisterAudioEmitterComponent(p_luaState);
-    RegisterAudioPlayerComponent(p_luaState);
-    RegisterUIElementComponent(p_luaState);
+	RegisterMeshComponent(p_luaState);
+    RegisterScriptComponent(p_luaState);
+	RegisterParticleEmitterComponent(p_luaState);
+	RegisterUIElementComponent(p_luaState);
     RegisterUIButtonComponent(p_luaState);
 }
 
@@ -132,7 +133,9 @@ void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
 		
 		"AddEffect", &Scene::CameraComponent::AddEffect,
         "RemoveEffect", &Scene::CameraComponent::RemoveEffect,
-        "SetEffectAmount", &Scene::CameraComponent::SetEffectAmount
+        "SetEffectAmount", &Scene::CameraComponent::SetEffectAmount,
+
+        "GetTarget", &Scene::CameraComponent::GetTarget
 	);
 
     LuaClassDefinition classDef;
@@ -548,11 +551,12 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
         
         "SetVelocity", &PhysicsComponent::SetVelocity,
         "GetVelocity", &PhysicsComponent::GetVelocity,
-        "AddVelocity", &PhysicsComponent::AddVelocity,
-        "AddForce", &PhysicsComponent::AddForce,
-
+        "SetPlayerVelocity", &PhysicsComponent::SetPlayerVelocity,
+        "GetPlayerVelocity", &PhysicsComponent::GetPlayerVelocity,
         "SetGravityFactor", &PhysicsComponent::SetGravityFactor,
-        "GetGravityFactor", &PhysicsComponent::GetGravityFactor
+        "GetGravityFactor", &PhysicsComponent::GetGravityFactor,
+        "AddVelocity", &PhysicsComponent::AddVelocity,
+        "AddForce", &PhysicsComponent::AddForce
     );
 
 
@@ -614,20 +618,26 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
         }},
                 
         {"GetVelocity", "Vec3", {}},
-
-        {"AddVelocity", "void", {
-            {"velocity", "Vec3"}
-        }},
-
-        {"AddForce", "void", {
-            {"force", "Vec3"}
-        }},
+        
+		{"SetPlayerVelocity", "void", {
+			{"velocity", "Vec3"}
+		}},
+		                
+		{"GetPlayerVelocity", "Vec3", {}},
 
         {"SetGravityFactor", "void", {
             {"gravityFactor", "number"}
         }},
 
-        {"GetGravityFactor", "float", {}}
+        {"GetGravityFactor", "float", {}},
+
+		{"AddVelocity", "void", {
+			{"velocity", "Vec3"}
+		}},
+        
+        {"AddForce", "void", {
+            {"force", "Vec3"}
+        }}
     };
 
 	LuaBindings::PushLuaClassDefinition(classDef);
@@ -642,7 +652,8 @@ void Bindings::RegisterHealthComponent(sol::state_view p_luaState)
 		"TakeDamage", &Scene::HealthComponent::TakeDamage,
 		"Heal", &Scene::HealthComponent::Heal,
 		"SetHealth", &Scene::HealthComponent::SetHealth,
-		"SetMaxHealth", &Scene::HealthComponent::SetMaxHealth
+		"SetMaxHealth", &Scene::HealthComponent::SetMaxHealth,
+		"TakeDamageHullIntergrity", & Scene::HealthComponent::TakeDamageHullIntergrity
 	);
 
 	LuaClassDefinition classDef;
@@ -655,26 +666,36 @@ void Bindings::RegisterHealthComponent(sol::state_view p_luaState)
 		{ "TakeDamage", "void", { { "amount", "number" } } },
 		{ "Heal", "void", { { "amount", "number" } } },
 		{ "SetHealth", "void", { { "amount", "number" } } },
-		{ "SetMaxHealth", "void", { { "amount", "number" } } }
+		{ "SetMaxHealth", "void", { { "amount", "number" } } },
+		{ "TakeDamageHullIntergrity", "void", { { "amount", "number" } } }
 	};
 
 	LuaBindings::PushLuaClassDefinition(classDef);
-
 }
 
-void Bindings::RegisterDamageComponent(sol::state_view p_luaState)
+void Bindings::RegisterHazardComponent(sol::state_view p_luaState)
 {
-	p_luaState.new_usertype<Scene::DamageComponent>(
-		"DamageComponent",
-		"GetDamage", &Scene::DamageComponent::GetDamageLua
+	p_luaState.new_usertype<Scene::HazardComponent>(
+		"HazardComponent",
+		"GetDamage", &Scene::HazardComponent::GetDamage,
+        "GetZone", &Scene::HazardComponent::GetZone,
+		"GetDirection", &HazardComponent::GetDirection,
+		
+		"SetDamage", &HazardComponent::SetDamage,
+		"SetDirection", &HazardComponent::SetDirection
 	);
 
     LuaClassDefinition classDef;
-    classDef.name = "DamageComponent";
+    classDef.name = "HazardComponent";
 
     classDef.functions =
     {
         { "GetDamage", "float", {} },
+        { "GetDirection", "float", {} },
+        
+        { "SetDamage", "void", {{"damage", "number"}} },
+        { "SetDirection", "void", {{"direction", "Vec3"}} },
+        { "GetZone", "int",{} },
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
@@ -697,7 +718,6 @@ void Bindings::RegisterPlayerComponent(sol::state_view p_luaState)
 
 	LuaBindings::PushLuaClassDefinition(classDef);
 }
-
 
 void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
 {
@@ -732,6 +752,10 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
 		"GetPlayerNode", &Scene::PlayerBehaviour::GetPlayer,
 		
 		"GetMaxHealth", &Scene::PlayerBehaviour::GetMaxHealth,
+
+        "GetHullIntegrity", &Scene::PlayerBehaviour::GetHullIntegrity,
+        "SetHullIntegrity", &Scene::PlayerBehaviour::SetHullIntegrity,
+        "IncreaseHullIntegrity", &Scene::PlayerBehaviour::IncreaseHullIntegrity,
 		
         "GetHeatResistance", &Scene::PlayerBehaviour::GetHeatResistance,
 		"SetHeatResistance", & Scene::PlayerBehaviour::SetHeatResistance,
@@ -746,6 +770,10 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
         "SetFreezeLevel", &Scene::PlayerBehaviour::SetFreezeLevel,
         "SetFreezeTimer", &Scene::PlayerBehaviour::SetFreezeTimer,
         "GetFreezeTimer", &Scene::PlayerBehaviour::GetFreezeTimer,
+		"GetDroneTemp", &Scene::PlayerBehaviour::GetDroneTemp,
+		"SetDroneTemp", &Scene::PlayerBehaviour::SetDroneTemp,
+		"GetOutsideTemp", &Scene::PlayerBehaviour::GetOutsideTemp,
+		"SetOutsideTemp", &Scene::PlayerBehaviour::SetOutsideTemp,
 
         "GetPressureResistance", &Scene::PlayerBehaviour::GetPressureResistance,
         "SetPressureResistance", &Scene::PlayerBehaviour::SetPressureResistance,
@@ -757,16 +785,18 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
         "AddItem", &Scene::PlayerBehaviour::AddItem,
         "RemoveItem", &Scene::PlayerBehaviour::RemoveItem,
         "CountItem", &Scene::PlayerBehaviour::CountItem,
+        "CountAllItems", &Scene::PlayerBehaviour::CountAllItems,
         "GetUniqueID", & Scene::PlayerBehaviour::GetUniqueID,
 
         "SetDroneInventorySize", &Scene::PlayerBehaviour::SetDroneInventorySize,
         "GetDroneInventorySize", &Scene::PlayerBehaviour::GetDroneInventorySize,
+        "ClearDroneInventory", &Scene::PlayerBehaviour::ClearDroneInventory,
+        "TransferDroneInventoryToPlayer", &Scene::PlayerBehaviour::TransferDroneInventoryToPlayer,
 
 		"SetDroneMaxSpeed", &Scene::PlayerBehaviour::SetDroneMaxSpeed,
         "GetDroneMaxSpeed", &Scene::PlayerBehaviour::GetDroneMaxSpeed,
         "SetDroneMaxRange", &Scene::PlayerBehaviour::SetDroneMaxRange,
         "GetDroneMaxRange", &Scene::PlayerBehaviour::GetDroneMaxRange
-
 	);
 
     // PlayerBehaviour API metadata.
@@ -776,6 +806,9 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
     {
     	{ "GetPlayerNode", "Node", {} },
         { "GetMaxHealth", "float", {} },
+        { "GetHullIntegrity", "float",{} },
+        { "SetHullIntegrity", "void",{ { "resistance", "number" } } },
+        { "IncreaseHullIntegrity",   "void",{ { "amount", "number" } } },
         { "GetHeatResistance", "float", {} },
         { "GetHeatLevel", "float", {} },
         { "IncreaseHeatLevel", "void", { { "amount", "number" } } },
@@ -791,23 +824,20 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
         { "AddItem", "number", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" },{ "count", "number" }} },
         { "RemoveItem", "boolean", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" },{ "count", "number" }} },
         { "CountItem", "number", {{ "inventory", "InventoryType" },{ "itemId", "ItemId" }} },
+        {"CountAllItems", "number", {{"inventory","InvetoryType"}}},
 		{ "GetPressureResistance", "float", {} },
         { "SetPressureResistance", "void", { { "amount", "number" } } },
         { "GetPressureLevel", "float", {} },
         { "SetPressureLevel", "void", { { "amount", "number" } } },
         { "IncreasePressureLevel", "void", { { "amount", "number" } } },
-        { "GetRadiationResistance", "float", {} },
-        { "SetRadiationResistance", "void", { { "amount", "number" } } },
-        { "GetRadiationLevel", "float", {} },
-        { "SetRadiationLevel", "void", { { "amount", "number" } } },
-		{ "IncreaseRadiationLevel", "void", { { "amount", "number" } } },
 		{ "SetDroneInventorySize", "void", { { "amount", "number" } } },
 		{ "GetDroneInventorySize", "float", {} },
 		{ "SetDroneMaxSpeed", "void", { { "amount", "number" } } },
         { "GetDroneMaxSpeed", "float", {} },
 		{ "SetDroneMaxRange", "void", { { "amount", "number" } } },
         { "GetDroneMaxRange", "float", {} },
-		
+        { "ClearDroneInventory", "void", {} },
+        { "TransferDroneInventoryToPlayer", "number", {} },
 	};
 
 	LuaBindings::PushLuaClassDefinition(classDef);
@@ -935,28 +965,6 @@ void Bindings::RegisterLightComponent(sol::state_view p_luaState)
         {"SetInnerAngle", "void", {{"innerAngle", "number"}}},
         {"GetOuterAngle", "float", {}},
         {"SetOuterAngle", "void", {{"outerAngle", "number"}}}
-    };
-
-    LuaBindings::PushLuaClassDefinition(classDef);
-}
-
-void Bindings::RegisterScriptComponent(sol::state_view p_luaState)
-{
-    p_luaState.new_usertype<ScriptComponent>(
-        "ScriptComponent",
-        "GetScriptPath", &ScriptComponent::GetScriptPath,
-        "SetActiveSelf", &ScriptComponent::SetActiveSelf,
-        "IsActive", &ScriptComponent::IsActive
-    );
-
-    LuaClassDefinition classDef;
-    classDef.name = "ScriptComponent";
-
-    classDef.functions =
-    {
-        {"GetScriptPath", "string", {}},
-        {"SetActiveSelf", "void", {{"active", "boolean"}}},
-        {"IsActive", "boolean", {}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
@@ -1124,7 +1132,34 @@ void Bindings::RegisterAudioPlayerComponent(sol::state_view p_luaState)
         {"GetVolumeDb", "float", {}},
         {"GetPitch", "float",{}},
         {"IsLooping", "bool", {}},
-        {"GetStereoPan", "float", {}},
+        {"GetStereoPan", "float", {}}
+    }; 
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterScriptComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<ScriptComponent>(
+        "ScriptComponent",
+        "GetScriptPath", &Scene::ScriptComponent::GetScriptPath,
+        "SetActiveSelf", &Scene::ScriptComponent::SetActiveSelf,
+		"Call", [&](ScriptComponent &component, const std::string &funcName, sol::variadic_args args) -> sol::protected_function_result
+        {
+            return component.Call(funcName, args);
+        },
+        "GetEnvironment", &Scene::ScriptComponent::GetEnvironment
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "ScriptComponent";
+
+    classDef.functions =
+    {
+		{"GetScriptPath", "string", {}},
+        {"SetActiveSelf", "void", {{"active", "boolean"}}},
+		{"Call", "protected_function_result", {{"func", "string"}, {"args", "..."}}},
+        {"GetEnvironment", "table", {}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

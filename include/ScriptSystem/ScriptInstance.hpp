@@ -72,6 +72,7 @@ namespace Droplet::Script
 		void OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
 		/// @copydoc OnTriggerStay()
 		void OnTriggerExit(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+		
 		/// @brief Calls the script's OnCollisionEnter function when a physics body starts colliding with another body
 		/// @param p_deltaTime The fixed delta time
 		/// @param p_otherNode The Node owning the other body
@@ -102,6 +103,10 @@ namespace Droplet::Script
 		/// @brief Gets the path of the Lua script associated with this instance.
 		/// @return The path to the associated Lua script.
 		[[nodiscard]] std::string GetScriptPath();
+
+		/// @brief Gets the Lua environment that holds the script's variables and functions.
+		/// @return Reference to the environment of this script instance.
+		[[nodiscard]] sol::environment &GetEnvironment();
 
 	private:
 		/// @brief ScriptComponent associated with this script instance.
