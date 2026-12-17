@@ -686,6 +686,43 @@ void Node::RemoveComponent(const Component *p_component) // TODO: (COMPONENT) Ma
 	}
 }
 
+void Node::ReattachComponent(const std::shared_ptr<Component> &p_component, std::size_t p_index)
+{
+	if (!p_component)
+	{
+		throw std::invalid_argument("Cannot reattach a null component");
+	}
+
+	for (const std::shared_ptr<Component> &attached : m_components)
+	{
+		if (attached == p_component)
+		{
+			throw std::runtime_error("Cannot reattach Component: Component is already attached to Node '" + m_name + "'.");
+		}
+	}
+
+	if (m_nextComponentID == 0)
+	{
+		throw std::runtime_error("Invalid next component ID");
+	}
+
+	p_component->m_id = m_nextComponentID++;
+	p_component->SetOwner(shared_from_this());
+	m_components.insert(m_components.begin() + std::min(p_index, m_components.size()), p_component);
+
+	if (p_component->HasBoundsOverride() && m_boundsOverride.expired())
+	{
+		m_transform.MakeDirty();
+		m_transform.MakePhysicsDirty();
+		m_boundsOverride = p_component;
+	}
+
+	if (m_started)
+	{
+		p_component->Start();
+	}
+}
+
 void Node::MoveComponent(
 	const Component *p_component,
 	Node &p_destination,
@@ -841,6 +878,11 @@ void Node::SetScene(std::shared_ptr<Scene> p_scene) // TODO: (SCENE) Make weak p
 
 void Node::ActiveChanged(bool p_active)
 {
+	if (GetScene() == nullptr)
+	{
+		return;
+	}
+
 	if (GetScene()->IsBeingDeserialized())
 	{
 		return;

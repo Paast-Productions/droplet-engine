@@ -148,6 +148,12 @@ namespace Droplet::Scene
 		/// @param p_makeRoot true to set the Node as a root Node, false to remove it from the root Nodes.
 		void SetRoot(const std::shared_ptr<Node> &p_node, bool p_makeRoot, bool p_skipActiveChange = false); // TODO: (SCENE) Make weak pointer
 
+		/// @brief Moves a root Node to a position among the root Nodes of the Scene.
+		/// @param p_node Root Node to move.
+		/// @param p_index Position to move the Node to. Clamped to the end of the root list.
+		/// @throws std::runtime_error if p_node is not a root Node of this Scene.
+		void SetRootIndex(const std::shared_ptr<Node> &p_node, std::size_t p_index);
+
         /// @brief Removes a root Node from the Scene.
         ///
         /// The Node is removed from the Scene's root Node collection.

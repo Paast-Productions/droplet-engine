@@ -359,9 +359,18 @@ void TriggerComponent::DeserializeImpl(const nlohmann::json p_compJson)
 		m_scaleTriggersWithNode = p_compJson["scaleTriggersWithNode"];
 	}
     
-    m_AABBs.resize(p_compJson["numAabb"]);
-    m_OBBs.resize(p_compJson["numObb"]);
-    m_spheres.resize(p_compJson["numSphere"]);
+    if (p_compJson.contains("numAabb"))
+    {
+        m_AABBs.resize(p_compJson["numAabb"]);
+    }
+    if (p_compJson.contains("numObb"))
+    {
+        m_OBBs.resize(p_compJson["numObb"]);
+    }
+    if (p_compJson.contains("numSphere"))
+    {
+        m_spheres.resize(p_compJson["numSphere"]);
+    }
     
     glm::vec3 pos{0.0f, 0.0f, 0.0f};
     if (!m_scaleTriggersWithNode)
@@ -372,44 +381,108 @@ void TriggerComponent::DeserializeImpl(const nlohmann::json p_compJson)
     for (int i = 0; i < m_AABBs.size(); i++)
     {
         std::string idx = std::to_string(i);
-        m_AABBs[i].offset.x = p_compJson[std::string("aabbOffX" + idx)];
-        m_AABBs[i].offset.y = p_compJson[std::string("aabbOffY" + idx)];
-        m_AABBs[i].offset.z = p_compJson[std::string("aabbOffZ" + idx)];
+        if (p_compJson.contains(std::string("aabbOffX" + idx)))
+        {
+            m_AABBs[i].offset.x = p_compJson[std::string("aabbOffX" + idx)];
+        }
+        if (p_compJson.contains(std::string("aabbOffY" + idx)))
+        {
+            m_AABBs[i].offset.y = p_compJson[std::string("aabbOffY" + idx)];
+        }
+        if (p_compJson.contains(std::string("aabbOffZ" + idx)))
+        {
+            m_AABBs[i].offset.z = p_compJson[std::string("aabbOffZ" + idx)];
+        }
         
-        m_AABBs[i].aabb.extents.x = p_compJson[std::string("aabbExtX" + idx)];
-        m_AABBs[i].aabb.extents.y = p_compJson[std::string("aabbExtY" + idx)];
-        m_AABBs[i].aabb.extents.z = p_compJson[std::string("aabbExtZ" + idx)];
+        if (p_compJson.contains(std::string("aabbExtX" + idx)))
+        {
+            m_AABBs[i].aabb.extents.x = p_compJson[std::string("aabbExtX" + idx)];
+        }
+        if (p_compJson.contains(std::string("aabbExtY" + idx)))
+        {
+            m_AABBs[i].aabb.extents.y = p_compJson[std::string("aabbExtY" + idx)];
+        }
+        if (p_compJson.contains(std::string("aabbExtZ" + idx)))
+        {
+            m_AABBs[i].aabb.extents.z = p_compJson[std::string("aabbExtZ" + idx)];
+        }
         
         m_AABBs[i].aabb.center = pos + m_AABBs[i].offset;
     }
     for (int i = 0; i < m_OBBs.size(); i++)
     {
         std::string idx = std::to_string(i);
-        m_OBBs[i].offset.x = p_compJson[std::string("obbOffX" + idx)];
-        m_OBBs[i].offset.y = p_compJson[std::string("obbOffY" + idx)];
-        m_OBBs[i].offset.z = p_compJson[std::string("obbOffZ" + idx)];
+        if (p_compJson.contains(std::string("obbOffX" + idx)))
+        {
+            m_OBBs[i].offset.x = p_compJson[std::string("obbOffX" + idx)];
+        }
+        if (p_compJson.contains(std::string("obbOffY" + idx)))
+        {
+            m_OBBs[i].offset.y = p_compJson[std::string("obbOffY" + idx)];
+        }
+        if (p_compJson.contains(std::string("obbOffZ" + idx)))
+        {
+            m_OBBs[i].offset.z = p_compJson[std::string("obbOffZ" + idx)];
+        }
 
-        m_OBBs[i].obb.extents.x = p_compJson[std::string("obbExtX" + idx)];
-        m_OBBs[i].obb.extents.y = p_compJson[std::string("obbExtY" + idx)];
-        m_OBBs[i].obb.extents.z = p_compJson[std::string("obbExtZ" + idx)];
+        if (p_compJson.contains(std::string("obbExtX" + idx)))
+        {
+            m_OBBs[i].obb.extents.x = p_compJson[std::string("obbExtX" + idx)];
+        }
+        if (p_compJson.contains(std::string("obbExtY" + idx)))
+        {
+            m_OBBs[i].obb.extents.y = p_compJson[std::string("obbExtY" + idx)];
+        }
+        if (p_compJson.contains(std::string("obbExtZ" + idx)))
+        {
+            m_OBBs[i].obb.extents.z = p_compJson[std::string("obbExtZ" + idx)];
+        }
         
-        glm::vec3 rot = glm::vec3(0.0f, 0.0f, 0.0f);
-        rot.x = p_compJson[std::string("obbRotX" + idx)];
-        rot.y = p_compJson[std::string("obbRotY" + idx)];
-        rot.z = p_compJson[std::string("obbRotZ" + idx)];
+        const bool hasRot =
+            p_compJson.contains(std::string("obbRotX" + idx)) ||
+            p_compJson.contains(std::string("obbRotY" + idx)) ||
+            p_compJson.contains(std::string("obbRotZ" + idx));
+        if (hasRot)
+        {
+            glm::vec3 rot = glm::eulerAngles(glm::quat_cast(m_OBBs[i].obb.orientation));
+            if (p_compJson.contains(std::string("obbRotX" + idx)))
+            {
+                rot.x = p_compJson[std::string("obbRotX" + idx)];
+            }
+            if (p_compJson.contains(std::string("obbRotY" + idx)))
+            {
+                rot.y = p_compJson[std::string("obbRotY" + idx)];
+            }
+            if (p_compJson.contains(std::string("obbRotZ" + idx)))
+            {
+                rot.z = p_compJson[std::string("obbRotZ" + idx)];
+            }
         
-        m_OBBs[i].obb.orientation = glm::mat3_cast(glm::quat(rot));
+            m_OBBs[i].obb.orientation = glm::mat3_cast(glm::quat(rot));
+        }
         
         m_OBBs[i].obb.center = pos + m_OBBs[i].offset;
     }
     for (int i = 0; i < m_spheres.size(); i++)
     {
         std::string idx = std::to_string(i);
-        m_spheres[i].offset.x = p_compJson[std::string("sphereOffX" + idx)];
-        m_spheres[i].offset.y = p_compJson[std::string("sphereOffY" + idx)];
-        m_spheres[i].offset.z = p_compJson[std::string("sphereOffZ" + idx)];
+        if (p_compJson.contains(std::string("sphereOffX" + idx)))
+        {
+            m_spheres[i].offset.x = p_compJson[std::string("sphereOffX" + idx)];
+        }
+        if (p_compJson.contains(std::string("sphereOffY" + idx)))
+        {
+            m_spheres[i].offset.y = p_compJson[std::string("sphereOffY" + idx)];
+        }
+        if (p_compJson.contains(std::string("sphereOffZ" + idx)))
+        {
+            m_spheres[i].offset.z = p_compJson[std::string("sphereOffZ" + idx)];
+        }
 
-        m_spheres[i].sphere.radius = p_compJson[std::string("sphereRadZ" + idx)];
+        if (p_compJson.contains(std::string("sphereRadZ" + idx)))
+        {
+            m_spheres[i].sphere.radius = p_compJson[std::string("sphereRadZ" + idx)];
+        }
         
         m_spheres[i].sphere.center = pos + m_spheres[i].offset;
     }
