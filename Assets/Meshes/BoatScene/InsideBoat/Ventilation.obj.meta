@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "Vent",
+            "guid": 8216791253082158429,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "Vent",
+            "type": 3
+        }
+    ]
+}
