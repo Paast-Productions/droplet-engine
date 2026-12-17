@@ -1,0 +1,579 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "PressedGUID": 0,
+                                        "aspectRatio": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "flashTextureDisplatyName": "",
+                                        "flashTextureGUID": 0,
+                                        "pivotpoint": 4,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "",
+                                        "textureGUID": 0,
+                                        "texturePressedName": "None (drop resource here)",
+                                        "transparency": false
+                                    },
+                                    "id": 2,
+                                    "type": "UIButtonComponent",
+                                    "updateWhilePaused": true
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 1004,
+                            "name": "ResumeButton",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    1.742874264717102,
+                                    5.215014457702637
+                                ],
+                                "rotation": [
+                                    -4.371138828673793e-08,
+                                    0.0,
+                                    1.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "PressedGUID": 0,
+                                        "aspectRatio": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "flashTextureDisplatyName": "",
+                                        "flashTextureGUID": 0,
+                                        "pivotpoint": 4,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "",
+                                        "textureGUID": 0,
+                                        "texturePressedName": "None (drop resource here)",
+                                        "transparency": false
+                                    },
+                                    "id": 2,
+                                    "type": "UIButtonComponent",
+                                    "updateWhilePaused": true
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 1138,
+                            "name": "KeybindsButton",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    -0.2571256160736084,
+                                    5.215014457702637
+                                ],
+                                "rotation": [
+                                    -4.371138828673793e-08,
+                                    0.0,
+                                    1.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "PressedGUID": 0,
+                                        "aspectRatio": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "flashTextureDisplatyName": "",
+                                        "flashTextureGUID": 0,
+                                        "pivotpoint": 4,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "",
+                                        "textureGUID": 0,
+                                        "texturePressedName": "None (drop resource here)",
+                                        "transparency": false
+                                    },
+                                    "id": 2,
+                                    "type": "UIButtonComponent",
+                                    "updateWhilePaused": true
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 1139,
+                            "name": "QuitButton",
+                            "transform": {
+                                "position": [
+                                    0.0,
+                                    -2.2571256160736084,
+                                    5.215014457702637
+                                ],
+                                "rotation": [
+                                    -4.371138828673793e-08,
+                                    0.0,
+                                    1.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": "Pause.lua"
+                            },
+                            "id": 1,
+                            "type": "ScriptComponent",
+                            "updateWhilePaused": true
+                        },
+                        {
+                            "active": true,
+                            "data": null,
+                            "id": 2,
+                            "type": "UIQuitComponent",
+                            "updateWhilePaused": false
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 1263,
+                    "name": "Buttons",
+                    "transform": {
+                        "position": [
+                            -0.0038671493530273438,
+                            -0.12955927848815918,
+                            1.8882718086242676
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "alignment": 1,
+                                        "anchor": 1,
+                                        "displayText": "WASD\nE\nLCTRL\nSPACE\nLSHIFT\nLMB",
+                                        "emSize": 0.5,
+                                        "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
+                                        "textColor": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent",
+                                    "updateWhilePaused": true
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 401,
+                            "name": "Keybinds",
+                            "transform": {
+                                "position": [
+                                    -2.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "alignment": 1,
+                                        "anchor": 1,
+                                        "displayText": "Move \nInteract\nDescend\nAscend\nPulse Jet\nSuck",
+                                        "emSize": 0.5,
+                                        "fontGUID": 4747963063066069149,
+                                        "lineHeight": 1.0,
+                                        "spacing": 1.0,
+                                        "textColor": [
+                                            1.0,
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "id": 1,
+                                    "type": "TextComponent",
+                                    "updateWhilePaused": true
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 402,
+                            "name": "Action",
+                            "transform": {
+                                "position": [
+                                    2.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "PressedGUID": 0,
+                                        "aspectRatio": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "flashTextureDisplatyName": "",
+                                        "flashTextureGUID": 0,
+                                        "pivotpoint": 4,
+                                        "scale": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "size": [
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "textureDisplatyName": "",
+                                        "textureGUID": 0,
+                                        "texturePressedName": "None (drop resource here)",
+                                        "transparency": false
+                                    },
+                                    "id": 1,
+                                    "type": "UIButtonComponent",
+                                    "updateWhilePaused": true
+                                }
+                            ],
+                            "drawLayer": 8,
+                            "id": 446,
+                            "name": "BackButton",
+                            "transform": {
+                                "position": [
+                                    -1.9073486328125e-05,
+                                    -4.359137535095215,
+                                    -2.384185791015625e-06
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    -8.742277657347586e-08,
+                                    -3.01540002277563e-15,
+                                    -8.74227694680485e-08
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 1,
+                                "anchor": 1,
+                                "displayText": "-\n-\n-\n-\n-\n-",
+                                "emSize": 0.5,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
+                                "textColor": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent",
+                            "updateWhilePaused": true
+                        },
+                        {
+                            "active": true,
+                            "data": {
+                                "data": "",
+                                "filepath": "PauseKeybinds.lua"
+                            },
+                            "id": 2,
+                            "type": "ScriptComponent",
+                            "updateWhilePaused": true
+                        }
+                    ],
+                    "drawLayer": 8,
+                    "id": 400,
+                    "name": "KeybindsList",
+                    "transform": {
+                        "position": [
+                            -0.05043483525514603,
+                            1.2869234085083008,
+                            7.736089706420898
+                        ],
+                        "rotation": [
+                            -1.3311836255525122e-07,
+                            4.371138118131057e-08,
+                            1.0,
+                            -4.3711395392165286e-08
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 45.0,
+                            "orthographic": true,
+                            "orthographicHeight": 10.0,
+                            "planes": [
+                                0.10000000149011612,
+                                100.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.0,
+                            0.0,
+                            0.30000001192092896,
+                            1.0
+                        ],
+                        "debugDraw": false,
+                        "drawLayerMask": 8,
+                        "overlayCameras": [],
+                        "postEffects": [],
+                        "priority": 100,
+                        "resolution": [
+                            1920,
+                            1080
+                        ],
+                        "targetId": 470247462179253516
+                    },
+                    "id": 1,
+                    "type": "CameraComponent",
+                    "updateWhilePaused": true
+                }
+            ],
+            "drawLayer": 1,
+            "id": 879,
+            "name": "Pause Camera",
+            "transform": {
+                "position": [
+                    0.0038671493530273438,
+                    0.12955927848815918,
+                    -1.8882718086242676
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 1,
+                        "anchor": 1,
+                        "displayText": "Paused",
+                        "emSize": 1.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent",
+                    "updateWhilePaused": true
+                }
+            ],
+            "drawLayer": 8,
+            "id": 880,
+            "name": "PausedText",
+            "transform": {
+                "position": [
+                    0.0038671493530273438,
+                    2.9941158294677734,
+                    7.118818759918213
+                ],
+                "rotation": [
+                    -4.371138828673793e-08,
+                    0.0,
+                    1.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [],
+    "drawLayer": 1,
+    "id": 437,
+    "name": "PauseMenu",
+    "transform": {
+        "position": [
+            7.45322322845459,
+            2.3253209590911865,
+            -1.170109748840332
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            -8.940696716308594e-08,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "worldSpace": false
+}
