@@ -114,27 +114,22 @@ namespace Droplet::Scene
 
 	nlohmann::json LightComponent::SerializeImpl()
 	{
-		using namespace nlohmann;
+		nlohmann::json json;
 
-		json compJson = json::object();
-		json light = json::object();
-		{
-			light["type"] = m_lightType;
-			light["color"] = { m_color.r, m_color.g, m_color.b };	
-			light["intensity"] = m_intensity;
-			light["range"] = m_range;
-			light["innerAngle"] = m_innerAngle;
-			light["outerAngle"] = m_outerAngle;
-		}
-		compJson["light"] = light;
+		json["type"] = m_lightType;
+		json["color"] = { m_color.r, m_color.g, m_color.b };
+		json["intensity"] = m_intensity;
+		json["range"] = m_range;
+		json["innerAngle"] = m_innerAngle;
+		json["outerAngle"] = m_outerAngle;
 
-		return compJson;
+		return json;
 	}
-
+	
 	void LightComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	{
 		using namespace nlohmann;
-		// account for old files
+		// files saved for a while with everything under "light" are still read
 		const json &lightJson = p_compJson.contains("light")
 									? p_compJson["light"]
 									: p_compJson;

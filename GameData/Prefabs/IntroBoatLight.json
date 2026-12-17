@@ -12,25 +12,24 @@
                         {
                             "active": true,
                             "data": {
-                                "light": {
-                                    "color": [
-                                        1.0,
-                                        0.8941176533699036,
-                                        0.6392157077789307
-                                    ],
-                                    "innerAngle": 39.400001525878906,
-                                    "intensity": 1.0,
-                                    "outerAngle": 89.0,
-                                    "range": 8.0,
-                                    "type": 1
-                                }
+                                "color": [
+                                    1.0,
+                                    0.8941176533699036,
+                                    0.6392157077789307
+                                ],
+                                "innerAngle": 39.400001525878906,
+                                "intensity": 1.0,
+                                "outerAngle": 89.0,
+                                "range": 8.0,
+                                "type": 1
                             },
                             "id": 1,
-                            "type": "LightComponent"
+                            "type": "LightComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 131,
+                    "id": 132,
                     "name": "SpotLight",
                     "transform": {
                         "position": [
@@ -60,25 +59,24 @@
                         {
                             "active": true,
                             "data": {
-                                "light": {
-                                    "color": [
-                                        1.0,
-                                        0.8941176533699036,
-                                        0.6392157077789307
-                                    ],
-                                    "innerAngle": 20.0,
-                                    "intensity": 1.0,
-                                    "outerAngle": 60.0,
-                                    "range": 1.0,
-                                    "type": 1
-                                }
+                                "color": [
+                                    1.0,
+                                    0.8941176533699036,
+                                    0.6392157077789307
+                                ],
+                                "innerAngle": 20.0,
+                                "intensity": 1.0,
+                                "outerAngle": 60.0,
+                                "range": 1.0,
+                                "type": 1
                             },
                             "id": 1,
-                            "type": "LightComponent"
+                            "type": "LightComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 130,
+                    "id": 133,
                     "name": "SelfSpotLight",
                     "transform": {
                         "position": [
@@ -108,25 +106,24 @@
                         {
                             "active": true,
                             "data": {
-                                "light": {
-                                    "color": [
-                                        1.0,
-                                        0.8941176533699036,
-                                        0.6392157077789307
-                                    ],
-                                    "innerAngle": 40.0,
-                                    "intensity": 1.0,
-                                    "outerAngle": 89.0,
-                                    "range": 5.0,
-                                    "type": 1
-                                }
+                                "color": [
+                                    1.0,
+                                    0.8941176533699036,
+                                    0.6392157077789307
+                                ],
+                                "innerAngle": 40.0,
+                                "intensity": 1.0,
+                                "outerAngle": 89.0,
+                                "range": 5.0,
+                                "type": 1
                             },
                             "id": 1,
-                            "type": "LightComponent"
+                            "type": "LightComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 129,
+                    "id": 134,
                     "name": "SpotLight",
                     "transform": {
                         "position": [
@@ -152,7 +149,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 133,
+            "id": 131,
             "name": "Lights",
             "transform": {
                 "position": [
@@ -202,11 +199,12 @@
                 "vsName": "Base.VS"
             },
             "id": 1,
-            "type": "MeshComponent"
+            "type": "MeshComponent",
+            "updateWhilePaused": true
         }
     ],
     "drawLayer": 1,
-    "id": 680,
+    "id": 503,
     "name": "IntroBoatLight",
     "transform": {
         "position": [

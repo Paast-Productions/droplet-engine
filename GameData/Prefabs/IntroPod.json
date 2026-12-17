@@ -280,44 +280,38 @@
                     "value": false
                 },
                 {
-                    "op": "remove",
-                    "path": "/children/327/children/328/components/0/data/color"
+                    "op": "replace",
+                    "path": "/children/327/children/328/components/0/data/color",
+                    "value": [
+                        1.0,
+                        0.8933102488517761,
+                        0.6372548937797546
+                    ]
                 },
                 {
-                    "op": "remove",
-                    "path": "/children/327/children/328/components/0/data/innerAngle"
+                    "op": "replace",
+                    "path": "/children/327/children/328/components/0/data/innerAngle",
+                    "value": 20.0
                 },
                 {
-                    "op": "remove",
-                    "path": "/children/327/children/328/components/0/data/intensity"
+                    "op": "replace",
+                    "path": "/children/327/children/328/components/0/data/intensity",
+                    "value": 0.5
                 },
                 {
-                    "op": "remove",
-                    "path": "/children/327/children/328/components/0/data/outerAngle"
+                    "op": "replace",
+                    "path": "/children/327/children/328/components/0/data/outerAngle",
+                    "value": 30.0
                 },
                 {
-                    "op": "remove",
-                    "path": "/children/327/children/328/components/0/data/range"
+                    "op": "replace",
+                    "path": "/children/327/children/328/components/0/data/range",
+                    "value": 20.0
                 },
                 {
-                    "op": "remove",
-                    "path": "/children/327/children/328/components/0/data/type"
-                },
-                {
-                    "op": "add",
-                    "path": "/children/327/children/328/components/0/data/light",
-                    "value": {
-                        "color": [
-                            1.0,
-                            0.8933102488517761,
-                            0.6372548937797546
-                        ],
-                        "innerAngle": 20.0,
-                        "intensity": 0.5,
-                        "outerAngle": 30.0,
-                        "range": 20.0,
-                        "type": 0
-                    }
+                    "op": "replace",
+                    "path": "/children/327/children/328/components/0/data/type",
+                    "value": 0
                 },
                 {
                     "op": "add",

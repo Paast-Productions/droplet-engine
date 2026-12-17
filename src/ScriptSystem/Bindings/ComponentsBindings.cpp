@@ -1074,7 +1074,6 @@ void Bindings::RegisterLightComponent(sol::state_view p_luaState)
         {"SetOuterAngle", "void", {{"outerAngle", "number"}}},
         {"SetActiveSelf", "void", {{"active", "boolean"}}},
         {"IsActive", "boolean", {}},
-        {"SetOuterAngle", "void", {{"outerAngle", "number"}}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

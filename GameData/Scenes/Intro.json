@@ -19,14 +19,14 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8292,
+                            "id": 146,
                             "name": "BlackoutLight",
                             "overrides": [
                                 {
                                     "op": "replace",
                                     "path": "/children/$order",
                                     "value": [
-                                        "new:8293"
+                                        "new:147"
                                     ]
                                 },
                                 {
@@ -35,7 +35,7 @@
                                 },
                                 {
                                     "op": "add",
-                                    "path": "/children/new:8293",
+                                    "path": "/children/new:147",
                                     "value": {
                                         "active": true,
                                         "children": {
@@ -46,18 +46,16 @@
                                             {
                                                 "active": true,
                                                 "data": {
-                                                    "light": {
-                                                        "color": [
-                                                            0.9019607901573181,
-                                                            0.07516337931156158,
-                                                            0.07516337931156158
-                                                        ],
-                                                        "innerAngle": 20.0,
-                                                        "intensity": 1.0,
-                                                        "outerAngle": 70.0,
-                                                        "range": 0.6000000238418579,
-                                                        "type": 1
-                                                    }
+                                                    "color": [
+                                                        0.9019607901573181,
+                                                        0.07516337931156158,
+                                                        0.07516337931156158
+                                                    ],
+                                                    "innerAngle": 20.0,
+                                                    "intensity": 1.0,
+                                                    "outerAngle": 70.0,
+                                                    "range": 0.6000000238418579,
+                                                    "type": 1
                                                 },
                                                 "id": 1,
                                                 "type": "LightComponent",
@@ -133,14 +131,14 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8294,
+                            "id": 148,
                             "name": "BlackoutLight",
                             "overrides": [
                                 {
                                     "op": "replace",
                                     "path": "/children/$order",
                                     "value": [
-                                        "new:8295"
+                                        "new:149"
                                     ]
                                 },
                                 {
@@ -149,7 +147,7 @@
                                 },
                                 {
                                     "op": "add",
-                                    "path": "/children/new:8295",
+                                    "path": "/children/new:149",
                                     "value": {
                                         "active": true,
                                         "children": {
@@ -160,18 +158,16 @@
                                             {
                                                 "active": true,
                                                 "data": {
-                                                    "light": {
-                                                        "color": [
-                                                            0.9019607901573181,
-                                                            0.07516337931156158,
-                                                            0.07516337931156158
-                                                        ],
-                                                        "innerAngle": 20.0,
-                                                        "intensity": 1.0,
-                                                        "outerAngle": 70.0,
-                                                        "range": 0.6000000238418579,
-                                                        "type": 1
-                                                    }
+                                                    "color": [
+                                                        0.9019607901573181,
+                                                        0.07516337931156158,
+                                                        0.07516337931156158
+                                                    ],
+                                                    "innerAngle": 20.0,
+                                                    "intensity": 1.0,
+                                                    "outerAngle": 70.0,
+                                                    "range": 0.6000000238418579,
+                                                    "type": 1
                                                 },
                                                 "id": 1,
                                                 "type": "LightComponent",
@@ -247,14 +243,14 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8296,
+                            "id": 150,
                             "name": "BlackoutLight",
                             "overrides": [
                                 {
                                     "op": "replace",
                                     "path": "/children/$order",
                                     "value": [
-                                        "new:8297"
+                                        "new:151"
                                     ]
                                 },
                                 {
@@ -263,7 +259,7 @@
                                 },
                                 {
                                     "op": "add",
-                                    "path": "/children/new:8297",
+                                    "path": "/children/new:151",
                                     "value": {
                                         "active": true,
                                         "children": {
@@ -274,18 +270,16 @@
                                             {
                                                 "active": true,
                                                 "data": {
-                                                    "light": {
-                                                        "color": [
-                                                            0.9019607901573181,
-                                                            0.07516337931156158,
-                                                            0.07516337931156158
-                                                        ],
-                                                        "innerAngle": 20.0,
-                                                        "intensity": 1.0,
-                                                        "outerAngle": 70.0,
-                                                        "range": 0.6000000238418579,
-                                                        "type": 1
-                                                    }
+                                                    "color": [
+                                                        0.9019607901573181,
+                                                        0.07516337931156158,
+                                                        0.07516337931156158
+                                                    ],
+                                                    "innerAngle": 20.0,
+                                                    "intensity": 1.0,
+                                                    "outerAngle": 70.0,
+                                                    "range": 0.6000000238418579,
+                                                    "type": 1
                                                 },
                                                 "id": 1,
                                                 "type": "LightComponent",
@@ -361,9 +355,47 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8298,
+                            "id": 152,
                             "name": "BlackoutLight",
                             "overrides": [
+                                {
+                                    "op": "remove",
+                                    "path": "/children/1160/components/0/data/light"
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/children/1160/components/0/data/color",
+                                    "value": [
+                                        0.9019607901573181,
+                                        0.07516337931156158,
+                                        0.07516337931156158
+                                    ]
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/children/1160/components/0/data/innerAngle",
+                                    "value": 20.0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/children/1160/components/0/data/intensity",
+                                    "value": 1.0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/children/1160/components/0/data/outerAngle",
+                                    "value": 70.0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/children/1160/components/0/data/range",
+                                    "value": 0.6000000238418579
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/children/1160/components/0/data/type",
+                                    "value": 1
+                                },
                                 {
                                     "op": "add",
                                     "path": "/children/1160/components/0/updateWhilePaused",
@@ -415,14 +447,14 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 8300,
+                            "id": 154,
                             "name": "BlackoutLight",
                             "overrides": [
                                 {
                                     "op": "replace",
                                     "path": "/children/$order",
                                     "value": [
-                                        "new:8301"
+                                        "new:155"
                                     ]
                                 },
                                 {
@@ -431,7 +463,7 @@
                                 },
                                 {
                                     "op": "add",
-                                    "path": "/children/new:8301",
+                                    "path": "/children/new:155",
                                     "value": {
                                         "active": true,
                                         "children": {
@@ -442,18 +474,16 @@
                                             {
                                                 "active": true,
                                                 "data": {
-                                                    "light": {
-                                                        "color": [
-                                                            0.9019607901573181,
-                                                            0.07516337931156158,
-                                                            0.07516337931156158
-                                                        ],
-                                                        "innerAngle": 20.0,
-                                                        "intensity": 1.0,
-                                                        "outerAngle": 70.0,
-                                                        "range": 0.6000000238418579,
-                                                        "type": 1
-                                                    }
+                                                    "color": [
+                                                        0.9019607901573181,
+                                                        0.07516337931156158,
+                                                        0.07516337931156158
+                                                    ],
+                                                    "innerAngle": 20.0,
+                                                    "intensity": 1.0,
+                                                    "outerAngle": 70.0,
+                                                    "range": 0.6000000238418579,
+                                                    "type": 1
                                                 },
                                                 "id": 1,
                                                 "type": "LightComponent",
@@ -533,18 +563,16 @@
                                 {
                                     "active": true,
                                     "data": {
-                                        "light": {
-                                            "color": [
-                                                0.9921568632125854,
-                                                0.7529411911964417,
-                                                0.7529411911964417
-                                            ],
-                                            "innerAngle": 20.0,
-                                            "intensity": 1.899999976158142,
-                                            "outerAngle": 89.0,
-                                            "range": 1.5,
-                                            "type": 1
-                                        }
+                                        "color": [
+                                            0.9921568632125854,
+                                            0.7529411911964417,
+                                            0.7529411911964417
+                                        ],
+                                        "innerAngle": 20.0,
+                                        "intensity": 1.899999976158142,
+                                        "outerAngle": 89.0,
+                                        "range": 1.5,
+                                        "type": 1
                                     },
                                     "id": 1,
                                     "type": "LightComponent",
@@ -552,7 +580,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8302,
+                            "id": 156,
                             "name": "HatchLight",
                             "transform": {
                                 "position": [
@@ -580,7 +608,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"flicker\":true,\"blackout\":true}",
+                                "data": "{\"blackout\":true,\"flicker\":true}",
                                 "filepath": "PoweredLights.lua"
                             },
                             "id": 1,
@@ -589,7 +617,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8291,
+                    "id": 145,
                     "name": "BlackoutLights",
                     "transform": {
                         "position": [
@@ -625,18 +653,16 @@
                                         {
                                             "active": false,
                                             "data": {
-                                                "light": {
-                                                    "color": [
-                                                        1.0,
-                                                        1.0,
-                                                        1.0
-                                                    ],
-                                                    "innerAngle": 30.0,
-                                                    "intensity": 1.0,
-                                                    "outerAngle": 45.0,
-                                                    "range": 20.0,
-                                                    "type": 1
-                                                }
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "innerAngle": 30.0,
+                                                "intensity": 1.0,
+                                                "outerAngle": 45.0,
+                                                "range": 20.0,
+                                                "type": 1
                                             },
                                             "id": 1,
                                             "type": "LightComponent",
@@ -644,7 +670,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 8305,
+                                    "id": 159,
                                     "name": "Spotlight",
                                     "transform": {
                                         "position": [
@@ -674,18 +700,16 @@
                                         {
                                             "active": false,
                                             "data": {
-                                                "light": {
-                                                    "color": [
-                                                        1.0,
-                                                        1.0,
-                                                        1.0
-                                                    ],
-                                                    "innerAngle": 20.0,
-                                                    "intensity": 12.0,
-                                                    "outerAngle": 30.0,
-                                                    "range": 0.10000000149011612,
-                                                    "type": 0
-                                                }
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "innerAngle": 20.0,
+                                                "intensity": 12.0,
+                                                "outerAngle": 30.0,
+                                                "range": 0.10000000149011612,
+                                                "type": 0
                                             },
                                             "id": 1,
                                             "type": "LightComponent",
@@ -693,7 +717,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 8306,
+                                    "id": 160,
                                     "name": "PointLight",
                                     "transform": {
                                         "position": [
@@ -755,7 +779,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8304,
+                            "id": 158,
                             "name": "BoatSpotlight",
                             "transform": {
                                 "position": [
@@ -788,18 +812,16 @@
                                         {
                                             "active": false,
                                             "data": {
-                                                "light": {
-                                                    "color": [
-                                                        1.0,
-                                                        1.0,
-                                                        1.0
-                                                    ],
-                                                    "innerAngle": 20.0,
-                                                    "intensity": 1.600000023841858,
-                                                    "outerAngle": 89.0,
-                                                    "range": 4.199999809265137,
-                                                    "type": 1
-                                                }
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "innerAngle": 20.0,
+                                                "intensity": 1.600000023841858,
+                                                "outerAngle": 89.0,
+                                                "range": 4.199999809265137,
+                                                "type": 1
                                             },
                                             "id": 1,
                                             "type": "LightComponent",
@@ -807,7 +829,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 8308,
+                                    "id": 162,
                                     "name": "Pointlight",
                                     "transform": {
                                         "position": [
@@ -837,18 +859,16 @@
                                         {
                                             "active": false,
                                             "data": {
-                                                "light": {
-                                                    "color": [
-                                                        1.0,
-                                                        1.0,
-                                                        1.0
-                                                    ],
-                                                    "innerAngle": 20.0,
-                                                    "intensity": 1.0,
-                                                    "outerAngle": 70.0,
-                                                    "range": 0.6000000238418579,
-                                                    "type": 1
-                                                }
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "innerAngle": 20.0,
+                                                "intensity": 1.0,
+                                                "outerAngle": 70.0,
+                                                "range": 0.6000000238418579,
+                                                "type": 1
                                             },
                                             "id": 1,
                                             "type": "LightComponent",
@@ -856,7 +876,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 8309,
+                                    "id": 163,
                                     "name": "SelfLight",
                                     "transform": {
                                         "position": [
@@ -912,7 +932,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8307,
+                            "id": 161,
                             "name": "BridgeLight",
                             "transform": {
                                 "position": [
@@ -940,7 +960,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"flicker\":false,\"blackout\":false}",
+                                "data": "{\"blackout\":false,\"flicker\":false}",
                                 "filepath": "PoweredLights.lua"
                             },
                             "id": 1,
@@ -949,7 +969,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8303,
+                    "id": 157,
                     "name": "Lights",
                     "transform": {
                         "position": [
@@ -1035,7 +1055,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8290,
+            "id": 144,
             "name": "Boat",
             "transform": {
                 "position": [
@@ -1087,7 +1107,7 @@
                                 "debugDraw": false,
                                 "drawLayerMask": 65511,
                                 "overlayCameras": [
-                                    8313
+                                    167
                                 ],
                                 "postEffects": [],
                                 "priority": 0,
@@ -1113,7 +1133,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8311,
+                    "id": 165,
                     "name": "PlayerCamera",
                     "transform": {
                         "position": [
@@ -1178,18 +1198,16 @@
                         {
                             "active": true,
                             "data": {
-                                "light": {
-                                    "color": [
-                                        1.0,
-                                        0.8941176533699036,
-                                        0.6392157077789307
-                                    ],
-                                    "innerAngle": 20.0,
-                                    "intensity": 0.699999988079071,
-                                    "outerAngle": 30.0,
-                                    "range": 1.399999976158142,
-                                    "type": 0
-                                }
+                                "color": [
+                                    1.0,
+                                    0.8941176533699036,
+                                    0.6392157077789307
+                                ],
+                                "innerAngle": 20.0,
+                                "intensity": 0.699999988079071,
+                                "outerAngle": 30.0,
+                                "range": 1.399999976158142,
+                                "type": 0
                             },
                             "id": 2,
                             "type": "LightComponent",
@@ -1197,7 +1215,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 8312,
+                    "id": 166,
                     "name": "Lantern",
                     "transform": {
                         "position": [
@@ -1270,7 +1288,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8313,
+                    "id": 167,
                     "name": "PlayerOverlayCamera",
                     "transform": {
                         "position": [
@@ -1370,7 +1388,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8310,
+            "id": 164,
             "name": "BoatPlayer",
             "transform": {
                 "position": [
@@ -1461,7 +1479,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8315,
+                    "id": 169,
                     "name": "Pod Exterior",
                     "transform": {
                         "position": [
@@ -1524,7 +1542,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 8318,
+                                    "id": 172,
                                     "name": "Button Up",
                                     "transform": {
                                         "position": [
@@ -1581,7 +1599,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 8319,
+                                    "id": 173,
                                     "name": "Button Down",
                                     "transform": {
                                         "position": [
@@ -1636,7 +1654,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8317,
+                            "id": 171,
                             "name": "Dive Panel",
                             "transform": {
                                 "position": [
@@ -1699,7 +1717,7 @@
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 8322,
+                                            "id": 176,
                                             "name": "Drone Monitor Screen",
                                             "transform": {
                                                 "position": [
@@ -1754,7 +1772,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 8321,
+                                    "id": 175,
                                     "name": "Drone Monitor",
                                     "transform": {
                                         "position": [
@@ -1811,7 +1829,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 8323,
+                                    "id": 177,
                                     "name": "Keyboard",
                                     "transform": {
                                         "position": [
@@ -1868,7 +1886,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 8324,
+                                    "id": 178,
                                     "name": "Joystick",
                                     "transform": {
                                         "position": [
@@ -1894,7 +1912,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 8320,
+                            "id": 174,
                             "name": "Drone Control",
                             "transform": {
                                 "position": [
@@ -1927,18 +1945,16 @@
                                         {
                                             "active": true,
                                             "data": {
-                                                "light": {
-                                                    "color": [
-                                                        1.0,
-                                                        0.8933102488517761,
-                                                        0.6372548937797546
-                                                    ],
-                                                    "innerAngle": 20.0,
-                                                    "intensity": 0.5,
-                                                    "outerAngle": 30.0,
-                                                    "range": 20.0,
-                                                    "type": 0
-                                                }
+                                                "color": [
+                                                    1.0,
+                                                    0.8933102488517761,
+                                                    0.6372548937797546
+                                                ],
+                                                "innerAngle": 20.0,
+                                                "intensity": 0.5,
+                                                "outerAngle": 30.0,
+                                                "range": 20.0,
+                                                "type": 0
                                             },
                                             "id": 2,
                                             "type": "LightComponent",
@@ -1946,7 +1962,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 8326,
+                                    "id": 180,
                                     "name": "PointLight",
                                     "transform": {
                                         "position": [
@@ -2001,7 +2017,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8325,
+                            "id": 179,
                             "name": "Pod Lamp",
                             "transform": {
                                 "position": [
@@ -2080,7 +2096,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8316,
+                    "id": 170,
                     "name": "Pod Interior",
                     "transform": {
                         "position": [
@@ -2169,7 +2185,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"curvePower\":0.75,\"closedAngle\":0,\"openAngle\":140.72099304199,\"state\":false}",
+                                "data": "{\"closedAngle\":0,\"curvePower\":0.75,\"state\":false,\"openAngle\":140.72099304199}",
                                 "filepath": "PodDoor.lua"
                             },
                             "id": 3,
@@ -2178,7 +2194,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8327,
+                    "id": 181,
                     "name": "Pod Door",
                     "transform": {
                         "position": [
@@ -2231,7 +2247,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 8329,
+                            "id": 183,
                             "name": "DivePrompt",
                             "transform": {
                                 "position": [
@@ -2265,7 +2281,7 @@
                         }
                     ],
                     "drawLayer": 8,
-                    "id": 8328,
+                    "id": 182,
                     "name": "Interaction Button",
                     "transform": {
                         "position": [
@@ -2294,10 +2310,10 @@
                     "active": true,
                     "data": {
                         "bufferTime": 0.5,
-                        "button": 8328,
-                        "door": 8327,
+                        "button": 182,
+                        "door": 181,
                         "hasTransitionPeriod": true,
-                        "player": 8310,
+                        "player": 164,
                         "reach": 1.0,
                         "targetSceneName": "Divesite1",
                         "timeToCloseDoor": 0.5,
@@ -2319,7 +2335,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8314,
+            "id": 168,
             "name": "IntroPod",
             "transform": {
                 "position": [
@@ -2386,7 +2402,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8331,
+                    "id": 210,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2450,7 +2466,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8332,
+                    "id": 211,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2514,7 +2530,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8333,
+                    "id": 212,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2578,7 +2594,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8334,
+                    "id": 213,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2642,7 +2658,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8335,
+                    "id": 214,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2706,7 +2722,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8336,
+                    "id": 215,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2770,7 +2786,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8337,
+                    "id": 216,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2834,7 +2850,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8338,
+                    "id": 217,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2898,7 +2914,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8339,
+                    "id": 218,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -2962,7 +2978,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8340,
+                    "id": 219,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3026,7 +3042,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8341,
+                    "id": 220,
                     "name": "Snow",
                     "transform": {
                         "position": [
@@ -3090,7 +3106,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8342,
+                    "id": 221,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3154,7 +3170,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8343,
+                    "id": 222,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3218,7 +3234,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8344,
+                    "id": 223,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3282,7 +3298,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8345,
+                    "id": 224,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3346,7 +3362,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8346,
+                    "id": 225,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3410,7 +3426,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8347,
+                    "id": 226,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3474,7 +3490,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8348,
+                    "id": 227,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3538,7 +3554,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8349,
+                    "id": 228,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3602,7 +3618,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8350,
+                    "id": 229,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3666,7 +3682,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8351,
+                    "id": 230,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3730,7 +3746,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8352,
+                    "id": 231,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3794,7 +3810,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8353,
+                    "id": 232,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3858,7 +3874,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8354,
+                    "id": 233,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3922,7 +3938,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8355,
+                    "id": 234,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -3976,7 +3992,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8356,
+                    "id": 235,
                     "name": "SeaAmbiance",
                     "transform": {
                         "position": [
@@ -4002,7 +4018,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 8330,
+            "id": 209,
             "name": "Sea",
             "transform": {
                 "position": [
@@ -4069,7 +4085,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8358,
+                    "id": 237,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -4133,7 +4149,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8359,
+                    "id": 238,
                     "name": "SantaHat",
                     "transform": {
                         "position": [
@@ -4142,10 +4158,10 @@
                             0.023233652114868164
                         ],
                         "rotation": [
-                            -0.02976812981069088,
-                            -0.33910927176475525,
-                            0.015868624672293663,
-                            0.9401420950889587
+                            -0.02976812608540058,
+                            -0.33910924196243286,
+                            0.015868622809648514,
+                            0.9401419758796692
                         ],
                         "scale": [
                             0.0500001423060894,
@@ -4159,7 +4175,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 8357,
+            "id": 236,
             "name": "Fish",
             "transform": {
                 "position": [
@@ -4258,7 +4274,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8360,
+            "id": 239,
             "name": "Portrait",
             "transform": {
                 "position": [
@@ -4322,7 +4338,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8361,
+            "id": 240,
             "name": "Crane",
             "transform": {
                 "position": [
@@ -4375,7 +4391,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8363,
+                    "id": 242,
                     "name": "HatchPrompt",
                     "transform": {
                         "position": [
@@ -4390,9 +4406,9 @@
                             0.3389907479286194
                         ],
                         "scale": [
-                            0.29999977350234985,
-                            0.30000004172325134,
-                            0.3000001013278961
+                            0.25,
+                            0.2500002384185791,
+                            0.2500002682209015
                         ]
                     },
                     "worldSpace": false
@@ -4443,13 +4459,13 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8362,
+            "id": 241,
             "name": "HatchInteractable",
             "transform": {
                 "position": [
-                    -0.5962095260620117,
+                    -0.6130896806716919,
                     0.42889362573623657,
-                    -1.2549374103546143
+                    -1.0042792558670044
                 ],
                 "rotation": [
                     1.0,
@@ -4496,7 +4512,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8364,
+            "id": 243,
             "name": "Invisible Wall",
             "transform": {
                 "position": [
@@ -4549,7 +4565,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8365,
+            "id": 244,
             "name": "Invisible Wall",
             "transform": {
                 "position": [
@@ -4614,7 +4630,7 @@
                 {
                     "active": true,
                     "data": {
-                        "target": 8310,
+                        "target": 164,
                         "trackPosX": true,
                         "trackPosY": true,
                         "trackPosZ": true,
@@ -4628,7 +4644,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 8366,
+            "id": 245,
             "name": "Skybox",
             "transform": {
                 "position": [
@@ -4692,7 +4708,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8367,
+            "id": 246,
             "name": "Steering Wheel",
             "transform": {
                 "position": [
@@ -4756,7 +4772,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8368,
+            "id": 247,
             "name": "Radio",
             "transform": {
                 "position": [
@@ -4809,7 +4825,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8370,
+                    "id": 249,
                     "name": "Text Divesite 1",
                     "transform": {
                         "position": [
@@ -4859,7 +4875,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8371,
+                    "id": 250,
                     "name": "Text Divesite 2",
                     "transform": {
                         "position": [
@@ -4909,7 +4925,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8372,
+                    "id": 251,
                     "name": "Text Divesite 3",
                     "transform": {
                         "position": [
@@ -4973,7 +4989,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8373,
+                    "id": 252,
                     "name": "Mesh Divesite 1",
                     "transform": {
                         "position": [
@@ -5037,7 +5053,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8374,
+                    "id": 253,
                     "name": "Mesh Divesite 2",
                     "transform": {
                         "position": [
@@ -5101,7 +5117,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8375,
+                    "id": 254,
                     "name": "Mesh Divesite 3",
                     "transform": {
                         "position": [
@@ -5165,7 +5181,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8376,
+                    "id": 255,
                     "name": "Mesh Leave",
                     "transform": {
                         "position": [
@@ -5229,7 +5245,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8377,
+                    "id": 256,
                     "name": "Mesh Base",
                     "transform": {
                         "position": [
@@ -5280,7 +5296,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8369,
+            "id": 248,
             "name": "NavigationBoard",
             "transform": {
                 "position": [
@@ -5527,7 +5543,7 @@
                                     0.07500000298023224
                                 ],
                                 "sortIterations": 10,
-                                "sortingTarget": 8311,
+                                "sortingTarget": 165,
                                 "speedRange": [
                                     1.0,
                                     1.5
@@ -5608,7 +5624,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 8379,
+                    "id": 258,
                     "name": "SnowEmitter",
                     "transform": {
                         "position": [
@@ -5634,7 +5650,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 8378,
+            "id": 257,
             "name": "Snow",
             "transform": {
                 "position": [
@@ -5660,7 +5676,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 8380,
+            "id": 259,
             "name": "ModularDrone",
             "overrides": [
                 {
@@ -5692,46 +5708,6 @@
                     "op": "add",
                     "path": "/children/1577/children/1579/children/1580/components/0/updateWhilePaused",
                     "value": true
-                },
-                {
-                    "op": "remove",
-                    "path": "/children/1577/children/1579/children/1580/components/1/data/color"
-                },
-                {
-                    "op": "remove",
-                    "path": "/children/1577/children/1579/children/1580/components/1/data/innerAngle"
-                },
-                {
-                    "op": "remove",
-                    "path": "/children/1577/children/1579/children/1580/components/1/data/intensity"
-                },
-                {
-                    "op": "remove",
-                    "path": "/children/1577/children/1579/children/1580/components/1/data/outerAngle"
-                },
-                {
-                    "op": "remove",
-                    "path": "/children/1577/children/1579/children/1580/components/1/data/range"
-                },
-                {
-                    "op": "remove",
-                    "path": "/children/1577/children/1579/children/1580/components/1/data/type"
-                },
-                {
-                    "op": "add",
-                    "path": "/children/1577/children/1579/children/1580/components/1/data/light",
-                    "value": {
-                        "color": [
-                            0.9264705777168274,
-                            0.5003688931465149,
-                            0.26794981956481934
-                        ],
-                        "innerAngle": 20.0,
-                        "intensity": 0.10000000149011612,
-                        "outerAngle": 30.0,
-                        "range": 2.0,
-                        "type": 0
-                    }
                 },
                 {
                     "op": "add",
@@ -5802,7 +5778,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 8391,
+            "id": 270,
             "name": "IntroDirector",
             "transform": {
                 "position": [

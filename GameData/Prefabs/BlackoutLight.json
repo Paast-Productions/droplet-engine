@@ -9,18 +9,16 @@
                 {
                     "active": true,
                     "data": {
-                        "light": {
-                            "color": [
-                                0.9019607901573181,
-                                0.07516337931156158,
-                                0.07516337931156158
-                            ],
-                            "innerAngle": 20.0,
-                            "intensity": 1.0,
-                            "outerAngle": 70.0,
-                            "range": 0.6000000238418579,
-                            "type": 1
-                        }
+                        "color": [
+                            0.9019607901573181,
+                            0.07516337931156158,
+                            0.07516337931156158
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 1.0,
+                        "outerAngle": 70.0,
+                        "range": 0.6000000238418579,
+                        "type": 1
                     },
                     "id": 1,
                     "type": "LightComponent"
