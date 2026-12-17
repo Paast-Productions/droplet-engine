@@ -105,12 +105,11 @@ project "Game"
         AddQuotation("glm"),
         AddQuotation("SDL3-static"),
         AddQuotation("vulkan-1"),
-		AddQuotation("lua51"),
-		AddQuotation("Jolt")
+		AddQuotation("lua51")
     }
 
     filter "configurations:debug"
-		links { AddQuotation("Slangd"), AddQuotation("zlibstaticd"), AddQuotation("assimp-mtd") }
+		links { AddQuotation("Slangd"), AddQuotation("zlibstaticd"), AddQuotation("assimp-mtd"), AddQuotation("Joltd") }
     filter "configurations:release or deploy"
-		links { AddQuotation("Slang"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt") }
+		links { AddQuotation("Slang"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt"), AddQuotation("Jolt") }
     filter {}
