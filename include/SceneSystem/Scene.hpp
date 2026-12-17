@@ -66,6 +66,7 @@ namespace Droplet::Scene
     class Node;
     class CameraComponent;
     class SceneManager;
+    class SceneSerializer;
 
 	/// @brief Represents a Scene containing a Node hierarchy.
     ///
@@ -130,6 +131,8 @@ namespace Droplet::Scene
 
 		/// @brief Performs post-rendering operations for the Scene.
 		void PostRender();
+
+		[[nodiscard]] bool IsBeingDeserialized() const { return m_beingDeserialized; }
 
         /// @brief Creates a Node as a root Node of the Scene.
         ///
@@ -329,6 +332,7 @@ namespace Droplet::Scene
 
     private:
 		friend class SceneManager;
+		friend class SceneSerializer;
     	
     	/// @brief Re-adds all nodes in the scene to the octree
     	/// @param p_node The node to add to octree
@@ -346,6 +350,7 @@ namespace Droplet::Scene
 
         bool m_loaded = false;
         bool m_active = false;
+		bool m_beingDeserialized = false;
 
         std::unordered_set<GUID> m_pendingResourceLoads;
         mutable std::mutex m_resourceLoadMutex;

@@ -251,6 +251,12 @@ namespace Droplet
         {
             return;
         }
+    	
+    	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::GamePaused))
+    	{
+    		LockCursor(false, 0.0f, 0.0f);
+    		return;
+    	}
 
         // unfocused: lock once the window gets focus
         if (p_locked && (SDL_GetWindowFlags(m_mainWindow) & SDL_WINDOW_INPUT_FOCUS) == 0)

@@ -4,6 +4,11 @@
 #include <SceneSystem/Components/UIElementComponent.hpp>
 using namespace Droplet::Scene;
 
+CanvasComponent::CanvasComponent()
+{
+	SetUpdateWhilePaused(true);
+}
+
 void Droplet::Scene::CanvasComponent::SetSize(glm::vec2 p_size)
 {
 	if (m_lockSize)

@@ -26,6 +26,11 @@ void Component::Construct()
 
 void Component::Start()
 {
+	if (GetScene()->IsBeingDeserialized())
+	{
+		return;
+	}
+
 	[[unlikely]]
 	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor))
 	{
@@ -49,10 +54,8 @@ void Component::Update()
 {
 	assert(m_constructed && "Component must be constructed before calling Update().");
 
-	if (!IsActiveSelf() || !m_started)
-	{
+	if (ShouldSkipUpdate())
 		return;
-	}
 
 	ZoneScoped;
 	ZoneText(GetTypeName().data(), GetTypeName().size()); 
@@ -62,10 +65,8 @@ void Component::Update()
 
 void Component::LateUpdate()
 {
-	if (!IsActiveSelf() || !m_started)
-	{
+	if (ShouldSkipUpdate())
 		return;
-	}
 
 	ZoneScoped;
 	ZoneText(GetTypeName().data(), GetTypeName().size()); 
@@ -75,10 +76,8 @@ void Component::LateUpdate()
 
 void Component::FixedUpdate()
 {
-	if (!IsActiveSelf() || !m_started)
-	{
+	if (ShouldSkipUpdate())
 		return;
-	}
 
 	ZoneScoped;
 	ZoneText(GetTypeName().data(), GetTypeName().size());
@@ -141,6 +140,14 @@ void Component::RenderUI()
 		{
 			SetActiveSelf(active);
 		}
+		
+		ImGui::SameLine();
+		
+		ImGui::Checkbox("Update while paused", &m_updateWhilePaused);
+		if (ImGui::IsItemHovered())
+		{
+			ImGui::SetTooltip("Allows runtime updates to execute while the game is paused.");
+		}
 
 		ImGui::Dummy(ImVec2(0, 8.0f));
 
@@ -179,6 +186,14 @@ void Component::SetOwner(std::shared_ptr<Node> p_owner) // TODO: (COMPONENT) Mak
     m_owner = p_owner;
 }
 
+bool Component::ShouldSkipUpdate() const
+{
+	if (!IsActiveSelf() || !m_started)
+		return true;
+	
+	return EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::GamePaused) && !GetUpdateWhilePaused();
+}
+
 
 bool Component::IsActive() const
 {
@@ -207,6 +222,11 @@ void Component::SetActiveSelf(bool p_active)
 
 void Component::ActiveChanged(const bool p_active)
 {
+	if (GetScene()->IsBeingDeserialized())
+	{
+		return;
+	}
+
 	if (p_active && !m_started)
 	{
 		Start();
@@ -229,6 +249,7 @@ nlohmann::json Component::Serialize()
 	compJson["id"] = GetID();
 	compJson["data"] = SerializeImpl();
 	compJson["active"] = IsActiveSelf();
+	compJson["updateWhilePaused"] = m_updateWhilePaused;
 
     return compJson;
 }
@@ -248,6 +269,11 @@ void Component::Deserialize(const nlohmann::json p_compJson)
 		throw std::runtime_error("Component is missing field 'data'");
 	}
 	nlohmann::json dataJson = p_compJson["data"];
+	
+	if (p_compJson.contains("updateWhilePaused"))
+	{
+		m_updateWhilePaused = p_compJson["updateWhilePaused"].get<bool>();
+	}
 
 	DeserializeImpl(dataJson);
 }
@@ -271,6 +297,11 @@ std::shared_ptr<Scene> Component::TryGetScene() const
 {
 	auto owner = m_owner.lock();
 	return owner ? owner->GetScene() : nullptr;
+}
+
+void Component::SetUpdateWhilePaused(const bool p_updateWhilePaused)
+{
+	m_updateWhilePaused = p_updateWhilePaused;
 }
 
 std::shared_ptr<Scene> Component::GetScene() const

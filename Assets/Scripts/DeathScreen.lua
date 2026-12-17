@@ -12,6 +12,9 @@ function Lerp(a, b, t)
     return a + (b - a) * t
 end
 
+function OnStart()
+end
+
 -- Called every frame
 function OnUpdate(dt)
     if deathScreenCamera == nil then
