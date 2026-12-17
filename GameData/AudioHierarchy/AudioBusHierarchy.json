@@ -38,6 +38,14 @@
                             },
                             "slot": 1,
                             "type": "LowPassEffect"
+                        },
+                        {
+                            "data": {
+                                "frequency": 800.0,
+                                "resonance": 0.10000000149011612
+                            },
+                            "slot": 2,
+                            "type": "BandPassEffect"
                         }
                     ],
                     "name": "WaterSFX",
