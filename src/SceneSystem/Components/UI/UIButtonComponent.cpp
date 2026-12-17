@@ -137,6 +137,7 @@ void UIButtonComponent::CollectButtonsRecursive(std::shared_ptr<Node> owner,
 			if (auto buttonComp = child->GetComponent<UIButtonComponent>())
 			{
 				buttons.push_back(buttonComp);
+				CollectButtonsRecursive(child, buttons);
 			}
 		}
 	}
