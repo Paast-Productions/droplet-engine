@@ -9,10 +9,14 @@
                 {
                     "active": true,
                     "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "ToolBox",
                         "meshGUID": 2540343458290505239,
                         "tcs": 0,
@@ -50,11 +54,62 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
-            "children": [],
+            "children": [
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "[E] Craft\n",
+                                "emSize": 0.5,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
+                                "textColor": [
+                                    0.6000000238418579,
+                                    0.6000000238418579,
+                                    0.6000000238418579,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 354,
+                    "name": "UpgradePrompt",
+                    "transform": {
+                        "position": [
+                            -0.2779209613800049,
+                            0.19040453433990479,
+                            -0.10788285732269287
+                        ],
+                        "rotation": [
+                            0.9832870960235596,
+                            -0.18206237256526947,
+                            -4.298064126828649e-08,
+                            -7.958103509508874e-09
+                        ],
+                        "scale": [
+                            0.20000000298023224,
+                            0.19996285438537598,
+                            0.19996285438537598
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
             "collisionLayerMask": 1,
             "components": [
                 {
@@ -101,51 +156,8 @@
                     1.5849992036819458,
                     1.5849992036819458
                 ]
-            }
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "displayText": "Craft Here!",
-                        "emSize": 0.5,
-                        "fontGUID": 4747963063066069149,
-                        "textColor": [
-                            0.47058820724487305,
-                            0.47058820724487305,
-                            0.47058820724487305,
-                            1.0
-                        ]
-                    },
-                    "id": 1,
-                    "type": "TextComponent"
-                }
-            ],
-            "drawLayer": 1,
-            "id": 354,
-            "name": "UpgradeText",
-            "transform": {
-                "position": [
-                    -0.49201229214668274,
-                    0.7854950428009033,
-                    0.5890759825706482
-                ],
-                "rotation": [
-                    0.7071067094802856,
-                    -0.7071068286895752,
-                    -3.0908619663705394e-08,
-                    -3.0908619663705394e-08
-                ],
-                "scale": [
-                    0.3020244240760803,
-                    0.3019699454307556,
-                    0.3019700050354004
-                ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
@@ -153,10 +165,14 @@
         {
             "active": true,
             "data": {
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
                 "fs": 5121821445021654134,
                 "fsName": "Light.FS",
                 "gs": 0,
                 "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
                 "meshDisplayName": "UpgradeTable",
                 "meshGUID": 8302473273848247889,
                 "tcs": 0,
@@ -177,6 +193,7 @@
             "active": true,
             "data": {
                 "friction": 0.20000000298023224,
+                "gravityFactor": 1.0,
                 "h": 0.0,
                 "halfExtentsX": 0.800000011920929,
                 "halfExtentsY": 0.4368405044078827,
@@ -197,7 +214,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 351,
+    "id": 7516,
     "name": "UpgradeTable",
     "transform": {
         "position": [
@@ -216,5 +233,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }
