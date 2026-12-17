@@ -15,7 +15,7 @@ function OnUpdate(dt)
         return -- In case we just can't find the behaviour, we won't spam errors.
     end
 
-    for _, child in ipairs(self:GetChildren()) do
+    for _, child in ipairs(self:GetChildren(true)) do
         local buttonComp = child:GetUIButtonComponent()
         if buttonComp == nil then
             goto continue
