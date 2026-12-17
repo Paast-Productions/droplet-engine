@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "PaastLogo",
+            "guid": 3853268959054388765,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "PaastLogo",
+            "type": 1
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "WhaleCorpse",
+            "guid": 5563225762931916081,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "WhaleCorpse",
+            "type": 3
+        }
+    ]
+}

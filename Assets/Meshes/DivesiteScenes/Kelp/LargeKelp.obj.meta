@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "LargeKelp",
+            "guid": 4412153412144208407,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "LargeKelp",
+            "type": 3
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "SmallKelp",
+            "guid": 3377220498417546825,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "SmallKelp",
+            "type": 3
+        }
+    ]
+}

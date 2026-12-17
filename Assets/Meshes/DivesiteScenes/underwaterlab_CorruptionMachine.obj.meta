@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "CorruptionMachine",
+            "guid": 6871977016195813238,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "CorruptionMachine",
+            "type": 3
+        }
+    ]
+}

@@ -1312,8 +1312,9 @@ void SceneViewWindow::RenderPlayControls(ImVec2 p_sceneViewMin, ImVec2 p_sceneVi
 
 		if (ImGui::Button(ICON_LC_PLAY "##PlayButton", buttonSize))
 		{
-			//if (m_editorContext->GetActiveScene().lock()->AreResourcesLoaded())
-				m_editorContext->EnterPlayMode();
+			/*if (m_editorContext->GetActiveScene().lock()->AreResourcesLoaded())
+				m_editorContext->EnterPlayMode();*/
+			m_editorContext->EnterPlayMode();
 		}
 
 		ImGui::PopStyleColor(4);
@@ -1391,6 +1392,10 @@ void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMa
 	glm::mat4 camProjMat = camera.GetProjectionMatrix();
 
 	std::weak_ptr<Droplet::Scene::Scene> selectedScene = m_editorContext->GetActiveScene();
+	if (selectedScene.lock() == nullptr)
+	{
+		return;
+	}
 	std::vector<std::shared_ptr<Droplet::Scene::Node>> nodes = selectedScene.lock()->GetRoots();
 
 	// DebugDraw wireframe around selected nodes by their bounds

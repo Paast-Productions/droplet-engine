@@ -10,17 +10,43 @@ project "Game"
     local vkPath = os.getenv("VULKAN_SDK")
 
     UseGamePCH()
-
+    
     defines{ 
         "IMGUI_DISABLE",
         "_GAME",
-		"TRACY_ENABLE", 
-		"TRACY_ON_DEMAND",
-		"TRACY_FIBERS",
-		"TRACY_MEMORY",
         "GLM_ENABLE_EXPERIMENTAL",
-        "ROOT_PATH=" .. AddQuotation(rootPath)
 	}
+
+    if _OPTIONS["portable"] then
+        defines{
+            "ROOT_PATH=" .. AddQuotation(".")
+        }
+        
+        local portablePath = rootPath .. "/PortableBuild"
+        
+        postbuildcommands{
+            "{MKDIR} " .. AddQuotation(portablePath),
+            "{COPYFILE} " .. AddQuotation(targetBuildPath .. "/%{prj.name}/Game.exe") .. " " .. AddQuotation(portablePath),
+            "{COPYFILE} " .. AddQuotation(vkPath .. "/Bin/slang-compiler.dll") .. " " .. AddQuotation(portablePath),
+            "{COPYDIR} " .. AddQuotation(rootPath .. "/Assets") .. " " .. AddQuotation(portablePath .. "/Assets"),
+            "{COPYDIR} " .. AddQuotation(rootPath .. "/GameData") .. " " .. AddQuotation(portablePath .. "/GameData"),
+            
+            "{DELETE} " .. AddQuotation(portablePath .. "/Assets/Fonts/*.ttf"),
+        }
+    else
+        defines{
+            "ROOT_PATH=" .. AddQuotation(rootPath)
+        }
+    end
+
+    if not _OPTIONS["game"] then
+        defines{
+            "TRACY_ENABLE", 
+            "TRACY_ON_DEMAND",
+            "TRACY_FIBERS",
+            "TRACY_MEMORY"
+        }
+    end
 
     if _TARGET_OS == "windows" then
 
@@ -111,5 +137,11 @@ project "Game"
     filter "configurations:debug"
 		links { AddQuotation("Slangd"), AddQuotation("zlibstaticd"), AddQuotation("assimp-mtd"), AddQuotation("Joltd") }
     filter "configurations:release or deploy"
-		links { AddQuotation("Slang"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt"), AddQuotation("Jolt") }
+		links { AddQuotation("slang-compiler"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt"), AddQuotation("Jolt") }
     filter {}
+    
+    if _OPTIONS["portable"] then
+        filter { "system:windows", "configurations:deploy" }
+            kind "WindowedApp"
+        filter {}
+    end

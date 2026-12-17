@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "DroneHatPropeller",
+            "guid": 1009707168330389059,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "DroneHatPropeller",
+            "type": 3
+        }
+    ]
+}

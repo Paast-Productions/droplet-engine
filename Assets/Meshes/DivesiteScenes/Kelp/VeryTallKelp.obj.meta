@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "VeryTallKelp",
+            "guid": 220951642492553788,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "VeryTallKelp",
+            "type": 3
+        }
+    ]
+}

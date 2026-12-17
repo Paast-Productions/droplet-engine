@@ -160,7 +160,7 @@ std::shared_ptr<Node> Droplet::Scene::SceneSerializer::DeserializeLonsesomeNode(
     {
         node->SetActiveSelf(p_json["active"]);
     }
-    
+
     DeserializeTransform(p_json["transform"], node->GetTransform(), isWorldSpace);
     if (p_overridePosition.has_value())
     {

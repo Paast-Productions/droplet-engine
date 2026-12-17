@@ -7,6 +7,8 @@
 #include <SceneSystem/Components/PlayerComponent.hpp>
 #include <SceneSystem/Components/LightComponent.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
+#include <SceneSystem/Components/InteractableComponent.hpp>
+#include <SceneSystem/Components/CollectibleTypeComponent.hpp>
 #include <SceneSystem/Components/TextComponent.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
@@ -18,10 +20,14 @@
 #include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
 
 #include <SceneSystem/Components/ParticleEmitterComponent.hpp>
+#include <SceneSystem/Components/PodComponent.hpp>
+#include <SceneSystem/Components/NavComponent.hpp>
 #include <LuaBindings.hpp>
 #include <Item.hpp>
 #include <ItemRegistry.hpp>
+#include <SceneSystem/Components/LadderComponent.hpp>
 #include <SceneSystem/Node.hpp>
+#include <SceneSystem/Behaviours/PodBehaviour.hpp>
 #include <SceneSystem/Component.hpp>
 
 #include "ItemRegistry.hpp"
@@ -64,10 +70,16 @@ void Bindings::RegisterComponents(sol::state_view p_luaState)
     RegisterAudioBehaviour(p_luaState);
     RegisterAudioEmitterComponent(p_luaState);
 	RegisterMeshComponent(p_luaState);
+    RegisterInteractableComponent(p_luaState);
+	RegisterLadderComponent(p_luaState);
+	RegisterCollectibleTypeComponent(p_luaState);
     RegisterScriptComponent(p_luaState);
 	RegisterParticleEmitterComponent(p_luaState);
+    RegisterPodComponent(p_luaState);
+	RegisterNavComponent(p_luaState);
 	RegisterUIElementComponent(p_luaState);
     RegisterUIButtonComponent(p_luaState);
+    RegisterPodBehaviour(p_luaState);
 }
 
 void Bindings::RegisterCameraComponent(sol::state_view p_luaState)
@@ -854,6 +866,95 @@ void Bindings::RegisterPlayerBehaviour(sol::state_view p_luaState)
     LuaBindings::PushLuaClassDefinition(registryDef);
 }
 
+void Bindings::RegisterInteractableComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::InteractableComponent>(
+        "InteractableComponent",
+        "Interact",
+        [](Scene::InteractableComponent &p_component, Scene::Node *p_node)
+        {
+            if (p_node == nullptr)
+            {
+                return;
+            }
+
+            auto node = p_node->shared_from_this();
+
+            p_component.Interact(node);
+        }
+    );
+
+
+    LuaClassDefinition classDef;
+    classDef.name = "InteractableComponent";
+
+    classDef.functions =
+    {
+        {
+            "Interact",
+            "void",
+            {
+                {"interactingNode", "Node"}
+            }
+        }
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterLadderComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::LadderComponent>(
+        "LadderComponent",
+        "BeginTransition", &Scene::LadderComponent::BeginTransition
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "LadderComponent";
+
+    classDef.functions =
+    {
+        { "BeginTransition", "void", {} }
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Droplet::Script::Bindings::RegisterCollectibleTypeComponent(sol::state_view p_luaState)
+{
+	p_luaState.new_enum<Scene::CollectibleType>(
+		"CollectibleType",
+		{
+			{"Fish", Scene::CollectibleType::Fish},
+		    {"Upgrade", Scene::CollectibleType::Upgrade},
+		    {"BrokenPart", Scene::CollectibleType::BrokenPart}
+		}
+	);
+
+	p_luaState.new_usertype<Scene::CollectibleTypeComponent>(
+		"CollectibleTypeComponent",
+		"GetCollectibleType", &Scene::CollectibleTypeComponent::GetCollectibleType,
+		"SetCollectibleType", &Scene::CollectibleTypeComponent::SetCollectibleType,
+		"GetItemId", &Scene::CollectibleTypeComponent::GetItemId,
+		"SetItemId", &Scene::CollectibleTypeComponent::SetItemId,
+		"GetAmount", &Scene::CollectibleTypeComponent::GetAmount,
+		"SetAmount", &Scene::CollectibleTypeComponent::SetAmount
+	);
+
+	LuaClassDefinition classDef;
+	classDef.name = "CollectibleTypeComponent";
+	classDef.functions =
+	{
+		{ "GetCollectibleType", "string", {} },
+		{ "SetCollectibleType", "void", { { "collectibleType", "string" } } },
+		{ "GetItemId", "ItemId", {} },
+		{ "SetItemId", "void", { { "itemId", "ItemId" } } },
+		{ "GetAmount", "integer", {} },
+		{ "SetAmount", "void", { { "amount", "integer" } } }
+	};
+	LuaBindings::PushLuaClassDefinition(classDef);
+}
+
 void Bindings::RegisterTextComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<Scene::TextComponent>(
@@ -1165,6 +1266,53 @@ void Bindings::RegisterScriptComponent(sol::state_view p_luaState)
     LuaBindings::PushLuaClassDefinition(classDef);
 }
 
+void Bindings::RegisterPodComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::PodComponent>(
+        "PodComponent",
+        "GetTargetSceneName", &Scene::PodComponent::GetTargetSceneName,
+        "GetPlayerNode", &Scene::PodComponent::GetPlayerNodeShared,
+        "GetDroneNode", &Scene::PodComponent::GetDroneNodeShared,
+        "GetOwner", &Scene::PodComponent::GetOwner,
+        "OnTransitionFromThisPod", &Scene::PodComponent::OnTransitionFromThisPod,
+		"TriggerDeath", [](Scene::PodComponent &component, Scene::Node *drone)
+		{
+			if (drone == nullptr)
+			{
+				return;
+			}
+            
+			component.TriggerDeath(drone->shared_from_this());
+		},
+		"TriggerRespawn", &Scene::PodComponent::TriggerRespawn
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "PodComponent";
+
+    classDef.functions =
+    {
+        { "GetTargetSceneName", "string", {} },
+        { "GetPlayerNode", "Node", {} },
+        { "GetDroneNode", "Node", {} },
+		{ "GetOwner", "Node",{} },
+		{ "OnTransitionFromThisPod", "void",{} },
+        { "TriggerDeath", "void",{{"drone","Node"}} },
+		{ "TriggerRespawn", "void",{} }
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Droplet::Script::Bindings::RegisterNavComponent(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::NavComponent>(
+        "NavComponent",
+        "GetTargetSceneName", &Scene::NavComponent::GetTargetSceneName,
+        "SetTargetSceneName", &Scene::NavComponent::SetTargetSceneName
+    );
+}
+
 void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
 {
     p_luaState.new_usertype<UIElementComponent>(
@@ -1220,6 +1368,33 @@ void Bindings::RegisterUIButtonComponent(sol::state_view p_luaState)
     classDef.functions =
     {
         { "UpdateInteraction", "bool",{} }
+    };
+
+    LuaBindings::PushLuaClassDefinition(classDef);
+}
+
+void Bindings::RegisterPodBehaviour(sol::state_view p_luaState)
+{
+    p_luaState.new_usertype<Scene::PodBehaviour>(
+        "PodBehaviour",
+        "GetPodInScene", &Scene::PodBehaviour::GetPodInSceneShared,
+        "IsTransitioningToBoat", &Scene::PodBehaviour::IsTransitioningToBoat,
+        "SetTransitioningToBoat", &Scene::PodBehaviour::SetTransitioningToBoat,
+        "GetTransitionTime", &Scene::PodBehaviour::GetTransitionTime,
+        "GetTransitionTimer", &Scene::PodBehaviour::GetTransitionTimer,
+        "BeginTransition", &Scene::PodBehaviour::BeginTransition
+    );
+
+    LuaClassDefinition classDef;
+    classDef.name = "PodBehaviour";
+
+    classDef.functions =
+    {
+        { "GetPodInScene", "PodComponent", { {"p_sceneName", "string"} }},
+        { "IsTransitioningToBoat", "bool", {} },
+        { "SetTransitioningToBoat", "void", {{"value", "bool"}} },
+        { "GetTransitionTime", "float", {} },
+        { "GetTransitionTimer", "float", {} }
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

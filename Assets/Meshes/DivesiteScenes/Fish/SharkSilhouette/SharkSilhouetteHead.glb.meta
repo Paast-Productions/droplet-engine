@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "SharkSilhouetteHead",
+            "guid": 3327055300282733432,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "SharkSilhouetteHead",
+            "type": 3
+        }
+    ]
+}

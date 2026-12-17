@@ -1,0 +1,1110 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 103,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    70.80985260009766,
+                    -36.4599609375,
+                    -11.221479415893555
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    29.772083282470703,
+                    29.772083282470703,
+                    29.772083282470703
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 104,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    71.10913848876953,
+                    -31.63025665283203,
+                    16.139026641845703
+                ],
+                "rotation": [
+                    0.9250643253326416,
+                    0.0,
+                    -0.37981054186820984,
+                    0.0
+                ],
+                "scale": [
+                    23.222217559814453,
+                    23.22222328186035,
+                    23.222217559814453
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 105,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    70.80985260009766,
+                    -36.88397216796875,
+                    -44.87440490722656
+                ],
+                "rotation": [
+                    0.9457976222038269,
+                    0.0,
+                    0.3247566521167755,
+                    0.0
+                ],
+                "scale": [
+                    29.772092819213867,
+                    29.772083282470703,
+                    29.772092819213867
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 106,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    37.44968795776367,
+                    -42.41075897216797,
+                    -58.56214904785156
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    29.772083282470703,
+                    29.772083282470703,
+                    29.772083282470703
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 107,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    -34.22316360473633,
+                    -42.41075897216797,
+                    -11.221479415893555
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    29.772083282470703,
+                    29.772083282470703,
+                    29.772083282470703
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 108,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    -21.836750030517578,
+                    -42.41075897216797,
+                    -53.10490798950195
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    29.772083282470703,
+                    29.772083282470703,
+                    29.772083282470703
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 109,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    -17.358997344970703,
+                    -42.41075897216797,
+                    17.663986206054688
+                ],
+                "rotation": [
+                    0.8369818329811096,
+                    0.0,
+                    0.5472306609153748,
+                    0.0
+                ],
+                "scale": [
+                    29.7720890045166,
+                    29.772083282470703,
+                    29.7720890045166
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 110,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    25.55786895751953,
+                    -42.41075897216797,
+                    34.10630416870117
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    29.772083282470703,
+                    29.772083282470703,
+                    29.772083282470703
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 111,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    60.314971923828125,
+                    -42.41075897216797,
+                    31.64248275756836
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    29.772083282470703,
+                    29.772083282470703,
+                    29.772083282470703
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 112,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    7.721752166748047,
+                    -45.52036666870117,
+                    26.361522674560547
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    29.772083282470703,
+                    29.772083282470703,
+                    29.772083282470703
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 113,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    67.83486938476563,
+                    -23.49212646484375,
+                    -39.63497543334961
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    29.772083282470703,
+                    29.772083282470703,
+                    29.772083282470703
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 114,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    -49.07854461669922,
+                    -42.41075897216797,
+                    -31.742712020874023
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    29.772083282470703,
+                    29.772083282470703,
+                    29.772083282470703
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 115,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    -30.427772521972656,
+                    -42.41075897216797,
+                    12.267341613769531
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    29.772083282470703,
+                    29.772083282470703,
+                    29.772083282470703
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 116,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    14.478060722351074,
+                    -42.41075897216797,
+                    -62.44461441040039
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    29.772083282470703,
+                    29.772083282470703,
+                    29.772083282470703
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 64,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9962121248245239,
+                            0.9962121248245239,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 6856845235568378875,
+                        "fsName": "Fog.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "WaterColor",
+                        "textureGUID": 15353692435168822611,
+                        "textureIsRenderTarget": false,
+                        "transparent": true,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 2,
+            "id": 117,
+            "name": "fog",
+            "transform": {
+                "position": [
+                    -17.675487518310547,
+                    -32.924110412597656,
+                    -49.85921859741211
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    29.772083282470703,
+                    29.772083282470703,
+                    29.772083282470703
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            0.9647058844566345,
+                            0.45490196347236633
+                        ],
+                        "innerAngle": 0.0,
+                        "intensity": 45.0,
+                        "outerAngle": 18.299999237060547,
+                        "range": 106.0999984741211,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.9128788113594055,
+                            0.8754708766937256,
+                            0.5013917684555054,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Sphere",
+                        "meshGUID": 4479448817565862415,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 2,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 118,
+            "name": "Moon",
+            "transform": {
+                "position": [
+                    73.29624938964844,
+                    12.079231262207031,
+                    31.431325912475586
+                ],
+                "rotation": [
+                    0.49567553400993347,
+                    0.7841998338699341,
+                    -0.37327101826667786,
+                    0.0022686084266752005
+                ],
+                "scale": [
+                    1.0298130512237549,
+                    1.029811143875122,
+                    1.029811143875122
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 2.799999952316284,
+                        "outerAngle": 30.0,
+                        "range": 83.9000015258789,
+                        "type": 0
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 119,
+            "name": "Light",
+            "transform": {
+                "position": [
+                    -5.051149368286133,
+                    -7.005893707275391,
+                    -44.45802307128906
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.029813528060913,
+                    1.029813528060913,
+                    1.029813528060913
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 64,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "RemoveFog.lua"
+            },
+            "id": 1,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 128,
+    "id": 94,
+    "name": "Fog above",
+    "transform": {
+        "position": [
+            -8.382451057434082,
+            48.40439224243164,
+            15.845703125
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            0.9710495471954346,
+            0.9710495471954346,
+            0.9710495471954346
+        ]
+    },
+    "worldSpace": false
+}

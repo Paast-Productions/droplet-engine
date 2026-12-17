@@ -30,10 +30,9 @@ end
 
 -- Called when script starts
 function OnStart()
-    print("Script Start")
     audioEmitter = self:GetAudioEmitter("No need to be upset")
     if audioEmitter == nil then  
-        print("Unable to find emitter")
+        print("Unable to find emitter (No-need-to-be-upset.lua)")
         return
     end
 
@@ -48,7 +47,6 @@ end
 
 -- Called every frame
 function OnUpdate(dt)
-    tracy.ZoneBeginN("No need to be upset OnUpdate")
     if playing == false then
         audioEmitter:Play()
         playing = true;
@@ -70,7 +68,6 @@ function OnUpdate(dt)
             
         end
     end
-    tracy.ZoneEnd()
 end
 
 function RenderUI()

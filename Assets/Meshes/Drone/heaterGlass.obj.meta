@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "HeaterGlass",
+            "guid": 5309812194543911176,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "HeaterGlass",
+            "type": 3
+        }
+    ]
+}

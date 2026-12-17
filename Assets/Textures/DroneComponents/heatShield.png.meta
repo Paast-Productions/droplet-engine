@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "heatShield",
+            "guid": 4875714363145127266,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_mipmaps": true
+            },
+            "sourceName": "heatShield",
+            "type": 1
+        }
+    ]
+}

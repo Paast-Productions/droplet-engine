@@ -38,6 +38,7 @@ namespace Droplet::Common
         AutoExposure,///< amount: brightness the average is brought to, relative to mid grey (1 = 0.18)
         Noise,
         Crt,
+        Fade,
         Unknown
     };
 
@@ -52,6 +53,7 @@ namespace Droplet::Common
         case PostEffect::AutoExposure: return "AutoExposure";
         case PostEffect::Noise: return "Noise";
         case PostEffect::Crt: return "Crt";
+        case PostEffect::Fade: return "Fade";
         }
         return "UNKNOWN";
     }
@@ -65,6 +67,7 @@ namespace Droplet::Common
         if (p_effect == "AutoExposure") return PostEffect::AutoExposure;
         if (p_effect == "Noise") return PostEffect::Noise;
         if (p_effect == "Crt") return PostEffect::Crt;
+        if (p_effect == "Fade") return PostEffect::Fade;
         return PostEffect::Unknown;
     }
 
