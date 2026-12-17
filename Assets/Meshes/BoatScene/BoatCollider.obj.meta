@@ -2,7 +2,7 @@
     "resources": [
         {
             "displayName": "BoatCollider",
-            "guid": 4916502357044293000,
+            "guid": 1516426962264964342,
             "loadFlags": 3,
             "loadSettings": {
                 "generate_normals": true,
