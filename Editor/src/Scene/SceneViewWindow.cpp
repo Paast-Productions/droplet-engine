@@ -1114,6 +1114,17 @@ void SceneViewWindow::RenderGameView()
 	bool gameViewHovered = false;
 	std::shared_ptr<DCamera> camera = m_editorContext->GetGameCamera().lock();
 
+	const bool canLockCursor =  !EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::GamePaused)
+								&& !m_editorContext->IsPaused()
+								&& camera != nullptr
+								&& input.GetGameCursorLocked();
+	
+	if (!canLockCursor && m_cameraLookToggled)
+	{
+		m_cameraLookToggled = false;
+		m_editorContext->GetEditorCameraController().CameraLock(false, 0.0f, 0.0f);
+	}
+	
 	if (m_cameraLookToggled)
 	{
 		ImGui::SetNextWindowFocus();
@@ -1209,7 +1220,7 @@ void SceneViewWindow::RenderGameView()
 
 	m_hoveringSceneView = ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup | ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
 
-	if (m_hoveringSceneView || isWindowFocused)
+	if (canLockCursor && (m_hoveringSceneView || isWindowFocused))
 	{
 		if (input.KeyPressed(Key::KeyTab) && !imGuiWantKeyboard)
 		{
@@ -1246,13 +1257,10 @@ void SceneViewWindow::RenderGameView()
 		
 		for (const auto &camOwner : camera->GetOverlayCameras())
 		{
-			const auto camNode = camOwner.lock(); // needs to skip empty nodes
-			if (!camNode)
-				continue;
-
-			const auto cam = camNode->GetComponent<Droplet::Scene::CameraComponent>();
+			const auto cam = camOwner.lock()->GetComponent<Droplet::Scene::CameraComponent>();
 			if (!cam)
 				continue;
+			
 			Common::DisplayedTargets::Show(cam->GetTarget().id, {
 				.min = { camViewRectMin.x, camViewRectMin.y },
 				.max = { camViewRectMax.x, camViewRectMax.y }

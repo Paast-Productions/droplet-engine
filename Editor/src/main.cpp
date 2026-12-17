@@ -27,24 +27,15 @@
 #include <Core/Layer.hpp>
 #include <Core/Layer.hpp>
 
-#include <cstdio>
-
 using namespace Droplet::Editor;
 
 const glm::vec2 C_INITSIZE = { 1280, 720 };
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
-{	
-	try
-	{
-		
+{
 	// TODO: (DEBUG) Check if Tracy is enabled and if so, sleep for a few seconds to allow the profiler to connect before starting the engine
 	ZoneScopedN("Editor"); // NOTE: Scoped Tracy calls should almost always be on the first line of their scope
 
-	// Print immediately instead of buffering, so Lua print() output shows up as it happens
-	std::setvbuf(stdout, nullptr, _IONBF, 0);
-	std::setvbuf(stderr, nullptr, _IONBF, 0);
-		
 	glm::vec2 windowSize = EditorConfig::LoadVec2("Editor.WindowSize", C_INITSIZE);
 
 	ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
@@ -64,9 +55,6 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 	{
 		return 1;
 	}
-    
-	// Set the script path for where the engine will look for scripts.
-	Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/Assets/Scripts");
 
 	// Setup SDL polling listener (the engine passes every event to ImGui first)
 	engine.AddEventListener([](SDL_Event &event)
@@ -622,6 +610,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 							continue;
 						}
 
+						// Check if the node's draw layer is in the editor camera's draw layer mask
 						if (!Droplet::Core::LayerUtility::IsLayerEnabled(node->GetDrawLayer(), drawLayerMask))
 						{
 							continue;
@@ -670,15 +659,4 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 	}
 
 	return 0;
-	}
-		catch (const std::exception &e)
-		{
-			std::cerr << "Exception caught: " << e.what() << std::endl;
-		}
-	catch (...)
-	{
-		std::cerr << "Unknown exception caught. Exiting.";
-	}
-	
-	return -1;
 }

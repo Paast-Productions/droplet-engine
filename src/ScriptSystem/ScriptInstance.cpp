@@ -62,7 +62,7 @@ void ScriptInstance::OnStart()
 		if (!result.valid())
 		{
 			sol::error err = result;
-			std::print("OnStart error: {}\n", err.what());
+			std::print("OnStart error in {}: {}\n", m_scriptPath, err.what());
 		}
 	}
 }
@@ -95,7 +95,7 @@ void Droplet::Script::ScriptInstance::OnDestroy()
 		if (!result.valid())
 		{
 			sol::error err = result;
-			std::print("ScriptInstance: Error in OnDestroy for script {}: {}\n", m_scriptPath, err.what());
+			std::print("ScriptInstance: Error in OnDestroy for script {}\n", m_scriptPath, err.what());
 		}
 	}
 
@@ -122,7 +122,7 @@ void ScriptInstance::OnTriggerStay(float p_deltaTime, const std::shared_ptr<Drop
 		if (!result.valid())
 		{
 			sol::error err = result;
-			std::print("ScriptInstance: Error in OnTrigger for script {}: {}\n", m_scriptPath, err.what());
+			std::print("ScriptInstance: Error in OnTrigger for script {}\n", m_scriptPath, err.what());
 		}
 	}
 }
@@ -138,7 +138,7 @@ void ScriptInstance::OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Dro
 		if (!result.valid())
 		{
 			sol::error err = result;
-			std::print("ScriptInstance: Error in OnTriggerEnter for script {}: {}\n", m_scriptPath, err.what());
+			std::print("ScriptInstance: Error in OnTriggerEnter for script {}\n", m_scriptPath, err.what());
 		}
 	}
 }
@@ -154,7 +154,7 @@ void ScriptInstance::OnTriggerExit(float p_deltaTime, const std::shared_ptr<Drop
 		if (!result.valid())
 		{
 			sol::error err = result;
-			std::print("ScriptInstance: Error in OnTriggerExit for script {}: {}\n", m_scriptPath, err.what());
+			std::print("ScriptInstance: Error in OnTriggerExit for script {}\n", m_scriptPath, err.what());
 		}
 	}
 }
@@ -239,7 +239,7 @@ std::string ScriptInstance::OnSerialize()
 	if (!result.valid())
 	{
 		sol::error error = result;
-		std::print("ScriptInstance: Error in Serialize for script {}: {}\n", m_scriptPath, error.what());
+		std::print("ScriptInstance: Error in Serialize for script {}\n", m_scriptPath, error.what());
 		return std::string();
 	}
 	return result.get<std::string>();
@@ -260,7 +260,7 @@ void ScriptInstance::OnDeserialize(const std::string &p_data)
 	if (!result.valid())
 	{
 		sol::error error = result;
-		std::print("ScriptInstance: Error in Deserialize for script {}: {}\n", m_scriptPath, error.what());
+		std::print("ScriptInstance: Error in Deserialize for script {}\n", m_scriptPath, error.what());
 	}
 }
 
