@@ -45,9 +45,6 @@ namespace Droplet::Scene
 		void SetFlashTextureGUID(GUID p_guid);
 		GUID GetTextureGUID() { return m_texture.GetGUID(); }
 		GUID GetFlashTextureGUID() { return m_flashTexture.GetGUID(); }
-		
-		void SetFragmentShaderGUID(GUID p_guid);
-		GUID GetFragmentShaderGUID() const { return m_fragmentShader.GetGUID(); }
 
 		glm::vec2 GetSize() { return m_size; }
 		void SetSize(glm::vec2 p_size);
@@ -56,12 +53,6 @@ namespace Droplet::Scene
 		void SetScale(glm::vec2 p_scale);
 		
 		void SetFlashActive(bool p_active);
-		
-		glm::vec4 GetColor() const { return m_color; }
-		void SetColor(glm::vec4 p_color) { m_color = p_color; };
-
-		float GetEffectStrength() const { return m_effectStrength; }
-		void SetEffectStrength(float p_strength) { m_effectStrength = p_strength; };
 		
 		PivotPoint GetPivotPoint() { return m_pivotPoint; }
 		glm::vec2 GetPivotCoordinates(PivotPoint p_point);
@@ -123,11 +114,5 @@ namespace Droplet::Scene
 		std::string m_flashTextureDisplayName;
 		
 		bool m_flashActive = false;
-		
-		StaticResourceHandle<ShaderResource> m_fragmentShader{};
-		std::string m_fragmentShaderDisplayName;
-		
-		glm::vec4 m_color{ 1.0f };
-		float m_effectStrength{ 0.0f };
 	};
 }
