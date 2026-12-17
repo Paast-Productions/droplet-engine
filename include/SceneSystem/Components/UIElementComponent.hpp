@@ -1,4 +1,5 @@
 #pragma once
+#include <glm/vec4.hpp>
 #include <SceneSystem/Component.hpp>
 #include <Resource/ResourceManager.hpp>
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
@@ -41,13 +42,27 @@ namespace Droplet::Scene
 		std::shared_ptr<CameraComponent> FindingCamera();
 
 		void SetTextureGUID(GUID p_guid);
+		void SetFlashTextureGUID(GUID p_guid);
+		GUID GetTextureGUID() { return m_texture.GetGUID(); }
+		GUID GetFlashTextureGUID() { return m_flashTexture.GetGUID(); }
+		
+		void SetFragmentShaderGUID(GUID p_guid);
+		GUID GetFragmentShaderGUID() const { return m_fragmentShader.GetGUID(); }
 
 		glm::vec2 GetSize() { return m_size; }
 		void SetSize(glm::vec2 p_size);
 
 		glm::vec2 GetScale() { return m_scale; }
 		void SetScale(glm::vec2 p_scale);
+		
+		void SetFlashActive(bool p_active);
+		
+		glm::vec4 GetColor() const { return m_color; }
+		void SetColor(glm::vec4 p_color) { m_color = p_color; };
 
+		float GetEffectStrength() const { return m_effectStrength; }
+		void SetEffectStrength(float p_strength) { m_effectStrength = p_strength; };
+		
 		PivotPoint GetPivotPoint() { return m_pivotPoint; }
 		glm::vec2 GetPivotCoordinates(PivotPoint p_point);
 		void SetPivotPoint(PivotPoint p_pivot);
@@ -103,5 +118,16 @@ namespace Droplet::Scene
 
 		StaticResourceHandle<Texture2DResource> m_texture{};
 		std::string m_textureDisplayName;
+		
+		StaticResourceHandle<Texture2DResource> m_flashTexture{};
+		std::string m_flashTextureDisplayName;
+		
+		bool m_flashActive = false;
+		
+		StaticResourceHandle<ShaderResource> m_fragmentShader{};
+		std::string m_fragmentShaderDisplayName;
+		
+		glm::vec4 m_color{ 1.0f };
+		float m_effectStrength{ 0.0f };
 	};
 }

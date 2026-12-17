@@ -1285,7 +1285,16 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
         "SetSize", &UIElementComponent::SetSize,
         "GetScale", &UIElementComponent::GetScale,
         "SetScale", &UIElementComponent::SetScale,
-        "CropImage", &UIElementComponent::CropImage
+        "CropImage", &UIElementComponent::CropImage,
+        "GetColor", &UIElementComponent::GetColor,
+        "SetColor", &UIElementComponent::SetColor,
+        "GetEffectStrength", &UIElementComponent::GetEffectStrength,
+        "SetEffectStrength", &UIElementComponent::SetEffectStrength,
+        "SetTextureGUID", &UIElementComponent::SetTextureGUID,
+        "GetTextureGUID", &UIElementComponent::GetTextureGUID ,
+        "SetFlashTextureGUID", &UIElementComponent::SetFlashTextureGUID,
+        "GetFlashTextureGUID", &UIElementComponent::GetFlashTextureGUID,
+        "SetFlashActive", &UIElementComponent::SetFlashActive
     );
 
     LuaClassDefinition classDef;

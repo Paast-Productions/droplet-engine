@@ -9,7 +9,8 @@ local lastHP = 0
 
 local size = Vec2.new(0.0,0.0)
 
-
+local flashTimer = 0.0
+local flashDuration = 0.15
 -- Called when script starts
 function OnStart()
 
@@ -40,7 +41,8 @@ function OnStart()
     size = uiElement:GetSize()
     scale = uiElement:GetScale()
     maxHealth = playerBehaviour:GetMaxHealth()
-    
+
+    lastHP = healthComponent:GetHealth()
 end
 
 -- Called every frame
@@ -48,8 +50,16 @@ function OnUpdate(dt)
 
     local currentHealth = healthComponent:GetHealth()
     if currentHealth ~= lastHP then
+        uiElement:SetFlashActive(true)  
+        flashTimer = flashDuration
 
+    elseif flashTimer > 0.0 then
+        flashTimer = flashTimer - dt
 
+        if flashTimer <= 0.0 then
+            print("byter tillbaka color nu")
+            uiElement:SetFlashActive(false)
+        end
     end
     local fillAmount = currentHealth / maxHealth
     size = Vec2.new(fillAmount,1.0)
@@ -57,7 +67,7 @@ function OnUpdate(dt)
     if currentHealth == 0 then
        uiElement:SetSize(Vec2.new(-0.01,0.0))
     end
-
+    lastHP = currentHealth
 end
 
 -- Called to render variables in the script
