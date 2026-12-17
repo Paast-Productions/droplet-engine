@@ -1,0 +1,12 @@
+{
+    "resources": [
+        {
+            "displayName": "VT323-Regular",
+            "guid": 4764521974275017373,
+            "loadFlags": 1,
+            "loadSettings": {},
+            "sourceName": "VT323-Regular",
+            "type": 9
+        }
+    ]
+}

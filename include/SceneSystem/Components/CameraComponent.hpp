@@ -26,6 +26,7 @@ namespace Droplet::Scene
             return "CameraComponent";
         }
 
+        CameraComponent();
         ~CameraComponent() final;
 
         [[nodiscard]] Common::Camera& GetCamera() { return m_camera; }

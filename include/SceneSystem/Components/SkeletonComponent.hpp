@@ -21,7 +21,7 @@ namespace Droplet::Scene
     class SkeletonComponent : public Component
     {
     public:
-        SkeletonComponent() = default;
+        SkeletonComponent();
 
         /// @brief Gets the type name of the component.
         /// @return The type name of the component.

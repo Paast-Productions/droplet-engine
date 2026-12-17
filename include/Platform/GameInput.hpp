@@ -217,6 +217,8 @@ namespace Droplet
 		}
 	
 		glm::vec4 GetGameViewRect();
+		
+		[[nodiscard]] bool GetGameCursorLocked() const { return m_gameCursorLocked; }
 
 	private:
 		/// @brief Checks if any key has been inputted

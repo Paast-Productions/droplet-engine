@@ -214,6 +214,11 @@ Droplet::Common::RenderData UIElementComponent::GetRenderDataImpl()
 	return renderData;
 }
 
+UIElementComponent::UIElementComponent()
+{
+	SetUpdateWhilePaused(true);
+}
+
 std::shared_ptr<CameraComponent> UIElementComponent::FindingCamera()
 {
 	std::shared_ptr<Node> owner = GetOwner();

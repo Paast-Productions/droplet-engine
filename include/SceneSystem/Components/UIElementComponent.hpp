@@ -32,7 +32,7 @@ namespace Droplet::Scene
 	class UIElementComponent : public Component
 	{
 	public:
-		UIElementComponent() = default;
+		UIElementComponent();
 		~UIElementComponent() = default;
 
 		[[nodiscard]] std::string_view GetTypeName() const override { return "UIElementComponent"; }

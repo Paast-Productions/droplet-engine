@@ -16,6 +16,8 @@ namespace Droplet::Scene
 	class UIButtonComponent : public UIElementComponent
 	{
 	public:
+		UIButtonComponent();
+		
 		[[nodiscard]] std::string_view GetTypeName() const override { return "UIButtonComponent"; }
 
 		/// @brief Updates button press state from mouse input and raycasting.
