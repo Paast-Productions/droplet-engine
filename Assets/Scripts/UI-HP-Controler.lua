@@ -11,6 +11,8 @@ local size = Vec2.new(0.0,0.0)
 
 local flashTimer = 0.0
 local flashDuration = 0.15
+
+local damageTaken
 -- Called when script starts
 function OnStart()
 
@@ -43,6 +45,7 @@ function OnStart()
     maxHealth = playerBehaviour:GetMaxHealth()
 
     lastHP = healthComponent:GetHealth()
+    damageTaken = 1.0
 end
 
 -- Called every frame
@@ -52,17 +55,17 @@ function OnUpdate(dt)
     if currentHealth ~= lastHP then
         uiElement:SetFlashActive(true)  
         flashTimer = flashDuration
-
+        
     elseif flashTimer > 0.0 then
         flashTimer = flashTimer - dt
-
+        damageTaken = 1.8
         if flashTimer <= 0.0 then
-            print("byter tillbaka color nu")
+            damageTaken = 1.0
             uiElement:SetFlashActive(false)
         end
     end
     local fillAmount = currentHealth / maxHealth
-    size = Vec2.new(fillAmount,1.0)
+    size = Vec2.new(fillAmount, damageTaken)
     uiElement:SetSize(size)
     if currentHealth == 0 then
        uiElement:SetSize(Vec2.new(-0.01,0.0))
