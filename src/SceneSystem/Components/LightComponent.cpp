@@ -15,9 +15,6 @@ namespace Droplet::Scene
 	void LightComponent::RenderUIImpl()
 	{
 #ifdef _EDITOR
-		/*ImGui::DragFloat("Red", &m_color.x, 0.05f, 0.0f, 1.0f);
-		ImGui::DragFloat("Green", &m_color.y, 0.05f, 0.0f, 1.0f);
-		ImGui::DragFloat("Blue", &m_color.z, 0.05f, 0.0f, 1.0f);*/
 
 		ImGui::ColorEdit3("Color", &m_color.x);
 
@@ -121,7 +118,6 @@ namespace Droplet::Scene
 
 		json["type"] = m_lightType;
 		json["color"] = { m_color.r, m_color.g, m_color.b };
-		
 		json["intensity"] = m_intensity;
 		json["range"] = m_range;
 		json["innerAngle"] = m_innerAngle;
@@ -129,42 +125,47 @@ namespace Droplet::Scene
 
 		return json;
 	}
-
+	
 	void LightComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	{
-		if (p_compJson.contains("type"))
+		using namespace nlohmann;
+		// files saved for a while with everything under "light" are still read
+		const json &lightJson = p_compJson.contains("light")
+									? p_compJson["light"]
+									: p_compJson;
+
+		if(lightJson.contains("type"))
 		{
-			m_lightType = p_compJson["type"];
+			m_lightType = lightJson["type"].get<LightType>();
 		}
-		if (p_compJson.contains("color"))
+		if (lightJson.contains("color"))
 		{
-			auto& color = p_compJson["color"];
-			if (color.is_array() && color.size() == 3)
-			{
-				m_color.r = color[0].get<float>();
-				m_color.g = color[1].get<float>();
-				m_color.b = color[2].get<float>();
+			auto& jsonColor = lightJson["color"];
+			if (jsonColor.is_array() &&
+				jsonColor.size() == 3) {
+				glm::vec3 color = {
+					jsonColor[0].get<float>(),
+					jsonColor[1].get<float>(),
+					jsonColor[2].get<float>()};
+				SetColor(color);
 			}
-
 		}
-
-		if (p_compJson.contains("intensity"))
+		if(lightJson.contains("intensity"))
 		{
-			m_intensity = p_compJson["intensity"];
+			SetIntensity(lightJson["intensity"].get<float>());
 		}
-		if (p_compJson.contains("range"))
+		if(lightJson.contains("range"))
 		{
-			m_range = p_compJson["range"];
+			SetRange(lightJson["range"].get<float>());
 		}
-		if (p_compJson.contains("innerAngle"))
+		if(lightJson.contains("innerAngle"))
 		{
-			m_innerAngle = p_compJson["innerAngle"];
+			SetInnerAngle(lightJson["innerAngle"].get<float>());
 		}
-		if (p_compJson.contains("outerAngle"))
+		if(lightJson.contains("outerAngle"))
 		{
-			m_outerAngle = p_compJson["outerAngle"];
+			SetOuterAngle(lightJson["outerAngle"].get<float>());
 		}
-
 	}
 
 }
