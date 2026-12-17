@@ -29,7 +29,8 @@
                                 "volumeDb": -5.0
                             },
                             "id": 3,
-                            "type": "AudioPlayerComponent"
+                            "type": "AudioPlayerComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
@@ -38,11 +39,12 @@
                                 "filepath": "seaAmbiance.lua"
                             },
                             "id": 4,
-                            "type": "ScriptComponent"
+                            "type": "ScriptComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2473,
+                    "id": 9343,
                     "name": "SeaAmbiance",
                     "transform": {
                         "position": [
@@ -94,11 +96,12 @@
                                 "vsName": "ocean.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2474,
+                    "id": 9344,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -150,11 +153,12 @@
                                 "vsName": "ocean.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2475,
+                    "id": 9345,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -206,11 +210,12 @@
                                 "vsName": "ocean.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2476,
+                    "id": 9346,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -262,11 +267,12 @@
                                 "vsName": "ocean.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2477,
+                    "id": 9347,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -318,11 +324,12 @@
                                 "vsName": "ocean.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2478,
+                    "id": 9348,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -374,11 +381,12 @@
                                 "vsName": "ocean.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2479,
+                    "id": 9349,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -430,11 +438,12 @@
                                 "vsName": "ocean.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2480,
+                    "id": 9350,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -486,11 +495,12 @@
                                 "vsName": "ocean.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2481,
+                    "id": 9351,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -542,11 +552,12 @@
                                 "vsName": "ocean.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2482,
+                    "id": 9352,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -572,7 +583,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2472,
+            "id": 9342,
             "name": "Sea",
             "transform": {
                 "position": [
@@ -634,11 +645,12 @@
                                 "vsName": "Base.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2484,
+                    "id": 9354,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -664,7 +676,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2483,
+            "id": 9353,
             "name": "Fish",
             "transform": {
                 "position": [
@@ -723,12 +735,13 @@
                         "vsName": "Base.VS"
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 },
                 {
                     "active": true,
                     "data": {
-                        "target": 2531,
+                        "target": 9404,
                         "trackPosX": true,
                         "trackPosY": true,
                         "trackPosZ": true,
@@ -737,11 +750,12 @@
                         "trackRotZ": false
                     },
                     "id": 2,
-                    "type": "TrackerComponent"
+                    "type": "TrackerComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 2,
-            "id": 2485,
+            "id": 9355,
             "name": "Skybox",
             "transform": {
                 "position": [
@@ -988,7 +1002,7 @@
                                     0.07500000298023224
                                 ],
                                 "sortIterations": 10,
-                                "sortingTarget": 2532,
+                                "sortingTarget": 9405,
                                 "speedRange": [
                                     1.0,
                                     1.5
@@ -1064,11 +1078,12 @@
                                 "vsGUID": 697027261207849031
                             },
                             "id": 1,
-                            "type": "ParticleEmitterComponent"
+                            "type": "ParticleEmitterComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2487,
+                    "id": 9357,
                     "name": "SnowEmitter",
                     "transform": {
                         "position": [
@@ -1094,7 +1109,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2486,
+            "id": 9356,
             "name": "Snow",
             "transform": {
                 "position": [
@@ -1120,8 +1135,70 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 2488,
+            "id": 9358,
             "name": "ModularDrone",
+            "overrides": [
+                {
+                    "op": "add",
+                    "path": "/children/1574/components/0/updateWhilePaused",
+                    "value": true
+                },
+                {
+                    "op": "add",
+                    "path": "/children/1574/components/1/updateWhilePaused",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/1575/components/0/updateWhilePaused",
+                    "value": true
+                },
+                {
+                    "op": "add",
+                    "path": "/children/1576/components/0/updateWhilePaused",
+                    "value": true
+                },
+                {
+                    "op": "add",
+                    "path": "/children/1577/children/1578/components/0/updateWhilePaused",
+                    "value": true
+                },
+                {
+                    "op": "add",
+                    "path": "/children/1577/children/1579/children/1580/components/0/updateWhilePaused",
+                    "value": true
+                },
+                {
+                    "op": "add",
+                    "path": "/children/1577/children/1579/children/1580/components/1/updateWhilePaused",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/1577/children/1579/components/0/updateWhilePaused",
+                    "value": true
+                },
+                {
+                    "op": "add",
+                    "path": "/children/1577/children/1581/components/0/updateWhilePaused",
+                    "value": true
+                },
+                {
+                    "op": "add",
+                    "path": "/children/1577/children/1582/components/0/updateWhilePaused",
+                    "value": true
+                },
+                {
+                    "op": "add",
+                    "path": "/children/1577/children/341/components/0/updateWhilePaused",
+                    "value": true
+                },
+                {
+                    "op": "add",
+                    "path": "/children/1577/components/0/updateWhilePaused",
+                    "value": false
+                }
+            ],
             "prefab": "ModularDrone.json",
             "transform": {
                 "position": [
@@ -1155,7 +1232,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 2501,
+                            "id": 9371,
                             "name": "WaypointA",
                             "transform": {
                                 "position": [
@@ -1183,7 +1260,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 2502,
+                            "id": 9372,
                             "name": "WaypointB",
                             "transform": {
                                 "position": [
@@ -1211,7 +1288,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 2503,
+                            "id": 9373,
                             "name": "WaypointStart",
                             "transform": {
                                 "position": [
@@ -1243,11 +1320,12 @@
                                 "filepath": "EndingAnimation.lua"
                             },
                             "id": 2,
-                            "type": "ScriptComponent"
+                            "type": "ScriptComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2500,
+                    "id": 9370,
                     "name": "Ending node",
                     "transform": {
                         "position": [
@@ -1295,11 +1373,12 @@
                                                 "type": 1
                                             },
                                             "id": 1,
-                                            "type": "LightComponent"
+                                            "type": "LightComponent",
+                                            "updateWhilePaused": false
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2506,
+                                    "id": 9376,
                                     "name": "Pointlight",
                                     "transform": {
                                         "position": [
@@ -1356,11 +1435,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2505,
+                            "id": 9375,
                             "name": "BoatBridgeLight",
                             "transform": {
                                 "position": [
@@ -1419,7 +1499,8 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 },
                                 {
                                     "active": true,
@@ -1428,13 +1509,15 @@
                                         "filepath": "Cat.lua"
                                     },
                                     "id": 2,
-                                    "type": "ScriptComponent"
+                                    "type": "ScriptComponent",
+                                    "updateWhilePaused": false
                                 },
                                 {
                                     "active": true,
                                     "data": null,
                                     "id": 3,
-                                    "type": "InteractableComponent"
+                                    "type": "InteractableComponent",
+                                    "updateWhilePaused": false
                                 },
                                 {
                                     "active": true,
@@ -1451,11 +1534,12 @@
                                         "volumeDb": -5.0
                                     },
                                     "id": 4,
-                                    "type": "AudioEmitterComponent"
+                                    "type": "AudioEmitterComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2507,
+                            "id": 9377,
                             "name": "Portrait",
                             "transform": {
                                 "position": [
@@ -1503,11 +1587,12 @@
                                         "shapeType": 1
                                     },
                                     "id": 1,
-                                    "type": "PhysicsComponent"
+                                    "type": "PhysicsComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2508,
+                            "id": 9378,
                             "name": "Invisible Wall",
                             "transform": {
                                 "position": [
@@ -1555,11 +1640,12 @@
                                         "shapeType": 1
                                     },
                                     "id": 1,
-                                    "type": "PhysicsComponent"
+                                    "type": "PhysicsComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2509,
+                            "id": 9379,
                             "name": "Invisible Wall",
                             "transform": {
                                 "position": [
@@ -1590,7 +1676,8 @@
                                     "active": true,
                                     "data": null,
                                     "id": 1,
-                                    "type": "InteractableComponent"
+                                    "type": "InteractableComponent",
+                                    "updateWhilePaused": false
                                 },
                                 {
                                     "active": true,
@@ -1604,7 +1691,8 @@
                                         "volumeDb": -10.0
                                     },
                                     "id": 4,
-                                    "type": "AudioPlayerComponent"
+                                    "type": "AudioPlayerComponent",
+                                    "updateWhilePaused": false
                                 },
                                 {
                                     "active": true,
@@ -1613,7 +1701,8 @@
                                         "filepath": "ladder.lua"
                                     },
                                     "id": 2,
-                                    "type": "ScriptComponent"
+                                    "type": "ScriptComponent",
+                                    "updateWhilePaused": false
                                 },
                                 {
                                     "active": true,
@@ -1621,11 +1710,12 @@
                                         "targetSceneName": "InsideBoatScene"
                                     },
                                     "id": 3,
-                                    "type": "LadderComponent"
+                                    "type": "LadderComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2510,
+                            "id": 9380,
                             "name": "HatchInteractable",
                             "transform": {
                                 "position": [
@@ -1684,11 +1774,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2511,
+                            "id": 9381,
                             "name": "Radio",
                             "transform": {
                                 "position": [
@@ -1733,11 +1824,12 @@
                                                 "type": 1
                                             },
                                             "id": 1,
-                                            "type": "LightComponent"
+                                            "type": "LightComponent",
+                                            "updateWhilePaused": false
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2513,
+                                    "id": 9383,
                                     "name": "Spotlight",
                                     "transform": {
                                         "position": [
@@ -1779,11 +1871,12 @@
                                                 "type": 0
                                             },
                                             "id": 1,
-                                            "type": "LightComponent"
+                                            "type": "LightComponent",
+                                            "updateWhilePaused": false
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2514,
+                                    "id": 9384,
                                     "name": "PointLight",
                                     "transform": {
                                         "position": [
@@ -1840,11 +1933,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2512,
+                            "id": 9382,
                             "name": "BoatSpotlight",
                             "transform": {
                                 "position": [
@@ -1903,11 +1997,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2515,
+                            "id": 9385,
                             "name": "Steering Wheel",
                             "transform": {
                                 "position": [
@@ -1943,7 +2038,7 @@
                                                 "alignment": 0,
                                                 "anchor": 0,
                                                 "displayText": "Mystery Cave",
-                                                "emSize": 0.20000000298023224,
+                                                "emSize": 0.10000000149011612,
                                                 "fontGUID": 4747963063066069149,
                                                 "lineHeight": 1.0,
                                                 "spacing": 1.0,
@@ -1955,28 +2050,29 @@
                                                 ]
                                             },
                                             "id": 1,
-                                            "type": "TextComponent"
+                                            "type": "TextComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2517,
+                                    "id": 9387,
                                     "name": "Text Divesite 1",
                                     "transform": {
                                         "position": [
-                                            -1.2227439880371094,
-                                            0.7616405487060547,
-                                            -0.41163170337677
+                                            -4.752799987792969,
+                                            1.1801797151565552,
+                                            1.322588324546814
                                         ],
                                         "rotation": [
-                                            0.7071067094802856,
-                                            0.0,
-                                            -0.7071068286895752,
-                                            0.0
+                                            -6.369708092143073e-15,
+                                            4.371138473402425e-08,
+                                            1.0,
+                                            -4.371138828673793e-08
                                         ],
                                         "scale": [
-                                            0.2999979853630066,
-                                            0.49997222423553467,
-                                            0.49997982382774353
+                                            0.796747088432312,
+                                            0.4999687075614929,
+                                            0.1882638782262802
                                         ]
                                     },
                                     "worldSpace": false
@@ -1992,7 +2088,7 @@
                                                 "alignment": 0,
                                                 "anchor": 0,
                                                 "displayText": "Sea Mine Workshop",
-                                                "emSize": 0.20000000298023224,
+                                                "emSize": 0.10000000149011612,
                                                 "fontGUID": 4747963063066069149,
                                                 "lineHeight": 1.0,
                                                 "spacing": 1.0,
@@ -2004,28 +2100,29 @@
                                                 ]
                                             },
                                             "id": 1,
-                                            "type": "TextComponent"
+                                            "type": "TextComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2518,
+                                    "id": 9388,
                                     "name": "Text Divesite 2",
                                     "transform": {
                                         "position": [
-                                            -1.2227439880371094,
-                                            0.49478936195373535,
-                                            -0.41163170337677
+                                            -3.2322912216186523,
+                                            0.9496294260025024,
+                                            1.322014570236206
                                         ],
                                         "rotation": [
-                                            0.7071067094802856,
-                                            0.0,
-                                            -0.7071068286895752,
-                                            0.0
+                                            3.1883288928585287e-16,
+                                            4.371138473402425e-08,
+                                            1.0,
+                                            -4.371138828673793e-08
                                         ],
                                         "scale": [
-                                            0.2999972701072693,
-                                            0.4999920725822449,
-                                            0.49999454617500305
+                                            0.7967448234558105,
+                                            0.4999885559082031,
+                                            0.18827001750469208
                                         ]
                                     },
                                     "worldSpace": false
@@ -2041,7 +2138,7 @@
                                                 "alignment": 0,
                                                 "anchor": 0,
                                                 "displayText": "Brine Pools",
-                                                "emSize": 0.20000000298023224,
+                                                "emSize": 0.10000000149011612,
                                                 "fontGUID": 4747963063066069149,
                                                 "lineHeight": 1.0,
                                                 "spacing": 1.0,
@@ -2053,223 +2150,35 @@
                                                 ]
                                             },
                                             "id": 1,
-                                            "type": "TextComponent"
+                                            "type": "TextComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2519,
+                                    "id": 9389,
                                     "name": "Text Divesite 3",
                                     "transform": {
                                         "position": [
-                                            -1.2227439880371094,
-                                            0.21135210990905762,
-                                            -0.41163170337677
+                                            -5.238481521606445,
+                                            0.7784949541091919,
+                                            1.3231418132781982
                                         ],
                                         "rotation": [
-                                            0.7071067094802856,
-                                            0.0,
-                                            -0.7071068286895752,
-                                            0.0
+                                            2.5483829015928144e-15,
+                                            4.371138118131057e-08,
+                                            1.0,
+                                            -4.371138828673793e-08
                                         ],
                                         "scale": [
-                                            0.29999595880508423,
-                                            0.49999040365219116,
-                                            0.4999927282333374
+                                            0.7967390418052673,
+                                            0.4999868869781494,
+                                            0.18826912343502045
                                         ]
                                     },
                                     "worldSpace": false
                                 },
                                 {
                                     "active": false,
-                                    "children": [],
-                                    "collisionLayerMask": 1,
-                                    "components": [
-                                        {
-                                            "active": true,
-                                            "data": {
-                                                "color": [
-                                                    1.0,
-                                                    1.0,
-                                                    1.0,
-                                                    1.0
-                                                ],
-                                                "colorOverrideEnabled": true,
-                                                "effectStrength": 1.0,
-                                                "effectStrengthOverrideEnabled": true,
-                                                "fs": 0,
-                                                "fsName": "",
-                                                "gs": 0,
-                                                "gsName": "",
-                                                "materialDisplayName": "",
-                                                "materialGUID": 0,
-                                                "meshDisplayName": "NavigationBoard",
-                                                "meshGUID": 695162692629376795,
-                                                "tcs": 0,
-                                                "tcsName": "",
-                                                "tes": 0,
-                                                "tesName": "",
-                                                "textureDisplayName": "NavigationDive1",
-                                                "textureGUID": 6756978276888116349,
-                                                "textureIsRenderTarget": false,
-                                                "transparent": false,
-                                                "vs": 0,
-                                                "vsName": ""
-                                            },
-                                            "id": 1,
-                                            "type": "MeshComponent"
-                                        }
-                                    ],
-                                    "drawLayer": 1,
-                                    "id": 2520,
-                                    "name": "Mesh Divesite 1",
-                                    "transform": {
-                                        "position": [
-                                            0.006160736083984375,
-                                            0.5247316360473633,
-                                            -2.765655517578125e-05
-                                        ],
-                                        "rotation": [
-                                            4.3710272734642786e-08,
-                                            -4.371159789684498e-08,
-                                            1.9108051085685047e-15,
-                                            1.0
-                                        ],
-                                        "scale": [
-                                            9.023290634155273,
-                                            0.5532683730125427,
-                                            0.32499998807907104
-                                        ]
-                                    },
-                                    "worldSpace": false
-                                },
-                                {
-                                    "active": false,
-                                    "children": [],
-                                    "collisionLayerMask": 1,
-                                    "components": [
-                                        {
-                                            "active": true,
-                                            "data": {
-                                                "color": [
-                                                    1.0,
-                                                    1.0,
-                                                    1.0,
-                                                    1.0
-                                                ],
-                                                "colorOverrideEnabled": true,
-                                                "effectStrength": 1.0,
-                                                "effectStrengthOverrideEnabled": true,
-                                                "fs": 0,
-                                                "fsName": "",
-                                                "gs": 0,
-                                                "gsName": "",
-                                                "materialDisplayName": "",
-                                                "materialGUID": 0,
-                                                "meshDisplayName": "NavigationBoard",
-                                                "meshGUID": 695162692629376795,
-                                                "tcs": 0,
-                                                "tcsName": "",
-                                                "tes": 0,
-                                                "tesName": "",
-                                                "textureDisplayName": "NavigationDive2",
-                                                "textureGUID": 5426302546838638819,
-                                                "textureIsRenderTarget": false,
-                                                "transparent": false,
-                                                "vs": 0,
-                                                "vsName": ""
-                                            },
-                                            "id": 1,
-                                            "type": "MeshComponent"
-                                        }
-                                    ],
-                                    "drawLayer": 1,
-                                    "id": 2521,
-                                    "name": "Mesh Divesite 2",
-                                    "transform": {
-                                        "position": [
-                                            0.006160736083984375,
-                                            0.5247316360473633,
-                                            -2.765655517578125e-05
-                                        ],
-                                        "rotation": [
-                                            4.3710272734642786e-08,
-                                            -4.371159789684498e-08,
-                                            1.9108051085685047e-15,
-                                            1.0
-                                        ],
-                                        "scale": [
-                                            9.023290634155273,
-                                            0.5532683730125427,
-                                            0.32499998807907104
-                                        ]
-                                    },
-                                    "worldSpace": false
-                                },
-                                {
-                                    "active": false,
-                                    "children": [],
-                                    "collisionLayerMask": 1,
-                                    "components": [
-                                        {
-                                            "active": true,
-                                            "data": {
-                                                "color": [
-                                                    1.0,
-                                                    1.0,
-                                                    1.0,
-                                                    1.0
-                                                ],
-                                                "colorOverrideEnabled": true,
-                                                "effectStrength": 1.0,
-                                                "effectStrengthOverrideEnabled": true,
-                                                "fs": 0,
-                                                "fsName": "",
-                                                "gs": 0,
-                                                "gsName": "",
-                                                "materialDisplayName": "",
-                                                "materialGUID": 0,
-                                                "meshDisplayName": "NavigationBoard",
-                                                "meshGUID": 695162692629376795,
-                                                "tcs": 0,
-                                                "tcsName": "",
-                                                "tes": 0,
-                                                "tesName": "",
-                                                "textureDisplayName": "NavigationDive3",
-                                                "textureGUID": 4223562679281908109,
-                                                "textureIsRenderTarget": false,
-                                                "transparent": false,
-                                                "vs": 0,
-                                                "vsName": ""
-                                            },
-                                            "id": 1,
-                                            "type": "MeshComponent"
-                                        }
-                                    ],
-                                    "drawLayer": 1,
-                                    "id": 2522,
-                                    "name": "Mesh Divesite 3",
-                                    "transform": {
-                                        "position": [
-                                            0.006160736083984375,
-                                            0.5247313976287842,
-                                            -2.777576446533203e-05
-                                        ],
-                                        "rotation": [
-                                            -4.371138828673793e-08,
-                                            0.0,
-                                            0.0,
-                                            1.0
-                                        ],
-                                        "scale": [
-                                            9.02299976348877,
-                                            0.553268313407898,
-                                            0.32499998807907104
-                                        ]
-                                    },
-                                    "worldSpace": false
-                                },
-                                {
-                                    "active": true,
                                     "children": [],
                                     "collisionLayerMask": 1,
                                     "components": [
@@ -2305,34 +2214,35 @@
                                                 "vsName": ""
                                             },
                                             "id": 1,
-                                            "type": "MeshComponent"
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2523,
+                                    "id": 9390,
                                     "name": "Mesh Leave",
                                     "transform": {
                                         "position": [
-                                            0.006160736083984375,
-                                            0.5247313976287842,
-                                            -5.4836273193359375e-05
+                                            -4.599999904632568,
+                                            0.9462405443191528,
+                                            1.3278944492340088
                                         ],
                                         "rotation": [
-                                            4.37088125693208e-08,
-                                            -4.371159789684498e-08,
-                                            1.910943174938907e-15,
-                                            1.0
+                                            9.305269088599744e-08,
+                                            0.7071068286895752,
+                                            9.305269088599744e-08,
+                                            -0.7071068286895752
                                         ],
                                         "scale": [
-                                            9.023290634155273,
-                                            0.5532515645027161,
-                                            0.32499998807907104
+                                            0.04999997839331627,
+                                            0.5532456636428833,
+                                            1.1164509057998657
                                         ]
                                     },
                                     "worldSpace": false
                                 },
                                 {
-                                    "active": false,
+                                    "active": true,
                                     "children": [],
                                     "collisionLayerMask": 1,
                                     "components": [
@@ -2340,9 +2250,9 @@
                                             "active": true,
                                             "data": {
                                                 "color": [
-                                                    1.0,
-                                                    1.0,
-                                                    1.0,
+                                                    0.699999988079071,
+                                                    0.699999988079071,
+                                                    0.699999988079071,
                                                     1.0
                                                 ],
                                                 "colorOverrideEnabled": true,
@@ -2352,8 +2262,8 @@
                                                 "fsName": "",
                                                 "gs": 0,
                                                 "gsName": "",
-                                                "materialDisplayName": "",
-                                                "materialGUID": 0,
+                                                "materialDisplayName": "Base",
+                                                "materialGUID": 7126385393904317515,
                                                 "meshDisplayName": "NavigationBoard",
                                                 "meshGUID": 695162692629376795,
                                                 "tcs": 0,
@@ -2368,28 +2278,365 @@
                                                 "vsName": ""
                                             },
                                             "id": 1,
-                                            "type": "MeshComponent"
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2524,
+                                    "id": 9391,
                                     "name": "Mesh Base",
                                     "transform": {
                                         "position": [
-                                            0.006160736083984375,
-                                            0.5247313976287842,
-                                            -5.4836273193359375e-05
+                                            -4.599999904632568,
+                                            0.9462405443191528,
+                                            1.3291267156600952
                                         ],
                                         "rotation": [
-                                            4.37088125693208e-08,
-                                            -4.371159789684498e-08,
-                                            1.910943174938907e-15,
-                                            1.0
+                                            9.305269088599744e-08,
+                                            0.7071068286895752,
+                                            9.305269088599744e-08,
+                                            -0.7071068286895752
                                         ],
                                         "scale": [
-                                            9.023290634155273,
-                                            0.5532515645027161,
-                                            0.32499998807907104
+                                            0.04999997839331627,
+                                            0.5532456636428833,
+                                            1.1164509057998657
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": false,
+                                    "children": [
+                                        {
+                                            "active": true,
+                                            "children": [],
+                                            "collisionLayerMask": 1,
+                                            "components": [
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "color": [
+                                                            1.0,
+                                                            1.0,
+                                                            1.0
+                                                        ],
+                                                        "innerAngle": 20.0,
+                                                        "intensity": 6.400000095367432,
+                                                        "outerAngle": 30.0,
+                                                        "range": 0.800000011920929,
+                                                        "type": 1
+                                                    },
+                                                    "id": 1,
+                                                    "type": "LightComponent",
+                                                    "updateWhilePaused": false
+                                                }
+                                            ],
+                                            "drawLayer": 1,
+                                            "id": 9393,
+                                            "name": "Light",
+                                            "transform": {
+                                                "position": [
+                                                    -1.89337158203125,
+                                                    0.3912353515625,
+                                                    -0.243072509765625
+                                                ],
+                                                "rotation": [
+                                                    0.061800673604011536,
+                                                    0.8435196280479431,
+                                                    0.03900502622127533,
+                                                    0.5321033000946045
+                                                ],
+                                                "scale": [
+                                                    1.0286531448364258,
+                                                    0.9999772906303406,
+                                                    0.972281277179718
+                                                ]
+                                            },
+                                            "worldSpace": false
+                                        }
+                                    ],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 5121821445021654134,
+                                                "fsName": "Light.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "Lit",
+                                                "materialGUID": 7091189363617213607,
+                                                "meshDisplayName": "RedPin",
+                                                "meshGUID": 9128747736596119498,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "RedPin",
+                                                "textureGUID": 1811835586074026484,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 9392,
+                                    "name": "Mesh Divesite 3 Pin",
+                                    "transform": {
+                                        "position": [
+                                            -5.119113922119141,
+                                            0.8226923942565918,
+                                            1.2642781734466553
+                                        ],
+                                        "rotation": [
+                                            -0.17300090193748474,
+                                            0.04164861515164375,
+                                            0.9567071199417114,
+                                            0.23032064735889435
+                                        ],
+                                        "scale": [
+                                            0.25,
+                                            0.0999487042427063,
+                                            0.10000000149011612
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": false,
+                                    "children": [
+                                        {
+                                            "active": true,
+                                            "children": [],
+                                            "collisionLayerMask": 1,
+                                            "components": [
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "color": [
+                                                            1.0,
+                                                            1.0,
+                                                            1.0
+                                                        ],
+                                                        "innerAngle": 20.0,
+                                                        "intensity": 6.400000095367432,
+                                                        "outerAngle": 30.0,
+                                                        "range": 0.6000000238418579,
+                                                        "type": 1
+                                                    },
+                                                    "id": 1,
+                                                    "type": "LightComponent",
+                                                    "updateWhilePaused": false
+                                                }
+                                            ],
+                                            "drawLayer": 1,
+                                            "id": 9395,
+                                            "name": "Light",
+                                            "transform": {
+                                                "position": [
+                                                    -2.182549476623535,
+                                                    0.3387794494628906,
+                                                    -0.05001258850097656
+                                                ],
+                                                "rotation": [
+                                                    0.18173985183238983,
+                                                    0.8122959733009338,
+                                                    0.23069874942302704,
+                                                    0.5039086937904358
+                                                ],
+                                                "scale": [
+                                                    1.027928352355957,
+                                                    1.000685214996338,
+                                                    0.9722813367843628
+                                                ]
+                                            },
+                                            "worldSpace": false
+                                        }
+                                    ],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 5121821445021654134,
+                                                "fsName": "Light.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "Lit",
+                                                "materialGUID": 7091189363617213607,
+                                                "meshDisplayName": "RedPin",
+                                                "meshGUID": 9128747736596119498,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "RedPin",
+                                                "textureGUID": 1811835586074026484,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 9394,
+                                    "name": "Mesh Divesite 1 Pin",
+                                    "transform": {
+                                        "position": [
+                                            -5.528647422790527,
+                                            1.1498512029647827,
+                                            1.257987380027771
+                                        ],
+                                        "rotation": [
+                                            -0.06815367192029953,
+                                            0.015188796445727348,
+                                            0.9736724495887756,
+                                            0.21699391305446625
+                                        ],
+                                        "scale": [
+                                            0.25000059604644775,
+                                            0.10000002384185791,
+                                            0.10000009089708328
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [
+                                        {
+                                            "active": true,
+                                            "children": [],
+                                            "collisionLayerMask": 1,
+                                            "components": [
+                                                {
+                                                    "active": true,
+                                                    "data": {
+                                                        "color": [
+                                                            1.0,
+                                                            1.0,
+                                                            1.0
+                                                        ],
+                                                        "innerAngle": 20.0,
+                                                        "intensity": 6.400000095367432,
+                                                        "outerAngle": 30.0,
+                                                        "range": 0.800000011920929,
+                                                        "type": 1
+                                                    },
+                                                    "id": 1,
+                                                    "type": "LightComponent",
+                                                    "updateWhilePaused": false
+                                                }
+                                            ],
+                                            "drawLayer": 1,
+                                            "id": 9397,
+                                            "name": "Light",
+                                            "transform": {
+                                                "position": [
+                                                    1.5397586822509766,
+                                                    0.20467686653137207,
+                                                    -1.5215072631835938
+                                                ],
+                                                "rotation": [
+                                                    -0.04454520344734192,
+                                                    -0.6078737378120422,
+                                                    0.05789881944656372,
+                                                    0.7906661629676819
+                                                ],
+                                                "scale": [
+                                                    1.261401891708374,
+                                                    0.99986332654953,
+                                                    0.7928853034973145
+                                                ]
+                                            },
+                                            "worldSpace": false
+                                        }
+                                    ],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 5121821445021654134,
+                                                "fsName": "Light.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "Lit",
+                                                "materialGUID": 7091189363617213607,
+                                                "meshDisplayName": "RedPin",
+                                                "meshGUID": 9128747736596119498,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "RedPin",
+                                                "textureGUID": 1811835586074026484,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": false,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 1,
+                                    "id": 9396,
+                                    "name": "Mesh Divesite 2 Pin",
+                                    "transform": {
+                                        "position": [
+                                            -3.802337646484375,
+                                            1.1597418785095215,
+                                            1.2998015880584717
+                                        ],
+                                        "rotation": [
+                                            0.34101566672325134,
+                                            -0.008022444322705269,
+                                            0.8512325286865234,
+                                            0.39880743622779846
+                                        ],
+                                        "scale": [
+                                            0.19496819376945496,
+                                            0.15249133110046387,
+                                            0.09999935328960419
                                         ]
                                     },
                                     "worldSpace": false
@@ -2401,43 +2648,46 @@
                                     "active": true,
                                     "data": null,
                                     "id": 1,
-                                    "type": "InteractableComponent"
+                                    "type": "InteractableComponent",
+                                    "updateWhilePaused": false
                                 },
                                 {
                                     "active": true,
                                     "data": {
-                                        "data": "{\"currentSite\":1}",
+                                        "data": "{\"currentSite\":2}",
                                         "filepath": "NavScript.lua"
                                     },
                                     "id": 3,
-                                    "type": "ScriptComponent"
+                                    "type": "ScriptComponent",
+                                    "updateWhilePaused": false
                                 },
                                 {
                                     "active": true,
                                     "data": null,
                                     "id": 2,
-                                    "type": "NavComponent"
+                                    "type": "NavComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2516,
+                            "id": 9386,
                             "name": "NavigationBoard",
                             "transform": {
                                 "position": [
-                                    1.5005850791931152,
-                                    1.10806143283844,
-                                    -1.9933316707611084
+                                    -0.03140172362327576,
+                                    0.6453038454055786,
+                                    -4.002743721008301
                                 ],
                                 "rotation": [
-                                    1.0,
-                                    2.9802322387695313e-08,
-                                    0.0,
-                                    0.0
+                                    0.7071067094802856,
+                                    1.2447998187781195e-09,
+                                    0.7071068286895752,
+                                    -1.2448000408227244e-09
                                 ],
                                 "scale": [
-                                    0.033191755414009094,
-                                    0.9375049471855164,
-                                    1.4738131761550903
+                                    0.4334947466850281,
+                                    1.0,
+                                    1.152074933052063
                                 ]
                             },
                             "worldSpace": false
@@ -2468,7 +2718,8 @@
                                                         "type": 1
                                                     },
                                                     "id": 1,
-                                                    "type": "LightComponent"
+                                                    "type": "LightComponent",
+                                                    "updateWhilePaused": false
                                                 },
                                                 {
                                                     "active": true,
@@ -2477,11 +2728,12 @@
                                                         "filepath": "LightPulse.lua"
                                                     },
                                                     "id": 2,
-                                                    "type": "ScriptComponent"
+                                                    "type": "ScriptComponent",
+                                                    "updateWhilePaused": false
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 2527,
+                                            "id": 9400,
                                             "name": "Light EngineIndicator On",
                                             "transform": {
                                                 "position": [
@@ -2538,11 +2790,12 @@
                                                 "vsName": ""
                                             },
                                             "id": 1,
-                                            "type": "MeshComponent"
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2526,
+                                    "id": 9399,
                                     "name": "Mesh EngineIndicator On",
                                     "transform": {
                                         "position": [
@@ -2587,11 +2840,12 @@
                                                         "type": 1
                                                     },
                                                     "id": 1,
-                                                    "type": "LightComponent"
+                                                    "type": "LightComponent",
+                                                    "updateWhilePaused": false
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 2529,
+                                            "id": 9402,
                                             "name": "Light EngineIndicator Off",
                                             "transform": {
                                                 "position": [
@@ -2648,11 +2902,12 @@
                                                 "vsName": ""
                                             },
                                             "id": 1,
-                                            "type": "MeshComponent"
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2528,
+                                    "id": 9401,
                                     "name": "Mesh EngineIndicator Off",
                                     "transform": {
                                         "position": [
@@ -2697,11 +2952,12 @@
                                                 ]
                                             },
                                             "id": 1,
-                                            "type": "TextComponent"
+                                            "type": "TextComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2530,
+                                    "id": 9403,
                                     "name": "Text EngineIndicator",
                                     "transform": {
                                         "position": [
@@ -2733,11 +2989,12 @@
                                         "filepath": "UpdateEngineLight.lua"
                                     },
                                     "id": 1,
-                                    "type": "ScriptComponent"
+                                    "type": "ScriptComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2525,
+                            "id": 9398,
                             "name": "EngineIndicator",
                             "transform": {
                                 "position": [
@@ -2794,7 +3051,8 @@
                                 "vsName": "Base.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         },
                         {
                             "active": true,
@@ -2817,11 +3075,12 @@
                                 "shapeType": 4
                             },
                             "id": 3,
-                            "type": "PhysicsComponent"
+                            "type": "PhysicsComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2504,
+                    "id": 9374,
                     "name": "Boat",
                     "transform": {
                         "position": [
@@ -2879,10 +3138,11 @@
                                             2560,
                                             1440
                                         ],
-                                        "targetId": 1231677404849266399
+                                        "targetId": 6295015290481010190
                                     },
                                     "id": 1,
-                                    "type": "CameraComponent"
+                                    "type": "CameraComponent",
+                                    "updateWhilePaused": true
                                 },
                                 {
                                     "active": true,
@@ -2891,11 +3151,12 @@
                                         "filepath": "CameraController.lua"
                                     },
                                     "id": 2,
-                                    "type": "ScriptComponent"
+                                    "type": "ScriptComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2532,
+                            "id": 9405,
                             "name": "Camera",
                             "transform": {
                                 "position": [
@@ -2954,7 +3215,8 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 },
                                 {
                                     "active": true,
@@ -2971,11 +3233,12 @@
                                         "type": 0
                                     },
                                     "id": 2,
-                                    "type": "LightComponent"
+                                    "type": "LightComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2533,
+                            "id": 9406,
                             "name": "Lantern",
                             "transform": {
                                 "position": [
@@ -3012,7 +3275,8 @@
                                 "volumeDb": 0.0
                             },
                             "id": 10,
-                            "type": "AudioPlayerComponent"
+                            "type": "AudioPlayerComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
@@ -3021,7 +3285,8 @@
                                 "filepath": "PlayerController.lua"
                             },
                             "id": 5,
-                            "type": "ScriptComponent"
+                            "type": "ScriptComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
@@ -3044,7 +3309,8 @@
                                 "shapeType": 7
                             },
                             "id": 6,
-                            "type": "PhysicsComponent"
+                            "type": "PhysicsComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
@@ -3053,23 +3319,26 @@
                                 "filepath": "PlayerInteraction.lua"
                             },
                             "id": 7,
-                            "type": "ScriptComponent"
+                            "type": "ScriptComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
                             "data": {},
                             "id": 8,
-                            "type": "PlayerComponent"
+                            "type": "PlayerComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
                             "data": null,
                             "id": 9,
-                            "type": "AudioListenerComponent"
+                            "type": "AudioListenerComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2531,
+                    "id": 9404,
                     "name": "Player",
                     "transform": {
                         "position": [
@@ -3131,7 +3400,8 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 },
                                 {
                                     "active": true,
@@ -3154,11 +3424,12 @@
                                         "shapeType": 4
                                     },
                                     "id": 2,
-                                    "type": "PhysicsComponent"
+                                    "type": "PhysicsComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2535,
+                            "id": 9408,
                             "name": "Pod Exterior",
                             "transform": {
                                 "position": [
@@ -3184,7 +3455,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2536,
+                            "id": 9409,
                             "name": "Pod Interior",
                             "overrides": [
                                 {
@@ -3206,6 +3477,11 @@
                                     "op": "add",
                                     "path": "/children/319/children/320/components/0/data/materialGUID",
                                     "value": 0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/children/319/children/320/components/0/updateWhilePaused",
+                                    "value": true
                                 },
                                 {
                                     "op": "add",
@@ -3234,6 +3510,11 @@
                                 },
                                 {
                                     "op": "add",
+                                    "path": "/children/319/children/321/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
                                     "path": "/children/319/children/321/worldSpace",
                                     "value": false
                                 },
@@ -3256,6 +3537,11 @@
                                     "op": "add",
                                     "path": "/children/319/components/0/data/materialGUID",
                                     "value": 0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/children/319/components/0/updateWhilePaused",
+                                    "value": true
                                 },
                                 {
                                     "op": "add",
@@ -3294,6 +3580,11 @@
                                 },
                                 {
                                     "op": "add",
+                                    "path": "/children/322/children/323/children/324/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
                                     "path": "/children/322/children/323/children/324/worldSpace",
                                     "value": false
                                 },
@@ -3316,6 +3607,11 @@
                                     "op": "add",
                                     "path": "/children/322/children/323/components/0/data/materialGUID",
                                     "value": 0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/children/322/children/323/components/0/updateWhilePaused",
+                                    "value": true
                                 },
                                 {
                                     "op": "add",
@@ -3344,6 +3640,11 @@
                                 },
                                 {
                                     "op": "add",
+                                    "path": "/children/322/children/325/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
                                     "path": "/children/322/children/325/worldSpace",
                                     "value": false
                                 },
@@ -3369,12 +3670,22 @@
                                 },
                                 {
                                     "op": "add",
+                                    "path": "/children/322/children/326/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
                                     "path": "/children/322/children/326/worldSpace",
                                     "value": false
                                 },
                                 {
                                     "op": "add",
                                     "path": "/children/322/worldSpace",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/children/327/children/328/components/0/updateWhilePaused",
                                     "value": false
                                 },
                                 {
@@ -3404,6 +3715,11 @@
                                 },
                                 {
                                     "op": "add",
+                                    "path": "/children/327/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
                                     "path": "/children/327/worldSpace",
                                     "value": false
                                 },
@@ -3429,8 +3745,18 @@
                                 },
                                 {
                                     "op": "add",
+                                    "path": "/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
                                     "path": "/components/1/data/gravityFactor",
                                     "value": 1.0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/updateWhilePaused",
+                                    "value": false
                                 }
                             ],
                             "prefab": "Pod Interior.json",
@@ -3460,7 +3786,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 8,
-                            "id": 2547,
+                            "id": 9420,
                             "name": "Interaction Button",
                             "transform": {
                                 "position": [
@@ -3519,7 +3845,8 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 },
                                 {
                                     "active": true,
@@ -3542,7 +3869,8 @@
                                         "shapeType": 4
                                     },
                                     "id": 2,
-                                    "type": "PhysicsComponent"
+                                    "type": "PhysicsComponent",
+                                    "updateWhilePaused": false
                                 },
                                 {
                                     "active": true,
@@ -3551,11 +3879,12 @@
                                         "filepath": "PodDoor.lua"
                                     },
                                     "id": 3,
-                                    "type": "ScriptComponent"
+                                    "type": "ScriptComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2548,
+                            "id": 9421,
                             "name": "Pod Door",
                             "transform": {
                                 "position": [
@@ -3614,11 +3943,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2549,
+                            "id": 9422,
                             "name": "Crane",
                             "transform": {
                                 "position": [
@@ -3647,21 +3977,22 @@
                             "active": true,
                             "data": {
                                 "bufferTime": 0.5,
-                                "button": 2547,
-                                "door": 2548,
+                                "button": 9420,
+                                "door": 9421,
                                 "hasTransitionPeriod": true,
-                                "player": 2531,
+                                "player": 9404,
                                 "reach": 1.0,
                                 "targetSceneName": "Divesite1",
                                 "timeToCloseDoor": 0.5,
                                 "timeToOpenDoor": 2.5
                             },
                             "id": 2,
-                            "type": "PodComponent"
+                            "type": "PodComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2534,
+                    "id": 9407,
                     "name": "Pod",
                     "transform": {
                         "position": [
@@ -3716,14 +4047,15 @@
                                     2560,
                                     1440
                                 ],
-                                "targetId": 5524459533649249131
+                                "targetId": 6085051166619267554
                             },
                             "id": 1,
-                            "type": "CameraComponent"
+                            "type": "CameraComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2550,
+                    "id": 9423,
                     "name": "CinematicCamera",
                     "transform": {
                         "position": [
@@ -3747,9 +4079,9 @@
                 },
                 {
                     "active": true,
-                    "collisionLayerMask": 8,
-                    "drawLayer": 1,
-                    "id": 2551,
+                    "collisionLayerMask": 64,
+                    "drawLayer": 128,
+                    "id": 9424,
                     "name": "Fog above",
                     "overrides": [
                         {
@@ -3779,8 +4111,18 @@
                             "value": true
                         },
                         {
+                            "op": "add",
+                            "path": "/children/103/components/0/updateWhilePaused",
+                            "value": true
+                        },
+                        {
                             "op": "replace",
                             "path": "/children/104/active",
+                            "value": true
+                        },
+                        {
+                            "op": "add",
+                            "path": "/children/104/components/0/updateWhilePaused",
                             "value": true
                         },
                         {
@@ -3789,8 +4131,18 @@
                             "value": true
                         },
                         {
+                            "op": "add",
+                            "path": "/children/105/components/0/updateWhilePaused",
+                            "value": true
+                        },
+                        {
                             "op": "replace",
                             "path": "/children/106/active",
+                            "value": true
+                        },
+                        {
+                            "op": "add",
+                            "path": "/children/106/components/0/updateWhilePaused",
                             "value": true
                         },
                         {
@@ -3799,8 +4151,18 @@
                             "value": true
                         },
                         {
+                            "op": "add",
+                            "path": "/children/107/components/0/updateWhilePaused",
+                            "value": true
+                        },
+                        {
                             "op": "replace",
                             "path": "/children/108/active",
+                            "value": true
+                        },
+                        {
+                            "op": "add",
+                            "path": "/children/108/components/0/updateWhilePaused",
                             "value": true
                         },
                         {
@@ -3809,8 +4171,18 @@
                             "value": true
                         },
                         {
+                            "op": "add",
+                            "path": "/children/109/components/0/updateWhilePaused",
+                            "value": true
+                        },
+                        {
                             "op": "replace",
                             "path": "/children/110/active",
+                            "value": true
+                        },
+                        {
+                            "op": "add",
+                            "path": "/children/110/components/0/updateWhilePaused",
                             "value": true
                         },
                         {
@@ -3819,8 +4191,18 @@
                             "value": true
                         },
                         {
+                            "op": "add",
+                            "path": "/children/111/components/0/updateWhilePaused",
+                            "value": true
+                        },
+                        {
                             "op": "replace",
                             "path": "/children/112/active",
+                            "value": true
+                        },
+                        {
+                            "op": "add",
+                            "path": "/children/112/components/0/updateWhilePaused",
                             "value": true
                         },
                         {
@@ -3829,8 +4211,18 @@
                             "value": true
                         },
                         {
+                            "op": "add",
+                            "path": "/children/113/components/0/updateWhilePaused",
+                            "value": true
+                        },
+                        {
                             "op": "replace",
                             "path": "/children/114/active",
+                            "value": true
+                        },
+                        {
+                            "op": "add",
+                            "path": "/children/114/components/0/updateWhilePaused",
                             "value": true
                         },
                         {
@@ -3839,13 +4231,28 @@
                             "value": true
                         },
                         {
+                            "op": "add",
+                            "path": "/children/115/components/0/updateWhilePaused",
+                            "value": true
+                        },
+                        {
                             "op": "replace",
                             "path": "/children/116/active",
                             "value": true
                         },
                         {
+                            "op": "add",
+                            "path": "/children/116/components/0/updateWhilePaused",
+                            "value": true
+                        },
+                        {
                             "op": "replace",
                             "path": "/children/117/active",
+                            "value": true
+                        },
+                        {
+                            "op": "add",
+                            "path": "/children/117/components/0/updateWhilePaused",
                             "value": true
                         },
                         {
@@ -3855,6 +4262,11 @@
                         {
                             "op": "remove",
                             "path": "/children/119"
+                        },
+                        {
+                            "op": "add",
+                            "path": "/components/0/updateWhilePaused",
+                            "value": false
                         }
                     ],
                     "prefab": "Fog above.json",
@@ -3898,7 +4310,8 @@
                                 "type": 1
                             },
                             "id": 1,
-                            "type": "LightComponent"
+                            "type": "LightComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
@@ -3932,11 +4345,12 @@
                                 "vsName": ""
                             },
                             "id": 2,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2567,
+                    "id": 9440,
                     "name": "Moon",
                     "transform": {
                         "position": [
@@ -3978,11 +4392,12 @@
                                 "type": 0
                             },
                             "id": 1,
-                            "type": "LightComponent"
+                            "type": "LightComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2568,
+                    "id": 9441,
                     "name": "Light",
                     "transform": {
                         "position": [
@@ -4008,7 +4423,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2499,
+            "id": 9369,
             "name": "EndingRoot",
             "transform": {
                 "position": [
