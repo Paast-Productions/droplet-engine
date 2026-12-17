@@ -156,6 +156,13 @@ namespace Droplet::Script
 		/// return String path for scripts		
 		std::string GetScriptPath();
 
+		/// @brief Gets the Lua environment of the script attached to a component.
+		/// Reading and writing fields on the returned table reads and writes the
+		/// script's variables.
+		/// @param p_scriptComponent Script component whose environment is requested.
+		/// @return Environment table, or an empty optional if no script is attached.
+		[[nodiscard]] sol::optional<sol::table> GetComponentEnvironment(Droplet::Scene::Component *p_scriptComponent);
+
 		/// @brief Calls a Lua function on a script component.
 		/// The supplied arguments are forwarded to the Lua function. The result
 		/// contains the status and return values of the protected Lua function call.
@@ -195,7 +202,7 @@ namespace Droplet::Script
 		bool m_isShutdown = false;
 	};
 
-	/// @brief Calls a Lua function through the ScriptManager.
+	/// @brief Calls a Lua function through the ScriptManager. 
 	/// @tparam Args Types of the arguments passed to the Lua function.
 	/// @param p_scriptComponent Script component containing the function to call.
 	/// @param p_functionName Name of the Lua function to call.

@@ -24,7 +24,7 @@ void ScriptSystem::Initialize(Scene::SceneManager &p_sceneManager)
 	std::lock_guard<std::recursive_mutex> lock(m_mutex);
 
 	Bindings::LuaBindings::RegisterBindings(m_luaStateHandler.GetState(), p_sceneManager);
-	SetScriptPath(ROOT_PATH "/src/Scripts");
+	SetScriptPath(ROOT_PATH "/Assets/Scripts");
 }
 
 void ScriptSystem::Shutdown()
@@ -237,6 +237,14 @@ void ScriptSystem::SetScriptPath(const std::string &p_directoryPath)
 {
 	std::lock_guard<std::recursive_mutex> lock(m_mutex);
 	m_scriptManager.SetScriptDirectory(p_directoryPath);
+}
+
+sol::optional<sol::table> ScriptSystem::GetComponentEnvironment(Droplet::Scene::Component *p_scriptComponent)
+{
+	ZoneScoped;
+	std::lock_guard<std::recursive_mutex> lock(m_mutex);
+
+	return m_scriptManager.GetComponentEnvironment(p_scriptComponent);
 }
 
 std::string ScriptSystem::GetScriptPath()

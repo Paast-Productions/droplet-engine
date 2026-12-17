@@ -23,6 +23,11 @@ const std::string &ScriptComponent::GetScriptPath() const
     return m_scriptPath;
 }
 
+sol::optional<sol::table> ScriptComponent::GetEnvironment()
+{
+    return ScriptSystem::Get().GetComponentEnvironment(this);
+}
+
 void Droplet::Scene::ScriptComponent::AttachScript(const std::string p_scriptPath)
 {
     if (m_scriptPath == p_scriptPath)

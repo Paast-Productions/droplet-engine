@@ -21,25 +21,33 @@
 #include <tracy/public/tracy/TracyLua.hpp>
 #include <Component.hpp>
 #include <SceneSystem/Components/HealthComponent.hpp>
-#include <SceneSystem/Components/DamageComponent.hpp>
+#include <SceneSystem/Components/HazardComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
+#include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/CameraComponent.hpp>
 #include <SceneSystem/Components/MeshComponent.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
 #include <SceneSystem/Components/LightComponent.hpp>
-#include <SceneSystem/Components/ScriptComponent.hpp>
-#include <SceneSystem/Components/ParticleEmitterComponent.hpp>
 #include <SceneSystem/Behaviour.hpp>
+#include <HealthComponent.hpp>
+#include <HazardComponent.hpp>
+#include <PlayerComponent.hpp>
+#include <CameraComponent.hpp>
+#include <MeshComponent.hpp>
+#include <PhysicsComponent.hpp>
+#include <Behaviour.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
 #include <SceneSystem/Behaviours/AudioBehaviour.hpp>
 #include <SceneSystem/Components/AudioPlayerComponent.hpp>
 #include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/TextComponent.hpp>
+#include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
-#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
 #include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
+#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
 #include <SceneSystem/Items/Item.hpp>
 #include <SceneSystem/Items/ItemRegistry.hpp>
+#include <SceneSystem/Components/ParticleEmitterComponent.hpp>
 
 #include <print>
 #include <filesystem>
@@ -73,7 +81,7 @@ void LuaBindings::RegisterBindings(sol::state_view p_luaState, Droplet::Scene::S
 	RegisterComponents(p_luaState);
 	RegisterOctree(p_luaState);
 
-	std::filesystem::path scriptDirectory = std::filesystem::current_path() / ROOT_PATH "/src/Scripts";
+	std::filesystem::path scriptDirectory = std::filesystem::absolute(ROOT_PATH) / "Assets" / "Scripts";
 
 	std::filesystem::path path = scriptDirectory / "LuaHelper.d.lua";
 	LuaApiGenerator::Generate(path, m_luaGlobalDefinitions, m_luaClassDefinitions, m_luaEnumDefinitions);
@@ -142,9 +150,9 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			p_node.Destroy();
 		},
 		"GetChildren", 
-		[](Scene::Node &node)
+		[](Scene::Node &node, sol::optional<bool> p_recursive)
 		{
-			auto childrenShared = node.GetChildren();
+			auto childrenShared = node.GetChildren(p_recursive.value_or(false));
 			std::vector<Scene::Node *> children;
 			children.reserve(childrenShared.size());
 
@@ -154,6 +162,16 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			}
 			return sol::as_table(std::move(children));
 		},
+		"GetChildByName",
+		[](Scene::Node &node, const std::string &p_name, sol::optional<bool> p_recursive)
+		{
+			auto child = node.GetChildByName(p_name, p_recursive.value_or(false));
+			if (child)
+			{
+				return child.get();
+			}
+			return static_cast<Scene::Node *>(nullptr);
+		},
 		"IsActive", &Scene::Node::IsActive,
 		"IsActiveSelf", &Scene::Node::IsActiveSelf,
 		"SetActiveSelf", &Scene::Node::SetActiveSelf,
@@ -161,7 +179,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &p_node) -> Scene::Scene *
 		{
 			return p_node.GetScene().get();
-		}, 
+		},
 		"GetCameraComponent",
 		[](Scene::Node &node)
 		{
@@ -177,46 +195,33 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return node.GetComponent<Scene::PhysicsComponent>();
 		},
-		"GetLightComponent",
-		[](Scene::Node &p_node)
-		{
-			return p_node.GetComponent<Scene::LightComponent>();
-		},
-		"GetParticleEmitterComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::ParticleEmitterComponent>();
-		},
-		"GetScriptComponent",
-		[](Scene::Node &node, const std::string &p_scriptPath) -> std::shared_ptr<Scene::ScriptComponent>
-		{
-			for (const auto &script : node.GetComponents<Scene::ScriptComponent>())
-			{
-				if (script && script->GetScriptPath() == p_scriptPath)
-				{
-					return script;
-				}
-			}
-			return nullptr;
-		},
-
 		"GetHealthComponent",
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::HealthComponent>();
 		},
-		"GetDamageComponent",
+		"GetHazardComponent",
 		[](Scene::Node &node)
 		{
-			return node.GetComponent<Scene::DamageComponent>();
+			return node.GetComponent<Scene::HazardComponent>();
 		},
 		"GetPlayerComponent",
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::PlayerComponent>();
 		},
+		"GetLightComponent",
+		[](Scene::Node &p_node)
+		{
+			return p_node.GetComponent<Scene::LightComponent>();
+		},
+		"GetScriptComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::ScriptComponent>();
+		},
 		"GetPlayerBehaviour",
-		[](Scene::Node& node) -> std::shared_ptr<Scene::PlayerBehaviour>
+		[](Scene::Node &node) -> std::shared_ptr<Scene::PlayerBehaviour>
 		{
 			auto scene = node.GetScene();
 			if (!scene)
@@ -253,34 +258,53 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			return scene->GetBehaviour<Scene::PauseBehaviour>();
 		},
 		"GetAudioEmitter",
-		[](Scene::Node &node, const std::string& p_name)
-		{
-			return node.GetAudioEmitter(p_name).lock();
-		},
-		"GetAudioPlayer",
-		[](Scene::Node &node, const std::string &p_name)
-		{
-			return node.GetAudioPlayer(p_name).lock();
+        [](Scene::Node &node, const std::string& p_name)
+        {
+            return node.GetAudioEmitter(p_name).lock();
+        },
+        "GetAudioPlayer",
+        [](Scene::Node &node, const std::string &p_name)
+        {
+            return node.GetAudioPlayer(p_name).lock();
+        },
+        "GetScriptComponent",
+        [](Scene::Node &node, const std::string &p_name) -> std::shared_ptr<Scene::ScriptComponent>
+        {
+            auto scripts = node.GetComponents<Scene::ScriptComponent>();
+        
+			for (const auto &script : scripts)
+			{
+				if (script->GetScriptPath() == p_name)
+				{
+					return script;
+				}
+			}
+        	return nullptr;
 		},
 		"GetTextComponent",
 		[](Scene::Node &node)
 		{
 			return node.GetComponent<Scene::TextComponent>();
+        },	
+		"GetParticleEmitterComponent",
+		[](Scene::Node &node)
+		{
+			return node.GetComponent<Scene::ParticleEmitterComponent>();
 		},
 		"GetUIElementComponent",
 		[](Scene::Node& node)
 		{
 			return node.GetUIElementComponent();
 		},
+		"GetUIQuitComponent",
+		[](Scene::Node& node)
+		{
+			return node.GetComponent<Scene::UIQuitComponent>();
+		},
 		"GetUIButtonComponent",
 		[](Scene::Node &node)
 		{
 			return node.GetUIButtonComponent();
-		},
-		"GetUIQuitComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::UIQuitComponent>();
 		}
 	);
 
@@ -295,18 +319,18 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetName", "string", {}},
 		{"GetID", "integer", {}},
 		{"GetTransform", "Transform", {}},
-		{"GetParent", "Node | nil", {}},
-		{"GetChildren", "Node[]", {}},
-		{"IsActive", "boolean", {}},
-		{"IsActiveSelf", "boolean", {}},
-		{"SetActiveSelf", "void", {{"active", "boolean"}}},
-		{"GetScene", "Scene", {}},
+		{"GetScene", "Scene",{} },
+		{"IsActive", "bool", {} },
+		{"IsActiveSelf", "bool", {} },
+		{"SetActiveSelf", "void", {{ "state", "bool" }} },
+		{"GetParent", "Node", {}},
+		{"GetChildren", "table", {{ "recursive", "bool", true }} },
 		{"GetCameraComponent", "CameraComponent", {}},
 		{"GetMeshComponent", "MeshComponent", {}},
 		{"GetPhysicsComponent", "PhysicsComponent", {}},
 		{"GetLightComponent", "LightComponent", {}},
 		{"GetParticleEmitterComponent", "ParticleEmitterComponent", {}},
-		{"GetScriptComponent", "ScriptComponent | nil", {{"scriptPath", "string"}}},
+		{"GetScriptComponent", "ScriptComponent", {{"scriptPath", "string"}}},
 		{"GetHealthComponent", "HealthComponent", {}},
 		{"GetPlayerComponent", "PlayerComponent", {}},
 		{"GetPlayerBehaviour", "PlayerBehaviour", {}},
@@ -315,7 +339,8 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetTextComponent", "TextComponent", {}},
 		{"GetUIElementComponent", "UIElementComponent", {}},
 		{"GetUIButtonComponent", "UIButtonComponent", {}},
-		{"GetUIQuitComponent", "UIQuitComponent", {}}
+		{"GetUIQuitComponent", "UIQuitComponent", {}},
+		{"GetPodComponent", "PodComponent",{}},
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);
@@ -2536,6 +2561,20 @@ void LuaBindings::RegisterImGui(sol::state_view p_luaState)
 					&p_text
 				);
 
+				return std::make_tuple(std::move(p_text), changed);
+			}
+		);
+
+		imgui.set_function(
+			"InputTextMultiline",
+			[](const std::string &p_label, std::string p_text, sol::optional<ImVec2> p_size)
+			{
+				ImVec2 size = p_size.value_or(ImVec2(0.0f, 0.0f));
+				bool changed = ImGui::InputTextMultiline(
+					p_label.c_str(),
+					&p_text,
+					size
+				);
 				return std::make_tuple(std::move(p_text), changed);
 			}
 		);

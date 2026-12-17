@@ -62,7 +62,7 @@ void ScriptInstance::OnStart()
 		if (!result.valid())
 		{
 			sol::error err = result;
-			std::print("OnStart error: {}\n", err.what());
+			std::print("OnStart error in {}: {}\n", m_scriptPath, err.what());
 		}
 	}
 }
@@ -323,4 +323,9 @@ void ScriptInstance::RenderInternalUI()
 std::string ScriptInstance::GetScriptPath()
 {
 	return m_scriptPath;
+}
+
+sol::environment &ScriptInstance::GetEnvironment()
+{
+	return m_environment;
 }
