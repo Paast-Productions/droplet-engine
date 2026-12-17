@@ -277,7 +277,7 @@ Droplet::Common::RenderData UIButtonComponent::GetRenderDataImpl()
 
 	if (m_Invisble)
 	{
-		renderData.color = glm::vec4(0.0f, 0.0f, 0.0f, 0.0f);
+		renderData.color.w = 0.0f;
 	}
 
 	const bool usePressed = m_pressed && (m_texturePressed.GetGUID() != C_INVALID_GUID);
