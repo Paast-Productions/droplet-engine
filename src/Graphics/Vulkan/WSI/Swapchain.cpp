@@ -35,7 +35,9 @@ namespace
     vk::SurfaceFormatKHR ChooseSwapSurfaceFormat(const std::vector<vk::SurfaceFormatKHR>& availableFormats)
     {
         if (availableFormats.empty())
+        {            
             throw std::runtime_error("The surface reports no formats");
+        }
 
         // TODO: put in a config
         static constexpr auto SC_FORMAT = vk::Format::eR8G8B8A8Unorm;
@@ -50,14 +52,27 @@ namespace
         return preferredFormatIt != availableFormats.end() ? *preferredFormatIt : availableFormats.front();
     }
 
-    /// @brief Mailbox if available, else FIFO (which every device supports).
-    vk::PresentModeKHR ChooseSwapPresentMode(const std::vector<vk::PresentModeKHR>& availableModes)
+    /// @brief Mailbox if available, else immediate mode, else FIFO (which every device supports). Fifo on vsync
+    vk::PresentModeKHR ChooseSwapPresentMode(const std::vector<vk::PresentModeKHR>& availableModes, bool vsync)
     {
-        assert(std::ranges::find(availableModes, vk::PresentModeKHR::eFifo) != availableModes.end());
+        assert(std::ranges::find(availableModes, vk::PresentModeKHR::eFifo) != availableModes.end()); // at least fifo
+        
+        if (std::ranges::find(availableModes, vk::PresentModeKHR::eMailbox) != availableModes.end())
+        {    
+            return vk::PresentModeKHR::eMailbox; // not-vsync and not tearing, the optimal mode
+        }   
+        
+        // immediate mode can cause screen tearing without vsync or something like gsync
+        if(!vsync)
+        {
+            if (std::ranges::find(availableModes, vk::PresentModeKHR::eImmediate) != availableModes.end())
+            {          
+                return vk::PresentModeKHR::eImmediate;
+            }
+        }
 
-        return std::ranges::find(availableModes, vk::PresentModeKHR::eMailbox) != availableModes.end()
-                   ? vk::PresentModeKHR::eMailbox
-                   : vk::PresentModeKHR::eFifo;
+        // default to fifo
+        return vk::PresentModeKHR::eFifo;    
     }
 
     /**
@@ -95,8 +110,9 @@ namespace
 
 using namespace Droplet::Graphics::Vulkan;
 
-Swapchain::Swapchain(const Context& context)
-    : m_context{&context}
+Swapchain::Swapchain(const Context& context, bool vsync)
+    : m_context{&context},
+    m_vsync(vsync)
 {
     Create();
 }
@@ -168,7 +184,7 @@ void Swapchain::Create()
 {
     const vk::SurfaceCapabilitiesKHR capabilities = m_context->GetSurfaceCapabilities();
     m_surfaceFormat = ChooseSwapSurfaceFormat(m_context->GetSurfaceFormats());
-    m_presentMode = ChooseSwapPresentMode(m_context->GetSurfacePresentModes());
+    m_presentMode = ChooseSwapPresentMode(m_context->GetSurfacePresentModes(), m_vsync);
     m_extent = ChooseSwapExtent(capabilities, m_context->GetSurfaceProvider());
 
     const vk::SwapchainCreateInfoKHR createInfo{

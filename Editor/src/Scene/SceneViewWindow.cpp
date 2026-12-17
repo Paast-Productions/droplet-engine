@@ -1257,9 +1257,17 @@ void SceneViewWindow::RenderGameView()
 		
 		for (const auto &camOwner : camera->GetOverlayCameras())
 		{
-			const auto cam = camOwner.lock()->GetComponent<Droplet::Scene::CameraComponent>();
-			if (!cam)
+			const auto camNode = camOwner.lock(); // needs to skip empty overlay nodes
+			if (!camNode)
+			{				
 				continue;
+			}
+
+			const auto cam = camNode->GetComponent<Droplet::Scene::CameraComponent>();
+			if (!cam)
+			{	
+				continue;
+			}
 			
 			Common::DisplayedTargets::Show(cam->GetTarget().id, {
 				.min = { camViewRectMin.x, camViewRectMin.y },

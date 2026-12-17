@@ -21,7 +21,7 @@ namespace Droplet
 
 		EditorFlags = InEditor | SkipAutoRender | SkipNodeLogic | SkipBehaviourLogic | SkipScriptLogic,
 		PlayModeFlags = InEditor | InPlayMode | SkipHotReloadScripts,
-		GameFlags = SkipHotReloadScripts,
+		GameFlags = InPlayMode | SkipHotReloadScripts,
 		DefaultFlags = None
 	}; 
 	
