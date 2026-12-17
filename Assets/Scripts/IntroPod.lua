@@ -35,7 +35,7 @@ local function SetPowered(on, animate)
     end
 
     local door = FindChild(self, DOOR_NAME)
-    local doorScript = door ~= nil and door:GetScriptComponent() or nil
+    local doorScript = door ~= nil and door:GetScriptComponent("PodDoor.lua") or nil
     if doorScript == nil then
         print("IntroPod: no script on '" .. DOOR_NAME .. "'")
     elseif not on then

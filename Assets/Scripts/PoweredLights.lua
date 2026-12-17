@@ -6,10 +6,11 @@ local json = require("../Include/json")
 local GameFlags = require("GameFlags")
 local LightFlicker = require("Utils.LightFlicker")
 
-local PATTERN = LightFlicker.FLUORESCENT
+local PATTERN = "mmamammmmamm"
 local MAX_START_DELAY = 0.2
 
 local blackout = false -- lights should turn OFF when power is on
+local flicker = true
 local powered = nil -- unknown until the first update
 local flickers = {}
 
@@ -55,7 +56,7 @@ end
 function OnUpdate(dt)
     local on = GameFlags.IsPowerOn()
     if on ~= powered then
-        if on and not blackout then
+        if on and not blackout and flicker then
             StartFlicker()
         else
             Apply(on)
@@ -71,15 +72,17 @@ function RenderUI()
     ImGui.Text(blackout and "Lit while the power is off, dark once it's on."
         or "Lights that are turned off until the PowerOn game flag is on.")
     _, blackout = ImGui.Checkbox("Blackout", blackout) -- NEW
+    _, flicker = ImGui.Checkbox("Flicker on power on", flicker)
 end
 
 function Serialize()
-    return json.encode({ blackout = blackout })
+    return json.encode({ blackout = blackout, flicker = flicker })
 end
 
 function Deserialize(data)
     local decoded = json.decode(data)
-    if decoded and decoded.blackout ~= nil then
-        blackout = decoded.blackout
+    if decoded then
+        if decoded.blackout ~=  nil then blackout = decoded.blackout end
+        if decoded.flicker ~= nil then flicker = decoded.flicker end
     end
 end
