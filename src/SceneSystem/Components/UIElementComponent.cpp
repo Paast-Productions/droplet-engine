@@ -96,11 +96,19 @@ void UIElementComponent::RenderUIImpl()
 		ImGui::TableSetupColumn("value", ImGuiTableColumnFlags_WidthStretch);
 		GUID newGUID = C_INVALID_GUID;
 		std::string newName;
-
+ 
 		if (ResourceSlot("Texture", m_texture.GetGUID(), m_textureDisplayName, newGUID, newName, StaticResourceType::Texture2D))
 		{
 			SetTextureGUID(newGUID);
 		}
+		GUID newFlashGUID = C_INVALID_GUID;
+		std::string newFlashName;
+ 
+		if (ResourceSlot("FlashTexture", m_flashTexture.GetGUID(), m_flashTextureDisplayName, newFlashGUID, newFlashName, StaticResourceType::Texture2D))
+		{
+			SetFlashTextureGUID(newFlashGUID);
+		}
+		
 		ImGui::EndTable();
 	}
 	ImGui::PopID();
@@ -159,7 +167,7 @@ void UIElementComponent::RenderUIImpl()
 		}
 		ImGui::TreePop();
 	}
-
+	
 	if (dirty)
 	{
 		BuildUIQuad();
@@ -175,8 +183,16 @@ Droplet::Common::RenderData UIElementComponent::GetRenderDataImpl()
 	renderData.texData.GUID = m_texture.GetGUID();
 	renderData.vsData.guid = C_INVALID_GUID;
 	renderData.gsData.guid = C_INVALID_GUID;
-	renderData.fsData.guid = C_INVALID_GUID;
-	renderData.transparent = m_transparent;
+	if (m_flashActive && m_flashTexture.GetGUID() != C_INVALID_GUID)
+	{
+		renderData.texData.GUID = m_flashTexture.GetGUID();
+	}
+	else
+	{
+		renderData.texData.GUID = m_texture.GetGUID();
+	}
+	
+	renderData.transparent = m_transparent;		
 	return renderData;
 }
 
@@ -224,6 +240,29 @@ void Droplet::Scene::UIElementComponent::SetTextureGUID(GUID p_guid)
 	{
 		m_textureDisplayName = entry.displayName;
 	}
+}
+void Droplet::Scene::UIElementComponent::SetFlashTextureGUID(GUID p_guid)
+{
+	m_flashTexture = {};
+	m_flashTextureDisplayName.clear();
+
+	if (p_guid == C_INVALID_GUID)
+	{
+		return;
+	}
+	ResourceManager &resMan = ResourceManager::GetInstance();
+	m_flashTexture = resMan.LoadResource<Texture2DResource>(p_guid,
+		[this](StaticResourceHandle<Texture2DResource> texture)
+		{
+			AdjustScaleToTextureSize(texture);
+		}
+	);
+
+
+	if (MetaEntry entry; resMan.GetResourceMetaEntry(p_guid, entry))
+	{
+		m_flashTextureDisplayName = entry.displayName;
+	}
 
 }
 
@@ -247,6 +286,10 @@ void Droplet::Scene::UIElementComponent::SetScale(glm::vec2 p_scale)
 	m_quadDirty = true;
 }
 
+void Droplet::Scene::UIElementComponent::SetFlashActive(bool p_active)
+{
+	m_flashActive = p_active;
+}
 glm::vec2 Droplet::Scene::UIElementComponent::GetPivotCoordinates(PivotPoint p_point)
 {
 	switch (p_point)
@@ -307,6 +350,8 @@ nlohmann::json UIElementComponent::SerializeImpl()
 	json["transparency"] = m_transparent;
 	json["textureGUID"] = m_texture.GetGUID();
 	json["textureDisplatyName"] = m_textureDisplayName;
+	json["flashTextureGUID"] = m_flashTexture.GetGUID();
+	json["flashTextureDisplatyName"] = m_flashTextureDisplayName;
 
 	return json;
 }
@@ -321,7 +366,9 @@ void UIElementComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	if (p_compJson.contains("transparency")) m_transparent = p_compJson["transparency"];
 	if (p_compJson.contains("textureGUID")) SetTextureGUID(p_compJson["textureGUID"].get<GUID>());
 	if (p_compJson.contains("textureDisplayName")) m_textureDisplayName = p_compJson["textureDisplayName"];
-
+	if (p_compJson.contains("flashTextureGUID")) SetFlashTextureGUID(p_compJson["flashTextureGUID"].get<GUID>());
+	if (p_compJson.contains("flashTextureDisplayName")) m_textureDisplayName = p_compJson["flashTextureDisplayName"];
+	
 	CropImage();
 	BuildUIQuad();
 }
