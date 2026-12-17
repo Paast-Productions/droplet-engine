@@ -878,12 +878,7 @@ void Node::SetScene(std::shared_ptr<Scene> p_scene) // TODO: (SCENE) Make weak p
 
 void Node::ActiveChanged(bool p_active)
 {
-	if (GetScene() == nullptr)
-	{
-		return;
-	}
-
-	if (GetScene()->IsBeingDeserialized())
+	if (!GetScene() || GetScene()->IsBeingDeserialized())
 	{
 		return;
 	}
