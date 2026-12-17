@@ -3723,7 +3723,7 @@
                     "orthographicHeight": 4.0,
                     "planes": [
                         0.10000000149011612,
-                        100.0
+                        10.0
                     ]
                 },
                 "clearColor": [
@@ -3733,7 +3733,7 @@
                     0.0
                 ],
                 "debugDraw": false,
-                "drawLayerMask": 24,
+                "drawLayerMask": 8,
                 "overlayCameras": [],
                 "postEffects": [
                     {
@@ -3788,14 +3788,14 @@
             "updateWhilePaused": true
         }
     ],
-    "drawLayer": 16,
-    "id": 428,
+    "drawLayer": 8,
+    "id": 3677,
     "name": "Orthographic drone HUD",
     "transform": {
         "position": [
-            12.387056350708008,
-            3.1837029457092285,
-            8.565203666687012
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,
