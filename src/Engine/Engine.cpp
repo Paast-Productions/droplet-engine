@@ -482,10 +482,16 @@ DROPLET_RETURNTYPE Engine::Update()
 
         GameInput::Get().ProcessEvent(event);
     }
+    
 
     // Scenesystem
     m_sceneManager.Update();
 
+    #ifndef _EDITOR
+        FitMainCameraToSwapchain(); // scene manager populates its render cameras in the update loop
+                                    // ideally we would resize before it, but GetMainCamera is empty
+                                    // so this way we sync but lag one frame on octree culling.
+    #endif
     // ResourceManager
 
     ResourceManager::GetInstance().Update();
