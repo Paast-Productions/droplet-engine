@@ -13,7 +13,7 @@ function InteractableSystem.RegisterInteractable(node)
         end
     end
 
-    print("Interacable node:", node)
+    print("Interactable node:", node)
     table.insert(InteractableSystem.interactables, node)
 end
 

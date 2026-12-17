@@ -1,0 +1,788 @@
+{
+    "gravity": [
+        0.0,
+        -9.8100004196167,
+        0.0
+    ],
+    "name": "InteractableTestScene",
+    "octreeExt": 100.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
+    "roots": [
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 65,
+            "name": "BasePlayer",
+            "overrides": [
+                {
+                    "op": "replace",
+                    "path": "/children/$order",
+                    "value": [
+                        "287",
+                        "289",
+                        "new:71"
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/287/children/288/components/0/data/meshGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/287/children/288/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/287/children/288/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/287/children/288/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/287/children/288/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/287/children/288/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/287/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/289/children/290/components/0/data/meshGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/289/children/290/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/289/children/290/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/289/children/290/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/289/children/290/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/289/children/290/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/289/children/291/components/0/data/resolution/0",
+                    "value": 1920
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/289/children/291/components/0/data/resolution/1",
+                    "value": 1080
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/289/children/291/components/0/data/targetId",
+                    "value": 7320885209262313889
+                },
+                {
+                    "op": "add",
+                    "path": "/children/289/children/291/components/0/data/overlayCameras",
+                    "value": []
+                },
+                {
+                    "op": "add",
+                    "path": "/children/289/children/291/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/289/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/new:71",
+                    "value": {
+                        "active": true,
+                        "children": {
+                            "$order": []
+                        },
+                        "collisionLayerMask": 1,
+                        "components": [
+                            {
+                                "active": true,
+                                "data": {
+                                    "data": "",
+                                    "filepath": "PlayerInteraction.lua"
+                                },
+                                "id": 1,
+                                "type": "ScriptComponent"
+                            }
+                        ],
+                        "drawLayer": 1,
+                        "name": "InteractScript",
+                        "transform": {
+                            "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "rotation": [
+                                1.0,
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "scale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "worldSpace": false
+                    }
+                },
+                {
+                    "op": "add",
+                    "path": "/components/1/data/gravityFactor",
+                    "value": 1.0
+                }
+            ],
+            "prefab": "BasePlayer.json",
+            "transform": {
+                "position": [
+                    0.8812739849090576,
+                    2.755182981491089,
+                    2.2394516468048096
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 13680123319807966343,
+                        "fsName": "Base.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Cube",
+                        "meshGUID": 17470227938033865898,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "BaseGround",
+                        "textureGUID": 28601471443194075,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
+                        "h": 0.0,
+                        "halfExtentsX": 1.0,
+                        "halfExtentsY": 1.0,
+                        "halfExtentsZ": 1.0000004768371582,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 0,
+                        "motionType": 0,
+                        "offsetX": 0.0,
+                        "offsetY": 0.0,
+                        "offsetZ": 4.76837158203125e-07,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 1
+                    },
+                    "id": 2,
+                    "type": "PhysicsComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 72,
+            "name": "Ground",
+            "transform": {
+                "position": [
+                    0.4714161157608032,
+                    1.7951796054840088,
+                    1.7527695894241333
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    5.0,
+                    0.10000000149011612,
+                    5.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "collisionLayerMask": 1,
+                    "drawLayer": 1,
+                    "id": 74,
+                    "name": "PromptInteractable",
+                    "overrides": [
+                        {
+                            "op": "replace",
+                            "path": "/children/$order",
+                            "value": [
+                                "137",
+                                "new:76",
+                                "new:77",
+                                "new:78"
+                            ]
+                        },
+                        {
+                            "op": "replace",
+                            "path": "/children/137/components/0/data/anchor",
+                            "value": 0
+                        },
+                        {
+                            "op": "replace",
+                            "path": "/children/137/components/0/data/displayText",
+                            "value": "[E] Prompt text is written here\n\nThe parent has to be an\ninteractablecomponent and the\ntext needs to have Prompt \nin its name or it doesn't work"
+                        },
+                        {
+                            "op": "replace",
+                            "path": "/children/137/transform/position/0",
+                            "value": 0.244850754737854
+                        },
+                        {
+                            "op": "replace",
+                            "path": "/children/137/transform/position/1",
+                            "value": 0.5766692161560059
+                        },
+                        {
+                            "op": "replace",
+                            "path": "/children/137/transform/position/2",
+                            "value": 0.1232757568359375
+                        },
+                        {
+                            "op": "replace",
+                            "path": "/children/137/transform/rotation/1",
+                            "value": -1.0774116814009341e-17
+                        },
+                        {
+                            "op": "replace",
+                            "path": "/children/137/transform/rotation/2",
+                            "value": 1.862644793959589e-08
+                        },
+                        {
+                            "op": "replace",
+                            "path": "/children/137/transform/rotation/3",
+                            "value": -4.607858240446659e-17
+                        },
+                        {
+                            "op": "replace",
+                            "path": "/children/137/transform/scale/0",
+                            "value": 0.20000004768371582
+                        },
+                        {
+                            "op": "replace",
+                            "path": "/children/137/transform/scale/1",
+                            "value": 0.13333508372306824
+                        },
+                        {
+                            "op": "replace",
+                            "path": "/children/137/transform/scale/2",
+                            "value": 0.13333368301391602
+                        },
+                        {
+                            "op": "add",
+                            "path": "/children/new:76",
+                            "value": {
+                                "active": false,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [
+                                    {
+                                        "active": true,
+                                        "data": {
+                                            "alignment": 0,
+                                            "anchor": 0,
+                                            "displayText": "The Node holding the \ntext component also \nneeds to be hidden\n\nWorks for all meshes",
+                                            "emSize": 0.5,
+                                            "fontGUID": 4747963063066069149,
+                                            "lineHeight": 1.0,
+                                            "spacing": 1.0,
+                                            "textColor": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ]
+                                        },
+                                        "id": 1,
+                                        "type": "TextComponent"
+                                    }
+                                ],
+                                "drawLayer": 1,
+                                "name": "PromptText2",
+                                "transform": {
+                                    "position": [
+                                        0.13329482078552246,
+                                        -0.07269179821014404,
+                                        -0.11160016059875488
+                                    ],
+                                    "rotation": [
+                                        0.9982962012290955,
+                                        3.585374930433448e-14,
+                                        0.05835055187344551,
+                                        -1.6201932712665325e-14
+                                    ],
+                                    "scale": [
+                                        0.3000001907348633,
+                                        0.1017322689294815,
+                                        0.1552308350801468
+                                    ]
+                                },
+                                "worldSpace": false
+                            }
+                        },
+                        {
+                            "op": "add",
+                            "path": "/children/new:77",
+                            "value": {
+                                "active": false,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [
+                                    {
+                                        "active": true,
+                                        "data": {
+                                            "color": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "colorOverrideEnabled": true,
+                                            "effectStrength": 1.0,
+                                            "effectStrengthOverrideEnabled": true,
+                                            "fs": 0,
+                                            "fsName": "",
+                                            "gs": 0,
+                                            "gsName": "",
+                                            "materialDisplayName": "",
+                                            "materialGUID": 0,
+                                            "meshDisplayName": "Eye",
+                                            "meshGUID": 7961923086477388643,
+                                            "tcs": 0,
+                                            "tcsName": "",
+                                            "tes": 0,
+                                            "tesName": "",
+                                            "textureDisplayName": "Triggerfish_Eye_Red",
+                                            "textureGUID": 4689320745080630303,
+                                            "textureIsRenderTarget": false,
+                                            "transparent": false,
+                                            "vs": 0,
+                                            "vsName": ""
+                                        },
+                                        "id": 1,
+                                        "type": "MeshComponent"
+                                    }
+                                ],
+                                "drawLayer": 1,
+                                "name": "PromptThing",
+                                "transform": {
+                                    "position": [
+                                        -0.4255021810531616,
+                                        0.36380720138549805,
+                                        0.3310697078704834
+                                    ],
+                                    "rotation": [
+                                        0.9997453689575195,
+                                        -2.5017721939002924e-17,
+                                        0.02256590873003006,
+                                        -9.362197594231148e-17
+                                    ],
+                                    "scale": [
+                                        1.0000028610229492,
+                                        1.0000451803207397,
+                                        1.0000001192092896
+                                    ]
+                                },
+                                "worldSpace": false
+                            }
+                        },
+                        {
+                            "op": "add",
+                            "path": "/children/new:78",
+                            "value": {
+                                "active": false,
+                                "children": {
+                                    "$order": []
+                                },
+                                "collisionLayerMask": 1,
+                                "components": [
+                                    {
+                                        "active": true,
+                                        "data": {
+                                            "color": [
+                                                1.0,
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ],
+                                            "colorOverrideEnabled": true,
+                                            "effectStrength": 1.0,
+                                            "effectStrengthOverrideEnabled": true,
+                                            "fs": 0,
+                                            "fsName": "",
+                                            "gs": 0,
+                                            "gsName": "",
+                                            "materialDisplayName": "",
+                                            "materialGUID": 0,
+                                            "meshDisplayName": "Eye",
+                                            "meshGUID": 7961923086477388643,
+                                            "tcs": 0,
+                                            "tcsName": "",
+                                            "tes": 0,
+                                            "tesName": "",
+                                            "textureDisplayName": "Triggerfish_Eye_Red",
+                                            "textureGUID": 4689320745080630303,
+                                            "textureIsRenderTarget": false,
+                                            "transparent": false,
+                                            "vs": 0,
+                                            "vsName": ""
+                                        },
+                                        "id": 1,
+                                        "type": "MeshComponent"
+                                    }
+                                ],
+                                "drawLayer": 1,
+                                "name": "PromptThing",
+                                "transform": {
+                                    "position": [
+                                        -0.2294706106185913,
+                                        0.36382412910461426,
+                                        0.3042924404144287
+                                    ],
+                                    "rotation": [
+                                        0.9894967675209045,
+                                        4.976731578384096e-14,
+                                        0.14455510675907135,
+                                        -1.8153933692140016e-14
+                                    ],
+                                    "scale": [
+                                        1.000002384185791,
+                                        1.0000079870224,
+                                        1.000000238418579
+                                    ]
+                                },
+                                "worldSpace": false
+                            }
+                        }
+                    ],
+                    "prefab": "PromptInteractable.json",
+                    "transform": {
+                        "position": [
+                            0.2743494510650635,
+                            0.1319432258605957,
+                            -0.3909640312194824
+                        ],
+                        "rotation": [
+                            0.7701992392539978,
+                            7.675981095189854e-08,
+                            0.6378033757209778,
+                            3.518765367971355e-08
+                        ],
+                        "scale": [
+                            1.0,
+                            1.5000005960464478,
+                            1.0000005960464478
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": null,
+                    "id": 1,
+                    "type": "InteractableComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Toe.001",
+                        "meshGUID": 2719175114284423147,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "ToeTexture",
+                        "textureGUID": 10275265648664819601,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 2,
+                    "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
+                        "h": 0.0,
+                        "halfExtentsX": 0.555305004119873,
+                        "halfExtentsY": 0.9519330263137817,
+                        "halfExtentsZ": 0.3440139889717102,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 0,
+                        "motionType": 0,
+                        "offsetX": 0.08427101373672485,
+                        "offsetY": 0.002245992422103882,
+                        "offsetZ": -0.0020679980516433716,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 1
+                    },
+                    "id": 3,
+                    "type": "PhysicsComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 73,
+            "name": "Interactable1",
+            "transform": {
+                "position": [
+                    3.2071924209594727,
+                    2.915652275085449,
+                    -2.0046274662017822
+                ],
+                "rotation": [
+                    -0.4999999403953552,
+                    5.971085670353204e-08,
+                    0.866025447845459,
+                    5.971084249267733e-08
+                ],
+                "scale": [
+                    0.9999992251396179,
+                    1.0,
+                    0.9999992847442627
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 45.0,
+                            "orthographic": false,
+                            "orthographicHeight": 10.0,
+                            "planes": [
+                                0.10000000149011612,
+                                100.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.0,
+                            0.0,
+                            0.30000001192092896,
+                            1.0
+                        ],
+                        "debugDraw": false,
+                        "drawLayerMask": 65535,
+                        "overlayCameras": [],
+                        "postEffects": [
+                            {
+                                "amount": 1.0,
+                                "effect": "Grayscale"
+                            }
+                        ],
+                        "priority": 0,
+                        "resolution": [
+                            256,
+                            256
+                        ],
+                        "targetId": 4851596970292345698
+                    },
+                    "id": 1,
+                    "type": "CameraComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 79,
+            "name": "Empty Node",
+            "transform": {
+                "position": [
+                    1.9696787595748901,
+                    3.4807229042053223,
+                    4.652437686920166
+                ],
+                "rotation": [
+                    0.11500046402215958,
+                    0.0,
+                    0.993365466594696,
+                    0.0
+                ],
+                "scale": [
+                    1.0000005960464478,
+                    1.0,
+                    1.0000005960464478
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Plane",
+                        "meshGUID": 10065599574837318982,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Camera: Empty Node",
+                        "textureGUID": 4851596970292345698,
+                        "textureIsRenderTarget": true,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 80,
+            "name": "Empty Node",
+            "transform": {
+                "position": [
+                    4.733948230743408,
+                    3.4807229042053223,
+                    3.292776346206665
+                ],
+                "rotation": [
+                    0.4999999701976776,
+                    -0.5000001192092896,
+                    0.4999999701976776,
+                    0.5000001192092896
+                ],
+                "scale": [
+                    1.0000005960464478,
+                    1.0000004768371582,
+                    1.000001072883606
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "version": 1
+}

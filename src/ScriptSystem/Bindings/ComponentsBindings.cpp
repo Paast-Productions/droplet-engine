@@ -1233,8 +1233,8 @@ void Bindings::RegisterAudioPlayerComponent(sol::state_view p_luaState)
         {"GetVolumeDb", "float", {}},
         {"GetPitch", "float",{}},
         {"IsLooping", "bool", {}},
-        {"GetStereoPan", "float", {}}
-    }; 
+        {"GetStereoPan", "float", {}},
+    };
 
     LuaBindings::PushLuaClassDefinition(classDef);
 }
@@ -1322,7 +1322,12 @@ void Bindings::RegisterUIElementComponent(sol::state_view p_luaState)
         "SetSize", &UIElementComponent::SetSize,
         "GetScale", &UIElementComponent::GetScale,
         "SetScale", &UIElementComponent::SetScale,
-        "CropImage", &UIElementComponent::CropImage
+        "CropImage", &UIElementComponent::CropImage,
+        "SetTextureGUID", &UIElementComponent::SetTextureGUID,
+        "GetTextureGUID", &UIElementComponent::GetTextureGUID ,
+        "SetFlashTextureGUID", &UIElementComponent::SetFlashTextureGUID,
+        "GetFlashTextureGUID", &UIElementComponent::GetFlashTextureGUID,
+        "SetFlashActive", &UIElementComponent::SetFlashActive
     );
 
     LuaClassDefinition classDef;

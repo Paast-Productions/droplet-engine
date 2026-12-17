@@ -8,6 +8,8 @@
 #include <vector>
 
 #include "EditorContext.hpp"
+#include "NodeSearchQuery.hpp"
+#include <unordered_set>
 
 namespace Droplet
 {
@@ -54,6 +56,16 @@ namespace Droplet
 
             void DrawSceneWindow();
 
+            /// @brief Draws the advanced search criteria editor.
+            void DrawAdvancedSearchPanel();
+
+            /// @brief Evaluates m_advancedQuery against every node of the scene and records the matching nodes and their ancestors.
+            /// @param p_scene The scene to search.
+            void UpdateAdvancedSearchResults(const Droplet::Scene::Scene &p_scene);
+
+            /// @brief Checks whether a node should be drawn in the hierarchy given the current advanced search results.
+            [[nodiscard]] bool IsVisibleInSearch(const Droplet::Scene::Node *p_node) const;
+
             /// @brief Draws a scene node and its children.
             ///
             /// Recursively traverses the node hierarchy and creates an ImGui tree
@@ -91,6 +103,9 @@ namespace Droplet
 
             /// @brief Start of the rectangle selection in scroll-independent window content coordinates.
             ImVec2 m_marqueeStart{};
+
+            /// @brief The node whose row was pressed with the left mouse button. It is only selected if the button is released over the same row.
+            std::weak_ptr<Droplet::Scene::Node> m_pressedNode;
 
             /// @brief The node that was last clicked without shift, used as the anchor for range selection.
             std::weak_ptr<Droplet::Scene::Node> m_selectionAnchor;
@@ -150,6 +165,21 @@ namespace Droplet
             char m_renameBuffer[256] = {};
 
             std::string m_searchFilter = "";
+
+            /// @brief Whether the advanced search criteria editor is open.
+            bool m_advancedSearchOpen = false;
+
+            /// @brief Criteria of the advanced search. Applied whenever they are not empty.
+            NodeSearchQuery m_advancedQuery;
+
+            /// @brief Whether m_advancedQuery has criteria, which restricts the hierarchy to m_searchVisibleNodes.
+            bool m_advancedSearchActive = false;
+
+            /// @brief Nodes that match the advanced search or have a matching descendant.
+            std::unordered_set<const Droplet::Scene::Node *> m_searchVisibleNodes;
+
+            /// @brief Number of nodes in the scene that match the advanced search.
+            size_t m_searchMatchCount = 0;
         };
     }
 }
