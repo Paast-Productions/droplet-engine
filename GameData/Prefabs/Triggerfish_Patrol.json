@@ -24,7 +24,8 @@
                                 "type": 1
                             },
                             "id": 1,
-                            "type": "LightComponent"
+                            "type": "LightComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 2,
@@ -78,7 +79,8 @@
                         "vsName": "wavy.VS"
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 }
             ],
             "drawLayer": 1,
@@ -127,7 +129,8 @@
                                 "type": 1
                             },
                             "id": 1,
-                            "type": "LightComponent"
+                            "type": "LightComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 2,
@@ -181,7 +184,8 @@
                         "vsName": "Base.VS"
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 }
             ],
             "drawLayer": 1,
@@ -237,7 +241,8 @@
                         "vsName": "wavy.VS"
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 }
             ],
             "drawLayer": 1,
@@ -611,7 +616,8 @@
                                 "vsGUID": 697027261207849031
                             },
                             "id": 2,
-                            "type": "ParticleEmitterComponent"
+                            "type": "ParticleEmitterComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
@@ -627,7 +633,8 @@
                                 "sphereRadZ0": 3.4000000953674316
                             },
                             "id": 3,
-                            "type": "TriggerComponent"
+                            "type": "TriggerComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
@@ -636,7 +643,8 @@
                                 "filepath": "Triggerfish_Detonator.lua"
                             },
                             "id": 4,
-                            "type": "ScriptComponent"
+                            "type": "ScriptComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
@@ -653,7 +661,8 @@
                                 "volumeDb": 0.0
                             },
                             "id": 5,
-                            "type": "AudioEmitterComponent"
+                            "type": "AudioEmitterComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 4,
@@ -714,7 +723,8 @@
                         "vsName": "ocean.VS"
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 },
                 {
                     "active": true,
@@ -944,17 +954,19 @@
                         "vsGUID": 697027261207849031
                     },
                     "id": 2,
-                    "type": "ParticleEmitterComponent"
+                    "type": "ParticleEmitterComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
                     "data": {
                         "amount": 1,
                         "collectibleType": 0,
-                        "itemId": 7
+                        "itemId": 5
                     },
                     "id": 3,
-                    "type": "CollectibleTypeComponent"
+                    "type": "CollectibleTypeComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
@@ -963,7 +975,8 @@
                         "filepath": "CollectibleItem.lua"
                     },
                     "id": 4,
-                    "type": "ScriptComponent"
+                    "type": "ScriptComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 4,
@@ -1027,7 +1040,8 @@
                 "filepath": "Triggerfish_Patrol.lua"
             },
             "id": 2,
-            "type": "ScriptComponent"
+            "type": "ScriptComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
@@ -1044,17 +1058,18 @@
                 "volumeDb": -7.360000133514404
             },
             "id": 3,
-            "type": "AudioEmitterComponent"
+            "type": "AudioEmitterComponent",
+            "updateWhilePaused": false
         }
     ],
     "drawLayer": 1,
-    "id": 16636,
+    "id": 2789,
     "name": "Triggerfish_Patrol",
     "transform": {
         "position": [
-            0.0,
-            0.0,
-            0.0
+            -64.19788360595703,
+            -134.6575927734375,
+            71.04102325439453
         ],
         "rotation": [
             1.0,
