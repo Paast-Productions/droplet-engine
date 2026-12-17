@@ -4,30 +4,24 @@
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Scene.hpp>
 
+
 namespace Droplet::Scene
 {
-    void NavComponent::ConstructImpl()
+    void NavComponent::StartImpl()
     {
         auto scene = GetScene();
-
-        for (const auto &root : scene->GetRoots())
-        {
-            if (root->GetName() != "Pod")
-                continue;
-
-            m_podComponent = root->GetComponent<PodComponent>();
-            break;
-        }
+        
+        m_podBehaviour = scene->GetBehaviour<Droplet::Scene::PodBehaviour>();
     }
 
     void NavComponent::SetTargetSceneName(
         const std::string &p_newTargetScene)
     {
         m_targetSceneName = p_newTargetScene;
-
-        if (auto podComponent = m_podComponent.lock())
+        if (m_podBehaviour != nullptr)
         {
-            podComponent->SetTargetSceneName(m_targetSceneName);
+            m_podComponent = m_podBehaviour->GetPodInScene("BoatScene");
+            m_podComponent.lock()->SetTargetSceneName(m_targetSceneName);
         }
     }
 }

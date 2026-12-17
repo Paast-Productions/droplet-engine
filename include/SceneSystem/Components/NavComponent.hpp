@@ -3,6 +3,7 @@
 #include <SceneSystem/Component.hpp>
 #include <string>
 #include <string_view>
+#include <SceneSystem/Behaviours/PodBehaviour.hpp>
 
 namespace Droplet::Scene
 {
@@ -24,11 +25,12 @@ namespace Droplet::Scene
         }
 
     protected:
-        void ConstructImpl() override;
+        void StartImpl() override;
         //void RenderUIImpl() override;
 
     private:
         std::weak_ptr<PodComponent> m_podComponent;
+        std::shared_ptr<PodBehaviour> m_podBehaviour;
         std::string m_targetSceneName = "";
     };
 }
