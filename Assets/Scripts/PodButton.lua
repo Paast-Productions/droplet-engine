@@ -11,6 +11,7 @@ end
 
 function OnTrigger(dt, node)
     PodButtonSystem.SetGoingUp(true)
+    self:GetAudioBehaviour("Music"):StopTracks(0.0)
 end
 
 function RenderUI()
