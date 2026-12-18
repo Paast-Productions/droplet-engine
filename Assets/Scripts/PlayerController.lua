@@ -1,5 +1,4 @@
 ﻿local MovementModifiers = require("MovementModifiers")
-print("Input in PlayerController:", Input) 
 local trans = nil
 
 -- Mouse

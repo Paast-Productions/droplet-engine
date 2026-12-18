@@ -2544,6 +2544,15 @@ end
 function LightComponent:SetOuterAngle(outerAngle)
 end
 
+---@param active boolean
+function LightComponent:SetActiveSelf(active)
+end
+
+---@return boolean
+function LightComponent:IsActive()
+    return false
+end
+
 ---@class PauseBehaviour
 PauseBehaviour = {}
 
@@ -2746,6 +2755,15 @@ InteractableComponent = {}
 function InteractableComponent:Interact(interactingNode)
 end
 
+---@param active boolean
+function InteractableComponent:SetActiveSelf(active)
+end
+
+---@return boolean
+function InteractableComponent:IsActive()
+    return false
+end
+
 ---@class LadderComponent
 LadderComponent = {}
 
@@ -2886,6 +2904,20 @@ function PodComponent:TriggerDeath(drone)
 end
 
 function PodComponent:TriggerRespawn()
+end
+
+---@return boolean
+function PodComponent:IsLeaving()
+    return false
+end
+
+---@param active boolean
+function PodComponent:SetActiveSelf(active)
+end
+
+---@return boolean
+function PodComponent:IsActive()
+    return false
 end
 
 ---@class UIElementComponent

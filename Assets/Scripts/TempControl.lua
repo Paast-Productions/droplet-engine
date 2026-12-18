@@ -1,5 +1,5 @@
 local MovementModifiers = require("MovementModifiers")
-local freezeConfig = require("Freeze")
+local freezeConfig = require("FreezeConfig")
 local json = require("../Include/json")
 
 local pb = nil

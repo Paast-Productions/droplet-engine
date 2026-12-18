@@ -28,7 +28,7 @@ void PodBehaviour::PreUpdateImpl()
 		}
 		if ((name == "Intro") && (GetSceneManager()->GetScene("IntroInsideBoatScene")))
 		{
-			GetSceneManager()->UnloadScene("IntroInsideBoatScene2");
+			GetSceneManager()->UnloadScene("IntroInsideBoatScene");
 		}
 		m_pendingUnloadScene = {};
 	}
