@@ -34,10 +34,10 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
     bool run = true;
 
     // Set the script path for where the engine will look for scripts.
-    Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/src/Scripts");
+    Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/Assets/Scripts");
 
     auto boatScene = engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/MainMenu.json");
-    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/BoatScene.json");
+    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/Intro.json");
 
 	int timeAccumulator = 0;
     while (!boatScene.lock()->AreResourcesLoaded())

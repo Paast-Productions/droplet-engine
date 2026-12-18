@@ -15,6 +15,7 @@
 
 Droplet::Scene::TextComponent::TextComponent()
 {
+	SetUpdateWhilePaused(true);
 	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::EditorFlags))
 	{
 		ResourceManager &rsMan = ResourceManager::GetInstance();

@@ -1,0 +1,243 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "Lit",
+                        "materialGUID": 7091189363617213607,
+                        "meshDisplayName": "Base",
+                        "meshGUID": 341117034636140363,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "Cog",
+                        "textureGUID": 14398772776344451943,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 119,
+            "name": "Base",
+            "transform": {
+                "position": [
+                    6.008148193359375e-05,
+                    0.0,
+                    -0.5005683898925781
+                ],
+                "rotation": [
+                    0.7071067094802856,
+                    0.7071068286895752,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    0.9997804164886475,
+                    0.9998872876167297
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "Lit",
+                        "materialGUID": 7091189363617213607,
+                        "meshDisplayName": "Lever",
+                        "meshGUID": 6577983136977320724,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "",
+                        "textureGUID": 0,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 120,
+            "name": "BreakerLever",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    -0.47991323471069336
+                ],
+                "rotation": [
+                    0.9218631386756897,
+                    0.3875155746936798,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "alignment": 0,
+                        "anchor": 0,
+                        "displayText": "[E] Pull",
+                        "emSize": 0.5,
+                        "fontGUID": 4747963063066069149,
+                        "lineHeight": 1.0,
+                        "spacing": 1.0,
+                        "textColor": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            0.5
+                        ]
+                    },
+                    "id": 1,
+                    "type": "TextComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1768,
+            "name": "BreakerPrompt",
+            "transform": {
+                "position": [
+                    0.6882433891296387,
+                    0.3801593780517578,
+                    3.814697265625e-06
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.4000000059604645,
+                    0.4000001549720764,
+                    0.4000000059604645
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": null,
+            "id": 1,
+            "type": "InteractableComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "friction": 0.20000000298023224,
+                "gravityFactor": 1.0,
+                "h": 0.0,
+                "halfExtentsX": 0.5,
+                "halfExtentsY": 0.5,
+                "halfExtentsZ": 0.5,
+                "layer": 0,
+                "mass": 1.0,
+                "meshGUID": 0,
+                "motionType": 0,
+                "offsetX": 0.0,
+                "offsetY": 0.0,
+                "offsetZ": 0.0,
+                "r": 0.0,
+                "restitution": 0.0,
+                "shapeType": 1
+            },
+            "id": 2,
+            "type": "PhysicsComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "data": "",
+                "filepath": "Breaker.lua"
+            },
+            "id": 3,
+            "type": "ScriptComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 670,
+    "name": "Breaker",
+    "transform": {
+        "position": [
+            -2.0175673961639404,
+            1.407195806503296,
+            -4.5575056076049805
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            0.3479999899864197,
+            0.34799981117248535,
+            0.3479999899864197
+        ]
+    },
+    "worldSpace": false
+}

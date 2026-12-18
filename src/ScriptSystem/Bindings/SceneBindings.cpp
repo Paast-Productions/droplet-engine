@@ -108,22 +108,19 @@ void Script::Bindings::RegisterScenes(sol::state_view p_luaState, Scene::SceneMa
      
 	p_luaState.new_usertype<Scene::Scene>(
 		"Scene",
+		"GetName", &Scene::Scene::GetName,
 		"RemoveNode",
-		[](Scene::Scene &p_scene, Scene::Node *p_node)
+		[](Scene::Scene &p_scene, std::weak_ptr<Scene::Node> p_node)
 		{
-            if (p_node == nullptr)
-            {
-                return;
-            }
+			if (auto node = p_node.lock())
+			{
+				if (auto parent = node->GetParent().lock())
+				{
+					parent->RemoveChild(node, true);
+				}
 
-            auto node = p_node->shared_from_this();
-
-            if (auto parent = p_node->GetParent().lock())
-            {
-                parent->RemoveChild(node, true);
-            }
-            
-            p_scene.RemoveRoot(node);
+				p_scene.RemoveRoot(node);
+			}
 		},
         "FindNodeById",
         [](Scene::Scene &p_scene, std::uint64_t p_id)
@@ -185,6 +182,11 @@ void Script::Bindings::RegisterScenes(sol::state_view p_luaState, Scene::SceneMa
 
     classDef.functions =
     {
+		{
+			"GetName",
+			"string",
+			{}
+		},
 	    {
     		"RemoveNode",
 			"void",
@@ -192,13 +194,6 @@ void Script::Bindings::RegisterScenes(sol::state_view p_luaState, Scene::SceneMa
 				{"node", "Node"}
 			}
 	    },
-        {
-			"RemoveNode",
-			"void",
-			{
-				{"node", "Node"}
-			}
-        },
         {
             "FindNodeById",
             "Node | nil",

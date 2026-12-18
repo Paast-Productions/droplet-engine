@@ -1,0 +1,52 @@
+{
+    "active": true,
+    "children": [],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "friction": 0.20000000298023224,
+                "gravityFactor": 1.0,
+                "h": 0.0,
+                "halfExtentsX": 0.5,
+                "halfExtentsY": 0.5,
+                "halfExtentsZ": 0.5,
+                "layer": 0,
+                "mass": 1.0,
+                "meshGUID": 0,
+                "motionType": 0,
+                "offsetX": 0.0,
+                "offsetY": 0.0,
+                "offsetZ": 0.0,
+                "r": 0.0,
+                "restitution": 0.0,
+                "shapeType": 1
+            },
+            "id": 1,
+            "type": "PhysicsComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 1894,
+    "name": "Antifunbarrier",
+    "transform": {
+        "position": [
+            -2.6312472820281982,
+            0.5104520320892334,
+            0.2533559203147888
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            0.20000000298023224,
+            1.0,
+            10.0
+        ]
+    },
+    "worldSpace": false
+}

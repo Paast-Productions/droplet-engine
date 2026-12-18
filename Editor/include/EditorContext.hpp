@@ -7,6 +7,8 @@
 #include <Engine/Engine.hpp>
 #include <SceneSystem/Node.hpp>
 #include <SceneSerializer.hpp>
+#include <Undo/UndoStack.hpp>
+#include <Undo/UndoRecorder.hpp>
 
 namespace Droplet::Scene
 {
@@ -25,6 +27,10 @@ namespace Droplet::Editor
 	class EditorContext 
 	{
 	public:
+		/// @brief The number of undo steps kept when the config has no value, and the largest number the setting accepts.
+		static constexpr int UndoStepsDefault = 100;
+		static constexpr int UndoStepsMax = 1000;
+
 		/// @brief Constructor that holds a reference to the rendering pipeline
 		/// @param p_engine The renderer of the rendering pipeline
 		EditorContext(Droplet::Engine &p_engine);
@@ -123,10 +129,45 @@ namespace Droplet::Editor
 		bool IsInPlayMode() const { return m_isInPlayMode; }
 		bool IsPaused() const { return m_isPaused; }
 
+		/// @brief Gets the undo history of the editor.
+		[[nodiscard]] UndoStack &GetUndoStack() { return m_undoStack; }
+
+		/// @brief Gets the recorder that turns editor changes into undo steps.
+		/// Structural changes must be reported to it before they are applied.
+		[[nodiscard]] UndoRecorder &GetUndoRecorder() { return m_undoRecorder; }
+
+		/// @brief Checks whether there is a change to undo. Changes are not recorded in play mode.
+		[[nodiscard]] bool CanUndo() const { return !m_isInPlayMode && m_undoStack.CanUndo(); }
+
+		/// @brief Checks whether there is a change to redo. Changes are not recorded in play mode.
+		[[nodiscard]] bool CanRedo() const { return !m_isInPlayMode && m_undoStack.CanRedo(); }
+
+		/// @brief Undoes the most recent change.
+		/// @return True if a change was undone.
+		bool Undo();
+
+		/// @brief Redoes the most recently undone change.
+		/// @return True if a change was redone.
+		bool Redo();
+
+		/// @brief Removes all undo and redo steps. Called whenever the scenes are replaced, since the steps refer to their nodes.
+		void ClearUndoHistory();
+
+		/// @brief Sets the node shown in the node inspector. Its components are tracked for undo.
+		void SetInspectedNode(const std::weak_ptr<Droplet::Scene::Node> &p_node) { m_inspectedNode = p_node; }
+
+		/// @brief Starts tracking the changes of the frame. Call after the ImGui frame has started and before the windows are rendered.
+		void BeginEditFrame();
+
+		/// @brief Records the changes of the frame. Call after the windows are rendered.
+		void EndEditFrame();
+
 
 	private:
 		Droplet::Engine &m_engine;
 		InteractionState m_interactionState;
+		UndoStack m_undoStack;
+		UndoRecorder m_undoRecorder;
 		Scene::EditorCamera m_editorCamera;
 		Scene::EditorCameraController m_editorCameraController;
 		std::weak_ptr<Droplet::Scene::Scene> m_selectedScene;
@@ -139,6 +180,7 @@ namespace Droplet::Editor
 		std::vector<Common::CameraRenderData> m_camsToRender;
 
 		std::weak_ptr<Droplet::Scene::Node> m_scrollFocusNode;
+		std::weak_ptr<Droplet::Scene::Node> m_inspectedNode;
 		bool m_focusCameraOnSelection{ false };
 		
 		//Audio::AudioSystem m_audioSystem;

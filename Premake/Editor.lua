@@ -112,12 +112,11 @@ project "Editor"
         AddQuotation("glm"),
         AddQuotation("SDL3-static"),
         AddQuotation("vulkan-1"),
-		AddQuotation("Jolt"),
-		AddQuotation("lua51"),
+		AddQuotation("lua51")
     }
 
     filter "configurations:debug"
-		links { AddQuotation("Slangd"), AddQuotation("zlibstaticd"), AddQuotation("assimp-mtd"), AddQuotation("msvcrtd") }
+		links { AddQuotation("Slangd"), AddQuotation("zlibstaticd"), AddQuotation("assimp-mtd"), AddQuotation("msvcrtd"), AddQuotation("Joltd") }
     filter "configurations:release or deploy"
-		links { AddQuotation("Slang"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt"), AddQuotation("msvcrt") }
+		links { AddQuotation("Slang"), AddQuotation("zlibstatic"), AddQuotation("assimp-mt"), AddQuotation("msvcrt"), AddQuotation("Jolt") }
     filter {}

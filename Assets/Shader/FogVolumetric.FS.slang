@@ -103,7 +103,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     // add extra technical debt on adding this position dynamically
     // through pushconstants
     // -14.168 -192.878 -208.775
-    float3 sphereCenter = float3(-14.899, -183.459, -206.901);
+    float3 sphereCenter = float3(-17.327, -72.872, -261.901);
     float sphereRadius = 80;
 
     float3 rayOrigin = camera.position.xyz;

@@ -6,10 +6,14 @@
         {
             "active": true,
             "data": {
+                "colorOverrideEnabled": false,
+                "effectStrengthOverrideEnabled": false,
                 "fs": 13680123319807966343,
                 "fsName": "Base.FS",
                 "gs": 0,
                 "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
                 "meshDisplayName": "Cube",
                 "meshGUID": 17470227938033865898,
                 "tcs": 0,
@@ -55,7 +59,8 @@
                 "obbOffZ0": 0.0,
                 "obbRotX0": 0.0,
                 "obbRotY0": -0.0,
-                "obbRotZ0": 0.0
+                "obbRotZ0": 0.0,
+                "scaleTriggersWithNode": true
             },
             "id": 3,
             "type": "TriggerComponent"
@@ -71,13 +76,13 @@
         }
     ],
     "drawLayer": 1,
-    "id": 54890,
+    "id": 16489,
     "name": "Pressure",
     "transform": {
         "position": [
-            28.415544509887695,
-            4.153792381286621,
-            116.033935546875
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,
@@ -90,5 +95,6 @@
             1.0,
             1.0
         ]
-    }
+    },
+    "worldSpace": false
 }

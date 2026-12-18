@@ -14,10 +14,9 @@
 #include <glm/gtc/quaternion.hpp>
 
 #include <Core/Transform.hpp>
-#include <SceneSystem/Bounds/NodeBounds.hpp>
-#include <Common/RenderData.hpp>
 #include <Common/DrawLayer.hpp>
 #include <SceneSystem/Physics/CollisionLayer.hpp>
+#include <json/json.hpp>
 
 namespace Droplet
 {
@@ -36,8 +35,11 @@ namespace Droplet::Scene
 	};
 
 	/// Forward declarations to avoid circular dependencies
+	class NodeBounds;
 	class Component;
 	class Scene;
+	class SceneSerializer;
+	class ScriptComponent;
 	class HealthComponent;
 	class PlayerComponent;
 	class HazardComponent;
@@ -199,6 +201,34 @@ namespace Droplet::Scene
 		/// @throws std::invalid_argument if p_child is nullptr.
 		/// @throws std::runtime_error if the Node is not a child of this Node.
 		void RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos = false, bool p_makeRoot = true); // TODO: (SCENE) Make weak pointer
+
+		/// @brief Moves a child to a position in the child order.
+		/// @param p_child A child of this Node.
+		/// @param p_index The new index, clamped to the number of children.
+		/// @throws std::runtime_error if the Node is not a child of this Node.
+		void SetChildIndex(const std::shared_ptr<Node> &p_child, std::size_t p_index);
+		
+		/// @return The ID this prefab instance has in the scene file it was loaded from or last saved to, or 0 if it has none
+		[[nodiscard]] std::uint64_t GetSceneFileID() const noexcept
+		{
+			return m_sceneFileID;
+		}
+
+		void SetSceneFileID(std::uint64_t p_sceneFileID) noexcept
+		{
+			m_sceneFileID = p_sceneFileID;
+		}
+
+		/// @return Prefab override operations that were reverted in the scene file but still apply in memory until the scene is reloaded
+		[[nodiscard]] const std::vector<nlohmann::json> &GetPendingPrefabReverts() const noexcept
+		{
+			return m_pendingPrefabReverts;
+		}
+
+		void AddPendingPrefabRevert(const nlohmann::json &p_operation)
+		{
+			m_pendingPrefabReverts.push_back(p_operation);
+		}
  
 
 		/// @brief Gets the parent Node.
@@ -216,6 +246,8 @@ namespace Droplet::Scene
 		///
 		/// @return A const reference to this Node's direct children.
 		[[nodiscard]] const std::vector<std::shared_ptr<Node>> &GetDirectChildren() const noexcept { return m_children; }
+
+		[[nodiscard]] std::shared_ptr<Node> GetChildByName(const std::string &p_name, bool p_recursive = false) const;
 
 		/// @brief Gets the Scene that owns this Node.
 		///
@@ -328,6 +360,17 @@ namespace Droplet::Scene
 		/// @throws std::runtime_error if the Component is not attached to this Node.
 		void RemoveComponent(const Component *p_component);
 
+		/// @brief Attaches a Component that was previously removed from a Node, keeping the same instance.
+		///
+		/// The Component receives a new ID on this Node. Its active state is not changed.
+		///
+		/// @param p_component The Component to attach.
+		/// @param p_index The position in the component list to insert the Component at. Clamped to the end of the list.
+		///
+		/// @throws std::invalid_argument if p_component is nullptr.
+		/// @throws std::runtime_error if the Component is already attached to this Node.
+		void ReattachComponent(const std::shared_ptr<Component> &p_component, std::size_t p_index);
+
 		/// @brief Moves a Component to a position on this Node or another Node.
 		///
 		/// When moving to another Node, the Component receives a new ID unique
@@ -431,6 +474,8 @@ namespace Droplet::Scene
 			return nullptr;
 		}
 
+		[[nodiscard]] std::shared_ptr<ScriptComponent> GetScriptComponent(const std::string &p_scriptName);
+
 		/// @brief Gets the HealthComponent attached to this Node.
 		/// @return The HealthComponent, or nullptr if none is attached.
 		[[nodiscard]] std::shared_ptr<HealthComponent> GetHealthComponent();
@@ -463,9 +508,23 @@ namespace Droplet::Scene
 			m_prefabPath = p_prefabPath;
 		}
 
+		/// @return The ID this node had in its prefab file, or 0 if it did not come from one
+		[[nodiscard]] std::uint64_t GetPrefabSourceID() const noexcept
+		{
+			return m_prefabSourceID;
+		}
+
+		void SetPrefabSourceID(std::uint64_t p_sourceID) noexcept
+		{
+			m_prefabSourceID = p_sourceID;
+		}
+
 	private:
 		std::string m_name;
 		std::string m_prefabPath = "";
+		std::uint64_t m_prefabSourceID = 0;
+		std::uint64_t m_sceneFileID = 0;
+		std::vector<nlohmann::json> m_pendingPrefabReverts;
 		
 		inline static std::atomic<std::uint64_t> s_nextID{1};
 		const std::uint64_t m_id;
@@ -494,13 +553,14 @@ namespace Droplet::Scene
 		Transform m_transform;
 
 		// Hierarchy
-		
+
 		std::weak_ptr<Node> m_parent;
 		std::vector<std::shared_ptr<Node>> m_children;
 
 		// Scene
 		  
 		friend class Scene;
+		friend class SceneSerializer;
 
 		/// @brief Weak reference to the Scene containing this Node.
 		///

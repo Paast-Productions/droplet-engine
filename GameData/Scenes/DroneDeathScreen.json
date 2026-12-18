@@ -1,0 +1,305 @@
+{
+    "gravity": [
+        0.0,
+        -9.8100004196167,
+        0.0
+    ],
+    "name": "DroneDeathScreen",
+    "octreeExt": 1000.0,
+    "octreeMaxDepth": 6,
+    "octreeMaxNodes": 32,
+    "roots": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 8,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 1,
+                                "anchor": 1,
+                                "displayText": "!!                 !!",
+                                "emSize": 0.125,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 0.8999999761581421,
+                                "textColor": [
+                                    1.0,
+                                    0.3093922734260559,
+                                    0.3093922734260559,
+                                    1.0
+                                ]
+                            },
+                            "id": 2,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 16,
+                    "id": 22,
+                    "name": "ConnectionLostText",
+                    "transform": {
+                        "position": [
+                            0.0007476806640625,
+                            0.13957345485687256,
+                            1.4761810302734375
+                        ],
+                        "rotation": [
+                            1.910685253406468e-15,
+                            -4.371138828673793e-08,
+                            1.0,
+                            -4.371138828673793e-08
+                        ],
+                        "scale": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 8,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 1,
+                                "anchor": 1,
+                                "displayText": "Retrieving Drone...",
+                                "emSize": 0.10000000149011612,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
+                                "textColor": [
+                                    0.6464087963104248,
+                                    0.6464087963104248,
+                                    0.6464087963104248,
+                                    1.0
+                                ]
+                            },
+                            "id": 2,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 16,
+                    "id": 23,
+                    "name": "RetrievingDroneText",
+                    "transform": {
+                        "position": [
+                            0.0007781982421875,
+                            -0.019510328769683838,
+                            1.4761276245117188
+                        ],
+                        "rotation": [
+                            -4.1635695424702135e-07,
+                            -4.371148065729358e-08,
+                            1.0,
+                            -4.371134565417378e-08
+                        ],
+                        "scale": [
+                            0.6799983978271484,
+                            0.6800000071525574,
+                            0.6799975633621216
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 8,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    0.14215683937072754,
+                                    0.14215683937072754,
+                                    0.14215683937072754,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 1781302864085332600,
+                                "fsName": "Color.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "Plane",
+                                "meshGUID": 10065599574837318982,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "White",
+                                "textureGUID": 13855953862202670664,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent"
+                        }
+                    ],
+                    "drawLayer": 16,
+                    "id": 24,
+                    "name": "DeathBackground",
+                    "transform": {
+                        "position": [
+                            0.0003509521484375,
+                            -8.165836334228516e-06,
+                            1.5000076293945313
+                        ],
+                        "rotation": [
+                            0.7068625092506409,
+                            -0.70735102891922,
+                            1.8709078730694273e-09,
+                            -1.869459920200711e-09
+                        ],
+                        "scale": [
+                            1.7777754068374634,
+                            0.11111097037792206,
+                            1.0
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 8,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 1,
+                                "anchor": 1,
+                                "displayText": "Connection Lost",
+                                "emSize": 0.125,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 0.8999999761581421,
+                                "textColor": [
+                                    1.0,
+                                    0.3093922734260559,
+                                    0.3093922734260559,
+                                    1.0
+                                ]
+                            },
+                            "id": 2,
+                            "type": "TextComponent"
+                        }
+                    ],
+                    "drawLayer": 16,
+                    "id": 25,
+                    "name": "ConnectionLost1Text",
+                    "transform": {
+                        "position": [
+                            0.000762939453125,
+                            0.13957339525222778,
+                            1.4761734008789063
+                        ],
+                        "rotation": [
+                            -7.823111047855491e-08,
+                            -4.3711398944878965e-08,
+                            1.0,
+                            -4.371139183945161e-08
+                        ],
+                        "scale": [
+                            0.9999998211860657,
+                            1.0,
+                            1.000000238418579
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 8,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "autoRender": true,
+                        "camera": {
+                            "fov": 45.0,
+                            "orthographic": true,
+                            "orthographicHeight": 1.0,
+                            "planes": [
+                                1.0,
+                                2.0
+                            ]
+                        },
+                        "clearColor": [
+                            0.03921568766236305,
+                            0.03921568766236305,
+                            0.03921568766236305,
+                            1.0
+                        ],
+                        "debugDraw": false,
+                        "drawLayerMask": 16,
+                        "overlayCameras": [],
+                        "postEffects": [
+                            {
+                                "amount": 0.20000000298023224,
+                                "effect": "Noise"
+                            },
+                            {
+                                "amount": 1.0,
+                                "effect": "Crt"
+                            }
+                        ],
+                        "priority": 1,
+                        "resolution": [
+                            1920,
+                            1080
+                        ],
+                        "targetId": 1890830465121259767
+                    },
+                    "id": 1,
+                    "type": "CameraComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "{\"childName\":\"ConnectionLostText\",\"blinkInterval\":0.5}",
+                        "filepath": "BlinkChild.lua"
+                    },
+                    "id": 2,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 16,
+            "id": 21,
+            "name": "DeathScreen",
+            "transform": {
+                "position": [
+                    -55.88074493408203,
+                    -27.823562622070313,
+                    51.97989273071289
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    4.097841710404282e-08,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    0.9999996423721313
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "version": 1
+}

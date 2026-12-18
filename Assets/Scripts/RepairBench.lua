@@ -1,0 +1,61 @@
+
+local InteractableSystem = require("InteractableSystem")
+
+function OnStart()
+    InteractableSystem.RegisterInteractable(self)
+end
+
+function OnDestroy()
+    InteractableSystem.UnregisterInteractable(self)
+end
+
+function OnTrigger(dt, node)
+    local player = node:GetPlayerComponent()
+
+    if player == nil then
+        return
+    end
+
+    local pb = player:GetPlayerBehaviour()
+
+    if pb == nil then
+        return
+    end
+
+    local registry = pb:GetItemRegistry()
+
+    if registry == nil then
+        print("Item registry is unavailable!")
+        return
+    end
+
+    local brokenPartId = registry:Find("upgrade:broken_engine_part")
+    local repairedPartId = registry:Find("upgrade:repaired_engine_part")
+    local woodId = registry:Find("resource:wood")
+
+    if not brokenPartId:IsValid()
+        or not repairedPartId:IsValid()
+        or not woodId:IsValid() then
+
+        print("One or more required item IDs are invalid!")
+        return
+    end
+
+    if pb:CountItem(InventoryType.Player, brokenPartId) >= 1 then
+
+        if pb:CountItem(InventoryType.Player, woodId) >= 5 then
+
+
+            pb:RemoveItem(InventoryType.Player, woodId, 5)
+            pb:RemoveItem(InventoryType.Player, brokenPartId, 1)
+            pb:AddItem(InventoryType.Player, repairedPartId, 1)
+
+        end
+
+    else
+        print("You don't have a broken engine part")
+    end
+end
+
+function RenderUI()
+end

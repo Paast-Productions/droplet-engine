@@ -31,11 +31,12 @@
                         "vsName": "Base.VS"
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 }
             ],
             "drawLayer": 64,
-            "id": 95559,
+            "id": 22712,
             "name": "Mesh",
             "transform": {
                 "position": [
@@ -69,7 +70,8 @@
                         "filepath": "ShowBrinedEffect.lua"
                     },
                     "id": 4,
-                    "type": "ScriptComponent"
+                    "type": "ScriptComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": false,
@@ -96,7 +98,8 @@
                         "vsName": "Base.VS"
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 },
                 {
                     "active": true,
@@ -110,11 +113,12 @@
                         "volumeDb": -21.079999923706055
                     },
                     "id": 5,
-                    "type": "AudioPlayerComponent"
+                    "type": "AudioPlayerComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 2,
-            "id": 95560,
+            "id": 22713,
             "name": "Brine UI",
             "transform": {
                 "position": [
@@ -162,11 +166,12 @@
                                 ]
                             },
                             "id": 2,
-                            "type": "TextComponent"
+                            "type": "TextComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 95562,
+                    "id": 22715,
                     "name": "ConnectionLostText",
                     "transform": {
                         "position": [
@@ -211,11 +216,12 @@
                                 ]
                             },
                             "id": 2,
-                            "type": "TextComponent"
+                            "type": "TextComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 95563,
+                    "id": 22716,
                     "name": "RetrievingDroneText",
                     "transform": {
                         "position": [
@@ -274,11 +280,12 @@
                                 "vsName": ""
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 95564,
+                    "id": 22717,
                     "name": "DeathBackground",
                     "transform": {
                         "position": [
@@ -323,11 +330,12 @@
                                 ]
                             },
                             "id": 2,
-                            "type": "TextComponent"
+                            "type": "TextComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 95565,
+                    "id": 22718,
                     "name": "ConnectionLost1Text",
                     "transform": {
                         "position": [
@@ -392,11 +400,12 @@
                         "targetId": 436935593522933012
                     },
                     "id": 1,
-                    "type": "CameraComponent"
+                    "type": "CameraComponent",
+                    "updateWhilePaused": true
                 }
             ],
             "drawLayer": 16,
-            "id": 95561,
+            "id": 22714,
             "name": "DeathScreen",
             "transform": {
                 "position": [
@@ -438,11 +447,12 @@
                         "type": 1
                     },
                     "id": 1,
-                    "type": "LightComponent"
+                    "type": "LightComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 1,
-            "id": 95566,
+            "id": 22719,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -484,11 +494,12 @@
                         "type": 1
                     },
                     "id": 1,
-                    "type": "LightComponent"
+                    "type": "LightComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 1,
-            "id": 95567,
+            "id": 22720,
             "name": "Headlight",
             "transform": {
                 "position": [
@@ -547,11 +558,12 @@
                         "vsName": ""
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 }
             ],
-            "drawLayer": 8,
-            "id": 95568,
+            "drawLayer": 16,
+            "id": 22721,
             "name": "SuctionPipe",
             "transform": {
                 "position": [
@@ -833,17 +845,18 @@
                         "vsGUID": 697027261207849031
                     },
                     "id": 4,
-                    "type": "ParticleEmitterComponent"
+                    "type": "ParticleEmitterComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 1,
-            "id": 95569,
+            "id": 22722,
             "name": "Suction Particles",
             "transform": {
                 "position": [
+                    1.9073486328125e-06,
                     0.0,
-                    -1.9073486328125e-06,
-                    7.9999542236328125
+                    7.999965667724609
                 ],
                 "rotation": [
                     -0.00348300370387733,
@@ -879,11 +892,12 @@
                         "type": 0
                     },
                     "id": 1,
-                    "type": "LightComponent"
+                    "type": "LightComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 1,
-            "id": 95570,
+            "id": 22723,
             "name": "DroneAmbienceLight",
             "transform": {
                 "position": [
@@ -908,21 +922,28 @@
         {
             "active": true,
             "collisionLayerMask": 1,
-            "drawLayer": 16,
-            "id": 95571,
+            "drawLayer": 8,
+            "id": 22724,
             "name": "Orthographic drone HUD",
+            "overrides": [
+                {
+                    "op": "replace",
+                    "path": "/components/0/data/targetId",
+                    "value": 6583683676863872456
+                }
+            ],
             "prefab": "Orthographic drone HUD.json",
             "transform": {
                 "position": [
-                    -149.2946014404297,
-                    -36.16086196899414,
-                    -126.2366943359375
+                    0.0,
+                    0.0,
+                    0.0
                 ],
                 "rotation": [
-                    0.9936181306838989,
-                    -0.07968084514141083,
-                    -0.0795828253030777,
-                    0.006382066290825605
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
                 ],
                 "scale": [
                     0.09999944269657135,
@@ -957,7 +978,7 @@
                             0.0
                         ],
                         "debugDraw": false,
-                        "drawLayerMask": 8,
+                        "drawLayerMask": 16,
                         "overlayCameras": [],
                         "postEffects": [],
                         "priority": 2,
@@ -965,14 +986,15 @@
                             1920,
                             1080
                         ],
-                        "targetId": 3112828124379837114
+                        "targetId": 5780302955907151965
                     },
                     "id": 1,
-                    "type": "CameraComponent"
+                    "type": "CameraComponent",
+                    "updateWhilePaused": true
                 }
             ],
-            "drawLayer": 8,
-            "id": 95601,
+            "drawLayer": 16,
+            "id": 22806,
             "name": "PipeOverlay",
             "transform": {
                 "position": [
@@ -987,9 +1009,9 @@
                     0.0
                 ],
                 "scale": [
-                    0.9999946355819702,
-                    0.9999998807907104,
-                    0.9999945163726807
+                    0.9999972581863403,
+                    0.9999960660934448,
+                    0.9999992251396179
                 ]
             },
             "worldSpace": false
@@ -1012,16 +1034,16 @@
                 },
                 "clearColor": [
                     0.0,
-                    0.03921568766236305,
                     0.0,
+                    0.0784313753247261,
                     1.0
                 ],
                 "debugDraw": false,
                 "drawLayerMask": 65287,
                 "overlayCameras": [
-                    95601,
-                    95571,
-                    95561
+                    22806,
+                    22724,
+                    22714
                 ],
                 "postEffects": [],
                 "priority": 0,
@@ -1029,10 +1051,11 @@
                     1920,
                     1080
                 ],
-                "targetId": 4711589783059453500
+                "targetId": 2841826256876850348
             },
             "id": 9,
-            "type": "CameraComponent"
+            "type": "CameraComponent",
+            "updateWhilePaused": true
         },
         {
             "active": true,
@@ -1041,7 +1064,8 @@
                 "filepath": "DroneControl.lua"
             },
             "id": 3,
-            "type": "ScriptComponent"
+            "type": "ScriptComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
@@ -1052,27 +1076,15 @@
                 "maxHullIntegrity": 100.0
             },
             "id": 4,
-            "type": "HealthComponent"
-        },
-        {
-            "active": true,
-            "data": {
-                "busName": "Master",
-                "looping": false,
-                "pitch": 1.0,
-                "soundGuid": 10719051070911821420,
-                "startTimeSeconds": 0.0,
-                "stereoPan": 0.0,
-                "volumeDb": 0.0
-            },
-            "id": 10,
-            "type": "AudioPlayerComponent"
+            "type": "HealthComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
             "data": {},
             "id": 5,
-            "type": "PlayerComponent"
+            "type": "PlayerComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
@@ -1081,7 +1093,8 @@
                 "filepath": "SuctionInteraction.lua"
             },
             "id": 8,
-            "type": "ScriptComponent"
+            "type": "ScriptComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
@@ -1090,21 +1103,23 @@
                 "filepath": "Death.lua"
             },
             "id": 17,
-            "type": "ScriptComponent"
+            "type": "ScriptComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
             "data": {
-                "busName": "Water",
+                "busName": "WaterSFX",
                 "looping": true,
                 "pitch": 0.8600000143051147,
                 "soundGuid": 5649831997769777985,
                 "startTimeSeconds": 0.0,
                 "stereoPan": 0.0,
-                "volumeDb": -9.729999542236328
+                "volumeDb": 2.259999990463257
             },
             "id": 12,
-            "type": "AudioPlayerComponent"
+            "type": "AudioPlayerComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
@@ -1113,27 +1128,30 @@
                 "filepath": "DroneAudioController.lua"
             },
             "id": 13,
-            "type": "ScriptComponent"
+            "type": "ScriptComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
             "data": {
-                "busName": "Water",
+                "busName": "WaterSFX",
                 "looping": true,
                 "pitch": 0.800000011920929,
                 "soundGuid": 8694620601437719986,
                 "startTimeSeconds": 0.0,
                 "stereoPan": 0.0,
-                "volumeDb": -3.4100000858306885
+                "volumeDb": 6.139999866485596
             },
             "id": 14,
-            "type": "AudioPlayerComponent"
+            "type": "AudioPlayerComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
             "data": null,
             "id": 16,
-            "type": "AudioListenerComponent"
+            "type": "AudioListenerComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
@@ -1156,16 +1174,18 @@
                 "shapeType": 7
             },
             "id": 15,
-            "type": "PhysicsComponent"
+            "type": "PhysicsComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
             "data": {
-                "data": "{\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5}",
+                "data": "{\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":10,\"ambientTempVariation\":3}",
                 "filepath": "TempControl.lua"
             },
             "id": 18,
-            "type": "ScriptComponent"
+            "type": "ScriptComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
@@ -1176,10 +1196,11 @@
                 "soundGuid": 2864208152884035373,
                 "startTimeSeconds": 0.0,
                 "stereoPan": 0.3330000042915344,
-                "volumeDb": 3.1700000762939453
+                "volumeDb": -1.190000057220459
             },
             "id": 19,
-            "type": "AudioPlayerComponent"
+            "type": "AudioPlayerComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
@@ -1190,43 +1211,46 @@
                 "soundGuid": 6432343425258581869,
                 "startTimeSeconds": 0.0,
                 "stereoPan": 0.3140000104904175,
-                "volumeDb": -9.220000267028809
+                "volumeDb": -13.029999732971191
             },
             "id": 20,
-            "type": "AudioPlayerComponent"
+            "type": "AudioPlayerComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
             "data": {
-                "busName": "Master",
+                "busName": "WaterSFX",
                 "looping": false,
                 "pitch": 1.0,
                 "soundGuid": 1853965128819197757,
                 "startTimeSeconds": 0.0,
                 "stereoPan": 0.0,
-                "volumeDb": -12.0
+                "volumeDb": -0.27000001072883606
             },
             "id": 21,
-            "type": "AudioPlayerComponent"
+            "type": "AudioPlayerComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
             "data": {
-                "busName": "Master",
+                "busName": "WaterSFX",
                 "looping": true,
                 "pitch": 0.4000000059604645,
                 "soundGuid": 7945008565781159975,
                 "startTimeSeconds": 0.0,
                 "stereoPan": 0.4059999883174896,
-                "volumeDb": -6.690000057220459
+                "volumeDb": 0.4000000059604645
             },
             "id": 22,
-            "type": "AudioPlayerComponent"
+            "type": "AudioPlayerComponent",
+            "updateWhilePaused": false
         },
         {
             "active": true,
             "data": {
-                "busName": "Master",
+                "busName": "WaterSFX",
                 "looping": false,
                 "pitch": 0.17499999701976776,
                 "soundGuid": 1286428123693757038,
@@ -1235,17 +1259,33 @@
                 "volumeDb": 10.670000076293945
             },
             "id": 23,
-            "type": "AudioPlayerComponent"
+            "type": "AudioPlayerComponent",
+            "updateWhilePaused": false
+        },
+        {
+            "active": true,
+            "data": {
+                "busName": "WaterSFX",
+                "looping": true,
+                "pitch": 1.0,
+                "soundGuid": 2086783135227928988,
+                "startTimeSeconds": 0.0,
+                "stereoPan": 0.0,
+                "volumeDb": 0.0
+            },
+            "id": 24,
+            "type": "AudioPlayerComponent",
+            "updateWhilePaused": false
         }
     ],
     "drawLayer": 1,
-    "id": 95558,
+    "id": 22711,
     "name": "DroneNew",
     "transform": {
         "position": [
-            116.30899810791016,
-            -22.42300033569336,
-            68.28907012939453
+            18.14099884033203,
+            116.53472900390625,
+            49.171138763427734
         ],
         "rotation": [
             1.0,
@@ -1254,9 +1294,9 @@
             0.0
         ],
         "scale": [
-            1.0000057220458984,
-            1.0000001192092896,
-            1.0000054836273193
+            1.0,
+            1.0000039339065552,
+            1.0000039339065552
         ]
     },
     "worldSpace": false

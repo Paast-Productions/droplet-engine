@@ -7,7 +7,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 0,
                     "components": [
                         {
                             "active": true,
@@ -27,50 +27,43 @@
                             "type": "LightComponent"
                         }
                     ],
-                    "drawLayer": 1,
-                    "id": 322,
+                    "drawLayer": 2,
+                    "id": 1169,
                     "name": "light",
                     "transform": {
                         "position": [
                             0.0,
+                            -7.814168930053711e-05,
+                            -0.0001983642578125
+                        ],
+                        "rotation": [
+                            1.0,
+                            0.0,
                             0.0,
                             0.0
                         ],
-                        "rotation": [
-                            0.9999998807907104,
-                            8.564133895561099e-05,
-                            0.0006355224759317935,
-                            5.1215817364891336e-08
-                        ],
                         "scale": [
-                            1.0000001192092896,
+                            1.0000864267349243,
                             1.0,
-                            1.0000001192092896
+                            1.0000864267349243
                         ]
                     },
                     "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 64,
             "components": [
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Eye",
                         "meshGUID": 7961923086477388643,
                         "tcs": 0,
@@ -89,7 +82,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 321,
+            "id": 1168,
             "name": "Eye",
             "transform": {
                 "position": [
@@ -117,7 +110,7 @@
                 {
                     "active": true,
                     "children": [],
-                    "collisionLayerMask": 1,
+                    "collisionLayerMask": 0,
                     "components": [
                         {
                             "active": true,
@@ -137,8 +130,8 @@
                             "type": "LightComponent"
                         }
                     ],
-                    "drawLayer": 1,
-                    "id": 324,
+                    "drawLayer": 2,
+                    "id": 1171,
                     "name": "light",
                     "transform": {
                         "position": [
@@ -161,26 +154,19 @@
                     "worldSpace": false
                 }
             ],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 64,
             "components": [
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.0,
-                            1.0,
-                            1.0,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
-                        "effectStrength": 1.0,
-                        "effectStrengthOverrideEnabled": true,
-                        "fs": 13680123319807966343,
-                        "fsName": "Base.FS",
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
                         "gs": 0,
                         "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
+                        "materialDisplayName": "Underwater",
+                        "materialGUID": 8102858456146739519,
                         "meshDisplayName": "Eye",
                         "meshGUID": 7961923086477388643,
                         "tcs": 0,
@@ -199,7 +185,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 323,
+            "id": 1170,
             "name": "EyeRed",
             "transform": {
                 "position": [
@@ -224,18 +210,12 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 132,
             "components": [
                 {
                     "active": true,
                     "data": {
-                        "color": [
-                            1.5,
-                            1.5,
-                            1.5,
-                            1.0
-                        ],
-                        "colorOverrideEnabled": true,
+                        "colorOverrideEnabled": false,
                         "effectStrengthOverrideEnabled": false,
                         "fs": 0,
                         "fsName": "",
@@ -261,7 +241,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 325,
+            "id": 1172,
             "name": "Body",
             "transform": {
                 "position": [
@@ -285,422 +265,8 @@
         },
         {
             "active": false,
-            "children": [
-                {
-                    "active": true,
-                    "children": [],
-                    "collisionLayerMask": 1,
-                    "components": [
-                        {
-                            "active": true,
-                            "data": {
-                                "acceleration": [
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "angularVelocityRange": [
-                                    0.0,
-                                    0.0
-                                ],
-                                "aspectRange": [
-                                    1.0,
-                                    1.0
-                                ],
-                                "billboardOffset": [
-                                    0.0,
-                                    0.0
-                                ],
-                                "bursts": [
-                                    {
-                                        "count": 933,
-                                        "time": 0.0
-                                    }
-                                ],
-                                "collisionLayerMask": 65535,
-                                "collisionRaycastEnabled": false,
-                                "collisionRaycastFrequency": 10.0,
-                                "colorOverLifetime": [
-                                    {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "time": 0.0
-                                    },
-                                    {
-                                        "color": [
-                                            1.0,
-                                            1.0,
-                                            1.0,
-                                            1.0
-                                        ],
-                                        "time": 1.0
-                                    }
-                                ],
-                                "coneAngle": 25.0,
-                                "direction": [
-                                    0.0,
-                                    1.0,
-                                    0.0
-                                ],
-                                "directionMode": 0,
-                                "directionSpread": 0.0,
-                                "duration": 5.800000190734863,
-                                "emissionRate": 77.75,
-                                "emissionRateOverDistance": 4.875,
-                                "emissionRateRange": [
-                                    5.0,
-                                    15.0
-                                ],
-                                "emissionShape": 0,
-                                "fsDisplayName": "Base.FS",
-                                "fsGUID": 0,
-                                "gravityModifier": 0.0,
-                                "gsDisplayName": "Particle.GS",
-                                "gsGUID": 698209572438075209,
-                                "inheritVelocity": 0.4699999988079071,
-                                "lifetimeRange": [
-                                    1.0,
-                                    3.2249999046325684
-                                ],
-                                "looping": false,
-                                "maxParticles": 1055,
-                                "orbitPoints": [],
-                                "particleSheet": false,
-                                "playOnAwake": false,
-                                "randomSeed": 220246503,
-                                "randomSeedEachPlay": false,
-                                "randomizeEmissionRate": false,
-                                "rotationOverLifetime": {
-                                    "points": [
-                                        {
-                                            "controlPoint1": [
-                                                0.0,
-                                                0.6078431606292725
-                                            ],
-                                            "controlPoint2": [
-                                                0.0,
-                                                0.6078431606292725
-                                            ],
-                                            "position": [
-                                                0.0,
-                                                0.6078431606292725
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                1.0,
-                                                0.05882355198264122
-                                            ],
-                                            "controlPoint2": [
-                                                1.0,
-                                                0.05882355198264122
-                                            ],
-                                            "position": [
-                                                1.0,
-                                                0.05882355198264122
-                                            ]
-                                        }
-                                    ],
-                                    "type": 0
-                                },
-                                "rotationRange": [
-                                    0.0,
-                                    360.0
-                                ],
-                                "shapeBoxSize": [
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ],
-                                "shapeRadius": 1.0,
-                                "sheetColumns": 1,
-                                "sheetRows": 1,
-                                "simulationSpace": 0,
-                                "sizeOverLifetime": {
-                                    "points": [
-                                        {
-                                            "controlPoint1": [
-                                                0.0,
-                                                2.0
-                                            ],
-                                            "controlPoint2": [
-                                                0.0,
-                                                2.0
-                                            ],
-                                            "position": [
-                                                0.0,
-                                                2.0
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                -0.02660546451807022,
-                                                1.1960784196853638
-                                            ],
-                                            "controlPoint2": [
-                                                0.17339447140693665,
-                                                1.1960784196853638
-                                            ],
-                                            "position": [
-                                                0.0733945295214653,
-                                                1.1960784196853638
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                0.07431194186210632,
-                                                0.5882353186607361
-                                            ],
-                                            "controlPoint2": [
-                                                0.27431192994117737,
-                                                0.5882353186607361
-                                            ],
-                                            "position": [
-                                                0.17431193590164185,
-                                                0.5882353186607361
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                0.32813456654548645,
-                                                0.27450981736183167
-                                            ],
-                                            "controlPoint2": [
-                                                0.5281344652175903,
-                                                0.27450981736183167
-                                            ],
-                                            "position": [
-                                                0.428134560585022,
-                                                0.27450981736183167
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                1.0,
-                                                0.0
-                                            ],
-                                            "controlPoint2": [
-                                                1.0,
-                                                0.0
-                                            ],
-                                            "position": [
-                                                1.0,
-                                                0.0
-                                            ]
-                                        }
-                                    ],
-                                    "type": 0
-                                },
-                                "sizeRange": [
-                                    0.10000000149011612,
-                                    0.5
-                                ],
-                                "sortIterations": 10,
-                                "speedRange": [
-                                    5.0,
-                                    5.0
-                                ],
-                                "startColorMode": 1,
-                                "startColorRange": [
-                                    [
-                                        0.0117647061124444,
-                                        0.5137255191802979,
-                                        0.529411792755127,
-                                        1.0
-                                    ],
-                                    [
-                                        0.0,
-                                        0.8784313797950745,
-                                        0.7492501735687256,
-                                        1.0
-                                    ]
-                                ],
-                                "startDelay": 0.0,
-                                "targetPoint": [
-                                    0.0,
-                                    5.0,
-                                    0.0
-                                ],
-                                "textureDisplayName": "muzzle_03",
-                                "textureGUID": 8789649272558960296,
-                                "tileIndex": 0,
-                                "tileRange": [
-                                    0,
-                                    0
-                                ],
-                                "tileSelection": 0,
-                                "timeScale": 1.0,
-                                "transparent": true,
-                                "turbulenceFrequency": 1.0,
-                                "turbulenceStrength": 0.0,
-                                "updateRate": 0.0,
-                                "velocityOverLifetime": {
-                                    "points": [
-                                        {
-                                            "controlPoint1": [
-                                                0.0,
-                                                2.0
-                                            ],
-                                            "controlPoint2": [
-                                                0.0,
-                                                2.0
-                                            ],
-                                            "position": [
-                                                0.0,
-                                                2.0
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                -0.060244638472795486,
-                                                1.372549057006836
-                                            ],
-                                            "controlPoint2": [
-                                                0.1397552490234375,
-                                                1.372549057006836
-                                            ],
-                                            "position": [
-                                                0.039755359292030334,
-                                                1.372549057006836
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                0.003975532948970795,
-                                                0.9215686321258545
-                                            ],
-                                            "controlPoint2": [
-                                                0.20397555828094482,
-                                                0.9215686321258545
-                                            ],
-                                            "position": [
-                                                0.10397553443908691,
-                                                0.9215686321258545
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                0.10183586180210114,
-                                                0.5294118523597717
-                                            ],
-                                            "controlPoint2": [
-                                                0.30183589458465576,
-                                                0.5294118523597717
-                                            ],
-                                            "position": [
-                                                0.20183585584163666,
-                                                0.5294118523597717
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                0.2455657422542572,
-                                                0.13725492358207703
-                                            ],
-                                            "controlPoint2": [
-                                                0.44556573033332825,
-                                                0.13725492358207703
-                                            ],
-                                            "position": [
-                                                0.3455657362937927,
-                                                0.13725492358207703
-                                            ]
-                                        },
-                                        {
-                                            "controlPoint1": [
-                                                1.0,
-                                                0.0
-                                            ],
-                                            "controlPoint2": [
-                                                1.0,
-                                                0.0
-                                            ],
-                                            "position": [
-                                                1.0,
-                                                0.0
-                                            ]
-                                        }
-                                    ],
-                                    "type": 0
-                                },
-                                "vsDisplayName": "Particle.VS",
-                                "vsGUID": 697027261207849031
-                            },
-                            "id": 2,
-                            "type": "ParticleEmitterComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "collisionLayerMask": 64544,
-                                "numAabb": 0,
-                                "numObb": 0,
-                                "numSphere": 1,
-                                "scaleTriggersWithNode": true,
-                                "sphereOffX0": 0.0,
-                                "sphereOffY0": 0.0,
-                                "sphereOffZ0": 0.0,
-                                "sphereRadZ0": 3.4000000953674316
-                            },
-                            "id": 3,
-                            "type": "TriggerComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "data": "",
-                                "filepath": "Triggerfish_Detonator.lua"
-                            },
-                            "id": 4,
-                            "type": "ScriptComponent"
-                        },
-                        {
-                            "active": true,
-                            "data": {
-                                "attenuationCurve": 2,
-                                "busName": "WaterSFX",
-                                "doppler": false,
-                                "looping": false,
-                                "maxDistance": 100.0,
-                                "minDistance": 1.0,
-                                "pitch": 1.0,
-                                "soundGuid": 8362240538652570999,
-                                "startTimeSeconds": 0.0,
-                                "volumeDb": 0.0
-                            },
-                            "id": 5,
-                            "type": "AudioEmitterComponent"
-                        }
-                    ],
-                    "drawLayer": 1,
-                    "id": 327,
-                    "name": "Detonator",
-                    "transform": {
-                        "position": [
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "rotation": [
-                            1.0,
-                            0.0,
-                            0.0,
-                            0.0
-                        ],
-                        "scale": [
-                            1.0,
-                            1.0,
-                            1.0
-                        ]
-                    },
-                    "worldSpace": false
-                }
-            ],
-            "collisionLayerMask": 1,
+            "children": [],
+            "collisionLayerMask": 68,
             "components": [
                 {
                     "active": true,
@@ -803,7 +369,7 @@
                         "particleSheet": false,
                         "playOnAwake": true,
                         "randomSeed": 220246503,
-                        "randomSeedEachPlay": false,
+                        "randomSeedEachPlay": true,
                         "randomizeEmissionRate": false,
                         "rotationOverLifetime": {
                             "points": [
@@ -926,7 +492,7 @@
                         "transparent": true,
                         "turbulenceFrequency": 1.0,
                         "turbulenceStrength": 0.0,
-                        "updateRate": 0.0,
+                        "updateRate": 60.0,
                         "velocityOverLifetime": {
                             "points": [
                                 {
@@ -986,8 +552,8 @@
                     "type": "ScriptComponent"
                 }
             ],
-            "drawLayer": 1,
-            "id": 326,
+            "drawLayer": 4,
+            "id": 1173,
             "name": "Goo",
             "transform": {
                 "position": [
@@ -1012,7 +578,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 64,
+            "collisionLayerMask": 0,
             "components": [
                 {
                     "active": true,
@@ -1032,12 +598,12 @@
                     "type": "LightComponent"
                 }
             ],
-            "drawLayer": 1,
-            "id": 328,
+            "drawLayer": 2,
+            "id": 1174,
             "name": "light",
             "transform": {
                 "position": [
-                    -0.006195068359375,
+                    -40.60884094238281,
                     0.2666240334510803,
                     0.4312763214111328
                 ],
@@ -1054,9 +620,422 @@
                 ]
             },
             "worldSpace": false
+        },
+        {
+            "active": false,
+            "children": [],
+            "collisionLayerMask": 80,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "acceleration": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
+                        "angularVelocityRange": [
+                            0.0,
+                            0.0
+                        ],
+                        "aspectRange": [
+                            1.0,
+                            1.0
+                        ],
+                        "billboardOffset": [
+                            0.0,
+                            0.0
+                        ],
+                        "bursts": [
+                            {
+                                "count": 933,
+                                "time": 0.0
+                            }
+                        ],
+                        "collisionLayerMask": 65535,
+                        "collisionRaycastEnabled": false,
+                        "collisionRaycastFrequency": 10.0,
+                        "colorOverLifetime": [
+                            {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "time": 0.0
+                            },
+                            {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "time": 1.0
+                            }
+                        ],
+                        "coneAngle": 25.0,
+                        "direction": [
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "directionMode": 0,
+                        "directionSpread": 0.0,
+                        "duration": 5.800000190734863,
+                        "emissionRate": 77.75,
+                        "emissionRateOverDistance": 4.875,
+                        "emissionRateRange": [
+                            5.0,
+                            15.0
+                        ],
+                        "emissionShape": 0,
+                        "fsDisplayName": "Base.FS",
+                        "fsGUID": 0,
+                        "gravityModifier": 0.0,
+                        "gsDisplayName": "Particle.GS",
+                        "gsGUID": 698209572438075209,
+                        "inheritVelocity": 0.4699999988079071,
+                        "lifetimeRange": [
+                            1.0,
+                            1.5750000476837158
+                        ],
+                        "looping": false,
+                        "maxParticles": 1055,
+                        "orbitPoints": [],
+                        "particleSheet": false,
+                        "playOnAwake": false,
+                        "randomSeed": 220246503,
+                        "randomSeedEachPlay": true,
+                        "randomizeEmissionRate": false,
+                        "rotationOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        0.6078431606292725
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        0.6078431606292725
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        0.6078431606292725
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        0.05882355198264122
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        0.05882355198264122
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        0.05882355198264122
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "rotationRange": [
+                            0.0,
+                            360.0
+                        ],
+                        "shapeBoxSize": [
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "shapeRadius": 1.0,
+                        "sheetColumns": 1,
+                        "sheetRows": 1,
+                        "simulationSpace": 0,
+                        "sizeOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        2.0
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        2.0
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        2.0
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        -0.02660546451807022,
+                                        1.1960784196853638
+                                    ],
+                                    "controlPoint2": [
+                                        0.17339447140693665,
+                                        1.1960784196853638
+                                    ],
+                                    "position": [
+                                        0.0733945295214653,
+                                        1.1960784196853638
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        0.07431194186210632,
+                                        0.5882353186607361
+                                    ],
+                                    "controlPoint2": [
+                                        0.27431192994117737,
+                                        0.5882353186607361
+                                    ],
+                                    "position": [
+                                        0.17431193590164185,
+                                        0.5882353186607361
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        0.32813456654548645,
+                                        0.27450981736183167
+                                    ],
+                                    "controlPoint2": [
+                                        0.5281344652175903,
+                                        0.27450981736183167
+                                    ],
+                                    "position": [
+                                        0.428134560585022,
+                                        0.27450981736183167
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        0.0
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "sizeRange": [
+                            0.10000000149011612,
+                            0.5
+                        ],
+                        "sortIterations": 10,
+                        "speedRange": [
+                            12.300000190734863,
+                            12.300000190734863
+                        ],
+                        "startColorMode": 1,
+                        "startColorRange": [
+                            [
+                                0.0117647061124444,
+                                0.5137255191802979,
+                                0.529411792755127,
+                                1.0
+                            ],
+                            [
+                                0.0,
+                                0.8784313797950745,
+                                0.7492501735687256,
+                                1.0
+                            ]
+                        ],
+                        "startDelay": 0.0,
+                        "targetPoint": [
+                            0.0,
+                            5.0,
+                            0.0
+                        ],
+                        "textureDisplayName": "muzzle_03",
+                        "textureGUID": 8789649272558960296,
+                        "tileIndex": 0,
+                        "tileRange": [
+                            0,
+                            0
+                        ],
+                        "tileSelection": 0,
+                        "timeScale": 1.0,
+                        "transparent": true,
+                        "turbulenceFrequency": 1.0,
+                        "turbulenceStrength": 0.0,
+                        "updateRate": 75.0,
+                        "velocityOverLifetime": {
+                            "points": [
+                                {
+                                    "controlPoint1": [
+                                        0.0,
+                                        2.0
+                                    ],
+                                    "controlPoint2": [
+                                        0.0,
+                                        2.0
+                                    ],
+                                    "position": [
+                                        0.0,
+                                        2.0
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        -0.060244638472795486,
+                                        1.372549057006836
+                                    ],
+                                    "controlPoint2": [
+                                        0.1397552490234375,
+                                        1.372549057006836
+                                    ],
+                                    "position": [
+                                        0.039755359292030334,
+                                        1.372549057006836
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        0.003975532948970795,
+                                        0.9215686321258545
+                                    ],
+                                    "controlPoint2": [
+                                        0.20397555828094482,
+                                        0.9215686321258545
+                                    ],
+                                    "position": [
+                                        0.10397553443908691,
+                                        0.9215686321258545
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        0.10183586180210114,
+                                        0.5294118523597717
+                                    ],
+                                    "controlPoint2": [
+                                        0.30183589458465576,
+                                        0.5294118523597717
+                                    ],
+                                    "position": [
+                                        0.20183585584163666,
+                                        0.5294118523597717
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        0.2455657422542572,
+                                        0.13725492358207703
+                                    ],
+                                    "controlPoint2": [
+                                        0.44556573033332825,
+                                        0.13725492358207703
+                                    ],
+                                    "position": [
+                                        0.3455657362937927,
+                                        0.13725492358207703
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        0.0
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        0.0
+                                    ]
+                                }
+                            ],
+                            "type": 0
+                        },
+                        "vsDisplayName": "Particle.VS",
+                        "vsGUID": 697027261207849031
+                    },
+                    "id": 2,
+                    "type": "ParticleEmitterComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "collisionLayerMask": 64544,
+                        "numAabb": 0,
+                        "numObb": 0,
+                        "numSphere": 1,
+                        "scaleTriggersWithNode": true,
+                        "sphereOffX0": 0.0,
+                        "sphereOffY0": 0.0,
+                        "sphereOffZ0": 0.0,
+                        "sphereRadZ0": 2.5
+                    },
+                    "id": 3,
+                    "type": "TriggerComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": "Triggerfish_Detonator.lua"
+                    },
+                    "id": 4,
+                    "type": "ScriptComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "attenuationCurve": 2,
+                        "busName": "WaterSFX",
+                        "doppler": false,
+                        "looping": false,
+                        "maxDistance": 100.0,
+                        "minDistance": 1.0,
+                        "pitch": 1.0,
+                        "soundGuid": 8362240538652570999,
+                        "startTimeSeconds": 0.0,
+                        "volumeDb": 3.9800000190734863
+                    },
+                    "id": 5,
+                    "type": "AudioEmitterComponent"
+                }
+            ],
+            "drawLayer": 4,
+            "id": 107,
+            "name": "Detonator",
+            "transform": {
+                "position": [
+                    -0.014791488647460938,
+                    0.06046485900878906,
+                    -0.05344200134277344
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 132,
     "components": [
         {
             "active": true,
@@ -1078,21 +1057,35 @@
                 "minDistance": 1.0,
                 "pitch": 1.0800000429153442,
                 "soundGuid": 6940461806380101442,
-                "startTimeSeconds": 0.7,
+                "startTimeSeconds": 0.0,
                 "volumeDb": -7.360000133514404
             },
             "id": 3,
             "type": "AudioEmitterComponent"
+        },
+        {
+            "active": true,
+            "data": {
+                "busName": "WaterSFX",
+                "looping": false,
+                "pitch": 0.8899999856948853,
+                "soundGuid": 5895683476442344610,
+                "startTimeSeconds": 0.015,
+                "stereoPan": 0.0,
+                "volumeDb": -5.25
+            },
+            "id": 4,
+            "type": "AudioPlayerComponent"
         }
     ],
     "drawLayer": 1,
-    "id": 320,
+    "id": 16627,
     "name": "Triggerfish",
     "transform": {
         "position": [
-            -234.79635620117188,
-            -55.80769348144531,
-            -249.87152099609375
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,

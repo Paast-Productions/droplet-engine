@@ -9,6 +9,11 @@
 namespace Droplet
 {
     struct MetaEntry;
+
+	namespace Common
+	{
+		class Camera;
+	}
 }
 
 namespace Droplet::Scene
@@ -181,6 +186,11 @@ namespace Droplet::Scene
         /// @param p_context The context that holds the mapping of newly deserialized nodes and components
         virtual void ResolveReferences([[maybe_unused]] SerializationContext &p_context);
 
+		/// @brief Called when the component is seen by a camera.
+		/// @param p_camera The component that sees this component.
+		/// @return True if the component should be drawn by the camera, false if it should be ignored. The default implementation returns true.
+		virtual bool OnSeenByCamera(const Droplet::Common::Camera &p_camera) { return true; }
+
         Transform &GetTransform();
 
         std::shared_ptr<Scene> GetScene() const;
@@ -188,6 +198,10 @@ namespace Droplet::Scene
         /// @brief Gets the Scene of the owning Node without throwing.
         /// @return The Scene, or nullptr if the component has no owner yet.
         std::shared_ptr<Scene> TryGetScene() const;
+
+    	/// @brief Set whether the component should update when paused
+    	/// @param p_updateWhilePaused The desired behavior
+    	void SetUpdateWhilePaused(bool p_updateWhilePaused);
 
     protected:
 
@@ -230,6 +244,9 @@ namespace Droplet::Scene
 
         /// @brief Sets the component to be renderable
         [[nodiscard]] void SetRenderable() { m_renderable = true; }
+    	
+    	/// @brief Get whether the component should update when the GamePaused flag is set
+    	[[nodiscard]] virtual bool GetUpdateWhilePaused() const { return m_updateWhilePaused; }
 
     private:
         friend class Node;
@@ -238,6 +255,8 @@ namespace Droplet::Scene
 		bool m_started = false;
 		bool m_active = true;
         bool m_renderable = false;
+    	
+    	bool m_updateWhilePaused = false;
 
         std::weak_ptr<Node> m_owner{};
         std::uint64_t m_id = 0;
@@ -249,5 +268,8 @@ namespace Droplet::Scene
         ///
         /// @param p_owner Node that will own the component.
         void SetOwner(std::shared_ptr<Node> p_owner); // TODO: (SCENE) Make weak pointer
+		
+    	/// @brief Check if any condition which should cause this component's update to be skipped is true.
+    	bool ShouldSkipUpdate() const;
     };
 }

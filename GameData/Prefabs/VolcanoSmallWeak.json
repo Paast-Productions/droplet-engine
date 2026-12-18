@@ -32,6 +32,29 @@
                     },
                     "id": 1,
                     "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
+                        "h": 0.0,
+                        "halfExtentsX": 0.0,
+                        "halfExtentsY": 0.0,
+                        "halfExtentsZ": 0.0,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 15770750368057616550,
+                        "motionType": 0,
+                        "offsetX": 0.0,
+                        "offsetY": 0.0,
+                        "offsetZ": 0.0,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 5
+                    },
+                    "id": 2,
+                    "type": "PhysicsComponent"
                 }
             ],
             "drawLayer": 1,
@@ -62,33 +85,6 @@
             "children": [],
             "collisionLayerMask": 256,
             "components": [
-                {
-                    "active": false,
-                    "data": {
-                        "colorOverrideEnabled": false,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 0,
-                        "fsName": "",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Cube",
-                        "meshGUID": 17470227938033865898,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
-                        "textureDisplayName": "White",
-                        "textureGUID": 13855953862202670664,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent"
-                },
                 {
                     "active": true,
                     "data": {
@@ -127,14 +123,14 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"outsideTemp\":100,\"damageScaling\":5,\"temperatureChangeRate\":1,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMax\":0,\"useRandomTiming\":true,\"activeTime\":1,\"inactiveTime\":0,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0}",
+                        "data": "{\"outsideTemp\":100,\"inactiveTimeMin\":0,\"temperatureChangeRate\":1,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMax\":0,\"activeTimeMax\":7,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTime\":1,\"inactiveTime\":0,\"activeTimeMin\":7}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
                     "type": "ScriptComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 128,
             "id": 5284,
             "name": "Heat",
             "transform": {
@@ -160,7 +156,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 64,
             "components": [
                 {
                     "active": true,
@@ -198,10 +194,19 @@
                             },
                             {
                                 "color": [
-                                    0.03921568766236305,
-                                    0.03921568766236305,
-                                    0.03921568766236305,
+                                    0.0470588244497776,
+                                    0.0470588244497776,
+                                    0.0470588244497776,
                                     1.0
+                                ],
+                                "time": 0.8697068691253662
+                            },
+                            {
+                                "color": [
+                                    0.0235294122248888,
+                                    0.0235294122248888,
+                                    0.0235294122248888,
+                                    0.0
                                 ],
                                 "time": 1.0
                             }
@@ -325,8 +330,8 @@
                         ],
                         "sortIterations": 10,
                         "speedRange": [
-                            3.0,
-                            3.0
+                            1.75,
+                            2.5
                         ],
                         "startColorMode": 1,
                         "startColorRange": [
@@ -361,7 +366,7 @@
                         "transparent": true,
                         "turbulenceFrequency": 1.0,
                         "turbulenceStrength": 0.0,
-                        "updateRate": 0.0,
+                        "updateRate": 45.0,
                         "velocityOverLifetime": {
                             "points": [
                                 {
@@ -380,20 +385,34 @@
                                 },
                                 {
                                     "controlPoint1": [
-                                        1.0,
+                                        0.6866108775138855,
                                         0.8627451062202454
                                     ],
                                     "controlPoint2": [
-                                        1.0,
+                                        0.8866109251976013,
                                         0.8627451062202454
                                     ],
                                     "position": [
-                                        1.0,
+                                        0.7866109013557434,
                                         0.8627451062202454
+                                    ]
+                                },
+                                {
+                                    "controlPoint1": [
+                                        0.953974723815918,
+                                        1.0392149686813354
+                                    ],
+                                    "controlPoint2": [
+                                        1.0,
+                                        1.529411792755127
+                                    ],
+                                    "position": [
+                                        1.0,
+                                        1.529411792755127
                                     ]
                                 }
                             ],
-                            "type": 0
+                            "type": 2
                         },
                         "vsDisplayName": "Particle.VS",
                         "vsGUID": 697027261207849031
@@ -402,7 +421,7 @@
                     "type": "ParticleEmitterComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 4,
             "id": 5285,
             "name": "Particles",
             "transform": {
@@ -428,7 +447,7 @@
         {
             "active": true,
             "children": [],
-            "collisionLayerMask": 1,
+            "collisionLayerMask": 64,
             "components": [
                 {
                     "active": true,
@@ -448,7 +467,7 @@
                     "type": "LightComponent"
                 }
             ],
-            "drawLayer": 1,
+            "drawLayer": 2,
             "id": 5286,
             "name": "Light",
             "transform": {
@@ -472,16 +491,16 @@
             "worldSpace": false
         }
     ],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 0,
     "components": [],
-    "drawLayer": 1,
-    "id": 5282,
+    "drawLayer": 128,
+    "id": 5675,
     "name": "VolcanoSmallWeak",
     "transform": {
         "position": [
-            15.235689163208008,
-            -10.166107177734375,
-            67.31477355957031
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
             1.0,

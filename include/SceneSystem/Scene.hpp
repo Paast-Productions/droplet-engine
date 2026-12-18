@@ -66,6 +66,7 @@ namespace Droplet::Scene
     class Node;
     class CameraComponent;
     class SceneManager;
+    class SceneSerializer;
 
 	/// @brief Represents a Scene containing a Node hierarchy.
     ///
@@ -131,6 +132,8 @@ namespace Droplet::Scene
 		/// @brief Performs post-rendering operations for the Scene.
 		void PostRender();
 
+		[[nodiscard]] bool IsBeingDeserialized() const { return m_beingDeserialized; }
+
         /// @brief Creates a Node as a root Node of the Scene.
         ///
         /// If the Scene is already active, the Node is started immediately.
@@ -144,6 +147,12 @@ namespace Droplet::Scene
 		/// @param p_node Node to set as a root Node.
 		/// @param p_makeRoot true to set the Node as a root Node, false to remove it from the root Nodes.
 		void SetRoot(const std::shared_ptr<Node> &p_node, bool p_makeRoot, bool p_skipActiveChange = false); // TODO: (SCENE) Make weak pointer
+
+		/// @brief Moves a root Node to a position among the root Nodes of the Scene.
+		/// @param p_node Root Node to move.
+		/// @param p_index Position to move the Node to. Clamped to the end of the root list.
+		/// @throws std::runtime_error if p_node is not a root Node of this Scene.
+		void SetRootIndex(const std::shared_ptr<Node> &p_node, std::size_t p_index);
 
         /// @brief Removes a root Node from the Scene.
         ///
@@ -329,6 +338,7 @@ namespace Droplet::Scene
 
     private:
 		friend class SceneManager;
+		friend class SceneSerializer;
     	
     	/// @brief Re-adds all nodes in the scene to the octree
     	/// @param p_node The node to add to octree
@@ -346,6 +356,7 @@ namespace Droplet::Scene
 
         bool m_loaded = false;
         bool m_active = false;
+		bool m_beingDeserialized = false;
 
         std::unordered_set<GUID> m_pendingResourceLoads;
         mutable std::mutex m_resourceLoadMutex;

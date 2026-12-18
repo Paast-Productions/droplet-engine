@@ -45,7 +45,7 @@ std::unique_ptr<Droplet::MeshResource> Droplet::MeshResource::CreateFallback()
         {"POSITION", sizeof(float) * 3}
     };
     
-    fallback->SetMeshData(vertexData, indices, vertexByteSize, layout);
+    fallback->SetMeshData(vertexData, indices, vertexByteSize, layout, glm::mat4(1.0f));
     
     // TODO: (BOUNDS) Should bvh be generated here?
 

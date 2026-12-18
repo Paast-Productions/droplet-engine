@@ -27,12 +27,13 @@ workspace "DropletEngine"
 
     filter "configurations:debug"
         runtime "Debug"
-        defines { "DEBUG" }
+        defines { "DEBUG", "JPH_DEBUG" }
         symbols "On"
         optimize "Off"
     filter "configurations:release"
         runtime "Release"
         defines { "NDEBUG" }
+        symbols "On"
         optimize "On"
     filter "configurations:deploy"
         runtime "Release"

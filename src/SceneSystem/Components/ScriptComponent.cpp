@@ -23,6 +23,11 @@ const std::string &ScriptComponent::GetScriptPath() const
     return m_scriptPath;
 }
 
+sol::optional<sol::table> ScriptComponent::GetEnvironment()
+{
+    return ScriptSystem::Get().GetComponentEnvironment(this);
+}
+
 void Droplet::Scene::ScriptComponent::AttachScript(const std::string p_scriptPath)
 {
     if (m_scriptPath == p_scriptPath)
@@ -119,10 +124,10 @@ void ScriptComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json  p_c
     if (p_compJson.contains("filepath"))
     {
         AttachScript(p_compJson["filepath"]);
+    }
 
-        if (p_compJson.contains("data"))
-        {
-            ScriptSystem::Get().DeserializeComponent(this, p_compJson["data"]);
-        }
+    if (p_compJson.contains("data"))
+    {
+        ScriptSystem::Get().DeserializeComponent(this, p_compJson["data"]);
     }
 }

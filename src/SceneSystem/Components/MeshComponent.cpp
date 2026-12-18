@@ -35,7 +35,6 @@ namespace
 		{
 			if (const auto scene = weakScene.lock())
 			{
-
 				const auto addCameras = [&choices](const std::shared_ptr<Node> &p_node)
 					{
 						for (const auto &camera : p_node->GetComponents<CameraComponent>())
@@ -67,18 +66,19 @@ namespace
 
 MeshComponent::MeshComponent() : m_bounds(this)
 {
+	SetUpdateWhilePaused(true);
 	if (EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor) && !EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode))
 	{
 		// Set default resources
 
-		ResourceManager &rsMan = ResourceManager::GetInstance();
+		/*ResourceManager &rsMan = ResourceManager::GetInstance();
 		MetaEntry entry; 
 
 		// Mesh
 		if (rsMan.GetResourceMetaEntry("Cube", entry))
 		{
 			SetMeshGUID(entry.guid);
-		}
+		}*/
 	}
 }
 
@@ -112,10 +112,10 @@ Droplet::Common::RenderData MeshComponent::GetRenderDataImpl()
 		}
 	}
 
-	const auto resolveMaterialOverride = [](GUID p_override, GUID p_materialValue)
-	{
+	const auto resolveMaterialOverride = [](GUID p_override, GUID p_materialValue) {
 		return p_override != C_INVALID_GUID ? p_override : p_materialValue;
 	};
+
 	const MaterialResource::Properties emptyMaterial{};
 	const MaterialResource::Properties &properties = materialProperties ? *materialProperties : emptyMaterial;
 	renderData.fsData.guid = resolveMaterialOverride(m_shaderData.fs.GetGUID(), properties.fsGUID);
@@ -368,7 +368,18 @@ void MeshComponent::RenderUIImpl()
 
 		TreePop();
 	}
-	
+
+	BeginDisabled(!m_mesh.IsValid());
+	if (Button("Apply Mesh Transform"))
+	{
+		if (const MeshResource *mesh = m_mesh.Get())
+		{
+			const glm::mat4 meshTransform = mesh->GetTransform();
+			GetOwner()->GetTransform().SetMatrix(meshTransform, Transform::Space::Local);
+		}
+	}
+	EndDisabled();
+
 	PopID();
 #endif
 }
@@ -443,6 +454,7 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 	if (p_compJson.contains("textureGUID"))
 	{
 		const GUID textureGUID = p_compJson["textureGUID"].get<GUID>();
+
 		if (p_compJson.value("textureIsRenderTarget", false))
 		{
 			SetTextureTarget(textureGUID, p_compJson.value("textureDisplayName", std::string{}));
@@ -498,32 +510,26 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 
 	// Shader Names
 
-	if (!p_compJson.contains("vsName"))
+	if (p_compJson.contains("vsName"))
 	{
-		throw std::runtime_error("Meshcomponent missing required field 'textureDisplayName'");
+		m_vsDisplayName = p_compJson["vsName"].get<std::string>();
 	}
-	if (!p_compJson.contains("tcsName"))
+	if (p_compJson.contains("tcsName"))
 	{
-		throw std::runtime_error("Meshcomponent missing required field 'textureDisplayName'");
+		m_tcsDisplayName = p_compJson["tcsName"].get<std::string>();
 	}
-	if (!p_compJson.contains("tesName"))
+	if (p_compJson.contains("tesName"))
 	{
-		throw std::runtime_error("Meshcomponent missing required field 'textureDisplayName'");
+		m_tesDisplayName = p_compJson["tesName"].get<std::string>();
 	}
-	if (!p_compJson.contains("gsName"))
+	if (p_compJson.contains("gsName"))
 	{
-		throw std::runtime_error("Meshcomponent missing required field 'textureDisplayName'");
+		m_gsDisplayName = p_compJson["gsName"].get<std::string>();
 	}
-	if (!p_compJson.contains("fsName"))
+	if (p_compJson.contains("fsName"))
 	{
-		throw std::runtime_error("Meshcomponent missing required field 'textureDisplayName'");
+		m_fsDisplayName = p_compJson["fsName"].get<std::string>();
 	}
-
-	m_vsDisplayName = p_compJson["vsName"].get<std::string>();
-	m_tcsDisplayName = p_compJson["tcsName"].get<std::string>();
-	m_tesDisplayName = p_compJson["tesName"].get<std::string>();
-	m_gsDisplayName = p_compJson["gsName"].get<std::string>();
-	m_fsDisplayName = p_compJson["fsName"].get<std::string>();
 
 	// Settings
 	if (p_compJson.contains("transparent"))
@@ -531,43 +537,47 @@ void MeshComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json p_comp
 		m_transparent = p_compJson["transparent"].get<bool>();
 	}
 
-	const bool hasColorOverride = p_compJson.value("colorOverrideEnabled", p_compJson.contains("color"));
-	if (hasColorOverride)
+	if (p_compJson.contains("colorOverrideEnabled") || p_compJson.contains("color"))
 	{
-		if (!p_compJson.contains("color"))
+		const bool hasColorOverride = p_compJson.value("colorOverrideEnabled", p_compJson.contains("color"));
+		if (hasColorOverride)
 		{
-			throw std::runtime_error("MeshComponent color override is enabled but has no color value.");
+			if (p_compJson.contains("color"))
+			{
+				const auto &color = p_compJson["color"];
+				if (!color.is_array() || color.size() != 4)
+				{
+					throw std::runtime_error("MeshComponent color override must be an array of four values.");
+				}
+				m_colorOverride = glm::vec4(
+					color[0].get<float>(),
+					color[1].get<float>(),
+					color[2].get<float>(),
+					color[3].get<float>());
+			}
 		}
-		const auto &color = p_compJson["color"];
-		if (!color.is_array() || color.size() != 4)
+		else
 		{
-			throw std::runtime_error("MeshComponent color override must be an array of four values.");
+			m_colorOverride.reset();
 		}
-		m_colorOverride = glm::vec4(
-			color[0].get<float>(),
-			color[1].get<float>(),
-			color[2].get<float>(),
-			color[3].get<float>());
-	}
-	else
-	{
-		m_colorOverride.reset();
 	}
 
-	const bool hasEffectStrengthOverride =
-		p_compJson.value("effectStrengthOverrideEnabled", p_compJson.contains("effectStrength"));
+	if (p_compJson.contains("effectStrengthOverrideEnabled") || p_compJson.contains("effectStrength"))
+	{
+		const bool hasEffectStrengthOverride =
+			p_compJson.value("effectStrengthOverrideEnabled", p_compJson.contains("effectStrength"));
 
-	if (hasEffectStrengthOverride)
-	{
-		if (!p_compJson.contains("effectStrength"))
+		if (hasEffectStrengthOverride)
 		{
-			throw std::runtime_error("MeshComponent effect strength override is enabled but has no value.");
+			if (p_compJson.contains("effectStrength"))
+			{
+				m_effectStrengthOverride = p_compJson["effectStrength"].get<float>();
+			}
 		}
-		m_effectStrengthOverride = p_compJson["effectStrength"].get<float>();
-	}
-	else
-	{
-		m_effectStrengthOverride.reset();
+		else
+		{
+			m_effectStrengthOverride.reset();
+		}
 	}
 }
 

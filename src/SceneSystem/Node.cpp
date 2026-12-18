@@ -1,7 +1,5 @@
 #include "Node.hpp"
 
-#include <HazardComponent.hpp>
-
 #include "Scene.hpp"
 #include "Component.hpp"
 #include "ComponentFactory.hpp"
@@ -13,10 +11,13 @@
 #include <SceneSystem/Components/PlayerComponent.hpp>
 #include <SceneSystem/Components/UIElementComponent.hpp>
 #include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+#include <SceneSystem/Bounds/NodeBounds.hpp>
+#include <Common/RenderData.hpp>
 
 #include <tracy/public/tracy/Tracy.hpp>
 #include <stdexcept>
 #include <glm/gtc/matrix_transform.hpp>
+#include <ScriptComponent.hpp>
 
 
 using namespace Droplet::Scene;
@@ -95,6 +96,11 @@ void Node::Start()
 	auto scene = m_scene.lock();
 
 	if (!scene || !scene->IsActive())
+	{
+		return;
+	}
+
+	if (GetScene()->IsBeingDeserialized())
 	{
 		return;
 	}
@@ -415,6 +421,18 @@ void Node::RemoveChild(const std::shared_ptr<Node> &p_child, bool p_keepWorldPos
 	}
 }
 
+void Node::SetChildIndex(const std::shared_ptr<Node> &p_child, std::size_t p_index)
+{
+	auto it = std::find(m_children.begin(), m_children.end(), p_child);
+	if (it == m_children.end())
+	{
+		throw std::runtime_error("Cannot reorder Node '" + p_child->GetName() + "': Node is not a child of '" + m_name + "'.");
+	}
+
+	m_children.erase(it);
+	m_children.insert(m_children.begin() + std::min(p_index, m_children.size()), p_child);
+}
+
 std::weak_ptr<Component> Node::AttachComponent(const std::string &p_componentType)
 {
 	auto component = ComponentFactory::CreateComponent(p_componentType);
@@ -526,6 +544,39 @@ const std::vector<std::shared_ptr<Node>> Node::GetChildren(bool p_recursive) con
 	return recursiveChildren;
 }
 
+std::shared_ptr<Node> Droplet::Scene::Node::GetChildByName(const std::string &p_name, bool p_recursive) const
+{
+	if (!p_recursive)
+	{
+		for (const auto &child : m_children)
+		{
+			if (child->GetName() == p_name)
+			{
+				return child;
+			}
+		}
+	}
+	else
+	{
+		auto child = GetChildByName(p_name, false);
+		if (child)
+		{
+			return child;
+		}
+
+		for (const auto &child : m_children)
+		{
+			auto recursiveChild = child->GetChildByName(p_name, true);
+			if (recursiveChild)
+			{
+				return recursiveChild;
+			}
+		}
+	}
+
+	return nullptr;
+}
+
 std::shared_ptr<Scene> Node::GetScene() const // TODO: (SCENE) Make weak pointer
 {
 	return m_scene.lock();
@@ -632,6 +683,43 @@ void Node::RemoveComponent(const Component *p_component) // TODO: (COMPONENT) Ma
 				break;
 			}
 		}
+	}
+}
+
+void Node::ReattachComponent(const std::shared_ptr<Component> &p_component, std::size_t p_index)
+{
+	if (!p_component)
+	{
+		throw std::invalid_argument("Cannot reattach a null component");
+	}
+
+	for (const std::shared_ptr<Component> &attached : m_components)
+	{
+		if (attached == p_component)
+		{
+			throw std::runtime_error("Cannot reattach Component: Component is already attached to Node '" + m_name + "'.");
+		}
+	}
+
+	if (m_nextComponentID == 0)
+	{
+		throw std::runtime_error("Invalid next component ID");
+	}
+
+	p_component->m_id = m_nextComponentID++;
+	p_component->SetOwner(shared_from_this());
+	m_components.insert(m_components.begin() + std::min(p_index, m_components.size()), p_component);
+
+	if (p_component->HasBoundsOverride() && m_boundsOverride.expired())
+	{
+		m_transform.MakeDirty();
+		m_transform.MakePhysicsDirty();
+		m_boundsOverride = p_component;
+	}
+
+	if (m_started)
+	{
+		p_component->Start();
 	}
 }
 
@@ -790,6 +878,11 @@ void Node::SetScene(std::shared_ptr<Scene> p_scene) // TODO: (SCENE) Make weak p
 
 void Node::ActiveChanged(bool p_active)
 {
+	if (!GetScene() || GetScene()->IsBeingDeserialized())
+	{
+		return;
+	}
+
 	if (p_active && !m_started)
 	{
 		Start();
@@ -827,6 +920,26 @@ bool Node::IsDescendantOf(const std::shared_ptr<Node> &p_node) const // TODO: (S
 	}
 
 	return false;
+}
+
+std::shared_ptr<ScriptComponent> Node::GetScriptComponent(const std::string &p_scriptName)
+{
+	std::string scriptName = p_scriptName;
+
+	if (!scriptName.ends_with(".lua"))
+	{
+		scriptName += ".lua";
+	}
+
+	const auto components = GetComponents<ScriptComponent>();
+	for (const auto &component : components)
+	{
+		if (component->GetScriptPath() == scriptName)
+		{
+			return component;
+		}
+	}
+	return nullptr;
 }
 
 std::shared_ptr<HealthComponent> Node::GetHealthComponent()

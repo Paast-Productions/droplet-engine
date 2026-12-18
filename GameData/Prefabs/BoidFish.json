@@ -1,7 +1,7 @@
 {
     "active": true,
     "children": [],
-    "collisionLayerMask": 1,
+    "collisionLayerMask": 132,
     "components": [
         {
             "active": true,
@@ -51,7 +51,7 @@
         }
     ],
     "drawLayer": 1,
-    "id": 1665,
+    "id": 16626,
     "name": "BoidFish",
     "transform": {
         "position": [

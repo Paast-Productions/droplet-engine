@@ -18,6 +18,8 @@ namespace Droplet::Scene
 
 		std::weak_ptr<Node> GetPlayerNode() const { return m_playerNode.GetTarget(); }
 		std::weak_ptr<Node> GetDroneNode() const { return m_droneNode.GetTarget(); }
+		std::weak_ptr<Node> GetDeathUINode() const { return m_deathUINode.GetTarget(); }
+		std::weak_ptr<Node> GetMonitorNode() const { return m_monitorNode.GetTarget(); }
 
 		std::shared_ptr<Node> GetPlayerNodeShared() const
 		{
@@ -29,12 +31,28 @@ namespace Droplet::Scene
 			return GetDroneNode().lock();
 		}
 
+		std::shared_ptr<Node> GetDeathUINodeShared() const
+		{
+			return GetDeathUINode().lock();
+		}
+
+		std::shared_ptr<Node> GetMonitorNodeShared() const
+		{
+			return GetMonitorNode().lock();
+		}
+
+		[[nodiscard]] bool IsLeaving() const { return m_transitionState == ClosingDoor; }
+
 		[[nodiscard]] std::string GetTargetSceneName() const { return m_targetSceneName; }
 		void SetTargetSceneName(const std::string &p_newTargetScene) { m_targetSceneName = p_newTargetScene; }
 
 		void OnTransitionToThisPod();
 
 		void OnTransitionFromThisPod();
+
+		void TriggerDeath(std::shared_ptr<Node> p_drone);
+		void TriggerRespawn();
+
 	protected:
 		void ConstructImpl() override;
 
@@ -51,8 +69,11 @@ namespace Droplet::Scene
 		SceneReference<Node> m_playerNode;
 		SceneReference<Node> m_droneNode;
 		SceneReference<Node> m_doorNode;
+		SceneReference<Node> m_deathUINode;
+		SceneReference<Node> m_monitorNode;
 
 		std::string m_targetSceneName = "";
+		std::string m_respawnSceneName = "";
 
 		SceneReference<Node> m_transitionButton;
 		float m_transitionButtonReach = 1.0f;

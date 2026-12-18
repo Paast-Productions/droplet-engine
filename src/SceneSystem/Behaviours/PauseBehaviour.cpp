@@ -2,14 +2,26 @@
 
 #include "GameInput.hpp"
 #include "Scene.hpp"
+#include "SceneSerializer.hpp"
 
 void Droplet::Scene::PauseBehaviour::PreUpdateImpl()
 {
-	GameInput &gameInput = GameInput::Get();
+	if (!m_pausingEnabled)
+		return;
 	
-	if (m_enablePausing && gameInput.KeyPressed(Key::KeyEscape))
+	GameInput &gameInput = GameInput::Get();
+	if (!gameInput.KeyPressed(Key::KeyEscape))
+		return;
+	
+	if (IsPaused())
 	{
-		SetPaused(!m_isPaused);
+		SetPaused(false);
+		return;
+	}
+	
+	if (CanPause())
+	{
+		SetPaused(true);
 	}
 }
 
@@ -18,7 +30,7 @@ void Droplet::Scene::PauseBehaviour::RenderUIImpl()
 #ifdef _EDITOR
 	ImGui::TextUnformatted("Pausing is only possible if the prefab is present in the scene.\nUse this to disable this check completely.");
 		
-	ImGui::Checkbox("Enable pausing", &m_enablePausing);
+	ImGui::Checkbox("Enable pausing", &m_pausingEnabled);
 	
 	ImGui::Separator();
 	
@@ -38,7 +50,7 @@ void Droplet::Scene::PauseBehaviour::RenderUIImpl()
 		{
 			if (payload->Data && payload->DataSize > 0)
 			{
-				m_pauseMenuPrefab = static_cast<const char *>(payload->Data);
+				m_pauseMenuPrefab = SceneSerializer::NormalizePrefabPath(static_cast<const char *>(payload->Data));
 			}
 		}
 		ImGui::EndDragDropTarget();
@@ -68,7 +80,7 @@ void Droplet::Scene::PauseBehaviour::DeserializeImpl(const nlohmann::json p_behJ
 {
 	if (p_behJson.contains("pauseMenuPrefab"))
 	{
-		m_pauseMenuPrefab = p_behJson["pauseMenuPrefab"].get<std::string>();
+		m_pauseMenuPrefab = SceneSerializer::NormalizePrefabPath(p_behJson["pauseMenuPrefab"].get<std::string>());
 	}
 }
 
@@ -81,7 +93,7 @@ std::shared_ptr<Droplet::Scene::Node> Droplet::Scene::PauseBehaviour::FindPauseM
 	
 	const auto MatchesPrefab = [&](const Node &p_node)
 	{
-		return p_node.IsPrefab() && std::filesystem::path(p_node.GetPrefabPath()).filename() == prefabName;
+		return p_node.IsPrefab() && p_node.GetPrefabPath() == m_pauseMenuPrefab;
 	};
 	
 	for (const auto &weakScene : GetSceneManager()->GetActiveScenes())
@@ -107,7 +119,7 @@ std::shared_ptr<Droplet::Scene::Node> Droplet::Scene::PauseBehaviour::FindPauseM
 
 void Droplet::Scene::PauseBehaviour::EnablePausing(bool p_enable)
 {
-	m_enablePausing = p_enable;
+	m_pausingEnabled = p_enable;
 }
 
 void Droplet::Scene::PauseBehaviour::SetPaused(bool p_paused)
@@ -117,14 +129,22 @@ void Droplet::Scene::PauseBehaviour::SetPaused(bool p_paused)
 	if (p_paused && !menu)
 		return;
 	
-	m_isPaused = p_paused;
+	EngineFlagsOwner::SetUpdateFlagBits(UpdateFlags::GamePaused, p_paused);
+
+	Audio::AudioSystem::GetInstance().SetGamePaused(p_paused);
 	
+	// We've already checked if the menu is not null, safe to call.
 	if (menu)
-	{
-		menu->SetActiveSelf(m_isPaused);
-	}
+		menu->SetActiveSelf(p_paused);
 	
 	GameInput &gameInput = GameInput::Get();
-	gameInput.LockCursor(!m_isPaused, gameInput.GetCursorX(), gameInput.GetCursorY());
-	EngineFlagsOwner::SetUpdateFlagBits(UpdateFlags::GamePaused, m_isPaused);
+	if (p_paused)
+	{
+		gameInput.LockCursor(false, 0.0f, 0.0f);
+		gameInput.HideCursor(false);
+	}
+	else
+	{
+		gameInput.SetGameCursorLocked(gameInput.GetGameCursorLocked());
+	}
 }

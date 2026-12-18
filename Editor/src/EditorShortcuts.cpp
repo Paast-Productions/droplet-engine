@@ -75,24 +75,7 @@ void Editor::EditorShortcuts::ProcessSceneViewKeyShortcuts(EditorContext &p_edit
 
 	if (input.KeyPressed(Key::KeyDelete))
 	{
-		for (auto &node : p_editorContext.GetInteractionState().GetSelectedNodes())
-		{
-			if (node.expired())
-			{
-				continue;
-			}
-
-			auto oldParent = node.lock()->GetParent();
-
-			if (!oldParent.expired())
-			{
-				oldParent.lock()->RemoveChild(node.lock());
-			}
-
-			p_editorContext.GetActiveScene().lock()->RemoveRoot(node.lock());
-		}
-
-		p_editorContext.GetInteractionState().ClearNodeSelection();
+		DeleteSelectedNodes(p_editorContext);
 	}
   
 	const bool ctrlPressed = input.KeyHeld(Key::KeyLCTRL) || input.KeyHeld(Key::KeyRCTRL);
@@ -127,6 +110,65 @@ void Editor::EditorShortcuts::ProcessSceneViewKeyShortcuts(EditorContext &p_edit
 			}
 		}
 	}
+}
+
+void Droplet::Editor::EditorShortcuts::ProcessUndoShortcuts(EditorContext &p_editorContext)
+{
+	GameInput &input = GameInput::Get();
+
+	// Text fields keep their own undo, and an interaction in progress must finish before the history changes
+	if (ImGui::GetIO().WantTextInput || UndoRecorder::IsInteracting())
+	{
+		return;
+	}
+
+	const bool ctrlPressed = input.KeyHeld(Key::KeyLCTRL) || input.KeyHeld(Key::KeyRCTRL);
+	if (!ctrlPressed)
+	{
+		return;
+	}
+
+	if (input.KeyPressed(Key::KeyZ))
+	{
+		if (input.KeyHeld(Key::KeyShift) || input.KeyHeld(Key::KeyRShift))
+		{
+			p_editorContext.Redo();
+		}
+		else
+		{
+			p_editorContext.Undo();
+		}
+	}
+}
+
+void Droplet::Editor::EditorShortcuts::DeleteSelectedNodes(EditorContext &p_editorContext)
+{
+	const std::shared_ptr<Droplet::Scene::Scene> scene = p_editorContext.GetActiveScene().lock();
+	InteractionState &selection = p_editorContext.GetInteractionState();
+	UndoRecorder &recorder = p_editorContext.GetUndoRecorder();
+
+	for (const std::weak_ptr<Droplet::Scene::Node> &weakNode : selection.GetSelectedNodes())
+	{
+		const std::shared_ptr<Droplet::Scene::Node> node = weakNode.lock();
+		if (!node)
+		{
+			continue;
+		}
+
+		recorder.RecordNodeBeforeChange(node);
+
+		if (std::shared_ptr<Droplet::Scene::Node> oldParent = node->GetParent().lock())
+		{
+			oldParent->RemoveChild(node);
+		}
+
+		if (scene)
+		{
+			scene->RemoveRoot(node);
+		}
+	}
+
+	selection.ClearNodeSelection();
 }
 
 void Droplet::Editor::EditorShortcuts::CopySelectedNodes(EditorContext &p_editorContext)
@@ -198,6 +240,7 @@ void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext
 		}
 		node->SetPrefabPath(prefabPath);
 
+		p_editorContext.GetUndoRecorder().RecordNodeCreated(node);
 		p_editorContext.GetInteractionState().SelectNode(node, false);
 
 		if (!p_parent.expired())

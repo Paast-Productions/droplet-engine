@@ -1,8 +1,10 @@
 #pragma once
 #include <EditorWindow.hpp>
 #include <SceneSystem/Node.hpp>
+#include <SceneSystem/Serialization/SceneSerializer.hpp>
 #include "InteractionState.hpp"
 #include <EditorContext.hpp>
+#include <vector>
 
 namespace Droplet::Editor
 {
@@ -36,6 +38,11 @@ namespace Droplet::Editor
 		/// @return True if the value changed.
 		bool DragFloat3Snapped(const char *p_label, glm::vec3 &p_value, float p_speed, float p_snapIncrement, bool p_relative, int *p_changedAxis = nullptr);
 
+		/// @brief Gets the selected nodes other than the inspected node.
+		/// @details Empty unless the inspected node is part of the selection, so a locked inspector edits only its own node.
+		/// @return The nodes that receive the edits made to the inspected node.
+		[[nodiscard]] std::vector<std::shared_ptr<Droplet::Scene::Node>> GetOtherSelectedNodes() const;
+
 		/// @brief The node that is currently displayed.
 		std::weak_ptr<Droplet::Scene::Node> m_currentNode;
 
@@ -52,5 +59,17 @@ namespace Droplet::Editor
 			glm::vec3 value{};
 			glm::vec3 start{};
 		} m_snapDrag;
+
+		/// @brief Shows the overrides of the displayed prefab instance, with options to apply or revert them.
+		void RenderPrefabOverrides();
+
+		/// @brief The overrides of m_prefabOverridesNode, refreshed periodically and after each change.
+		std::vector<Droplet::Scene::SceneSerializer::PrefabOverride> m_prefabOverrides;
+
+		/// @brief The node m_prefabOverrides was read for.
+		std::weak_ptr<Droplet::Scene::Node> m_prefabOverridesNode;
+
+		/// @brief The ImGui time of the last refresh of m_prefabOverrides. Negative forces a refresh.
+		double m_prefabOverridesRefreshTime = -1.0;
 	};
 }

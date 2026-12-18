@@ -184,7 +184,8 @@ void Scene::FixedUpdate()
     ZoneScoped;
     ZoneText(m_name.c_str(), m_name.size());
     
-    if (m_physics != nullptr)
+    const bool isPaused = EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::GamePaused);
+    if (m_physics != nullptr && !isPaused)
     {
         m_physics->FixedUpdate();
     }
@@ -296,6 +297,19 @@ void Scene::SetRoot(const std::shared_ptr<Node> &p_node, bool p_makeRoot, bool p
     m_roots.push_back(p_node);
 }
    
+void Scene::SetRootIndex(const std::shared_ptr<Node> &p_node, std::size_t p_index)
+{
+    auto it = std::find(m_roots.begin(), m_roots.end(), p_node);
+
+    if (it == m_roots.end())
+    {
+        throw std::runtime_error("Cannot reorder Node '" + p_node->GetName() + "': Node is not a root of this Scene.");
+    }
+
+    m_roots.erase(it);
+    m_roots.insert(m_roots.begin() + std::min(p_index, m_roots.size()), p_node);
+}
+
 void Scene::RemoveRoot(const std::shared_ptr<Node> &p_node, bool p_skipActiveChange) // TODO: (SCENE) Make weak pointer
 {
     ZoneScoped;
@@ -541,30 +555,8 @@ std::weak_ptr<Droplet::Physics> Scene::GetPhysics()
 
 std::shared_ptr<Node> Scene::LoadNodeFromFile(const std::string& p_filepath, std::optional<glm::vec3> p_overridePosition)
 {
-	std::string relativePath = p_filepath;
-	std::replace(relativePath.begin(), relativePath.end(), '\\', '/');
-
-	const std::size_t gameDataPrefixPosition = relativePath.find("GameData/Prefabs/");
-	if (gameDataPrefixPosition != std::string::npos)
-	{
-		relativePath.erase(0, gameDataPrefixPosition + std::string_view("GameData/Prefabs/").size());
-	}
-	else if (relativePath.starts_with("Prefabs/"))
-	{
-		relativePath.erase(0, std::string_view("Prefabs/").size());
-	}
-
-	const std::filesystem::path prefabRoot(ROOT_PATH "/GameData/Prefabs");
-	const std::filesystem::path exactPath = prefabRoot / relativePath;
-	nlohmann::json json;
-	if (std::filesystem::is_regular_file(exactPath))
-	{
-		json = Droplet::Core::JsonIO::Read(exactPath.string());
-	}
-	else
-	{
-		json = Droplet::Core::JsonIO::ReadRecursive(prefabRoot, relativePath);
-	}
+	const std::string relativePath = SceneSerializer::NormalizePrefabPath(p_filepath);
+	const nlohmann::json json = SceneSerializer::ReadPrefabInstanceJson(relativePath, nlohmann::json::array());
 
     SceneSerializer serializer;
 	auto node = serializer.DeserializeLonsesomeNode(json, *this, p_overridePosition);

@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "RedPin",
+            "guid": 9128747736596119498,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "RedPin",
+            "type": 3
+        }
+    ]
+}

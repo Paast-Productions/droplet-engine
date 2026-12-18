@@ -14,10 +14,11 @@ bool LuaApiGenerator::Generate(const std::filesystem::path &p_outputPath,
 {
 	ZoneScoped;
 
-	std::ofstream file(p_outputPath);
+	std::ofstream file(p_outputPath, std::ios_base::out);
 
 	if (!file.is_open()) 
 	{
+		std::print("Current path: {0}", std::filesystem::current_path().string());
 		std::print("Failed to create Lua API definition file: {}\n", p_outputPath.string());
 		//TODO: (LOGGING) send to logging manager
 		return false;

@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "HalfSphere",
+            "guid": 6087188450322220796,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "HalfSphere",
+            "type": 3
+        }
+    ]
+}

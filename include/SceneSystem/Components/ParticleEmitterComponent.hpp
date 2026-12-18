@@ -33,32 +33,32 @@ namespace Droplet::Scene
 
 		enum class SimulationSpace
 		{
-			Local,
-			World
+			Local = 0,
+			World = 1
 		};
 
 		enum class StartColorMode
 		{
-			RandomPerComponent,
-			Lerp,
-			SphericalLerp
+			RandomPerComponent = 0,
+			Lerp = 1,
+			SphericalLerp = 2
 		};
 
 		enum class DirectionMode
 		{
-			Shape,
-			Fixed,
-			TowardsPoint,		///< Every particle is aimed at the emitter's target point
-			RandomPointInShape,	///< Every particle is aimed at a random point inside the emission shape
-			Random
+			Shape = 0,
+			Fixed = 1,
+			TowardsPoint = 2,		///< Every particle is aimed at the emitter's target point
+			RandomPointInShape = 3,	///< Every particle is aimed at a random point inside the emission shape
+			Random = 4
 		};
 
 		/// @brief How a particle picks its tile when the texture is a particle sheet
 		enum class TileSelection
 		{
-			Fixed,			///< Every particle uses the tile index
-			Random,			///< Each particle picks a random tile from the tile range when it spawns
-			OverLifetime	///< Each particle steps through the tile range from birth to death
+			Fixed = 0,			///< Every particle uses the tile index
+			Random = 1,			///< Each particle picks a random tile from the tile range when it spawns
+			OverLifetime = 2	///< Each particle steps through the tile range from birth to death
 		};
 
 		struct FloatRange
@@ -148,7 +148,9 @@ namespace Droplet::Scene
 
 		[[nodiscard]] float GetDuration() const { return m_duration; }
 		[[nodiscard]] bool GetLooping() const { return m_looping; }
+		[[nodiscard]] bool GetClearOnStop() const { return m_clearOnStop; }
 		[[nodiscard]] bool GetPlayOnAwake() const { return m_playOnAwake; }
+		[[nodiscard]] bool GetPauseIfUnseen() const { return m_pauseIfUnseen; }
 		[[nodiscard]] float GetStartDelay() const { return m_startDelay; }
 		[[nodiscard]] float GetTimeScale() const { return m_timeScale; }
 		[[nodiscard]] float GetUpdateRate() const { return m_updateRate; }
@@ -162,33 +164,35 @@ namespace Droplet::Scene
 		[[nodiscard]] FloatRange GetEmissionRateRange() const { return m_emissionRateRange; }
 		[[nodiscard]] float GetInheritVelocity() const { return m_inheritVelocity; }
 
-		void SetDuration(float duration);
-		void SetTimeScale(float timeScale);
-		void SetUpdateRate(float updatesPerSecond);
+		void SetDuration(float duration) { m_duration = std::max(0.001f, duration); }
+		void SetTimeScale(float timeScale) { m_timeScale = std::max(0.0f, timeScale); }
+		void SetUpdateRate(float updatesPerSecond) { m_updateRate = std::max(0.0f, updatesPerSecond); }
 		void SetCollisionRaycastEnabled(bool enabled);
 		void SetCollisionRaycastFrequency(float raycastsPerSecond);
 		void SetCollisionLayerMask(CollisionLayer layerMask) { m_collisionLayerMask = layerMask; }
-		void SetLooping(bool looping);
-		void SetPlayOnAwake(bool playOnAwake);
-		void SetStartDelay(float startDelay);
+		void SetLooping(bool looping) { m_looping = looping; }
+		void SetClearOnStop(bool clearOnStop) { m_clearOnStop = clearOnStop; }
+		void SetPlayOnAwake(bool playOnAwake) { m_playOnAwake = playOnAwake; }
+		void SetPauseIfUnseen(bool pauseIfUnseen) { m_pauseIfUnseen = pauseIfUnseen; }
+		void SetStartDelay(float startDelay) { m_startDelay = std::max(0.0f, startDelay); }
 		void SetMaxParticles(uint32_t maxParticles);
-		void SetEmissionRate(float particlesPerSecond);
-		void SetEmissionRateOverDistance(float particlesPerUnit);
-		void SetRandomizeEmissionRate(bool randomize);
+		void SetEmissionRate(float particlesPerSecond) { m_emissionRate = std::max(0.0f, particlesPerSecond); }
+		void SetEmissionRateOverDistance(float particlesPerUnit) { m_emissionRateOverDistance = std::max(0.0f, particlesPerUnit); }
+		void SetRandomizeEmissionRate(bool randomize) { m_randomizeEmissionRate = randomize; RollEmissionRate(); }
 		void SetEmissionRateRange(const FloatRange &range);
-		void SetInheritVelocity(float inheritVelocity);
-		void SetLifetimeRange(const FloatRange &range);
-		void SetSpeedRange(const FloatRange &range);
-		void SetSizeRange(const FloatRange &range);
-		void SetAspectRange(const FloatRange &range);
-		void SetRotationRange(const FloatRange &range);
-		void SetBillboardOffset(const glm::vec2 &offset);
-		void SetAngularVelocityRange(const FloatRange &range);
-		void SetStartColorRange(const ColorRange &range);
-		void SetStartColorMode(StartColorMode mode);
-		void SetGravityModifier(float gravityModifier);
-		void SetEmissionShape(EmissionShape shape);
-		void SetSimulationSpace(SimulationSpace space);
+		void SetInheritVelocity(float inheritVelocity) { m_inheritVelocity = std::max(0.0f, inheritVelocity); }
+		void SetLifetimeRange(const FloatRange &range) { m_lifetimeRange = { std::max(0.001f, range.min), std::max(0.001f, range.max) }; }
+		void SetSpeedRange(const FloatRange &range) { m_speedRange = range; }
+		void SetSizeRange(const FloatRange &range) { m_sizeRange = { std::max(0.0f, range.min), std::max(0.0f, range.max) }; }
+		void SetAspectRange(const FloatRange &range) { m_aspectRange = { std::max(0.0f, range.min), std::max(0.0f, range.max) }; }
+		void SetRotationRange(const FloatRange &range) { m_rotationRange = range; }
+		void SetBillboardOffset(const glm::vec2 &offset) { m_billboardOffset = offset; }
+		void SetAngularVelocityRange(const FloatRange &range) { m_angularVelocityRange = range; }
+		void SetStartColorRange(const ColorRange &range) { m_startColorRange = range; }
+		void SetStartColorMode(StartColorMode mode) { m_startColorMode = mode; }
+		void SetGravityModifier(float gravityModifier) { m_gravityModifier = gravityModifier; }
+		void SetEmissionShape(EmissionShape shape) { m_emissionShape = shape; }
+		void SetSimulationSpace(SimulationSpace space) { m_simulationSpace = space; }
 		void SetRandomSeed(uint32_t seed);
 		[[nodiscard]] uint32_t GetRandomSeed() const { return m_randomSeed; }
 		void SetRandomSeedEachPlay(bool enabled) { m_randomSeedEachPlay = enabled; }
@@ -238,9 +242,9 @@ namespace Droplet::Scene
 		void SetSortingTarget(std::weak_ptr<Node> target) { m_sortingTargetRef.SetTarget(target.lock()); }
 		void SetSortingIterations(int iterations) { m_sortingIterations = std::max(0, iterations); }
 
-		void SetShapeRadius(float radius);
-		void SetShapeBoxSize(const glm::vec3 &size);
-		void SetConeAngle(float angleDegrees);
+		void SetShapeRadius(float radius) { m_shapeRadius = std::max(0.0f, radius); }
+		void SetShapeBoxSize(const glm::vec3 &size) { m_shapeBoxSize = glm::max(size, glm::vec3(0.0f)); }
+		void SetConeAngle(float angleDegrees) { m_coneAngle = std::clamp(angleDegrees, 0.0f, 180.0f); }
 
 		void AddBurst(float time, uint32_t count);
 		void ClearBursts();
@@ -281,6 +285,11 @@ namespace Droplet::Scene
 		/// @param p_iterations The number of bubble sort iterations to perform. More iterations = better sorting, but slower.
 		void SortAlongVector(const glm::vec3 &p_vec, int p_iterations);
 
+		/// @brief Called when the component is seen by a camera. Can be used to pause the emitter when it is not visible.
+		/// @param p_camera The camera that sees the emitter. Can be expired if the camera was destroyed.
+		/// @return True if the emitter should be considered seen, false if it should be considered unseen. The default implementation returns true.
+		bool OnSeenByCamera(const Droplet::Common::Camera &p_camera) override;
+
 	protected:
 		void StartImpl() override;
 		void UpdateImpl() override;
@@ -311,7 +320,6 @@ namespace Droplet::Scene
 		glm::vec3 UpdateOwnerMotion(float deltaTime);
 		void UpdateBurstEmission();
 		void ResetBurstTriggers();
-		void DrawDebugParticles();
 		void DrawDebugEmitter() const;
 		void SerializeCurve(nlohmann::json &json, const char *key, const ScalarCurve &curve) const;
 		void DeserializeCurve(const nlohmann::json &json, const char *key, ScalarCurve &curve);
@@ -323,8 +331,11 @@ namespace Droplet::Scene
 		bool m_playing = false;
 		bool m_paused = false;
 		bool m_playOnAwake = false;
+		bool m_playInEditor = false;
 		bool m_looping = true;
+		bool m_clearOnStop = false;
 		bool m_transparent = true;
+		bool m_pauseIfUnseen = false;
 		glm::vec2 m_billboardOffset = glm::vec2(0.0f);
 		bool m_uiSelected = false;
 		float m_duration = 5.0f;
@@ -363,7 +374,15 @@ namespace Droplet::Scene
 		uint32_t m_randomSeed = 0xD20B1E7u;
 		bool m_randomSeedEachPlay = false;
 
+		glm::vec3 m_minBoundsExtents = glm::vec3(0.1f);
+		glm::vec3 m_minBoundsOffset = glm::vec3(0.0f);
+		glm::vec3 m_largestRecordedBoundsExtents = glm::vec3(0.0f);
+		glm::vec3 m_largestRecordedBoundsOffset = glm::vec3(0.0f);
+
 		bool m_regenMesh = false;
+		bool m_wasSeenLastFrame = true;
+		bool m_culledDbg = false;
+		float m_skipSeenCullingTime = 0.0f;
 
 		SceneReference<Node> m_sortingTargetRef;
 		int m_sortingIterations = 10;

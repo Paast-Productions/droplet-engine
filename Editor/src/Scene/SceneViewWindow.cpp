@@ -212,24 +212,6 @@ namespace
 
 		float wrappedX = cursorPos.x;
 		float wrappedY = cursorPos.y;
-
-		if (isCursorOutsideLeft)
-		{
-			wrappedX = p_sceneViewRect.z - margin * 2;
-		}
-		else if (isCursorOutsideRight)
-		{
-			wrappedX = p_sceneViewRect.x + margin * 2;
-		}
-
-		if (isCursorOutsideTop)
-		{
-			wrappedY = p_sceneViewRect.w - margin * 2;
-		}
-		else if (isCursorOutsideBottom)
-		{
-			wrappedY = p_sceneViewRect.y + margin * 2;
-		}
 		
 		ImGuiViewport *viewport = ImGui::GetWindowViewport();
 		SDL_Window *sceneWindow = nullptr;
@@ -238,6 +220,41 @@ namespace
 		{
 			SDL_WindowID windowID = static_cast<SDL_WindowID>(reinterpret_cast<uintptr_t>(viewport->PlatformHandle));
 			sceneWindow = SDL_GetWindowFromID(windowID);
+		}
+				
+		if (!sceneWindow)
+		{
+			sceneWindow = input.GetMainWindow();
+		}
+
+		int windowX = 0, windowY = 0;
+
+		if (sceneWindow)
+		{
+			// Add window position offset to the wrapped coordinates
+			SDL_GetWindowPosition(sceneWindow, &windowX, &windowY);
+		}
+
+		if (isCursorOutsideLeft)
+		{
+			wrappedX = windowX + p_sceneViewRect.z - margin * 2;
+			wrappedY = windowY + cursorPos.y;
+		}
+		else if (isCursorOutsideRight)
+		{
+			wrappedX = windowX + p_sceneViewRect.x + margin * 2;
+			wrappedY = windowY + cursorPos.y;
+		}
+
+		if (isCursorOutsideTop)
+		{
+			wrappedY = windowY + p_sceneViewRect.w - margin * 2;
+			wrappedX = windowX + cursorPos.x;
+		}
+		else if (isCursorOutsideBottom)
+		{
+			wrappedY = windowY + p_sceneViewRect.y + margin * 2;
+			wrappedX = windowX + cursorPos.x;
 		}
 
 		input.SetCursorPosition(sceneWindow, false, wrappedX, wrappedY);
@@ -682,6 +699,7 @@ void SceneViewWindow::RenderEditorView()
 
 						if (payload->IsDelivery())
 						{
+							m_editorContext->GetUndoRecorder().RecordNodeCreated(m_prefabPreviewNode);
 							m_prefabPreviewNode.reset();
 							m_prefabPreviewScene.reset();
 						}
@@ -1042,7 +1060,7 @@ void SceneViewWindow::RenderEditorView()
 							}
 							else
 							{
-								interactionState.SelectNode(hitNode);
+								interactionState.SelectNode(hitNode, true, true);
 								m_editorContext->SetNodeScrollFocus(hitNode);
 							}
 						}
@@ -1114,6 +1132,17 @@ void SceneViewWindow::RenderGameView()
 	bool gameViewHovered = false;
 	std::shared_ptr<DCamera> camera = m_editorContext->GetGameCamera().lock();
 
+	const bool canLockCursor =  !EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::GamePaused)
+								&& !m_editorContext->IsPaused()
+								&& camera != nullptr
+								&& input.GetGameCursorLocked();
+	
+	if (!canLockCursor && m_cameraLookToggled)
+	{
+		m_cameraLookToggled = false;
+		m_editorContext->GetEditorCameraController().CameraLock(false, 0.0f, 0.0f);
+	}
+	
 	if (m_cameraLookToggled)
 	{
 		ImGui::SetNextWindowFocus();
@@ -1209,7 +1238,7 @@ void SceneViewWindow::RenderGameView()
 
 	m_hoveringSceneView = ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenBlockedByPopup | ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
 
-	if (m_hoveringSceneView || isWindowFocused)
+	if (canLockCursor && (m_hoveringSceneView || isWindowFocused))
 	{
 		if (input.KeyPressed(Key::KeyTab) && !imGuiWantKeyboard)
 		{
@@ -1363,6 +1392,10 @@ void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMa
 	glm::mat4 camProjMat = camera.GetProjectionMatrix();
 
 	std::weak_ptr<Droplet::Scene::Scene> selectedScene = m_editorContext->GetActiveScene();
+	if (selectedScene.lock() == nullptr)
+	{
+		return;
+	}
 	std::vector<std::shared_ptr<Droplet::Scene::Node>> nodes = selectedScene.lock()->GetRoots();
 
 	// DebugDraw wireframe around selected nodes by their bounds
@@ -1894,6 +1927,7 @@ bool SceneViewWindow::HandleResourceDrop(const ImVec2 &p_imageMin, const ImVec2 
 
 						if (isDelivery)
 						{
+							m_editorContext->GetUndoRecorder().RecordNodeCreated(m_prefabPreviewNode);
 							m_prefabPreviewNode.reset();
 							m_prefabPreviewScene.reset();
 						}

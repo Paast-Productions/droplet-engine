@@ -60,6 +60,11 @@ namespace
     }
 }
 
+SkeletonComponent::SkeletonComponent()
+{
+    SetUpdateWhilePaused(true);
+}
+
 void SkeletonComponent::SetSkinnedMeshResource(StaticResourceHandle<SkinnedMeshResource> p_handle)
 {
     if (p_handle.GetGUID() != m_skinnedMesh.GetGUID())

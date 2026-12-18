@@ -1,0 +1,558 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 3,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Pod_Exterior",
+                        "meshGUID": 7445482948709711179,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "PodExterior",
+                        "textureGUID": 7599848563937726273,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
+                        "h": 0.0,
+                        "halfExtentsX": 0.0,
+                        "halfExtentsY": 0.0,
+                        "halfExtentsZ": 0.0,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 7445482948709711179,
+                        "motionType": 0,
+                        "offsetX": 0.0,
+                        "offsetY": 0.0,
+                        "offsetZ": 0.0,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 4
+                    },
+                    "id": 2,
+                    "type": "PhysicsComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 687,
+            "name": "Pod Exterior",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "collisionLayerMask": 1,
+            "drawLayer": 1,
+            "id": 688,
+            "name": "Pod Interior",
+            "overrides": [
+                {
+                    "op": "add",
+                    "path": "/children/319/children/320/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/320/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/320/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/320/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/320/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/321/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/321/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/321/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/321/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/children/321/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/319/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/children/324/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/children/324/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/children/324/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/children/324/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/children/324/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/323/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/325/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/325/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/325/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/325/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/325/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/326/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/326/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/326/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/326/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/children/326/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/322/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/327/children/328/active",
+                    "value": false
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/327/children/328/components/0/data/color",
+                    "value": [
+                        1.0,
+                        0.8933102488517761,
+                        0.6372548937797546
+                    ]
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/327/children/328/components/0/data/innerAngle",
+                    "value": 20.0
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/327/children/328/components/0/data/intensity",
+                    "value": 0.5
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/327/children/328/components/0/data/outerAngle",
+                    "value": 30.0
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/327/children/328/components/0/data/range",
+                    "value": 20.0
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/327/children/328/components/0/data/type",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/children/328/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/children/327/worldSpace",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/components/0/data/colorOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/components/0/data/effectStrengthOverrideEnabled",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/components/0/data/materialDisplayName",
+                    "value": ""
+                },
+                {
+                    "op": "add",
+                    "path": "/components/0/data/materialGUID",
+                    "value": 0
+                },
+                {
+                    "op": "add",
+                    "path": "/components/1/data/gravityFactor",
+                    "value": 1.0
+                }
+            ],
+            "prefab": "Pod Interior.json",
+            "transform": {
+                "position": [
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0,
+                    1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [],
+            "drawLayer": 8,
+            "id": 699,
+            "name": "Interaction Button",
+            "transform": {
+                "position": [
+                    0.0,
+                    1.176006555557251,
+                    0.6402692794799805
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    0.25742021203041077,
+                    0.327842652797699,
+                    0.20648247003555298
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
+                        "fs": 5121821445021654134,
+                        "fsName": "Light.FS",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
+                        "meshDisplayName": "Pod_Door",
+                        "meshGUID": 10773550875263732350,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "PodDoor",
+                        "textureGUID": 4743341834037859640,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 7809030845991192100,
+                        "vsName": "Base.VS"
+                    },
+                    "id": 1,
+                    "type": "MeshComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "friction": 0.20000000298023224,
+                        "gravityFactor": 1.0,
+                        "h": 0.0,
+                        "halfExtentsX": 0.0,
+                        "halfExtentsY": 0.0,
+                        "halfExtentsZ": 0.0,
+                        "layer": 0,
+                        "mass": 1.0,
+                        "meshGUID": 10773550875263732350,
+                        "motionType": 0,
+                        "offsetX": 0.0,
+                        "offsetY": 0.0,
+                        "offsetZ": 0.0,
+                        "r": 0.0,
+                        "restitution": 0.0,
+                        "shapeType": 4
+                    },
+                    "id": 2,
+                    "type": "PhysicsComponent"
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "{\"curvePower\":0.75,\"closedAngle\":0,\"openAngle\":140.72099304199,\"state\":false}",
+                        "filepath": "PodDoor.lua"
+                    },
+                    "id": 3,
+                    "type": "ScriptComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 700,
+            "name": "Pod Door",
+            "transform": {
+                "position": [
+                    -0.5377653241157532,
+                    1.0,
+                    -1.25
+                ],
+                "rotation": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0
+                ],
+                "scale": [
+                    1.000001072883606,
+                    1.0,
+                    1.000001072883606
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "bufferTime": 0.5,
+                "button": 699,
+                "door": 700,
+                "hasTransitionPeriod": true,
+                "player": 682,
+                "reach": 1.0,
+                "targetSceneName": "Divesite1",
+                "timeToCloseDoor": 0.5,
+                "timeToOpenDoor": 2.5
+            },
+            "id": 2,
+            "type": "PodComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 686,
+    "name": "IntroPod",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            6.670833110809326
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "worldSpace": false
+}

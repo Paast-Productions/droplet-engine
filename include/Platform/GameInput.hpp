@@ -78,6 +78,7 @@ namespace Droplet
 		KeyLCTRL = SDL_SCANCODE_LCTRL,
 		KeyRCTRL = SDL_SCANCODE_RCTRL,
 		KeyShift = SDL_SCANCODE_LSHIFT,
+		KeyRShift = SDL_SCANCODE_RSHIFT,
 		KeyLALT = SDL_SCANCODE_LALT,
 
 		KeyArrowUP = SDL_SCANCODE_UP,
@@ -217,6 +218,8 @@ namespace Droplet
 		}
 	
 		glm::vec4 GetGameViewRect();
+		
+		[[nodiscard]] bool GetGameCursorLocked() const { return m_gameCursorLocked; }
 
 	private:
 		/// @brief Checks if any key has been inputted
