@@ -46,11 +46,12 @@
                         "vsName": ""
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 }
             ],
             "drawLayer": 1,
-            "id": 442,
+            "id": 769,
             "name": "Mesh Node",
             "transform": {
                 "position": [
@@ -79,7 +80,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 16,
-                    "id": 444,
+                    "id": 771,
                     "name": "Orthographic drone HUD",
                     "prefab": "Orthographic drone HUD.json",
                     "transform": {
@@ -127,7 +128,7 @@
                         "debugDraw": false,
                         "drawLayerMask": 65535,
                         "overlayCameras": [
-                            444
+                            771
                         ],
                         "postEffects": [],
                         "priority": 0,
@@ -135,16 +136,18 @@
                             1920,
                             1080
                         ],
-                        "targetId": 2941799426936439505
+                        "targetId": 2170504833206106637
                     },
                     "id": 1,
-                    "type": "CameraComponent"
+                    "type": "CameraComponent",
+                    "updateWhilePaused": true
                 },
                 {
                     "active": true,
                     "data": {},
                     "id": 2,
-                    "type": "PlayerComponent"
+                    "type": "PlayerComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
@@ -153,7 +156,8 @@
                         "filepath": "DroneControl.lua"
                     },
                     "id": 3,
-                    "type": "ScriptComponent"
+                    "type": "ScriptComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
@@ -164,7 +168,8 @@
                         "maxHullIntegrity": 100.0
                     },
                     "id": 5,
-                    "type": "HealthComponent"
+                    "type": "HealthComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
@@ -187,20 +192,22 @@
                         "shapeType": 7
                     },
                     "id": 6,
-                    "type": "PhysicsComponent"
+                    "type": "PhysicsComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":70,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5,\"ambientChangeIntervalMax\":12}",
+                        "data": "{\"ambientChangeIntervalMax\":12,\"baseThawRate\":30,\"temperatureThawScaling\":0.10000000149012,\"defaultOutsideTemp\":5,\"outsideTempRecoveryRate\":50,\"droneTempRecoveryRate\":70,\"ambientTempVariation\":3,\"ambientChangeIntervalMin\":5}",
                         "filepath": "TempControl.lua"
                     },
                     "id": 7,
-                    "type": "ScriptComponent"
+                    "type": "ScriptComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 1,
-            "id": 443,
+            "id": 770,
             "name": "TestPlayer",
             "transform": {
                 "position": [
@@ -259,7 +266,8 @@
                         "vsName": "Base.VS"
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 },
                 {
                     "active": true,
@@ -286,7 +294,8 @@
                         "scaleTriggersWithNode": true
                     },
                     "id": 4,
-                    "type": "TriggerComponent"
+                    "type": "TriggerComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
@@ -300,7 +309,8 @@
                         "zone": 1
                     },
                     "id": 5,
-                    "type": "HazardComponent"
+                    "type": "HazardComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
@@ -309,11 +319,12 @@
                         "filepath": "Freeze.lua"
                     },
                     "id": 6,
-                    "type": "ScriptComponent"
+                    "type": "ScriptComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 8,
-            "id": 515,
+            "id": 853,
             "name": "Freeze",
             "transform": {
                 "position": [
@@ -375,11 +386,12 @@
                                 "vsName": "Base.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 517,
+                    "id": 855,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -438,7 +450,8 @@
                                 "vsName": "Base.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         },
                         {
                             "active": true,
@@ -459,7 +472,8 @@
                                 "scaleTriggersWithNode": true
                             },
                             "id": 5,
-                            "type": "TriggerComponent"
+                            "type": "TriggerComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
@@ -473,20 +487,22 @@
                                 "zone": 1
                             },
                             "id": 4,
-                            "type": "HazardComponent"
+                            "type": "HazardComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"outsideTemp\":150,\"damageScaling\":5,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMax\":20}",
+                                "data": "{\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"outsideTemp\":150,\"damageScaling\":5,\"overlayGracePeriod\":0.10000000149012,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4}",
                                 "filepath": "Heat.lua"
                             },
                             "id": 6,
-                            "type": "ScriptComponent"
+                            "type": "ScriptComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 518,
+                    "id": 856,
                     "name": "Heat",
                     "transform": {
                         "position": [
@@ -548,11 +564,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 520,
+                            "id": 858,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -611,11 +628,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 521,
+                            "id": 859,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -674,11 +692,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 522,
+                            "id": 860,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -737,11 +756,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 523,
+                            "id": 861,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -800,11 +820,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 524,
+                            "id": 862,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -863,11 +884,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 525,
+                            "id": 863,
                             "name": "Heat Particle",
                             "transform": {
                                 "position": [
@@ -895,15 +917,16 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"space\":0,\"spawnBox\":{\"min\":{\"z\":0,\"x\":0,\"y\":0},\"max\":{\"z\":0,\"x\":0,\"y\":0}},\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232},\"velRange\":{\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5},\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5}},\"sizeRange\":{\"min\":0.30000001192093,\"max\":0.69999998807907},\"lifetimeRange\":{\"min\":2,\"max\":5}}",
+                                "data": "{\"grav\":{\"z\":0,\"x\":0,\"y\":0.075000002980232},\"velRange\":{\"max\":{\"z\":0.20000000298023,\"x\":0.20000000298023,\"y\":1.5},\"min\":{\"z\":-0.20000000298023,\"x\":-0.20000000298023,\"y\":0.5}},\"space\":0,\"spawnBox\":{\"max\":{\"z\":0,\"x\":0,\"y\":0},\"min\":{\"z\":0,\"x\":0,\"y\":0}},\"sizeRange\":{\"max\":0.69999998807907,\"min\":0.30000001192093},\"lifetimeRange\":{\"max\":5,\"min\":2}}",
                                 "filepath": "HazardEffect.lua"
                             },
                             "id": 1,
-                            "type": "ScriptComponent"
+                            "type": "ScriptComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 519,
+                    "id": 857,
                     "name": "Heat ParticleSystem",
                     "transform": {
                         "position": [
@@ -929,7 +952,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 516,
+            "id": 854,
             "name": "VolcanoSmall",
             "transform": {
                 "position": [
@@ -955,33 +978,28 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 526,
+            "id": 864,
             "name": "Pressure",
             "overrides": [
                 {
                     "op": "add",
-                    "path": "/components/0/data/colorOverrideEnabled",
-                    "value": false
-                },
-                {
-                    "op": "add",
-                    "path": "/components/0/data/effectStrengthOverrideEnabled",
-                    "value": false
-                },
-                {
-                    "op": "add",
-                    "path": "/components/0/data/materialDisplayName",
-                    "value": ""
-                },
-                {
-                    "op": "add",
-                    "path": "/components/0/data/materialGUID",
-                    "value": 0
-                },
-                {
-                    "op": "add",
-                    "path": "/components/2/data/scaleTriggersWithNode",
+                    "path": "/components/0/updateWhilePaused",
                     "value": true
+                },
+                {
+                    "op": "add",
+                    "path": "/components/1/updateWhilePaused",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/components/2/updateWhilePaused",
+                    "value": false
+                },
+                {
+                    "op": "add",
+                    "path": "/components/3/updateWhilePaused",
+                    "value": false
                 }
             ],
             "prefab": "Pressure.json",

@@ -124,10 +124,10 @@ void ScriptComponent::DeserializeImpl([[maybe_unused]] const nlohmann::json  p_c
     if (p_compJson.contains("filepath"))
     {
         AttachScript(p_compJson["filepath"]);
+    }
 
-        if (p_compJson.contains("data"))
-        {
-            ScriptSystem::Get().DeserializeComponent(this, p_compJson["data"]);
-        }
+    if (p_compJson.contains("data"))
+    {
+        ScriptSystem::Get().DeserializeComponent(this, p_compJson["data"]);
     }
 }

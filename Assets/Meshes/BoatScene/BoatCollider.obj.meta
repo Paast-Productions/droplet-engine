@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "displayName": "BoatCollider",
+            "guid": 4916502357044293000,
+            "loadFlags": 3,
+            "loadSettings": {
+                "generate_normals": true,
+                "join_identical_vertices": true,
+                "triangulate": true
+            },
+            "sourceName": "BoatCollider",
+            "type": 3
+        }
+    ]
+}

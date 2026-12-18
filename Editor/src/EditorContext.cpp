@@ -1,5 +1,7 @@
 #include <EditorContext.hpp>
 #include <SceneSystem/Node.hpp>
+#include <Debug/Logger.hpp>
+#include <EditorConfig.hpp>
 #include <algorithm>
 #include <filesystem>
 #include <string_view>
@@ -36,6 +38,7 @@ namespace
 EditorContext::EditorContext(Droplet::Engine &p_engine)
 	: m_engine(p_engine),
 	  m_interactionState(),
+	  m_undoRecorder(m_undoStack, m_interactionState),
 	  m_editorCameraController(m_editorCamera)
 {
 	m_editorCamera.SetFOV(75.0f);
@@ -74,6 +77,10 @@ EditorContext::~EditorContext()
 
 void EditorContext::SetActiveScene(std::string p_sceneName)
 {
+	// Cleared first, so the nodes of scenes that are about to be unloaded are released while their scenes still exist
+	m_interactionState.ClearNodeSelection();
+	ClearUndoHistory();
+
 	auto &sceneManager = m_engine.GetSceneManager();
 	auto newScene = sceneManager.GetScene(p_sceneName);
 	
@@ -244,6 +251,7 @@ void EditorContext::SaveScene(const std::string &p_filepath)
 
 void EditorContext::LoadFromFile( const std::string &p_filepath)
 {
+	ClearUndoHistory();
 	m_engine.GetSceneManager().LoadFromFile(p_filepath);
 }
 
@@ -268,7 +276,8 @@ void EditorContext::SaveNode(const std::string &p_filepath, Droplet::Scene::Node
 
 void EditorContext::LoadNodeFromFile(std::string &p_filepath, std::optional<glm::vec3> p_overridePosition)
 {
-	GetActiveScene().lock()->LoadNodeFromFile(p_filepath, p_overridePosition);
+	const std::shared_ptr<Droplet::Scene::Node> node = GetActiveScene().lock()->LoadNodeFromFile(p_filepath, p_overridePosition);
+	m_undoRecorder.RecordNodeCreated(node);
 }
 
 Scene::EditorCamera &EditorContext::GetEditorCamera()
@@ -338,6 +347,7 @@ void EditorContext::EnterPlayMode()
 	}
 
 	m_isInPlayMode = true;
+	ClearUndoHistory();
 	m_isPaused = false;
 
 	// Fetch list of currently loaded and active scenes
@@ -400,6 +410,7 @@ void EditorContext::ExitPlayMode()
 		return; // Not in play mode
 	}
 
+	ClearUndoHistory();
 	EngineFlagsOwner::SetUpdateFlags(UpdateFlags::EditorFlags);
 	m_isInPlayMode = false;
 	m_isPaused = false;
@@ -444,3 +455,96 @@ void EditorContext::ExitPlayMode()
 
 	Audio::AudioSystem::GetInstance().SetMode(false); // Notify AudioSystem
 }
+
+bool EditorContext::Undo()
+{
+	if (m_isInPlayMode)
+	{
+		return false;
+	}
+
+	// Changes still in progress become a step first, so the undo reverts them and not an older change
+	m_undoRecorder.Flush();
+
+	if (!m_undoStack.CanUndo())
+	{
+		m_undoRecorder.Reset();
+		return false;
+	}
+
+	try
+	{
+		m_undoStack.Undo();
+	}
+	catch (const std::exception &p_error)
+	{
+		m_undoStack.Clear();
+		Droplet::Debug::Log(Droplet::Debug::LogType::Error, std::string("Undo failed, the undo history was cleared: ") + p_error.what());
+	}
+
+	// Snapshots taken before the undo describe the old state, so they must not be committed afterwards
+	m_undoRecorder.Reset();
+	return true;
+}
+
+bool EditorContext::Redo()
+{
+	if (m_isInPlayMode)
+	{
+		return false;
+	}
+
+	// A change still in progress is a new change, which clears the redo history
+	m_undoRecorder.Flush();
+
+	if (!m_undoStack.CanRedo())
+	{
+		m_undoRecorder.Reset();
+		return false;
+	}
+
+	try
+	{
+		m_undoStack.Redo();
+	}
+	catch (const std::exception &p_error)
+	{
+		m_undoStack.Clear();
+		Droplet::Debug::Log(Droplet::Debug::LogType::Error, std::string("Redo failed, the undo history was cleared: ") + p_error.what());
+	}
+
+	m_undoRecorder.Reset();
+	return true;
+}
+
+void EditorContext::ClearUndoHistory()
+{
+	m_undoStack.Clear();
+	m_undoRecorder.Reset();
+}
+
+void EditorContext::BeginEditFrame()
+{
+	m_undoStack.SetMaxSteps(static_cast<std::size_t>(std::clamp(
+		EditorConfig::LoadInt("Editor.UndoSteps", UndoStepsDefault), 1, UndoStepsMax)));
+
+	if (m_isInPlayMode)
+	{
+		m_undoRecorder.Reset();
+		return;
+	}
+
+	m_undoRecorder.BeginFrame(m_inspectedNode);
+}
+
+void EditorContext::EndEditFrame()
+{
+	if (m_isInPlayMode)
+	{
+		m_undoRecorder.Reset();
+		return;
+	}
+
+	m_undoRecorder.EndFrame();
+}
+

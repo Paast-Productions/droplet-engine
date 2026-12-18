@@ -25,7 +25,8 @@
 #include <Math/Curves.hpp>
 #include <Editor/ImGuiCurve.hpp>
 #include <Core/Layer.hpp>
-#include <Core/Layer.hpp>
+#include <EditorShortcuts.hpp>
+#include <algorithm>
 
 using namespace Droplet::Editor;
 
@@ -238,6 +239,9 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 			ImGui::Shortcut(ImGuiKey_Tab, ImGuiInputFlags_RouteGlobal);
 			ImGui::Shortcut(ImGuiMod_Shift | ImGuiKey_Tab, ImGuiInputFlags_RouteGlobal);
 
+			EditorShortcuts::GetInstance().ProcessUndoShortcuts(editorContext);
+			editorContext.BeginEditFrame();
+
 			// Main toolbar
 			{
 				bool openLayoutPopup = false;
@@ -305,6 +309,49 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 							}
 
 							ImGui::EndMenu();
+						}
+
+						ImGui::EndMenu();
+					}
+
+					if (ImGui::BeginMenu("Edit"))
+					{
+						std::string undoLabel = "Undo";
+						const std::string undoName = editorContext.GetUndoStack().GetUndoName();
+						if (!undoName.empty())
+						{
+							undoLabel += ": " + undoName;
+						}
+
+						if (ImGui::MenuItem(undoLabel.c_str(), "Ctrl+Z", false, editorContext.CanUndo()))
+						{
+							editorContext.Undo();
+						}
+
+						std::string redoLabel = "Redo";
+						const std::string redoName = editorContext.GetUndoStack().GetRedoName();
+						if (!redoName.empty())
+						{
+							redoLabel += ": " + redoName;
+						}
+
+						if (ImGui::MenuItem(redoLabel.c_str(), "Ctrl+Shift+Z", false, editorContext.CanRedo()))
+						{
+							editorContext.Redo();
+						}
+
+						ImGui::Separator();
+
+						int undoSteps = EditorConfig::LoadInt("Editor.UndoSteps", EditorContext::UndoStepsDefault);
+						ImGui::SetNextItemWidth(80.0f);
+						if (ImGui::InputInt("Undo Steps", &undoSteps))
+						{
+							EditorConfig::StoreInt("Editor.UndoSteps", std::clamp(undoSteps, 1, EditorContext::UndoStepsMax));
+						}
+
+						if (ImGui::IsItemHovered())
+						{
+							ImGui::SetTooltip("How many changes can be undone. Higher values keep more history in memory.");
 						}
 
 						ImGui::EndMenu();
@@ -412,6 +459,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 							"    - Del:           Remove node\n"
 							"    - CTRL + C:      Copy node(s)\n"
 							"    - CTRL + V:      Paste node(s)\n"
+							"    - CTRL + Z:      Undo\n"
+							"    - CTRL + Shift + Z: Redo\n"
 							"    - MB5:           Snap node(s) to surface\n"
 							"    - MB5 + shift:   Snap and rotate node(s) to surface\n"
 						);
@@ -558,6 +607,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 			}
 
 			// Set the game camera to the last camera in the active scene's camera stack before rendering
+			editorContext.EndEditFrame();
 			editorContext.SetGameCamera(engine.GetSceneManager().GetMainCamera());
 
 			bool renderEditorView = 

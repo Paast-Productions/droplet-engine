@@ -37,6 +37,13 @@
 #include <CameraComponent.hpp>
 #include <MeshComponent.hpp>
 #include <PhysicsComponent.hpp>
+#include <Behaviour.hpp>
+#include <HealthComponent.hpp>
+#include <HazardComponent.hpp>
+#include <PlayerComponent.hpp>
+#include <CameraComponent.hpp>
+#include <MeshComponent.hpp>
+#include <PhysicsComponent.hpp>
 #include <CollectibleTypeComponent.hpp>
 #include <Behaviour.hpp>
 #include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
@@ -380,11 +387,11 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetID", "integer", {}},
 		{"GetTransform", "Transform", {}},
 		{"GetScene", "Scene",{} },
-		{"IsActive", "bool", {} },
-		{"IsActiveSelf", "bool", {} },
-		{"SetActiveSelf", "void", {{ "state", "bool" }} },
-		{"GetParent", "Node", {}},
-		{"GetChildren", "table", {{ "recursive", "bool", true }} },
+		{ "IsActive", "bool", {} },
+		{ "IsActiveSelf", "bool", {} },
+		{ "SetActiveSelf", "void", {{ "state", "bool" }} },
+		{ "GetParent", "Node", {}},
+		{ "GetChildren", "table", {{ "recursive", "bool", true }} },
 		{"GetCameraComponent", "CameraComponent", {}},
 		{"GetMeshComponent", "MeshComponent", {}},
 		{"GetPhysicsComponent", "PhysicsComponent", {}},
@@ -400,7 +407,7 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{"GetUIElementComponent", "UIElementComponent", {}},
 		{"GetUIButtonComponent", "UIButtonComponent", {}},
 		{"GetUIQuitComponent", "UIQuitComponent", {}},
-		{"GetPodComponent", "PodComponent",{}},
+		{ "GetPodComponent", "PodComponent",{}},
 	};
 
 	LuaBindings::m_luaClassDefinitions.push_back(classDef);

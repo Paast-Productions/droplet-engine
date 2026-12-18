@@ -966,13 +966,22 @@ namespace Droplet::Scene
             return;
         }
 
-        m_fish.clear();
-        m_bounds.clear();
-        m_path.clear();
-        m_velocities.clear();
-        ReadNodeIDs(p_compJson, "fish", m_unresolvedFishIDs);
-        ReadNodeIDs(p_compJson, "bounds", m_unresolvedBoundIDs);
-        ReadNodeIDs(p_compJson, "path", m_unresolvedPathIDs);
+        if (p_compJson.contains("fish"))
+        {
+            m_fish.clear();
+            m_velocities.clear();
+            ReadNodeIDs(p_compJson, "fish", m_unresolvedFishIDs);
+        }
+        if (p_compJson.contains("bounds"))
+        {
+            m_bounds.clear();
+            ReadNodeIDs(p_compJson, "bounds", m_unresolvedBoundIDs);
+        }
+        if (p_compJson.contains("path"))
+        {
+            m_path.clear();
+            ReadNodeIDs(p_compJson, "path", m_unresolvedPathIDs);
+        }
 
         if (p_compJson.contains("avoidanceLayerMask"))
         {
