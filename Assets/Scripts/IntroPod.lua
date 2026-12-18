@@ -54,6 +54,14 @@ function OnUpdate(dt)
     if on ~= powered then
         SetPowered(on, powered ~= nil) -- animate only a change seen while the scene runs
     end
+
+        -- the pod closes its door before it leaves; Intro is unloaded once it's gone, so check now
+    if powered and not GameFlags.IsIntroFinished() then
+        local pod = self:GetPodComponent()
+        if pod ~= nil and pod:IsLeaving() then
+            GameFlags.SetIntroFinished(true)
+        end
+    end
 end
 
 function RenderUI()

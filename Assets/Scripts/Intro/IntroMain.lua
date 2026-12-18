@@ -25,7 +25,9 @@ local function IntroSequence()
     Await.Until(MovementModifiers.GetReceivedFirstInput)
     print("Got first input, waiting...")
 
-    Await.Seconds(3.0)
+    -- TODO: black screen with text
+
+    Await.Seconds(1.0)
     MovementModifiers.SetHasControl(true)
 
     -- Don't continue until intro is done
@@ -41,6 +43,7 @@ end
 -- ==========================================================
 function OnStart()
     -- Module state survives scene reloads, so we reset it here
+    GameFlags.ResetIntro()
     MovementModifiers.ResetFirstInput()
     MovementModifiers.SetHasControl(true)
 
@@ -54,4 +57,9 @@ end
 
 function RenderUI()
     ImGui.Text("Script what runs when game is gaming but only the first time")
+end
+
+function OnDestroy()
+    -- Intro is unloaded when the pod leaves, give back control
+    MovementModifiers.SetHasControl(true)
 end

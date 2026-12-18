@@ -1289,6 +1289,7 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
 			component.TriggerDeath(drone->shared_from_this());
 		},
 		"TriggerRespawn", &Scene::PodComponent::TriggerRespawn,
+        "IsLeaving", &Scene::PodComponent::IsLeaving,
         "SetActiveSelf", &Scene::PodComponent::SetActiveSelf,
         "IsActive", &Scene::PodComponent::IsActive
     );
@@ -1305,6 +1306,7 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
 		{ "OnTransitionFromThisPod", "void",{} },
         { "TriggerDeath", "void",{{"drone","Node"}} },
         { "TriggerRespawn", "void", {} },
+        { "IsLeaving", "boolean", {} },
         { "SetActiveSelf", "void", {{"active", "boolean"}} },
         { "IsActive", "boolean", {} }
     };

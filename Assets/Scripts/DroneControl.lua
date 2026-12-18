@@ -537,6 +537,9 @@ function OnCollisionStay(dt, otherNode, info)
 end
 
 function RenderUI()
+ImGui.Text("HasControl: " .. tostring(MovementModifiers.GetHasControl()))
+ImGui.Text("DroneLock: " .. tostring(MovementModifiers.GetDroneLock()))
+    
     ImGui.Spacing()
     _, mouseSmoothTime = ImGui.DragFloat("Mouse Smoothing (s)", mouseSmoothTime, 0.005, 0.0, 0.3)
     _, acceleration = ImGui.SliderFloat("Acceleration", acceleration, 0.5, 20.0)

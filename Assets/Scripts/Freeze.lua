@@ -1,12 +1,10 @@
 
 local MovementModifiers = require("MovementModifiers")
+-- Freeze configuration
+local freezeConfig = require("FreezeConfig")
 
 local damageComp = nil
 
--- Freeze configuration
-local freezeConfig = {}
-freezeConfig.maxFreeze = 1000.0
-freezeConfig.minSpeedMultiplier = 0.8
 
 local freezeRate = 250
 local damageScaling = 10

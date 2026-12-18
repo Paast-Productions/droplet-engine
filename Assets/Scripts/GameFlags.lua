@@ -10,12 +10,18 @@ GameFlags.engineRepaired = false
 GameFlags.EndingTriggered = false
 GameFlags.GameEnd = false
 
+-- Intro
 function GameFlags.IsIntroFinished()
     return GameFlags.introFinished
 end
 
 function GameFlags.SetIntroFinished(state)
     GameFlags.introFinished = state
+end
+
+function GameFlags.ResetIntro()
+    GameFlags.powerOn = false
+    GameFlags.introFinished = false
 end
 
 function GameFlags.SetPowerOn(value)
@@ -25,6 +31,8 @@ end
 function GameFlags.IsPowerOn()
     return GameFlags.powerOn
 end
+
+-- /Intro
 
 function GameFlags.RepairEngine()
     GameFlags.engineRepaired = true

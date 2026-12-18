@@ -26,6 +26,10 @@ void PodBehaviour::PreUpdateImpl()
 		{	
 			GetSceneManager()->UnloadScene("InsideBoatScene");
 		}
+		if ((name == "Intro") && (GetSceneManager()->GetScene("IntroInsideBoatScene")))
+		{
+			GetSceneManager()->UnloadScene("IntroInsideBoatScene2");
+		}
 		m_pendingUnloadScene = {};
 	}
 
@@ -324,7 +328,6 @@ std::weak_ptr<PodComponent> PodBehaviour::GetPodInScene(const std::string &p_sce
 				playerBehaviour->TransferDroneInventoryToPlayer();
 			}
 		}
-		m_transitioningToBoat = true;
 	}
 	auto scene = GetSceneManager()->GetScene(p_sceneName);
 
@@ -426,5 +429,8 @@ void PodBehaviour::BeginTransition(const std::string& p_targetSceneName, std::we
 	}
 
 	m_targetScene = targetScene;
+	m_transitioningToBoat = (p_targetSceneName == "BoatScene");
 	m_transitionTimer = m_transitionTime; // Start the transition timer
+
+
 }
