@@ -167,7 +167,7 @@
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
-                    "drawLayer": 1,
+                    "drawLayer": 8,
                     "id": 1311,
                     "name": "Resume",
                     "transform": {
@@ -303,7 +303,7 @@
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
-                    "drawLayer": 1,
+                    "drawLayer": 8,
                     "id": 1314,
                     "name": "Keybinds",
                     "transform": {
@@ -439,7 +439,7 @@
                     ],
                     "collisionLayerMask": 1,
                     "components": [],
-                    "drawLayer": 1,
+                    "drawLayer": 8,
                     "id": 1317,
                     "name": "Quit",
                     "transform": {
@@ -832,14 +832,14 @@
     ],
     "collisionLayerMask": 1,
     "components": [],
-    "drawLayer": 1,
-    "id": 152,
+    "drawLayer": 8,
+    "id": 157,
     "name": "PauseMenu",
     "transform": {
         "position": [
-            -0.0038671493530273438,
-            -0.12955927848815918,
-            1.8882713317871094
+            -0.633054256439209,
+            -0.670964241027832,
+            2.5064029693603516
         ],
         "rotation": [
             1.0,
