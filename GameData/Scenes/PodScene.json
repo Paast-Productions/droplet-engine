@@ -55,11 +55,12 @@
                                                 "vsName": "Base.VS"
                                             },
                                             "id": 1,
-                                            "type": "MeshComponent"
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 13271,
+                                    "id": 3991,
                                     "name": "Button Up",
                                     "transform": {
                                         "position": [
@@ -118,11 +119,12 @@
                                                 "vsName": "Base.VS"
                                             },
                                             "id": 1,
-                                            "type": "MeshComponent"
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 13272,
+                                    "id": 3992,
                                     "name": "Button Down",
                                     "transform": {
                                         "position": [
@@ -170,11 +172,12 @@
                                                         ]
                                                     },
                                                     "id": 1,
-                                                    "type": "TextComponent"
+                                                    "type": "TextComponent",
+                                                    "updateWhilePaused": true
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 13274,
+                                            "id": 3994,
                                             "name": "AscendPrompt",
                                             "transform": {
                                                 "position": [
@@ -203,7 +206,8 @@
                                             "active": true,
                                             "data": null,
                                             "id": 1,
-                                            "type": "InteractableComponent"
+                                            "type": "InteractableComponent",
+                                            "updateWhilePaused": false
                                         },
                                         {
                                             "active": true,
@@ -212,11 +216,12 @@
                                                 "filepath": "PodButton.lua"
                                             },
                                             "id": 2,
-                                            "type": "ScriptComponent"
+                                            "type": "ScriptComponent",
+                                            "updateWhilePaused": false
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 13273,
+                                    "id": 3993,
                                     "name": "ButtonInteraction",
                                     "transform": {
                                         "position": [
@@ -273,11 +278,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 13270,
+                            "id": 3990,
                             "name": "Dive Panel",
                             "transform": {
                                 "position": [
@@ -335,11 +341,12 @@
                                                         "vsName": "Base.VS"
                                                     },
                                                     "id": 1,
-                                                    "type": "MeshComponent"
+                                                    "type": "MeshComponent",
+                                                    "updateWhilePaused": true
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 13277,
+                                            "id": 3997,
                                             "name": "MonitorScreen",
                                             "transform": {
                                                 "position": [
@@ -387,11 +394,12 @@
                                                                 ]
                                                             },
                                                             "id": 1,
-                                                            "type": "TextComponent"
+                                                            "type": "TextComponent",
+                                                            "updateWhilePaused": true
                                                         }
                                                     ],
                                                     "drawLayer": 1,
-                                                    "id": 13279,
+                                                    "id": 3999,
                                                     "name": "MonitorPrompt",
                                                     "transform": {
                                                         "position": [
@@ -420,7 +428,8 @@
                                                     "active": true,
                                                     "data": null,
                                                     "id": 1,
-                                                    "type": "InteractableComponent"
+                                                    "type": "InteractableComponent",
+                                                    "updateWhilePaused": false
                                                 },
                                                 {
                                                     "active": true,
@@ -429,11 +438,12 @@
                                                         "filepath": "PodMonitor.lua"
                                                     },
                                                     "id": 2,
-                                                    "type": "ScriptComponent"
+                                                    "type": "ScriptComponent",
+                                                    "updateWhilePaused": false
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 13278,
+                                            "id": 3998,
                                             "name": "InteractNode",
                                             "transform": {
                                                 "position": [
@@ -490,11 +500,12 @@
                                                 "vsName": "Base.VS"
                                             },
                                             "id": 1,
-                                            "type": "MeshComponent"
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 13276,
+                                    "id": 3996,
                                     "name": "Drone Monitor",
                                     "transform": {
                                         "position": [
@@ -553,11 +564,12 @@
                                                 "vsName": "Base.VS"
                                             },
                                             "id": 1,
-                                            "type": "MeshComponent"
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 13280,
+                                    "id": 4000,
                                     "name": "Keyboard",
                                     "transform": {
                                         "position": [
@@ -616,11 +628,12 @@
                                                 "vsName": "Base.VS"
                                             },
                                             "id": 1,
-                                            "type": "MeshComponent"
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 13281,
+                                    "id": 4001,
                                     "name": "Joystick",
                                     "transform": {
                                         "position": [
@@ -646,7 +659,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 13275,
+                            "id": 3995,
                             "name": "Drone Control",
                             "transform": {
                                 "position": [
@@ -691,11 +704,12 @@
                                                 "type": 0
                                             },
                                             "id": 2,
-                                            "type": "LightComponent"
+                                            "type": "LightComponent",
+                                            "updateWhilePaused": false
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 13283,
+                                    "id": 4003,
                                     "name": "PointLight",
                                     "transform": {
                                         "position": [
@@ -752,11 +766,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 13282,
+                            "id": 4002,
                             "name": "Pod Lamp",
                             "transform": {
                                 "position": [
@@ -813,7 +828,8 @@
                                 "vsName": "Base.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         },
                         {
                             "active": true,
@@ -836,11 +852,12 @@
                                 "shapeType": 4
                             },
                             "id": 2,
-                            "type": "PhysicsComponent"
+                            "type": "PhysicsComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 13269,
+                    "id": 3989,
                     "name": "Interior",
                     "transform": {
                         "position": [
@@ -899,7 +916,8 @@
                                 "vsName": "Base.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         },
                         {
                             "active": true,
@@ -922,11 +940,12 @@
                                 "shapeType": 4
                             },
                             "id": 2,
-                            "type": "PhysicsComponent"
+                            "type": "PhysicsComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 13284,
+                    "id": 4004,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -960,7 +979,8 @@
                                 "filepath": "PodTransitionSounds.lua"
                             },
                             "id": 1,
-                            "type": "ScriptComponent"
+                            "type": "ScriptComponent",
+                            "updateWhilePaused": false
                         },
                         {
                             "active": true,
@@ -974,11 +994,12 @@
                                 "volumeDb": -14.0
                             },
                             "id": 2,
-                            "type": "AudioPlayerComponent"
+                            "type": "AudioPlayerComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 13285,
+                    "id": 4005,
                     "name": "PodTransitionSound",
                     "transform": {
                         "position": [
@@ -1007,21 +1028,22 @@
                     "active": true,
                     "data": {
                         "bufferTime": 0.5,
-                        "deathUI": 13288,
+                        "deathUI": 4008,
                         "hasTransitionPeriod": true,
-                        "monitor": 13278,
-                        "player": 13286,
+                        "monitor": 3998,
+                        "player": 4006,
                         "reach": 1.0,
                         "targetSceneName": "BoatScene",
                         "timeToCloseDoor": 0.5,
                         "timeToOpenDoor": 2.0
                     },
                     "id": 1,
-                    "type": "PodComponent"
+                    "type": "PodComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 1,
-            "id": 13268,
+            "id": 3988,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -1079,10 +1101,11 @@
                                     2560,
                                     1440
                                 ],
-                                "targetId": 6355580499842402082
+                                "targetId": 1730168237848811191
                             },
                             "id": 1,
-                            "type": "CameraComponent"
+                            "type": "CameraComponent",
+                            "updateWhilePaused": true
                         },
                         {
                             "active": true,
@@ -1091,11 +1114,12 @@
                                 "filepath": "CameraController.lua"
                             },
                             "id": 2,
-                            "type": "ScriptComponent"
+                            "type": "ScriptComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 13287,
+                    "id": 4007,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -1127,7 +1151,8 @@
                         "filepath": "PlayerController.lua"
                     },
                     "id": 5,
-                    "type": "ScriptComponent"
+                    "type": "ScriptComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
@@ -1150,7 +1175,8 @@
                         "shapeType": 7
                     },
                     "id": 6,
-                    "type": "PhysicsComponent"
+                    "type": "PhysicsComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
@@ -1164,7 +1190,8 @@
                         "volumeDb": 0.0
                     },
                     "id": 7,
-                    "type": "AudioPlayerComponent"
+                    "type": "AudioPlayerComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
@@ -1173,11 +1200,12 @@
                         "filepath": "PlayerInteraction.lua"
                     },
                     "id": 8,
-                    "type": "ScriptComponent"
+                    "type": "ScriptComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 1,
-            "id": 13286,
+            "id": 4006,
             "name": "Player",
             "transform": {
                 "position": [
@@ -1225,11 +1253,12 @@
                                 ]
                             },
                             "id": 2,
-                            "type": "TextComponent"
+                            "type": "TextComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 13289,
+                    "id": 4009,
                     "name": "ConnectionLostText",
                     "transform": {
                         "position": [
@@ -1274,11 +1303,12 @@
                                 ]
                             },
                             "id": 2,
-                            "type": "TextComponent"
+                            "type": "TextComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 13290,
+                    "id": 4010,
                     "name": "RetrievingDroneText",
                     "transform": {
                         "position": [
@@ -1337,11 +1367,12 @@
                                 "vsName": ""
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 13291,
+                    "id": 4011,
                     "name": "DeathBackground",
                     "transform": {
                         "position": [
@@ -1386,11 +1417,12 @@
                                 ]
                             },
                             "id": 2,
-                            "type": "TextComponent"
+                            "type": "TextComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 13292,
+                    "id": 4012,
                     "name": "ConnectionLost1Text",
                     "transform": {
                         "position": [
@@ -1408,6 +1440,50 @@
                             0.9999998211860657,
                             1.0,
                             1.000000238418579
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 0,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "busName": "Master",
+                                "looping": true,
+                                "pitch": 1.0,
+                                "soundGuid": 9086144925519797412,
+                                "startTimeSeconds": 0.0,
+                                "stereoPan": 0.0,
+                                "volumeDb": -10.0
+                            },
+                            "id": 2,
+                            "type": "AudioPlayerComponent",
+                            "updateWhilePaused": false
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 4013,
+                    "name": "StaticAudio",
+                    "transform": {
+                        "position": [
+                            0.0,
+                            0.0,
+                            -0.0
+                        ],
+                        "rotation": [
+                            1.4081564359003096e-06,
+                            0.0,
+                            1.0,
+                            0.0
+                        ],
+                        "scale": [
+                            0.999997615814209,
+                            1.0,
+                            0.999997615814209
                         ]
                     },
                     "worldSpace": false
@@ -1455,7 +1531,8 @@
                         "targetId": 7982032041842968993
                     },
                     "id": 1,
-                    "type": "CameraComponent"
+                    "type": "CameraComponent",
+                    "updateWhilePaused": true
                 },
                 {
                     "active": true,
@@ -1464,11 +1541,12 @@
                         "filepath": "DeathScreen.lua"
                     },
                     "id": 3,
-                    "type": "ScriptComponent"
+                    "type": "ScriptComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 16,
-            "id": 13288,
+            "id": 4008,
             "name": "DeathScreen",
             "transform": {
                 "position": [
