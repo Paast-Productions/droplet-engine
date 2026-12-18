@@ -5,9 +5,34 @@
 using namespace Droplet::Editor;
 using namespace Droplet::Scene;
 
-void InteractionState::SelectNode(const std::weak_ptr<Node> &p_node, bool p_clearFirst)
+void InteractionState::SelectNode(std::weak_ptr<Node> p_node, bool p_clearFirst, bool p_selectOwningPrefabFirst)
 {
-    if (p_node.expired() || IsNodeSelected(p_node))
+    if (p_node.expired())
+    {
+        return;
+    }
+
+	if (p_selectOwningPrefabFirst)
+	{
+        // Check parents recursively and instead select the first prefab found if any.
+		// If the owning prefab is already selected, select the node itself instead.
+
+        std::weak_ptr<Node> owningPrefab = p_node.lock()->GetParent();
+		while (!owningPrefab.expired())
+		{
+			if (owningPrefab.lock()->IsPrefab())
+			{
+			    if (!IsNodeSelected(owningPrefab))
+				    p_node = owningPrefab;
+
+				break;
+			}
+
+			owningPrefab = owningPrefab.lock()->GetParent();
+		}
+	}
+
+    if (IsNodeSelected(p_node))
     {
         return;
     }
