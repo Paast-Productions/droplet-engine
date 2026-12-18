@@ -24,6 +24,14 @@ local braking = 6.0          -- input opposes current motion: turning around
 
 local moveSpeed = 0.0
 
+-- Engine Audio
+local engineSound = nil
+local enginePitchMin = 0.90     -- Pitch when starting from a stop / idling
+local enginePitchMax = 1.20     -- Pitch at full throttle
+local engineRampUpTime = 0.6    -- Seconds to pitch from idle to full
+local engineRampDownTime = 0.3  -- Seconds to spin back down
+local engineThrottle = 0.0      -- Smoothed 0.0 -> 1.0 value
+
 -- Pulse jet settings
 local pulseKey = Key.SHIFT
 local minPulseCooldown = 1.0         -- cooldown after a tap
@@ -397,6 +405,34 @@ function UpdateMovement(dt)
     local targetSpeed = GLM.V3Length(targetVelocity)
     local currentSpeed = GLM.V3Length(velocity)
 
+    -- Engine sound pitch & playback
+    if engineSound ~= nil then
+        -- Desired throttle based on input (also eases down while charging pulse jet)
+        local desiredThrottle = 0.0
+        if targetSpeed > 0.0 then
+            desiredThrottle = math.min(inputLength * chargeMovementMultiplier, 1.0)
+        end
+
+        -- Smoothly ramp throttle over engineRampUpTime / engineRampDownTime
+        if engineThrottle < desiredThrottle then
+            local step = dt / math.max(engineRampUpTime, 0.01)
+            engineThrottle = math.min(engineThrottle + step, desiredThrottle)
+        else
+            local step = dt / math.max(engineRampDownTime, 0.01)
+            engineThrottle = math.max(engineThrottle - step, desiredThrottle)
+        end
+
+        local pitch = enginePitchMin + (enginePitchMax - enginePitchMin) * engineThrottle
+        engineSound:SetPitch(pitch)
+
+        -- Start immediately on input, and wait until spin-down finishes before stopping
+        if desiredThrottle > 0.0 and not engineSound:IsPlaying() then
+            engineSound:Play()
+        elseif desiredThrottle <= 0.0 and engineThrottle <= 0.001 and engineSound:IsPlaying() then
+            engineSound:Stop()
+        end
+    end
+
     -- Pick the rate depending on the situation.
     local rate = effectiveDeceleration
 
@@ -482,6 +518,11 @@ function OnStart()
     pulseFailSound = self:GetAudioPlayer("DronePulseFail")
     if pulseFailSound == nil then
         print("Unable to find DronePulseFail sound (DroneControl.lua)")
+    end
+
+    engineSound = self:GetAudioPlayer("DroneEngine")
+    if engineSound == nil then
+        print("Unable to find DroneEngine sound (DroneControl.lua)")
     end
 
     MovementModifiers.SetPulseClogged(false)
