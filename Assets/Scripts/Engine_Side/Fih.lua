@@ -7,6 +7,8 @@ local suctionSystem = require("SuctionSystem")
 local trans = nil
 local ffi = require("ffi")
 
+local registered = false
+
 --ffi.cdef [[
 --double sin(double x);
 --double cos(double x);
@@ -233,6 +235,11 @@ function OnStart()
 end
 
 function OnUpdate(dt)
+
+    --HACK
+    if not registered then
+        suctionSystem.RegisterCollectible(self)
+    end 
 
     local pos = trans:GetPosition(TransformSpace.World)
     fishX = pos.x

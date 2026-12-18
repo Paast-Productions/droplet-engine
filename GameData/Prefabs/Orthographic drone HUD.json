@@ -18,7 +18,6 @@
                                 ],
                                 "flashTextureDisplatyName": "",
                                 "flashTextureGUID": 0,
-                                "fragmentShaderGUID": 0,
                                 "pivotpoint": 3,
                                 "scale": [
                                     1.0,
@@ -74,14 +73,13 @@
                                 ],
                                 "flashTextureDisplatyName": "HpFlashColor",
                                 "flashTextureGUID": 8650739844136696941,
-                                "fragmentShaderGUID": 0,
                                 "pivotpoint": 3,
                                 "scale": [
                                     1.0,
                                     1.0
                                 ],
                                 "size": [
-                                    1.0,
+                                    0.8873889446258545,
                                     1.0
                                 ],
                                 "textureDisplatyName": "redForeground",
@@ -128,7 +126,18 @@
                 }
             ],
             "collisionLayerMask": 1,
-            "components": [],
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "data": "",
+                        "filepath": ""
+                    },
+                    "id": 1,
+                    "type": "ScriptComponent",
+                    "updateWhilePaused": false
+                }
+            ],
             "drawLayer": 8,
             "id": 8994,
             "name": "HP bar",
@@ -165,15 +174,15 @@
                             "data": {
                                 "alignment": 0,
                                 "anchor": 0,
-                                "displayText": "6°C",
+                                "displayText": "103°C",
                                 "emSize": 2.2200000286102295,
                                 "fontGUID": 4747963063066069149,
                                 "lineHeight": 1.0,
                                 "spacing": 1.0,
                                 "textColor": [
-                                    0.8999999761581421,
-                                    0.8999999761581421,
-                                    0.8999999761581421,
+                                    0.800000011920929,
+                                    0.0,
+                                    0.0,
                                     1.0
                                 ]
                             },
@@ -229,7 +238,6 @@
                                 ],
                                 "flashTextureDisplatyName": "",
                                 "flashTextureGUID": 0,
-                                "fragmentShaderGUID": 0,
                                 "pivotpoint": 3,
                                 "scale": [
                                     1.0,
@@ -301,7 +309,7 @@
             "active": true,
             "children": [
                 {
-                    "active": true,
+                    "active": false,
                     "children": [
                         {
                             "active": true,
@@ -367,7 +375,6 @@
                                         ],
                                         "flashTextureDisplatyName": "",
                                         "flashTextureGUID": 0,
-                                        "fragmentShaderGUID": 0,
                                         "pivotpoint": 6,
                                         "scale": [
                                             1.0,
@@ -2530,7 +2537,7 @@
                                     "data": {
                                         "alignment": 0,
                                         "anchor": 0,
-                                        "displayText": "Items: 1x",
+                                        "displayText": "Items: 0x",
                                         "emSize": 0.5,
                                         "fontGUID": 4747963063066069149,
                                         "lineHeight": 1.0,
@@ -2594,7 +2601,6 @@
                                         ],
                                         "flashTextureDisplatyName": "",
                                         "flashTextureGUID": 0,
-                                        "fragmentShaderGUID": 0,
                                         "pivotpoint": 3,
                                         "scale": [
                                             1.0,
@@ -2700,7 +2706,6 @@
                                         ],
                                         "flashTextureDisplatyName": "",
                                         "flashTextureGUID": 0,
-                                        "fragmentShaderGUID": 0,
                                         "pivotpoint": 3,
                                         "scale": [
                                             1.0,
@@ -2825,7 +2830,6 @@
                                         ],
                                         "flashTextureDisplatyName": "",
                                         "flashTextureGUID": 0,
-                                        "fragmentShaderGUID": 0,
                                         "pivotpoint": 3,
                                         "scale": [
                                             1.0,
@@ -2997,7 +3001,6 @@
                                 ],
                                 "flashTextureDisplatyName": "",
                                 "flashTextureGUID": 0,
-                                "fragmentShaderGUID": 0,
                                 "pivotpoint": 4,
                                 "scale": [
                                     1.0,
@@ -3053,7 +3056,6 @@
                                 ],
                                 "flashTextureDisplatyName": "",
                                 "flashTextureGUID": 0,
-                                "fragmentShaderGUID": 0,
                                 "pivotpoint": 4,
                                 "scale": [
                                     1.0,
@@ -3109,7 +3111,6 @@
                                 ],
                                 "flashTextureDisplatyName": "",
                                 "flashTextureGUID": 0,
-                                "fragmentShaderGUID": 0,
                                 "pivotpoint": 4,
                                 "scale": [
                                     1.0,
@@ -3165,7 +3166,6 @@
                                 ],
                                 "flashTextureDisplatyName": "",
                                 "flashTextureGUID": 0,
-                                "fragmentShaderGUID": 0,
                                 "pivotpoint": 4,
                                 "scale": [
                                     1.0,
@@ -3221,7 +3221,6 @@
                                 ],
                                 "flashTextureDisplatyName": "",
                                 "flashTextureGUID": 0,
-                                "fragmentShaderGUID": 0,
                                 "pivotpoint": 4,
                                 "scale": [
                                     1.0,
@@ -3371,7 +3370,6 @@
                                         ],
                                         "flashTextureDisplatyName": "",
                                         "flashTextureGUID": 0,
-                                        "fragmentShaderGUID": 0,
                                         "pivotpoint": 3,
                                         "scale": [
                                             1.0,
@@ -3544,7 +3542,6 @@
                                 ],
                                 "flashTextureDisplatyName": "",
                                 "flashTextureGUID": 0,
-                                "fragmentShaderGUID": 0,
                                 "pivotpoint": 4,
                                 "scale": [
                                     1.0,
@@ -3726,7 +3723,7 @@
                     "orthographicHeight": 4.0,
                     "planes": [
                         0.10000000149011612,
-                        100.0
+                        10.0
                     ]
                 },
                 "clearColor": [
@@ -3736,7 +3733,7 @@
                     0.0
                 ],
                 "debugDraw": false,
-                "drawLayerMask": 24,
+                "drawLayerMask": 8,
                 "overlayCameras": [],
                 "postEffects": [
                     {
@@ -3749,7 +3746,7 @@
                     1920,
                     1080
                 ],
-                "targetId": 8875195645565811900
+                "targetId": 7861988778256650172
             },
             "id": 1,
             "type": "CameraComponent",
@@ -3791,25 +3788,25 @@
             "updateWhilePaused": true
         }
     ],
-    "drawLayer": 16,
-    "id": 1845,
+    "drawLayer": 8,
+    "id": 3677,
     "name": "Orthographic drone HUD",
     "transform": {
         "position": [
-            -149.2946014404297,
-            -36.16086196899414,
-            -126.2366943359375
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
-            0.9936181306838989,
-            -0.07968084514141083,
-            -0.0795828253030777,
-            0.006382066290825605
+            1.0,
+            0.0,
+            0.0,
+            0.0
         ],
         "scale": [
-            0.09999944269657135,
-            0.09999960660934448,
-            0.09999912232160568
+            0.10000002384185791,
+            0.10000002384185791,
+            0.10000002384185791
         ]
     },
     "worldSpace": false

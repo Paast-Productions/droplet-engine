@@ -7,8 +7,9 @@ local Flags = { updated = false }
 
 local diveSite = currentScene.GetCurrentScene()
 local Nav = nil
-local Meshes = {0, 0, 0, 0}
+local Meshes = {0, 0}
 local Text = {0, 0, 0}
+local Pins = {0, 0, 0}
 
 function OnStart()
     InteractableSystem.RegisterInteractable(self)
@@ -20,8 +21,6 @@ function OnStart()
         return
     end
 
-    print("OnStart - " .. diveSite)
-
     local Children = self:GetChildren()
 
     for _, value in ipairs(Children) do
@@ -31,19 +30,24 @@ function OnStart()
             Meshes[1]:SetActiveSelf(true)
         end
 
-        if (value:GetName() == "Mesh Divesite 1") then
+        if (value:GetName() == "Mesh Base") then
             Meshes[2] = value
             Meshes[2]:SetActiveSelf(false)
         end
 
-        if (value:GetName() == "Mesh Divesite 2") then
-            Meshes[3] = value
-            Meshes[3]:SetActiveSelf(false)
+        if (value:GetName() == "Mesh Divesite 1 Pin") then
+            Pins[1] = value
+            Pins[1]:SetActiveSelf(false)
         end
 
-        if (value:GetName() == "Mesh Divesite 3") then
-            Meshes[4] = value
-            Meshes[4]:SetActiveSelf(false)
+        if (value:GetName() == "Mesh Divesite 2 Pin") then
+            Pins[2] = value
+            Pins[2]:SetActiveSelf(false)
+        end
+
+        if (value:GetName() == "Mesh Divesite 3 Pin") then
+            Pins[3] = value
+            Pins[3]:SetActiveSelf(false)
         end
 
         if (value:GetName() == "Text Divesite 1") then
@@ -73,7 +77,6 @@ function OnStart()
 end
 
 function OnUpdate()
-    --print(diveSite)
 
     Nav = self:GetNavComponent()
     if Nav == nil then
@@ -82,7 +85,6 @@ function OnUpdate()
     end
 
     if (GameFlags.GetEngineRepairStatus() == true and Flags.updated == false) then
-        print("OnUpdate (InLoop) - " .. diveSite)
         diveSite = currentScene.GetCurrentScene()
         Flags.updated = true
 
@@ -103,22 +105,33 @@ function OnDestroy()
 end
 
 function SelectedScene() 
+
+    for _, value in ipairs(Meshes) do
+        value:SetActiveSelf(false)
+    end
+
+    if GameFlags.GetEngineRepairStatus() == false then
+        Meshes[1]:SetActiveSelf(true)
+        return
+    end
+    
+    Meshes[2]:SetActiveSelf(true)
+
+    for _, value in ipairs(Pins) do
+        value:SetActiveSelf(false)
+    end
+
+    Pins[diveSite]:SetActiveSelf(true)
+
     if diveSite == 1 then
         Nav:SetTargetSceneName("Divesite1")
     elseif diveSite == 2 then
         Nav:SetTargetSceneName("Divesite2")
     elseif diveSite == 3 then
-        Nav:SetTargetSceneName("Divesite3")
+       Nav:SetTargetSceneName("Divesite3")
     end
 
-    for _, value in ipairs(Meshes) do
-        value:SetActiveSelf(false)
-    end
-    if GameFlags.GetEngineRepairStatus() == false then
-        Meshes[diveSite]:SetActiveSelf(true)
-    else
-        Meshes[diveSite + 1]:SetActiveSelf(true)
-    end
+
 end
 
 function OnTrigger(dt, node)
@@ -137,8 +150,6 @@ function OnTrigger(dt, node)
     if pb == nil then
         return
     end
-
-    print(diveSite)
 
     if diveSite < 3 then
         diveSite = diveSite + 1
