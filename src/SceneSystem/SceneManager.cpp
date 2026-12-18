@@ -378,10 +378,8 @@ std::vector<Droplet::Common::CameraRenderData> SceneManager::GetRenderData()
         ++it;
     }
 
-	// Sort the render views by priority (highest priority first)
-	std::sort(renderViews.begin(), renderViews.end(), [](const CameraRenderData &a, const CameraRenderData &b) {
-		return a.priority > b.priority;
-	});
+	// Sort the render views by priority (lowest priority first)
+    std::ranges::stable_sort(renderViews, {}, &CameraRenderData::priority);
 
     return renderViews;
 }
@@ -721,6 +719,9 @@ std::vector<std::shared_ptr<Behaviour>> SceneManager::GetBehaviours() const
 
 std::weak_ptr<CameraComponent> SceneManager::GetMainCamera() const
 {
+    // Only valid between SceneManager::PrepareRender(), set by Update(), and PostRender()
+    // This means it returns empty if called from a node/behaviour/script Update func
+    
 	std::shared_ptr<CameraComponent> mainCamera = nullptr;
 	for (const auto &sceneWeak : m_activeScenes)
 	{

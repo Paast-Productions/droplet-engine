@@ -6,24 +6,43 @@
 #include <GameInput.hpp>
 #include <chrono>
 
-const glm::vec2 C_INITSIZE = { 1280, 720 };
+namespace
+{
+    struct SceneConfig
+    {
+        const char * path{nullptr};
+        const char * name{nullptr};
+    };
+
+    struct GameConfig
+    {
+        static constexpr int C_WIDTH = 1280; 
+        static constexpr int C_HEIGHT = 720;
+
+        Droplet::EngineConfig engineConfig{
+            .WindowConfig = {
+                .title = "D.R.O.N.E.",
+                .width =  C_WIDTH,
+                .height = C_HEIGHT
+            },
+            .UpdateFlags = Droplet::UpdateFlags::EditorFlags
+        };
+        const char * scriptsPath = ROOT_PATH "/Assets/Scripts";
+        SceneConfig startScene = {
+            .path = ROOT_PATH "/GameData/Scenes/BoatScene.json",
+            .name = "BoatScene"
+        };
+
+        const Droplet::UpdateFlags updateFlags = Droplet::UpdateFlags::GameFlags;
+    } g_Config{};
+}
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 {
     // TODO: (DEBUG) Check if Tracy is enabled and if so, sleep for a few seconds to allow the profiler to connect before starting the engine
     ZoneScopedN("Game"); // NOTE: Scoped Tracy calls should almost always be on the first line of their scope
 
-    glm::vec2 windowSize = C_INITSIZE;
-
-    Droplet::EngineConfig config{
-        .WindowConfig = {
-            .title = "D.R.O.N.E.",
-            .width = static_cast<int>(windowSize.x),
-            .height = static_cast<int>(windowSize.y)
-        },
-        .UpdateFlags = Droplet::UpdateFlags::EditorFlags
-    };
-    Droplet::Engine engine(config);
+    Droplet::Engine engine(g_Config.engineConfig);
 
     SDL_Window *wnd = engine.GetWindow();
     if (!wnd)
@@ -33,12 +52,10 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 
     bool run = true;
 
-    // Set the script path for where the engine will look for scripts.
-    Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/src/Scripts");
+    // Set the script path for where the engine will look for scripts
+    Droplet::Script::ScriptSystem::Get().SetScriptPath(g_Config.scriptsPath);
 
-    auto boatScene = engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/BoatScene.json");/*
-    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/InsideBoatScene.json");
-    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/PodScene.json");*/
+    auto boatScene = engine.GetSceneManager().LoadFromFile(g_Config.startScene.path);
 
 	int timeAccumulator = 0;
     while (!boatScene.lock()->AreResourcesLoaded())
@@ -52,7 +69,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
         }
     }
 
-    engine.GetSceneManager().ActivateScene("BoatScene");
+    engine.GetSceneManager().ActivateScene(g_Config.startScene.name);
 
     //Do one update without game flags set to prevent physics components landing at (0,0,0)
     switch (engine.Update())
@@ -70,9 +87,8 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
         break;
     }
 
-    Droplet::EngineFlagsOwner::SetUpdateFlags(Droplet::UpdateFlags::GameFlags | Droplet::UpdateFlags::PlayModeFlags);
-
-    bool mouseLock = true;
+    Droplet::EngineFlagsOwner::SetUpdateFlags(g_Config.updateFlags);
+    
     bool fullscreen = true;
 
     // game gets control of the cursor
@@ -80,6 +96,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
     Droplet::GameInput::Get().SetGameCursorLocked(true);
     
     SDL_SetWindowFullscreen(wnd, fullscreen);
+    
 
     FrameMark;
 
@@ -103,9 +120,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
             break;
         }
 
-        std::vector<Droplet::Common::CameraRenderData> cameras = engine.GetSceneManager().GetRenderData();
-
-        switch (engine.Render(cameras))
+        switch (engine.Render())
         {
         case Droplet::DROPLET_RETURNTYPE::OK:
             break;

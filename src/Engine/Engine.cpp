@@ -482,10 +482,16 @@ DROPLET_RETURNTYPE Engine::Update()
 
         GameInput::Get().ProcessEvent(event);
     }
+    
 
     // Scenesystem
     m_sceneManager.Update();
 
+    #ifndef _EDITOR
+        FitMainCameraToSwapchain(); // scene manager populates its render cameras in the update loop
+                                    // ideally we would resize before it, but GetMainCamera is empty
+                                    // so this way we sync but lag one frame on octree culling.
+    #endif
     // ResourceManager
 
     ResourceManager::GetInstance().Update();
@@ -495,6 +501,32 @@ DROPLET_RETURNTYPE Engine::Update()
     return DROPLET_RETURNTYPE::OK;
 }
 
+
+#ifndef _EDITOR
+void Engine::FitMainCameraToSwapchain()
+{
+    const vk::Extent2D extent = m_renderer.SwapchainExtent();
+    const glm::ivec2 size{ static_cast<int>(extent.width), static_cast<int>(extent.height) };
+    const std::shared_ptr<Scene::CameraComponent> camera = m_sceneManager.GetMainCamera().lock();
+    if (!camera || size.x <= 0 || size.y <= 0)
+    {
+        return;
+    }
+    
+    camera->SetResolution(size);
+    // resize overlays to match
+    for (const std::weak_ptr<Scene::Node>& overlay : camera->GetOverlayCameras())
+    {
+        const std::shared_ptr<Scene::Node> node = overlay.lock();
+        if (const auto overlayCamera = node ? node->GetComponent<Scene::CameraComponent>() : nullptr)
+        {
+            overlayCamera->SetResolution(size);
+        }
+    }
+}
+#endif
+
+
 void Engine::BeginFrame()
 {
 #ifdef _EDITOR
@@ -502,7 +534,7 @@ void Engine::BeginFrame()
 #endif
 }
 
-DROPLET_RETURNTYPE Engine::Render(std::span<const Common::CameraRenderData> p_cameras)
+DROPLET_RETURNTYPE Engine::Render(std::span<const Common::CameraRenderData> p_extraCameras)
 {
     using namespace Droplet::Graphics;
     ZoneScopedC(tracy::Color::SkyBlue1)
@@ -512,14 +544,14 @@ DROPLET_RETURNTYPE Engine::Render(std::span<const Common::CameraRenderData> p_ca
     LoadDefaultShader(m_defaultVertexShader, "Base.VS");
     LoadDefaultShader(m_defaultFragmentShader, "Base.FS");
 
-    Render::RenderWorld world{
+    Render::RenderWorld world {
         .cameras = m_sceneManager.GetRenderData(),
         .defaultVertexShader = m_defaultVertexShader.GetGUID(),
         .defaultFragmentShader = m_defaultFragmentShader.GetGUID(),
         .time = Time::Get().GetRuntime(), // seconds since start, for shaders
         .lights = m_sceneManager.GetLightData()
     };
-    world.cameras.insert(world.cameras.end(), p_cameras.begin(), p_cameras.end());
+    world.cameras.insert(world.cameras.end(), p_extraCameras.begin(), p_extraCameras.end());
 
     // DebugDraw's meshes, in the cameras that show debug drawing
     const std::vector<std::shared_ptr<const Common::DynamicMeshData>> debugMeshes = Graphics::Debug::DebugDraw::GetFrameMeshes();

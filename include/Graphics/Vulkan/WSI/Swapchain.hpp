@@ -70,7 +70,7 @@ namespace Droplet::Graphics::Vulkan
          * @throws std::runtime_error if the window is 0 x 0
          * @throws vk::SystemError if creation fails
          */
-        explicit Swapchain(const Context& context);
+        explicit Swapchain(const Context& context, bool vsync = false);
         ~Swapchain() = default;
 
         // no copy, no move
@@ -142,6 +142,14 @@ namespace Droplet::Graphics::Vulkan
         /// @brief Increments on every (re)creation; the first swapchain is generation 1.
         [[nodiscard]] std::uint64_t GetGeneration() const noexcept { return m_generation; }
 
+        // vsync
+        
+        /// @brief true to turn on, false for off. Off by default
+        void SetVSync(bool p_sync){ m_vsync = p_sync; }
+        /// @brief Gets the state of vsync
+        /// @return True if on, false if off
+        [[nodiscard]] bool UsingVSync() const noexcept { return m_vsync; }
+
     private:
         /// @brief Chooses the settings, creates the swapchain (replacing the current one, if any), then a view and a
         ///        render-finished semaphore per image.
@@ -162,6 +170,7 @@ namespace Droplet::Graphics::Vulkan
         vk::SurfaceFormatKHR m_surfaceFormat{};
         vk::Extent2D m_extent{};
         vk::PresentModeKHR m_presentMode{vk::PresentModeKHR::eFifo};
+        bool m_vsync {false};
 
         // dependency order top to bottom
         vk::raii::SwapchainKHR m_swapchain{nullptr};       ///< Never null after construction.

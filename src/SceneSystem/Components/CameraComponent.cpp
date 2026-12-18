@@ -715,6 +715,11 @@ void CameraComponent::SetResolution(glm::ivec2 p_resolution)
         throw std::invalid_argument("Resolution must be greater than zero.");
     }
 
+    if(p_resolution == m_resolution)
+    {
+        return; // skip
+    }
+
     m_resolution = p_resolution;
     m_camera.SetAspect(static_cast<float>(p_resolution.x) / static_cast<float>(p_resolution.y));
     m_dirty = true;

@@ -62,9 +62,10 @@ namespace Droplet
        /// @brief Starts the ImGui frame; call before any ImGui window
        void BeginFrame();
 
-       /// @brief Renders the scene's cameras and `p_cameras` (the editor's), then the ImGui frame
-       [[nodiscard]] DROPLET_RETURNTYPE Render(std::span<const Common::CameraRenderData> p_cameras);
-
+       /// @brief Renders the scene's cameras and any extra cameras/render data.
+       /// @param p_extraCameras Cameras that the scene manager would not be aware of, such as Editor window cameras
+       [[nodiscard]] DROPLET_RETURNTYPE Render(std::span<const Common::CameraRenderData> p_extraCameras = {});
+       
        /// @brief Adds an event listener that will be called when an SDL event is polled.
        /// @param p_listener The event listener to add.
        void AddEventListener(const EventListener &p_listener) { m_eventListeners.push_back(p_listener); }
@@ -123,5 +124,10 @@ namespace Droplet
 
        /// @brief Registers all components owned by the engine.
        void RegisterComponents();
+
+       #ifndef _EDITOR
+       /// Resizes the highest priority camera and its overlays to match the swapchain's image dimensions
+       void FitMainCameraToSwapchain();
+      #endif
     };
 }

@@ -28,216 +28,224 @@
 #include <EditorShortcuts.hpp>
 #include <algorithm>
 
+#include <cstdio> // imgui and lua uses this for printouts
+
 using namespace Droplet::Editor;
 
 const glm::vec2 C_INITSIZE = { 1280, 720 };
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 {
-	// TODO: (DEBUG) Check if Tracy is enabled and if so, sleep for a few seconds to allow the profiler to connect before starting the engine
-	ZoneScopedN("Editor"); // NOTE: Scoped Tracy calls should almost always be on the first line of their scope
-
-	glm::vec2 windowSize = EditorConfig::LoadVec2("Editor.WindowSize", C_INITSIZE);
-
-	ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
-
-	Droplet::EngineConfig config{
-		.WindowConfig = {
-			.title = "Droplet Editor",
-			.width = static_cast<int>(windowSize.x),
-			.height = static_cast<int>(windowSize.y)
-		},
-		.UpdateFlags = Droplet::UpdateFlags::EditorFlags
-	};
-	Droplet::Engine engine(config);
-
-	SDL_Window *wnd = engine.GetWindow();
-	if (!wnd)
+	try
 	{
-		return 1;
-	}
+		// TODO: (DEBUG) Check if Tracy is enabled and if so, sleep for a few seconds to allow the profiler to connect before starting the engine
+		ZoneScopedN("Editor"); // NOTE: Scoped Tracy calls should almost always be on the first line of their scope
 
-	// Setup SDL polling listener (the engine passes every event to ImGui first)
-	engine.AddEventListener([](SDL_Event &event)
-	{
-		// Window state event callback
-		if (event.type == SDL_EVENT_WINDOW_RESIZED)
+		// Print immediately instead of buffering, so Lua print() output shows up as it happens instead of when we print in c++
+		std::setvbuf(stdout, nullptr, _IONBF, 0);
+		std::setvbuf(stderr, nullptr, _IONBF, 0);
+
+		glm::vec2 windowSize = EditorConfig::LoadVec2("Editor.WindowSize", C_INITSIZE);
+
+		ImVec4 clear_color = ImVec4(0.45f, 0.55f, 0.60f, 1.00f);
+
+		Droplet::EngineConfig config{
+			.WindowConfig = {
+				.title = "Droplet Editor",
+				.width = static_cast<int>(windowSize.x),
+				.height = static_cast<int>(windowSize.y)
+			},
+			.UpdateFlags = Droplet::UpdateFlags::EditorFlags
+		};
+		Droplet::Engine engine(config);
+
+		SDL_Window *wnd = engine.GetWindow();
+		if (!wnd)
 		{
-			int width = event.window.data1;
-			int height = event.window.data2;
-			EditorConfig::StoreVec2("Editor.WindowSize", glm::vec2(width, height));
-			return;
+			return 1;
 		}
 
-		if (event.type == SDL_EVENT_WINDOW_MAXIMIZED)
+		// Setup SDL polling listener (the engine passes every event to ImGui first)
+		engine.AddEventListener([](SDL_Event &event)
 		{
-			EditorConfig::StoreBool("Editor.WindowMaximized", true);
-			return;
-		}
-
-		if (event.type == SDL_EVENT_WINDOW_RESTORED)
-		{
-			EditorConfig::StoreBool("Editor.WindowMaximized", false);
-			return;
-		}
-	});
-
-	// --- Font Setup ---
-	float baseFontSize = 13.0f; // This should match the size of our default font
-
-	ImGuiIO io = ImGui::GetIO();
-	ImFontConfig baseConfig;
-	baseConfig.SizePixels = baseFontSize;
-	io.Fonts->AddFontDefault(&baseConfig);
-
-	ImFontConfig iconsConfig;
-	iconsConfig.MergeMode = true;
-	iconsConfig.PixelSnapH = true;
-	iconsConfig.GlyphOffset = ImVec2(0.0f, 3.0f);
-	static const ImWchar iconsRanges[] = {ICON_MIN_LC, ICON_MAX_16_LC, 0};
-	io.Fonts->AddFontFromFileTTF(ROOT_PATH "/Editor/Fonts/lucide.ttf", baseFontSize, &iconsConfig, iconsRanges);
-	
-
-	for (const auto& dirEntry : std::filesystem::recursive_directory_iterator(ROOT_PATH "/Editor/Fonts/"))
-	{
-		if (dirEntry.path().extension() == ".ttf" && dirEntry.path().filename().generic_string() != "lucide.ttf")
-		{
-			io.Fonts->AddFontFromFileTTF(dirEntry.path().generic_string().c_str());   
-		}
-	}
-	
-	// ------
-
-	// Restore window maximized state
-	{
-		bool isMaximized = EditorConfig::LoadBool("Editor.WindowMaximized", false);
-
-		if (isMaximized)
-		{
-			SDL_MaximizeWindow(wnd);
-		}
-	}
-
-	// Setup default ImGui Layout
-	{
-		std::string currLayout = EditorConfig::LoadString("Editor.Layout", "Default");
-
-		try
-		{
-			UIStyle::LoadLayout(currLayout);
-		}
-		catch (...)
-		{
-			if (currLayout != "Default")
+			// Window state event callback
+			if (event.type == SDL_EVENT_WINDOW_RESIZED)
 			{
-				UIStyle::LoadLayout("Default");
-			}
-		}
-	}
-
-	// Setup default ImGui style
-	{
-		std::string currStyle = EditorConfig::LoadString("Editor.Style", "Default");
-
-		try
-		{
-			UIStyle::LoadStyle(currStyle);
-		}
-		catch (...)
-		{
-			if (currStyle != "Default")
-			{
-				UIStyle::LoadStyle("Default");
-			}
-		}
-	}
-
-	// Editor Scope
-	{
-		EditorContext editorContext(engine);
-
-		HierarchyWindow hierarchyWindow(&editorContext);
-		NodeInspectorWindow nodeInspectorWindow(&editorContext);
-		BehaviourInspector behaviourInspector(&editorContext);
-		ScriptsWindow scriptsWindow(&editorContext);
-		SavedDataWindow savedDataWindow(&editorContext);
-		Resource::ResourceBrowser resourceBrowser(&editorContext);
-		Scene::SceneViewWindow sceneViewWindow(&editorContext);
-		MixerWindow mixerWindow(&editorContext);
-   		BusInspectorWindow busInspectorWindow(&editorContext);
-		SceneInspectorWindow sceneInspectorWindow(&editorContext);
-		Graphics::RenderSettings renderSettingsWindow(&editorContext);
-   		
-		hierarchyWindow.Init();
-		nodeInspectorWindow.Init();
-		behaviourInspector.Init();
-		scriptsWindow.Init();
-		savedDataWindow.Init();
-		resourceBrowser.Init();
-		sceneViewWindow.Init();
-		mixerWindow.Init();
-    	busInspectorWindow.Init();
-		sceneInspectorWindow.Init();
-		renderSettingsWindow.Init();
-    	
-		FrameMark;
-
-		bool showStyleEditor = false;
-
-		std::string pendingLayoutChange = "";
-
-		ImGui::SetNextWindowPos(ImVec2(1000.0f, 100.0f), ImGuiCond_Always);
-		ImGui::SetNextWindowSize(ImVec2(600.0f, 600.0f), ImGuiCond_Always);
-
-		std::vector<EditorWindow *> toFocus = { &resourceBrowser, &hierarchyWindow, &nodeInspectorWindow, &sceneViewWindow };
-
-		// Run main loop
-		bool run = true;
-		while (run)
-		{
-			ZoneScopedN("Main Loop"); // NOTE: Scoped Tracy calls should almost always be on the first line of their scope
-
-			switch (engine.Update())
-			{
-			case Droplet::DROPLET_RETURNTYPE::OK:
-				break;
-
-			case Droplet::DROPLET_RETURNTYPE::EXIT:
-				run = false;
-				break;
-
-			default:
-			case Droplet::DROPLET_RETURNTYPE::EXIT_ERROR:
-				run = false;
-				break;
+				int width = event.window.data1;
+				int height = event.window.data2;
+				EditorConfig::StoreVec2("Editor.WindowSize", glm::vec2(width, height));
+				return;
 			}
 
-			EditorConfig::Update();
-
-			if (pendingLayoutChange != "")
+			if (event.type == SDL_EVENT_WINDOW_MAXIMIZED)
 			{
-				try
+				EditorConfig::StoreBool("Editor.WindowMaximized", true);
+				return;
+			}
+
+			if (event.type == SDL_EVENT_WINDOW_RESTORED)
+			{
+				EditorConfig::StoreBool("Editor.WindowMaximized", false);
+				return;
+			}
+		});
+
+		// --- Font Setup ---
+		float baseFontSize = 13.0f; // This should match the size of our default font
+
+		ImGuiIO io = ImGui::GetIO();
+		ImFontConfig baseConfig;
+		baseConfig.SizePixels = baseFontSize;
+		io.Fonts->AddFontDefault(&baseConfig);
+
+		ImFontConfig iconsConfig;
+		iconsConfig.MergeMode = true;
+		iconsConfig.PixelSnapH = true;
+		iconsConfig.GlyphOffset = ImVec2(0.0f, 3.0f);
+		static const ImWchar iconsRanges[] = {ICON_MIN_LC, ICON_MAX_16_LC, 0};
+		io.Fonts->AddFontFromFileTTF(ROOT_PATH "/Editor/Fonts/lucide.ttf", baseFontSize, &iconsConfig, iconsRanges);
+		
+
+		for (const auto& dirEntry : std::filesystem::recursive_directory_iterator(ROOT_PATH "/Editor/Fonts/"))
+		{
+			if (dirEntry.path().extension() == ".ttf" && dirEntry.path().filename().generic_string() != "lucide.ttf")
+			{
+				io.Fonts->AddFontFromFileTTF(dirEntry.path().generic_string().c_str());   
+			}
+		}
+		
+		// ------
+
+		// Restore window maximized state
+		{
+			bool isMaximized = EditorConfig::LoadBool("Editor.WindowMaximized", false);
+
+			if (isMaximized)
+			{
+				SDL_MaximizeWindow(wnd);
+			}
+		}
+
+		// Setup default ImGui Layout
+		{
+			std::string currLayout = EditorConfig::LoadString("Editor.Layout", "Default");
+
+			try
+			{
+				UIStyle::LoadLayout(currLayout);
+			}
+			catch (...)
+			{
+				if (currLayout != "Default")
 				{
-					UIStyle::LoadLayout(pendingLayoutChange);
+					UIStyle::LoadLayout("Default");
 				}
-				catch (...)
+			}
+		}
+
+		// Setup default ImGui style
+		{
+			std::string currStyle = EditorConfig::LoadString("Editor.Style", "Default");
+
+			try
+			{
+				UIStyle::LoadStyle(currStyle);
+			}
+			catch (...)
+			{
+				if (currStyle != "Default")
 				{
-					if (pendingLayoutChange != "Default")
+					UIStyle::LoadStyle("Default");
+				}
+			}
+		}
+
+		// Editor Scope
+		{
+			EditorContext editorContext(engine);
+
+			HierarchyWindow hierarchyWindow(&editorContext);
+			NodeInspectorWindow nodeInspectorWindow(&editorContext);
+			BehaviourInspector behaviourInspector(&editorContext);
+			ScriptsWindow scriptsWindow(&editorContext);
+			SavedDataWindow savedDataWindow(&editorContext);
+			Resource::ResourceBrowser resourceBrowser(&editorContext);
+			Scene::SceneViewWindow sceneViewWindow(&editorContext);
+			MixerWindow mixerWindow(&editorContext);
+			BusInspectorWindow busInspectorWindow(&editorContext);
+			SceneInspectorWindow sceneInspectorWindow(&editorContext);
+			Graphics::RenderSettings renderSettingsWindow(&editorContext);
+			
+			hierarchyWindow.Init();
+			nodeInspectorWindow.Init();
+			behaviourInspector.Init();
+			scriptsWindow.Init();
+			savedDataWindow.Init();
+			resourceBrowser.Init();
+			sceneViewWindow.Init();
+			mixerWindow.Init();
+			busInspectorWindow.Init();
+			sceneInspectorWindow.Init();
+			renderSettingsWindow.Init();
+			
+			FrameMark;
+
+			bool showStyleEditor = false;
+
+			std::string pendingLayoutChange = "";
+
+			ImGui::SetNextWindowPos(ImVec2(1000.0f, 100.0f), ImGuiCond_Always);
+			ImGui::SetNextWindowSize(ImVec2(600.0f, 600.0f), ImGuiCond_Always);
+
+			std::vector<EditorWindow *> toFocus = { &resourceBrowser, &hierarchyWindow, &nodeInspectorWindow, &sceneViewWindow };
+
+			// Run main loop
+			bool run = true;
+			while (run)
+			{
+				ZoneScopedN("Main Loop"); // NOTE: Scoped Tracy calls should almost always be on the first line of their scope
+
+				switch (engine.Update())
+				{
+				case Droplet::DROPLET_RETURNTYPE::OK:
+					break;
+
+				case Droplet::DROPLET_RETURNTYPE::EXIT:
+					run = false;
+					break;
+
+				default:
+				case Droplet::DROPLET_RETURNTYPE::EXIT_ERROR:
+					run = false;
+					break;
+				}
+
+				EditorConfig::Update();
+
+				if (pendingLayoutChange != "")
+				{
+					try
 					{
-						UIStyle::LoadLayout("Default");
+						UIStyle::LoadLayout(pendingLayoutChange);
 					}
+					catch (...)
+					{
+						if (pendingLayoutChange != "Default")
+						{
+							UIStyle::LoadLayout("Default");
+						}
+					}
+
+					pendingLayoutChange = "";
 				}
 
-				pendingLayoutChange = "";
-			}
+				// ImGui
+				engine.BeginFrame(); // the renderer's and SDL's ImGui backends, then ImGui::NewFrame
+				ImGui::DockSpaceOverViewport();
+				ImGuizmo::BeginFrame();
 
-			// ImGui
-			engine.BeginFrame(); // the renderer's and SDL's ImGui backends, then ImGui::NewFrame
-			ImGui::DockSpaceOverViewport();
-			ImGuizmo::BeginFrame();
-
-			ImGui::Shortcut(ImGuiKey_Tab, ImGuiInputFlags_RouteGlobal);
-			ImGui::Shortcut(ImGuiMod_Shift | ImGuiKey_Tab, ImGuiInputFlags_RouteGlobal);
+				ImGui::Shortcut(ImGuiKey_Tab, ImGuiInputFlags_RouteGlobal);
+				ImGui::Shortcut(ImGuiMod_Shift | ImGuiKey_Tab, ImGuiInputFlags_RouteGlobal);
 
 			EditorShortcuts::GetInstance().ProcessUndoShortcuts(editorContext);
 			editorContext.BeginEditFrame();
@@ -246,70 +254,70 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 			{
 				bool openLayoutPopup = false;
 
-				if (ImGui::BeginMainMenuBar())
-				{
-					if (ImGui::BeginMenu("File"))
+					if (ImGui::BeginMainMenuBar())
 					{
-						if (ImGui::BeginMenu("Layout"))
+						if (ImGui::BeginMenu("File"))
 						{
-							if (ImGui::BeginMenu("Set Layout"))
+							if (ImGui::BeginMenu("Layout"))
 							{
-								std::string currLayout = EditorConfig::LoadString("Editor.Layout", "Default");
-
-								std::vector<std::string> layouts;
-								UIStyle::GetLayoutNames(layouts);
-
-								for (const auto &layoutName : layouts)
+								if (ImGui::BeginMenu("Set Layout"))
 								{
-									bool isSelected = (layoutName == currLayout);
-									if (ImGui::MenuItem(layoutName.c_str(), nullptr, isSelected))
+									std::string currLayout = EditorConfig::LoadString("Editor.Layout", "Default");
+
+									std::vector<std::string> layouts;
+									UIStyle::GetLayoutNames(layouts);
+
+									for (const auto &layoutName : layouts)
 									{
-										if (layoutName != currLayout)
+										bool isSelected = (layoutName == currLayout);
+										if (ImGui::MenuItem(layoutName.c_str(), nullptr, isSelected))
 										{
-											pendingLayoutChange = layoutName;
+											if (layoutName != currLayout)
+											{
+												pendingLayoutChange = layoutName;
+											}
 										}
 									}
+
+									ImGui::EndMenu();
 								}
+
+								openLayoutPopup = ImGui::MenuItem("Save Layout");
 
 								ImGui::EndMenu();
 							}
 
-							openLayoutPopup = ImGui::MenuItem("Save Layout");
-
-							ImGui::EndMenu();
-						}
-
-						if (ImGui::BeginMenu("Style"))
-						{
-							if (ImGui::BeginMenu("Set Style"))
+							if (ImGui::BeginMenu("Style"))
 							{
-								std::string currStyle = EditorConfig::LoadString("Editor.Style", "Default");
-
-								std::vector<std::string> styles;
-								UIStyle::GetStyleNames(styles);
-
-								for (const auto &styleName : styles)
+								if (ImGui::BeginMenu("Set Style"))
 								{
-									bool isSelected = (styleName == currStyle);
-									if (ImGui::MenuItem(styleName.c_str(), nullptr, isSelected))
+									std::string currStyle = EditorConfig::LoadString("Editor.Style", "Default");
+
+									std::vector<std::string> styles;
+									UIStyle::GetStyleNames(styles);
+
+									for (const auto &styleName : styles)
 									{
-										if (styleName != currStyle)
+										bool isSelected = (styleName == currStyle);
+										if (ImGui::MenuItem(styleName.c_str(), nullptr, isSelected))
 										{
-											UIStyle::LoadStyle(styleName);
+											if (styleName != currStyle)
+											{
+												UIStyle::LoadStyle(styleName);
+											}
 										}
 									}
+
+									ImGui::EndMenu();
+								}
+
+								if (ImGui::MenuItem("Show Style Editor", nullptr, showStyleEditor))
+								{
+									showStyleEditor = !showStyleEditor;
 								}
 
 								ImGui::EndMenu();
 							}
-
-							if (ImGui::MenuItem("Show Style Editor", nullptr, showStyleEditor))
-							{
-								showStyleEditor = !showStyleEditor;
-							}
-
-							ImGui::EndMenu();
-						}
 
 						ImGui::EndMenu();
 					}
@@ -357,101 +365,101 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 						ImGui::EndMenu();
 					}
 
-					if (ImGui::BeginMenu("View"))
-					{
-						bool currState;
-
-						currState = EditorConfig::LoadBool("Editor.ShowEditorView", true);
-						if (ImGui::MenuItem("Editor View", nullptr, currState))
+						if (ImGui::BeginMenu("View"))
 						{
-							EditorConfig::StoreBool("Editor.ShowEditorView", !currState);
+							bool currState;
+
+							currState = EditorConfig::LoadBool("Editor.ShowEditorView", true);
+							if (ImGui::MenuItem("Editor View", nullptr, currState))
+							{
+								EditorConfig::StoreBool("Editor.ShowEditorView", !currState);
+							}
+
+							currState = EditorConfig::LoadBool("Editor.ShowNodeHierarchy", true);
+							if (ImGui::MenuItem("Node Hierarchy", nullptr, currState))
+							{
+								EditorConfig::StoreBool("Editor.ShowNodeHierarchy", !currState);
+							}
+
+							currState = EditorConfig::LoadBool("Editor.ShowNodeInspector", true);
+							if (ImGui::MenuItem("Node Inspector", nullptr, currState))
+							{
+								EditorConfig::StoreBool("Editor.ShowNodeInspector", !currState);
+							}
+
+							currState = EditorConfig::LoadBool("Editor.ShowBehaviourInspector", true);
+							if (ImGui::MenuItem("Behaviour Inspector", nullptr, currState))
+							{
+								EditorConfig::StoreBool("Editor.ShowBehaviourInspector", !currState);
+							}
+
+							currState = EditorConfig::LoadBool("Editor.ShowResourceBrowser", true);
+							if (ImGui::MenuItem("Resource Browser", nullptr, currState))
+							{
+								EditorConfig::StoreBool("Editor.ShowResourceBrowser", !currState);
+							}
+
+							currState = EditorConfig::LoadBool("Editor.ShowScripts", true);
+							if (ImGui::MenuItem("Scripts", nullptr, currState))
+							{
+								EditorConfig::StoreBool("Editor.ShowScripts", !currState);
+							}
+
+							currState = EditorConfig::LoadBool("Editor.ShowSavedData", true);
+							if (ImGui::MenuItem("Saved Data", nullptr, currState))
+							{
+								EditorConfig::StoreBool("Editor.ShowSavedData", !currState);
+							}
+
+							currState = EditorConfig::LoadBool("Editor.ShowAudioMixer", true);
+							if (ImGui::MenuItem("Audio Mixer", nullptr, currState))
+							{
+								EditorConfig::StoreBool("Editor.ShowAudioMixer", !currState);
+							}
+
+							currState = EditorConfig::LoadBool("Editor.ShowBusInspector", true);
+							if (ImGui::MenuItem("Bus Inspector", nullptr, currState))
+							{
+								EditorConfig::StoreBool("Editor.ShowBusInspector", !currState);
+							}
+							
+							currState = EditorConfig::LoadBool("Editor.ShowSceneInspector", true);
+							if (ImGui::MenuItem("Scene Inspector", nullptr, currState))
+							{
+								EditorConfig::StoreBool("Editor.ShowSceneInspector", !currState);
+							}
+
+							currState = EditorConfig::LoadBool("Editor.ShowRenderSettings", true);
+							if (ImGui::MenuItem("Render Settings", nullptr, currState))
+							{
+								EditorConfig::StoreBool("Editor.ShowRenderSettings", !currState);
+							}
+
+							ImGui::EndMenu();
 						}
 
-						currState = EditorConfig::LoadBool("Editor.ShowNodeHierarchy", true);
-						if (ImGui::MenuItem("Node Hierarchy", nullptr, currState))
+						if (ImGui::BeginMenu("Help"))
 						{
-							EditorConfig::StoreBool("Editor.ShowNodeHierarchy", !currState);
-						}
+							ImGui::Text(
+								"Controls:\n"
+								"    - Tab:           Enter editor camera\n"
+								"    - Z:             Snap camera\n"
+								"    - B:             Show octree\n"
 
-						currState = EditorConfig::LoadBool("Editor.ShowNodeInspector", true);
-						if (ImGui::MenuItem("Node Inspector", nullptr, currState))
-						{
-							EditorConfig::StoreBool("Editor.ShowNodeInspector", !currState);
-						}
+								"Guizmo:\n"
+								"    - Q:             None\n"
+								"    - W:             Translation\n"
+								"    - E:             Rotation\n"
+								"    - R:             Scale\n"
+								"    - T:             Bounds\n"
+								"    - Y:             Universal\n"
 
-						currState = EditorConfig::LoadBool("Editor.ShowBehaviourInspector", true);
-						if (ImGui::MenuItem("Behaviour Inspector", nullptr, currState))
-						{
-							EditorConfig::StoreBool("Editor.ShowBehaviourInspector", !currState);
-						}
-
-						currState = EditorConfig::LoadBool("Editor.ShowResourceBrowser", true);
-						if (ImGui::MenuItem("Resource Browser", nullptr, currState))
-						{
-							EditorConfig::StoreBool("Editor.ShowResourceBrowser", !currState);
-						}
-
-						currState = EditorConfig::LoadBool("Editor.ShowScripts", true);
-						if (ImGui::MenuItem("Scripts", nullptr, currState))
-						{
-							EditorConfig::StoreBool("Editor.ShowScripts", !currState);
-						}
-
-						currState = EditorConfig::LoadBool("Editor.ShowSavedData", true);
-						if (ImGui::MenuItem("Saved Data", nullptr, currState))
-						{
-							EditorConfig::StoreBool("Editor.ShowSavedData", !currState);
-						}
-
-						currState = EditorConfig::LoadBool("Editor.ShowAudioMixer", true);
-						if (ImGui::MenuItem("Audio Mixer", nullptr, currState))
-						{
-							EditorConfig::StoreBool("Editor.ShowAudioMixer", !currState);
-						}
-
-						currState = EditorConfig::LoadBool("Editor.ShowBusInspector", true);
-						if (ImGui::MenuItem("Bus Inspector", nullptr, currState))
-						{
-							EditorConfig::StoreBool("Editor.ShowBusInspector", !currState);
-						}
-						
-						currState = EditorConfig::LoadBool("Editor.ShowSceneInspector", true);
-						if (ImGui::MenuItem("Scene Inspector", nullptr, currState))
-						{
-							EditorConfig::StoreBool("Editor.ShowSceneInspector", !currState);
-						}
-
-						currState = EditorConfig::LoadBool("Editor.ShowRenderSettings", true);
-						if (ImGui::MenuItem("Render Settings", nullptr, currState))
-						{
-							EditorConfig::StoreBool("Editor.ShowRenderSettings", !currState);
-						}
-
-						ImGui::EndMenu();
-					}
-
-					if (ImGui::BeginMenu("Help"))
-					{
-						ImGui::Text(
-							"Controls:\n"
-							"    - Tab:           Enter editor camera\n"
-							"    - Z:             Snap camera\n"
-							"    - B:             Show octree\n"
-
-							"Guizmo:\n"
-							"    - Q:             None\n"
-							"    - W:             Translation\n"
-							"    - E:             Rotation\n"
-							"    - R:             Scale\n"
-							"    - T:             Bounds\n"
-							"    - Y:             Universal\n"
-
-							"Camera Pivot:\n"
-							"    - F:             Focus view & pivot on selection\n"
-							"    - MMB:           Pan along view plane\n"
-							"    - Alt + LMB:     Rotate around pivot\n"
-							"    - Scroll:		  Zoom towards pivot\n"
-							"    - Alt + Scroll:  Move along view normal at constant rate\n"
+								"Camera Pivot:\n"
+								"    - F:             Focus view & pivot on selection\n"
+								"    - MMB:           Pan along view plane\n"
+								"    - Alt + LMB:     Rotate around pivot\n"
+								"    - Scroll:		  Zoom towards pivot\n"
+								"    - Alt + Scroll:  Move along view normal at constant rate\n"
 
 							"Nodes:\n"
 							"    - LMB:           Select node\n"
@@ -465,71 +473,29 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 							"    - MB5 + shift:   Snap and rotate node(s) to surface\n"
 						);
 
-						ImGui::EndMenu();
+							ImGui::EndMenu();
+						}
+
+						ImGui::EndMainMenuBar();
 					}
 
-					ImGui::EndMainMenuBar();
-				}
-
-				if (openLayoutPopup)
-				{
-					ImGui::OpenPopup("Save Layout");
-				}
-
-				if (ImGui::BeginPopup("Save Layout"))
-				{
-					static std::string layoutName = "";
-
-					ImGui::InputText("Layout Name", &layoutName);
-
-					// Disable if the layout name is empty
-					ImGui::BeginDisabled(layoutName.empty());
-
-					if (ImGui::Button("Confirm"))
+					if (openLayoutPopup)
 					{
-						UIStyle::SaveLayout(layoutName);
-						ImGui::CloseCurrentPopup();
+						ImGui::OpenPopup("Save Layout");
 					}
 
-					ImGui::EndDisabled();
-
-					ImGui::SameLine();
-					if (ImGui::Button("Cancel"))
+					if (ImGui::BeginPopup("Save Layout"))
 					{
-						ImGui::CloseCurrentPopup();
-					}
-					ImGui::EndPopup();
-				}
+						static std::string layoutName = "";
 
-				if (showStyleEditor)
-				{
-					ImGui::Begin("Style Editor", &showStyleEditor);
+						ImGui::InputText("Layout Name", &layoutName);
 
-					if (ImGui::Button("Save Style"))
-					{
-						ImGui::OpenPopup("Save Style");
-					}
-
-					ImGui::SameLine();
-					if (ImGui::Button("Reset Style"))
-					{
-						std::string currStyle = EditorConfig::LoadString("Editor.Style", "Default");
-
-						UIStyle::LoadStyle(currStyle);
-					}
-
-					if (ImGui::BeginPopup("Save Style"))
-					{
-						static std::string styleName = "";
-
-						ImGui::InputText("Style Name", &styleName);
-
-						// Disable if the style name is empty
-						ImGui::BeginDisabled(styleName.empty());
+						// Disable if the layout name is empty
+						ImGui::BeginDisabled(layoutName.empty());
 
 						if (ImGui::Button("Confirm"))
 						{
-							UIStyle::SaveStyle(styleName);
+							UIStyle::SaveLayout(layoutName);
 							ImGui::CloseCurrentPopup();
 						}
 
@@ -540,178 +506,231 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 						{
 							ImGui::CloseCurrentPopup();
 						}
-
 						ImGui::EndPopup();
 					}
 
-					ImGui::Separator();
+					if (showStyleEditor)
+					{
+						ImGui::Begin("Style Editor", &showStyleEditor);
 
-					ImGui::ShowStyleEditor(nullptr);
-					ImGui::End();
+						if (ImGui::Button("Save Style"))
+						{
+							ImGui::OpenPopup("Save Style");
+						}
+
+						ImGui::SameLine();
+						if (ImGui::Button("Reset Style"))
+						{
+							std::string currStyle = EditorConfig::LoadString("Editor.Style", "Default");
+
+							UIStyle::LoadStyle(currStyle);
+						}
+
+						if (ImGui::BeginPopup("Save Style"))
+						{
+							static std::string styleName = "";
+
+							ImGui::InputText("Style Name", &styleName);
+
+							// Disable if the style name is empty
+							ImGui::BeginDisabled(styleName.empty());
+
+							if (ImGui::Button("Confirm"))
+							{
+								UIStyle::SaveStyle(styleName);
+								ImGui::CloseCurrentPopup();
+							}
+
+							ImGui::EndDisabled();
+
+							ImGui::SameLine();
+							if (ImGui::Button("Cancel"))
+							{
+								ImGui::CloseCurrentPopup();
+							}
+
+							ImGui::EndPopup();
+						}
+
+						ImGui::Separator();
+
+						ImGui::ShowStyleEditor(nullptr);
+						ImGui::End();
+					}
 				}
-			}
 
-			if (EditorConfig::LoadBool("Editor.ShowAudioMixer", true))
-			{
-				mixerWindow.Render();
-			}
-
-			if (EditorConfig::LoadBool("Editor.ShowBusInspector", true))
-			{
-				busInspectorWindow.Render();
-			}
-
-			if (EditorConfig::LoadBool("Editor.ShowRenderSettings", true))
-			{
-				renderSettingsWindow.Render();
-			}
-
-			if (EditorConfig::LoadBool("Editor.ShowSceneInspector", true))
-			{
-				sceneInspectorWindow.Render();
-			}
-
-			if (EditorConfig::LoadBool("Editor.ShowScripts", true))
-			{
-				scriptsWindow.Render();
-			}
-
-			if (EditorConfig::LoadBool("Editor.ShowSavedData", true))
-			{
-				savedDataWindow.Render();
-			}
-
-			if (EditorConfig::LoadBool("Editor.ShowResourceBrowser", true))
-			{
-				resourceBrowser.Render();
-			}
-
-			if (EditorConfig::LoadBool("Editor.ShowBehaviourInspector", true))
-			{
-				behaviourInspector.Render();
-			}
-
-			if (EditorConfig::LoadBool("Editor.ShowNodeInspector", true))
-			{
-				nodeInspectorWindow.Render();
-			}
-
-			if (EditorConfig::LoadBool("Editor.ShowNodeHierarchy", true))
-			{
-				hierarchyWindow.Render();
-			}
-
-			if (EditorConfig::LoadBool("Editor.ShowEditorView", true))
-			{
-				sceneViewWindow.Render();
-			}
-
-			// Set the game camera to the last camera in the active scene's camera stack before rendering
-			editorContext.EndEditFrame();
-			editorContext.SetGameCamera(engine.GetSceneManager().GetMainCamera());
-
-			bool renderEditorView = 
-				EditorConfig::LoadBool("Editor.ShowEditorView", true) && 
-				!sceneViewWindow.IsRenderingGameView();
-
-			std::vector<Droplet::Common::CameraRenderData> queuedEditorCameras = editorContext.GetQueuedEditorCameras();
-
-			if (renderEditorView)
-			{
-				ZoneScopedN("Editor Camera Render Data");
-
-				Droplet::Common::CameraRenderData camRenderData{ };
-				camRenderData.debug = true;
-
-				auto &editorCamera = editorContext.GetEditorCamera();
-				auto activeScene = editorContext.GetActiveScene().lock();
-
-				if (activeScene)
+				if (EditorConfig::LoadBool("Editor.ShowAudioMixer", true))
 				{
-					camRenderData.clearColor = editorCamera.GetClearColor();
-					camRenderData.camera = static_cast<Droplet::Common::Camera>(editorCamera);
-					camRenderData.target = editorCamera.GetTarget();
-
-					auto &renderables = activeScene->GetRenderables();
-
-					Droplet::Math::Frustum frustum = editorCamera.GetFrustum();
-					Droplet::Common::DrawLayer drawLayerMask = editorCamera.GetDrawLayerMask();
-
-					auto visibleComponents = activeScene->GetNodesIntersectingFrustum(frustum);
-
-					std::vector<std::weak_ptr<Droplet::Scene::Component>> componentsToRender;
-
-					// Filter the renderables to only include those that are visible in the editor camera's frustum
-					for (const auto &[node, component] : renderables)
-					{
-						if (!node || !component)
-						{
-							continue;
-						}
-
-						// Check if the node's draw layer is in the editor camera's draw layer mask
-						if (!Droplet::Core::LayerUtility::IsLayerEnabled(node->GetDrawLayer(), drawLayerMask))
-						{
-							continue;
-						}
-
-						// Check if the node is in the list of visible components
-						auto it = std::find_if(visibleComponents.begin(), visibleComponents.end(),
-							[&node](const std::weak_ptr<Droplet::Scene::Node> &weakNode) {
-								auto sharedNode = weakNode.lock();
-								return sharedNode && sharedNode == node;
-							});
-
-						if (it != visibleComponents.end())
-						{
-							componentsToRender.emplace_back(component);
-						}
-					}
-
-					camRenderData.renderData.reserve(componentsToRender.size());
-					for (const auto &componentWeak : componentsToRender)
-					{
-						auto component = componentWeak.lock();
-						if (!component)
-						{
-							continue;
-						}
-
-						camRenderData.renderData.emplace_back(component->GetRenderData());
-					}
-
-					if (renderEditorView)
-						queuedEditorCameras.push_back(camRenderData);
+					mixerWindow.Render();
 				}
+
+				if (EditorConfig::LoadBool("Editor.ShowBusInspector", true))
+				{
+					busInspectorWindow.Render();
+				}
+
+				if (EditorConfig::LoadBool("Editor.ShowRenderSettings", true))
+				{
+					renderSettingsWindow.Render();
+				}
+
+				if (EditorConfig::LoadBool("Editor.ShowSceneInspector", true))
+				{
+					sceneInspectorWindow.Render();
+				}
+
+				if (EditorConfig::LoadBool("Editor.ShowScripts", true))
+				{
+					scriptsWindow.Render();
+				}
+
+				if (EditorConfig::LoadBool("Editor.ShowSavedData", true))
+				{
+					savedDataWindow.Render();
+				}
+
+				if (EditorConfig::LoadBool("Editor.ShowResourceBrowser", true))
+				{
+					resourceBrowser.Render();
+				}
+
+				if (EditorConfig::LoadBool("Editor.ShowBehaviourInspector", true))
+				{
+					behaviourInspector.Render();
+				}
+
+				if (EditorConfig::LoadBool("Editor.ShowNodeInspector", true))
+				{
+					nodeInspectorWindow.Render();
+				}
+
+				if (EditorConfig::LoadBool("Editor.ShowNodeHierarchy", true))
+				{
+					hierarchyWindow.Render();
+				}
+
+				if (EditorConfig::LoadBool("Editor.ShowEditorView", true))
+				{
+					sceneViewWindow.Render();
+				}
+
+				// Set the game camera to the last camera in the active scene's camera stack before rendering
+				editorContext.EndEditFrame();
+				editorContext.SetGameCamera(engine.GetSceneManager().GetMainCamera());
+
+				bool renderEditorView = 
+					EditorConfig::LoadBool("Editor.ShowEditorView", true) && 
+					!sceneViewWindow.IsRenderingGameView();
+
+				std::vector<Droplet::Common::CameraRenderData> queuedEditorCameras = editorContext.GetQueuedEditorCameras();
+
+				if (renderEditorView)
+				{
+					ZoneScopedN("Editor Camera Render Data");
+
+					Droplet::Common::CameraRenderData camRenderData{ };
+					camRenderData.debug = true;
+
+					auto &editorCamera = editorContext.GetEditorCamera();
+					auto activeScene = editorContext.GetActiveScene().lock();
+
+					if (activeScene)
+					{
+						camRenderData.clearColor = editorCamera.GetClearColor();
+						camRenderData.camera = static_cast<Droplet::Common::Camera>(editorCamera);
+						camRenderData.target = editorCamera.GetTarget();
+
+						auto &renderables = activeScene->GetRenderables();
+
+						Droplet::Math::Frustum frustum = editorCamera.GetFrustum();
+						Droplet::Common::DrawLayer drawLayerMask = editorCamera.GetDrawLayerMask();
+
+						auto visibleComponents = activeScene->GetNodesIntersectingFrustum(frustum);
+
+						std::vector<std::weak_ptr<Droplet::Scene::Component>> componentsToRender;
+
+						// Filter the renderables to only include those that are visible in the editor camera's frustum
+						for (const auto &[node, component] : renderables)
+						{
+							if (!node || !component)
+							{
+								continue;
+							}
+
+							// Check if the node's draw layer is in the editor camera's draw layer mask
+							if (!Droplet::Core::LayerUtility::IsLayerEnabled(node->GetDrawLayer(), drawLayerMask))
+							{
+								continue;
+							}
+
+							// Check if the node is in the list of visible components
+							auto it = std::find_if(visibleComponents.begin(), visibleComponents.end(),
+								[&node](const std::weak_ptr<Droplet::Scene::Node> &weakNode) {
+									auto sharedNode = weakNode.lock();
+									return sharedNode && sharedNode == node;
+								});
+
+							if (it != visibleComponents.end())
+							{
+								componentsToRender.emplace_back(component);
+							}
+						}
+
+						camRenderData.renderData.reserve(componentsToRender.size());
+						for (const auto &componentWeak : componentsToRender)
+						{
+							auto component = componentWeak.lock();
+							if (!component)
+							{
+								continue;
+							}
+
+							camRenderData.renderData.emplace_back(component->GetRenderData());
+						}
+
+						if (renderEditorView)
+							queuedEditorCameras.push_back(camRenderData);
+					}
+				}
+
+				// render the scene's cameras and the editor's, then the ImGui frame
+				switch (engine.Render(queuedEditorCameras))
+				{
+				case Droplet::DROPLET_RETURNTYPE::OK:
+					break;
+
+				case Droplet::DROPLET_RETURNTYPE::EXIT:
+					run = false;
+					break;
+
+				default:
+				case Droplet::DROPLET_RETURNTYPE::EXIT_ERROR:
+					run = false;
+					break;
+				}
+
+				editorContext.ClearQueuedEditorCameras();
+
+				if (!toFocus.empty())
+				{
+					toFocus.front()->GiveFocus();
+					toFocus.erase(toFocus.begin());
+				}
+		
+				FrameMark;
 			}
-
-			// render the scene's cameras and the editor's, then the ImGui frame
-			switch (engine.Render(queuedEditorCameras))
-			{
-			case Droplet::DROPLET_RETURNTYPE::OK:
-				break;
-
-			case Droplet::DROPLET_RETURNTYPE::EXIT:
-				run = false;
-				break;
-
-			default:
-			case Droplet::DROPLET_RETURNTYPE::EXIT_ERROR:
-				run = false;
-				break;
-			}
-
-			editorContext.ClearQueuedEditorCameras();
-
-			if (!toFocus.empty())
-			{
-				toFocus.front()->GiveFocus();
-				toFocus.erase(toFocus.begin());
-			}
-      
-			FrameMark;
 		}
+
+		return 0;
 	}
 
-	return 0;
+	catch (const std::exception &e)
+	{
+		std::cerr << "Exception caught: " << e.what() << std::endl;
+	}
+	catch (...)
+	{
+		std::cerr << "Unknown exception caught. Exiting.";
+	}
+	return -1;
 }

@@ -95,7 +95,7 @@ void Droplet::Script::ScriptInstance::OnDestroy()
 		if (!result.valid())
 		{
 			sol::error err = result;
-			std::print("ScriptInstance: Error in OnDestroy for script {}\n", m_scriptPath, err.what());
+			std::print("ScriptInstance: Error in OnDestroy for script {}: {}\n", m_scriptPath, err.what());
 		}
 	}
 
@@ -122,7 +122,7 @@ void ScriptInstance::OnTriggerStay(float p_deltaTime, const std::shared_ptr<Drop
 		if (!result.valid())
 		{
 			sol::error err = result;
-			std::print("ScriptInstance: Error in OnTrigger for script {}\n", m_scriptPath, err.what());
+			std::print("ScriptInstance: Error in OnTrigger for script {}: {}\n", m_scriptPath, err.what());
 		}
 	}
 }
@@ -138,7 +138,7 @@ void ScriptInstance::OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Dro
 		if (!result.valid())
 		{
 			sol::error err = result;
-			std::print("ScriptInstance: Error in OnTriggerEnter for script {}\n", m_scriptPath, err.what());
+			std::print("ScriptInstance: Error in OnTriggerEnter for script {}: {}\n", m_scriptPath, err.what());
 		}
 	}
 }
@@ -154,7 +154,7 @@ void ScriptInstance::OnTriggerExit(float p_deltaTime, const std::shared_ptr<Drop
 		if (!result.valid())
 		{
 			sol::error err = result;
-			std::print("ScriptInstance: Error in OnTriggerExit for script {}\n", m_scriptPath, err.what());
+			std::print("ScriptInstance: Error in OnTriggerExit for script {}: {}\n", m_scriptPath, err.what());
 		}
 	}
 }
@@ -164,7 +164,7 @@ sol::table ScriptInstance::CreateCollisionInfoTable(const Droplet::Physics::Coll
 	sol::state_view lua(m_environment.lua_state());
 	sol::table info = lua.create_table();
 	info["normal"] = p_info.normal;
-	info["penetrationDepth"] = p_info.penetrationDepth;
+	info["penetrationDepth"] = p_info.penetrationDepth; // hehe
 
 	sol::table points = lua.create_table();
 	for (std::size_t i = 0; i < p_info.contactPoints.size(); i++)
@@ -260,7 +260,7 @@ void ScriptInstance::OnDeserialize(const std::string &p_data)
 	if (!result.valid())
 	{
 		sol::error error = result;
-		std::print("ScriptInstance: Error in Deserialize for script {}\n", m_scriptPath, error.what());
+		std::print("ScriptInstance: Error in Deserialize for script {}: {}\n", m_scriptPath, error.what());
 	}
 }
 
