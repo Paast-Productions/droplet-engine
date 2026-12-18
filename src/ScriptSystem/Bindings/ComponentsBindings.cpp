@@ -947,7 +947,9 @@ void Bindings::RegisterLightComponent(sol::state_view p_luaState)
         "GetInnerAngle", &LightComponent::GetInnerAngle,
         "SetInnerAngle", &LightComponent::SetInnerAngle,
         "GetOuterAngle", &LightComponent::GetOuterAngle,
-        "SetOuterAngle", &LightComponent::SetOuterAngle
+        "SetOuterAngle", &LightComponent::SetOuterAngle,
+        "SetActiveSelf", &LightComponent::SetActiveSelf,
+        "IsActive", &LightComponent::IsActive
     );
 
     LuaClassDefinition classDef;
@@ -964,7 +966,9 @@ void Bindings::RegisterLightComponent(sol::state_view p_luaState)
         {"GetInnerAngle", "float", {}},
         {"SetInnerAngle", "void", {{"innerAngle", "number"}}},
         {"GetOuterAngle", "float", {}},
-        {"SetOuterAngle", "void", {{"outerAngle", "number"}}}
+        {"SetOuterAngle", "void", {{"outerAngle", "number"}}},
+        {"SetActiveSelf", "void", {{"active", "boolean"}}},
+        {"IsActive", "boolean", {}},
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

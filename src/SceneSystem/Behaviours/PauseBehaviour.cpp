@@ -6,8 +6,10 @@
 
 void Droplet::Scene::PauseBehaviour::PreUpdateImpl()
 {
-	GameInput &gameInput = GameInput::Get();
+	if (!m_pausingEnabled)
+		return;
 	
+	GameInput &gameInput = GameInput::Get();
 	if (!gameInput.KeyPressed(Key::KeyEscape))
 		return;
 	
