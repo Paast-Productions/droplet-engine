@@ -632,6 +632,9 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 					camRenderData.camera = static_cast<Droplet::Common::Camera>(editorCamera);
 					camRenderData.target = editorCamera.GetTarget();
 
+					static size_t s_lastRenderDataSize = 0;
+					camRenderData.renderData.reserve(s_lastRenderDataSize);
+
 					auto &renderables = activeScene->GetRenderables();
 
 					Droplet::Math::Frustum frustum = editorCamera.GetFrustum();
@@ -640,8 +643,17 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 					auto visibleComponents = activeScene->GetNodesIntersectingFrustum(frustum);
 
 					std::vector<std::weak_ptr<Droplet::Scene::Component>> componentsToRender;
+					std::unordered_set<const Droplet::Scene::Node *> visibleNodes;
+					visibleNodes.reserve(visibleComponents.size());
+					for (const auto &weakNode : visibleComponents)
+					{
+						if (auto sharedNode = weakNode.lock())
+						{
+							visibleNodes.insert(sharedNode.get());
+						}
+					}
 
-					// Filter the renderables to only include those that are visible in the editor camera's frustum
+					// Filter the renderables to only include those that are visible in the camera's frustum
 					for (const auto &[node, component] : renderables)
 					{
 						if (!node || !component)
@@ -649,39 +661,29 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
 							continue;
 						}
 
-						// Check if the node's draw layer is in the editor camera's draw layer mask
 						if (!Droplet::Core::LayerUtility::IsLayerEnabled(node->GetDrawLayer(), drawLayerMask))
 						{
 							continue;
 						}
 
-						// Check if the node is in the list of visible components
-						auto it = std::find_if(visibleComponents.begin(), visibleComponents.end(),
-							[&node](const std::weak_ptr<Droplet::Scene::Node> &weakNode) {
-								auto sharedNode = weakNode.lock();
-								return sharedNode && sharedNode == node;
-							});
-
-						if (it != visibleComponents.end())
+						// Check if the node is visible in the camera's frustum
+						if (visibleNodes.contains(node.get()))
 						{
-							componentsToRender.emplace_back(component);
+							if (!component->OnSeenByCamera(editorCamera))
+							{
+								continue;
+							}
+
+							camRenderData.renderData.push_back(component->GetRenderData());
 						}
 					}
 
-					camRenderData.renderData.reserve(componentsToRender.size());
-					for (const auto &componentWeak : componentsToRender)
-					{
-						auto component = componentWeak.lock();
-						if (!component)
-						{
-							continue;
-						}
-
-						camRenderData.renderData.emplace_back(component->GetRenderData());
-					}
+					s_lastRenderDataSize = camRenderData.renderData.size();
 
 					if (renderEditorView)
+					{
 						queuedEditorCameras.push_back(camRenderData);
+					}
 				}
 			}
 

@@ -9,6 +9,11 @@
 namespace Droplet
 {
     struct MetaEntry;
+
+	namespace Common
+	{
+		class Camera;
+	}
 }
 
 namespace Droplet::Scene
@@ -184,7 +189,7 @@ namespace Droplet::Scene
 		/// @brief Called when the component is seen by a camera.
 		/// @param p_camera The component that sees this component.
 		/// @return True if the component should be drawn by the camera, false if it should be ignored. The default implementation returns true.
-		virtual bool OnSeenByCamera([[maybe_unused]] std::weak_ptr<Component> p_camera) { return true; }
+		virtual bool OnSeenByCamera(const Droplet::Common::Camera &p_camera) { return true; }
 
         Transform &GetTransform();
 

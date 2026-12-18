@@ -91,10 +91,12 @@ void ParticleEmitterComponent::SortAlongVector(const glm::vec3 &p_vec, int p_ite
 	}
 }
 
-bool ParticleEmitterComponent::OnSeenByCamera(std::weak_ptr<Component> p_camera)
+bool ParticleEmitterComponent::OnSeenByCamera(const Droplet::Common::Camera &p_camera)
 {
 	if (!m_wasSeenLastFrame)
-		m_wasSeenLastFrame = !p_camera.expired();
+	{
+		m_wasSeenLastFrame = true;
+	}
 
 	return true;
 }
@@ -119,7 +121,7 @@ void ParticleEmitterComponent::Play()
 			m_random.seed(m_randomSeed);
 		RollEmissionRate();
 	}
-	m_skipSeenCoullingTime = 0.0f;
+	m_skipSeenCullingTime = 0.0f;
 	m_paused = false;
 	m_playing = true;
 	// Movement made while stopped or paused should not count as emitter travel
@@ -142,7 +144,7 @@ void ParticleEmitterComponent::Stop(bool clearParticles)
 	m_emissionAccumulator = 0.0f;
 	m_updateAccumulator = 0.0f;
 	m_turbulenceTime = 0.0f;
-	m_skipSeenCoullingTime = 0.0f;
+	m_skipSeenCullingTime = 0.0f;
 	ResetBurstTriggers();
 	if (clearParticles)
 		m_particles.clear();
@@ -734,13 +736,10 @@ float ParticleEmitterComponent::EvaluateCurve(const ScalarCurve &curve, float no
 
 void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 {
-	bool skipUnseen = m_pauseIfUnseen && !m_wasSeenLastFrame;
-	m_wasSeenLastFrame = false;
-	if (skipUnseen && m_skipSeenCoullingTime > 1.0f)
-	{
-		m_skipSeenCoullingTime += deltaTime;
+	m_skipSeenCullingTime += deltaTime;
+	bool skipUnseen = m_culledDbg = m_pauseIfUnseen && !m_wasSeenLastFrame;
+	if (skipUnseen && m_skipSeenCullingTime > 1.0f)
 		return;
-	}
 
 	m_updateAccumulator += deltaTime;
 	const float updateInterval = m_updateRate > 0.0f ? 1.0f / m_updateRate : 0.0f;
@@ -1162,6 +1161,8 @@ void ParticleEmitterComponent::QueueRenderImpl()
 
 		GetOwner()->GetScene()->QueueRenderable(shared_from_this());
 	}
+
+	m_wasSeenLastFrame = false;
 }
 
 RenderData ParticleEmitterComponent::GetRenderDataImpl()
@@ -1233,6 +1234,10 @@ void ParticleEmitterComponent::UpdateBounds(glm::vec3 p_min, glm::vec3 p_max)
 
 	m_bounds.SetOBB(obb);
 	GetTransform().MakePhysicsDirty();
+
+	// Update the largest recorded bounds extents for the emitter
+	m_largestRecordedBoundsExtents = glm::max(m_largestRecordedBoundsExtents, obb.extents);
+	m_largestRecordedBoundsOffset = glm::max(m_largestRecordedBoundsOffset, obb.center);
 }
 
 nlohmann::json ParticleEmitterComponent::SerializeImpl()
@@ -1247,6 +1252,9 @@ nlohmann::json ParticleEmitterComponent::SerializeImpl()
 	json["duration"] = m_duration;
 	json["looping"] = m_looping;
 	json["playOnAwake"] = m_playOnAwake;
+	json["pauseIfUnseen"] = m_pauseIfUnseen; 
+	json["minBoundsExtents"] = { m_minBoundsExtents.x, m_minBoundsExtents.y, m_minBoundsExtents.z };
+	json["minBoundsOffset"] = { m_minBoundsOffset.x, m_minBoundsOffset.y, m_minBoundsOffset.z };
 	json["startDelay"] = m_startDelay;
 	json["timeScale"] = m_timeScale;
 	json["updateRate"] = m_updateRate;
@@ -1343,6 +1351,17 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	if (p_compJson.contains("duration")) SetDuration(p_compJson["duration"].get<float>());
 	if (p_compJson.contains("looping")) SetLooping(p_compJson["looping"].get<bool>());
 	if (p_compJson.contains("playOnAwake")) SetPlayOnAwake(p_compJson["playOnAwake"].get<bool>());
+	if (p_compJson.contains("pauseIfUnseen")) SetPauseIfUnseen(p_compJson["pauseIfUnseen"].get<bool>());
+	if (p_compJson.contains("minBoundsExtents"))
+	{
+		const auto &v = p_compJson["minBoundsExtents"];
+		m_minBoundsExtents = glm::vec3(v[0].get<float>(), v[1].get<float>(), v[2].get<float>());
+	}
+	if (p_compJson.contains("minBoundsOffset"))
+	{
+		const auto &v = p_compJson["minBoundsOffset"];
+		m_minBoundsOffset = glm::vec3(v[0].get<float>(), v[1].get<float>(), v[2].get<float>());
+	}
 	if (p_compJson.contains("startDelay")) SetStartDelay(p_compJson["startDelay"].get<float>());
 	if (p_compJson.contains("timeScale")) SetTimeScale(p_compJson["timeScale"].get<float>());
 	if (p_compJson.contains("updateRate")) SetUpdateRate(p_compJson["updateRate"].get<float>());
@@ -2244,7 +2263,11 @@ void ParticleEmitterComponent::RenderUIImpl()
 		SeparatorText("Info");
 		Text("Number of particles: %zu / %zu", m_particles.size(), m_maxParticles);
 
-		Text("Seen: %s", m_wasSeenLastFrame ? "Yes" : "No");
+		Text("Culled: %s", m_culledDbg ? "Yes" : "No");
+
+		OBB maxBounds = OBB(m_largestRecordedBoundsOffset, m_largestRecordedBoundsExtents, glm::quat(1.0f, 0.0f, 0.0f, 0.0f));
+		maxBounds = OBB::Transform(maxBounds, GetTransform().GetMatrix(Transform::Space::World));
+		Graphics::Debug::DebugDraw::DrawBox(maxBounds, glm::vec4(1.0f, 0.0f, 0.0f, 0.5f), false, true);
 	}
 
 	PopItemWidth();
@@ -2331,12 +2354,30 @@ void ParticleEmitterComponent::GenerateParticleMesh()
 		.topology = Common::MeshTopology::Points
 	}); 
 	
-	// If bounds is empty, set it to a small box around the emitter so that the mesh is still visible
-	if (min.x >= max.x + 1.0e-6f || min.y >= max.y + 1.0e-6f || min.z >= max.z + 1.0e-6f)
+	if (m_pauseIfUnseen)
 	{
-		const float extent = 0.1f;
-		min = glm::vec3(-extent);
-		max = glm::vec3(extent);
+		bool inEditor = EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InEditor);
+		if (inEditor)
+			inEditor = !EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode);
+
+		if (!inEditor)
+		{
+			if (!m_wasSeenLastFrame)
+			{
+				// If the emitter was not seen last frame, use the largest recorded bounds instead of the current bounds to avoid popping in/out of view
+				min = glm::min(m_largestRecordedBoundsOffset - m_largestRecordedBoundsExtents, min);
+				max = glm::max(m_largestRecordedBoundsOffset + m_largestRecordedBoundsExtents, max);
+			}
+			else
+			{
+				// If bounds is empty, set it to a small box around the emitter so that the mesh is still visible
+				if (m_particles.size() <= 0 || min.x >= max.x - 1.0e-6f || min.y >= max.y - 1.0e-6f || min.z >= max.z - 1.0e-6f)
+				{
+					min = m_minBoundsOffset - m_minBoundsExtents;
+					max = m_minBoundsOffset + m_minBoundsExtents;
+				}
+			}
+		}
 	}
 
 	UpdateBounds(min, max);

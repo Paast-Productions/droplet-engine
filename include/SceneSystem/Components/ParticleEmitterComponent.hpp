@@ -286,7 +286,7 @@ namespace Droplet::Scene
 		/// @brief Called when the component is seen by a camera. Can be used to pause the emitter when it is not visible.
 		/// @param p_camera The camera that sees the emitter. Can be expired if the camera was destroyed.
 		/// @return True if the emitter should be considered seen, false if it should be considered unseen. The default implementation returns true.
-		bool OnSeenByCamera(std::weak_ptr<Component> p_camera) override;
+		bool OnSeenByCamera(const Droplet::Common::Camera &p_camera) override;
 
 	protected:
 		void StartImpl() override;
@@ -370,9 +370,15 @@ namespace Droplet::Scene
 		uint32_t m_randomSeed = 0xD20B1E7u;
 		bool m_randomSeedEachPlay = false;
 
+		glm::vec3 m_minBoundsExtents = glm::vec3(0.1f);
+		glm::vec3 m_minBoundsOffset = glm::vec3(0.0f);
+		glm::vec3 m_largestRecordedBoundsExtents = glm::vec3(0.0f);
+		glm::vec3 m_largestRecordedBoundsOffset = glm::vec3(0.0f);
+
 		bool m_regenMesh = false;
 		bool m_wasSeenLastFrame = true;
-		float m_skipSeenCoullingTime = 0.0f;
+		bool m_culledDbg = false;
+		float m_skipSeenCullingTime = 0.0f;
 
 		SceneReference<Node> m_sortingTargetRef;
 		int m_sortingIterations = 10;
