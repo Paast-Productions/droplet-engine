@@ -23,7 +23,7 @@
                                             "data": {
                                                 "alignment": 1,
                                                 "anchor": 1,
-                                                "displayText": "Alexander Cao\nArvid Wahlgren\nAxel Bergman\nChristoffer Bohman\nEdvin Roth\nEmil Halvarsson\nHugo Waltersson\nLinus Holmgren\nLio Ballantyne\nMuqtada Al Debes\nOliver Toth\nPontus Lindvall\nSebastian Lorensson",
+                                                "displayText": "Special thanks to everyone who helped \nplaytest D.R.O.N.E. during development.\n\nYour feedback was immensely appreciated.",
                                                 "emSize": 0.5,
                                                 "fontGUID": 4747963063066069149,
                                                 "lineHeight": 1.2000000476837158,
@@ -41,19 +41,19 @@
                                         }
                                     ],
                                     "drawLayer": 512,
-                                    "id": 1089,
+                                    "id": 2772,
                                     "name": "Names",
                                     "transform": {
                                         "position": [
-                                            0.0,
-                                            -7.0,
-                                            0.0
+                                            -4.1890255153553824e-11,
+                                            -20.575340270996094,
+                                            -0.0006055831909179688
                                         ],
                                         "rotation": [
                                             1.0,
                                             0.0,
                                             0.0,
-                                            0.0
+                                            2.686576750453827e-16
                                         ],
                                         "scale": [
                                             1.0,
@@ -105,24 +105,24 @@
                                         }
                                     ],
                                     "drawLayer": 512,
-                                    "id": 1090,
+                                    "id": 2773,
                                     "name": "Logo",
                                     "transform": {
                                         "position": [
-                                            0.0,
-                                            0.0,
+                                            2.3353305778073263e-07,
+                                            -0.2695760726928711,
                                             0.0
                                         ],
                                         "rotation": [
                                             0.7071066498756409,
                                             0.70710688829422,
-                                            2.753575358838134e-07,
-                                            3.3717469705152325e-07
+                                            2.753574506186851e-07,
+                                            3.371746686298138e-07
                                         ],
                                         "scale": [
                                             7.0,
-                                            7.0,
-                                            7.0
+                                            6.999959468841553,
+                                            6.999959468841553
                                         ]
                                     },
                                     "worldSpace": false
@@ -169,7 +169,7 @@
                                         }
                                     ],
                                     "drawLayer": 512,
-                                    "id": 1091,
+                                    "id": 2774,
                                     "name": "D.R.O.N.E.",
                                     "transform": {
                                         "position": [
@@ -219,7 +219,7 @@
                                         }
                                     ],
                                     "drawLayer": 512,
-                                    "id": 1092,
+                                    "id": 2775,
                                     "name": "Presents",
                                     "transform": {
                                         "position": [
@@ -251,7 +251,7 @@
                                             "data": {
                                                 "alignment": 1,
                                                 "anchor": 1,
-                                                "displayText": "D.R.O.N.E. is a project made by \nstudents of Game Engineering \nfrom Blekinge Institute of Technology\nas the final project\n of the five year degree program\n\nThe game was created in PAAST Productions\nown game engine Droplet Engine. \nThe engine was developed in the first 1.5 \nmonths of the project and the \ngame started its development\n in the later half of the project.",
+                                                "displayText": "D.R.O.N.E. was created by 13 Game Engineering students \nat Blekinge Institute of Technology, working as \nPAAST Productions for the final project of \ntheir five-year degree. \n\nThe team built Droplet Engine from scratch, \nand developed D.R.O.N.E. on top of it.\n\nThe entire project was completed in 3.5 months \nduring the fall of 2026.\n\n\nThank you for playing D.R.O.N.E.",
                                                 "emSize": 0.5,
                                                 "fontGUID": 4747963063066069149,
                                                 "lineHeight": 1.2000000476837158,
@@ -269,13 +269,13 @@
                                         }
                                     ],
                                     "drawLayer": 512,
-                                    "id": 1093,
+                                    "id": 2776,
                                     "name": "Description",
                                     "transform": {
                                         "position": [
-                                            1.8791769355874788e-12,
-                                            -20.261642456054688,
-                                            -0.00012493133544921875
+                                            -7.25074244201096e-07,
+                                            -44.62849426269531,
+                                            -0.0008487701416015625
                                         ],
                                         "rotation": [
                                             1.0,
@@ -287,6 +287,704 @@
                                             1.0,
                                             1.0,
                                             1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "alignment": 1,
+                                                "anchor": 1,
+                                                "displayText": "POWERED BY",
+                                                "emSize": 0.5,
+                                                "fontGUID": 4747963063066069149,
+                                                "lineHeight": 1.2000000476837158,
+                                                "spacing": 1.0,
+                                                "textColor": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ]
+                                            },
+                                            "id": 1,
+                                            "type": "TextComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 2777,
+                                    "name": "PoweredBy",
+                                    "transform": {
+                                        "position": [
+                                            -4.646882985070988e-07,
+                                            -26.049152374267578,
+                                            -0.000789642333984375
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            1.3577250353733264e-14,
+                                            -2.262875115424407e-14,
+                                            1.2872873001389638e-14
+                                        ],
+                                        "scale": [
+                                            1.5699999332427979,
+                                            1.5699999332427979,
+                                            1.5699999332427979
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 13680123319807966343,
+                                                "fsName": "Base.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Plane",
+                                                "meshGUID": 10065599574837318982,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "droplet_logo",
+                                                "textureGUID": 2486720874667394130,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": true,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 2778,
+                                    "name": "DropletLogo",
+                                    "transform": {
+                                        "position": [
+                                            -0.32355934381484985,
+                                            -29.08328628540039,
+                                            -0.0017538070678710938
+                                        ],
+                                        "rotation": [
+                                            0.7071066498756409,
+                                            0.70710688829422,
+                                            2.753559726897947e-07,
+                                            3.3717321912263287e-07
+                                        ],
+                                        "scale": [
+                                            3.4873998165130615,
+                                            3.4868104457855225,
+                                            3.4868104457855225
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 13680123319807966343,
+                                                "fsName": "Base.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Plane",
+                                                "meshGUID": 10065599574837318982,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "vulkan_logo",
+                                                "textureGUID": 1227598705627534784,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": true,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 2779,
+                                    "name": "Vulkan",
+                                    "transform": {
+                                        "position": [
+                                            -4.568185329437256,
+                                            -36.329708099365234,
+                                            -0.00029468536376953125
+                                        ],
+                                        "rotation": [
+                                            0.7071066498756409,
+                                            0.70710688829422,
+                                            2.753545231826138e-07,
+                                            3.371721959410934e-07
+                                        ],
+                                        "scale": [
+                                            6.565664768218994,
+                                            3.7793900966644287,
+                                            2.7090697288513184
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 13680123319807966343,
+                                                "fsName": "Base.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Plane",
+                                                "meshGUID": 10065599574837318982,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "sdl_logo",
+                                                "textureGUID": 6949083955410081674,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": true,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 2780,
+                                    "name": "SDL",
+                                    "transform": {
+                                        "position": [
+                                            1.2701647281646729,
+                                            -36.329708099365234,
+                                            -0.00091552734375
+                                        ],
+                                        "rotation": [
+                                            0.7071066498756409,
+                                            0.70710688829422,
+                                            2.753533294708177e-07,
+                                            3.371713717115199e-07
+                                        ],
+                                        "scale": [
+                                            3.6000168323516846,
+                                            3.7792789936065674,
+                                            2.708958625793457
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 13680123319807966343,
+                                                "fsName": "Base.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Plane",
+                                                "meshGUID": 10065599574837318982,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "jolt_logo",
+                                                "textureGUID": 7835200867920946638,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": true,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 2781,
+                                    "name": "Jolt",
+                                    "transform": {
+                                        "position": [
+                                            5.431564807891846,
+                                            -35.88495635986328,
+                                            -0.0017709732055664063
+                                        ],
+                                        "rotation": [
+                                            0.7071066498756409,
+                                            0.70710688829422,
+                                            2.7535298841030453e-07,
+                                            3.3717103065100673e-07
+                                        ],
+                                        "scale": [
+                                            1.9010823965072632,
+                                            2.6074907779693604,
+                                            1.869152307510376
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 13680123319807966343,
+                                                "fsName": "Base.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Plane",
+                                                "meshGUID": 10065599574837318982,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "dalia_engine_logo",
+                                                "textureGUID": 7595298546875923756,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": true,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 2782,
+                                    "name": "Dalia",
+                                    "transform": {
+                                        "position": [
+                                            -2.9987432956695557,
+                                            -39.819252014160156,
+                                            -0.00165557861328125
+                                        ],
+                                        "rotation": [
+                                            0.7071066498756409,
+                                            0.70710688829422,
+                                            2.7533775437404984e-07,
+                                            3.3715841141201963e-07
+                                        ],
+                                        "scale": [
+                                            5.146249294281006,
+                                            3.779155731201172,
+                                            2.7088353633880615
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 13680123319807966343,
+                                                "fsName": "Base.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Plane",
+                                                "meshGUID": 10065599574837318982,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "sol2_logo",
+                                                "textureGUID": 7544106728184269279,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": true,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 2783,
+                                    "name": "Sol2",
+                                    "transform": {
+                                        "position": [
+                                            1.1835052967071533,
+                                            -39.966514587402344,
+                                            -0.0025463104248046875
+                                        ],
+                                        "rotation": [
+                                            0.7071066498756409,
+                                            0.70710688829422,
+                                            2.753525052412442e-07,
+                                            3.371710874944256e-07
+                                        ],
+                                        "scale": [
+                                            2.7551918029785156,
+                                            3.778660774230957,
+                                            2.7083404064178467
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "alignment": 1,
+                                                "anchor": 1,
+                                                "displayText": "Alexander Cao\nArvid Wahlgren\nAxel Bergman\nChristoffer Bohman\nEdvin Roth\nEmil Halvarsson\nHugo Waltersson\nLinus Holmström\nLio Ballantyne\nMuqtada Al Debes\nOliver Toth\nPontus Lindvall\nSebastian Lorensson",
+                                                "emSize": 0.5,
+                                                "fontGUID": 4747963063066069149,
+                                                "lineHeight": 1.2000000476837158,
+                                                "spacing": 1.0,
+                                                "textColor": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ]
+                                            },
+                                            "id": 1,
+                                            "type": "TextComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 2784,
+                                    "name": "Names",
+                                    "transform": {
+                                        "position": [
+                                            -3.7570155320132415e-11,
+                                            -8.156411170959473,
+                                            -0.0004911422729492188
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            2.686576750453827e-16
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "alignment": 1,
+                                                "anchor": 1,
+                                                "displayText": "Jolt Physics",
+                                                "emSize": 0.5,
+                                                "fontGUID": 4747963063066069149,
+                                                "lineHeight": 1.2000000476837158,
+                                                "spacing": 1.0,
+                                                "textColor": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ]
+                                            },
+                                            "id": 1,
+                                            "type": "TextComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 2867,
+                                    "name": "Jolt Physics",
+                                    "transform": {
+                                        "position": [
+                                            5.659955024719238,
+                                            -37.59794998168945,
+                                            -0.0023889541625976563
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            2.686576750453827e-16
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "color": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ],
+                                                "colorOverrideEnabled": true,
+                                                "effectStrength": 1.0,
+                                                "effectStrengthOverrideEnabled": true,
+                                                "fs": 13680123319807966343,
+                                                "fsName": "Base.FS",
+                                                "gs": 0,
+                                                "gsName": "",
+                                                "materialDisplayName": "",
+                                                "materialGUID": 0,
+                                                "meshDisplayName": "Plane",
+                                                "meshGUID": 10065599574837318982,
+                                                "tcs": 0,
+                                                "tcsName": "",
+                                                "tes": 0,
+                                                "tesName": "",
+                                                "textureDisplayName": "assimp_logo",
+                                                "textureGUID": 1124596421390612439,
+                                                "textureIsRenderTarget": false,
+                                                "transparent": true,
+                                                "vs": 7809030845991192100,
+                                                "vsName": "Base.VS"
+                                            },
+                                            "id": 1,
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 2868,
+                                    "name": "Dalia",
+                                    "transform": {
+                                        "position": [
+                                            4.86327600479126,
+                                            -39.55159378051758,
+                                            -0.0015516281127929688
+                                        ],
+                                        "rotation": [
+                                            0.7071066498756409,
+                                            0.70710688829422,
+                                            2.7533619118003116e-07,
+                                            3.3715750191731786e-07
+                                        ],
+                                        "scale": [
+                                            2.4200174808502197,
+                                            2.3050155639648438,
+                                            1.6523302793502808
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "alignment": 1,
+                                                "anchor": 1,
+                                                "displayText": "Assimp\n",
+                                                "emSize": 0.5,
+                                                "fontGUID": 4747963063066069149,
+                                                "lineHeight": 1.2000000476837158,
+                                                "spacing": 1.0,
+                                                "textColor": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ]
+                                            },
+                                            "id": 1,
+                                            "type": "TextComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 2869,
+                                    "name": "Assimp",
+                                    "transform": {
+                                        "position": [
+                                            4.888153553009033,
+                                            -41.052764892578125,
+                                            -0.00177764892578125
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            2.686576750453827e-16
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "alignment": 1,
+                                                "anchor": 1,
+                                                "displayText": "Droplet Engine",
+                                                "emSize": 0.5,
+                                                "fontGUID": 4747963063066069149,
+                                                "lineHeight": 1.2000000476837158,
+                                                "spacing": 1.0,
+                                                "textColor": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ]
+                                            },
+                                            "id": 1,
+                                            "type": "TextComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 2870,
+                                    "name": "DropletEngine",
+                                    "transform": {
+                                        "position": [
+                                            -4.6470228198813857e-07,
+                                            -32.13029098510742,
+                                            -0.0008935928344726563
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            1.3577250353733264e-14,
+                                            -2.262875115424407e-14,
+                                            1.2872873001389638e-14
+                                        ],
+                                        "scale": [
+                                            1.5699999332427979,
+                                            1.5699999332427979,
+                                            1.5699999332427979
                                         ]
                                     },
                                     "worldSpace": false
@@ -306,7 +1004,7 @@
                                 }
                             ],
                             "drawLayer": 512,
-                            "id": 1088,
+                            "id": 2771,
                             "name": "CreditsList",
                             "transform": {
                                 "position": [
@@ -359,7 +1057,7 @@
                                     1920,
                                     1080
                                 ],
-                                "targetId": 6317183007370889019
+                                "targetId": 3122065308268517135
                             },
                             "id": 1,
                             "type": "CameraComponent",
@@ -402,7 +1100,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1087,
+                    "id": 2770,
                     "name": "CameraOrthographic",
                     "transform": {
                         "position": [
@@ -428,7 +1126,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 1086,
+            "id": 2769,
             "name": "Foreground",
             "transform": {
                 "position": [
@@ -480,7 +1178,7 @@
                                 "debugDraw": false,
                                 "drawLayerMask": 257,
                                 "overlayCameras": [
-                                    1087
+                                    2770
                                 ],
                                 "postEffects": [],
                                 "priority": 0,
@@ -488,7 +1186,7 @@
                                     1920,
                                     1080
                                 ],
-                                "targetId": 1350636141002587803
+                                "targetId": 4166642981310658870
                             },
                             "id": 1,
                             "type": "CameraComponent",
@@ -496,7 +1194,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1095,
+                    "id": 2786,
                     "name": "CameraPerspective",
                     "transform": {
                         "position": [
@@ -569,7 +1267,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 1098,
+                                    "id": 2789,
                                     "name": "DroneHatPropeller",
                                     "transform": {
                                         "position": [
@@ -624,7 +1322,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1097,
+                            "id": 2788,
                             "name": "DroneHat",
                             "transform": {
                                 "position": [
@@ -893,7 +1591,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1099,
+                            "id": 2790,
                             "name": "DroneParticles",
                             "transform": {
                                 "position": [
@@ -965,7 +1663,7 @@
                         }
                     ],
                     "drawLayer": 256,
-                    "id": 1096,
+                    "id": 2787,
                     "name": "Drone",
                     "transform": {
                         "position": [
@@ -974,10 +1672,10 @@
                             7.0
                         ],
                         "rotation": [
-                            -0.52070552110672,
-                            -0.09838823974132538,
-                            -0.8333030343055725,
-                            0.15745411813259125
+                            -0.5207054615020752,
+                            -0.09838822484016418,
+                            -0.833302915096283,
+                            0.15745410323143005
                         ],
                         "scale": [
                             1.0,
@@ -1022,7 +1720,7 @@
                         }
                     ],
                     "drawLayer": 256,
-                    "id": 1100,
+                    "id": 2791,
                     "name": "Lab",
                     "transform": {
                         "position": [
@@ -1079,12 +1777,12 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1101,
+                    "id": 2792,
                     "name": "Ground",
                     "transform": {
                         "position": [
-                            0.0,
-                            -50.0,
+                            -2.0328790734103208e-20,
+                            -155.21237182617188,
                             224.0
                         ],
                         "rotation": [
@@ -1136,7 +1834,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1102,
+                    "id": 2793,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1193,7 +1891,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1103,
+                    "id": 2794,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1240,7 +1938,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1104,
+                    "id": 2795,
                     "name": "Light",
                     "transform": {
                         "position": [
@@ -1297,7 +1995,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1105,
+                    "id": 2796,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1354,7 +2052,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 1106,
+                    "id": 2797,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1414,7 +2112,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1108,
+                            "id": 2799,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -1471,7 +2169,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1109,
+                            "id": 2800,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -1528,7 +2226,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1110,
+                            "id": 2801,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1585,7 +2283,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1111,
+                            "id": 2802,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1642,7 +2340,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1112,
+                            "id": 2803,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1699,7 +2397,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1113,
+                            "id": 2804,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1756,7 +2454,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1114,
+                            "id": 2805,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -1813,7 +2511,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1115,
+                            "id": 2806,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1870,7 +2568,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1116,
+                            "id": 2807,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1927,7 +2625,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1117,
+                            "id": 2808,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1984,7 +2682,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1118,
+                            "id": 2809,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -2041,7 +2739,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1119,
+                            "id": 2810,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2098,7 +2796,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1120,
+                            "id": 2811,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2155,7 +2853,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1121,
+                            "id": 2812,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2212,7 +2910,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1122,
+                            "id": 2813,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2269,7 +2967,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1123,
+                            "id": 2814,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2326,7 +3024,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1124,
+                            "id": 2815,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2383,7 +3081,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1125,
+                            "id": 2816,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -2440,7 +3138,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1126,
+                            "id": 2817,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2497,7 +3195,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1127,
+                            "id": 2818,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2554,7 +3252,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1128,
+                            "id": 2819,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2611,7 +3309,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1129,
+                            "id": 2820,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2668,7 +3366,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1130,
+                            "id": 2821,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2725,7 +3423,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1131,
+                            "id": 2822,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2782,7 +3480,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1132,
+                            "id": 2823,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2839,7 +3537,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1133,
+                            "id": 2824,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2896,7 +3594,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1134,
+                            "id": 2825,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -2953,7 +3651,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1135,
+                            "id": 2826,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3010,7 +3708,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1136,
+                            "id": 2827,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3067,7 +3765,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1137,
+                            "id": 2828,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3124,7 +3822,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1138,
+                            "id": 2829,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3181,7 +3879,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1139,
+                            "id": 2830,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3238,7 +3936,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1140,
+                            "id": 2831,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3295,7 +3993,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1141,
+                            "id": 2832,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -3352,7 +4050,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1142,
+                            "id": 2833,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3409,7 +4107,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1143,
+                            "id": 2834,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3466,7 +4164,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1144,
+                            "id": 2835,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3523,7 +4221,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1145,
+                            "id": 2836,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3580,7 +4278,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1146,
+                            "id": 2837,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3637,7 +4335,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1147,
+                            "id": 2838,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3694,7 +4392,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1148,
+                            "id": 2839,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3751,7 +4449,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1149,
+                            "id": 2840,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3808,7 +4506,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1150,
+                            "id": 2841,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -3865,7 +4563,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1151,
+                            "id": 2842,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3922,7 +4620,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1152,
+                            "id": 2843,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3979,7 +4677,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1153,
+                            "id": 2844,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4036,7 +4734,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1154,
+                            "id": 2845,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4093,7 +4791,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1155,
+                            "id": 2846,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4150,7 +4848,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1156,
+                            "id": 2847,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4207,7 +4905,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1157,
+                            "id": 2848,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4264,7 +4962,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1158,
+                            "id": 2849,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4321,7 +5019,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1159,
+                            "id": 2850,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4378,7 +5076,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1160,
+                            "id": 2851,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4435,7 +5133,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1161,
+                            "id": 2852,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4492,7 +5190,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1162,
+                            "id": 2853,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4549,7 +5247,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1163,
+                            "id": 2854,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -4606,7 +5304,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1164,
+                            "id": 2855,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4663,7 +5361,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1165,
+                            "id": 2856,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -4720,7 +5418,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1166,
+                            "id": 2857,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4777,7 +5475,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1167,
+                            "id": 2858,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4803,7 +5501,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1107,
+                    "id": 2798,
                     "name": "Kelp",
                     "transform": {
                         "position": [
@@ -4863,7 +5561,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1169,
+                            "id": 2860,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -5132,7 +5830,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1170,
+                            "id": 2861,
                             "name": "Particles",
                             "transform": {
                                 "position": [
@@ -5179,7 +5877,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1171,
+                            "id": 2862,
                             "name": "Light",
                             "transform": {
                                 "position": [
@@ -5205,7 +5903,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1168,
+                    "id": 2859,
                     "name": "VolcanoMedium",
                     "transform": {
                         "position": [
@@ -5265,7 +5963,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1173,
+                            "id": 2864,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -5534,7 +6232,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1174,
+                            "id": 2865,
                             "name": "Particles",
                             "transform": {
                                 "position": [
@@ -5581,7 +6279,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 1175,
+                            "id": 2866,
                             "name": "Light",
                             "transform": {
                                 "position": [
@@ -5607,7 +6305,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 1172,
+                    "id": 2863,
                     "name": "VolcanoMedium",
                     "transform": {
                         "position": [
@@ -5633,7 +6331,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 256,
-            "id": 1094,
+            "id": 2785,
             "name": "Background",
             "transform": {
                 "position": [
