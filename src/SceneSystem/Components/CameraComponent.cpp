@@ -753,6 +753,11 @@ void CameraComponent::CullRenderables(
             continue;
         }
 
+		if (!component->OnSeenByCamera(weak_from_this()))
+		{
+			continue;
+		}
+
 		// Check if the node is visible in the camera's frustum
         if (visibleNodes.contains(node.get()))
         {

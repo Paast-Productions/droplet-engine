@@ -219,8 +219,6 @@ void Scene::PrepareRender()
         root->QueueRender();
     }
 
-    // TODO: (SCENE) Frustum Culling, etc.
-
 	// for each renderer
 	for (auto &renderer : m_renderers)
 	{

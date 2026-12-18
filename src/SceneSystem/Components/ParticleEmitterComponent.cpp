@@ -91,6 +91,14 @@ void ParticleEmitterComponent::SortAlongVector(const glm::vec3 &p_vec, int p_ite
 	}
 }
 
+bool ParticleEmitterComponent::OnSeenByCamera(std::weak_ptr<Component> p_camera)
+{
+	if (!m_wasSeenLastFrame)
+		m_wasSeenLastFrame = !p_camera.expired();
+
+	return true;
+}
+
 void ParticleEmitterComponent::StartImpl()
 {
 	SetRenderable();
@@ -111,6 +119,7 @@ void ParticleEmitterComponent::Play()
 			m_random.seed(m_randomSeed);
 		RollEmissionRate();
 	}
+	m_skipSeenCoullingTime = 0.0f;
 	m_paused = false;
 	m_playing = true;
 	// Movement made while stopped or paused should not count as emitter travel
@@ -133,6 +142,7 @@ void ParticleEmitterComponent::Stop(bool clearParticles)
 	m_emissionAccumulator = 0.0f;
 	m_updateAccumulator = 0.0f;
 	m_turbulenceTime = 0.0f;
+	m_skipSeenCoullingTime = 0.0f;
 	ResetBurstTriggers();
 	if (clearParticles)
 		m_particles.clear();
@@ -724,6 +734,14 @@ float ParticleEmitterComponent::EvaluateCurve(const ScalarCurve &curve, float no
 
 void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 {
+	bool skipUnseen = m_pauseIfUnseen && !m_wasSeenLastFrame;
+	m_wasSeenLastFrame = false;
+	if (skipUnseen && m_skipSeenCoullingTime > 1.0f)
+	{
+		m_skipSeenCoullingTime += deltaTime;
+		return;
+	}
+
 	m_updateAccumulator += deltaTime;
 	const float updateInterval = m_updateRate > 0.0f ? 1.0f / m_updateRate : 0.0f;
 	if (m_updateAccumulator < updateInterval)
@@ -1681,6 +1699,9 @@ void ParticleEmitterComponent::RenderUIImpl()
 		Checkbox("Play On Awake", &m_playOnAwake);
 		SetItemTooltip("Start emitting as soon as the scene loads.");
 		ResetOnRightClick(__LINE__, [&] { SetPlayOnAwake(true); });
+		Checkbox("Pause if Unseen", &m_pauseIfUnseen);
+		SetItemTooltip("Pause the emitter if it is not visible.");
+		ResetOnRightClick(__LINE__, [&] { SetPauseIfUnseen(false); });
 		DragFloat("Duration", &m_duration, 0.05f, 0.001f, 3600.0f);
 		SetItemTooltip("Length of one emission cycle, in seconds. Bursts are timed within it.");
 		ResetOnRightClick(__LINE__, [&] { SetDuration(5.0f); });
@@ -2222,6 +2243,8 @@ void ParticleEmitterComponent::RenderUIImpl()
 	{
 		SeparatorText("Info");
 		Text("Number of particles: %zu / %zu", m_particles.size(), m_maxParticles);
+
+		Text("Seen: %s", m_wasSeenLastFrame ? "Yes" : "No");
 	}
 
 	PopItemWidth();
@@ -2308,5 +2331,13 @@ void ParticleEmitterComponent::GenerateParticleMesh()
 		.topology = Common::MeshTopology::Points
 	}); 
 	
+	// If bounds is empty, set it to a small box around the emitter so that the mesh is still visible
+	if (min.x >= max.x + 1.0e-6f || min.y >= max.y + 1.0e-6f || min.z >= max.z + 1.0e-6f)
+	{
+		const float extent = 0.1f;
+		min = glm::vec3(-extent);
+		max = glm::vec3(extent);
+	}
+
 	UpdateBounds(min, max);
 }

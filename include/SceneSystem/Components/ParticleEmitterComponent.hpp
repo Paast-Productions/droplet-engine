@@ -149,6 +149,7 @@ namespace Droplet::Scene
 		[[nodiscard]] float GetDuration() const { return m_duration; }
 		[[nodiscard]] bool GetLooping() const { return m_looping; }
 		[[nodiscard]] bool GetPlayOnAwake() const { return m_playOnAwake; }
+		[[nodiscard]] bool GetPauseIfUnseen() const { return m_pauseIfUnseen; }
 		[[nodiscard]] float GetStartDelay() const { return m_startDelay; }
 		[[nodiscard]] float GetTimeScale() const { return m_timeScale; }
 		[[nodiscard]] float GetUpdateRate() const { return m_updateRate; }
@@ -170,6 +171,7 @@ namespace Droplet::Scene
 		void SetCollisionLayerMask(CollisionLayer layerMask) { m_collisionLayerMask = layerMask; }
 		void SetLooping(bool looping);
 		void SetPlayOnAwake(bool playOnAwake);
+		void SetPauseIfUnseen(bool pauseIfUnseen) { m_pauseIfUnseen = pauseIfUnseen; }
 		void SetStartDelay(float startDelay);
 		void SetMaxParticles(uint32_t maxParticles);
 		void SetEmissionRate(float particlesPerSecond);
@@ -281,6 +283,11 @@ namespace Droplet::Scene
 		/// @param p_iterations The number of bubble sort iterations to perform. More iterations = better sorting, but slower.
 		void SortAlongVector(const glm::vec3 &p_vec, int p_iterations);
 
+		/// @brief Called when the component is seen by a camera. Can be used to pause the emitter when it is not visible.
+		/// @param p_camera The camera that sees the emitter. Can be expired if the camera was destroyed.
+		/// @return True if the emitter should be considered seen, false if it should be considered unseen. The default implementation returns true.
+		bool OnSeenByCamera(std::weak_ptr<Component> p_camera) override;
+
 	protected:
 		void StartImpl() override;
 		void UpdateImpl() override;
@@ -311,7 +318,6 @@ namespace Droplet::Scene
 		glm::vec3 UpdateOwnerMotion(float deltaTime);
 		void UpdateBurstEmission();
 		void ResetBurstTriggers();
-		void DrawDebugParticles();
 		void DrawDebugEmitter() const;
 		void SerializeCurve(nlohmann::json &json, const char *key, const ScalarCurve &curve) const;
 		void DeserializeCurve(const nlohmann::json &json, const char *key, ScalarCurve &curve);
@@ -325,6 +331,7 @@ namespace Droplet::Scene
 		bool m_playOnAwake = false;
 		bool m_looping = true;
 		bool m_transparent = true;
+		bool m_pauseIfUnseen = false;
 		glm::vec2 m_billboardOffset = glm::vec2(0.0f);
 		bool m_uiSelected = false;
 		float m_duration = 5.0f;
@@ -364,6 +371,8 @@ namespace Droplet::Scene
 		bool m_randomSeedEachPlay = false;
 
 		bool m_regenMesh = false;
+		bool m_wasSeenLastFrame = true;
+		float m_skipSeenCoullingTime = 0.0f;
 
 		SceneReference<Node> m_sortingTargetRef;
 		int m_sortingIterations = 10;
