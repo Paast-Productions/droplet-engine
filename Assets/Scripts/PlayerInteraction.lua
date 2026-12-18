@@ -81,7 +81,7 @@ local function GetInteractionTarget()
             if target ~= nil then
                 local interactable = target:GetInteractableComponent()
 
-                if interactable ~= nil then
+                if interactable ~= nil and interactable:IsActive() then
                     local position = target:GetTransform():GetPosition(TransformSpace.World)
 
                     local dx = position.x - origin.x

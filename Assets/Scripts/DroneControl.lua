@@ -597,7 +597,7 @@ function OnCollisionStay(dt, otherNode, info)
     end
 end
 
-function RenderUI()
+function RenderUI()  
     ImGui.Spacing()
     _, mouseSmoothTime = ImGui.DragFloat("Mouse Smoothing (s)", mouseSmoothTime, 0.005, 0.0, 0.3)
     _, acceleration = ImGui.SliderFloat("Acceleration", acceleration, 0.5, 20.0)

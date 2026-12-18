@@ -881,7 +881,9 @@ void Bindings::RegisterInteractableComponent(sol::state_view p_luaState)
             auto node = p_node->shared_from_this();
 
             p_component.Interact(node);
-        }
+        },
+        "SetActiveSelf", &Scene::InteractableComponent::SetActiveSelf,
+        "IsActive", &Scene::InteractableComponent::IsActive
     );
 
 
@@ -891,12 +893,10 @@ void Bindings::RegisterInteractableComponent(sol::state_view p_luaState)
     classDef.functions =
     {
         {
-            "Interact",
-            "void",
-            {
-                {"interactingNode", "Node"}
-            }
-        }
+        "Interact",
+        "void", { {"interactingNode", "Node"} }},
+        {"SetActiveSelf", "void", {{"active", "boolean"}}},
+        {"IsActive", "boolean", {}}
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
@@ -1048,7 +1048,9 @@ void Bindings::RegisterLightComponent(sol::state_view p_luaState)
         "GetInnerAngle", &LightComponent::GetInnerAngle,
         "SetInnerAngle", &LightComponent::SetInnerAngle,
         "GetOuterAngle", &LightComponent::GetOuterAngle,
-        "SetOuterAngle", &LightComponent::SetOuterAngle
+        "SetOuterAngle", &LightComponent::SetOuterAngle,
+        "SetActiveSelf", &LightComponent::SetActiveSelf,
+        "IsActive", &LightComponent::IsActive
     );
 
     LuaClassDefinition classDef;
@@ -1065,7 +1067,9 @@ void Bindings::RegisterLightComponent(sol::state_view p_luaState)
         {"GetInnerAngle", "float", {}},
         {"SetInnerAngle", "void", {{"innerAngle", "number"}}},
         {"GetOuterAngle", "float", {}},
-        {"SetOuterAngle", "void", {{"outerAngle", "number"}}}
+        {"SetOuterAngle", "void", {{"outerAngle", "number"}}},
+        {"SetActiveSelf", "void", {{"active", "boolean"}}},
+        {"IsActive", "boolean", {}},
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);
@@ -1284,7 +1288,10 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
             
 			component.TriggerDeath(drone->shared_from_this());
 		},
-		"TriggerRespawn", &Scene::PodComponent::TriggerRespawn
+		"TriggerRespawn", &Scene::PodComponent::TriggerRespawn,
+        "IsLeaving", &Scene::PodComponent::IsLeaving,
+        "SetActiveSelf", &Scene::PodComponent::SetActiveSelf,
+        "IsActive", &Scene::PodComponent::IsActive
     );
 
     LuaClassDefinition classDef;
@@ -1298,7 +1305,10 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
 		{ "GetOwner", "Node",{} },
 		{ "OnTransitionFromThisPod", "void",{} },
         { "TriggerDeath", "void",{{"drone","Node"}} },
-		{ "TriggerRespawn", "void",{} }
+        { "TriggerRespawn", "void", {} },
+        { "IsLeaving", "boolean", {} },
+        { "SetActiveSelf", "void", {{"active", "boolean"}} },
+        { "IsActive", "boolean", {} }
     };
 
     LuaBindings::PushLuaClassDefinition(classDef);

@@ -41,6 +41,8 @@ namespace Droplet::Scene
 			return GetMonitorNode().lock();
 		}
 
+		[[nodiscard]] bool IsLeaving() const { return m_transitionState == ClosingDoor; }
+
 		[[nodiscard]] std::string GetTargetSceneName() const { return m_targetSceneName; }
 		void SetTargetSceneName(const std::string &p_newTargetScene) { m_targetSceneName = p_newTargetScene; }
 

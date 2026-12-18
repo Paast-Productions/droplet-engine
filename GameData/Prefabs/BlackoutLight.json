@@ -1,0 +1,110 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "color": [
+                            0.9019607901573181,
+                            0.07516337931156158,
+                            0.07516337931156158
+                        ],
+                        "innerAngle": 20.0,
+                        "intensity": 1.0,
+                        "outerAngle": 70.0,
+                        "range": 0.6000000238418579,
+                        "type": 1
+                    },
+                    "id": 1,
+                    "type": "LightComponent"
+                }
+            ],
+            "drawLayer": 1,
+            "id": 1160,
+            "name": "BlackoutLightSelfLight",
+            "transform": {
+                "position": [
+                    1.430511474609375e-06,
+                    -0.0015831142663955688,
+                    0.24806737899780273
+                ],
+                "rotation": [
+                    2.980232594040899e-08,
+                    -1.0,
+                    4.371138828673793e-08,
+                    0.0
+                ],
+                "scale": [
+                    1.0,
+                    1.0000001192092896,
+                    1.0000001192092896
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "color": [
+                    0.5130000114440918,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrength": 1.0,
+                "effectStrengthOverrideEnabled": true,
+                "fs": 13680123319807966343,
+                "fsName": "Base.FS",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
+                "meshDisplayName": "Wall_Lamp",
+                "meshGUID": 16838197134552661534,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "WallLamp",
+                "textureGUID": 5818360496612006174,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 7809030845991192100,
+                "vsName": "Base.VS"
+            },
+            "id": 1,
+            "type": "MeshComponent"
+        }
+    ],
+    "drawLayer": 1,
+    "id": 1159,
+    "name": "BlackoutLight",
+    "transform": {
+        "position": [
+            1.5064188241958618,
+            0.7516018152236938,
+            -1.7097246646881104
+        ],
+        "rotation": [
+            0.5043447017669678,
+            0.4956168532371521,
+            -0.4956185817718506,
+            -0.5043437480926514
+        ],
+        "scale": [
+            0.3000001311302185,
+            0.30000633001327515,
+            0.3000071048736572
+        ]
+    },
+    "worldSpace": false
+}

@@ -139,6 +139,8 @@ function UpdateCameraTransition(dt)
     if transitionTimer >= transitionDuration then
         isTransitioning = false
 
+        print("PodMonitor: transition done, player=" .. tostring(currentPlayer) .. " sitePod=" .. tostring(sitePod))
+
         if currentPlayer == nil then
             print("ERROR: currentPlayer not found")
             return

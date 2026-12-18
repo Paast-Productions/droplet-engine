@@ -74,6 +74,7 @@ function SetDoorOpen(duration)
 end
 
 function SetDoorClosed()
+    print("PodDoor[" .. self:GetScene():GetName() .. "] SetDoorClosed, isOpen=" .. tostring(isOpen))
     isOpen = false
 
     isAnimating = false
@@ -92,6 +93,7 @@ function SetDoorClosed()
 end
 
 function OpenDoor(duration)
+    print("PodDoor[" .. self:GetScene():GetName() .. "] OpenDoor, isOpen=" .. tostring(isOpen))
     if isOpen then
         return
     end

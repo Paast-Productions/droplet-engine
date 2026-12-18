@@ -1,7 +1,9 @@
 
 local MovementModifiers = {}
+print("Input in module:", Input) 
 
 MovementModifiers.hasControl = true
+MovementModifiers.receivedFirstInput = false
 MovementModifiers.allowPulse = true
 MovementModifiers.pulseClogged = false
 MovementModifiers.speedMultiplier = 1.0
@@ -17,6 +19,23 @@ end
 
 function MovementModifiers.GetHasControl()
     return MovementModifiers.hasControl
+end
+
+function MovementModifiers.GetReceivedFirstInput()
+    return MovementModifiers.receivedFirstInput
+end
+
+-- Waits for first input again
+function MovementModifiers.ResetFirstInput()
+    MovementModifiers.receivedFirstInput = false
+end
+
+-- Checks if player controls are allowed and flags first input
+function MovementModifiers.CanMove(anyKeyHeld)
+    if anyKeyHeld then
+        MovementModifiers.receivedFirstInput = true
+    end
+    return MovementModifiers.hasControl and MovementModifiers.receivedFirstInput
 end
 
 function MovementModifiers.SetSlow(multiplier)
