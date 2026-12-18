@@ -75,24 +75,7 @@ void Editor::EditorShortcuts::ProcessSceneViewKeyShortcuts(EditorContext &p_edit
 
 	if (input.KeyPressed(Key::KeyDelete))
 	{
-		for (auto &node : p_editorContext.GetInteractionState().GetSelectedNodes())
-		{
-			if (node.expired())
-			{
-				continue;
-			}
-
-			auto oldParent = node.lock()->GetParent();
-
-			if (!oldParent.expired())
-			{
-				oldParent.lock()->RemoveChild(node.lock());
-			}
-
-			p_editorContext.GetActiveScene().lock()->RemoveRoot(node.lock());
-		}
-
-		p_editorContext.GetInteractionState().ClearNodeSelection();
+		DeleteSelectedNodes(p_editorContext);
 	}
   
 	const bool ctrlPressed = input.KeyHeld(Key::KeyLCTRL) || input.KeyHeld(Key::KeyRCTRL);
@@ -106,7 +89,13 @@ void Editor::EditorShortcuts::ProcessSceneViewKeyShortcuts(EditorContext &p_edit
 
 		if (input.KeyPressed(Key::KeyV))
 		{
-			PasteNodes(p_editorContext);
+			std::weak_ptr<Droplet::Scene::Node> parentNode = p_editorContext.GetInteractionState().GetMainSelectedNode();
+			if (!parentNode.expired())
+			{
+				parentNode = parentNode.lock()->GetParent();
+			}
+
+			PasteNodes(p_editorContext, parentNode);
 		}
 
 		if (input.KeyPressed(Key::KeyS) && !EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode))
@@ -115,11 +104,71 @@ void Editor::EditorShortcuts::ProcessSceneViewKeyShortcuts(EditorContext &p_edit
 
 			if (scene)
 			{
-				std::string path = ROOT_PATH "/GameData/Scenes/" + scene->GetName() + ".json";
+				std::string relativePath = scene->GetName() + ".json";
+				std::string path = ROOT_PATH "/GameData/Scenes/" + relativePath;
 				p_editorContext.SaveScene(path);
 			}
 		}
 	}
+}
+
+void Droplet::Editor::EditorShortcuts::ProcessUndoShortcuts(EditorContext &p_editorContext)
+{
+	GameInput &input = GameInput::Get();
+
+	// Text fields keep their own undo, and an interaction in progress must finish before the history changes
+	if (ImGui::GetIO().WantTextInput || UndoRecorder::IsInteracting())
+	{
+		return;
+	}
+
+	const bool ctrlPressed = input.KeyHeld(Key::KeyLCTRL) || input.KeyHeld(Key::KeyRCTRL);
+	if (!ctrlPressed)
+	{
+		return;
+	}
+
+	if (input.KeyPressed(Key::KeyZ))
+	{
+		if (input.KeyHeld(Key::KeyShift) || input.KeyHeld(Key::KeyRShift))
+		{
+			p_editorContext.Redo();
+		}
+		else
+		{
+			p_editorContext.Undo();
+		}
+	}
+}
+
+void Droplet::Editor::EditorShortcuts::DeleteSelectedNodes(EditorContext &p_editorContext)
+{
+	const std::shared_ptr<Droplet::Scene::Scene> scene = p_editorContext.GetActiveScene().lock();
+	InteractionState &selection = p_editorContext.GetInteractionState();
+	UndoRecorder &recorder = p_editorContext.GetUndoRecorder();
+
+	for (const std::weak_ptr<Droplet::Scene::Node> &weakNode : selection.GetSelectedNodes())
+	{
+		const std::shared_ptr<Droplet::Scene::Node> node = weakNode.lock();
+		if (!node)
+		{
+			continue;
+		}
+
+		recorder.RecordNodeBeforeChange(node);
+
+		if (std::shared_ptr<Droplet::Scene::Node> oldParent = node->GetParent().lock())
+		{
+			oldParent->RemoveChild(node);
+		}
+
+		if (scene)
+		{
+			scene->RemoveRoot(node);
+		}
+	}
+
+	selection.ClearNodeSelection();
 }
 
 void Droplet::Editor::EditorShortcuts::CopySelectedNodes(EditorContext &p_editorContext)
@@ -135,13 +184,19 @@ void Droplet::Editor::EditorShortcuts::CopySelectedNodes(EditorContext &p_editor
 		{
 			continue;
 		}
-		nlohmann::json nodeJson = serializer.SerializeNode(*node.lock());
+		nlohmann::json nodeJson = serializer.SerializeNode(*node.lock(), true, false, true);
+
+		if (node.lock()->IsPrefab())
+		{
+			nodeJson["prefab"] = node.lock()->GetPrefabPath();
+		}
+
 		serializedNodes.push_back(std::move(nodeJson));
 	}
 	Editor::EditorClipboard::CopyNodes(serializedNodes);
 }
 
-void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext)
+void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext, std::weak_ptr<Droplet::Scene::Node> p_parent)
 {
 	Droplet::Scene::SceneSerializer serializer;
 	const std::optional<std::vector<nlohmann::json>> clipboardNodes = Editor::EditorClipboard::PasteNodes();
@@ -152,11 +207,45 @@ void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext
 	}
 
 	auto scene = p_editorContext.GetActiveScene().lock();
-	glm::vec3 objectPos = p_editorContext.GetEditorCamera().GetPosition() + p_editorContext.GetEditorCamera().GetForward() * 5.0f;
+
+	bool keepTransformOnCopy = EditorConfig::LoadBool("KeepTransformOnCopy", true);
+
+	std::optional<glm::vec3> objectPos = std::nullopt;
+	if (!keepTransformOnCopy)
+	{
+		objectPos = p_editorContext.GetEditorCamera().GetPosition() + 
+			p_editorContext.GetEditorCamera().GetForward() * 
+			EditorConfig::LoadFloat("Editor.CameraPivotRadius", 8.0f);
+	}
+
+	p_editorContext.GetInteractionState().ClearNodeSelection();
 
 	for (const nlohmann::json &nodeJson : *clipboardNodes)
 	{
-		serializer.DeserializeLonsesomeNode(nodeJson, *scene, objectPos);
-	}
+		std::shared_ptr<Droplet::Scene::Node> node;
 
+		if (keepTransformOnCopy)
+		{
+			node = serializer.DeserializeLonsesomeNode(nodeJson, *scene);
+		}
+		else
+		{
+			node = serializer.DeserializeLonsesomeNode(nodeJson, *scene, objectPos);
+		}
+
+		std::string prefabPath = "";
+		if (nodeJson.contains("prefab"))
+		{
+			prefabPath = nodeJson["prefab"];
+		}
+		node->SetPrefabPath(prefabPath);
+
+		p_editorContext.GetUndoRecorder().RecordNodeCreated(node);
+		p_editorContext.GetInteractionState().SelectNode(node, false);
+
+		if (!p_parent.expired())
+		{
+			p_parent.lock()->AddChild(node, true);
+		}
+	}
 }

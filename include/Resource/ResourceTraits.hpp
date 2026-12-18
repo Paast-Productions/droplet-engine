@@ -3,6 +3,8 @@
 #include "resource/io/AssimpFormat.hpp"
 #include "resource/io/GliFormat.hpp"
 #include "resource/io/SlangFormat.hpp"
+#include "resource/io/FontFormat.hpp"
+#include "resource/io/MaterialFormat.hpp"
 
 #include "resource/types/Texture2DResource.hpp"
 #include "resource/types/Texture3DResource.hpp"
@@ -11,8 +13,10 @@
 #include "resource/types/MeshResource.hpp"
 #include "resource/types/SkinnedMeshResource.hpp"
 #include "resource/types/ShaderResource.hpp"
+#include "resource/types/FontResource.hpp"
 
 #include <json/json.hpp>
+#include <iostream>
 
 namespace Droplet
 {
@@ -31,9 +35,9 @@ namespace Droplet
     template<>
     struct ResourceTraits<Texture2DResource>
     {
-        static ResourceType GetType()
+        static StaticResourceType GetType()
         {
-            return ResourceType::Texture2D;
+            return StaticResourceType::Texture2D;
         }
         
         static std::unique_ptr<Texture2DResource> LoadCPU(
@@ -47,7 +51,7 @@ namespace Droplet
             }
             catch (std::exception &)
             {
-                // TODO: Log error
+                // TODO: (LOGGING) Log error
                 return nullptr;
             }
         }
@@ -59,7 +63,7 @@ namespace Droplet
     };
     
     
-    // TODO: Implement 3D texture traits
+    // TODO: (RESOURCES) Implement 3D texture traits
     // template<>
     // struct ResourceLoaderTraits<Texture2DResource>
     // {
@@ -71,17 +75,37 @@ namespace Droplet
     //     }
     // };
     
-    // TODO: Implement material traits
-    // template<>
-    // struct ResourceLoaderTraits<MaterialResource>
-    // {
-    //     static std::unique_ptr<MaterialResource> LoadCPU(
-    //          const std::filesystem::path& p_assetPath
-    //          const nlohmann::json &p_loadSettings)
-    //     {
-    //         
-    //     }
-    // };
+    /// @brief Resource traits for MaterialResource.
+    template<>
+    struct ResourceTraits<MaterialResource>
+    {
+        static StaticResourceType GetType()
+        {
+            return StaticResourceType::Material;
+        }
+
+        static std::unique_ptr<MaterialResource> LoadCPU(
+            const std::filesystem::path &p_assetPath,
+            const std::string &p_sourceName,
+            const nlohmann::json &p_loadSettings)
+        {
+            try
+            {
+                return IO::MaterialFormat::LoadMaterial(p_assetPath, p_sourceName, p_loadSettings);
+            }
+            catch (const std::exception &exception)
+            {
+                std::cerr << "[ResourceTraits] Failed to load material '" << p_assetPath << "': "
+                          << exception.what() << '\n';
+                return nullptr;
+            }
+        }
+
+        static std::unique_ptr<MaterialResource> CreateFallback()
+        {
+            return MaterialResource::CreateFallback();
+        }
+    };
     
     // --- Meshes and Animations ---
     
@@ -89,9 +113,9 @@ namespace Droplet
     template<>
     struct ResourceTraits<MeshResource>
     {
-        static ResourceType GetType()
+        static StaticResourceType GetType()
         {
-            return ResourceType::Mesh;
+            return StaticResourceType::Mesh;
         }
         
         static std::unique_ptr<MeshResource> LoadCPU(
@@ -105,7 +129,7 @@ namespace Droplet
             }
             catch (std::exception &)
             {
-                // TODO: Log error
+                // TODO: (LOGGING) Log error
                 return nullptr;
             }
         }
@@ -120,9 +144,9 @@ namespace Droplet
     template<>
     struct ResourceTraits<SkinnedMeshResource>
     {
-        static ResourceType GetType()
+        static StaticResourceType GetType()
         {
-            return ResourceType::SkinnedMesh;
+            return StaticResourceType::SkinnedMesh;
         }
         
         static std::unique_ptr<SkinnedMeshResource> LoadCPU(
@@ -136,7 +160,7 @@ namespace Droplet
             }
             catch (std::exception &)
             {
-                // TODO: Log error
+                // TODO: (LOGGING) Log error
                 return nullptr;
             }
         }
@@ -151,9 +175,9 @@ namespace Droplet
     template<>
     struct ResourceTraits<AnimationResource>
     {
-        static ResourceType GetType()
+        static StaticResourceType GetType()
         {
-            return ResourceType::Animation;
+            return StaticResourceType::Animation;
         }
         
         static std::unique_ptr<AnimationResource> LoadCPU(
@@ -167,7 +191,7 @@ namespace Droplet
             }
             catch (std::exception &)
             {
-                // TODO: Log error
+                // TODO: (LOGGING) Log error
                 return nullptr;
             }
         }
@@ -184,9 +208,9 @@ namespace Droplet
     template<>
     struct ResourceTraits<ShaderResource>
     {
-        static ResourceType GetType()
+        static StaticResourceType GetType()
         {
-            return ResourceType::Shader;
+            return StaticResourceType::Shader;
         }
         
         static std::unique_ptr<ShaderResource> LoadCPU(
@@ -200,7 +224,7 @@ namespace Droplet
             }
             catch (std::exception &)
             {
-                // TODO: Log error
+                // TODO: (LOGGING) Log error
                 return nullptr;
             }
         }
@@ -208,6 +232,36 @@ namespace Droplet
         static std::unique_ptr<ShaderResource> CreateFallback()
         {
             return ShaderResource::CreateFallback();
+        }
+    };
+    
+    template<>
+    struct ResourceTraits<FontResource>
+    {
+        static StaticResourceType GetType()
+        {
+            return StaticResourceType::Font;
+        }
+        
+        static std::unique_ptr<FontResource> LoadCPU(
+           const std::filesystem::path &p_assetPath,
+           const std::string &p_sourceName,
+           const nlohmann::json &p_loadSettings)
+        {
+            try
+            {
+                return IO::FontFormat::LoadFont(p_assetPath);
+            }
+            catch (std::exception &)
+            {
+                // TODO: Log error
+                return nullptr;
+            }
+        }
+        
+        static std::unique_ptr<FontResource> CreateFallback()
+        {
+            return FontResource::CreateFallback();
         }
     };
 }

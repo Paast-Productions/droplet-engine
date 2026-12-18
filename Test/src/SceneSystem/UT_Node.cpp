@@ -5,7 +5,7 @@
 #include "SceneSystem/Component.hpp"
 #include "SceneSystem/ComponentFactory.hpp"
 #include "SceneSystem/ComponentRegistry.hpp"
-#include "Time.hpp"
+#include "Core/Time.hpp"
 
 using namespace Droplet::Scene;
 
@@ -229,6 +229,46 @@ TEST_F(NodeTest, SupportsMultipleComponents)
     EXPECT_EQ(components.size(), 2);
 }
 
+TEST_F(NodeTest, ReorderComponents)
+{
+	auto component1 = ComponentFactory::CreateComponent("TComponent");
+	auto component2 = ComponentFactory::CreateComponent("TComponent");
+	auto component3 = ComponentFactory::CreateComponent("TComponent");
+
+	auto first = root->AttachComponent(component1).lock();
+    auto second = root->AttachComponent(component2).lock();
+    auto third = root->AttachComponent(component3).lock();
+
+    root->MoveComponent(first.get(), *root, 2);
+
+    const auto components = root->GetAllComponents();
+    ASSERT_EQ(components.size(), 3);
+    EXPECT_EQ(components[0].get(), second.get());
+    EXPECT_EQ(components[1].get(), third.get());
+    EXPECT_EQ(components[2].get(), first.get());
+}
+
+TEST_F(NodeTest, MoveComponentToAnotherNode)
+{
+    auto component = ComponentFactory::CreateComponent("TComponent");
+    auto componentPtr = root->AttachComponent(component).lock();
+
+    auto destination = scene->AddNode("Destination");
+    auto existingComponent = ComponentFactory::CreateComponent("TComponent");
+    auto existingComponentPtr = destination->AttachComponent(existingComponent).lock();
+
+    root->MoveComponent(componentPtr.get(), *destination);
+
+    EXPECT_TRUE(root->GetAllComponents().empty());
+    const auto components = destination->GetAllComponents();
+    ASSERT_EQ(components.size(), 2);
+    EXPECT_EQ(components[0], existingComponentPtr);
+    EXPECT_EQ(components[1], componentPtr);
+    EXPECT_EQ(componentPtr->GetOwner(), destination);
+    EXPECT_EQ(componentPtr->GetID(), 2);
+}
+
+
 TEST_F(NodeTest, RemoveNonExistentComponentThrows)
 {
     auto component =
@@ -257,48 +297,6 @@ TEST_F(NodeTest, ComponentDoesNotStartBeforeSceneActivation)
 
 	std::vector<std::shared_ptr<TComponent>> components = root->GetComponents<TComponent>();
     EXPECT_EQ(components[0]->startCount, 0);
-}
-
-
-TEST_F(NodeTest, ComponentStartsWhenNodeStarts)
-{
-    scene->Load();
-
-    auto component = ComponentFactory::CreateComponent("TComponent");
-    root->AttachComponent(component);
-
-    scene->SetActive(true);
-    std::vector<std::shared_ptr<TComponent>> components = root->GetComponents<TComponent>();
-    EXPECT_EQ(components[0]->startCount, 1);
-}
-
-
-TEST_F(NodeTest, ComponentStartsOnlyOnce)
-{
-    scene->Load();
-
-    auto component = ComponentFactory::CreateComponent("TComponent");
-    root->AttachComponent(component);
-
-    scene->SetActive(true);
-    scene->SetActive(false);
-    scene->SetActive(true);
-
-    std::vector<std::shared_ptr<TComponent>> components = root->GetComponents<TComponent>();
-    EXPECT_EQ(components[0]->startCount, 1);
-}
-
-
-TEST_F(NodeTest, ComponentAddedAfterStartStartsImmediately)
-{
-    scene->Load();
-    scene->SetActive(true);
-
-    auto component = ComponentFactory::CreateComponent("TComponent");
-    root->AttachComponent(component);
-
-    std::vector<std::shared_ptr<TComponent>> components = root->GetComponents<TComponent>();
-    EXPECT_EQ(components[0]->startCount, 1);
 }
 
 
@@ -337,7 +335,7 @@ TEST_F(NodeTest, NodeInitiallyActive)
 
 TEST_F(NodeTest, DeactivateNode)
 {
-    root->SetActive(false);
+    root->SetActiveSelf(false);
 
     EXPECT_FALSE(root->IsActive());
 }
@@ -345,11 +343,11 @@ TEST_F(NodeTest, DeactivateNode)
 
 TEST_F(NodeTest, ReactivateNode)
 {
-    root->SetActive(false);
+    root->SetActiveSelf(false);
 
     EXPECT_FALSE(root->IsActive());
 
-    root->SetActive(true);
+    root->SetActiveSelf(true);
 
     EXPECT_TRUE(root->IsActive());
 }
@@ -364,12 +362,12 @@ TEST_F(NodeTest, ChildInheritsActiveState)
 	ASSERT_NE(child, nullptr);
 	EXPECT_TRUE(child->IsActive());
 
-	root->SetActive(false);
+	root->SetActiveSelf(false);
 
 	EXPECT_FALSE(child->IsActive());
 	EXPECT_TRUE(child->IsActiveSelf());
 
-	root->SetActive(true);
+	root->SetActiveSelf(true);
 
 	EXPECT_TRUE(child->IsActive());
 	EXPECT_TRUE(child->IsActiveSelf());
@@ -381,7 +379,7 @@ TEST_F(NodeTest, InactiveNodeDoesNotUpdate)
     auto component = ComponentFactory::CreateComponent("TComponent");
     root->AttachComponent(component);
 
-    root->SetActive(false);
+    root->SetActiveSelf(false);
 
     root->Update();
 

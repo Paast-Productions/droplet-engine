@@ -13,28 +13,16 @@ namespace Droplet::Editor
 		Scene = 1
 	};
 
-	struct SceneDragDropData
-	{
-		char path[256];
-		char name[128];
-	};
-
 	class SavedDataWindow : public EditorWindow
 	{
 	public:
 		SavedDataWindow(EditorContext *p_editorContext);
-		~SavedDataWindow() = default;
-
 
 	protected:
-		/// @brief Initilize the editing window
 		void InitImpl() override;
-		/// @brief Renders the window
 		void RenderImpl() override;
-		/// @brief Use this for special closing conditions
-		void CloseImpl() override;
-		/// @brief Used to render the tool bar
 		void RenderToolbar() override;
+
 	private:
 
 		struct SceneTreeNode
@@ -44,6 +32,7 @@ namespace Droplet::Editor
 			std::filesystem::path relativePath;
 			std::vector<SceneTreeNode> children;
 		};
+
 		/// @brief Helps to render the file hierarchy
 		/// @param node Node in the hierarchy
 		/// @param type The type of file, right now either prefab or scene
@@ -51,10 +40,6 @@ namespace Droplet::Editor
 
 		/// @brief Deletes the selected file and makes a popup window appear
 		void DeleteSelectedFile();
-
-		/// @brief Opens the json file to the standard application, only works on windows
-		/// @param p_path the file to open
-		void OpenJson(const std::filesystem::path &p_path);
 
 		/// @brief Searches through the directories to find all the json files, calls when being asked to refresh or when deleting a file
 		/// @param p_sceneFiles the files
@@ -76,5 +61,7 @@ namespace Droplet::Editor
 		std::filesystem::path m_prefabPath;
 
 		bool m_needsRefresh = false;
+
+		std::string m_searchFilter = "";
 	};
 }

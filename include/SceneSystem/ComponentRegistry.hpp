@@ -1,5 +1,5 @@
 #pragma once
-#include <unordered_map>
+#include <map>
 #include <functional>
 #include <string>
 #include <memory>
@@ -17,8 +17,8 @@ namespace Droplet::Scene
 	{
 	public:
 		/// @brief Retrieves the registry of component types.
-		/// @return A constant reference to the unordered map containing component names and their corresponding construction functions.
-		[[nodiscard]] static const std::unordered_map<std::string, std::function<std::unique_ptr<Component>()>> &GetRegistry()
+		/// @return A constant reference to the map containing component names and their corresponding construction functions.
+		[[nodiscard]] static const std::map<std::string, std::function<std::unique_ptr<Component>()>> &GetRegistry()
 		{
 			return Get().registry;
 		}
@@ -61,6 +61,6 @@ namespace Droplet::Scene
 			return instance;
 		}
 
-		std::unordered_map<std::string, std::function<std::unique_ptr<Component>()>> registry;
+		std::map<std::string, std::function<std::unique_ptr<Component>()>> registry;
 	};
 }

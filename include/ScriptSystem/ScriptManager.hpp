@@ -1,7 +1,7 @@
 #pragma once
 
 #include "ScriptInstance.hpp"
-#include "GameInput.hpp"
+#include "Platform/GameInput.hpp"
 
 #include <SceneSystem/Component.hpp>
 #include <SceneSystem/Behaviour.hpp>
@@ -43,8 +43,10 @@ namespace Droplet::Script
 		ScriptManager(LuaStateHandler &p_luaState);
 
 		/// @brief Destroys the ScriptManager.
-		~ScriptManager() = default;
+		~ScriptManager();
 
+		void Shutdown();
+		
 		/// @brief Starts components script instance.
 		/// @param ScriptComponent to call its script instance
 		void StartComponent(Droplet::Scene::Component *p_scriptComponent);
@@ -66,6 +68,28 @@ namespace Droplet::Script
 		/// @param ScriptBehaviour to call its script instance
 		/// @param p_deltaTime Time elapsed since the previous update, in seconds.
 		void UpdateBehaviour(Droplet::Scene::Behaviour *p_scriptBehaviour, float p_deltaTime);
+
+
+		/// @brief Serializes a script component to a string representation.
+		/// @param p_scriptComponent Component to serialize
+		/// @return String representation of the serialized component
+		[[nodiscard]] std::string SerializeComponent(Droplet::Scene::Component *p_scriptComponent);
+
+		/// @brief Deserializes a script component from a string representation.
+		/// @param p_scriptComponent Component to deserialize
+		/// @param p_data String representation of the serialized component
+		void DeserializeComponent(Droplet::Scene::Component *p_scriptComponent, const std::string &p_data);
+
+		/// @brief Serializes a script behaviour to a string representation.
+		/// @param p_scriptBehaviour Behaviour to serialize
+		/// @return String representation of the serialized behaviour
+		[[nodiscard]] std::string SerializeBehaviour(Droplet::Scene::Behaviour *p_scriptBehaviour);
+
+		/// @brief Deserializes a script behaviour from a string representation.
+		/// @param p_scriptBehaviour Behaviour to deserialize
+		/// @param p_data String representation of the serialized behaviour
+		void DeserializeBehaviour(Droplet::Scene::Behaviour *p_scriptBehaviour, const std::string &p_data);
+
 
 		/// @brief Calls a Lua function on a script attached to a component.
 		/// The function is looked up through the relationship between the
@@ -95,7 +119,15 @@ namespace Droplet::Script
 		/// @param ScriptComponent to call its script instance
 		/// @param p_deltaTime Time elapsed since the previous update, in seconds.
 		/// @param p_otherNode Other node that the script will affect
-		void TriggerComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+		void TriggerStayComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+
+		void TriggerEnterComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+
+		void TriggerExitComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+
+		void CollisionEnterComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
+		void CollisionStayComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
+		void CollisionExitComponentScript(Droplet::Scene::Component *p_scriptComponent, float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
 		
 		/// @brief Creates a script instance and associates it with a component.
 		/// The created ScriptInstance establishes the relationship between the
@@ -158,6 +190,8 @@ namespace Droplet::Script
 		/// can be reloaded by the script manager.
 		void CheckForFileChanges();
 
+		void DestoryComponentScript(Droplet::Scene::Component *p_scriptComponent);
+
 		/// @brief Retrieves a loaded Lua script
 		/// @param p_scriptFile Path or name of the loaded Lua script.
 		/// @return LoadedScript that holds the scripts path and when it was last loaded.
@@ -170,6 +204,11 @@ namespace Droplet::Script
 		/// @brief Gets the directory Path
 		/// @return String of the directory Path
 		std::string GetScriptDirectory();
+
+		/// @brief Get the Lua environment of the script attached to a component
+		/// @param p_scriptComponent Component whose script environment is requested
+		/// @return Environment table, or an empty optional if no script is attached
+		sol::optional<sol::table> GetComponentEnvironment(Droplet::Scene::Component *p_scriptComponent);
 
 	private:
 		/// @brief Finds the path to a Lua script
@@ -188,7 +227,6 @@ namespace Droplet::Script
 		/// otherwise false.
 		[[nodiscard]] bool HasScriptFileChanged(const std::string &p_scriptFile);
 
-	private:
 		/// @brief Get script instance corresponding to given components
 		/// @param p_scriptComponent 
 		/// @return ScriptInstance 
@@ -224,6 +262,8 @@ namespace Droplet::Script
 		/// @brief Is the path from the working directory to the map that 
 		/// contains all the lua script files
 		std::filesystem::path m_scriptDirectoryPath;
+
+		bool m_isShutdown = false;
 
 	};
 

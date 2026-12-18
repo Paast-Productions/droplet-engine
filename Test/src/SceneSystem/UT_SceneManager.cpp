@@ -2,6 +2,7 @@
 
 #include "SceneSystem/SceneManager.hpp"
 #include "SceneSystem/Scene.hpp"
+#include <Common/RenderData.hpp>
 
 using namespace Droplet::Scene;
 

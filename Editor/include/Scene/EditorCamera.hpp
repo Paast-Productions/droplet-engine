@@ -2,30 +2,30 @@
 #include <vector>
 #include <memory>
 #include <ImGui/imgui.h>
-#include <Graphics/VK/Camera.hpp>
-#include <Graphics/GraphicsTypes.hpp>
+#include <Common/RenderDesc.hpp>
+#include <Common/Camera.hpp>
+#include <Common/DrawLayer.hpp>
 
 namespace Droplet::Editor::Scene
 {
 	/// @brief Represents a camera used in the editor for viewing and navigating the scene.
-	class EditorCamera : public Droplet::Graphics::Camera
+	class EditorCamera : public Common::Camera
 	{
 	public:
 		EditorCamera();
 		~EditorCamera();
 
-		[[nodiscard]] std::uint32_t GetTargetIndex() const { return m_targetIndex; }
-		void SetTargetIndex(std::uint32_t p_renderTarget) { m_targetIndex = p_renderTarget; }
+		[[nodiscard]] Common::RenderTargetDesc &GetTarget() { return m_target; }
+		void SetTarget(const Common::RenderTargetDesc &p_target) { m_target = p_target; }
 
-		[[nodiscard]] std::uint32_t GetTextureIndex() const { return m_textureIndex; }
-		void SetTextureIndex(std::uint32_t p_textureIndex) { m_textureIndex = p_textureIndex; }
+		void SetDrawLayerMask(Common::DrawLayer p_mask) { m_drawLayerMask = p_mask; }
+		[[nodiscard]] Common::DrawLayer GetDrawLayerMask() const { return m_drawLayerMask; }
 
 	private:
 
-		/// @brief The index of the texture that the renderer will render to
-		std::uint32_t m_targetIndex{ Graphics::VK::INVALID_INDEX };
+		Droplet::Common::DrawLayer m_drawLayerMask = Droplet::Common::DrawLayer::All;
 
-		/// @brief The index of the texture that ImGui uses to render the scene in a ImGui window
-		std::uint32_t m_textureIndex{ Graphics::VK::INVALID_INDEX };
+		/// @brief What the editor view renders into
+		Common::RenderTargetDesc m_target {};
 	};
 }

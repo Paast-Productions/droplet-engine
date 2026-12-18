@@ -39,8 +39,29 @@ namespace Droplet
         return m_mipLevels;
     }
 
+    void TextureResource::SetGenerateMipmaps(bool p_generateMipmaps)
+    {
+        m_generateMipmaps = p_generateMipmaps;
+    }
+
+    bool TextureResource::GetGenerateMipmaps() const
+    {
+        return m_generateMipmaps;
+    }
+
     const std::vector<std::byte> & TextureResource::GetPixelData() const
     {
         return m_pixelData;
     }
+
+    void TextureResource::SetSamplerSettings(const SamplerSettings &p_settings)
+    {
+        m_samplerSettings = p_settings;
+    }
+
+    const TextureResource::SamplerSettings &TextureResource::GetSamplerSettings() const
+    {
+        return m_samplerSettings;
+    }
 }
+

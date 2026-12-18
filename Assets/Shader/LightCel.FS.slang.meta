@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "LightCel.FS",
+            "guid": 441766722070349766,
+            "loadFlags": 3,
+            "loadSettings": {
+                "shader_type": 1
+            },
+            "sourceName": "LightCel.FS",
+            "type": 6
+        }
+    ]
+}

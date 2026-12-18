@@ -1,0 +1,12 @@
+{
+    "resources": [
+        {
+            "displayName": "Lit",
+            "guid": 7091189363617213607,
+            "loadFlags": 1,
+            "loadSettings": {},
+            "sourceName": "Lit",
+            "type": 7
+        }
+    ]
+}

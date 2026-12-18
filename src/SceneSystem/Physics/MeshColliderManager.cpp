@@ -5,16 +5,44 @@
 
 using namespace Droplet;
 
+MeshColliderManager::MeshColliderManager()
+{
+    ResourceManager::GetInstance().RegisterReloadCallback([this](GUID p_guid)
+    {
+        OnMeshReloaded(p_guid);
+    });
+}
+
+void MeshColliderManager::OnMeshReloaded(const GUID p_guid)
+{
+    ResourceManager &resourceManager = ResourceManager::GetInstance();
+
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
+    auto cacheIt = m_shapeSettings.find(p_guid);
+    if (cacheIt == m_shapeSettings.end() || resourceManager.GetState(p_guid) != ResourceState::Ready)
+    {
+        return; // Not cached, or the reload failed and the old shape stays
+    }
+
+    if (const MeshResource *mesh = resourceManager.GetResource<MeshResource>(p_guid))
+    {
+        cacheIt->second.meshShapeSettings = CreateMeshShapeSettings(mesh);
+    }
+}
+
 JPH::MeshShapeSettings MeshColliderManager::GetMeshSettings(const GUID p_guid)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
+    
     if (m_shapeSettings.contains(p_guid))
     {
         m_shapeSettings[p_guid].AddRef();
         return m_shapeSettings[p_guid].meshShapeSettings;
     }
     
-    ResourceHandle<MeshResource> meshHandle = ResourceManager::Get().LoadResource<MeshResource>(p_guid, [this](ResourceHandle<MeshResource> p_handle)
+    StaticResourceHandle<MeshResource> meshHandle = ResourceManager::GetInstance().LoadResource<MeshResource>(p_guid, [this](StaticResourceHandle<MeshResource> p_handle)
     {
+        std::lock_guard<std::recursive_mutex> callbackLock(m_mutex);
         m_shapeSettings[p_handle.GetGUID()].meshShapeSettings = CreateMeshShapeSettings(p_handle.Get());
         m_shapeSettings[p_handle.GetGUID()].AddRef();
     });
@@ -24,6 +52,8 @@ JPH::MeshShapeSettings MeshColliderManager::GetMeshSettings(const GUID p_guid)
 
 void MeshColliderManager::UnloadMeshSetting(const GUID p_guid)
 {
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
+    
     if (!m_shapeSettings.contains(p_guid))
     {
         return;

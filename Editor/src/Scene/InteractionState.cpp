@@ -5,9 +5,55 @@
 using namespace Droplet::Editor;
 using namespace Droplet::Scene;
 
-void InteractionState::SelectNode(const std::weak_ptr<Node> &p_node, bool p_clearFirst)
+void InteractionState::SelectNode(std::weak_ptr<Node> p_node, bool p_clearFirst, bool p_selectOwningPrefabFirst)
 {
-    if (p_node.expired() || IsNodeSelected(p_node))
+    if (p_node.expired())
+    {
+        return;
+    }
+
+	if (p_selectOwningPrefabFirst)
+	{
+        // Check parents recursively and instead select the first prefab found if any.
+		// If the owning prefab or any other child is already selected, select the node itself instead.
+
+        std::weak_ptr<Node> owningPrefab = p_node.lock()->GetParent();
+		while (!owningPrefab.expired())
+		{
+			if (owningPrefab.lock()->IsPrefab())
+			{
+			    if (IsNodeSelected(owningPrefab))
+                    owningPrefab = {};
+
+				break;
+			}
+
+			owningPrefab = owningPrefab.lock()->GetParent();
+		}
+
+		if (!owningPrefab.expired())
+		{
+			// Check if any child of the prefab is already selected
+			for (const auto &selectedNode : m_selectedNodes)
+			{
+				if (const auto node = selectedNode.lock())
+				{
+					if (node->IsDescendantOf(owningPrefab.lock()))
+					{
+						owningPrefab = {};
+						break;
+					}
+				}
+			}
+
+			if (!owningPrefab.expired())
+			{
+				p_node = owningPrefab;
+			}
+		}
+	}
+
+    if (IsNodeSelected(p_node))
     {
         return;
     }
@@ -77,6 +123,15 @@ std::vector<std::weak_ptr<Node>> InteractionState::GetSelectedNodes() const
     }
 
     return selectedNodes;
+}
+
+std::weak_ptr<Droplet::Scene::Node> Droplet::Editor::InteractionState::GetMainSelectedNode() const
+{
+    if (m_selectedNodes.empty())
+    {
+        return {};
+    }
+	return m_selectedNodes.front();
 }
 
 std::vector<std::weak_ptr<Node>> InteractionState::GetSelectedRootNodes() const

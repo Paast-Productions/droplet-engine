@@ -1,9 +1,10 @@
 #pragma once
 
 #include "LuaStateHandler.hpp"
-#include "GameInput.hpp"
+#include "Platform/GameInput.hpp"
 
 #include <SceneSystem/Node.hpp>
+#include <SceneSystem/Physics/Physics.hpp>
 #include <string>
 #include <Debug/Logger.hpp>
 
@@ -55,13 +56,40 @@ namespace Droplet::Script
 		/// the script is active.
 		/// @param deltatime Time elapsed since the previous update, in seconds.
 		void OnUpdate(float deltatime);
+
+		/// @brief Calls the script's OnDestroy lifecycle function.
+		/// The OnDestroy function is intended to be called when the script instance
+		/// is about to be destroyed.
+		void OnDestroy();
 		
 		/// @brief Calls the script's OnTrigger function
 		/// The OnTrigger fumction is intented to be called when a triggercomponent detects 
 		/// nodes inside its bounds.
-		/// @param deltatime Time elapsed since previous update, in seconds.
+		/// @param p_deltaTime Time elapsed since previous update, in seconds.
 		/// @param p_otherNode Other node that the script will affect
-		void OnTrigger(float deltatime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+		void OnTriggerStay(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+		/// @copydoc OnTriggerStay()
+		void OnTriggerEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+		/// @copydoc OnTriggerStay()
+		void OnTriggerExit(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode);
+		
+		/// @brief Calls the script's OnCollisionEnter function when a physics body starts colliding with another body
+		/// @param p_deltaTime The fixed delta time
+		/// @param p_otherNode The Node owning the other body
+		/// @param p_info Collision information, passed to Lua as a table with normal, penetrationDepth and contactPoints
+		void OnCollisionEnter(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
+		/// @copydoc OnCollisionEnter()
+		void OnCollisionStay(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
+		/// @copydoc OnCollisionEnter()
+		void OnCollisionExit(float p_deltaTime, const std::shared_ptr<Droplet::Scene::Node> &p_otherNode, const Droplet::Physics::CollisionInfo &p_info);
+
+		/// @brief Serializes the script instance's state to a string.
+		/// @return Serialized string representation of the script instance's state.
+		std::string OnSerialize();
+
+		/// @brief Deserializes the script instance's state from a string.
+		/// @param p_data Serialized string representation of the script instance's state.
+		void OnDeserialize(const std::string &p_data);
 
 		/// @brief Reloads the script instance with a new Lua script.
 		/// The script environment is updated using the provided loaded script.
@@ -75,6 +103,10 @@ namespace Droplet::Script
 		/// @brief Gets the path of the Lua script associated with this instance.
 		/// @return The path to the associated Lua script.
 		[[nodiscard]] std::string GetScriptPath();
+
+		/// @brief Gets the Lua environment that holds the script's variables and functions.
+		/// @return Reference to the environment of this script instance.
+		[[nodiscard]] sol::environment &GetEnvironment();
 
 	private:
 		/// @brief ScriptComponent associated with this script instance.
@@ -96,8 +128,23 @@ namespace Droplet::Script
 
 		/// @brief Lua function used for the script's update lifecycle event.
 		sol::protected_function m_onUpdate;
+
+		sol::protected_function m_onDestroy;
 		
-		sol::protected_function m_onTrigger;
+		sol::protected_function m_onTriggerStay;
+
+		sol::protected_function m_onTriggerEnter;
+
+		sol::protected_function m_onTriggerExit;
+
+		sol::protected_function m_onCollisionEnter;
+
+		sol::protected_function m_onCollisionStay;
+
+		sol::protected_function m_onCollisionExit;
+
+		/// @brief Builds the Lua table passed to collision callbacks from the collision information
+		sol::table CreateCollisionInfoTable(const Droplet::Physics::CollisionInfo &p_info);
 	};
 
 	/// @brief Calls a Lua function in the script instance's environment.

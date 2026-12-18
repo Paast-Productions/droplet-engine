@@ -15,7 +15,8 @@ namespace Droplet::Editor
         /// @brief Selects a node.
         /// @param p_node The node to select.
         /// @param p_clearFirst Whether to clear the current selection before selecting the node.
-        void SelectNode(const std::weak_ptr<Droplet::Scene::Node> &p_node, bool p_clearFirst = true);
+		/// @param p_selectOwningPrefabFirst Whether to select the owning prefab of the node first, if applicable.
+        void SelectNode(std::weak_ptr<Droplet::Scene::Node> p_node, bool p_clearFirst = true, bool p_selectOwningPrefabFirst = false);
 
         /// @brief Deselects a node.
         /// @param p_node The node to deselect.
@@ -32,6 +33,10 @@ namespace Droplet::Editor
         /// @brief Gets all currently selected nodes.
         /// @return The currently selected nodes.
         [[nodiscard]] std::vector<std::weak_ptr<Droplet::Scene::Node>> GetSelectedNodes() const;
+
+		/// @brief Gets the main selected node (the first selected node).
+		/// @return The main selected node, or an empty weak_ptr if no nodes are selected.
+        [[nodiscard]] std::weak_ptr<Droplet::Scene::Node> GetMainSelectedNode() const;
 
 		/// @brief Gets the currently selected root nodes (nodes that do not have a selected ancestor).
 		/// @return The currently selected root nodes.
