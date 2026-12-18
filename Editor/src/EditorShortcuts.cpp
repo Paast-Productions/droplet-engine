@@ -184,14 +184,8 @@ void Droplet::Editor::EditorShortcuts::CopySelectedNodes(EditorContext &p_editor
 		{
 			continue;
 		}
-		nlohmann::json nodeJson = serializer.SerializeNode(*node.lock(), true, false, true);
-
-		if (node.lock()->IsPrefab())
-		{
-			nodeJson["prefab"] = node.lock()->GetPrefabPath();
-		}
-
-		serializedNodes.push_back(std::move(nodeJson));
+		// A prefab instance is copied as its prefab and overrides, and pasted as an instance
+		serializedNodes.push_back(serializer.SerializeNode(*node.lock(), false, false, true));
 	}
 	Editor::EditorClipboard::CopyNodes(serializedNodes);
 }
@@ -232,13 +226,6 @@ void Droplet::Editor::EditorShortcuts::PasteNodes(EditorContext &p_editorContext
 		{
 			node = serializer.DeserializeLonsesomeNode(nodeJson, *scene, objectPos);
 		}
-
-		std::string prefabPath = "";
-		if (nodeJson.contains("prefab"))
-		{
-			prefabPath = nodeJson["prefab"];
-		}
-		node->SetPrefabPath(prefabPath);
 
 		p_editorContext.GetUndoRecorder().RecordNodeCreated(node);
 		p_editorContext.GetInteractionState().SelectNode(node, false);

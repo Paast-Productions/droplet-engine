@@ -276,6 +276,13 @@ namespace Droplet::Scene
 			return m_id;
 		}
 
+		/// @brief The ID this Node is saved and referenced by.
+		///
+		/// Inside a prefab instance this is the Node's prefab file ID, which is the same on every load and in
+		/// every instance. Anywhere else it is the runtime ID. Saved node IDs and saved references must both use it.
+		/// @return The prefab source ID if the Node is inside a prefab instance and has one, otherwise GetID()
+		[[nodiscard]] std::uint64_t GetSerializedID() const;
+
 		// --------------------------------------------------
 		// Components
 		// --------------------------------------------------
@@ -517,7 +524,24 @@ namespace Droplet::Scene
 		void SetPrefabSourceID(std::uint64_t p_sourceID) noexcept
 		{
 			m_prefabSourceID = p_sourceID;
+
+			// Nodes created from now on get runtime IDs past every file ID seen. A node added to a prefab instance
+			// never has the same serialized ID as one of the instance's prefab children.
+			// Raises s_nextID to at least p_sourceID + 1 without ever lowering it, even when other threads create nodes
+			// This needs to be done because ids change every time we run for some reason.
+			std::uint64_t next = s_nextID.load(std::memory_order_relaxed);
+			while (next <= p_sourceID)
+			{
+				// on failure, next is updated to the current value and checked again
+				if (s_nextID.compare_exchange_weak(next, p_sourceID + 1, std::memory_order_relaxed))
+				{
+					break;
+				}
+			}
 		}
+
+		/// @return The closest ancestor that is a prefab instance, or nullptr if the Node is not inside one
+		[[nodiscard]] std::shared_ptr<Node> GetEnclosingPrefabInstance() const;
 
 	private:
 		std::string m_name;

@@ -115,6 +115,21 @@ void SceneSerializer::DeserializeScene(const nlohmann::json &p_json,std::shared_
 
 std::shared_ptr<Node> Droplet::Scene::SceneSerializer::DeserializeLonsesomeNode(const nlohmann::json &p_json, Droplet::Scene::Scene& p_scene, std::optional<glm::vec3> p_overridePosition)
 {
+    if (p_json.contains("prefab"))
+    {
+        // A copied prefab instance is loaded as in a scene file, so its children keep their prefab file IDs
+        SerializationContext context;
+        std::shared_ptr<Node> instance = DeserializeNode(p_json, nullptr, p_scene.shared_from_this(), context);
+        instance->SetSceneFileID(0); // the copy is not in the scene file until the scene is saved
+        
+        if (p_overridePosition.has_value())
+        {
+            instance->GetTransform().SetPosition(*p_overridePosition);
+        }
+        
+        return instance;
+    }
+
     if (!p_json.contains("name"))
     {
         throw std::runtime_error("Node is missing required field 'name");
@@ -170,6 +185,7 @@ std::shared_ptr<Node> Droplet::Scene::SceneSerializer::DeserializeLonsesomeNode(
     std::shared_ptr<Droplet::Scene::Scene> scenePtr = p_scene.shared_from_this();
 
     SerializationContext context;
+    context.RegisterNode(p_json["id"], node);
 
     for (const auto componentJson : p_json["components"])
     {
@@ -191,7 +207,7 @@ nlohmann::json SceneSerializer::SerializeNode(const Node &p_node, bool p_undoPre
     nlohmann::json json;
 
     json["name"] = p_node.GetName();
-    json["id"] = p_node.GetID();
+    json["id"] = p_node.GetSerializedID(); // the same ID references to this node are saved with
     json["active"] = p_node.IsActiveSelf();
     json["drawLayer"] = static_cast<uint16_t>(p_node.GetDrawLayer());
     json["collisionLayerMask"] = static_cast<uint16_t>(p_node.GetCollisionLayerMask());
@@ -891,6 +907,64 @@ nlohmann::json SceneSerializer::SerializePrefabOverrides(const Node &p_node)
         }
     }
     return operations;
+}
+
+namespace
+{
+    /// Collects the nodes a prefab file stores below its root: the descendants, without the contents of nested prefab instances
+    void CollectPrefabFileNodes(const Node &p_node, std::vector<Node *> &p_nodes)
+    {
+        for (const auto &child : p_node.GetDirectChildren())
+        {
+            p_nodes.push_back(child.get());
+            if (!child->IsPrefab())
+            {
+                CollectPrefabFileNodes(*child, p_nodes);
+            }
+        }
+    }
+}
+
+std::vector<std::pair<Node *, std::uint64_t>> SceneSerializer::AssignPrefabSourceIDs(Node &p_root)
+{
+    std::vector<Node *> nodes;
+    CollectPrefabFileNodes(p_root, nodes);
+
+    // Source IDs that are already unique are kept, so children of an existing prefab keep their file IDs
+    std::set<std::uint64_t> used;
+    std::vector<Node *> unlinked;
+    for (Node *node : nodes)
+    {
+        if (node->GetPrefabSourceID() == 0 || !used.insert(node->GetPrefabSourceID()).second)
+        {
+            unlinked.push_back(node);
+        }
+    }
+
+    std::vector<std::pair<Node *, std::uint64_t>> previous;
+    for (Node *node : unlinked)
+    {
+        std::uint64_t id = node->GetID();
+        while (used.contains(id))
+        {
+            ++id;
+        }
+        used.insert(id);
+
+        previous.emplace_back(node, node->GetPrefabSourceID());
+        node->SetPrefabSourceID(id);
+    }
+    return previous;
+}
+
+void SceneSerializer::UnlinkPrefabSourceIDs(Node &p_instance)
+{
+    std::vector<Node *> nodes;
+    CollectPrefabFileNodes(p_instance, nodes);
+    for (Node *node : nodes)
+    {
+        node->SetPrefabSourceID(0);
+    }
 }
 
 nlohmann::json SceneSerializer::SerializePrefabFile(const Node &p_node)

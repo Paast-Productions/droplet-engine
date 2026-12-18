@@ -1223,7 +1223,7 @@ nlohmann::json ParticleEmitterComponent::SerializeImpl()
 
 	if (m_sortingTargetRef.GetTarget())
 	{
-		json["sortingTarget"] = m_sortingTargetRef.GetTarget()->GetID();
+		json["sortingTarget"] = m_sortingTargetRef.GetSavedID().nodeID;
 	}
 	json["sortIterations"] = m_sortingIterations;
 	json["duration"] = m_duration;

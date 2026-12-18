@@ -606,18 +606,33 @@ void SceneManager::SerializeNodeToFile(Node &p_node, const std::string &p_filePa
 {
     ZoneScoped;
 
-    SceneSerializer serializer;
-    nlohmann::json json;
-
-    json = serializer.SerializePrefabFile(p_node);
-    Droplet::Core::JsonIO::Write(p_filePath, json);
-
-    std::string relativePath = std::filesystem::relative(
+    const std::string relativePath = std::filesystem::relative(
         std::filesystem::absolute(p_filePath),
         std::filesystem::path(ROOT_PATH "/GameData/Prefabs")
     ).generic_string();
+    const std::string previousPath = p_node.GetPrefabPath();
 
+    // The node becomes an instance before it is written, with its children linked to the IDs they get in the file,
+    // so references between them are written as file IDs and the next scene save finds the children in the prefab
+    const auto previousSourceIDs = SceneSerializer::AssignPrefabSourceIDs(p_node);
     p_node.SetPrefabPath(relativePath);
+
+    // The node was changed above before writing. If the write fails, put it back as it was: otherwise it would claim
+    // to be an instance of a file that was never written, and the next scene save would make the scene fail to load
+    try
+    {
+        SceneSerializer serializer;
+        Droplet::Core::JsonIO::Write(p_filePath, serializer.SerializePrefabFile(p_node));
+    }
+    catch (...)
+    {
+        p_node.SetPrefabPath(previousPath);
+        for (const auto &[node, sourceID] : previousSourceIDs)
+        {
+            node->SetPrefabSourceID(sourceID);
+        }
+        throw; // the caller still gets the error, as before
+    }
 }
 
 void SceneManager::SerializeBehaviours()

@@ -519,6 +519,28 @@ std::weak_ptr<Node> Node::GetParent() const
 	return m_parent;
 }
 
+std::shared_ptr<Node> Node::GetEnclosingPrefabInstance() const
+{
+	for (std::shared_ptr<Node> ancestor = m_parent.lock(); ancestor; ancestor = ancestor->m_parent.lock())
+	{
+		if (ancestor->IsPrefab())
+		{
+			return ancestor;
+		}
+	}
+	return nullptr;
+}
+
+std::uint64_t Node::GetSerializedID() const
+{
+	// A source ID is only meaningful inside the instance it came from, not after the instance was unpacked
+	if (m_prefabSourceID != 0 && GetEnclosingPrefabInstance())
+	{
+		return m_prefabSourceID;
+	}
+	return m_id;
+}
+
 const std::vector<std::shared_ptr<Node>> Node::GetChildren(bool p_recursive) const // TODO: (SCENE) Make weak pointer
 {
 	if (!p_recursive)

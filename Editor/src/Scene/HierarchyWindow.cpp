@@ -1296,10 +1296,10 @@ void HierarchyWindow::DuplicateNodes(Droplet::Scene::Scene &p_scene)
             continue;
         }
 
-        // The serialized node includes the components and children of the original
-        auto nodeJson = serializer.SerializeNode(*node, true);
+        // Serialized as in a scene file: a prefab instance as its prefab and overrides, so the copy is an instance
+        // whose children keep their prefab file IDs, and any other node with its components and children
+        auto nodeJson = serializer.SerializeNode(*node);
         auto copy = serializer.DeserializeLonsesomeNode(nodeJson, p_scene);
-        copy->SetPrefabPath(node->GetPrefabPath());
         m_editorContext->GetUndoRecorder().RecordNodeCreated(copy);
 
         // Adding with keepWorldPos false keeps the local transform, so the copy matches the original within its parent

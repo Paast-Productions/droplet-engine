@@ -85,6 +85,21 @@ namespace Droplet::Scene
 		/// @return The prefab json
 		nlohmann::json SerializePrefabFile(const Droplet::Scene::Node& p_node);
 
+		/// @brief Gives every node below p_root that a prefab file of p_root stores the ID it gets in that file, as its prefab source ID
+		///
+		/// Called before p_root becomes an instance of a new prefab file, so its children are matched to the file
+		/// and references between them are saved as file IDs. Unique source IDs are kept, the others get a free ID.
+		/// @param p_root The node that is saved as a prefab
+		/// @return The nodes whose source ID changed, with their previous source ID
+		static std::vector<std::pair<Droplet::Scene::Node *, std::uint64_t>> AssignPrefabSourceIDs(Droplet::Scene::Node& p_root);
+
+		/// @brief Clears the prefab source IDs of the nodes below p_instance that its prefab file stores, before it is unpacked
+		///
+		/// Their IDs belong to that prefab file. After unpacking, an enclosing prefab instance would take them for its own file IDs.
+		/// The contents of nested prefab instances keep theirs, since they still belong to those instances.
+		/// @param p_instance The prefab instance that is unpacked
+		static void UnlinkPrefabSourceIDs(Droplet::Scene::Node& p_instance);
+
 		/// @brief One override of a prefab instance
 		struct PrefabOverride
 		{

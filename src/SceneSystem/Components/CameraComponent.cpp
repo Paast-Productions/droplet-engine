@@ -799,8 +799,7 @@ nlohmann::json CameraComponent::SerializeImpl()
 
     for (const SceneReference<Node>& reference : m_overlayCameras)
     {
-        const std::shared_ptr<Node> node = reference.GetTarget();
-        overlaysJson.push_back(node ? node->GetID() : reference.serializedID.nodeID);
+        overlaysJson.push_back(reference.GetSavedID().nodeID);
     }
 
     compJson["overlayCameras"] = overlaysJson;

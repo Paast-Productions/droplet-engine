@@ -292,7 +292,7 @@ namespace
         {
             if (const std::shared_ptr<Node> node = weakNode.lock())
             {
-                ids.push_back(node->GetID());
+                ids.push_back(node->GetSerializedID());
             }
         }
         for (const std::uint64_t id : p_unresolved)

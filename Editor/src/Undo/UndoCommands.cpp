@@ -179,26 +179,32 @@ namespace Droplet::Editor
 				return;
 			}
 
-			// Serialized references hold runtime IDs, so every live node and component of the scene is registered
+			// Serialized references hold serialized IDs, which are unique within one file: the prefab instance the
+			// component is saved in, or the scene. Only that file's nodes are registered, not nested instances' contents
 			Droplet::Scene::SerializationContext context;
 			std::function<void(const std::shared_ptr<Droplet::Scene::Node> &)> registerNode = [&](const std::shared_ptr<Droplet::Scene::Node> &p_node)
 			{
-				context.RegisterNode(p_node->GetID(), p_node);
+				const std::uint64_t id = p_node->GetSerializedID();
+				context.RegisterNode(id, p_node);
 
 				for (const std::shared_ptr<Droplet::Scene::Component> &component : p_node->GetAllComponents())
 				{
-					context.RegisterComponent(p_node->GetID(), component->GetID(), component);
+					context.RegisterComponent(id, component->GetID(), component);
 				}
 
-				for (const std::shared_ptr<Droplet::Scene::Node> &child : p_node->GetDirectChildren())
+				if (!p_node->IsPrefab())
 				{
-					registerNode(child);
+					for (const std::shared_ptr<Droplet::Scene::Node> &child : p_node->GetDirectChildren())
+					{
+						registerNode(child);
+					}
 				}
 			};
 
-			for (const std::shared_ptr<Droplet::Scene::Node> &root : scene->GetRoots())
+			const std::shared_ptr<Droplet::Scene::Node> instance = owner->IsPrefab() ? owner : owner->GetEnclosingPrefabInstance();
+			for (const std::shared_ptr<Droplet::Scene::Node> &node : instance ? instance->GetDirectChildren() : scene->GetRoots())
 			{
-				registerNode(root);
+				registerNode(node);
 			}
 
 			p_component.ResolveReferences(context);

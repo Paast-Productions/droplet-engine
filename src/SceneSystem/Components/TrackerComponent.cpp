@@ -105,7 +105,7 @@ nlohmann::json TrackerComponent::SerializeImpl()
 
 	if (m_trackedNode.GetTarget())
 	{
-		json["target"] = m_trackedNode.GetTarget()->GetID();
+		json["target"] = m_trackedNode.GetSavedID().nodeID;
 	}
 
 	json["trackPosX"] = m_trackPosX;

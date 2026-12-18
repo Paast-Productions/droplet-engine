@@ -586,6 +586,8 @@ void NodeInspectorWindow::RenderImpl()
 		
 		if (ImGui::Button(ICON_LC_X))
 		{
+			// Unpacked children are no longer the prefab's children, so they must not keep its file IDs
+			Droplet::Scene::SceneSerializer::UnlinkPrefabSourceIDs(*m_currentNode.lock());
 			m_currentNode.lock()->SetPrefabPath("");
 		}
 

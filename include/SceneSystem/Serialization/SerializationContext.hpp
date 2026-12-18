@@ -4,6 +4,7 @@
 
 #include <SceneSystem/Scene.hpp>
 #include <SceneSystem/Component.hpp>
+#include <SceneSystem/Node.hpp>
 
 #include "Debug/Logger.hpp"
 
@@ -61,6 +62,31 @@ namespace Droplet::Scene
 		std::vector<std::weak_ptr<Component>> m_registeredComponents;
 	};
 };
+
+template<typename T>
+SceneObjectID SceneReference<T>::GetSavedID() const
+{
+	const std::shared_ptr<T> target = GetTarget();
+	if (!target)
+	{
+		return serializedID; // keeps an ID that did not resolve, so it survives a save
+	}
+
+	if constexpr (std::is_same_v<T, Droplet::Scene::Node>)
+	{
+		return SceneObjectID { .nodeID = target->GetSerializedID() };
+	}
+	else
+	{
+		const std::shared_ptr<Droplet::Scene::Node> owner = target->GetOwner();
+		
+		return owner 
+		? SceneObjectID {
+			.nodeID = owner->GetSerializedID(), 
+			.componentID = target->GetID() } 
+		: SceneObjectID{};
+	}
+}
 
 template<typename T>
 void SceneReference<T>::ResolveReferences(Droplet::Scene::SerializationContext &p_context)

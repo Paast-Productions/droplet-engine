@@ -53,6 +53,10 @@ struct SceneReference
 
     void ResolveReferences(Droplet::Scene::SerializationContext &p_context);
 
+    /// @brief The ID to save this reference with, so that it resolves against the saved node IDs
+    /// @return The target's serialized node ID (and component ID), or the unresolved saved ID if there is no target
+    [[nodiscard]] SceneObjectID GetSavedID() const;
+
     void SetSerializedID(SceneObjectID p_id)
     {
         serializedID = p_id;
