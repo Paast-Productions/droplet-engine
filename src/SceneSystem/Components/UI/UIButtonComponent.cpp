@@ -159,6 +159,12 @@ std::shared_ptr<CameraComponent> UIButtonComponent::FindingCamera()
 			return cameraComp;
 		}
 		currentParent = currentParent->GetParent().lock();
+		if (currentParent)
+		{
+			Droplet::Debug::Log(Debug::LogType::Error, "No camera component found. Finding camera function");
+			return nullptr;
+		}
+	
 	}
 
 	return nullptr;
