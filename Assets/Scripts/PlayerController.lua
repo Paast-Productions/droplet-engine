@@ -5,7 +5,7 @@ local trans = nil
 local mouseSensitivity = 0.0025   -- radians per pixel
 
 -- Movement
-local moveSpeed = 2.5
+local moveSpeed = 5.0
 
 -- Variables for stepping sound
 local AudioPlayer = nil
@@ -73,7 +73,7 @@ function OnUpdate(dt)
         end
 
         if walkDir.x ~= 0.0 or walkDir.y ~= 0.0 or walkDir.z ~= 0.0 then
-            walkDir = GLM.V3MulF(GLM.V3Normalize(walkDir), moveSpeed)
+            walkDir = GLM.V3MulF(GLM.V3Normalize(walkDir), MovementModifiers.GetWalkSpeed(moveSpeed))
         end
         walkDir.y = physComp:GetVelocity().y
         physComp:SetPlayerVelocity(walkDir)
@@ -100,5 +100,6 @@ end
 
 function RenderUI()
     ImGui.Text("WARNING: This script rotates the node around the world y-axis using the mouse.")
+    
 end
 

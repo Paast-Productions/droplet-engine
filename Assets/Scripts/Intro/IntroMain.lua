@@ -14,6 +14,8 @@ local MovementModifiers = require("MovementModifiers")
 local Await = require("Utils.Await")
 local GameFlags = require("GameFlags")
 
+local INTRO_WALK_SPEED = 2.5
+
 local intro = nil
 
 -- Blocks player control and sets player position
@@ -46,12 +48,14 @@ function OnStart()
     GameFlags.ResetIntro()
     MovementModifiers.ResetFirstInput()
     MovementModifiers.SetHasControl(true)
+    MovementModifiers.SetWalkSpeedOverride(INTRO_WALK_SPEED)
 
     print("Running intro")
     intro = Await.Start(IntroSequence, "Intro")
 end
 
 function OnUpdate(dt)
+    MovementModifiers.SetWalkSpeedOverride(INTRO_WALK_SPEED)
     intro:Update(dt)
 end
 
@@ -62,4 +66,5 @@ end
 function OnDestroy()
     -- Intro is unloaded when the pod leaves, give back control
     MovementModifiers.SetHasControl(true)
+    MovementModifiers.ClearWalkSpeedOverride()
 end

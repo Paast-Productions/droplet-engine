@@ -16,6 +16,7 @@ local POWER_DELAY = 0.3 -- seconds from lever flip to lights turning on
 
 local trans = nil   -- the lever's transform
 local pull = nil    -- running pull routine if any
+local power = false
 
 local function FindLever()
     for _, child in ipairs(self:GetChildren()) do
@@ -62,6 +63,19 @@ local function Pull()
     -- wait for a little bit before turning the lights on
     Await.Seconds(POWER_DELAY)
     -- TODO: possibly play some buzzing sound to indicate lights are on
+    GameFlags.SetPowerOn(true)
+end
+
+-- Sets the power instantly, without the pull animation (editor testing)
+local function SetPower(on)
+    if not on then
+        ResetPower()
+        return
+    end
+
+    pull = nil -- stops a pull in progress
+    SetLeverAngle(1.0)
+    SetInteractable(false)
     GameFlags.SetPowerOn(true)
 end
 
@@ -112,5 +126,8 @@ function RenderUI()
 
     if ImGui.Button("Reset power") then
         ResetPower()
+    end
+    if ImGui.Button("Toggle power") then
+        SetPower(not GameFlags.IsPowerOn())
     end
 end
