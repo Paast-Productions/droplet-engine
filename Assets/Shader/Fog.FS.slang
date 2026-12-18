@@ -125,7 +125,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     float3 fogColor = lerp(fogColorA, fogColorB, density);
     
     // The color is barely visible, multiply with this value to make it brighter
-    float brightness = 0.2;
+    float brightness = 4.0;
 
     fogColor *= brightness;
 

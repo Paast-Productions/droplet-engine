@@ -12,6 +12,19 @@ MovementModifiers.gravityMultiplier = 1.0
 MovementModifiers.isBrined = false
 MovementModifiers.CameraLock = false
 MovementModifiers.DroneLock = false
+MovementModifiers.walkSpeedOverride = nil -- set by the intro
+
+function MovementModifiers.SetWalkSpeedOverride(speed)
+    MovementModifiers.walkSpeedOverride = speed
+end
+
+function MovementModifiers.ClearWalkSpeedOverride()
+    MovementModifiers.walkSpeedOverride = nil
+end
+
+function MovementModifiers.GetWalkSpeed(defaultSpeed)
+    return MovementModifiers.walkSpeedOverride or defaultSpeed
+end
 
 function MovementModifiers.SetHasControl(hasControl)
     MovementModifiers.hasControl = hasControl

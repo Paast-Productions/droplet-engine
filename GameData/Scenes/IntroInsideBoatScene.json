@@ -47,7 +47,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 130,
+                    "id": 11711,
                     "name": "Pipes",
                     "transform": {
                         "position": [
@@ -131,7 +131,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 132,
+                            "id": 11713,
                             "name": "Mesh Node",
                             "transform": {
                                 "position": [
@@ -140,10 +140,10 @@
                                     -0.006540775299072266
                                 ],
                                 "rotation": [
-                                    0.9999702572822571,
-                                    0.007710734847933054,
-                                    -3.7112020123686307e-09,
-                                    1.891875767157103e-09
+                                    0.9999703764915466,
+                                    0.007710735779255629,
+                                    -3.7112024564578405e-09,
+                                    1.891875989201708e-09
                                 ],
                                 "scale": [
                                     1.0,
@@ -184,7 +184,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 134,
+                                    "id": 11715,
                                     "name": "LadderPrompt",
                                     "transform": {
                                         "position": [
@@ -252,7 +252,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 133,
+                            "id": 11714,
                             "name": "InteractionNode",
                             "transform": {
                                 "position": [
@@ -309,7 +309,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 135,
+                            "id": 11716,
                             "name": "Ladderhatch",
                             "transform": {
                                 "position": [
@@ -335,7 +335,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 131,
+                    "id": 11712,
                     "name": "Ladder",
                     "transform": {
                         "position": [
@@ -414,7 +414,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 129,
+            "id": 11710,
             "name": "BoatInside",
             "transform": {
                 "position": [
@@ -477,7 +477,7 @@
                                 }
                             ],
                             "drawLayer": 32,
-                            "id": 138,
+                            "id": 11719,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -503,7 +503,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 137,
+                    "id": 11718,
                     "name": "Body",
                     "transform": {
                         "position": [
@@ -563,7 +563,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 140,
+                            "id": 11721,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -618,7 +618,7 @@
                                             2560,
                                             1440
                                         ],
-                                        "targetId": 7792059199075924687
+                                        "targetId": 5760999618492208601
                                     },
                                     "id": 1,
                                     "type": "CameraComponent",
@@ -643,7 +643,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 141,
+                            "id": 11722,
                             "name": "Camera",
                             "transform": {
                                 "position": [
@@ -669,7 +669,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 139,
+                    "id": 11720,
                     "name": "Head",
                     "transform": {
                         "position": [
@@ -762,7 +762,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 136,
+            "id": 11717,
             "name": "BasePlayer",
             "transform": {
                 "position": [
@@ -822,7 +822,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 143,
+                    "id": 11724,
                     "name": "enginePart1",
                     "transform": {
                         "position": [
@@ -879,7 +879,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 144,
+                    "id": 11725,
                     "name": "Postit",
                     "transform": {
                         "position": [
@@ -905,7 +905,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 145,
+                    "id": 11726,
                     "name": "BlackParticleSystem",
                     "overrides": [
                         {
@@ -1156,7 +1156,7 @@
                         {
                             "op": "replace",
                             "path": "/components/0/data/data",
-                            "value": "{\"velRangeHor\":{\"min\":-0.5,\"max\":0.5},\"velRangeVer\":{\"min\":0.20000000298023,\"max\":0.80000001192093},\"sizeRange\":{\"min\":0.025000000372529,\"max\":0.5},\"lifetimeRange\":{\"min\":1,\"max\":3},\"grav\":{\"z\":0,\"x\":0,\"y\":0.40000000596046}}"
+                            "value": "{\"grav\":{\"z\":0,\"x\":0,\"y\":0.40000000596046},\"velRangeHor\":{\"max\":0.5,\"min\":-0.5},\"velRangeVer\":{\"max\":0.80000001192093,\"min\":0.20000000298023},\"sizeRange\":{\"max\":0.5,\"min\":0.025000000372529},\"lifetimeRange\":{\"max\":3,\"min\":1}}"
                         },
                         {
                             "op": "add",
@@ -1220,7 +1220,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 153,
+                    "id": 11734,
                     "name": "EnginePart2",
                     "transform": {
                         "position": [
@@ -1352,7 +1352,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 142,
+            "id": 11723,
             "name": "engine",
             "transform": {
                 "position": [
@@ -1409,7 +1409,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 154,
+            "id": 11735,
             "name": "Postit",
             "transform": {
                 "position": [
@@ -1493,7 +1493,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 156,
+                    "id": 11737,
                     "name": "Crate Mesh",
                     "transform": {
                         "position": [
@@ -1522,7 +1522,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 158,
+                            "id": 11739,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -1586,7 +1586,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 159,
+                            "id": 11740,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -1650,7 +1650,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 160,
+                            "id": 11741,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -1714,7 +1714,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 161,
+                            "id": 11742,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -1778,7 +1778,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 162,
+                            "id": 11743,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -1842,7 +1842,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 163,
+                            "id": 11744,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -1906,7 +1906,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 164,
+                            "id": 11745,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -1970,7 +1970,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 165,
+                            "id": 11746,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2034,7 +2034,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 166,
+                            "id": 11747,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2098,7 +2098,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 167,
+                            "id": 11748,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2162,7 +2162,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 168,
+                            "id": 11749,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2226,7 +2226,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 169,
+                            "id": 11750,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2290,7 +2290,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 170,
+                            "id": 11751,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2354,7 +2354,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 171,
+                            "id": 11752,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2418,7 +2418,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 172,
+                            "id": 11753,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2482,7 +2482,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 173,
+                            "id": 11754,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2546,7 +2546,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 174,
+                            "id": 11755,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2610,7 +2610,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 175,
+                            "id": 11756,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2674,7 +2674,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 176,
+                            "id": 11757,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2738,7 +2738,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 177,
+                            "id": 11758,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2802,7 +2802,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 178,
+                            "id": 11759,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2866,7 +2866,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 179,
+                            "id": 11760,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2930,7 +2930,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 180,
+                            "id": 11761,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -2994,7 +2994,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 181,
+                            "id": 11762,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -3058,7 +3058,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 182,
+                            "id": 11763,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -3122,7 +3122,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 183,
+                            "id": 11764,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -3186,7 +3186,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 184,
+                            "id": 11765,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -3250,7 +3250,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 185,
+                            "id": 11766,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -3314,7 +3314,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 186,
+                            "id": 11767,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -3378,519 +3378,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 187,
-                            "name": "Cog",
-                            "overrides": [
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/colorOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialDisplayName",
-                                    "value": ""
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialGUID",
-                                    "value": 0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/updateWhilePaused",
-                                    "value": true
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/data/gravityFactor",
-                                    "value": 1.0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/updateWhilePaused",
-                                    "value": false
-                                }
-                            ],
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    -0.24932074546813965,
-                                    0.7982883453369141,
-                                    -0.063720703125
-                                ],
-                                "rotation": [
-                                    0.5772697329521179,
-                                    0.5503585934638977,
-                                    0.5665916800498962,
-                                    -0.20697566866874695
-                                ],
-                                "scale": [
-                                    0.9999882578849792,
-                                    0.9999896287918091,
-                                    1.000001311302185
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 188,
-                            "name": "Cog",
-                            "overrides": [
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/colorOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialDisplayName",
-                                    "value": ""
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialGUID",
-                                    "value": 0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/updateWhilePaused",
-                                    "value": true
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/data/gravityFactor",
-                                    "value": 1.0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/updateWhilePaused",
-                                    "value": false
-                                }
-                            ],
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 189,
-                            "name": "Cog",
-                            "overrides": [
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/colorOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialDisplayName",
-                                    "value": ""
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialGUID",
-                                    "value": 0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/updateWhilePaused",
-                                    "value": true
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/data/gravityFactor",
-                                    "value": 1.0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/updateWhilePaused",
-                                    "value": false
-                                }
-                            ],
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 190,
-                            "name": "Cog",
-                            "overrides": [
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/colorOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialDisplayName",
-                                    "value": ""
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialGUID",
-                                    "value": 0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/updateWhilePaused",
-                                    "value": true
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/data/gravityFactor",
-                                    "value": 1.0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/updateWhilePaused",
-                                    "value": false
-                                }
-                            ],
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 191,
-                            "name": "Cog",
-                            "overrides": [
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/colorOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialDisplayName",
-                                    "value": ""
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialGUID",
-                                    "value": 0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/updateWhilePaused",
-                                    "value": true
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/data/gravityFactor",
-                                    "value": 1.0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/updateWhilePaused",
-                                    "value": false
-                                }
-                            ],
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 192,
-                            "name": "Cog",
-                            "overrides": [
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/colorOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialDisplayName",
-                                    "value": ""
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialGUID",
-                                    "value": 0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/updateWhilePaused",
-                                    "value": true
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/data/gravityFactor",
-                                    "value": 1.0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/updateWhilePaused",
-                                    "value": false
-                                }
-                            ],
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 193,
-                            "name": "Cog",
-                            "overrides": [
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/colorOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialDisplayName",
-                                    "value": ""
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialGUID",
-                                    "value": 0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/updateWhilePaused",
-                                    "value": true
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/data/gravityFactor",
-                                    "value": 1.0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/updateWhilePaused",
-                                    "value": false
-                                }
-                            ],
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 194,
-                            "name": "Cog",
-                            "overrides": [
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/colorOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
-                                    "value": false
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialDisplayName",
-                                    "value": ""
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/data/materialGUID",
-                                    "value": 0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/0/updateWhilePaused",
-                                    "value": true
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/data/gravityFactor",
-                                    "value": 1.0
-                                },
-                                {
-                                    "op": "add",
-                                    "path": "/components/1/updateWhilePaused",
-                                    "value": false
-                                }
-                            ],
-                            "prefab": "Cog.json",
-                            "transform": {
-                                "position": [
-                                    0.11061406135559082,
-                                    0.7684691548347473,
-                                    -0.07337236404418945
-                                ],
-                                "rotation": [
-                                    0.8338508009910583,
-                                    0.4079669117927551,
-                                    -0.16340914368629456,
-                                    0.3339959979057312
-                                ],
-                                "scale": [
-                                    0.9999877214431763,
-                                    0.9999889731407166,
-                                    1.0000003576278687
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "collisionLayerMask": 1,
-                            "drawLayer": 1,
-                            "id": 195,
+                            "id": 11768,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -3954,7 +3442,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 196,
+                            "id": 11769,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -4018,7 +3506,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 197,
+                            "id": 11770,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -4082,7 +3570,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 198,
+                            "id": 11771,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -4146,7 +3634,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 199,
+                            "id": 11772,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -4210,7 +3698,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 200,
+                            "id": 11773,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -4274,7 +3762,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 201,
+                            "id": 11774,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -4338,7 +3826,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 202,
+                            "id": 11775,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -4402,7 +3890,519 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 203,
+                            "id": 11776,
+                            "name": "Cog",
+                            "overrides": [
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/colorOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialDisplayName",
+                                    "value": ""
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialGUID",
+                                    "value": 0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/data/gravityFactor",
+                                    "value": 1.0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/updateWhilePaused",
+                                    "value": false
+                                }
+                            ],
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    -0.24932074546813965,
+                                    0.7982883453369141,
+                                    -0.063720703125
+                                ],
+                                "rotation": [
+                                    0.5772697329521179,
+                                    0.5503585934638977,
+                                    0.5665916800498962,
+                                    -0.20697566866874695
+                                ],
+                                "scale": [
+                                    0.9999882578849792,
+                                    0.9999896287918091,
+                                    1.000001311302185
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 11777,
+                            "name": "Cog",
+                            "overrides": [
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/colorOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialDisplayName",
+                                    "value": ""
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialGUID",
+                                    "value": 0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/data/gravityFactor",
+                                    "value": 1.0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/updateWhilePaused",
+                                    "value": false
+                                }
+                            ],
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 11778,
+                            "name": "Cog",
+                            "overrides": [
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/colorOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialDisplayName",
+                                    "value": ""
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialGUID",
+                                    "value": 0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/data/gravityFactor",
+                                    "value": 1.0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/updateWhilePaused",
+                                    "value": false
+                                }
+                            ],
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 11779,
+                            "name": "Cog",
+                            "overrides": [
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/colorOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialDisplayName",
+                                    "value": ""
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialGUID",
+                                    "value": 0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/data/gravityFactor",
+                                    "value": 1.0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/updateWhilePaused",
+                                    "value": false
+                                }
+                            ],
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 11780,
+                            "name": "Cog",
+                            "overrides": [
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/colorOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialDisplayName",
+                                    "value": ""
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialGUID",
+                                    "value": 0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/data/gravityFactor",
+                                    "value": 1.0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/updateWhilePaused",
+                                    "value": false
+                                }
+                            ],
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 11781,
+                            "name": "Cog",
+                            "overrides": [
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/colorOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialDisplayName",
+                                    "value": ""
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialGUID",
+                                    "value": 0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/data/gravityFactor",
+                                    "value": 1.0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/updateWhilePaused",
+                                    "value": false
+                                }
+                            ],
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 11782,
+                            "name": "Cog",
+                            "overrides": [
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/colorOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialDisplayName",
+                                    "value": ""
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialGUID",
+                                    "value": 0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/data/gravityFactor",
+                                    "value": 1.0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/updateWhilePaused",
+                                    "value": false
+                                }
+                            ],
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 11783,
+                            "name": "Cog",
+                            "overrides": [
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/colorOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/effectStrengthOverrideEnabled",
+                                    "value": false
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialDisplayName",
+                                    "value": ""
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/data/materialGUID",
+                                    "value": 0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/0/updateWhilePaused",
+                                    "value": true
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/data/gravityFactor",
+                                    "value": 1.0
+                                },
+                                {
+                                    "op": "add",
+                                    "path": "/components/1/updateWhilePaused",
+                                    "value": false
+                                }
+                            ],
+                            "prefab": "Cog.json",
+                            "transform": {
+                                "position": [
+                                    0.11061406135559082,
+                                    0.7684691548347473,
+                                    -0.07337236404418945
+                                ],
+                                "rotation": [
+                                    0.8338508009910583,
+                                    0.4079669117927551,
+                                    -0.16340914368629456,
+                                    0.3339959979057312
+                                ],
+                                "scale": [
+                                    0.9999877214431763,
+                                    0.9999889731407166,
+                                    1.0000003576278687
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "collisionLayerMask": 1,
+                            "drawLayer": 1,
+                            "id": 11784,
                             "name": "Cog",
                             "overrides": [
                                 {
@@ -4466,7 +4466,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 157,
+                    "id": 11738,
                     "name": "Contents",
                     "transform": {
                         "position": [
@@ -4492,7 +4492,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 155,
+            "id": 11736,
             "name": "Crate",
             "transform": {
                 "position": [
@@ -4549,7 +4549,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 204,
+            "id": 11785,
             "name": "Boots",
             "transform": {
                 "position": [
@@ -4630,7 +4630,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 205,
+            "id": 11786,
             "name": "Desk",
             "transform": {
                 "position": [
@@ -4711,7 +4711,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 206,
+            "id": 11787,
             "name": "Chair",
             "transform": {
                 "position": [
@@ -4792,7 +4792,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 207,
+            "id": 11788,
             "name": "Bed",
             "transform": {
                 "position": [
@@ -4849,7 +4849,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 208,
+            "id": 11789,
             "name": "NoteBoard",
             "transform": {
                 "position": [
@@ -4875,7 +4875,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 209,
+            "id": 11790,
             "name": "UpgradeTable",
             "overrides": [
                 {
@@ -4892,6 +4892,26 @@
                     "op": "add",
                     "path": "/children/353/children/354/components/0/updateWhilePaused",
                     "value": true
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/353/children/354/transform/rotation/0",
+                    "value": 0.98328697681427
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/353/children/354/transform/rotation/1",
+                    "value": -0.18206235766410828
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/353/children/354/transform/rotation/2",
+                    "value": -4.298063771557281e-08
+                },
+                {
+                    "op": "replace",
+                    "path": "/children/353/children/354/transform/rotation/3",
+                    "value": -7.958102621330454e-09
                 },
                 {
                     "op": "add",
@@ -4959,7 +4979,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 213,
+            "id": 11794,
             "name": "Bookshelf",
             "overrides": [
                 {
@@ -5169,7 +5189,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 230,
+            "id": 11811,
             "name": "Coat",
             "transform": {
                 "position": [
@@ -5213,63 +5233,6 @@
                         "tcsName": "",
                         "tes": 0,
                         "tesName": "",
-                        "textureDisplayName": "postit_triggerfish",
-                        "textureGUID": 6993931405568963841,
-                        "textureIsRenderTarget": false,
-                        "transparent": false,
-                        "vs": 7809030845991192100,
-                        "vsName": "Base.VS"
-                    },
-                    "id": 1,
-                    "type": "MeshComponent",
-                    "updateWhilePaused": true
-                }
-            ],
-            "drawLayer": 1,
-            "id": 231,
-            "name": "Postit",
-            "transform": {
-                "position": [
-                    -0.972042441368103,
-                    1.65985906124115,
-                    4.708400726318359
-                ],
-                "rotation": [
-                    3.0908619663705394e-08,
-                    3.090859479470964e-08,
-                    -0.7071067094802856,
-                    0.7071068286895752
-                ],
-                "scale": [
-                    0.17998597025871277,
-                    0.1787245124578476,
-                    0.17874473333358765
-                ]
-            },
-            "worldSpace": false
-        },
-        {
-            "active": true,
-            "children": [],
-            "collisionLayerMask": 1,
-            "components": [
-                {
-                    "active": true,
-                    "data": {
-                        "colorOverrideEnabled": false,
-                        "effectStrengthOverrideEnabled": false,
-                        "fs": 5121821445021654134,
-                        "fsName": "Light.FS",
-                        "gs": 0,
-                        "gsName": "",
-                        "materialDisplayName": "",
-                        "materialGUID": 0,
-                        "meshDisplayName": "Postit-CurveBottomAndOneTop",
-                        "meshGUID": 9885575008883634193,
-                        "tcs": 0,
-                        "tcsName": "",
-                        "tes": 0,
-                        "tesName": "",
                         "textureDisplayName": "postit_target",
                         "textureGUID": 2285797529574149718,
                         "textureIsRenderTarget": false,
@@ -5283,12 +5246,12 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 232,
+            "id": 11813,
             "name": "Postit",
             "transform": {
                 "position": [
-                    -1.416318655014038,
-                    1.65985906124115,
+                    -0.5368063449859619,
+                    1.639925479888916,
                     4.708400726318359
                 ],
                 "rotation": [
@@ -5299,8 +5262,8 @@
                 ],
                 "scale": [
                     0.17998597025871277,
-                    0.1787218302488327,
-                    0.17874205112457275
+                    0.17871583998203278,
+                    0.17873606085777283
                 ]
             },
             "worldSpace": false
@@ -5347,7 +5310,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 233,
+            "id": 11814,
             "name": "Hatch",
             "transform": {
                 "position": [
@@ -5373,7 +5336,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 234,
+            "id": 11815,
             "name": "Breaker",
             "overrides": [
                 {
@@ -5383,7 +5346,7 @@
                         "119",
                         "120",
                         "1768",
-                        "new:238"
+                        "new:11819"
                     ]
                 },
                 {
@@ -5423,7 +5386,7 @@
                 },
                 {
                     "op": "add",
-                    "path": "/children/new:238",
+                    "path": "/children/new:11819",
                     "value": {
                         "active": true,
                         "children": {
@@ -5495,7 +5458,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 239,
+            "id": 11820,
             "name": "Antifunbarrier",
             "overrides": [
                 {
@@ -5529,7 +5492,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 240,
+            "id": 11821,
             "name": "Antifunbarrier",
             "overrides": [
                 {
@@ -5566,7 +5529,7 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 242,
+                    "id": 11823,
                     "name": "IntroBoatLight",
                     "overrides": [
                         {
@@ -5610,14 +5573,14 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 247,
+                    "id": 11828,
                     "name": "IntroBoatLight",
                     "overrides": [
                         {
                             "op": "replace",
                             "path": "/children/$order",
                             "value": [
-                                "new:248"
+                                "new:11829"
                             ]
                         },
                         {
@@ -5626,15 +5589,15 @@
                         },
                         {
                             "op": "add",
-                            "path": "/children/new:248",
+                            "path": "/children/new:11829",
                             "value": {
                                 "active": true,
                                 "children": {
                                     "$order": [
-                                        "new:249",
-                                        "new:250"
+                                        "new:11830",
+                                        "new:11831"
                                     ],
-                                    "new:249": {
+                                    "new:11830": {
                                         "active": false,
                                         "children": {
                                             "$order": []
@@ -5682,7 +5645,7 @@
                                         },
                                         "worldSpace": false
                                     },
-                                    "new:250": {
+                                    "new:11831": {
                                         "active": true,
                                         "children": {
                                             "$order": []
@@ -5782,14 +5745,14 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 251,
+                    "id": 11832,
                     "name": "IntroBoatLight",
                     "overrides": [
                         {
                             "op": "replace",
                             "path": "/children/$order",
                             "value": [
-                                "new:252"
+                                "new:11833"
                             ]
                         },
                         {
@@ -5798,15 +5761,15 @@
                         },
                         {
                             "op": "add",
-                            "path": "/children/new:252",
+                            "path": "/children/new:11833",
                             "value": {
                                 "active": true,
                                 "children": {
                                     "$order": [
-                                        "new:253",
-                                        "new:254"
+                                        "new:11834",
+                                        "new:11835"
                                     ],
-                                    "new:253": {
+                                    "new:11834": {
                                         "active": true,
                                         "children": {
                                             "$order": []
@@ -5854,7 +5817,7 @@
                                         },
                                         "worldSpace": false
                                     },
-                                    "new:254": {
+                                    "new:11835": {
                                         "active": true,
                                         "children": {
                                             "$order": []
@@ -5954,14 +5917,14 @@
                     "active": true,
                     "collisionLayerMask": 1,
                     "drawLayer": 1,
-                    "id": 255,
+                    "id": 11836,
                     "name": "IntroBoatLight",
                     "overrides": [
                         {
                             "op": "replace",
                             "path": "/children/$order",
                             "value": [
-                                "new:256"
+                                "new:11837"
                             ]
                         },
                         {
@@ -5970,15 +5933,15 @@
                         },
                         {
                             "op": "add",
-                            "path": "/children/new:256",
+                            "path": "/children/new:11837",
                             "value": {
                                 "active": true,
                                 "children": {
                                     "$order": [
-                                        "new:257",
-                                        "new:258"
+                                        "new:11838",
+                                        "new:11839"
                                     ],
-                                    "new:257": {
+                                    "new:11838": {
                                         "active": true,
                                         "children": {
                                             "$order": []
@@ -6026,7 +5989,7 @@
                                         },
                                         "worldSpace": false
                                     },
-                                    "new:258": {
+                                    "new:11839": {
                                         "active": true,
                                         "children": {
                                             "$order": []
@@ -6128,7 +6091,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"blackout\":false,\"flicker\":true}",
+                        "data": "{\"flicker\":true,\"blackout\":false}",
                         "filepath": "PoweredLights.lua"
                     },
                     "id": 1,
@@ -6137,7 +6100,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 241,
+            "id": 11822,
             "name": "Lights",
             "transform": {
                 "position": [
@@ -6163,35 +6126,35 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 259,
+            "id": 11840,
             "name": "EmergencyLights",
             "overrides": [
                 {
                     "op": "replace",
                     "path": "/children/$order",
                     "value": [
-                        "new:260",
+                        "new:11841",
                         "134",
                         "139"
                     ]
                 },
                 {
                     "op": "add",
-                    "path": "/children/new:260",
+                    "path": "/children/new:11841",
                     "value": {
                         "active": true,
                         "children": {
                             "$order": [
-                                "new:261"
+                                "new:11842"
                             ],
-                            "new:261": {
+                            "new:11842": {
                                 "active": true,
                                 "children": {
                                     "$order": [
-                                        "new:262",
-                                        "new:263"
+                                        "new:11843",
+                                        "new:11844"
                                     ],
-                                    "new:262": {
+                                    "new:11843": {
                                         "active": true,
                                         "children": {
                                             "$order": []
@@ -6239,7 +6202,7 @@
                                         },
                                         "worldSpace": false
                                     },
-                                    "new:263": {
+                                    "new:11844": {
                                         "active": true,
                                         "children": {
                                             "$order": []
@@ -6372,6 +6335,11 @@
                         },
                         "worldSpace": false
                     }
+                },
+                {
+                    "op": "replace",
+                    "path": "/components/0/data/data",
+                    "value": "{\"flicker\":true,\"blackout\":true}"
                 }
             ],
             "prefab": "EmergencyLights.json",
@@ -6391,6 +6359,63 @@
                     1.0,
                     1.0,
                     1.0
+                ]
+            },
+            "worldSpace": false
+        },
+        {
+            "active": true,
+            "children": [],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": {
+                        "colorOverrideEnabled": false,
+                        "effectStrengthOverrideEnabled": false,
+                        "fs": 0,
+                        "fsName": "",
+                        "gs": 0,
+                        "gsName": "",
+                        "materialDisplayName": "Lit",
+                        "materialGUID": 7091189363617213607,
+                        "meshDisplayName": "Vent",
+                        "meshGUID": 8216791253082158429,
+                        "tcs": 0,
+                        "tcsName": "",
+                        "tes": 0,
+                        "tesName": "",
+                        "textureDisplayName": "cliff",
+                        "textureGUID": 6549766117831394611,
+                        "textureIsRenderTarget": false,
+                        "transparent": false,
+                        "vs": 0,
+                        "vsName": ""
+                    },
+                    "id": 1,
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
+                }
+            ],
+            "drawLayer": 1,
+            "id": 11853,
+            "name": "Vent",
+            "transform": {
+                "position": [
+                    -0.898248553276062,
+                    2.28757905960083,
+                    -3.55018949508667
+                ],
+                "rotation": [
+                    0.7071067094802856,
+                    0.0,
+                    0.7071068286895752,
+                    0.0
+                ],
+                "scale": [
+                    0.6999868154525757,
+                    0.4000000059604645,
+                    0.6999868154525757
                 ]
             },
             "worldSpace": false
