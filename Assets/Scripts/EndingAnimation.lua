@@ -104,7 +104,6 @@ end
 function OnStart()
 
     if not GameFlags.GetGameEnd() then
-        print("GameFlag was false (EndingAnimation)")
         return
     end
     endingRoot = self:GetParent()
