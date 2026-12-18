@@ -3,6 +3,7 @@ local menuScene = "MainMenu"
 local boatScene = "BoatScene"
 
 local mainThemePlaying = false
+local timer = 0.0
 
 function OnStart()
 	Input:HideCursor(false)
@@ -22,10 +23,13 @@ function OnUpdate(dt)
 		return
 	end
 
-	-- Music
-	if mainThemePlaying == false then
-		self:GetAudioBehaviour("Music"):PlayTrack("Main Theme", 0.0)
-		mainThemePlaying = true
+	timer = timer + dt
+	if timer >= 1.0 then
+		-- Music
+		if mainThemePlaying == false then
+			self:GetAudioBehaviour("Music"):PlayTrack("Main Theme", 0.0)
+			mainThemePlaying = true
+		end
 	end
 
 	if buttonComp:UpdateInteraction() == true then
