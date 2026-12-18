@@ -21,6 +21,8 @@ local player = nil
 local timer = 0.0
 
 local function StartExplosion()
+    self:GetAudioBehaviour("Music"):StopTracks(0.0)
+
     explosionActive = true
     bombDetonated = true
     explosionTimer = 0.0
