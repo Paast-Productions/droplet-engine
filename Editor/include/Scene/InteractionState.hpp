@@ -15,7 +15,8 @@ namespace Droplet::Editor
         /// @brief Selects a node.
         /// @param p_node The node to select.
         /// @param p_clearFirst Whether to clear the current selection before selecting the node.
-        void SelectNode(const std::weak_ptr<Droplet::Scene::Node> &p_node, bool p_clearFirst = true);
+		/// @param p_selectOwningPrefabFirst Whether to select the owning prefab of the node first, if applicable.
+        void SelectNode(std::weak_ptr<Droplet::Scene::Node> p_node, bool p_clearFirst = true, bool p_selectOwningPrefabFirst = false);
 
         /// @brief Deselects a node.
         /// @param p_node The node to deselect.
