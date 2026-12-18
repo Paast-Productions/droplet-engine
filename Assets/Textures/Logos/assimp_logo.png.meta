@@ -1,0 +1,20 @@
+{
+    "resources": [
+        {
+            "displayName": "assimp_logo",
+            "guid": 1124596421390612439,
+            "loadFlags": 3,
+            "loadSettings": {
+                "filter": 0,
+                "generate_mipmaps": true,
+                "max_anisotropy": 8.0,
+                "mip_filter": 0,
+                "mip_lod_bias": 0.0,
+                "wrap_u": 2,
+                "wrap_v": 2
+            },
+            "sourceName": "assimp_logo",
+            "type": 1
+        }
+    ]
+}

@@ -1,6 +1,6 @@
 ﻿local trans = nil
 local timeElapsed = 0.0
-local creditLength = 45.0
+local creditLength = 75.0
 
 function OnStart()
 	trans = self:GetTransform()
