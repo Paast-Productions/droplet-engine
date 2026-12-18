@@ -36,11 +36,12 @@
                                                 ]
                                             },
                                             "id": 1,
-                                            "type": "TextComponent"
+                                            "type": "TextComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 512,
-                                    "id": 2490,
+                                    "id": 1089,
                                     "name": "Names",
                                     "transform": {
                                         "position": [
@@ -99,11 +100,12 @@
                                                 "vsName": "Base.VS"
                                             },
                                             "id": 1,
-                                            "type": "MeshComponent"
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 512,
-                                    "id": 2491,
+                                    "id": 1090,
                                     "name": "Logo",
                                     "transform": {
                                         "position": [
@@ -162,11 +164,12 @@
                                                 "vsName": "Base.VS"
                                             },
                                             "id": 2,
-                                            "type": "MeshComponent"
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 512,
-                                    "id": 2492,
+                                    "id": 1091,
                                     "name": "D.R.O.N.E.",
                                     "transform": {
                                         "position": [
@@ -211,11 +214,12 @@
                                                 ]
                                             },
                                             "id": 1,
-                                            "type": "TextComponent"
+                                            "type": "TextComponent",
+                                            "updateWhilePaused": true
                                         }
                                     ],
                                     "drawLayer": 512,
-                                    "id": 2493,
+                                    "id": 1092,
                                     "name": "Presents",
                                     "transform": {
                                         "position": [
@@ -236,6 +240,56 @@
                                         ]
                                     },
                                     "worldSpace": false
+                                },
+                                {
+                                    "active": true,
+                                    "children": [],
+                                    "collisionLayerMask": 1,
+                                    "components": [
+                                        {
+                                            "active": true,
+                                            "data": {
+                                                "alignment": 1,
+                                                "anchor": 1,
+                                                "displayText": "D.R.O.N.E. is a project made by \nstudents of Game Engineering \nfrom Blekinge Institute of Technology\nas the final project\n of the five year degree program\n\nThe game was created in PAAST Productions\nown game engine Droplet Engine. \nThe engine was developed in the first 1.5 \nmonths of the project and the \ngame started its development\n in the later half of the project.",
+                                                "emSize": 0.5,
+                                                "fontGUID": 4747963063066069149,
+                                                "lineHeight": 1.2000000476837158,
+                                                "spacing": 1.0,
+                                                "textColor": [
+                                                    1.0,
+                                                    1.0,
+                                                    1.0,
+                                                    1.0
+                                                ]
+                                            },
+                                            "id": 1,
+                                            "type": "TextComponent",
+                                            "updateWhilePaused": true
+                                        }
+                                    ],
+                                    "drawLayer": 512,
+                                    "id": 1093,
+                                    "name": "Description",
+                                    "transform": {
+                                        "position": [
+                                            1.8791769355874788e-12,
+                                            -20.261642456054688,
+                                            -0.00012493133544921875
+                                        ],
+                                        "rotation": [
+                                            1.0,
+                                            0.0,
+                                            0.0,
+                                            2.686576750453827e-16
+                                        ],
+                                        "scale": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ]
+                                    },
+                                    "worldSpace": false
                                 }
                             ],
                             "collisionLayerMask": 1,
@@ -247,11 +301,12 @@
                                         "filepath": "MainMenuScripts/EndCredits.lua"
                                     },
                                     "id": 2,
-                                    "type": "ScriptComponent"
+                                    "type": "ScriptComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 512,
-                            "id": 2489,
+                            "id": 1088,
                             "name": "CreditsList",
                             "transform": {
                                 "position": [
@@ -304,10 +359,11 @@
                                     1920,
                                     1080
                                 ],
-                                "targetId": 2948526165630996894
+                                "targetId": 6317183007370889019
                             },
                             "id": 1,
-                            "type": "CameraComponent"
+                            "type": "CameraComponent",
+                            "updateWhilePaused": true
                         },
                         {
                             "active": true,
@@ -341,11 +397,12 @@
                                 "vsName": "Base.VS"
                             },
                             "id": 2,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2488,
+                    "id": 1087,
                     "name": "CameraOrthographic",
                     "transform": {
                         "position": [
@@ -371,7 +428,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2487,
+            "id": 1086,
             "name": "Foreground",
             "transform": {
                 "position": [
@@ -423,7 +480,7 @@
                                 "debugDraw": false,
                                 "drawLayerMask": 257,
                                 "overlayCameras": [
-                                    2488
+                                    1087
                                 ],
                                 "postEffects": [],
                                 "priority": 0,
@@ -431,14 +488,15 @@
                                     1920,
                                     1080
                                 ],
-                                "targetId": 2908504306136214423
+                                "targetId": 1350636141002587803
                             },
                             "id": 1,
-                            "type": "CameraComponent"
+                            "type": "CameraComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2495,
+                    "id": 1095,
                     "name": "CameraPerspective",
                     "transform": {
                         "position": [
@@ -496,7 +554,8 @@
                                                 "vsName": "Base.VS"
                                             },
                                             "id": 1,
-                                            "type": "MeshComponent"
+                                            "type": "MeshComponent",
+                                            "updateWhilePaused": true
                                         },
                                         {
                                             "active": true,
@@ -505,11 +564,12 @@
                                                 "filepath": "HatPropeller.lua"
                                             },
                                             "id": 2,
-                                            "type": "ScriptComponent"
+                                            "type": "ScriptComponent",
+                                            "updateWhilePaused": false
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2498,
+                                    "id": 1098,
                                     "name": "DroneHatPropeller",
                                     "transform": {
                                         "position": [
@@ -559,11 +619,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2497,
+                            "id": 1097,
                             "name": "DroneHat",
                             "transform": {
                                 "position": [
@@ -827,11 +888,12 @@
                                         "vsGUID": 697027261207849031
                                     },
                                     "id": 1,
-                                    "type": "ParticleEmitterComponent"
+                                    "type": "ParticleEmitterComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2499,
+                            "id": 1099,
                             "name": "DroneParticles",
                             "transform": {
                                 "position": [
@@ -888,7 +950,8 @@
                                 "vsName": "Base.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         },
                         {
                             "active": true,
@@ -897,11 +960,12 @@
                                 "filepath": "MainMenuScripts/DroneFloating.lua"
                             },
                             "id": 2,
-                            "type": "ScriptComponent"
+                            "type": "ScriptComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 256,
-                    "id": 2496,
+                    "id": 1096,
                     "name": "Drone",
                     "transform": {
                         "position": [
@@ -953,11 +1017,12 @@
                                 "vsName": "Base.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 256,
-                    "id": 2500,
+                    "id": 1100,
                     "name": "Lab",
                     "transform": {
                         "position": [
@@ -1009,11 +1074,12 @@
                                 "vsName": "Base.VS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2501,
+                    "id": 1101,
                     "name": "Ground",
                     "transform": {
                         "position": [
@@ -1065,11 +1131,12 @@
                                 "vsName": "BaseVS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2502,
+                    "id": 1102,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1121,11 +1188,12 @@
                                 "vsName": "BaseVS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2503,
+                    "id": 1103,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1167,11 +1235,12 @@
                                 "type": 0
                             },
                             "id": 1,
-                            "type": "LightComponent"
+                            "type": "LightComponent",
+                            "updateWhilePaused": false
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2504,
+                    "id": 1104,
                     "name": "Light",
                     "transform": {
                         "position": [
@@ -1223,11 +1292,12 @@
                                 "vsName": "BaseVS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2505,
+                    "id": 1105,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1279,11 +1349,12 @@
                                 "vsName": "BaseVS"
                             },
                             "id": 1,
-                            "type": "MeshComponent"
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2506,
+                    "id": 1106,
                     "name": "Stone",
                     "transform": {
                         "position": [
@@ -1338,11 +1409,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2508,
+                            "id": 1108,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -1394,11 +1466,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2509,
+                            "id": 1109,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -1450,11 +1523,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2510,
+                            "id": 1110,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1506,11 +1580,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2511,
+                            "id": 1111,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1562,11 +1637,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2512,
+                            "id": 1112,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1618,11 +1694,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2513,
+                            "id": 1113,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1674,11 +1751,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2514,
+                            "id": 1114,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -1730,11 +1808,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2515,
+                            "id": 1115,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1786,11 +1865,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2516,
+                            "id": 1116,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1842,11 +1922,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2517,
+                            "id": 1117,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -1898,11 +1979,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2518,
+                            "id": 1118,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -1954,11 +2036,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2519,
+                            "id": 1119,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2010,11 +2093,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2520,
+                            "id": 1120,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2066,11 +2150,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2521,
+                            "id": 1121,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2122,11 +2207,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2522,
+                            "id": 1122,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2178,11 +2264,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2523,
+                            "id": 1123,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2234,11 +2321,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2524,
+                            "id": 1124,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2290,11 +2378,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2525,
+                            "id": 1125,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -2346,11 +2435,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2526,
+                            "id": 1126,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2402,11 +2492,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2527,
+                            "id": 1127,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2458,11 +2549,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2528,
+                            "id": 1128,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2514,11 +2606,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2529,
+                            "id": 1129,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2570,11 +2663,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2530,
+                            "id": 1130,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2626,11 +2720,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2531,
+                            "id": 1131,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2682,11 +2777,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2532,
+                            "id": 1132,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2738,11 +2834,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2533,
+                            "id": 1133,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -2794,11 +2891,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2534,
+                            "id": 1134,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -2850,11 +2948,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2535,
+                            "id": 1135,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -2906,11 +3005,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2536,
+                            "id": 1136,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -2962,11 +3062,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2537,
+                            "id": 1137,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3018,11 +3119,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2538,
+                            "id": 1138,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3074,11 +3176,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2539,
+                            "id": 1139,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3130,11 +3233,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2540,
+                            "id": 1140,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3186,11 +3290,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2541,
+                            "id": 1141,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -3242,11 +3347,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2542,
+                            "id": 1142,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3298,11 +3404,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2543,
+                            "id": 1143,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3354,11 +3461,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2544,
+                            "id": 1144,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3410,11 +3518,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2545,
+                            "id": 1145,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3466,11 +3575,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2546,
+                            "id": 1146,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3522,11 +3632,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2547,
+                            "id": 1147,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3578,11 +3689,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2548,
+                            "id": 1148,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3634,11 +3746,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2549,
+                            "id": 1149,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3690,11 +3803,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2550,
+                            "id": 1150,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -3746,11 +3860,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2551,
+                            "id": 1151,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3802,11 +3917,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2552,
+                            "id": 1152,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -3858,11 +3974,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2553,
+                            "id": 1153,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -3914,11 +4031,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2554,
+                            "id": 1154,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -3970,11 +4088,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2555,
+                            "id": 1155,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4026,11 +4145,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2556,
+                            "id": 1156,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4082,11 +4202,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2557,
+                            "id": 1157,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4138,11 +4259,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2558,
+                            "id": 1158,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4194,11 +4316,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2559,
+                            "id": 1159,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4250,11 +4373,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2560,
+                            "id": 1160,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4306,11 +4430,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2561,
+                            "id": 1161,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4362,11 +4487,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2562,
+                            "id": 1162,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4418,11 +4544,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2563,
+                            "id": 1163,
                             "name": "SmallKelp",
                             "transform": {
                                 "position": [
@@ -4474,11 +4601,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2564,
+                            "id": 1164,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4530,11 +4658,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2565,
+                            "id": 1165,
                             "name": "LargeKelp",
                             "transform": {
                                 "position": [
@@ -4586,11 +4715,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2566,
+                            "id": 1166,
                             "name": "TallKelp",
                             "transform": {
                                 "position": [
@@ -4642,11 +4772,12 @@
                                         "vsName": "wavy.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2567,
+                            "id": 1167,
                             "name": "VeryTallKelp",
                             "transform": {
                                 "position": [
@@ -4672,7 +4803,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2507,
+                    "id": 1107,
                     "name": "Kelp",
                     "transform": {
                         "position": [
@@ -4727,11 +4858,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2569,
+                            "id": 1169,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -4995,11 +5127,12 @@
                                         "vsGUID": 697027261207849031
                                     },
                                     "id": 1,
-                                    "type": "ParticleEmitterComponent"
+                                    "type": "ParticleEmitterComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2570,
+                            "id": 1170,
                             "name": "Particles",
                             "transform": {
                                 "position": [
@@ -5041,11 +5174,12 @@
                                         "type": 0
                                     },
                                     "id": 1,
-                                    "type": "LightComponent"
+                                    "type": "LightComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2571,
+                            "id": 1171,
                             "name": "Light",
                             "transform": {
                                 "position": [
@@ -5071,7 +5205,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2568,
+                    "id": 1168,
                     "name": "VolcanoMedium",
                     "transform": {
                         "position": [
@@ -5126,11 +5260,12 @@
                                         "vsName": "Base.VS"
                                     },
                                     "id": 1,
-                                    "type": "MeshComponent"
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2573,
+                            "id": 1173,
                             "name": "Mesh",
                             "transform": {
                                 "position": [
@@ -5394,11 +5529,12 @@
                                         "vsGUID": 697027261207849031
                                     },
                                     "id": 1,
-                                    "type": "ParticleEmitterComponent"
+                                    "type": "ParticleEmitterComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2574,
+                            "id": 1174,
                             "name": "Particles",
                             "transform": {
                                 "position": [
@@ -5440,11 +5576,12 @@
                                         "type": 0
                                     },
                                     "id": 1,
-                                    "type": "LightComponent"
+                                    "type": "LightComponent",
+                                    "updateWhilePaused": false
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2575,
+                            "id": 1175,
                             "name": "Light",
                             "transform": {
                                 "position": [
@@ -5470,7 +5607,7 @@
                     "collisionLayerMask": 1,
                     "components": [],
                     "drawLayer": 1,
-                    "id": 2572,
+                    "id": 1172,
                     "name": "VolcanoMedium",
                     "transform": {
                         "position": [
@@ -5496,7 +5633,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 256,
-            "id": 2494,
+            "id": 1094,
             "name": "Background",
             "transform": {
                 "position": [

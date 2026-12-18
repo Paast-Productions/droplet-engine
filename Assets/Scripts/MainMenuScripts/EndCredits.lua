@@ -1,5 +1,6 @@
 ﻿local trans = nil
 local timeElapsed = 0.0
+local creditLength = 45.0
 
 function OnStart()
 	trans = self:GetTransform()
@@ -7,7 +8,7 @@ end
 
 function RollCredits(dt)
 	timeElapsed = timeElapsed + dt
-	if Input:KeyPressed(Key.Any) or timeElapsed >= 30.0 then
+	if Input:KeyPressed(Key.Any) or timeElapsed >= creditLength then
 		Reset()
 	end
 
