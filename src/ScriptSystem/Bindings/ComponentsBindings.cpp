@@ -894,11 +894,7 @@ void Bindings::RegisterInteractableComponent(sol::state_view p_luaState)
     {
         {
         "Interact",
-        "void",
-            {
-            {"interactingNode", "Node"}
-            }
-        },
+        "void", { {"interactingNode", "Node"} }},
         {"SetActiveSelf", "void", {{"active", "boolean"}}},
         {"IsActive", "boolean", {}}
     };

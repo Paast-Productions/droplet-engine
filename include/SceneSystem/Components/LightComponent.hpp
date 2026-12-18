@@ -48,7 +48,7 @@ namespace Droplet::Scene
         LightType m_lightType{ LightType::Point };
         
         glm::vec3 m_color{ 1.0f };
-        float m_intensity{ 1.0f };
+        float m_intensity{ 5.0f };
         float m_range{ 20.0f };
         
         float m_innerAngle{20.0f};
