@@ -1,0 +1,697 @@
+{
+    "active": true,
+    "children": [
+        {
+            "active": true,
+            "children": [
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "Mystery Cave",
+                                "emSize": 0.10000000149011612,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
+                                "textColor": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent",
+                            "updateWhilePaused": true
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 46,
+                    "name": "Text Divesite 1",
+                    "transform": {
+                        "position": [
+                            -4.752799987792969,
+                            1.1801797151565552,
+                            1.322588324546814
+                        ],
+                        "rotation": [
+                            -6.369708092143073e-15,
+                            4.371138473402425e-08,
+                            1.0,
+                            -4.371138828673793e-08
+                        ],
+                        "scale": [
+                            0.796747088432312,
+                            0.4999687075614929,
+                            0.1882638782262802
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "Sea Mine Workshop",
+                                "emSize": 0.10000000149011612,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
+                                "textColor": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent",
+                            "updateWhilePaused": true
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 47,
+                    "name": "Text Divesite 2",
+                    "transform": {
+                        "position": [
+                            -3.2322912216186523,
+                            0.9496294260025024,
+                            1.322014570236206
+                        ],
+                        "rotation": [
+                            3.1883288928585287e-16,
+                            4.371138473402425e-08,
+                            1.0,
+                            -4.371138828673793e-08
+                        ],
+                        "scale": [
+                            0.7967448234558105,
+                            0.4999885559082031,
+                            0.18827001750469208
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "alignment": 0,
+                                "anchor": 0,
+                                "displayText": "Brine Pools",
+                                "emSize": 0.10000000149011612,
+                                "fontGUID": 4747963063066069149,
+                                "lineHeight": 1.0,
+                                "spacing": 1.0,
+                                "textColor": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "id": 1,
+                            "type": "TextComponent",
+                            "updateWhilePaused": true
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 48,
+                    "name": "Text Divesite 3",
+                    "transform": {
+                        "position": [
+                            -5.238481521606445,
+                            0.7784949541091919,
+                            1.3231418132781982
+                        ],
+                        "rotation": [
+                            2.5483829015928144e-15,
+                            4.371138118131057e-08,
+                            1.0,
+                            -4.371138828673793e-08
+                        ],
+                        "scale": [
+                            0.7967390418052673,
+                            0.4999868869781494,
+                            0.18826912343502045
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": true,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "",
+                                "materialGUID": 0,
+                                "meshDisplayName": "NavigationBoard",
+                                "meshGUID": 695162692629376795,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "NavigationLeave",
+                                "textureGUID": 1678861856755602211,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 49,
+                    "name": "Mesh Leave",
+                    "transform": {
+                        "position": [
+                            -4.599999904632568,
+                            0.9462405443191528,
+                            1.3278944492340088
+                        ],
+                        "rotation": [
+                            9.305269088599744e-08,
+                            0.7071068286895752,
+                            9.305269088599744e-08,
+                            -0.7071068286895752
+                        ],
+                        "scale": [
+                            0.04999997839331627,
+                            0.5532456636428833,
+                            1.1164509057998657
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    0.699999988079071,
+                                    0.699999988079071,
+                                    0.699999988079071,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 0,
+                                "fsName": "",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Base",
+                                "materialGUID": 7126385393904317515,
+                                "meshDisplayName": "NavigationBoard",
+                                "meshGUID": 695162692629376795,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "NavigationBase",
+                                "textureGUID": 3640286784816954838,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 0,
+                                "vsName": ""
+                            },
+                            "id": 1,
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 50,
+                    "name": "Mesh Base",
+                    "transform": {
+                        "position": [
+                            -4.599999904632568,
+                            0.9462405443191528,
+                            1.3291267156600952
+                        ],
+                        "rotation": [
+                            9.305269088599744e-08,
+                            0.7071068286895752,
+                            9.305269088599744e-08,
+                            -0.7071068286895752
+                        ],
+                        "scale": [
+                            0.04999997839331627,
+                            0.5532456636428833,
+                            1.1164509057998657
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "innerAngle": 20.0,
+                                        "intensity": 6.400000095367432,
+                                        "outerAngle": 30.0,
+                                        "range": 0.800000011920929,
+                                        "type": 1
+                                    },
+                                    "id": 1,
+                                    "type": "LightComponent",
+                                    "updateWhilePaused": false
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 52,
+                            "name": "Light",
+                            "transform": {
+                                "position": [
+                                    -1.89337158203125,
+                                    0.3912353515625,
+                                    -0.243072509765625
+                                ],
+                                "rotation": [
+                                    0.061800673604011536,
+                                    0.8435196280479431,
+                                    0.03900502622127533,
+                                    0.5321033000946045
+                                ],
+                                "scale": [
+                                    1.0286531448364258,
+                                    0.9999772906303406,
+                                    0.972281277179718
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
+                                "meshDisplayName": "RedPin",
+                                "meshGUID": 9128747736596119498,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "RedPin",
+                                "textureGUID": 1811835586074026484,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 51,
+                    "name": "Mesh Divesite 3 Pin",
+                    "transform": {
+                        "position": [
+                            -5.119113922119141,
+                            0.8226923942565918,
+                            1.2642781734466553
+                        ],
+                        "rotation": [
+                            -0.17300090193748474,
+                            0.04164861515164375,
+                            0.9567071199417114,
+                            0.23032064735889435
+                        ],
+                        "scale": [
+                            0.25,
+                            0.0999487042427063,
+                            0.10000000149011612
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "innerAngle": 20.0,
+                                        "intensity": 6.400000095367432,
+                                        "outerAngle": 30.0,
+                                        "range": 0.6000000238418579,
+                                        "type": 1
+                                    },
+                                    "id": 1,
+                                    "type": "LightComponent",
+                                    "updateWhilePaused": false
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 54,
+                            "name": "Light",
+                            "transform": {
+                                "position": [
+                                    -2.182549476623535,
+                                    0.3387794494628906,
+                                    -0.05001258850097656
+                                ],
+                                "rotation": [
+                                    0.18173985183238983,
+                                    0.8122959733009338,
+                                    0.23069874942302704,
+                                    0.5039086937904358
+                                ],
+                                "scale": [
+                                    1.027928352355957,
+                                    1.000685214996338,
+                                    0.9722813367843628
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
+                                "meshDisplayName": "RedPin",
+                                "meshGUID": 9128747736596119498,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "RedPin",
+                                "textureGUID": 1811835586074026484,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 53,
+                    "name": "Mesh Divesite 1 Pin",
+                    "transform": {
+                        "position": [
+                            -5.528647422790527,
+                            1.1498512029647827,
+                            1.257987380027771
+                        ],
+                        "rotation": [
+                            -0.06815367192029953,
+                            0.015188796445727348,
+                            0.9736724495887756,
+                            0.21699391305446625
+                        ],
+                        "scale": [
+                            0.25000059604644775,
+                            0.10000002384185791,
+                            0.10000009089708328
+                        ]
+                    },
+                    "worldSpace": false
+                },
+                {
+                    "active": false,
+                    "children": [
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 1,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "color": [
+                                            1.0,
+                                            1.0,
+                                            1.0
+                                        ],
+                                        "innerAngle": 20.0,
+                                        "intensity": 6.400000095367432,
+                                        "outerAngle": 30.0,
+                                        "range": 0.800000011920929,
+                                        "type": 1
+                                    },
+                                    "id": 1,
+                                    "type": "LightComponent",
+                                    "updateWhilePaused": false
+                                }
+                            ],
+                            "drawLayer": 1,
+                            "id": 56,
+                            "name": "Light",
+                            "transform": {
+                                "position": [
+                                    1.5397586822509766,
+                                    0.20467686653137207,
+                                    -1.5215072631835938
+                                ],
+                                "rotation": [
+                                    -0.04454520344734192,
+                                    -0.6078737378120422,
+                                    0.05789881944656372,
+                                    0.7906661629676819
+                                ],
+                                "scale": [
+                                    1.261401891708374,
+                                    0.99986332654953,
+                                    0.7928853034973145
+                                ]
+                            },
+                            "worldSpace": false
+                        }
+                    ],
+                    "collisionLayerMask": 1,
+                    "components": [
+                        {
+                            "active": true,
+                            "data": {
+                                "color": [
+                                    1.0,
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ],
+                                "colorOverrideEnabled": true,
+                                "effectStrength": 1.0,
+                                "effectStrengthOverrideEnabled": true,
+                                "fs": 5121821445021654134,
+                                "fsName": "Light.FS",
+                                "gs": 0,
+                                "gsName": "",
+                                "materialDisplayName": "Lit",
+                                "materialGUID": 7091189363617213607,
+                                "meshDisplayName": "RedPin",
+                                "meshGUID": 9128747736596119498,
+                                "tcs": 0,
+                                "tcsName": "",
+                                "tes": 0,
+                                "tesName": "",
+                                "textureDisplayName": "RedPin",
+                                "textureGUID": 1811835586074026484,
+                                "textureIsRenderTarget": false,
+                                "transparent": false,
+                                "vs": 7809030845991192100,
+                                "vsName": "Base.VS"
+                            },
+                            "id": 1,
+                            "type": "MeshComponent",
+                            "updateWhilePaused": true
+                        }
+                    ],
+                    "drawLayer": 1,
+                    "id": 55,
+                    "name": "Mesh Divesite 2 Pin",
+                    "transform": {
+                        "position": [
+                            -3.802337646484375,
+                            1.1597418785095215,
+                            1.2998015880584717
+                        ],
+                        "rotation": [
+                            0.34101563692092896,
+                            -0.008022443391382694,
+                            0.8512324094772339,
+                            0.3988073766231537
+                        ],
+                        "scale": [
+                            0.19496819376945496,
+                            0.15249133110046387,
+                            0.09999935328960419
+                        ]
+                    },
+                    "worldSpace": false
+                }
+            ],
+            "collisionLayerMask": 1,
+            "components": [
+                {
+                    "active": true,
+                    "data": null,
+                    "id": 1,
+                    "type": "InteractableComponent",
+                    "updateWhilePaused": false
+                },
+                {
+                    "active": true,
+                    "data": {
+                        "data": "{\"currentSite\":1}",
+                        "filepath": "NavScript.lua"
+                    },
+                    "id": 3,
+                    "type": "ScriptComponent",
+                    "updateWhilePaused": false
+                },
+                {
+                    "active": true,
+                    "data": null,
+                    "id": 2,
+                    "type": "NavComponent",
+                    "updateWhilePaused": false
+                }
+            ],
+            "drawLayer": 1,
+            "id": 45,
+            "name": "NavigationBoard",
+            "transform": {
+                "position": [
+                    -0.03140172362327576,
+                    0.6453036069869995,
+                    -4.002743721008301
+                ],
+                "rotation": [
+                    0.7071067094802856,
+                    -1.9828624076012602e-08,
+                    0.7071068286895752,
+                    -2.231822548992568e-08
+                ],
+                "scale": [
+                    0.4334947168827057,
+                    1.0,
+                    1.1520748138427734
+                ]
+            },
+            "worldSpace": false
+        }
+    ],
+    "collisionLayerMask": 1,
+    "components": [],
+    "drawLayer": 1,
+    "id": 124,
+    "name": "NavBoardPrefab",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "worldSpace": false
+}
