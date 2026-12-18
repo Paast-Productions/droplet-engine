@@ -1060,7 +1060,7 @@ void SceneViewWindow::RenderEditorView()
 							}
 							else
 							{
-								interactionState.SelectNode(hitNode);
+								interactionState.SelectNode(hitNode, true, true);
 								m_editorContext->SetNodeScrollFocus(hitNode);
 							}
 						}
