@@ -46,7 +46,6 @@ local turnDuration = 0.8
 
 -- Set the first state to Idle to ensure that OnUpdate don't run when
 -- initialization has gone wrong
-local currentState = State.Idle
 -- These states represents a part of the cutscene different states makes it more 
 -- modular to create a cutscene by dividing it to clear parts that are easy to control
 local State = {
@@ -59,6 +58,8 @@ local State = {
     Fadout = 6,
     Credits = 7
 }
+
+local currentState = State.Idle
 
 local function FindNodeByName(node, name)
     if node == nil then
@@ -103,6 +104,7 @@ end
 function OnStart()
 
     if not GameFlags.GetGameEnd() then
+        print("GameFlag was false (EndingAnimation)")
         return
     end
     endingRoot = self:GetParent()
