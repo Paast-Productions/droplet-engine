@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "End Theme",
+            "guid": 7313572484183188290,
+            "loadFlags": 1,
+            "loadSettings": {
+                "sound_type": 1
+            },
+            "sourceName": "End Theme",
+            "type": 8
+        }
+    ]
+}

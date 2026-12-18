@@ -46,7 +46,6 @@ local turnDuration = 0.8
 
 -- Set the first state to Idle to ensure that OnUpdate don't run when
 -- initialization has gone wrong
-local currentState = State.Idle
 -- These states represents a part of the cutscene different states makes it more 
 -- modular to create a cutscene by dividing it to clear parts that are easy to control
 local State = {
@@ -59,6 +58,11 @@ local State = {
     Fadout = 6,
     Credits = 7
 }
+
+local currentState = State.Idle
+
+-- Music
+local playingEndTheme = false
 
 local function FindNodeByName(node, name)
     if node == nil then
@@ -188,6 +192,14 @@ function OnUpdate(dt)
         return
     end
     timer = timer + dt
+
+    if playingEndTheme == false then
+        local endTheme = self:GetAudioBehaviour("Music")
+        if endTheme ~= nil then
+            endTheme:PlayTrack("End Theme", 0.5)
+        end
+        playingEndTheme = true
+    end
     
     -- Move player to start point
     if currentState == State.MoveToStart then

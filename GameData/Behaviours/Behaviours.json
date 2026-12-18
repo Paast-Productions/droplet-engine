@@ -9,7 +9,8 @@
                 "playerInventory": [],
                 "pressure": 0.0
             },
-            "type": "PlayerBehaviour"
+            "type": "PlayerBehaviour",
+            "updateWhilePaused": false
         },
         {
             "data": {
@@ -18,19 +19,49 @@
                 "tracks": [
                     {
                         "looping": false,
-                        "name": "The big blue intro",
+                        "name": "Main Theme",
                         "pitch": 1.0,
-                        "soundGuid": 9356498125252159434,
+                        "soundGuid": 486684718557045005,
                         "stereoPan": 0.0,
-                        "volumeDb": 3.009999990463257
+                        "volumeDb": 0.0
+                    },
+                    {
+                        "looping": false,
+                        "name": "End Theme",
+                        "pitch": 1.0,
+                        "soundGuid": 7313572484183188290,
+                        "stereoPan": 0.0,
+                        "volumeDb": 0.0
+                    },
+                    {
+                        "looping": true,
+                        "name": "Final Voyage",
+                        "pitch": 1.0,
+                        "soundGuid": 8612535634448499272,
+                        "stereoPan": 0.0,
+                        "volumeDb": 0.0
                     }
                 ]
             },
-            "type": "AudioBehaviour"
+            "type": "AudioBehaviour",
+            "updateWhilePaused": false
+        },
+        {
+            "data": {
+                "pauseMenuPrefab": "PauseMenu.json"
+            },
+            "type": "PauseBehaviour",
+            "updateWhilePaused": false
         },
         {
             "data": null,
-            "type": "PauseBehaviour"
+            "type": "LadderBehaviour",
+            "updateWhilePaused": false
+        },
+        {
+            "data": null,
+            "type": "PodBehaviour",
+            "updateWhilePaused": false
         }
     ]
 }

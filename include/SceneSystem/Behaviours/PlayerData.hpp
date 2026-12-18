@@ -13,8 +13,8 @@ namespace Droplet::Game
         std::vector<ItemStack> droneInventory;  ///< Items stored in the drone's inventory.
         std::vector<ItemStack> playerInventory; ///< Items stored in the player's inventory.
 
-        std::size_t maxDroneInventorySlots = 20;
-        std::size_t maxPlayerInventorySlots = 20;
+        std::size_t maxDroneInventorySlots = 999;
+        std::size_t maxPlayerInventorySlots = 999;
         std::size_t DroneMaxSpeed = 8;
         std::size_t DroneMaxRange = 0;
 

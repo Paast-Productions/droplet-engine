@@ -1,14 +1,16 @@
 local suctionSystem = require("SuctionSystem")
 
+local registered = false
+
 function OnStart()
-    tracy.ZoneBeginN("AddToFishSuctionSystem OnStart")
-
-    suctionSystem.RegisterCollectible(self)
-
-    tracy.ZoneEnd()
 end
 
 function OnUpdate(dt)
+
+    --HACK
+    if not registered then
+        suctionSystem.RegisterCollectible(self)
+    end 
 end
 
 function OnDestroy()
