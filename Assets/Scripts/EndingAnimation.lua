@@ -61,6 +61,9 @@ local State = {
 
 local currentState = State.Idle
 
+-- Music
+local playingEndTheme = false
+
 local function FindNodeByName(node, name)
     if node == nil then
         return nil
@@ -189,6 +192,14 @@ function OnUpdate(dt)
         return
     end
     timer = timer + dt
+
+    if playingEndTheme == false then
+        local endTheme = self:GetAudioBehaviour("Music")
+        if endTheme ~= nil then
+            endTheme:PlayTrack("End Theme", 0.5)
+        end
+        playingEndTheme = true
+    end
     
     -- Move player to start point
     if currentState == State.MoveToStart then
