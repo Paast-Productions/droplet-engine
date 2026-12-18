@@ -44,7 +44,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2546,
+                    "id": 4062,
                     "name": "SeaAmbiance",
                     "transform": {
                         "position": [
@@ -101,7 +101,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2547,
+                    "id": 4063,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -158,7 +158,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2548,
+                    "id": 4064,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -215,7 +215,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2549,
+                    "id": 4065,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -272,7 +272,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2550,
+                    "id": 4066,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -329,7 +329,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2551,
+                    "id": 4067,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -386,7 +386,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2552,
+                    "id": 4068,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -443,7 +443,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2553,
+                    "id": 4069,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -500,7 +500,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2554,
+                    "id": 4070,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -557,7 +557,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2555,
+                    "id": 4071,
                     "name": "Mesh Node",
                     "transform": {
                         "position": [
@@ -583,7 +583,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2545,
+            "id": 4061,
             "name": "Sea",
             "transform": {
                 "position": [
@@ -650,7 +650,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2557,
+                    "id": 4073,
                     "name": "Mesh",
                     "transform": {
                         "position": [
@@ -676,7 +676,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2556,
+            "id": 4072,
             "name": "Fish",
             "transform": {
                 "position": [
@@ -741,7 +741,7 @@
                 {
                     "active": true,
                     "data": {
-                        "target": 2611,
+                        "target": 4127,
                         "trackPosX": true,
                         "trackPosY": true,
                         "trackPosZ": true,
@@ -755,7 +755,7 @@
                 }
             ],
             "drawLayer": 2,
-            "id": 2558,
+            "id": 4074,
             "name": "Skybox",
             "transform": {
                 "position": [
@@ -1002,7 +1002,7 @@
                                     0.07500000298023224
                                 ],
                                 "sortIterations": 10,
-                                "sortingTarget": 2612,
+                                "sortingTarget": 4128,
                                 "speedRange": [
                                     1.0,
                                     1.5
@@ -1083,7 +1083,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2560,
+                    "id": 4076,
                     "name": "SnowEmitter",
                     "transform": {
                         "position": [
@@ -1109,7 +1109,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2559,
+            "id": 4075,
             "name": "Snow",
             "transform": {
                 "position": [
@@ -1135,7 +1135,7 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 2561,
+            "id": 4077,
             "name": "ModularDrone",
             "overrides": [
                 {
@@ -1232,7 +1232,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 2574,
+                            "id": 4090,
                             "name": "WaypointA",
                             "transform": {
                                 "position": [
@@ -1260,7 +1260,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 2575,
+                            "id": 4091,
                             "name": "WaypointB",
                             "transform": {
                                 "position": [
@@ -1288,7 +1288,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 2576,
+                            "id": 4092,
                             "name": "WaypointStart",
                             "transform": {
                                 "position": [
@@ -1325,7 +1325,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2573,
+                    "id": 4089,
                     "name": "Ending node",
                     "transform": {
                         "position": [
@@ -1378,7 +1378,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2579,
+                                    "id": 4095,
                                     "name": "Pointlight",
                                     "transform": {
                                         "position": [
@@ -1425,7 +1425,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2580,
+                                    "id": 4096,
                                     "name": "Pointlight",
                                     "transform": {
                                         "position": [
@@ -1472,7 +1472,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2581,
+                                    "id": 4097,
                                     "name": "Pointlight",
                                     "transform": {
                                         "position": [
@@ -1534,7 +1534,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2578,
+                            "id": 4094,
                             "name": "BoatBridgeLight",
                             "transform": {
                                 "position": [
@@ -1587,7 +1587,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2583,
+                                    "id": 4099,
                                     "name": "Prompt",
                                     "transform": {
                                         "position": [
@@ -1684,7 +1684,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2582,
+                            "id": 4098,
                             "name": "Portrait",
                             "transform": {
                                 "position": [
@@ -1737,7 +1737,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2584,
+                            "id": 4100,
                             "name": "Invisible Wall",
                             "transform": {
                                 "position": [
@@ -1790,7 +1790,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2585,
+                            "id": 4101,
                             "name": "Invisible Wall",
                             "transform": {
                                 "position": [
@@ -1843,7 +1843,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2587,
+                                    "id": 4103,
                                     "name": "HatchPrompt",
                                     "transform": {
                                         "position": [
@@ -1911,7 +1911,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2586,
+                            "id": 4102,
                             "name": "HatchInteractable",
                             "transform": {
                                 "position": [
@@ -1975,7 +1975,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2588,
+                            "id": 4104,
                             "name": "Radio",
                             "transform": {
                                 "position": [
@@ -2025,7 +2025,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2590,
+                                    "id": 4106,
                                     "name": "Spotlight",
                                     "transform": {
                                         "position": [
@@ -2072,7 +2072,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2591,
+                                    "id": 4107,
                                     "name": "PointLight",
                                     "transform": {
                                         "position": [
@@ -2134,7 +2134,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2589,
+                            "id": 4105,
                             "name": "BoatSpotlight",
                             "transform": {
                                 "position": [
@@ -2198,7 +2198,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2592,
+                            "id": 4108,
                             "name": "Steering Wheel",
                             "transform": {
                                 "position": [
@@ -2261,7 +2261,7 @@
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 2595,
+                                            "id": 4111,
                                             "name": "Light EngineIndicator On",
                                             "transform": {
                                                 "position": [
@@ -2323,7 +2323,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2594,
+                                    "id": 4110,
                                     "name": "Mesh EngineIndicator On",
                                     "transform": {
                                         "position": [
@@ -2373,7 +2373,7 @@
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 2597,
+                                            "id": 4113,
                                             "name": "Light EngineIndicator Off",
                                             "transform": {
                                                 "position": [
@@ -2435,7 +2435,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2596,
+                                    "id": 4112,
                                     "name": "Mesh EngineIndicator Off",
                                     "transform": {
                                         "position": [
@@ -2485,7 +2485,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2598,
+                                    "id": 4114,
                                     "name": "Text EngineIndicator",
                                     "transform": {
                                         "position": [
@@ -2522,7 +2522,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2593,
+                            "id": 4109,
                             "name": "EngineIndicator",
                             "transform": {
                                 "position": [
@@ -2531,10 +2531,10 @@
                                     -4.013038158416748
                                 ],
                                 "rotation": [
-                                    0.9092361927032471,
-                                    2.7097353694216508e-08,
-                                    0.4162808954715729,
-                                    1.2406137450682309e-08
+                                    0.9092360734939575,
+                                    2.709735014150283e-08,
+                                    0.4162808358669281,
+                                    1.2406135674325469e-08
                                 ],
                                 "scale": [
                                     0.5,
@@ -2575,7 +2575,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2600,
+                                    "id": 4116,
                                     "name": "Text Divesite 1",
                                     "transform": {
                                         "position": [
@@ -2625,7 +2625,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2601,
+                                    "id": 4117,
                                     "name": "Text Divesite 2",
                                     "transform": {
                                         "position": [
@@ -2675,7 +2675,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2602,
+                                    "id": 4118,
                                     "name": "Text Divesite 3",
                                     "transform": {
                                         "position": [
@@ -2739,7 +2739,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2603,
+                                    "id": 4119,
                                     "name": "Mesh Leave",
                                     "transform": {
                                         "position": [
@@ -2803,7 +2803,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2604,
+                                    "id": 4120,
                                     "name": "Mesh Base",
                                     "transform": {
                                         "position": [
@@ -2853,7 +2853,7 @@
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 2606,
+                                            "id": 4122,
                                             "name": "Light",
                                             "transform": {
                                                 "position": [
@@ -2915,7 +2915,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2605,
+                                    "id": 4121,
                                     "name": "Mesh Divesite 3 Pin",
                                     "transform": {
                                         "position": [
@@ -2965,7 +2965,7 @@
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 2608,
+                                            "id": 4124,
                                             "name": "Light",
                                             "transform": {
                                                 "position": [
@@ -3027,7 +3027,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2607,
+                                    "id": 4123,
                                     "name": "Mesh Divesite 1 Pin",
                                     "transform": {
                                         "position": [
@@ -3077,7 +3077,7 @@
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 2610,
+                                            "id": 4126,
                                             "name": "Light",
                                             "transform": {
                                                 "position": [
@@ -3139,7 +3139,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2609,
+                                    "id": 4125,
                                     "name": "Mesh Divesite 2 Pin",
                                     "transform": {
                                         "position": [
@@ -3190,7 +3190,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2599,
+                            "id": 4115,
                             "name": "NavigationBoard",
                             "transform": {
                                 "position": [
@@ -3311,7 +3311,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2577,
+                    "id": 4093,
                     "name": "Boat",
                     "transform": {
                         "position": [
@@ -3363,7 +3363,7 @@
                                         "debugDraw": true,
                                         "drawLayerMask": 65535,
                                         "overlayCameras": [
-                                            2674
+                                            4190
                                         ],
                                         "postEffects": [],
                                         "priority": 0,
@@ -3389,7 +3389,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2612,
+                            "id": 4128,
                             "name": "Camera",
                             "transform": {
                                 "position": [
@@ -3471,7 +3471,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2613,
+                            "id": 4129,
                             "name": "Lantern",
                             "transform": {
                                 "position": [
@@ -3571,7 +3571,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2611,
+                    "id": 4127,
                     "name": "Player",
                     "transform": {
                         "position": [
@@ -3662,7 +3662,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2615,
+                            "id": 4131,
                             "name": "Pod Exterior",
                             "transform": {
                                 "position": [
@@ -3688,7 +3688,7 @@
                             "active": true,
                             "collisionLayerMask": 1,
                             "drawLayer": 1,
-                            "id": 2616,
+                            "id": 4132,
                             "name": "Pod Interior",
                             "overrides": [
                                 {
@@ -4044,7 +4044,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 2628,
+                                    "id": 4144,
                                     "name": "DivePrompt",
                                     "transform": {
                                         "position": [
@@ -4078,7 +4078,7 @@
                                 }
                             ],
                             "drawLayer": 8,
-                            "id": 2627,
+                            "id": 4143,
                             "name": "Interaction Button",
                             "transform": {
                                 "position": [
@@ -4176,7 +4176,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2629,
+                            "id": 4145,
                             "name": "Pod Door",
                             "transform": {
                                 "position": [
@@ -4185,9 +4185,9 @@
                                     -1.25
                                 ],
                                 "rotation": [
-                                    0.3361009955406189,
+                                    0.3361010253429413,
                                     0.0,
-                                    0.9418259263038635,
+                                    0.9418260455131531,
                                     0.0
                                 ],
                                 "scale": [
@@ -4240,7 +4240,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 2630,
+                            "id": 4146,
                             "name": "Crane",
                             "transform": {
                                 "position": [
@@ -4269,10 +4269,10 @@
                             "active": true,
                             "data": {
                                 "bufferTime": 0.5,
-                                "button": 2627,
-                                "door": 2629,
+                                "button": 4143,
+                                "door": 4145,
                                 "hasTransitionPeriod": true,
-                                "player": 2611,
+                                "player": 4127,
                                 "reach": 1.0,
                                 "targetSceneName": "Divesite1",
                                 "timeToCloseDoor": 0.5,
@@ -4284,7 +4284,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2614,
+                    "id": 4130,
                     "name": "Pod",
                     "transform": {
                         "position": [
@@ -4347,7 +4347,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2631,
+                    "id": 4147,
                     "name": "CinematicCamera",
                     "transform": {
                         "position": [
@@ -4373,7 +4373,7 @@
                     "active": true,
                     "collisionLayerMask": 64,
                     "drawLayer": 128,
-                    "id": 2632,
+                    "id": 4148,
                     "name": "Fog above",
                     "overrides": [
                         {
@@ -4642,7 +4642,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2648,
+                    "id": 4164,
                     "name": "Moon",
                     "transform": {
                         "position": [
@@ -4689,7 +4689,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2649,
+                    "id": 4165,
                     "name": "Light",
                     "transform": {
                         "position": [
@@ -4715,7 +4715,7 @@
             "collisionLayerMask": 1,
             "components": [],
             "drawLayer": 1,
-            "id": 2572,
+            "id": 4088,
             "name": "EndingRoot",
             "transform": {
                 "position": [
@@ -4778,7 +4778,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2652,
+                            "id": 4168,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -4835,7 +4835,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2653,
+                            "id": 4169,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -4892,64 +4892,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2654,
-                            "name": "Smoke Particle",
-                            "transform": {
-                                "position": [
-                                    0.00010943412780761719,
-                                    9.09566879272461e-05,
-                                    0.00016689300537109375
-                                ],
-                                "rotation": [
-                                    1.0,
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "scale": [
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "children": [],
-                            "collisionLayerMask": 64,
-                            "components": [
-                                {
-                                    "active": true,
-                                    "data": {
-                                        "colorOverrideEnabled": false,
-                                        "effectStrengthOverrideEnabled": false,
-                                        "fs": 13680123319807966343,
-                                        "fsName": "Base.FS",
-                                        "gs": 0,
-                                        "gsName": "",
-                                        "materialDisplayName": "",
-                                        "materialGUID": 0,
-                                        "meshDisplayName": "Particle",
-                                        "meshGUID": 1127962353778719569,
-                                        "tcs": 0,
-                                        "tcsName": "",
-                                        "tes": 0,
-                                        "tesName": "",
-                                        "textureDisplayName": "Black",
-                                        "textureGUID": 12198342428369187073,
-                                        "textureIsRenderTarget": false,
-                                        "transparent": false,
-                                        "vs": 7809030845991192100,
-                                        "vsName": "Base.VS"
-                                    },
-                                    "id": 1,
-                                    "type": "MeshComponent",
-                                    "updateWhilePaused": true
-                                }
-                            ],
-                            "drawLayer": 4,
-                            "id": 2655,
+                            "id": 4170,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5006,7 +4949,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2656,
+                            "id": 4171,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5063,7 +5006,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2657,
+                            "id": 4172,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5120,7 +5063,64 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2658,
+                            "id": 4173,
+                            "name": "Smoke Particle",
+                            "transform": {
+                                "position": [
+                                    0.00010943412780761719,
+                                    9.09566879272461e-05,
+                                    0.00016689300537109375
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 64,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
+                                        "fs": 13680123319807966343,
+                                        "fsName": "Base.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Particle",
+                                        "meshGUID": 1127962353778719569,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "Black",
+                                        "textureGUID": 12198342428369187073,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
+                                }
+                            ],
+                            "drawLayer": 4,
+                            "id": 4174,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5148,7 +5148,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"grav\":{\"y\":0.4,\"z\":-1,\"x\":0},\"velRangeHor\":{\"min\":-0.5,\"max\":0.5},\"velRangeVer\":{\"min\":0.2,\"max\":0.8},\"sizeRange\":{\"min\":0.5,\"max\":1},\"lifetimeRange\":{\"min\":1,\"max\":3}}",
+                                "data": "{\"lifetimeRange\":{\"min\":1,\"max\":3},\"grav\":{\"x\":0,\"z\":-1,\"y\":0.4},\"velRangeHor\":{\"min\":-0.5,\"max\":0.5},\"velRangeVer\":{\"min\":0.2,\"max\":0.8},\"sizeRange\":{\"min\":0.5,\"max\":1}}",
                                 "filepath": "ExhaustSmoke.lua"
                             },
                             "id": 1,
@@ -5157,7 +5157,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2651,
+                    "id": 4167,
                     "name": "BlackParticleSystem",
                     "transform": {
                         "position": [
@@ -5217,7 +5217,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2660,
+                            "id": 4176,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5274,7 +5274,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2661,
+                            "id": 4177,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5331,64 +5331,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2662,
-                            "name": "Smoke Particle",
-                            "transform": {
-                                "position": [
-                                    0.00010943412780761719,
-                                    9.09566879272461e-05,
-                                    0.00016689300537109375
-                                ],
-                                "rotation": [
-                                    1.0,
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "scale": [
-                                    1.0,
-                                    1.0,
-                                    1.0
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "children": [],
-                            "collisionLayerMask": 64,
-                            "components": [
-                                {
-                                    "active": true,
-                                    "data": {
-                                        "colorOverrideEnabled": false,
-                                        "effectStrengthOverrideEnabled": false,
-                                        "fs": 5121821445021654134,
-                                        "fsName": "Light.FS",
-                                        "gs": 0,
-                                        "gsName": "",
-                                        "materialDisplayName": "",
-                                        "materialGUID": 0,
-                                        "meshDisplayName": "Particle",
-                                        "meshGUID": 1127962353778719569,
-                                        "tcs": 0,
-                                        "tcsName": "",
-                                        "tes": 0,
-                                        "tesName": "",
-                                        "textureDisplayName": "White",
-                                        "textureGUID": 13855953862202670664,
-                                        "textureIsRenderTarget": false,
-                                        "transparent": false,
-                                        "vs": 7809030845991192100,
-                                        "vsName": "Base.VS"
-                                    },
-                                    "id": 1,
-                                    "type": "MeshComponent",
-                                    "updateWhilePaused": true
-                                }
-                            ],
-                            "drawLayer": 4,
-                            "id": 2663,
+                            "id": 4178,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5445,7 +5388,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2664,
+                            "id": 4179,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5502,7 +5445,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2665,
+                            "id": 4180,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5559,7 +5502,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2666,
+                            "id": 4181,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5616,7 +5559,64 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2667,
+                            "id": 4182,
+                            "name": "Smoke Particle",
+                            "transform": {
+                                "position": [
+                                    0.00010943412780761719,
+                                    9.09566879272461e-05,
+                                    0.00016689300537109375
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    1.0,
+                                    1.0,
+                                    1.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 64,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Particle",
+                                        "meshGUID": 1127962353778719569,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
+                                }
+                            ],
+                            "drawLayer": 4,
+                            "id": 4183,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5673,7 +5673,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2668,
+                            "id": 4184,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5730,64 +5730,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2669,
-                            "name": "Smoke Particle",
-                            "transform": {
-                                "position": [
-                                    0.00010943412053165957,
-                                    9.1552734375e-05,
-                                    0.00016689300537109375
-                                ],
-                                "rotation": [
-                                    1.0,
-                                    0.0,
-                                    0.0,
-                                    0.0
-                                ],
-                                "scale": [
-                                    2.0,
-                                    2.0,
-                                    2.0
-                                ]
-                            },
-                            "worldSpace": false
-                        },
-                        {
-                            "active": true,
-                            "children": [],
-                            "collisionLayerMask": 64,
-                            "components": [
-                                {
-                                    "active": true,
-                                    "data": {
-                                        "colorOverrideEnabled": false,
-                                        "effectStrengthOverrideEnabled": false,
-                                        "fs": 5121821445021654134,
-                                        "fsName": "Light.FS",
-                                        "gs": 0,
-                                        "gsName": "",
-                                        "materialDisplayName": "",
-                                        "materialGUID": 0,
-                                        "meshDisplayName": "Particle",
-                                        "meshGUID": 1127962353778719569,
-                                        "tcs": 0,
-                                        "tcsName": "",
-                                        "tes": 0,
-                                        "tesName": "",
-                                        "textureDisplayName": "White",
-                                        "textureGUID": 13855953862202670664,
-                                        "textureIsRenderTarget": false,
-                                        "transparent": false,
-                                        "vs": 7809030845991192100,
-                                        "vsName": "Base.VS"
-                                    },
-                                    "id": 1,
-                                    "type": "MeshComponent",
-                                    "updateWhilePaused": true
-                                }
-                            ],
-                            "drawLayer": 4,
-                            "id": 2670,
+                            "id": 4185,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5844,7 +5787,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2671,
+                            "id": 4186,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5901,7 +5844,7 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2672,
+                            "id": 4187,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5958,7 +5901,64 @@
                                 }
                             ],
                             "drawLayer": 4,
-                            "id": 2673,
+                            "id": 4188,
+                            "name": "Smoke Particle",
+                            "transform": {
+                                "position": [
+                                    0.00010943412053165957,
+                                    9.1552734375e-05,
+                                    0.00016689300537109375
+                                ],
+                                "rotation": [
+                                    1.0,
+                                    0.0,
+                                    0.0,
+                                    0.0
+                                ],
+                                "scale": [
+                                    2.0,
+                                    2.0,
+                                    2.0
+                                ]
+                            },
+                            "worldSpace": false
+                        },
+                        {
+                            "active": true,
+                            "children": [],
+                            "collisionLayerMask": 64,
+                            "components": [
+                                {
+                                    "active": true,
+                                    "data": {
+                                        "colorOverrideEnabled": false,
+                                        "effectStrengthOverrideEnabled": false,
+                                        "fs": 5121821445021654134,
+                                        "fsName": "Light.FS",
+                                        "gs": 0,
+                                        "gsName": "",
+                                        "materialDisplayName": "",
+                                        "materialGUID": 0,
+                                        "meshDisplayName": "Particle",
+                                        "meshGUID": 1127962353778719569,
+                                        "tcs": 0,
+                                        "tcsName": "",
+                                        "tes": 0,
+                                        "tesName": "",
+                                        "textureDisplayName": "White",
+                                        "textureGUID": 13855953862202670664,
+                                        "textureIsRenderTarget": false,
+                                        "transparent": false,
+                                        "vs": 7809030845991192100,
+                                        "vsName": "Base.VS"
+                                    },
+                                    "id": 1,
+                                    "type": "MeshComponent",
+                                    "updateWhilePaused": true
+                                }
+                            ],
+                            "drawLayer": 4,
+                            "id": 4189,
                             "name": "Smoke Particle",
                             "transform": {
                                 "position": [
@@ -5986,7 +5986,7 @@
                         {
                             "active": true,
                             "data": {
-                                "data": "{\"grav\":{\"y\":0.40000000596046,\"z\":-1,\"x\":0},\"velRangeHor\":{\"min\":-0.5,\"max\":0.5},\"velRangeVer\":{\"min\":0.20000000298023,\"max\":0.80000001192093},\"sizeRange\":{\"min\":0.5,\"max\":1},\"lifetimeRange\":{\"min\":1,\"max\":3}}",
+                                "data": "{\"lifetimeRange\":{\"min\":1,\"max\":3},\"grav\":{\"x\":0,\"z\":-1,\"y\":0.40000000596046},\"velRangeHor\":{\"min\":-0.5,\"max\":0.5},\"velRangeVer\":{\"min\":0.20000000298023,\"max\":0.80000001192093},\"sizeRange\":{\"min\":0.5,\"max\":1}}",
                                 "filepath": "ExhaustSmoke.lua"
                             },
                             "id": 1,
@@ -5995,7 +5995,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 2659,
+                    "id": 4175,
                     "name": "WhiteParticleSystem",
                     "transform": {
                         "position": [
@@ -6084,7 +6084,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 2650,
+            "id": 4166,
             "name": "ExhaustPipe",
             "transform": {
                 "position": [
@@ -6113,14 +6113,14 @@
                     "active": false,
                     "collisionLayerMask": 1,
                     "drawLayer": 8,
-                    "id": 2675,
+                    "id": 4191,
                     "name": "PauseMenu",
                     "prefab": "PauseMenu.json",
                     "transform": {
                         "position": [
                             0.0,
-                            -0.30000001192092896,
-                            1.0
+                            0.0,
+                            0.0
                         ],
                         "rotation": [
                             1.0,
@@ -6175,7 +6175,7 @@
                 }
             ],
             "drawLayer": 8,
-            "id": 2674,
+            "id": 4190,
             "name": "PauseCamera",
             "transform": {
                 "position": [
