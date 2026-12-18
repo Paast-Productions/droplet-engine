@@ -5,6 +5,7 @@ local keybindListNode = nil
 function OnStart()
     pauseBehaviour = self:GetPauseBehaviour()
     keybindListNode = self:GetParent():GetChildByName("KeybindsList")
+    pauseBehaviour:EnablePausing(true)
 end
 
 -- Called every frame
