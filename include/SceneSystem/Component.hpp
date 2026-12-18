@@ -9,6 +9,11 @@
 namespace Droplet
 {
     struct MetaEntry;
+
+	namespace Common
+	{
+		class Camera;
+	}
 }
 
 namespace Droplet::Scene
@@ -180,6 +185,11 @@ namespace Droplet::Scene
         /// 
         /// @param p_context The context that holds the mapping of newly deserialized nodes and components
         virtual void ResolveReferences([[maybe_unused]] SerializationContext &p_context);
+
+		/// @brief Called when the component is seen by a camera.
+		/// @param p_camera The component that sees this component.
+		/// @return True if the component should be drawn by the camera, false if it should be ignored. The default implementation returns true.
+		virtual bool OnSeenByCamera(const Droplet::Common::Camera &p_camera) { return true; }
 
         Transform &GetTransform();
 

@@ -150,6 +150,7 @@ namespace Droplet::Scene
 		[[nodiscard]] bool GetLooping() const { return m_looping; }
 		[[nodiscard]] bool GetClearOnStop() const { return m_clearOnStop; }
 		[[nodiscard]] bool GetPlayOnAwake() const { return m_playOnAwake; }
+		[[nodiscard]] bool GetPauseIfUnseen() const { return m_pauseIfUnseen; }
 		[[nodiscard]] float GetStartDelay() const { return m_startDelay; }
 		[[nodiscard]] float GetTimeScale() const { return m_timeScale; }
 		[[nodiscard]] float GetUpdateRate() const { return m_updateRate; }
@@ -172,6 +173,7 @@ namespace Droplet::Scene
 		void SetLooping(bool looping) { m_looping = looping; }
 		void SetClearOnStop(bool clearOnStop) { m_clearOnStop = clearOnStop; }
 		void SetPlayOnAwake(bool playOnAwake) { m_playOnAwake = playOnAwake; }
+		void SetPauseIfUnseen(bool pauseIfUnseen) { m_pauseIfUnseen = pauseIfUnseen; }
 		void SetStartDelay(float startDelay) { m_startDelay = std::max(0.0f, startDelay); }
 		void SetMaxParticles(uint32_t maxParticles);
 		void SetEmissionRate(float particlesPerSecond) { m_emissionRate = std::max(0.0f, particlesPerSecond); }
@@ -283,6 +285,11 @@ namespace Droplet::Scene
 		/// @param p_iterations The number of bubble sort iterations to perform. More iterations = better sorting, but slower.
 		void SortAlongVector(const glm::vec3 &p_vec, int p_iterations);
 
+		/// @brief Called when the component is seen by a camera. Can be used to pause the emitter when it is not visible.
+		/// @param p_camera The camera that sees the emitter. Can be expired if the camera was destroyed.
+		/// @return True if the emitter should be considered seen, false if it should be considered unseen. The default implementation returns true.
+		bool OnSeenByCamera(const Droplet::Common::Camera &p_camera) override;
+
 	protected:
 		void StartImpl() override;
 		void UpdateImpl() override;
@@ -328,6 +335,7 @@ namespace Droplet::Scene
 		bool m_looping = true;
 		bool m_clearOnStop = false;
 		bool m_transparent = true;
+		bool m_pauseIfUnseen = false;
 		glm::vec2 m_billboardOffset = glm::vec2(0.0f);
 		bool m_uiSelected = false;
 		float m_duration = 5.0f;
@@ -366,7 +374,15 @@ namespace Droplet::Scene
 		uint32_t m_randomSeed = 0xD20B1E7u;
 		bool m_randomSeedEachPlay = false;
 
+		glm::vec3 m_minBoundsExtents = glm::vec3(0.1f);
+		glm::vec3 m_minBoundsOffset = glm::vec3(0.0f);
+		glm::vec3 m_largestRecordedBoundsExtents = glm::vec3(0.0f);
+		glm::vec3 m_largestRecordedBoundsOffset = glm::vec3(0.0f);
+
 		bool m_regenMesh = false;
+		bool m_wasSeenLastFrame = true;
+		bool m_culledDbg = false;
+		float m_skipSeenCullingTime = 0.0f;
 
 		SceneReference<Node> m_sortingTargetRef;
 		int m_sortingIterations = 10;
