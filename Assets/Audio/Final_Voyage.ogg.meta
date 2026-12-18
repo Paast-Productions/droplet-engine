@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "Final_Voyage",
+            "guid": 8612535634448499272,
+            "loadFlags": 1,
+            "loadSettings": {
+                "sound_type": 1
+            },
+            "sourceName": "Final_Voyage",
+            "type": 8
+        }
+    ]
+}
