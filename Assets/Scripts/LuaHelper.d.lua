@@ -126,6 +126,45 @@ function Node:GetChildren(recursive)
     return nil
 end
 
+---@param name string
+---@param recursive bool|nil
+---@return Node
+function Node:GetChildByName(name, recursive)
+    return nil
+end
+
+---@return HazardComponent
+function Node:GetHazardComponent()
+    return nil
+end
+
+---@return CollectibleTypeComponent
+function Node:GetCollectibleTypeComponent()
+    return nil
+end
+
+---@return InteractableComponent
+function Node:GetInteractableComponent()
+    return nil
+end
+
+---@return LadderComponent
+function Node:GetLadderComponent()
+    return nil
+end
+
+---@param name string
+---@return AudioEmitterComponent
+function Node:GetAudioEmitter(name)
+    return nil
+end
+
+---@param name string
+---@return AudioPlayerComponent
+function Node:GetAudioPlayer(name)
+    return nil
+end
+
 ---@return CameraComponent
 function Node:GetCameraComponent()
     return nil

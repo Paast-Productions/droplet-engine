@@ -530,6 +530,26 @@ end
 
 function OnUpdate(dt)
     if (MovementModifiers.GetDroneLock()) then
+        if engineSound ~= nil then
+            if engineSound:IsPlaying() then
+                engineSound:Stop()
+            end
+        end
+        if pulseChargeSound ~= nil then
+            if pulseChargeSound:IsPlaying() then
+                pulseChargeSound:Stop()
+            end
+        end
+        if pulseJetSound ~= nil then
+            if pulseJetSound:IsPlaying() then
+                pulseJetSound:Stop()
+            end
+        end
+        if pulseFailSound ~= nil then
+            if pulseFailSound:IsPlaying() then
+                pulseFailSound:Stop()
+            end
+        end
         return
     end
 
