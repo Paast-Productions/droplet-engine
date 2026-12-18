@@ -220,15 +220,6 @@ function SuctionEnd(target)
         print("Collectible has invalid ItemId", collectible.item)
     end
 
-    local repairedPartId = registry:Find("upgrade:repaired_engine_part")
-
-    if collectible.item and collectible.item:IsValid() then
-        if collectible.item == repairedPartId then
-            audioplayerMusic:Play()
-        end
-        --HACK -- This is for the game test, picking up the engine starts music
-    end
-
     if collectible.node == nil then
         print("node is nil??")
         return
