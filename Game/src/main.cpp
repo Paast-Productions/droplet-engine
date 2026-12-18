@@ -37,7 +37,7 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv)
     Droplet::Script::ScriptSystem::Get().SetScriptPath(ROOT_PATH "/Assets/Scripts");
 
     auto boatScene = engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/MainMenu.json");
-    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/BoatScene.json");
+    engine.GetSceneManager().LoadFromFile(ROOT_PATH "/GameData/Scenes/Intro.json");
 
 	int timeAccumulator = 0;
     while (!boatScene.lock()->AreResourcesLoaded())

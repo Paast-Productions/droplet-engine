@@ -1,6 +1,6 @@
 local buttonComp = nil
 local menuScene = "MainMenu"
-local boatScene = "BoatScene"
+local introScene = "Intro"
 
 local mainThemePlaying = false
 local timer = 0.0
@@ -36,8 +36,8 @@ function OnUpdate(dt)
 		print("Play")
 		Input:HideCursor(true)
 		Input:SetCursorLocked(true)
-		SceneManagerInstance:LoadFromFile(boatScene)
-		SceneManagerInstance:ActivateScene(boatScene)
+		SceneManagerInstance:LoadFromFile(introScene)
+		SceneManagerInstance:ActivateScene(introScene)
 		SceneManagerInstance:DeactivateScene(menuScene)
 
 		self:GetAudioBehaviour("Music"):StopTracks(1.0)
