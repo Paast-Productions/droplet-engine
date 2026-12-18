@@ -60,7 +60,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 3991,
+                                    "id": 242,
                                     "name": "Button Up",
                                     "transform": {
                                         "position": [
@@ -124,7 +124,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 3992,
+                                    "id": 243,
                                     "name": "Button Down",
                                     "transform": {
                                         "position": [
@@ -177,7 +177,7 @@
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 3994,
+                                            "id": 245,
                                             "name": "AscendPrompt",
                                             "transform": {
                                                 "position": [
@@ -221,7 +221,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 3993,
+                                    "id": 244,
                                     "name": "ButtonInteraction",
                                     "transform": {
                                         "position": [
@@ -283,7 +283,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 3990,
+                            "id": 241,
                             "name": "Dive Panel",
                             "transform": {
                                 "position": [
@@ -346,7 +346,7 @@
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 3997,
+                                            "id": 248,
                                             "name": "MonitorScreen",
                                             "transform": {
                                                 "position": [
@@ -399,7 +399,7 @@
                                                         }
                                                     ],
                                                     "drawLayer": 1,
-                                                    "id": 3999,
+                                                    "id": 250,
                                                     "name": "MonitorPrompt",
                                                     "transform": {
                                                         "position": [
@@ -443,7 +443,7 @@
                                                 }
                                             ],
                                             "drawLayer": 1,
-                                            "id": 3998,
+                                            "id": 249,
                                             "name": "InteractNode",
                                             "transform": {
                                                 "position": [
@@ -505,7 +505,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 3996,
+                                    "id": 247,
                                     "name": "Drone Monitor",
                                     "transform": {
                                         "position": [
@@ -569,7 +569,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 4000,
+                                    "id": 251,
                                     "name": "Keyboard",
                                     "transform": {
                                         "position": [
@@ -633,7 +633,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 4001,
+                                    "id": 252,
                                     "name": "Joystick",
                                     "transform": {
                                         "position": [
@@ -659,7 +659,7 @@
                             "collisionLayerMask": 1,
                             "components": [],
                             "drawLayer": 1,
-                            "id": 3995,
+                            "id": 246,
                             "name": "Drone Control",
                             "transform": {
                                 "position": [
@@ -709,7 +709,7 @@
                                         }
                                     ],
                                     "drawLayer": 1,
-                                    "id": 4003,
+                                    "id": 254,
                                     "name": "PointLight",
                                     "transform": {
                                         "position": [
@@ -771,7 +771,7 @@
                                 }
                             ],
                             "drawLayer": 1,
-                            "id": 4002,
+                            "id": 253,
                             "name": "Pod Lamp",
                             "transform": {
                                 "position": [
@@ -857,7 +857,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 3989,
+                    "id": 240,
                     "name": "Interior",
                     "transform": {
                         "position": [
@@ -945,7 +945,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 4004,
+                    "id": 255,
                     "name": "Door",
                     "transform": {
                         "position": [
@@ -999,7 +999,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 4005,
+                    "id": 256,
                     "name": "PodTransitionSound",
                     "transform": {
                         "position": [
@@ -1028,10 +1028,10 @@
                     "active": true,
                     "data": {
                         "bufferTime": 0.5,
-                        "deathUI": 4008,
+                        "deathUI": 259,
                         "hasTransitionPeriod": true,
-                        "monitor": 3998,
-                        "player": 4006,
+                        "monitor": 249,
+                        "player": 257,
                         "reach": 1.0,
                         "targetSceneName": "BoatScene",
                         "timeToCloseDoor": 0.5,
@@ -1043,7 +1043,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 3988,
+            "id": 239,
             "name": "Pod",
             "transform": {
                 "position": [
@@ -1094,14 +1094,16 @@
                                 ],
                                 "debugDraw": false,
                                 "drawLayerMask": 65535,
-                                "overlayCameras": [],
+                                "overlayCameras": [
+                                    265
+                                ],
                                 "postEffects": [],
                                 "priority": -1,
                                 "resolution": [
                                     2560,
                                     1440
                                 ],
-                                "targetId": 1730168237848811191
+                                "targetId": 6772745331478378134
                             },
                             "id": 1,
                             "type": "CameraComponent",
@@ -1119,7 +1121,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 4007,
+                    "id": 258,
                     "name": "Camera",
                     "transform": {
                         "position": [
@@ -1205,7 +1207,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 4006,
+            "id": 257,
             "name": "Player",
             "transform": {
                 "position": [
@@ -1258,7 +1260,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 4009,
+                    "id": 260,
                     "name": "ConnectionLostText",
                     "transform": {
                         "position": [
@@ -1308,7 +1310,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 4010,
+                    "id": 261,
                     "name": "RetrievingDroneText",
                     "transform": {
                         "position": [
@@ -1372,7 +1374,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 4011,
+                    "id": 262,
                     "name": "DeathBackground",
                     "transform": {
                         "position": [
@@ -1422,7 +1424,7 @@
                         }
                     ],
                     "drawLayer": 16,
-                    "id": 4012,
+                    "id": 263,
                     "name": "ConnectionLost1Text",
                     "transform": {
                         "position": [
@@ -1466,7 +1468,7 @@
                         }
                     ],
                     "drawLayer": 1,
-                    "id": 4013,
+                    "id": 264,
                     "name": "StaticAudio",
                     "transform": {
                         "position": [
@@ -1546,7 +1548,7 @@
                 }
             ],
             "drawLayer": 16,
-            "id": 4008,
+            "id": 259,
             "name": "DeathScreen",
             "transform": {
                 "position": [

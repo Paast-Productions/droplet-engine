@@ -156,6 +156,7 @@ function UpdateCameraTransition(dt)
         movementModifiers.SetCameraLock(false)
         targetDrone:SetActiveSelf(true)
         movementModifiers.SetDroneLock(false)
+        self:GetPauseBehaviour():EnablePausing(true)
 
         awaitingReturn = true   -- keep cameraNode, cameraTransform and currentPlayer
     end
@@ -181,6 +182,7 @@ local function StartReturn()
 
     movementModifiers.SetCameraLock(true)
     movementModifiers.SetDroneLock(true)
+    self:GetPauseBehaviour():EnablePausing(false)
 
     returnStartLocalPosition = cameraTransform:GetPosition(TransformSpace.Local)
 end
@@ -308,6 +310,7 @@ end
 
 function OnStart()
     InteractableSystem.RegisterInteractable(self)
+    self:GetPauseBehaviour():EnablePausing(true)
 
     OnSpawn()
 end
@@ -328,6 +331,7 @@ function OnUpdate(dt)
 
             PodSounds.SetIsTraveling(false)
             movementModifiers.SetDroneLock(true)
+            self:GetPauseBehaviour():EnablePausing(false)
 
             if pod == nil then
                 print("ERROR: pod not found")
