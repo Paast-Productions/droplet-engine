@@ -269,6 +269,9 @@ namespace
         bool vertexColorReady = false; ///< the vertex colour shader is compiled
     };
 
+    /// @brief The frame's materials so far: where each material asset's entry is in PreparedFrame::materials
+    using MaterialIndices = std::unordered_map<GUID, std::uint32_t>;
+
     /// @brief A view being prepared: its list, and the draws that are ordered once all of them are known
     struct ViewInProgress
     {
@@ -688,10 +691,36 @@ namespace
         );
     }
 
+    /// @brief An object's entry in the frame's materials: the first object with a material adds it, the rest share it
+    std::uint32_t MaterialIndex(
+        const Common::RenderData& source,
+        Render::PreparedFrame& frame,
+        MaterialIndices& materialIndices)
+    {
+        if (source.materialId == Droplet::C_INVALID_GUID)
+        {
+            return 0;
+        }
+
+        const auto [entry, added] = materialIndices.try_emplace(
+            source.materialId,
+            static_cast<std::uint32_t>(frame.materials.size())
+        );
+        
+        if (added)
+        {
+            frame.materials.push_back(source.material);
+        }
+
+        return entry->second;
+    }
+
     /// @brief Adds an object with an asset mesh. A missing mesh shows the placeholder
     void AddObject(
         const Common::RenderData& source,
         const FrameInputs& inputs,
+        Render::PreparedFrame& frame,
+        MaterialIndices& materialIndices,
         ViewInProgress& view)
     {
         Vulkan::GpuResourceManager& gpu = inputs.context.gpu;
@@ -712,7 +741,8 @@ namespace
             .effectStrength = source.effectStrength,
             .pipeline       = ObjectPipeline(shaders, source.transparent, inputs, view),
             .mesh           = mesh,
-            .texture        = baseColor
+            .texture        = baseColor,
+            .material       = MaterialIndex(source, frame, materialIndices)
         };
         AddDrawItem(std::move(item), source.transparent, view);
     }
@@ -722,6 +752,7 @@ namespace
         const Common::CameraRenderData& camera,
         const FrameInputs& inputs,
         Render::PreparedFrame& frame,
+        MaterialIndices& materialIndices,
         ViewInProgress& view)
     {
         view.list.items.reserve(camera.renderData.size());
@@ -738,7 +769,7 @@ namespace
             }
             else if (source.meshData.GUID != Droplet::C_INVALID_GUID) // none on purpose (e.g. a particle emitter)
             {
-                AddObject(source, inputs, view);
+                AddObject(source, inputs, frame, materialIndices, view);
             }
         }
     }
@@ -777,6 +808,9 @@ Render::PreparedFrame Vulkan::Prepare(
     Render::PreparedFrame frame;
     frame.time   = world.time;
     frame.lights = world.lights;    
+    frame.materials.emplace_back(); // [0]: the default
+
+    MaterialIndices materialIndices;
 
     // default shaders for the frame: fallbacks to built-ins until world's are available
     const ShaderGroup defaultShaders = context.shaders.ResolveDefault(
@@ -825,7 +859,7 @@ Render::PreparedFrame Vulkan::Prepare(
             
             // add reads and draws to view
             AddReads(plan, inputs, view);
-            AddDraws(camera, inputs, frame, view);
+            AddDraws(camera, inputs, frame, materialIndices, view);
             
             frame.views.push_back(FinishView(view));            
         }

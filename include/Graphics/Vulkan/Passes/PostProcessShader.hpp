@@ -8,6 +8,7 @@ namespace Droplet::Graphics::Vulkan::PostProcess
 {
     /// @brief Effect a shader pass applies; must match PostProcess::Effect in Shaders/Modules/post_process.md.slang
     ///        (the Slang enum is numbered by declaration order).
+    /// @note Add more fields as needed
     enum class Effect : std::uint32_t
     {
         Grayscale = 0,

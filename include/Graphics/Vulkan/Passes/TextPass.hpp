@@ -3,7 +3,7 @@
 #include "PreparedFrame.hpp"
 #include "RenderDevice.hpp"
 
-#include "StorageBufferTable.hpp"
+#include "PerFrameBuffers.hpp"
 
 namespace Droplet::Graphics::Vulkan
 {
@@ -55,8 +55,7 @@ namespace Droplet::Graphics::Vulkan
         TextureTable* m_textures = nullptr;
         // storage buffer
         StorageBufferTable * m_storageBuffers {nullptr};
-        PerFrameBuffers *m_perFrameBuffers {nullptr};
-        Render::StorageBufferHandle m_glyphs{};
+        PerFrameArray<Common::GlyphInstance> m_glyphs;
         uint32_t m_glyphBuffer{0};
         
         vk::raii::DescriptorSetLayout m_viewLayout{nullptr};
