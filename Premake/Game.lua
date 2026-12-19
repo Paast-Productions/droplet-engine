@@ -111,9 +111,15 @@ project "Game"
     files 
     {
         "../Game/include/**.hpp",
-        "../Game/src/**.cpp",
-        "../src/Debug/TracyTrackedAlloc.cpp"
+        "../Game/src/**.cpp"
     }
+
+    if not _OPTIONS["game"] then
+        files
+        {
+            "../src/Debug/TracyTrackedAlloc.cpp"
+        }
+    end
 
     links 
     {
