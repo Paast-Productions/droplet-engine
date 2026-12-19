@@ -13,14 +13,24 @@ project "Dalia"
     dependson { "tracy" }
 
     local cmakeCommonFlags = " -DCMAKE_INSTALL_PREFIX=" .. installDirectory ..
-            " -DDALIA_BUILD_STUDIO=OFF" ..
-            " -DDALIA_BUILD_SANDBOX=OFF" ..
-            " -DDALIA_BUILD_TESTS=OFF" ..
-            " -DDALIA_PROFILE_ENABLE=ON" ..
-            " -DDALIA_TRACY_INCLUDE_DIR=" .. tracyIncludeDir ..
-            " -DTRACY_ENABLE=ON" ..
-            " -DTRACY_ON_DEMAND=ON" ..
-            " -DTRACY_FIBERS=ON"
+    " -DDALIA_BUILD_STUDIO=OFF" ..
+    " -DDALIA_BUILD_SANDBOX=OFF" ..
+    " -DDALIA_BUILD_TESTS=OFF"
+    
+    if _OPTIONS["game"] then
+        cmakeCommonFlags = cmakeCommonFlags ..
+        " -DDALIA_PROFILE_ENABLE=OFF" ..
+        " -DTRACY_ENABLE=OFF" ..
+        " -DTRACY_ON_DEMAND=OFF" ..
+        " -DTRACY_FIBERS=OFF"
+    else
+        cmakeCommonFlags = cmakeCommonFlags ..
+        " -DDALIA_PROFILE_ENABLE=ON" ..
+        " -DDALIA_TRACY_INCLUDE_DIR=" .. tracyIncludeDir ..
+        " -DTRACY_ENABLE=ON" ..
+        " -DTRACY_ON_DEMAND=ON" ..
+        " -DTRACY_FIBERS=ON"
+    end
 
     filter "configurations:release or deploy"
         prebuildcommands{
