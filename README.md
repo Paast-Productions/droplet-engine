@@ -1,3 +1,5 @@
+![Icon](Docs/img/engine-icon.ico)
+
 # Droplet Engine
 
 **Droplet** is a C++23 game engine built by PAAST22h at Blekinge Institute of Technology. It was created for D.R.O.N.E. and ships with an in-engine Editor for building scenes, plus a separate Game application that runs them.
