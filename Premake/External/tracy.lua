@@ -18,11 +18,13 @@
     
     local vkPath = os.getenv('VULKAN_SDK')
 
-	defines{ 
-		"TRACY_ENABLE", 
-		"TRACY_ON_DEMAND",
-		"TRACY_FIBERS"
-	}
+    if not _OPTIONS["game"] then
+        defines{ 
+            "TRACY_ENABLE", 
+            "TRACY_ON_DEMAND",
+            "TRACY_FIBERS"
+        }
+    end
 	
 	filter {"system:windows"}
 		buildoptions {"/Zi"}
