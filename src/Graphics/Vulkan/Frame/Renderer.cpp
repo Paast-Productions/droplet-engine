@@ -325,7 +325,10 @@ void Renderer::RecordFrameGraph(const Frame& frame, [[maybe_unused]] ImDrawData*
             const auto viewIndex = static_cast<std::uint32_t>(&view - m_preparedFrame.views.data());
             // a list of m_preparedFrame
             m_drawPass.Record(ctx.cmd, extent, view, viewIndex, m_pipelineLibrary, DrawFilter::All);
-            m_textPass.Record(ctx.cmd, extent, view, viewIndex, m_pipelineLibrary);
+            {
+                const GpuZone zone{ m_vulkanContext.GetGpuProfiler(), ToQueueIndex(ctx.queue), ctx.cmd, "Draw text" };
+                m_textPass.Record(ctx.cmd, extent, view, viewIndex, m_pipelineLibrary);
+            }
             ctx.cmd.endRendering();
         },
         .copyTarget = [this](PassContext& ctx, Render::TargetHandle srcHandle, Render::TargetHandle dstHandle)

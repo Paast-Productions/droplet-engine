@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <array>
 #include <limits>
+#include <optional>
 #include <stdexcept>
 #include <string_view>
 
@@ -184,6 +185,9 @@ namespace Droplet::Graphics::Vulkan
             cmd.copyBufferToImage(staging.Get(), image.Get(), vk::ImageLayout::eTransferDstOptimal, region);
 
             // each level from the one above, at half the size (at least 1)
+            std::optional<GpuZone> mipZone;
+            if (mipLevels > 1)
+                mipZone.emplace(m_context->GetGpuProfiler(), QueueKind::Graphics, cmd, "Generate mips");
             std::int32_t levelWidth = static_cast<std::int32_t>(extent.width);
             std::int32_t levelHeight = static_cast<std::int32_t>(extent.height);
             for (std::uint32_t level = 1; level < mipLevels; ++level)
