@@ -12,8 +12,8 @@
 #include <EngineFlags.hpp>
 #include <Time.hpp>
 #include <Common/Camera.hpp>
-#include <SceneSystem/Components/CameraComponent.hpp>
-#include <SceneSystem/Components/LightComponent.hpp>
+#include <SceneSystem/Components/Render/CameraComponent.hpp>
+#include <SceneSystem/Components/Render/LightComponent.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
 
 using namespace Droplet::Scene;

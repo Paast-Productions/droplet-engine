@@ -1,4 +1,4 @@
-#include "MeshComponent.hpp"
+#include "Render/MeshComponent.hpp"
 
 #include <SceneSystem/Scene.hpp>
 #include <Resource/ResourceManager.hpp>
@@ -9,7 +9,7 @@
 #include <Editor/DragDropFields.hpp>
 #include <Editor/ResourceSlot.hpp>
 #include <string>
-#include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/Render/CameraComponent.hpp>
 
 #include <algorithm>
 #include <chrono>

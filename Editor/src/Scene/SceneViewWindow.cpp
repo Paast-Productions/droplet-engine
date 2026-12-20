@@ -16,7 +16,7 @@
 #include <iostream>
 #include <Graphics/Debug/DebugDraw.hpp>
 #include <ImGuiUtils.hpp>
-#include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/Render/CameraComponent.hpp>
 #include <Scene/ResourceDropTarget.hpp>
 #include <Common/DisplayedTargets.hpp>
 

@@ -3,7 +3,7 @@
 #include <SceneSystem/Scene.hpp>
 #include <SceneSystem/Serialization/SerializationContext.hpp>
 #include <SceneSystem/Behaviours/PodBehaviour.hpp>
-#include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/Render/CameraComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
 #include <Editor/NodeSlot.hpp>
 #include <GameInput.hpp>

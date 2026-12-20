@@ -4,13 +4,13 @@
 #include "Component.hpp"
 #include "ComponentFactory.hpp"
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
-#include <SceneSystem/Components/AudioPlayerComponent.hpp>
-#include <SceneSystem/Components/AudioEmitterComponent.hpp>
 #include <SceneSystem/Components/HazardComponent.hpp>
 #include <SceneSystem/Components/HealthComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
-#include <SceneSystem/Components/UIElementComponent.hpp>
-#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+#include <SceneSystem/Components/Audio/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/Audio/AudioEmitterComponent.hpp>
+#include <SceneSystem/Components/UI/UIElementComponent.hpp>
+#include <SceneSystem/Components/UI/UIButtonComponent.hpp>
 #include <SceneSystem/Bounds/NodeBounds.hpp>
 #include <Common/RenderData.hpp>
 

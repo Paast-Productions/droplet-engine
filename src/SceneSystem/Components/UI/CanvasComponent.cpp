@@ -1,7 +1,8 @@
 #include "CanvasComponent.hpp"
 #include <SceneSystem/Node.hpp>
 #include <Core/Transform.hpp>
-#include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UI/UIElementComponent.hpp>
+
 using namespace Droplet::Scene;
 
 CanvasComponent::CanvasComponent()

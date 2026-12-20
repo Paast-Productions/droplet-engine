@@ -4,11 +4,11 @@
 #include "Effects/LowPassEffect.hpp"
 #include "Effects/HighPassEffect.hpp"
 #include "Effects/BandPassEffect.hpp"
-#include "SceneSystem/Components/AudioListenerComponent.hpp"
+#include "SceneSystem/Components/Audio/AudioListenerComponent.hpp"
 #include "Resource/Types/SoundResource.hpp"
-#include "SceneSystem/Components/AudioPlayerComponent.hpp"
-#include "SceneSystem/Components/AudioEmitterComponent.hpp"
-#include "SceneSystem/Components/AudioListenerComponent.hpp"
+#include "SceneSystem/Components/Audio/AudioPlayerComponent.hpp"
+#include "SceneSystem/Components/Audio/AudioEmitterComponent.hpp"
+#include "SceneSystem/Components/Audio/AudioListenerComponent.hpp"
 
 #include <dalia/dalia.hpp>
 

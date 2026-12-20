@@ -4,7 +4,7 @@
 #include <Resource/ResourceManager.hpp>
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
 
-#include "CameraComponent.hpp"
+#include "Render/CameraComponent.hpp"
 
 
 namespace Droplet::Scene

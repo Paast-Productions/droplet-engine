@@ -1,37 +1,38 @@
 #include "ComponentsBindings.hpp"
-#include <SceneSystem/Components/CameraComponent.hpp>
-#include <SceneSystem/Components/MeshComponent.hpp>
+
+#include <LuaBindings.hpp>
+
+#include <SceneSystem/Node.hpp>
+#include <SceneSystem/Component.hpp>
+#include <Item.hpp>
+#include <ItemRegistry.hpp>
+
+#include <SceneSystem/Components/ScriptComponent.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
 #include <SceneSystem/Components/HealthComponent.hpp>
 #include <SceneSystem/Components/HazardComponent.hpp>
 #include <SceneSystem/Components/PlayerComponent.hpp>
-#include <SceneSystem/Components/LightComponent.hpp>
-#include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
-#include <SceneSystem/Components/InteractableComponent.hpp>
-#include <SceneSystem/Components/CollectibleTypeComponent.hpp>
-#include <SceneSystem/Components/TextComponent.hpp>
-#include <SceneSystem/Behaviours/AudioBehaviour.hpp>
-#include <SceneSystem/Components/AudioEmitterComponent.hpp>
-#include <SceneSystem/Components/AudioPlayerComponent.hpp>
-#include <SceneSystem/Components/ScriptComponent.hpp>
-#include <SceneSystem/Components/AudioListenerComponent.hpp>
-#include <SceneSystem/Components/UIElementComponent.hpp>
-#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
-#include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
-
-#include <SceneSystem/Components/ParticleEmitterComponent.hpp>
+#include <SceneSystem/Components/LadderComponent.hpp>
 #include <SceneSystem/Components/PodComponent.hpp>
 #include <SceneSystem/Components/NavComponent.hpp>
-#include <LuaBindings.hpp>
-#include <Item.hpp>
-#include <ItemRegistry.hpp>
-#include <SceneSystem/Components/LadderComponent.hpp>
-#include <SceneSystem/Node.hpp>
-#include <SceneSystem/Behaviours/PodBehaviour.hpp>
-#include <SceneSystem/Component.hpp>
+#include <SceneSystem/Components/InteractableComponent.hpp>
+#include <SceneSystem/Components/CollectibleTypeComponent.hpp>
+#include <SceneSystem/Components/Audio/AudioEmitterComponent.hpp>
+#include <SceneSystem/Components/Audio/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/Audio/AudioListenerComponent.hpp>
+#include <SceneSystem/Components/Render/LightComponent.hpp>
+#include <SceneSystem/Components/Render/TextComponent.hpp>
+#include <SceneSystem/Components/Render/CameraComponent.hpp>
+#include <SceneSystem/Components/Render/MeshComponent.hpp>
+#include <SceneSystem/Components/Render/ParticleEmitterComponent.hpp>
+#include <SceneSystem/Components/UI/UIElementComponent.hpp>
+#include <SceneSystem/Components/UI/UIButtonComponent.hpp>
+#include <SceneSystem/Components/UI/UIQuitComponent.hpp>
 
-#include "ItemRegistry.hpp"
 #include "PauseBehaviour.hpp"
+#include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
+#include <SceneSystem/Behaviours/AudioBehaviour.hpp>
+#include <SceneSystem/Behaviours/PodBehaviour.hpp>
 
 
 using namespace Droplet::Scene;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include <SceneSystem/Components/UIElementComponent.hpp>
+#include <SceneSystem/Components/UI/UIElementComponent.hpp>
 #include <Resource/StaticResourceHandle.hpp>
 #include <Resource/Types/Texture2DResource.hpp>
 

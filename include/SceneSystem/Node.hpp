@@ -47,6 +47,8 @@ namespace Droplet::Scene
 	class AudioPlayerComponent;
 	class UIElementComponent;
 	class UIButtonComponent;
+
+
 	/// @brief Represents a game object in a scene hierarchy.
 	///
 	/// A Node can contain child Nodes and Components and has a local

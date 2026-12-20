@@ -1,6 +1,6 @@
 #include <gtest/gtest.h>
 
-#include "SceneSystem/Components/SkeletonComponent.hpp"
+#include "SceneSystem/Components/Render/SkeletonComponent.hpp"
 #include "SceneSystem/Node.hpp"
 #include "SceneSystem/Scene.hpp"
 #include "resource/types/SkinnedMeshResource.hpp"

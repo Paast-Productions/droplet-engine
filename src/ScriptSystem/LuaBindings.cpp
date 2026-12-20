@@ -1,67 +1,4 @@
 #include "LuaBindings.hpp"
-#include <Node.hpp>
-#include <Scene.hpp>
-#include <Transform.hpp>
-#include <glm/glm.hpp>
-#include <GameInput.hpp>
-#include <SDL3/SDL_scancode.h>
-#include <SDL3/SDL_video.h>
-#ifdef _EDITOR
-#include <ImGui/imgui.h>
-#include <ImGui/imgui_stdlib.h>
-#include <Editor/NodeSlot.hpp>
-#include <Editor/ComponentSlot.hpp>
-#endif
-#include <DebugDrawBindings.hpp>
-#include <BoundsBindings.hpp>
-#include <SceneBindings.hpp>
-#include <ComponentsBindings.hpp>
-#include <OctreeBindings.hpp>
-#include <tracy/public/tracy/Tracy.hpp>
-#include <tracy/public/tracy/TracyLua.hpp>
-#include <Component.hpp>
-#include <SceneSystem/Components/HealthComponent.hpp>
-#include <SceneSystem/Components/HazardComponent.hpp>
-#include <SceneSystem/Components/CollectibleTypeComponent.hpp>
-#include <SceneSystem/Components/PlayerComponent.hpp>
-#include <SceneSystem/Components/ScriptComponent.hpp>
-#include <SceneSystem/Components/CameraComponent.hpp>
-#include <SceneSystem/Components/MeshComponent.hpp>
-#include <SceneSystem/Components/PhysicsComponent.hpp>
-#include <SceneSystem/Components/PodComponent.hpp>
-#include <SceneSystem/Components/LightComponent.hpp>
-#include <SceneSystem/Behaviour.hpp>
-#include <HealthComponent.hpp>
-#include <HazardComponent.hpp>
-#include <PlayerComponent.hpp>
-#include <CameraComponent.hpp>
-#include <MeshComponent.hpp>
-#include <PhysicsComponent.hpp>
-#include <Behaviour.hpp>
-#include <HealthComponent.hpp>
-#include <HazardComponent.hpp>
-#include <PlayerComponent.hpp>
-#include <CameraComponent.hpp>
-#include <MeshComponent.hpp>
-#include <PhysicsComponent.hpp>
-#include <CollectibleTypeComponent.hpp>
-#include <Behaviour.hpp>
-#include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
-#include <SceneSystem/Behaviours/AudioBehaviour.hpp>
-#include <SceneSystem/Components/AudioPlayerComponent.hpp>
-#include <SceneSystem/Components/AudioEmitterComponent.hpp>
-#include <SceneSystem/Components/TextComponent.hpp>
-#include <SceneSystem/Components/InteractableComponent.hpp>
-#include <SceneSystem/Components/LadderComponent.hpp>
-#include <SceneSystem/Components/ScriptComponent.hpp>
-#include <SceneSystem/Components/UIElementComponent.hpp>
-#include <SceneSystem/Components/UIComponents/UIQuitComponent.hpp>
-#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
-#include <SceneSystem/Items/Item.hpp>
-#include <SceneSystem/Items/ItemRegistry.hpp>
-#include <SceneSystem/Components/ParticleEmitterComponent.hpp>
-#include <SceneSystem/Components/NavComponent.hpp>
-#include <SceneSystem/Behaviours/PodBehaviour.hpp>
 
 #include <print>
 #include <filesystem>
@@ -69,7 +6,61 @@
 #include <algorithm>
 #include <vector>
 
+#ifdef _EDITOR
+#include <ImGui/imgui.h>
+#include <ImGui/imgui_stdlib.h>
+#include <Editor/NodeSlot.hpp>
+#include <Editor/ComponentSlot.hpp>
+#endif
+#include <glm/glm.hpp>
+#include <SDL3/SDL_scancode.h>
+#include <SDL3/SDL_video.h>
+#include <tracy/public/tracy/Tracy.hpp>
+#include <tracy/public/tracy/TracyLua.hpp>
+
+#include <GameInput.hpp>
+#include <Transform.hpp>
+
+#include <DebugDrawBindings.hpp>
+#include <BoundsBindings.hpp>
+#include <SceneBindings.hpp>
+#include <ComponentsBindings.hpp>
+#include <OctreeBindings.hpp>
+
+#include <Scene.hpp>
+#include <Node.hpp>
+#include <Component.hpp>
+#include <SceneSystem/Behaviour.hpp>
+
+#include <SceneSystem/Components/ScriptComponent.hpp>
+#include <SceneSystem/Components/PhysicsComponent.hpp>
+#include <SceneSystem/Components/HealthComponent.hpp>
+#include <SceneSystem/Components/HazardComponent.hpp>
+#include <SceneSystem/Components/PodComponent.hpp>
+#include <SceneSystem/Components/CollectibleTypeComponent.hpp>
+#include <SceneSystem/Components/PlayerComponent.hpp>
+#include <SceneSystem/Components/InteractableComponent.hpp>
+#include <SceneSystem/Components/LadderComponent.hpp>
+#include <SceneSystem/Components/Audio/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/Audio/AudioEmitterComponent.hpp>
+#include <SceneSystem/Components/Render/TextComponent.hpp>
+#include <SceneSystem/Components/Render/ParticleEmitterComponent.hpp>
+#include <SceneSystem/Components/Render/CameraComponent.hpp>
+#include <SceneSystem/Components/Render/MeshComponent.hpp>
+#include <SceneSystem/Components/Render/LightComponent.hpp>
+#include <SceneSystem/Components/UI/UIElementComponent.hpp>
+#include <SceneSystem/Components/UI/UIQuitComponent.hpp>
+#include <SceneSystem/Components/UI/UIButtonComponent.hpp>
+
+#include <SceneSystem/Behaviours/PodBehaviour.hpp>
+#include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
+#include <SceneSystem/Behaviours/AudioBehaviour.hpp>
 #include "PauseBehaviour.hpp"
+
+#include <SceneSystem/Items/Item.hpp>
+#include <SceneSystem/Items/ItemRegistry.hpp>
+#include <SceneSystem/Components/NavComponent.hpp>
+
 
 using namespace Droplet::Script;
 using namespace Droplet::Script::Bindings;

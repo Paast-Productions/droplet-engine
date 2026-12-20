@@ -1,4 +1,4 @@
-#include "LightComponent.hpp"
+#include "Render/LightComponent.hpp"
 
 #include <SceneSystem/Scene.hpp>
 #include <SceneSystem/Node.hpp>

@@ -12,7 +12,7 @@
 #include <EngineFlags.hpp>
 #include <Time.hpp>
 #include <SceneSystem/Components/PhysicsComponent.hpp>
-#include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/Render/CameraComponent.hpp>
 
 using namespace Droplet::Scene;
 

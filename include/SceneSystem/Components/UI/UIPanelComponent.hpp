@@ -1,6 +1,6 @@
 #pragma once
+#include <SceneSystem/Components/UI/UIElementComponent.hpp>
 
-#include<SceneSystem/Components/UIElementComponent.hpp>
 namespace Droplet::Scene
 {
 	class UIPanelComponent : public UIElementComponent
