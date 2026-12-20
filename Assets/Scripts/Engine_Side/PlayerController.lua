@@ -1,27 +1,30 @@
-﻿local trans = nil
+﻿local VMath = require("Include/VecMath")
+
+local trans = nil
+local phys = nil
 
 local mouseSensitivity = 0.0025   -- radians per pixel
 local moveSpeed = 5.0
 
 function OnStart()
-    tracy.ZoneBeginN("PlayerController OnStart")
-
-    print("New PlayerController")
 	trans = self:GetTransform()
-	
-    tracy.ZoneEnd()
 end
 
 function OnUpdate(dt)
-    tracy.ZoneBeginN("PlayerController OnUpdate")
-
     if trans == nil then
 	    trans = self:GetTransform()
+        if trans == nil then
+            print("PlayerController: No transform found")
+            return
+        end
     end
     
-    local physComp = self:GetPhysicsComponent()
-    if physComp == nil then
-        return
+    if phys == nil then
+        phys = self:GetPhysicsComponent()
+        if phys == nil then
+            print("PlayerController: No physics component found")
+            return
+        end
     end
     
     -- HACK: This rotation code should've been in CameraController.lua but doesn't work there
@@ -29,30 +32,33 @@ function OnUpdate(dt)
     local yawDelta = -dx * mouseSensitivity
     trans:RotateAxis(yawDelta, Vec3.new(0.0, 1.0, 0.0), TransformSpace.World)
 
-    local walkDir = Vec3.new(0.0, 0.0, 0.0)
+    local walkDir = VMath.vec(0.0, 0.0, 0.0)
 	if Input:KeyHeld(Key.W) then
-        walkDir = GLM.V3Add(walkDir, trans:GetForward())
+        local forward = trans:GetForward()
+        walkDir = VMath.vAdd(walkDir, forward)
     end
 
     if Input:KeyHeld(Key.A) then
-        walkDir = GLM.V3Add(walkDir, trans:GetRight())
+        local right = trans:GetRight()
+        walkDir = VMath.vAdd(walkDir, right)
     end
 
     if Input:KeyHeld(Key.S) then
-        walkDir = GLM.V3Sub(walkDir, trans:GetForward())
+        local forward = trans:GetForward()
+        walkDir = VMath.vSub(walkDir, forward)
     end
 
     if Input:KeyHeld(Key.D) then
-        walkDir = GLM.V3Sub(walkDir, trans:GetRight())
+        local right = trans:GetRight()
+        walkDir = VMath.vSub(walkDir, right)
     end
 
     if walkDir.x ~= 0.0 or walkDir.y ~= 0.0 or walkDir.z ~= 0.0 then
-        walkDir = GLM.V3MulF(GLM.V3Normalize(walkDir), moveSpeed)
+        walkDir = VMath.vMul(VMath.vNorm(walkDir), moveSpeed)
     end
-    walkDir.y = physComp:GetVelocity().y
-    physComp:SetVelocity(walkDir)
-    
-    tracy.ZoneEnd()
+
+    walkDir.y = phys:GetVelocity().y
+    phys:SetVelocity(Vec3.new(walkDir.x, walkDir.y, walkDir.z))
 end
 
 function RenderUI()
