@@ -30,7 +30,8 @@ namespace Droplet::Graphics::Vulkan
      * @details A queue kind the device has no dedicated queue for is served by the graphics context. A transfer queue cannot
 
      * Tracy contexts are not thread-safe: create and use zones from the main thread only.
-     * Without TRACY_ENABLE every operation is a no-op.
+     * Without TRACY_ENABLE every operation is a no-op. Without DROPLET_TRACY_GPU (the Tracy "gpu" feature) no contexts
+     * are created, so the GPU zones are no-ops too.
      */
     class GpuProfiler
     {

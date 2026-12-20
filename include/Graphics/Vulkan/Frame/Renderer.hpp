@@ -15,6 +15,7 @@
 
 #include "Graphics/Vulkan/Core/SurfaceProvider.hpp"
 #include "Graphics/Vulkan/Passes/Compositor.hpp"
+#include "Graphics/Vulkan/Compute/GpuCompute.hpp"
 #include "Graphics/Vulkan/Context/Context.hpp"
 #include "Graphics/Vulkan/Frame/RenderDevice.hpp"
 #include "Graphics/Vulkan/Passes/DrawPass.hpp"
@@ -112,6 +113,9 @@ namespace Droplet::Graphics::Vulkan
         /// @brief Blocks until the GPU has finished all submitted work
         void WaitIdle() const{ m_vulkanContext.WaitIdle(); }
 
+        /// @brief Runs compute shader jobs for components; bound to Compute::ComputeSystem by the engine.
+        [[nodiscard]] GpuCompute& GetCompute() noexcept { return m_compute; }
+
         /// @brief The last prepared frame: a draw list per view (for debugging and tools).
         [[nodiscard]] const Render::PreparedFrame& Prepared() const noexcept { return m_preparedFrame; }
 
@@ -139,6 +143,7 @@ namespace Droplet::Graphics::Vulkan
         /// Frame submitter, GPU resources, scene shaders and the deletion queue; flushed in ~Renderer, because the
         /// deletion queue can hold DrawPass's descriptor sets
         RenderDevice m_device;
+        GpuCompute m_compute;    ///< Compute jobs for components; independent of the frame graph
         Compositor m_compositor; ///< Fullscreen pipelines: fragment effects, effect-chain resolves, the composite
         EffectPass m_effectPass; ///< Compute pipeline of the compute effects
         GraphExecutor m_graphExecutor;

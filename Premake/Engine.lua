@@ -3,12 +3,8 @@ project "Engine"
 
     location(projectsPath)
 
-    defines{
-		"TRACY_ENABLE", 
-		"TRACY_ON_DEMAND",
-		"TRACY_FIBERS",
-		"TRACY_MEMORY",
-        "GLM_ENABLE_EXPERIMENTAL",
+    defines(TracyDefines())
+    defines{        "GLM_ENABLE_EXPERIMENTAL",
 		"IMGUI_DEFINE_MATH_OPERATORS",
         "VULKAN_HPP_NO_CONSTRUCTORS",
         "ROOT_PATH=" .. AddQuotation("../../../..")

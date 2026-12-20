@@ -33,6 +33,7 @@
 
 #include "FontTexturePacking.hpp"
 #include "ResourceBridge/ResourceTransfer.hpp"
+#include <Compute/ComputeSystem.hpp>
 
 using namespace Droplet;
 
@@ -337,6 +338,8 @@ Engine::Engine(EngineConfig p_config)
     m_renderer.InitImGui(); // the backend needs the context ImGuiFrame created
 #endif
 
+    Compute::ComputeSystem::Bind(&m_renderer.GetCompute());
+
     ResourceManager::GetInstance().Initialize(ROOT_PATH "/Assets");
     ThreadPool::GetInstance().Initialize();
 
@@ -405,6 +408,9 @@ Engine::Engine(EngineConfig p_config)
 Engine::~Engine()
 {
     ZoneScoped;
+
+    // Components must not dispatch while the GPU side goes away
+    Compute::ComputeSystem::Bind(nullptr);
 
     // Make sure we detach our behaviours from Scene Manager before Scene Manager might destroy them
     for (const auto& behaviour : m_sceneManager.GetBehaviours())
@@ -491,6 +497,8 @@ DROPLET_RETURNTYPE Engine::Update()
     ResourceManager::GetInstance().Update();
 
     Audio::AudioSystem::GetInstance().Update();
+
+    Compute::ComputeSystem::GetInstance().Update();
 
     return DROPLET_RETURNTYPE::OK;
 }

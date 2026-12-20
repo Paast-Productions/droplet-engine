@@ -11,13 +11,10 @@ project "Game"
 
     UseGamePCH()
 
+    defines(TracyDefines())
     defines{ 
         "IMGUI_DISABLE",
         "_GAME",
-		"TRACY_ENABLE", 
-		"TRACY_ON_DEMAND",
-		"TRACY_FIBERS",
-		"TRACY_MEMORY",
         "GLM_ENABLE_EXPERIMENTAL",
         "ROOT_PATH=" .. AddQuotation(rootPath)
 	}

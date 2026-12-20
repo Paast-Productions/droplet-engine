@@ -78,6 +78,7 @@ Renderer::Renderer(const ISurfaceProvider& surfaceProvider)
   // frame submitter (one timeline per queue, command pools per frame slot and queue), GPU resources with their
   // placeholders, scene shaders
   m_device(m_vulkanContext, WSI::FramesInFlight()),
+  m_compute(m_vulkanContext),
   m_compositor(m_vulkanContext, WSI::FramesInFlight()),
   m_effectPass(m_vulkanContext, WSI::FramesInFlight()),
   m_graphExecutor(m_vulkanContext, m_device),
