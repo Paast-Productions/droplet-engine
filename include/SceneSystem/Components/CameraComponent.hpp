@@ -21,10 +21,8 @@ namespace Droplet::Scene
     public:
         /// @brief Gets the type name of the component.
         /// @return The type name of the component.
-        [[nodiscard]] std::string_view GetTypeName() const override
-        {
-            return "CameraComponent";
-        }
+        [[nodiscard]] std::string_view GetTypeName() const override { return "CameraComponent"; }
+        [[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_CAMERA; }
 
         CameraComponent();
         ~CameraComponent() final;

@@ -2,6 +2,7 @@ require "Premake/Utilities/Clean"
 require "Premake/Utilities/Helper"
 require "Premake/Utilities/Doxygen"
 require "Premake/Utilities/GameOption"
+require "Premake/Utilities/Tracy"
 
 workspace "DropletEngine"
     

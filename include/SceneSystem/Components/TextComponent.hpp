@@ -21,6 +21,8 @@ namespace Droplet::Scene
 		/// @brief Gets the type name of the component.
 		/// @return The type name of the component.
 		[[nodiscard]] std::string_view GetTypeName() const override { return "TextComponent"; }
+
+		[[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_TEXT; }
 		
 		/// @brief Getter-function for Font Resource.
 		/// @return Resource Handle to a Font Resource

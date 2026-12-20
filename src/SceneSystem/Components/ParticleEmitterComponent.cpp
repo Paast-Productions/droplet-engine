@@ -15,6 +15,11 @@
 #include <cmath>
 #include <algorithm>
 #include <cstddef>
+#include <cstring>
+#include <span>
+#include <unordered_map>
+#include <print>
+#include <Compute/ComputeSystem.hpp>
 #include <NodeSlot.hpp>
 
 using namespace Droplet;
@@ -650,6 +655,7 @@ void ParticleEmitterComponent::SpawnParticle()
 	particle.lifetime = lifetime;
 	if (m_particleSheet && m_tileSelection == TileSelection::Random)
 		particle.tileRoll = RandomFloat(0.0f, 1.0f);
+	particle.id = m_nextParticleId++;
 
 	// Apply initial "over lifetime" effects to the particle so it starts in the correct state
 	particle.size = particle.baseSize * EvaluateCurve(m_sizeOverLifetime, 0.0f);
@@ -810,6 +816,10 @@ void ParticleEmitterComponent::UpdateParticles(float deltaTime)
 {
 	ZoneScoped;
 
+	// Time from updates that were not simulated (a GPU job still in flight) is simulated now
+	deltaTime += m_unsimulatedTime;
+	m_unsimulatedTime = 0.0f;
+
 	const glm::vec3 gravity(0.0f, -9.81f * m_gravityModifier, 0.0f);
 
 	// Particles live in simulation space: world space offsets by the owner's rotation and position, local space is raw
@@ -867,27 +877,44 @@ void ParticleEmitterComponent::UpdateParticles(float deltaTime)
 		}
 	}
 
-	#pragma omp parallel for schedule(static)
-	for (std::ptrdiff_t i = 0; i < static_cast<std::ptrdiff_t>(m_particles.size()); ++i)
+	const bool onGpu = m_gpuSimulation && !m_gpuDisabledAfterFailure && IsParticleUpdateShaderReady();
+	if (onGpu)
 	{
-		Particle &particle = m_particles[static_cast<std::size_t>(i)];
+		ReadParticleUpdateFromGpu();
+	}
+	else
+	{
+		// the job's time was never applied to the particles, so the CPU path carries it on
+		if (m_particleJob)
+			m_unsimulatedTime += m_particleJobTime;
 
-		particle.age += deltaTime;
-		if (particle.age < particle.lifetime)
+		DiscardParticleUpdateOnGpu();
+	}
+
+	if (!onGpu)
+	{
+		#pragma omp parallel for schedule(static)
+		for (std::ptrdiff_t i = 0; i < static_cast<std::ptrdiff_t>(m_particles.size()); ++i)
 		{
-			const float normalizedLife = std::clamp(particle.age / particle.lifetime, 0.0f, 1.0f);
-			const float velocityMultiplier = EvaluateCurve(m_velocityOverLifetime, normalizedLife);
+			Particle &particle = m_particles[static_cast<std::size_t>(i)];
 
-			particle.velocity += acceleration * deltaTime;
-			if (turbulenceStrength > 0.0f)
-				particle.velocity += SampleTurbulence(particle.position, turbulenceTime, turbulenceFrequency) * (turbulenceStrength * deltaTime);
-			for (const OrbitSample &orbit : orbits)
-				ApplyOrbit(orbit, particle.position, particle.velocity, deltaTime);
+			particle.age += deltaTime;
+			if (particle.age < particle.lifetime)
+			{
+				const float normalizedLife = std::clamp(particle.age / particle.lifetime, 0.0f, 1.0f);
+				const float velocityMultiplier = EvaluateCurve(m_velocityOverLifetime, normalizedLife);
 
-			particle.position += particle.velocity * velocityMultiplier * deltaTime;
-			particle.size = particle.baseSize * EvaluateCurve(m_sizeOverLifetime, normalizedLife);
-			particle.color = particle.baseColor * EvaluateColorOverLifetime(normalizedLife);
-			particle.rotation += particle.angularVelocity * deltaTime + EvaluateCurve(m_rotationOverLifetime, normalizedLife) * deltaTime;
+				particle.velocity += acceleration * deltaTime;
+				if (turbulenceStrength > 0.0f)
+					particle.velocity += SampleTurbulence(particle.position, turbulenceTime, turbulenceFrequency) * (turbulenceStrength * deltaTime);
+				for (const OrbitSample &orbit : orbits)
+					ApplyOrbit(orbit, particle.position, particle.velocity, deltaTime);
+
+				particle.position += particle.velocity * velocityMultiplier * deltaTime;
+				particle.size = particle.baseSize * EvaluateCurve(m_sizeOverLifetime, normalizedLife);
+				particle.color = particle.baseColor * EvaluateColorOverLifetime(normalizedLife);
+				particle.rotation += particle.angularVelocity * deltaTime + EvaluateCurve(m_rotationOverLifetime, normalizedLife) * deltaTime;
+			}
 		}
 	}
 
@@ -933,7 +960,208 @@ void ParticleEmitterComponent::UpdateParticles(float deltaTime)
 	}
 	m_particles.resize(writeIndex);
 
+	if (onGpu)
+		LaunchParticleUpdateOnGpu(deltaTime, acceleration, turbulenceTime, turbulenceStrength, turbulenceFrequency, simRotation, simOrigin);
+
 	m_regenMesh = true;
+}
+
+namespace
+{
+	// Layouts of ParticleUpdate.CS.slang's structs. Only float4 members, so there is no padding to match.
+	struct GpuParticle
+	{
+		glm::vec4 positionAge;  // xyz position, w age
+		glm::vec4 velocityLife; // xyz velocity, w lifetime
+		glm::vec4 color;
+		glm::vec4 baseColor;
+		glm::vec4 sizeRotation; // xy size, z rotation, w angular velocity
+		glm::vec4 baseSize;     // xy size at spawn
+	};
+
+	struct GpuOrbit
+	{
+		glm::vec4 centerRadius;   // xyz centre, w radius
+		glm::vec4 axisSpeed;      // xyz unit axis, w angular speed
+		glm::vec4 strengthParams; // x strength, y softening, z gravity only
+	};
+
+	struct GpuPushConstants
+	{
+		uint32_t count;
+		uint32_t orbitCount;
+		float deltaTime;
+		float turbulenceStrength;
+		float turbulenceFrequency;
+		float turbulenceTime;
+		float pad0;
+		float pad1;
+		glm::vec4 acceleration;
+	};
+
+	/// Samples per curve in the lookup table; must match LUT_SIZE in ParticleUpdate.CS.slang
+	constexpr std::size_t GPU_LUT_SIZE = 256;
+	constexpr uint32_t GPU_WORK_GROUP_SIZE = 64;
+
+	template <class T>
+	std::vector<std::byte> ToBytes(const std::vector<T> &p_values)
+	{
+		const auto *begin = reinterpret_cast<const std::byte *>(p_values.data());
+		return std::vector<std::byte>(begin, begin + p_values.size() * sizeof(T));
+	}
+}
+
+void ParticleEmitterComponent::SetGpuSimulation(bool p_enabled)
+{
+	m_gpuSimulation = p_enabled;
+	m_gpuDisabledAfterFailure = false;
+	if (p_enabled && m_particleUpdateShader.GetGUID() == C_INVALID_GUID)
+	{
+		m_particleUpdateShader = LoadTrackedResource<ShaderResource>(TryGetScene(), ParticleShaderOrDefault(C_INVALID_GUID, "ParticleUpdate.CS"));
+	}
+}
+
+void ParticleEmitterComponent::LaunchParticleUpdateOnGpu(float p_deltaTime, const glm::vec3 &p_acceleration, float p_turbulenceTime, float p_turbulenceStrength, float p_turbulenceFrequency, const glm::mat3 &p_simRotation, const glm::vec3 &p_simOrigin)
+{
+	// The previous job's results are applied by the next update; launching again now would integrate twice.
+	// Its time is kept for the launch that follows, so nothing is lost while the GPU is busy.
+	if (m_particles.empty())
+	{
+		m_unsimulatedTime = 0.0f;
+		return;
+	}
+	if (m_particleJob)
+	{
+		m_unsimulatedTime += p_deltaTime;
+		return;
+	}
+
+	ZoneScoped;
+
+	std::vector<GpuParticle> particles(m_particles.size());
+	for (std::size_t i = 0; i < m_particles.size(); ++i)
+	{
+		const Particle &particle = m_particles[i];
+		particles[i] = {
+			glm::vec4(particle.position, particle.age),
+			glm::vec4(particle.velocity, particle.lifetime),
+			particle.color,
+			particle.baseColor,
+			glm::vec4(particle.size, particle.rotation, particle.angularVelocity),
+			glm::vec4(particle.baseSize, 0.0f, 0.0f)
+		};
+	}
+
+	// Curves and gradient sampled over the normalized lifetime; the shader interpolates between the samples
+	std::vector<glm::vec4> curves(4 * GPU_LUT_SIZE);
+	for (std::size_t i = 0; i < GPU_LUT_SIZE; ++i)
+	{
+		const float t = static_cast<float>(i) / static_cast<float>(GPU_LUT_SIZE - 1);
+		curves[i] = glm::vec4(EvaluateCurve(m_velocityOverLifetime, t), 0.0f, 0.0f, 0.0f);
+		curves[GPU_LUT_SIZE + i] = glm::vec4(EvaluateCurve(m_sizeOverLifetime, t), 0.0f, 0.0f, 0.0f);
+		curves[2 * GPU_LUT_SIZE + i] = glm::vec4(EvaluateCurve(m_rotationOverLifetime, t), 0.0f, 0.0f, 0.0f);
+		curves[3 * GPU_LUT_SIZE + i] = EvaluateColorOverLifetime(t);
+	}
+
+	std::vector<GpuOrbit> orbits;
+	for (const OrbitPoint &orbit : m_orbitPoints)
+	{
+		orbits.push_back({
+			glm::vec4(p_simOrigin + p_simRotation * orbit.position, orbit.radius),
+			glm::vec4(p_simRotation * NormalizeOr(orbit.axis, glm::vec3(0.0f, 1.0f, 0.0f)), orbit.angularSpeed),
+			glm::vec4(orbit.strength, orbit.softening, orbit.gravityOnly ? 1.0f : 0.0f, 0.0f)
+		});
+	}
+	// a buffer cannot be empty; orbitCount tells the shader to ignore it
+	if (orbits.empty())
+		orbits.emplace_back();
+
+	const GpuPushConstants pushConstants{
+		.count = static_cast<uint32_t>(particles.size()),
+		.orbitCount = static_cast<uint32_t>(m_orbitPoints.size()),
+		.deltaTime = p_deltaTime,
+		.turbulenceStrength = p_turbulenceStrength,
+		.turbulenceFrequency = p_turbulenceFrequency,
+		.turbulenceTime = p_turbulenceTime,
+		.pad0 = 0.0f,
+		.pad1 = 0.0f,
+		.acceleration = glm::vec4(p_acceleration, 0.0f)
+	};
+
+	Compute::DispatchDesc desc;
+	desc.name = "Particle update";
+	desc.shader = m_particleUpdateShader.Get();
+	desc.groupCount = { (pushConstants.count + GPU_WORK_GROUP_SIZE - 1) / GPU_WORK_GROUP_SIZE, 1, 1 };
+	desc.buffers = {
+		{ .binding = 0, .size = particles.size() * sizeof(GpuParticle), .initialData = ToBytes(particles), .readback = true },
+		{ .binding = 1, .size = curves.size() * sizeof(glm::vec4), .initialData = ToBytes(curves) },
+		{ .binding = 2, .size = orbits.size() * sizeof(GpuOrbit), .initialData = ToBytes(orbits) }
+	};
+	desc.pushConstants = ToBytes(std::vector<GpuPushConstants>{ pushConstants });
+
+	m_particleJobIds.clear();
+	m_particleJobIds.reserve(m_particles.size());
+	for (const Particle &particle : m_particles)
+		m_particleJobIds.push_back(particle.id);
+
+	try
+	{
+		// Not waited on here: the next update reads the results, so this update does not stall on the GPU
+		m_particleJob = Compute::ComputeSystem::GetInstance().Dispatch(desc);
+		m_particleJobTime = p_deltaTime;
+	}
+	catch (const std::exception &p_exception)
+	{
+		// This update's time is carried to the CPU path, which runs from the next update on
+		std::println("ParticleEmitterComponent: GPU simulation failed, using the CPU instead: {}", p_exception.what());
+		DiscardParticleUpdateOnGpu();
+		m_unsimulatedTime += p_deltaTime;
+		m_gpuDisabledAfterFailure = true;
+	}
+}
+
+bool ParticleEmitterComponent::IsParticleUpdateShaderReady() const
+{
+	return m_particleUpdateShader.IsReady() && m_particleUpdateShader.Get();
+}
+
+void ParticleEmitterComponent::ReadParticleUpdateFromGpu()
+{
+	if (!m_particleJob || !m_particleJob->IsComplete())
+		return;
+
+	const std::span<const std::byte> result = m_particleJob->GetResult(0);
+	std::vector<GpuParticle> gpuParticles(m_particleJobIds.size());
+	std::memcpy(gpuParticles.data(), result.data(), result.size());
+
+	// Particles are matched by id: spawns add to the end, and sorting or removing dead ones moves indices
+	std::unordered_map<uint64_t, std::size_t> indexById;
+	indexById.reserve(m_particleJobIds.size());
+	for (std::size_t i = 0; i < m_particleJobIds.size(); ++i)
+		indexById.emplace(m_particleJobIds[i], i);
+
+	for (Particle &particle : m_particles)
+	{
+		const auto found = indexById.find(particle.id);
+		if (found == indexById.end())
+			continue;
+
+		const GpuParticle &gpu = gpuParticles[found->second];
+		particle.position = glm::vec3(gpu.positionAge);
+		particle.age = gpu.positionAge.w;
+		particle.velocity = glm::vec3(gpu.velocityLife);
+		particle.color = gpu.color;
+		particle.size = glm::vec2(gpu.sizeRotation);
+		particle.rotation = gpu.sizeRotation.z;
+	}
+
+	DiscardParticleUpdateOnGpu();
+}
+
+void ParticleEmitterComponent::DiscardParticleUpdateOnGpu()
+{
+	m_particleJob.reset();
+	m_particleJobIds.clear();
 }
 
 void ParticleEmitterComponent::ResetBurstTriggers()
@@ -1263,6 +1491,7 @@ nlohmann::json ParticleEmitterComponent::SerializeImpl()
 	json["shapeBoxSize"] = { m_shapeBoxSize.x, m_shapeBoxSize.y, m_shapeBoxSize.z };
 	json["coneAngle"] = m_coneAngle;
 	json["transparent"] = m_transparent;
+	json["gpuSimulation"] = m_gpuSimulation;
 	json["billboardOffset"] = { m_billboardOffset.x, m_billboardOffset.y };
 	json["textureGUID"] = GetTextureGUID();
 	json["textureDisplayName"] = m_textureDisplayName;
@@ -1368,12 +1597,9 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	if (p_compJson.contains("randomizeEmissionRate")) SetRandomizeEmissionRate(p_compJson["randomizeEmissionRate"].get<bool>());
 	if (p_compJson.contains("inheritVelocity")) SetInheritVelocity(p_compJson["inheritVelocity"].get<float>());
 	if (p_compJson.contains("gravityModifier")) SetGravityModifier(p_compJson["gravityModifier"].get<float>());
-	if (p_compJson.contains("emissionShape"))
-		SetEmissionShape(static_cast<EmissionShape>(p_compJson["emissionShape"].get<int>()));
-	if (p_compJson.contains("simulationSpace"))
-		SetSimulationSpace(static_cast<SimulationSpace>(p_compJson["simulationSpace"].get<int>()));
-	if (p_compJson.contains("startColorMode"))
-		SetStartColorMode(static_cast<StartColorMode>(p_compJson["startColorMode"].get<int>()));
+	if (p_compJson.contains("emissionShape")) SetEmissionShape(static_cast<EmissionShape>(p_compJson["emissionShape"].get<int>()));
+	if (p_compJson.contains("simulationSpace")) SetSimulationSpace(static_cast<SimulationSpace>(p_compJson["simulationSpace"].get<int>()));
+	if (p_compJson.contains("startColorMode")) SetStartColorMode(static_cast<StartColorMode>(p_compJson["startColorMode"].get<int>()));
 	if (p_compJson.contains("shapeRadius")) SetShapeRadius(p_compJson["shapeRadius"].get<float>());
 	if (p_compJson.contains("shapeBoxSize"))
 	{
@@ -1382,6 +1608,7 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	}
 	if (p_compJson.contains("coneAngle")) SetConeAngle(p_compJson["coneAngle"].get<float>());
 	if (p_compJson.contains("transparent")) m_transparent = p_compJson["transparent"].get<bool>();
+	if (p_compJson.contains("gpuSimulation")) SetGpuSimulation(p_compJson["gpuSimulation"].get<bool>());
 	if (p_compJson.contains("billboardOffset"))
 	{
 		const auto &v = p_compJson["billboardOffset"];
@@ -1392,8 +1619,7 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	if (p_compJson.contains("particleSheet")) SetParticleSheet(p_compJson["particleSheet"].get<bool>());
 	if (p_compJson.contains("sheetColumns")) SetSheetColumns(p_compJson["sheetColumns"].get<uint32_t>());
 	if (p_compJson.contains("sheetRows")) SetSheetRows(p_compJson["sheetRows"].get<uint32_t>());
-	if (p_compJson.contains("tileSelection"))
-		SetTileSelection(static_cast<TileSelection>(p_compJson["tileSelection"].get<int>()));
+	if (p_compJson.contains("tileSelection")) SetTileSelection(static_cast<TileSelection>(p_compJson["tileSelection"].get<int>()));
 	if (p_compJson.contains("tileIndex")) SetTileIndex(p_compJson["tileIndex"].get<uint32_t>());
 	if (p_compJson.contains("tileRange"))
 	{
@@ -1459,8 +1685,7 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 
 	if (p_compJson.contains("randomSeed")) SetRandomSeed(p_compJson["randomSeed"].get<uint32_t>());
 	if (p_compJson.contains("randomSeedEachPlay")) SetRandomSeedEachPlay(p_compJson["randomSeedEachPlay"].get<bool>());
-	if (p_compJson.contains("directionMode"))
-		m_directionMode = static_cast<DirectionMode>(p_compJson["directionMode"].get<int>());
+	if (p_compJson.contains("directionMode")) m_directionMode = static_cast<DirectionMode>(p_compJson["directionMode"].get<int>());
 	if (p_compJson.contains("direction"))
 	{
 		const auto &v = p_compJson["direction"];
@@ -1843,6 +2068,7 @@ void ParticleEmitterComponent::RenderUIImpl()
 		Checkbox("Play On Awake", &m_playOnAwake);
 		SetItemTooltip("Start emitting as soon as the scene loads.");
 		ResetOnRightClick(__LINE__, [&] { SetPlayOnAwake(true); });
+
 		Checkbox("Pause if Unseen", &m_pauseIfUnseen);
 		SetItemTooltip("Pause the emitter if it is not visible.");
 		ResetOnRightClick(__LINE__, [&] { SetPauseIfUnseen(false); });
@@ -2218,6 +2444,12 @@ void ParticleEmitterComponent::RenderUIImpl()
 		Checkbox("Transparent", &m_transparent);
 		SetItemTooltip("Render with alpha blending so semi-transparent particles blend with what is behind them.");
 		ResetOnRightClick(__LINE__, [&] { m_transparent = true; });
+
+		bool gpuSimulation = m_gpuSimulation;
+		if (Checkbox("GPU Acceleration", &gpuSimulation))
+			SetGpuSimulation(gpuSimulation);
+		SetItemTooltip("Particles are simulated on the GPU instead of the CPU. This is faster for large numbers of particles, but some features are not available.");
+		ResetOnRightClick(__LINE__, [&] { m_gpuSimulation = false; });
 
 		glm::vec2 billboardOffset = m_billboardOffset;
 		if (DragFloat2("Billboard Offset", &billboardOffset.x, 0.005f))

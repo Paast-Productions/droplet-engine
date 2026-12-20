@@ -72,8 +72,12 @@ namespace
 
 namespace Droplet::Graphics::Vulkan
 {
-    GpuProfiler::GpuProfiler(const Device& device)
+    GpuProfiler::GpuProfiler([[maybe_unused]] const Device& device)
     {
+#if !defined DROPLET_TRACY_GPU
+        // GPU zones are off: no contexts are made, so zones and collection do nothing
+        return;
+#endif
         m_owned.reserve(QUEUE_INDEX_COUNT);
         const QueueInfo& info = device.GetQueueInfo();
 

@@ -17,6 +17,8 @@ namespace Droplet::Scene
         /// @return The type name of the component.
         [[nodiscard]] std::string_view GetTypeName() const override { return "PlayerComponent"; }
 
+        [[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_PERSON_STANDING; }
+
         /// @brief Gets a weak reference to the associated PlayerBehaviour.
         /// @return A weak pointer to the PlayerBehaviour, if available.
         [[nodiscard]] std::weak_ptr<PlayerBehaviour> GetPlayerBehaviour() { return m_playerBehaviour; }

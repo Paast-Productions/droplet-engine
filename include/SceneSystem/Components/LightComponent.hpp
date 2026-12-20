@@ -17,6 +17,7 @@ namespace Droplet::Scene
         LightComponent() = default;
 
         std::string_view GetTypeName() const override { return "LightComponent"; }
+        [[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_LIGHTBULB; }
 
         /// @brief Gets the amount of damage per second, only used in Lua scripts
         /// @return The amount of damage

@@ -16,6 +16,7 @@ Core game engine. Contains most of the functionality one would expect from such 
 
 | Subsystem | Purpose |
 | ------ | ---------- |
+| **Compute** | Compute shader jobs for components: dispatched asynchronously, polled with `IsComplete` or blocked on with `WaitUntilComplete`. |
 | **Core** | Provide functionality or types that are shared through the entire Engine without being dependent on any engine subsystems. |
 | **Debug** | Debugging functionality such as logging, performance measuring / profiling, drawing debug shapes. |
 | **Editor** | Functionality required for the Editor used to build Scenes for a game. |

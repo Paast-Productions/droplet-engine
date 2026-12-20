@@ -12,6 +12,7 @@
 #include <Editor/DragDropFields.hpp>
 #include <Scene/ResourceDropTarget.hpp>
 #include <SceneSystem/ComponentRegistry.hpp>
+#include <IconFontCppHeaders/IconsLucide.h>
 #include <memory>
 #include <optional>
 
@@ -1081,83 +1082,7 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
 
         if (ImGui::BeginPopupContextItem())
         {
-            const auto node = p_node.lock();
-
-            if (ImGui::MenuItem("Rename Node"))
-            {
-                m_renameTarget = p_node;
-                m_renameRequested = true;
-                std::strncpy(m_renameBuffer, node->GetName().c_str(), sizeof(m_renameBuffer) - 1);
-                m_renameBuffer[sizeof(m_renameBuffer) - 1] = '\0';
-            }
-
-            if (ImGui::MenuItem("Duplicate Node"))
-            {
-                m_nodesToDuplicate = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node, true);
-            }
-
-            ImGui::Separator();
-
-            if (ImGui::MenuItem("Copy", "Ctrl+C"))
-            {
-                // Copying acts on the selection, so this node is selected first if it is not already selected
-                InteractionState &interactionState = m_editorContext->GetInteractionState();
-
-                if (!interactionState.IsNodeSelected(p_node))
-                {
-                    interactionState.ClearNodeSelection();
-                    interactionState.SelectNode(p_node, false);
-                }
-
-                EditorShortcuts::GetInstance().CopySelectedNodes(*m_editorContext);
-            }
-
-            if (ImGui::MenuItem("Paste", "Ctrl+V"))
-            {
-                m_pasteRequested = true;
-				m_pasteParent = p_node;
-            }
-
-            ImGui::Separator();
-
-            if (ImGui::MenuItem("Add Child"))
-            {
-                m_nodeToAddChildTo = p_node;
-            }
-
-            if (ImGui::MenuItem("Move to Root", nullptr, false, !node->GetParent().expired()))
-            {
-                m_nodesToUnparent = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node, true);
-            }
-
-            if (ImGui::MenuItem("Focus Camera"))
-            {
-                m_editorContext->GetInteractionState().SelectNode(p_node);
-                m_editorContext->SetFocusCameraOnSelection(true);
-            }
-
-            ImGui::Separator();
-
-            if (ImGui::MenuItem("Remove Node"))
-            {
-                auto &interactionState = m_editorContext->GetInteractionState();
-
-                if (interactionState.IsNodeSelected(p_node))
-                {
-                    m_nodesToRemove = interactionState.GetSelectedRootNodes();
-                }
-                else
-                {
-                    m_nodesToRemove.push_back(p_node);
-                }
-            }
-
-            if (ImGui::MenuItem("Serialize Node"))
-            {
-                const std::filesystem::path prefabDirectory = ROOT_PATH "/GameData/Prefabs";
-                const std::string filePath = (prefabDirectory / (p_node.lock()->GetName() + ".json")).string();
-                m_editorContext->SaveNode(filePath, *p_node.lock().get());
-            }
+			DrawNodeContextMenu(p_node);
 
             ImGui::EndPopup();
         }
@@ -1267,6 +1192,58 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
         ImGui::SetCursorScreenPos(restoreCursorPos);
         ImGui::Dummy(ImVec2(1, 1));
         ImGui::SetCursorScreenPos(restoreCursorPos);
+
+        if (visible)
+        {
+            const auto node = p_node.lock();
+            const auto components = node->GetAllComponents();
+            const float spacing = ImGui::GetStyle().ItemSpacing.x;
+            const float labelLeft = rowMin.x + ImGui::GetTreeNodeToLabelSpacing();
+            const float labelRight = labelLeft + ImGui::CalcTextSize(node->GetName().c_str()).x;
+            const float iconLeftLimit = labelRight + spacing;
+            float iconRight = activeButtonMin.x - spacing;
+            ImDrawList *drawList = ImGui::GetWindowDrawList();
+
+            for (auto component = components.rbegin(); component != components.rend(); ++component)
+            {
+                if ((*component)->GetIcon().empty())
+                    continue;
+                
+                const std::string_view icon = (*component)->GetIcon();
+                const ImVec2 iconSize = ImGui::CalcTextSize(icon.data(), icon.data() + icon.size());
+                const float iconLeft = iconRight - iconSize.x;
+                if (iconLeft < iconLeftLimit)
+                    continue;
+
+                const ImVec2 iconMin(iconLeft, rowMin.y + (rowMax.y - rowMin.y - iconSize.y) * 0.5f);
+                const ImVec2 iconMax(iconMin.x + iconSize.x, iconMin.y + iconSize.y);
+                drawList->AddText(iconMin, ImGui::GetColorU32(ImGuiCol_Text), icon.data(), icon.data() + icon.size());
+
+                if (ImGui::IsMouseHoveringRect(iconMin, iconMax))
+                {
+                    ImGui::BeginTooltip();
+                    const std::string_view typeName = (*component)->GetTypeName();
+
+					std::string typeNameNoComp = std::string(typeName);
+					constexpr std::string_view suffix = "Component";
+					if (typeNameNoComp.size() > suffix.size() && typeNameNoComp.compare(typeNameNoComp.size() - suffix.size(), suffix.size(), suffix) == 0)
+					{
+						typeNameNoComp.resize(typeNameNoComp.size() - suffix.size());
+					}
+
+                    ImGui::Text("%s", typeNameNoComp.c_str());
+                    const std::string info = (*component)->GetHierarchyInfo();
+                    if (!info.empty())
+                    {
+                        ImGui::Separator();
+                        ImGui::Text("%s", info.c_str());
+                    }
+                    ImGui::EndTooltip();
+                }
+
+                iconRight = iconLeft - spacing;
+            }
+        }
     }
 
     if (opened)
@@ -1279,6 +1256,158 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
             }
         }
         ImGui::TreePop();
+    }
+}
+
+void HierarchyWindow::DrawNodeContextMenu(const std::weak_ptr<Droplet::Scene::Node> &p_node)
+{
+    const auto node = p_node.lock();
+
+
+    if (ImGui::MenuItem("Rename"))
+    {
+        m_renameTarget = p_node;
+        m_renameRequested = true;
+        std::strncpy(m_renameBuffer, node->GetName().c_str(), sizeof(m_renameBuffer) - 1);
+        m_renameBuffer[sizeof(m_renameBuffer) - 1] = '\0';
+    }
+
+    if (ImGui::MenuItem("Copy", "Ctrl+C"))
+    {
+        // Copying acts on the selection, so this node is selected first if it is not already selected
+        InteractionState &interactionState = m_editorContext->GetInteractionState();
+
+        if (!interactionState.IsNodeSelected(p_node))
+        {
+            interactionState.ClearNodeSelection();
+            interactionState.SelectNode(p_node, false);
+        }
+
+        EditorShortcuts::GetInstance().CopySelectedNodes(*m_editorContext);
+    }
+
+    if (ImGui::MenuItem("Paste", "Ctrl+V"))
+    {
+        m_pasteRequested = true;
+        m_pasteParent = p_node;
+    }
+
+    if (ImGui::MenuItem("Duplicate"))
+    {
+        m_nodesToDuplicate = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node, true);
+    }
+
+    if (ImGui::MenuItem("Remove"))
+    {
+        auto &interactionState = m_editorContext->GetInteractionState();
+
+        if (interactionState.IsNodeSelected(p_node))
+        {
+            m_nodesToRemove = interactionState.GetSelectedRootNodes();
+        }
+        else
+        {
+            m_nodesToRemove.push_back(p_node);
+        }
+    }
+
+
+    ImGui::Separator();
+
+    if (ImGui::MenuItem("Add Child"))
+    {
+        m_nodeToAddChildTo = p_node;
+    }
+
+    if (ImGui::MenuItem("Move to Root", nullptr, false, !node->GetParent().expired()))
+    {
+        m_nodesToUnparent = GetDraggedNodes(m_editorContext->GetInteractionState(), p_node, true);
+    }
+
+
+    ImGui::Separator();
+
+    if (ImGui::MenuItem("Select Children"))
+    {
+        InteractionState &interactionState = m_editorContext->GetInteractionState();
+        interactionState.ClearNodeSelection();
+        for (const auto &child : node->GetChildren())
+        {
+            interactionState.SelectNode(child, false);
+        }
+	}
+
+    if (ImGui::MenuItem("Select Branch"))
+    {
+        InteractionState &interactionState = m_editorContext->GetInteractionState();
+        interactionState.ClearNodeSelection();
+        for (const auto &child : node->GetChildren(true))
+        {
+            interactionState.SelectNode(child, false);
+        }
+	}
+
+
+    ImGui::Separator();
+
+    if (ImGui::MenuItem("Focus Camera"))
+    {
+        m_editorContext->GetInteractionState().SelectNode(p_node);
+        m_editorContext->SetFocusCameraOnSelection(true);
+    }
+
+    if (ImGui::MenuItem("Align Camera With Node"))
+    {
+        const auto &transform = node->GetTransform();
+        auto &camera = m_editorContext->GetEditorCamera();
+		camera.SetPosition(transform.GetPosition(Transform::Space::World));
+        camera.SetPivot(camera.GetPosition() + camera.GetForward() * camera.GetPivotRadius());
+		camera.SetOrientation(transform.GetRotation(Transform::Space::World));
+	}
+
+    if (ImGui::MenuItem("Move to Camera"))
+    {
+        m_editorContext->GetUndoRecorder().RecordNodeBeforeChange(node);
+
+        auto &transform = node->GetTransform();
+        const auto &camera = m_editorContext->GetEditorCamera();
+        transform.SetPosition(camera.GetPosition(), Transform::Space::World);
+		transform.SetRotation(camera.GetOrientation(), Transform::Space::World);
+	}
+
+    if (ImGui::MenuItem("Move to Pivot"))
+    {
+        m_editorContext->GetUndoRecorder().RecordNodeBeforeChange(node);
+
+        auto &transform = node->GetTransform();
+        const auto &camera = m_editorContext->GetEditorCamera();
+		transform.SetPosition(camera.GetPivot(), Transform::Space::World);
+    }
+
+    if (ImGui::MenuItem("Move to Origin"))
+    {
+        m_editorContext->GetUndoRecorder().RecordNodeBeforeChange(node);
+		auto &transform = node->GetTransform();
+		transform.SetPosition(glm::vec3(0.0f), Transform::Space::World);
+		transform.SetRotation(glm::quat(1.0f, 0.0f, 0.0f, 0.0f), Transform::Space::World);
+	}
+
+    if (ImGui::MenuItem("Reset Transform"))
+    {
+        m_editorContext->GetUndoRecorder().RecordNodeBeforeChange(node);
+		auto &transform = node->GetTransform();
+		transform.SetPosition(glm::vec3(0.0f));
+		transform.SetRotation(glm::quat(1.0f, 0.0f, 0.0f, 0.0f));
+		transform.SetScale(glm::vec3(1.0f));
+	}
+
+    ImGui::Separator();
+
+    if (ImGui::MenuItem("Save as Prefab"))
+    {
+        const std::filesystem::path prefabDirectory = ROOT_PATH "/GameData/Prefabs";
+        const std::string filePath = (prefabDirectory / (p_node.lock()->GetName() + ".json")).string();
+        m_editorContext->SaveNode(filePath, *p_node.lock().get());
     }
 }
 

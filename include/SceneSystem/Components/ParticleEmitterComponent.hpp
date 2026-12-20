@@ -13,6 +13,11 @@
 #include <random>
 #include <vector>
 
+namespace Droplet::Compute
+{
+	class ComputeJob;
+}
+
 namespace Droplet::Scene
 {
 	class ParticleEmitterComponent : public Component
@@ -108,6 +113,7 @@ namespace Droplet::Scene
 
 		struct Particle
 		{
+			uint64_t id = 0;	///< Unique within the emitter; matches GPU results to particles across updates
 			glm::vec3 position = glm::vec3(0.0f);
 			glm::vec3 velocity = glm::vec3(0.0f);
 			glm::vec4 color = glm::vec4(1.0f);
@@ -129,6 +135,7 @@ namespace Droplet::Scene
 		ParticleEmitterComponent();
 
 		[[nodiscard]] std::string_view GetTypeName() const override { return "ParticleEmitterComponent"; }
+		[[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_SPARKLES; }
 		[[nodiscard]] bool HasBoundsOverride() const override { return true; }
 		[[nodiscard]] const NodeBounds *GetBounds() const override { return &m_bounds; }
 
@@ -136,6 +143,11 @@ namespace Droplet::Scene
 		void Pause();
 		void Stop(bool clearParticles = true);
 		void Emit(uint32_t count);
+
+		/// @brief Integrates the particles on the GPU with the ParticleUpdate compute shader instead of the CPU. Not serialized.
+		/// The GPU runs while the rest of the update does its work: its results are applied one update later.
+		void SetGpuSimulation(bool p_enabled);
+		[[nodiscard]] bool GetGpuSimulation() const { return m_gpuSimulation; }
 
 		void SetPlaying(bool playing);
 		[[nodiscard]] bool IsPlaying() const { return m_playing; }
@@ -317,6 +329,14 @@ namespace Droplet::Scene
 		void SpawnParticle();
 		void UpdateEmitter(float deltaTime);
 		void UpdateParticles(float deltaTime);
+		/// @brief Whether the GPU path can run: the ParticleUpdate shader is loaded.
+		[[nodiscard]] bool IsParticleUpdateShaderReady() const;
+		/// @brief Launches the particle update on the GPU with the current particles. Does nothing while a job is in flight.
+		void LaunchParticleUpdateOnGpu(float deltaTime, const glm::vec3 &acceleration, float turbulenceTime, float turbulenceStrength, float turbulenceFrequency, const glm::mat3 &simRotation, const glm::vec3 &simOrigin);
+		/// @brief Applies the launched job's results to the particles it covered, once the GPU has finished it.
+		void ReadParticleUpdateFromGpu();
+		/// @brief Drops the job in flight, if any, without applying its results.
+		void DiscardParticleUpdateOnGpu();
 		glm::vec3 UpdateOwnerMotion(float deltaTime);
 		void UpdateBurstEmission();
 		void ResetBurstTriggers();
@@ -378,6 +398,15 @@ namespace Droplet::Scene
 		glm::vec3 m_minBoundsOffset = glm::vec3(0.0f);
 		glm::vec3 m_largestRecordedBoundsExtents = glm::vec3(0.0f);
 		glm::vec3 m_largestRecordedBoundsOffset = glm::vec3(0.0f);
+
+		bool m_gpuSimulation = false;
+		StaticResourceHandle<ShaderResource> m_particleUpdateShader{}; ///< ParticleUpdate.CS, loaded by SetGpuSimulation
+		std::shared_ptr<Compute::ComputeJob> m_particleJob; ///< Launched by one update, read by the next
+		std::vector<uint64_t> m_particleJobIds;              ///< Particle ids in the job's order
+		float m_particleJobTime = 0.0f;                      ///< Simulated time the job integrates
+		float m_unsimulatedTime = 0.0f;                      ///< Time not yet integrated, carried to the next update that simulates
+		bool m_gpuDisabledAfterFailure = false;              ///< Set when a launch fails; cleared by SetGpuSimulation
+		uint64_t m_nextParticleId = 1;
 
 		bool m_regenMesh = false;
 		bool m_wasSeenLastFrame = true;

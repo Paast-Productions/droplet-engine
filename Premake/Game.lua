@@ -10,7 +10,8 @@ project "Game"
     local vkPath = os.getenv("VULKAN_SDK")
 
     UseGamePCH()
-    
+
+    defines(TracyDefines())
     defines{ 
         "IMGUI_DISABLE",
         "_GAME",
@@ -108,20 +109,21 @@ project "Game"
         "Dalia"
     }
 
-    files 
+    files
     {
         "../Game/include/**.hpp",
         "../Game/src/**.cpp"
     }
-
-    if not _OPTIONS["game"] then
+    
+    if _OPTIONS["tracy"] ~= "off" then
         files
         {
             "../src/Debug/TracyTrackedAlloc.cpp"
         }
     end
 
-    links 
+
+links 
     {
         "Engine",
         "VulkanMemoryAllocator",

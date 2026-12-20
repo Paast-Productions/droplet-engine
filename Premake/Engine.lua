@@ -3,6 +3,7 @@ project "Engine"
 
     location(projectsPath)
 
+    defines(TracyDefines())
     defines{
         "GLM_ENABLE_EXPERIMENTAL",
 		"IMGUI_DEFINE_MATH_OPERATORS",

@@ -78,6 +78,7 @@ Renderer::Renderer(const ISurfaceProvider& surfaceProvider)
   // frame submitter (one timeline per queue, command pools per frame slot and queue), GPU resources with their
   // placeholders, scene shaders
   m_device(m_vulkanContext, WSI::FramesInFlight()),
+  m_compute(m_vulkanContext),
   m_compositor(m_vulkanContext, WSI::FramesInFlight()),
   m_effectPass(m_vulkanContext, WSI::FramesInFlight()),
   m_graphExecutor(m_vulkanContext, m_device),
@@ -324,7 +325,10 @@ void Renderer::RecordFrameGraph(const Frame& frame, [[maybe_unused]] ImDrawData*
             const auto viewIndex = static_cast<std::uint32_t>(&view - m_preparedFrame.views.data());
             // a list of m_preparedFrame
             m_drawPass.Record(ctx.cmd, extent, view, viewIndex, m_pipelineLibrary, DrawFilter::All);
-            m_textPass.Record(ctx.cmd, extent, view, viewIndex, m_pipelineLibrary);
+            {
+                const GpuZone zone{ m_vulkanContext.GetGpuProfiler(), ToQueueIndex(ctx.queue), ctx.cmd, "Draw text" };
+                m_textPass.Record(ctx.cmd, extent, view, viewIndex, m_pipelineLibrary);
+            }
             ctx.cmd.endRendering();
         },
         .copyTarget = [this](PassContext& ctx, Render::TargetHandle srcHandle, Render::TargetHandle dstHandle)
