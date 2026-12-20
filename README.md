@@ -46,10 +46,10 @@
 
 ### Build
 
-Generate project files from the repository root. Use the action for your platform, for example `vs2022` on Windows or `gmake2` on Linux:
+Generate project files from the repository root. Use the action for your platform, for example `vs2022` on Windows or `gmake` on Linux:
 
 ```sh
-premake5 vs2022        # or: premake5 gmake2
+premake5 vs2022        # or: premake5 gmake
 ```
 
 Project files are written to `Generated/`, and build output goes to `Build/`. Add `--game` to build the Game application instead of the Editor:
@@ -93,7 +93,7 @@ The engine is organised in layers. Game code sits on top of the engine, and the 
 
 ## Contributing
 
-Contributions are welcome. Keep changes focused, follow the existing code style, and make sure the Editor and Game both build in `debug` and `release` before opening a pull request.
+Contributions are welcome. Keep changes focused, follow the existing code style, and make sure the Editor and Game both build in `debug`, `release`, and Game builds in `deploy` before opening a pull request.
 
 ## License
 
