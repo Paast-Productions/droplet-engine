@@ -30,6 +30,7 @@ using namespace Droplet::Editor::Resource;
 namespace
 {
 	static bool s_isPreviewingResource = false;
+	static bool s_assetPopupActive = false;
 
 	bool IsValidBrowserEntryName(const std::string &p_name)
 	{
@@ -85,38 +86,36 @@ void ResourceBrowser::InitImpl()
 void ResourceBrowser::RenderToolbar()
 {
 	using namespace ImGui;
-	
-	if (Button("Register Resource"))
-	{
-		RegisterAsset();
-	}
 
-	SameLine();
-	if (Button("Add"))
+	if (BeginMenu(ICON_LC_PLUS " Add"))
 	{
-		OpenPopup("ResourceBrowserAddMenu");
-	}
-	if (BeginPopup("ResourceBrowserAddMenu"))
-	{
-		if (MenuItem("Add Material"))
+		if (MenuItem("Asset"))
+		{
+			RegisterAsset();
+		}
+
+		if (MenuItem("Material"))
 		{
 			m_openAddMaterialPopup = true;
 		}
-		if (MenuItem("Add Folder"))
+
+		if (MenuItem("Folder"))
 		{
 			m_openAddFolderPopup = true;
 		}
-		EndPopup();
+
+		EndMenu();
 	}
 
-	Separator();
-
-	if (Button(ICON_LC_SETTINGS " Options"))
+	if (BeginMenu(ICON_LC_SETTINGS " Options"))
 	{
-		OpenPopup("ResourceBrowserOptions");
-	}
+		if (MenuItem("Show resources from all subfolders", nullptr, &m_showAllSubfolders))
+		{
+			EditorConfig::StoreBool("ResourceBrowser.ShowAllSubfolders", m_showAllSubfolders);
+		}
 
-	SameLine();
+		EndMenu();
+	}
 	
 	const std::string typeFilterLabel = m_typeFilter ? ResourceTypeToString(*m_typeFilter) : "All Types";
 	SetNextItemWidth(GetFrameHeight() * 8.0f);
@@ -143,16 +142,6 @@ void ResourceBrowser::RenderToolbar()
 		EndCombo();
 	}
 
-	if (BeginPopup("ResourceBrowserOptions"))
-	{
-		if (Checkbox("Show resources from all subfolders", &m_showAllSubfolders))
-		{
-			EditorConfig::StoreBool("ResourceBrowser.ShowAllSubfolders", m_showAllSubfolders);
-		}
-		EndPopup();
-	}
-
-	SameLine();
 	SearchBar(m_searchFilter, ImVec2(50.0f, GetContentRegionAvail().x));
 }
 
@@ -166,8 +155,6 @@ void ResourceBrowser::RenderImpl()
 	ResourceManager &resManInstance = ResourceManager::GetInstance();
 	
 	// --- Registering Resources ---
-	TextDisabled(std::filesystem::absolute(resManInstance.GetRootDirectory()).string().c_str());
-	Separator();
 	
 	// --- Queued Popup Rendering ---
 	if (m_showUnsupportedPopup)
@@ -397,8 +384,10 @@ void ResourceBrowser::DrawResourceList([[maybe_unused]] const std::vector<const 
 	TextDisabled("Current Path: /%s", m_currentBrowserPath.generic_string().c_str());
 	Separator();
 
-	const auto drawContextMenu = [this]()
-	{
+	const auto drawContextMenu = [&, this]() {
+		if (s_assetPopupActive)
+			return;
+
 		if (BeginPopupContextWindow(
 			"ResourceBrowserContextMenu",
 			ImGuiPopupFlags_MouseButtonRight | ImGuiPopupFlags_NoOpenOverItems))
@@ -407,10 +396,12 @@ void ResourceBrowser::DrawResourceList([[maybe_unused]] const std::vector<const 
 			{
 				m_openAddMaterialPopup = true;
 			}
+
 			if (MenuItem("Add Folder"))
 			{
 				m_openAddFolderPopup = true;
 			}
+
 			EndPopup();
 		}
 	};
@@ -418,6 +409,7 @@ void ResourceBrowser::DrawResourceList([[maybe_unused]] const std::vector<const 
 	if (IsWindowHovered())
 	{
 		GameInput &input = GameInput::Get();
+
 		if (input.MousePressed(Mouse::MB4) && m_directoryHistoryIndex > 0)
 		{
 			--m_directoryHistoryIndex;
@@ -489,8 +481,9 @@ void ResourceBrowser::DrawResourceList([[maybe_unused]] const std::vector<const 
 			bool isNodeOpen = TreeNodeEx(fileLabel.c_str(), ImGuiTreeNodeFlags_SpanAvailWidth);
 			
 			// Right click to remove
-			if (IsItemClicked(ImGuiMouseButton_Right))
+			if (IsItemHovered() && ImGui::IsMouseReleased(ImGuiMouseButton_Right))
 			{
+				std::printf("Right clicked on asset: %s\n", childName.c_str());
 				OpenPopup("RemovePopup");
 				removeNodeName = childName;
 				removeNode = &childNode;
@@ -541,9 +534,13 @@ void ResourceBrowser::DrawResourceList([[maybe_unused]] const std::vector<const 
 		}
 	}
 	
+	s_assetPopupActive = false;
+
 	// Actual removal of asset
 	if (BeginPopup("RemovePopup"))
 	{
+		s_assetPopupActive = true;
+
 		if (MenuItem("Remove Asset"))
 		{
 			if (removeNode != nullptr)
@@ -552,7 +549,8 @@ void ResourceBrowser::DrawResourceList([[maybe_unused]] const std::vector<const 
 				// This check is needed to prevent serializing used resources and then
 				// removing said resources, and then deserializing removed resources.
 				bool canRemove = true;
-				for (const MetaEntry *resource : removeNode->resources)
+				
+				/*for (const MetaEntry *resource : removeNode->resources)
 				{
 					if (resManInstance.GetRef(resource->guid) > 0)
 					{
@@ -560,8 +558,8 @@ void ResourceBrowser::DrawResourceList([[maybe_unused]] const std::vector<const 
 						canRemove = false;
 						break;
 					}
-				}
-				
+				}*/
+
 				if (canRemove)
 				{
 					for (const MetaEntry *resource : removeNode->resources)
@@ -573,6 +571,7 @@ void ResourceBrowser::DrawResourceList([[maybe_unused]] const std::vector<const 
 				}
 			}
 		}
+
 		EndPopup();
 	}
 
@@ -914,7 +913,7 @@ void ResourceBrowser::DrawResourceInspector(const MetaEntry &p_entry)
 
 	ImVec2 windowSize = GetWindowSize();
 	ImVec2 cursorStartPos = GetCursorPos();
-	ImVec2 settingsSize = ImVec2(0, windowSize.y * 0.6f);
+	ImVec2 settingsSize = ImVec2(0, windowSize.y * 0.75f);
 
 	SetNextWindowSizeConstraints(ImVec2(0, 0), ImVec2(FLT_MAX, windowSize.y - 12));
 
@@ -982,9 +981,12 @@ void ResourceBrowser::DrawResourceInspector(const MetaEntry &p_entry)
 	SeparatorText("Preview");
 	SetCursorPosY(cursorStartPos.y + settingsHeight + GetTextLineHeightWithSpacing() / 2);
 
+	// Remove window padding for the preview child window
+	PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
 	BeginChild("Resource Preview");
 	DrawResourcePreview(m_inspectedEntry);
 	EndChild();
+	PopStyleVar();
 }
 
 void ResourceBrowser::DrawMaterialProperties()
