@@ -206,6 +206,11 @@ namespace Droplet::Scene
 		/// @param p_index The new index, clamped to the number of children.
 		/// @throws std::runtime_error if the Node is not a child of this Node.
 		void SetChildIndex(const std::shared_ptr<Node> &p_child, std::size_t p_index);
+
+		/// @brief Moves a child to be after another child in the child order.
+		/// @param p_child A child of this Node.
+		/// @param p_after Another child of this Node, or nullptr to move to the front.
+		void MoveChildAfter(const std::shared_ptr<Node> &p_child, const std::shared_ptr<Node> &p_after);
 		
 		/// @return The ID this prefab instance has in the scene file it was loaded from or last saved to, or 0 if it has none
 		[[nodiscard]] std::uint64_t GetSceneFileID() const noexcept

@@ -72,7 +72,8 @@ void Node::Destroy()
 {
 	if (auto parent = m_parent.lock())
 	{
-		parent->RemoveChild(shared_from_this(), false);
+		parent->RemoveChild(shared_from_this(), false, false);
+		return;
 	}
 	
 	GetScene()->RemoveRoot(shared_from_this());
@@ -428,6 +429,46 @@ void Node::SetChildIndex(const std::shared_ptr<Node> &p_child, std::size_t p_ind
 
 	m_children.erase(it);
 	m_children.insert(m_children.begin() + std::min(p_index, m_children.size()), p_child);
+}
+
+void Node::MoveChildAfter(const std::shared_ptr<Node> &p_child, const std::shared_ptr<Node> &p_after)
+{
+	if (!p_child)
+	{
+		throw std::invalid_argument("Cannot reorder nullptr as a child Node.");
+	}
+
+	if (p_after.get() == p_child.get())
+	{
+		throw std::invalid_argument("Cannot reorder Node '" + p_child->GetName() + "' after itself.");
+	}
+
+	if (p_after)
+	{
+		auto itAfter = std::find(m_children.begin(), m_children.end(), p_after);
+		if (itAfter == m_children.end())
+		{
+			throw std::invalid_argument("Cannot reorder Node '" + p_child->GetName() + "' after Node '" + p_after->GetName() + "': Node is not a child of '" + m_name + "'.");
+		}
+	}
+
+	auto itChild = std::find(m_children.begin(), m_children.end(), p_child);
+	if (itChild == m_children.end())
+	{
+		throw std::runtime_error("Cannot reorder Node '" + p_child->GetName() + "': Node is not a child of '" + m_name + "'.");
+	}
+
+	m_children.erase(itChild);
+
+	if (p_after)
+	{
+		auto itAfter = std::find(m_children.begin(), m_children.end(), p_after);
+		m_children.insert(itAfter + 1, p_child);
+	}
+	else
+	{
+		m_children.insert(m_children.begin(), p_child);
+	}
 }
 
 std::weak_ptr<Component> Node::AttachComponent(const std::string &p_componentType)

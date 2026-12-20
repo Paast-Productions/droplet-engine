@@ -56,6 +56,12 @@ namespace Droplet::Core::JsonIO
 	{
 		ZoneScoped;
 
+		// Create the parent directory if it doesn't exist
+		if (!std::filesystem::exists(p_path))
+		{
+			std::filesystem::create_directories(std::filesystem::path(p_path).parent_path());
+		}
+
 		std::ofstream fileWrite(p_path);
 		if (!fileWrite.is_open())
 		{

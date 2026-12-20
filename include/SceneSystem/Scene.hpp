@@ -336,6 +336,11 @@ namespace Droplet::Scene
     	
     	const std::vector<Common::LightData> &GetLights() const;
 
+		/// @brief Moves a root Node to a position after another root Node in the Scene's root Node collection.
+		/// @param p_node The root Node to move.
+		/// @param p_after The root Node after which p_node should be placed. If p_after is nullptr, p_node is moved to the front of the root Node collection.
+		void MoveRootAfter(const std::shared_ptr<Node> &p_node, const std::shared_ptr<Node> &p_after);
+
     private:
 		friend class SceneManager;
 		friend class SceneSerializer;

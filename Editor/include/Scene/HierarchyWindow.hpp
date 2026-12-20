@@ -160,6 +160,10 @@ namespace Droplet
             /// @brief Node that is being renamed in the rename popup.
             std::weak_ptr<Droplet::Scene::Node> m_renameTarget;
 
+			/// @brief Node that should be replaced with a prefab after hierarchy traversal.
+            std::weak_ptr<Droplet::Scene::Node> m_nodeToReplaceWithPrefab;
+			bool m_replaceWithPrefabRequested = false;
+
             /// @brief Whether the rename popup should be opened after hierarchy traversal.
             bool m_renameRequested = false;
 

@@ -609,6 +609,34 @@ const std::vector<Droplet::Common::LightData> &Scene::GetLights() const
     return m_lights;
 }
 
+void Scene::MoveRootAfter(const std::shared_ptr<Node> &p_node, const std::shared_ptr<Node> &p_after)
+{
+    auto itNode = std::find(m_roots.begin(), m_roots.end(), p_node);
+    if (itNode == m_roots.end())
+    {
+        throw std::runtime_error("Cannot move Node '" + p_node->GetName() + "': Node is not a root of this Scene.");
+    }
+
+    if (p_after == nullptr)
+    {
+        m_roots.erase(itNode);
+        m_roots.insert(m_roots.begin(), p_node);
+        return;
+	}
+
+    auto itAfter = std::find(m_roots.begin(), m_roots.end(), p_after);
+    if (itAfter == m_roots.end())
+    {
+        throw std::runtime_error("Cannot move Node '" + p_node->GetName() + "': After node is not a root of this Scene.");
+    }
+
+	m_roots.erase(itNode);
+    // If the node being moved was before the "after" node, we need to adjust the iterator to account for the removal
+    if (itNode < itAfter)
+        --itAfter;
+	m_roots.insert(itAfter + 1, p_node);
+}
+
 void Scene::RegisterNodeRecursive(const std::shared_ptr<Node> &p_node)
 {
     if (!p_node)

@@ -614,6 +614,94 @@ void HierarchyWindow::RenderImpl()
 		m_pasteParent.reset();
     }
 
+    if (!m_nodeToReplaceWithPrefab.expired())
+    {
+		auto node = m_nodeToReplaceWithPrefab.lock();
+
+		if (m_replaceWithPrefabRequested)
+        {
+            ImGui::OpenPopup("Replace with Prefab");
+			m_replaceWithPrefabRequested = false;
+	    }
+
+        if (ImGui::BeginPopupModal("Replace with Prefab", nullptr, ImGuiWindowFlags_AlwaysAutoResize))
+        {
+			static std::string s_prefabFilter = "";
+            ImGui::SetNextItemWidth(ImGui::GetContentRegionAvail().x);
+            ImGui::InputTextWithHint("##Filter", "Search", &s_prefabFilter, ImGuiInputTextFlags_AutoSelectAll);
+            std::transform(s_prefabFilter.begin(), s_prefabFilter.end(), s_prefabFilter.begin(), ::tolower);
+
+			std::vector<std::string> prefabFiles;
+
+			// Fetch all prefab files from the Prefabs directory recursively
+			const std::filesystem::path prefabsDirectory = ROOT_PATH "/GameData/Prefabs";
+            for (const auto &entry : std::filesystem::recursive_directory_iterator(prefabsDirectory))
+            {
+                if (!entry.is_regular_file())
+					continue;
+
+                if (entry.path().extension() != ".json")
+					continue;
+
+                prefabFiles.push_back(entry.path().filename().string());
+			}
+
+            for (const auto &prefab : prefabFiles)
+            { 
+                if (!s_prefabFilter.empty())
+                {
+                    std::string lowerName = prefab;
+                    std::transform(lowerName.begin(), lowerName.end(), lowerName.begin(), ::tolower);
+
+                    if (lowerName.find(s_prefabFilter) == std::string::npos)
+                    {
+                        continue;
+                    }
+                }
+
+                if (ImGui::Selectable(prefab.c_str()))
+                {
+					// Create the prefab
+					auto prefabNode = scene->LoadNodeFromFile(prefab);
+                    
+                    if (auto parent = node->GetParent().lock())
+                    {
+					    // Place it in the hierarchy where the node being replaced is
+					    parent->AddChild(prefabNode);
+					    parent->MoveChildAfter(prefabNode, node);
+					}
+                    else
+                    {
+						// Move the prefab to the root index after the node being replaced
+						scene->MoveRootAfter(prefabNode, node);
+                    }
+
+                    // Move it to the position of the node being replaced
+					auto &newTrans = prefabNode->GetTransform();
+					auto &oldTrans = node->GetTransform();
+
+					newTrans.SetPosition(oldTrans.GetPosition());
+					newTrans.SetRotation(oldTrans.GetRotation());
+
+					bool selectNewNode = m_editorContext->GetInteractionState().IsNodeSelected(node);
+                    
+					// Remove the node being replaced
+					node->Destroy();
+
+                    if (selectNewNode)
+                    {
+                        m_editorContext->GetInteractionState().SelectNode(prefabNode);
+					}
+
+                    m_nodeToReplaceWithPrefab.reset();
+                    ImGui::CloseCurrentPopup();
+				}
+            }
+
+            ImGui::EndPopup();
+		}
+	}
+    
     DrawRenamePopup();
 }
 
@@ -1413,6 +1501,12 @@ void HierarchyWindow::DrawNodeContextMenu(const std::weak_ptr<Droplet::Scene::No
         const std::string filePath = (prefabDirectory / (p_node.lock()->GetName() + ".json")).string();
         m_editorContext->SaveNode(filePath, *p_node.lock().get());
     }
+
+    if (ImGui::MenuItem("Replace with Prefab"))
+    {
+		m_nodeToReplaceWithPrefab = p_node;
+		m_replaceWithPrefabRequested = true;
+	}
 }
 
 void HierarchyWindow::DuplicateNodes(Droplet::Scene::Scene &p_scene)
