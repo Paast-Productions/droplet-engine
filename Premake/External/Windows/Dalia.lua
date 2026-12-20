@@ -11,25 +11,45 @@ project "Dalia"
 
     kind "Utility"
     dependson { "tracy" }
+	
+	local tracyState = _OPTIONS["tracy"] or "on"
+	local daliaProfile = tracyState == "on" and not _OPTIONS["game"] and "ON" or "OFF"
 
-    local cmakeCommonFlags = " -DCMAKE_INSTALL_PREFIX=" .. installDirectory ..
+    local tracyOnDemand = "on"
+    local tracyFibers = "on"
+    
+	if _OPTIONS["tracy-features"] ~= nil then
+        tracyOnDemand = "off"
+        tracyFibers = "off"
+		if _OPTIONS["tracy-features"] ~= "none" then
+			for name in string.gmatch(_OPTIONS["tracy-features"], "[^,%s]+") do
+                if name == "on-demand" then
+                    tracyOnDemand = "on"
+                elseif name == "fibers" then
+                    tracyFibers = "on"
+                end
+			end
+		end
+	end
+
+    -- convert to capitalized form for CMake
+    tracyState = tracyState:upper()
+    tracyOnDemand = tracyOnDemand:upper()
+    tracyFibers = tracyFibers:upper()
+
+    local cmakeCommonFlags =
+    " -DCMAKE_INSTALL_PREFIX=" .. installDirectory ..
     " -DDALIA_BUILD_STUDIO=OFF" ..
     " -DDALIA_BUILD_SANDBOX=OFF" ..
-    " -DDALIA_BUILD_TESTS=OFF"
-    
-    if _OPTIONS["game"] then
+    " -DDALIA_BUILD_TESTS=OFF" ..
+    " -DTRACY_ENABLE=" .. tracyState ..
+    " -DTRACY_ON_DEMAND=" .. tracyOnDemand ..
+    " -DTRACY_FIBERS=" .. tracyFibers ..
+    " -DDALIA_PROFILE_ENABLE=" .. daliaProfile
+
+    if tracyState == "ON" then
         cmakeCommonFlags = cmakeCommonFlags ..
-        " -DDALIA_PROFILE_ENABLE=OFF" ..
-        " -DTRACY_ENABLE=OFF" ..
-        " -DTRACY_ON_DEMAND=OFF" ..
-        " -DTRACY_FIBERS=OFF"
-    else
-        cmakeCommonFlags = cmakeCommonFlags ..
-        " -DDALIA_PROFILE_ENABLE=ON" ..
-        " -DDALIA_TRACY_INCLUDE_DIR=" .. tracyIncludeDir ..
-        " -DTRACY_ENABLE=ON" ..
-        " -DTRACY_ON_DEMAND=ON" ..
-        " -DTRACY_FIBERS=ON"
+        " -DDALIA_TRACY_INCLUDE_DIR=" .. tracyIncludeDir
     end
 
     filter "configurations:release or deploy"
