@@ -24,7 +24,6 @@
 #include <SceneSystem/SceneManager.hpp>
 #include <GameInput.hpp>
 #include <Audio/AudioSystem.hpp>
-#include <SceneSystem/Items/ItemRegistry.hpp>
 
 namespace Droplet
 {
@@ -108,20 +107,10 @@ namespace Droplet
 		StaticResourceHandle<ShaderResource> m_defaultFragmentShader; ///< Base.FS, kept loaded
 		std::unordered_map<GUID, StaticResourceHandle<ShaderResource>> m_requestedShaders; ///< shaders loaded for the renderer (e.g. editor overrides)
 
-       /// @brief Registry containing the game's registered item definitions.
-       Game::ItemRegistry m_itemRegistry; // HACK: Game systems do not go in Engine, this would work as a behaviour
-
 		/// @brief The scenemanager instance, should only be one.
 		Scene::SceneManager m_sceneManager;
 
 		/// @brief A list of event listeners that will be called when an SDL event is polled.
 		std::vector<EventListener> m_eventListeners;
-		
-
-		/// @brief Registers all behaviours owned by the engine.
-		void RegisterBehaviours();
-
-       /// @brief Registers all components owned by the engine.
-       void RegisterComponents();
     };
 }

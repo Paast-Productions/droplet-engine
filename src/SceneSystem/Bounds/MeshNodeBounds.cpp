@@ -1,5 +1,5 @@
 #include "SceneSystem/Bounds/MeshNodeBounds.hpp"
-#include <SceneSystem/Components/MeshComponent.hpp>
+#include <SceneSystem/Components/Render/MeshComponent.hpp>
 #include <Math/Bounds/Conversion.hpp>
 #include <resource/types/MeshResource.hpp>
 #include <Math/Bounds/MeshBVH.hpp>

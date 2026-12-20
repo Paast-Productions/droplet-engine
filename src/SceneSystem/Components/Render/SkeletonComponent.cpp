@@ -1,4 +1,4 @@
-#include <SceneSystem/Components/SkeletonComponent.hpp>
+#include <SceneSystem/Components/Render/SkeletonComponent.hpp>
 
 #include <Editor/ResourceSlot.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>

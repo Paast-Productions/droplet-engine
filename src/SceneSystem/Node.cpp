@@ -4,13 +4,10 @@
 #include "Component.hpp"
 #include "ComponentFactory.hpp"
 #include <SceneSystem/Bounds/DefaultNodeBounds.hpp>
-#include <SceneSystem/Components/AudioPlayerComponent.hpp>
-#include <SceneSystem/Components/AudioEmitterComponent.hpp>
-#include <SceneSystem/Components/HazardComponent.hpp>
-#include <SceneSystem/Components/HealthComponent.hpp>
-#include <SceneSystem/Components/PlayerComponent.hpp>
-#include <SceneSystem/Components/UIElementComponent.hpp>
-#include <SceneSystem/Components/UIComponents/UIButtonComponent.hpp>
+#include <SceneSystem/Components/Audio/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/Audio/AudioEmitterComponent.hpp>
+#include <SceneSystem/Components/UI/UIElementComponent.hpp>
+#include <SceneSystem/Components/UI/UIButtonComponent.hpp>
 #include <SceneSystem/Bounds/NodeBounds.hpp>
 #include <Common/RenderData.hpp>
 
@@ -940,24 +937,6 @@ std::shared_ptr<ScriptComponent> Node::GetScriptComponent(const std::string &p_s
 		}
 	}
 	return nullptr;
-}
-
-std::shared_ptr<HealthComponent> Node::GetHealthComponent()
-{
-	const auto components = GetComponents<HealthComponent>();
-	return components.empty() ? nullptr : components.front();
-}
-
-std::shared_ptr<PlayerComponent> Node::GetPlayerComponent()
-{
-	const auto components = GetComponents<PlayerComponent>();
-	return components.empty() ? nullptr : components.front();
-}
-
-std::shared_ptr<HazardComponent> Node::GetHazardComponent()
-{
-	const auto components = GetComponents<HazardComponent>();
-	return components.empty() ? nullptr : components.front();
 }
 
 std::shared_ptr<UIElementComponent> Droplet::Scene::Node::GetUIElementComponent()

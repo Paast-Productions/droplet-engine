@@ -40,13 +40,12 @@ namespace Droplet::Scene
 	class Scene;
 	class SceneSerializer;
 	class ScriptComponent;
-	class HealthComponent;
-	class PlayerComponent;
-	class HazardComponent;
 	class AudioEmitterComponent;
 	class AudioPlayerComponent;
 	class UIElementComponent;
 	class UIButtonComponent;
+
+
 	/// @brief Represents a game object in a scene hierarchy.
 	///
 	/// A Node can contain child Nodes and Components and has a local
@@ -475,19 +474,6 @@ namespace Droplet::Scene
 		}
 
 		[[nodiscard]] std::shared_ptr<ScriptComponent> GetScriptComponent(const std::string &p_scriptName);
-
-		/// @brief Gets the HealthComponent attached to this Node.
-		/// @return The HealthComponent, or nullptr if none is attached.
-		[[nodiscard]] std::shared_ptr<HealthComponent> GetHealthComponent();
-
-
-		/// @brief Gets the PlayerComponent attached to this Node.
-		/// @return The PlayerComponent, or nullptr if none is attached.
-		[[nodiscard]] std::shared_ptr<PlayerComponent> GetPlayerComponent();
-		
-		/// @brief Gets the HazardComponent attached to this Node.
-		/// @return The HazardComponent, or nullptr if none is attached.
-		[[nodiscard]] std::shared_ptr<HazardComponent> GetHazardComponent();
 
 		[[nodiscard]] std::shared_ptr<UIElementComponent> GetUIElementComponent();
 

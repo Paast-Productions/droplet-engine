@@ -1,39 +1,26 @@
 #include "Engine.hpp"
 
+#include <algorithm>
+#include <cstddef>
+#include <ranges>
+
 #include <tracy/public/tracy/Tracy.hpp>
 #include <Jolt/Jolt.h>
 #include <Jolt/RegisterTypes.h>
 #include <Jolt/Core/Factory.h>
 #include <Jolt/Core/IssueReporting.h>
-#include <algorithm>
-#include <cstddef>
-#include <ranges>
-#include <SceneSystem/Items/BaseItems.hpp>
 
-#include <SceneSystem/ComponentRegistry.hpp>
-#include <SceneSystem/BehaviourRegistry.hpp>
-#include <SceneSystem/Behaviours/ScriptBehaviour.hpp>
-#include <RegisterGame.hpp>
-#include <RegisterEngine.hpp>
 #include <Time.hpp>
-#include <Resource/IO/AudioFormat.hpp>
-#include <SceneSystem/Components/MeshComponent.hpp>
-#include <SceneSystem/Components/SkeletonComponent.hpp>
-#include <SceneSystem/Components/ScriptComponent.hpp>
-#include <SceneSystem/Components/AudioEmitterComponent.hpp>
-#include <SceneSystem/Components/AudioListenerComponent.hpp>
-#include <SceneSystem/Components/PhysicsComponent.hpp>
-#include <SceneSystem/Components/CameraComponent.hpp>
-#include <SceneSystem/Components/PlayerComponent.hpp>
-#include <SceneSystem/Components/TriggerComponent.hpp>
-#include <SceneSystem/Components/DamageComponent.hpp>
-#include <SceneSystem/Components/HealthComponent.hpp>
-#include <SceneSystem/Behaviours/PlayerBehaviour.hpp>
-#include <Graphics/Debug/DebugDraw.hpp>
-
 #include "FontTexturePacking.hpp"
 #include "ResourceBridge/ResourceTransfer.hpp"
+#include <Resource/IO/AudioFormat.hpp>
 #include <Compute/ComputeSystem.hpp>
+#include <Graphics/Debug/DebugDraw.hpp>
+
+#include <RegisterGame.hpp>
+#include <RegisterEngine.hpp>
+
+#include <SceneSystem/Behaviours/ScriptBehaviour.hpp>
 
 using namespace Droplet;
 
@@ -377,10 +364,6 @@ Engine::Engine(EngineConfig p_config)
     resManInstance.RegisterResourceType<MaterialResource>();
     resManInstance.RegisterResourceType<FontResource>();
     // Don't register SoundResource for now /Arvid
-
-    // Register base items and set the item registry for the scene manager
-    Game::RegisterBaseItems(m_itemRegistry);
-    m_sceneManager.SetItemRegistry(&m_itemRegistry);
 
     // Register engine behaviours
     Droplet::RegisterEngineBehaviours();

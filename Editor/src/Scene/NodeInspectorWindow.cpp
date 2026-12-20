@@ -6,10 +6,10 @@
 #include <Editor/ImGuiUtils.hpp>
 #include <EditorConfig.hpp>
 #include <TransformSnapping.hpp>
-#include <SceneSystem/Components/CameraComponent.hpp>
+#include <SceneSystem/Components/Render/CameraComponent.hpp>
 #include <SceneSystem/Components/ScriptComponent.hpp>
-#include <SceneSystem/Components/AudioPlayerComponent.hpp>
-#include <SceneSystem/Components/AudioEmitterComponent.hpp>
+#include <SceneSystem/Components/Audio/AudioPlayerComponent.hpp>
+#include <SceneSystem/Components/Audio/AudioEmitterComponent.hpp>
 #include <Editor/DragDropFields.hpp>
 #include <cmath>
 

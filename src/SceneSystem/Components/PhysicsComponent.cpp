@@ -13,7 +13,7 @@
 #include <Jolt/Physics/Collision/Shape/StaticCompoundShape.h>
 #include <Jolt/Physics/Character/Character.h>
 #include <Jolt/Physics/Body/BodyCreationSettings.h>
-#include <SceneSystem/Components/MeshComponent.hpp>
+#include <SceneSystem/Components/Render/MeshComponent.hpp>
 #include <Jolt/Physics/Collision/Shape/RotatedTranslatedShape.h>
 #include <Jolt/Physics/Collision/Shape/ScaledShape.h>
 #include <SceneSystem/Physics/MeshColliderManager.hpp>

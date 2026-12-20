@@ -1,4 +1,4 @@
-#include "CameraComponent.hpp"
+#include "Render/CameraComponent.hpp"
 
 #include <SceneSystem/Scene.hpp>
 #include <SceneSystem/Node.hpp>

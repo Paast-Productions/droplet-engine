@@ -1,4 +1,4 @@
-#include "ParticleEmitterComponent.hpp"
+#include "Render/ParticleEmitterComponent.hpp"
 
 #include <SceneSystem/Node.hpp>
 #include <SceneSystem/Scene.hpp>

@@ -1,4 +1,4 @@
-#include "TextComponent.hpp"
+#include "Render/TextComponent.hpp"
 
 #include <Resource/ResourceManager.hpp>
 #include <Engine/EngineFlags.hpp>

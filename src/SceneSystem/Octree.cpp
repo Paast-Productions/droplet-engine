@@ -14,7 +14,7 @@
 #include <tracy/public/tracy/Tracy.hpp>
 #include <Graphics/Debug/DebugDraw.hpp>
 #include <GameInput.hpp>
-#include <SceneSystem/Components/MeshComponent.hpp>
+#include <SceneSystem/Components/Render/MeshComponent.hpp>
 
 using namespace Droplet::Core;
 using namespace Droplet::Math;
