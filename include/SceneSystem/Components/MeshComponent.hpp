@@ -30,6 +30,7 @@ namespace Droplet::Scene
         /// @brief Gets the type name of the component.
         /// @return The type name of the component.
         [[nodiscard]] std::string_view GetTypeName() const override { return "MeshComponent"; }
+		[[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_BOX; }
 
         /// @brief Getter-function for Mesh Resource
         /// @returns Resource Handle to a Mesh Resource

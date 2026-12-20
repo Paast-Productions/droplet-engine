@@ -16,6 +16,8 @@ namespace Droplet::Scene
         
         std::string_view GetTypeName() const override { return "TriggerComponent"; }
 
+        [[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_SQUARE_DASHED; }
+
 		[[nodiscard]] CollisionLayer GetCollisionLayerMask() const { return m_collisionLayerMask; }
 		void SetCollisionLayerMask(CollisionLayer p_mask) { m_collisionLayerMask = p_mask; }
         

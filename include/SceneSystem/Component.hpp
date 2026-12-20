@@ -52,6 +52,9 @@ namespace Droplet::Scene
         /// @return The type name of the component.
         virtual std::string_view GetTypeName() const = 0;
 
+		/// @brief Gets the icon associated with the component type.
+        virtual std::string_view GetIcon() const { return ""; }
+
 		/// @brief Called when the Component is constructed.
         void Construct();
 

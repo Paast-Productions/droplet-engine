@@ -82,6 +82,11 @@ namespace Droplet::Scene
 		PhysicsComponent() = default;
 		/// @brief Destructs the physics component by removing and destroying the physics body
 		~PhysicsComponent() override;
+		
+		/// @brief Gets the type name of the component.
+		/// @return The type name of the component.
+		std::string_view GetTypeName() const override { return "PhysicsComponent"; }
+		[[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_ROCKET; }
 
 		/// @brief Initializes the PhysicsComponent
 		/// @param p_physics The Physics instance of the Scene where this component exists
@@ -102,10 +107,6 @@ namespace Droplet::Scene
 		/// @param p_otherNode The Node owning the other body
 		/// @param p_info Empty collision information, see Physics::CollisionInfo
 		virtual void OnCollisionExit(std::shared_ptr<Node> p_otherNode, const Physics::CollisionInfo &p_info);
-		
-		/// @brief Gets the type name of the component.
-		/// @return The type name of the component.
-		std::string_view GetTypeName() const override { return "PhysicsComponent"; }
 		
 		// ---------- Set colliders ----------
 		

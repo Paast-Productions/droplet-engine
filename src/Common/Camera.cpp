@@ -70,6 +70,11 @@ void Camera::SetOrientation(glm::vec3 p_fwd,
 	UpdateCameraVectors();
 }
 
+glm::quat Camera::GetOrientation() const
+{
+	return glm::quatLookAt(glm::normalize(m_forward), glm::normalize(m_up));
+}
+
 void Camera::UpdateCameraVectors()
 {
 	m_forward = glm::normalize(m_forward);

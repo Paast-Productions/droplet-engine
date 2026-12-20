@@ -16,6 +16,7 @@ namespace Droplet::Scene
 	    ~AudioPlayerComponent() override;
 	    
 		[[nodiscard]] std::string_view GetTypeName() const override { return "AudioPlayerComponent"; }
+		[[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_VOLUME_2; }
 		const std::string GetName() { return m_soundName; }
 	    
 		// --- State Control ---

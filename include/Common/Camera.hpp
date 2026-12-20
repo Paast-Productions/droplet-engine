@@ -51,6 +51,8 @@ namespace Droplet::Common
 		/// @brief Get the camera position
 		/// @returns glm::vec3 camera position
 		[[nodiscard]] glm::vec3 GetPosition() const { return m_position; }
+
+		[[nodiscard]] glm::quat GetOrientation() const;
 		
 		/// @brief Get the vector of the direction the camera is facing
 		/// @returns glm::vec3 Vector of which the camera is facing 

@@ -75,6 +75,8 @@ namespace Droplet
             /// @param p_node The node to draw.
             void DrawNode(const std::weak_ptr<Droplet::Scene::Node> &p_node);
 
+			void DrawNodeContextMenu(const std::weak_ptr<Droplet::Scene::Node> &p_node);
+
             /// @brief Creates copies of the nodes in m_nodesToDuplicate and selects them.
             ///
             /// Each copy is placed under the same parent as its original, or stays a root if the original is a root.

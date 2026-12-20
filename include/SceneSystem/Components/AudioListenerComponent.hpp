@@ -11,6 +11,7 @@ namespace Droplet::Scene
 	    ~AudioListenerComponent() override;
 	    
 		[[nodiscard]] std::string_view GetTypeName() const override { return "AudioListenerComponent"; }
+		[[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_EAR; }
 
 	    // --- Setters ---
 	    Audio::ListenerID GetListenerId() const { return m_listenerId; }

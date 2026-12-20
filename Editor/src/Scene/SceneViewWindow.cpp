@@ -277,8 +277,9 @@ void SceneViewWindow::InitImpl()
 
 	EditorCamera &camera = m_editorContext->GetEditorCamera();
 
-	m_cameraPivotRadius = EditorConfig::LoadFloat("Editor.CameraPivotRadius", 8.0f);
-	m_cameraPivot = camera.GetPosition() + camera.GetForward() * m_cameraPivotRadius;
+	camera.SetPivotRadius(EditorConfig::LoadFloat("Editor.CameraPivotRadius", 8.0f));
+	camera.SetPivot(camera.GetPosition() + camera.GetForward() * camera.GetPivotRadius());
+
 	m_useEditorCameraInPlayMode = EditorConfig::LoadBool("Editor.UseEditorCameraInPlayMode", false);
 	
 	Engine& engine = m_editorContext->GetEngine();
@@ -384,8 +385,8 @@ void SceneViewWindow::RenderToolbar()
 			if (ImGui::Button("Save Snap"))
 			{
 				m_cameraSnapDir = m_editorContext->GetEditorCamera().GetForward();
-				m_cameraSnapPos = m_cameraPivot;
-				m_cameraSnapRadius = m_cameraPivotRadius;
+				m_cameraSnapPos = m_editorContext->GetEditorCamera().GetPivot();
+				m_cameraSnapRadius = m_editorContext->GetEditorCamera().GetPivotRadius();
 				EditorConfig::StoreVec3("CameraSnap.Position", m_cameraSnapPos);
 				EditorConfig::StoreVec3("CameraSnap.Direction", m_cameraSnapDir);
 				EditorConfig::StoreFloat("CameraSnap.Radius", m_cameraSnapRadius);
@@ -677,7 +678,7 @@ void SceneViewWindow::RenderEditorView()
 
 						const glm::vec3 position = hit.didHit
 							? hit.point
-							: viewRay.pos + viewRay.dir * m_cameraPivotRadius;
+							: viewRay.pos + viewRay.dir * m_editorContext->GetEditorCamera().GetPivotRadius();
 
 						if (m_prefabPreviewNode && m_prefabPreviewScene.lock() != scene)
 						{
@@ -855,7 +856,7 @@ void SceneViewWindow::RenderEditorView()
 			}
 			else
 			{
-				putPos = viewRay.pos + viewRay.dir * m_cameraPivotRadius; // Arbitrary distance if no hit
+				putPos = viewRay.pos + viewRay.dir * m_editorContext->GetEditorCamera().GetPivotRadius(); // Arbitrary distance if no hit
 			}
 
 			for (const auto &node : interactionState.GetSelectedRootNodes())
@@ -1080,7 +1081,9 @@ void SceneViewWindow::RenderEditorView()
 	}
 	else
 	{
-		m_cameraPivot = m_editorContext->GetEditorCamera().GetPosition() + m_editorContext->GetEditorCamera().GetForward() * m_cameraPivotRadius;
+		auto &cam = m_editorContext->GetEditorCamera();
+		cam.SetPivot(cam.GetPosition() + cam.GetForward() * cam.GetPivotRadius());
+
 		m_cameraDrag = CameraDrag::None;
 	}
 
@@ -1647,7 +1650,7 @@ void SceneViewWindow::RenderImGuizmo(ImVec2 p_sceneViewMin, ImVec2 p_sceneViewMa
 		glm::mat4 editedView = camViewMat;
 		ImGuizmo::ViewManipulate(
 			&editedView[0][0],
-			m_cameraPivotRadius, 
+			m_editorContext->GetEditorCamera().GetPivotRadius(),
 			viewGizmoPos, 
 			ImVec2(viewGizmoSize, viewGizmoSize), 
 			0x10101010
@@ -1776,10 +1779,10 @@ void SceneViewWindow::ProcessCameraControls(float p_viewWidth)
 		// Pan in the plane perpendicular to the camera's forward direction
 		if (p_viewWidth > 0.0f && m_skipMouseDeltas == 0)
 		{
-			const float worldPerPixel = 2.0f * m_cameraPivotRadius * std::tan(glm::radians(camera.GetFOV()) * 0.5f) / p_viewWidth;
+			const float worldPerPixel = 2.0f *camera.GetPivotRadius() * std::tan(glm::radians(camera.GetFOV()) * 0.5f) / p_viewWidth;
 			const glm::vec3 offset = (-camera.GetRight() * io.MouseDelta.x + camera.GetUp() * io.MouseDelta.y) * (worldPerPixel * C_PAN_SENSITIVITY);
 
-			SetCameraPivot(m_cameraPivot + offset, m_cameraPivotRadius);
+			SetCameraPivot(camera.GetPivot() + offset, camera.GetPivotRadius());
 			ApplyCameraPivot();
 			s_drawPivotTimer = 0.5f;
 			m_wrapMouse = true;
@@ -1792,15 +1795,15 @@ void SceneViewWindow::ProcessCameraControls(float p_viewWidth)
 		if (input.KeyHeld(Key::KeyLALT) || input.MouseHeld(Mouse::MB4))
 		{
 			// Move along camera view direction, leaving the pivot radius unchanged.
-			float step = io.MouseWheel * m_cameraPivotRadius * C_SCROLL_STEP;
-			SetCameraPivot(m_cameraPivot + (camera.GetForward() * step), m_cameraPivotRadius);
+			float step = io.MouseWheel * camera.GetPivotRadius() * C_SCROLL_STEP;
+			SetCameraPivot(camera.GetPivot() + (camera.GetForward() * step), camera.GetPivotRadius());
 			ApplyCameraPivot();
 		}
 		else
 		{
 			// Zoom towards the pivot by changing the pivot radius
 			float step = 1.0f - (io.MouseWheel * C_SCROLL_STEP);
-			SetCameraPivot(m_cameraPivot, m_cameraPivotRadius * step);
+			SetCameraPivot(camera.GetPivot(), camera.GetPivotRadius() * step);
 			ApplyCameraPivot();
 		}
 
@@ -1816,31 +1819,37 @@ void SceneViewWindow::ProcessCameraControls(float p_viewWidth)
 
 void SceneViewWindow::SetCameraPivot(const glm::vec3 &p_pivot, float p_radius)
 {
-	m_cameraPivot = p_pivot;
-	m_cameraPivotRadius = p_radius;
+	auto &camera = m_editorContext->GetEditorCamera();
+
+	camera.SetPivot(p_pivot);
+	camera.SetPivotRadius(p_radius);
 
 	// Save camera pivot radius
-	EditorConfig::StoreFloat("Editor.CameraPivotRadius", m_cameraPivotRadius);
+	EditorConfig::StoreFloat("Editor.CameraPivotRadius", p_radius);
 }
 
 void SceneViewWindow::SetCameraPivotPoint(const glm::vec3 &p_pivot)
 {
-	SetCameraPivot(p_pivot, m_cameraPivotRadius);
+	auto &camera = m_editorContext->GetEditorCamera();
+	SetCameraPivot(p_pivot, camera.GetPivotRadius());
 }
 
 void SceneViewWindow::ApplyCameraPivot()
 {
 	// Update the camera position to maintain the same distance from the pivot point
-	m_editorContext->GetEditorCamera().SetPosition(m_cameraPivot - m_editorContext->GetEditorCamera().GetForward() * m_cameraPivotRadius);
+	auto &camera = m_editorContext->GetEditorCamera();
+	camera.SetPosition(camera.GetPivot() - camera.GetForward() * camera.GetPivotRadius());
 }
 
 void SceneViewWindow::DrawCameraPivot() const
 {
-	Math::Sphere pivotSphere(m_cameraPivot, 0.03f);
+	glm::vec3 pivot = m_editorContext->GetEditorCamera().GetPivot();
+
+	Math::Sphere pivotSphere(pivot, 0.03f);
 	DebugDraw::DrawSphere(pivotSphere, glm::vec4(1), 2);
-	DebugDraw::DrawLine(m_cameraPivot - glm::vec3(0.1f, 0.0f, 0.0f), m_cameraPivot + glm::vec3(0.1f, 0.0f, 0.0f), glm::vec4(1, 0, 0, 1), false);
-	DebugDraw::DrawLine(m_cameraPivot - glm::vec3(0.0f, 0.1f, 0.0f), m_cameraPivot + glm::vec3(0.0f, 0.1f, 0.0f), glm::vec4(0, 1, 0, 1), false);
-	DebugDraw::DrawLine(m_cameraPivot - glm::vec3(0.0f, 0.0f, 0.1f), m_cameraPivot + glm::vec3(0.0f, 0.0f, 0.1f), glm::vec4(0, 0, 1, 1), false);
+	DebugDraw::DrawLine(pivot - glm::vec3(0.1f, 0.0f, 0.0f), pivot + glm::vec3(0.1f, 0.0f, 0.0f), glm::vec4(1, 0, 0, 1), false);
+	DebugDraw::DrawLine(pivot - glm::vec3(0.0f, 0.1f, 0.0f), pivot + glm::vec3(0.0f, 0.1f, 0.0f), glm::vec4(0, 1, 0, 1), false);
+	DebugDraw::DrawLine(pivot - glm::vec3(0.0f, 0.0f, 0.1f), pivot + glm::vec3(0.0f, 0.0f, 0.1f), glm::vec4(0, 0, 1, 1), false);
 }
 
 bool SceneViewWindow::HandleResourceDrop(const ImVec2 &p_imageMin, const ImVec2 &p_imageMax)
@@ -1908,7 +1917,7 @@ bool SceneViewWindow::HandleResourceDrop(const ImVec2 &p_imageMin, const ImVec2 
 					{
 						const glm::vec3 position = hit.didHit
 							? hit.point
-							: viewRay.pos + viewRay.dir * m_cameraPivotRadius;
+							: viewRay.pos + viewRay.dir * m_editorContext->GetEditorCamera().GetPivotRadius();
 
 						if (!m_prefabPreviewNode)
 						{

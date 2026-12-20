@@ -135,6 +135,7 @@ namespace Droplet::Scene
 		ParticleEmitterComponent();
 
 		[[nodiscard]] std::string_view GetTypeName() const override { return "ParticleEmitterComponent"; }
+		[[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_SPARKLES; }
 		[[nodiscard]] bool HasBoundsOverride() const override { return true; }
 		[[nodiscard]] const NodeBounds *GetBounds() const override { return &m_bounds; }
 
