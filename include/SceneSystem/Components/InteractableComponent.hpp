@@ -11,6 +11,7 @@ namespace Droplet::Scene
         InteractableComponent() = default;
 
         std::string_view GetTypeName() const override { return "InteractableComponent"; }
+		[[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_HAND; }
 
         /// @brief Invokes the OnTrigger function in the owner's script.
         /// @param p_interactingNode The node interacting with this node.

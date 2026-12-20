@@ -13,10 +13,8 @@ namespace Droplet::Scene
     public:
         /// @brief Gets the component's registered type name.
         /// @return The type name of the component.
-        [[nodiscard]] std::string_view GetTypeName() const override
-        {
-            return "HealthComponent";
-        }
+        [[nodiscard]] std::string_view GetTypeName() const override { return "HealthComponent"; }
+		[[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_HEART; }
 
         /// @brief Gets the node's current health.
         /// @return The current health value.

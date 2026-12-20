@@ -20,6 +20,7 @@ namespace Droplet::Scene
         ~CollectibleTypeComponent() = default;
 
         std::string_view GetTypeName() const override { return "CollectibleTypeComponent"; }
+		[[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_GIFT; }
 
         void SetCollectibleType(CollectibleType p_collectibleType);
 		[[nodiscard]] CollectibleType GetCollectibleType() const;

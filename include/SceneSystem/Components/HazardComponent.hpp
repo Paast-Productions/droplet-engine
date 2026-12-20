@@ -10,6 +10,7 @@ namespace Droplet::Scene
         HazardComponent() = default;
         
         std::string_view GetTypeName() const override { return "HazardComponent"; }
+		[[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_HEART_CRACK; }
         
         /// @brief Gets the amount of damage per second
         /// @return The amount of damage
