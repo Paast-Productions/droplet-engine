@@ -1181,12 +1181,16 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
         ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImGui::GetStyleColorVec4(ImGuiCol_FrameBgHovered));
         ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImGui::GetStyleColorVec4(ImGuiCol_FrameBgActive));
 
+		// Reduce button inner padding to center the check icon better
+		ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(0.0f, 0.0f));
+
         if (ImGui::Button(active ? ICON_LC_CHECK "##Active" : "##Active", ImVec2(activeButtonSize, activeButtonSize)))
         {
             m_editorContext->GetUndoRecorder().RecordNodeBeforeChange(p_node.lock());
             p_node.lock()->SetActiveSelf(!active);
         }
 
+        ImGui::PopStyleVar();
         ImGui::PopStyleColor(3);
         ImGui::PopID();
         ImGui::SetCursorScreenPos(restoreCursorPos);
