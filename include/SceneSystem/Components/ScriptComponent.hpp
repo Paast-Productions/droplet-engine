@@ -31,6 +31,8 @@ namespace Droplet::Scene
 
         [[nodiscard]] std::string_view GetIcon() const override { return ICON_LC_SCROLL_TEXT; }
 
+        [[nodiscard]] std::string GetHierarchyInfo() const override { return GetScriptPath(); }
+
         /// @brief Gets the path of the associated Lua script.
         ///
         /// @return Reference to the stored script path.

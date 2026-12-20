@@ -55,6 +55,9 @@ namespace Droplet::Scene
 		/// @brief Gets the icon associated with the component type.
         virtual std::string_view GetIcon() const { return ""; }
 
+        /// @brief Gets optional extra information to show in the hierarchy tooltip.
+        virtual std::string GetHierarchyInfo() const { return ""; }
+
 		/// @brief Called when the Component is constructed.
         void Construct();
 

@@ -12,6 +12,7 @@
 #include <Editor/DragDropFields.hpp>
 #include <Scene/ResourceDropTarget.hpp>
 #include <SceneSystem/ComponentRegistry.hpp>
+#include <IconFontCppHeaders/IconsLucide.h>
 #include <memory>
 #include <optional>
 
@@ -1191,6 +1192,58 @@ void HierarchyWindow::DrawNode(const std::weak_ptr<Node> &p_node)
         ImGui::SetCursorScreenPos(restoreCursorPos);
         ImGui::Dummy(ImVec2(1, 1));
         ImGui::SetCursorScreenPos(restoreCursorPos);
+
+        if (visible)
+        {
+            const auto node = p_node.lock();
+            const auto components = node->GetAllComponents();
+            const float spacing = ImGui::GetStyle().ItemSpacing.x;
+            const float labelLeft = rowMin.x + ImGui::GetTreeNodeToLabelSpacing();
+            const float labelRight = labelLeft + ImGui::CalcTextSize(node->GetName().c_str()).x;
+            const float iconLeftLimit = labelRight + spacing;
+            float iconRight = activeButtonMin.x - spacing;
+            ImDrawList *drawList = ImGui::GetWindowDrawList();
+
+            for (auto component = components.rbegin(); component != components.rend(); ++component)
+            {
+                if ((*component)->GetIcon().empty())
+                    continue;
+                
+                const std::string_view icon = (*component)->GetIcon();
+                const ImVec2 iconSize = ImGui::CalcTextSize(icon.data(), icon.data() + icon.size());
+                const float iconLeft = iconRight - iconSize.x;
+                if (iconLeft < iconLeftLimit)
+                    continue;
+
+                const ImVec2 iconMin(iconLeft, rowMin.y + (rowMax.y - rowMin.y - iconSize.y) * 0.5f);
+                const ImVec2 iconMax(iconMin.x + iconSize.x, iconMin.y + iconSize.y);
+                drawList->AddText(iconMin, ImGui::GetColorU32(ImGuiCol_Text), icon.data(), icon.data() + icon.size());
+
+                if (ImGui::IsMouseHoveringRect(iconMin, iconMax))
+                {
+                    ImGui::BeginTooltip();
+                    const std::string_view typeName = (*component)->GetTypeName();
+
+					std::string typeNameNoComp = std::string(typeName);
+					constexpr std::string_view suffix = "Component";
+					if (typeNameNoComp.size() > suffix.size() && typeNameNoComp.compare(typeNameNoComp.size() - suffix.size(), suffix.size(), suffix) == 0)
+					{
+						typeNameNoComp.resize(typeNameNoComp.size() - suffix.size());
+					}
+
+                    ImGui::Text("%s", typeNameNoComp.c_str());
+                    const std::string info = (*component)->GetHierarchyInfo();
+                    if (!info.empty())
+                    {
+                        ImGui::Separator();
+                        ImGui::Text("%s", info.c_str());
+                    }
+                    ImGui::EndTooltip();
+                }
+
+                iconRight = iconLeft - spacing;
+            }
+        }
     }
 
     if (opened)
