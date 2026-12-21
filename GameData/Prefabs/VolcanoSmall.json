@@ -31,7 +31,8 @@
                         "vsName": ""
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 },
                 {
                     "active": true,
@@ -54,7 +55,8 @@
                         "shapeType": 5
                     },
                     "id": 2,
-                    "type": "PhysicsComponent"
+                    "type": "PhysicsComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 1,
@@ -104,7 +106,8 @@
                         "scaleTriggersWithNode": true
                     },
                     "id": 5,
-                    "type": "TriggerComponent"
+                    "type": "TriggerComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
@@ -118,16 +121,18 @@
                         "zone": 1
                     },
                     "id": 4,
-                    "type": "HazardComponent"
+                    "type": "HazardComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"outsideTemp\":150,\"inactiveTimeMin\":12,\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"overlayGracePeriod\":0.10000000149012,\"inactiveTimeMax\":20,\"activeTimeMax\":7,\"damageScaling\":5,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4}",
+                        "data": "{\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":4,\"activeTimeMax\":7,\"inactiveTimeMin\":12,\"inactiveTimeMax\":20,\"temperatureChangeRate\":2,\"overlayGracePeriod\":0.10000000149012,\"damageScaling\":5,\"outsideTemp\":150}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
-                    "type": "ScriptComponent"
+                    "type": "ScriptComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 128,
@@ -229,6 +234,7 @@
                         "emissionShape": 0,
                         "fsDisplayName": "Particle.FS",
                         "fsGUID": 1836046263311467133,
+                        "gpuSimulation": false,
                         "gravityModifier": 0.0,
                         "gsDisplayName": "Particle.GS",
                         "gsGUID": 698209572438075209,
@@ -239,11 +245,22 @@
                         ],
                         "looping": true,
                         "maxParticles": 1000,
+                        "minBoundsExtents": [
+                            0.10000000149011612,
+                            0.10000000149011612,
+                            0.10000000149011612
+                        ],
+                        "minBoundsOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
                         "orbitPoints": [],
                         "particleSheet": false,
+                        "pauseIfUnseen": true,
                         "playOnAwake": true,
                         "randomSeed": 220246503,
-                        "randomSeedEachPlay": false,
+                        "randomSeedEachPlay": true,
                         "randomizeEmissionRate": false,
                         "rotationOverLifetime": {
                             "points": [
@@ -290,7 +307,7 @@
                         "shapeRadius": 1.0,
                         "sheetColumns": 1,
                         "sheetRows": 1,
-                        "simulationSpace": 1,
+                        "simulationSpace": 0,
                         "sizeOverLifetime": {
                             "points": [
                                 {
@@ -418,7 +435,8 @@
                         "vsGUID": 697027261207849031
                     },
                     "id": 1,
-                    "type": "ParticleEmitterComponent"
+                    "type": "ParticleEmitterComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 4,
@@ -464,7 +482,8 @@
                         "type": 0
                     },
                     "id": 1,
-                    "type": "LightComponent"
+                    "type": "LightComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 2,
@@ -494,7 +513,7 @@
     "collisionLayerMask": 0,
     "components": [],
     "drawLayer": 128,
-    "id": 5670,
+    "id": 10400,
     "name": "VolcanoSmall",
     "transform": {
         "position": [

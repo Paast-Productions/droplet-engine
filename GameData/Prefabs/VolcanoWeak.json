@@ -9,10 +9,21 @@
                 {
                     "active": true,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Geyser",
                         "meshGUID": 15770750368057616550,
                         "tcs": 0,
@@ -27,7 +38,8 @@
                         "vsName": "Base.VS"
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 }
             ],
             "drawLayer": 1,
@@ -50,7 +62,8 @@
                     1.0,
                     1.0
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -60,10 +73,21 @@
                 {
                     "active": false,
                     "data": {
+                        "color": [
+                            1.0,
+                            1.0,
+                            1.0,
+                            1.0
+                        ],
+                        "colorOverrideEnabled": true,
+                        "effectStrength": 1.0,
+                        "effectStrengthOverrideEnabled": true,
                         "fs": 5121821445021654134,
                         "fsName": "Light.FS",
                         "gs": 0,
                         "gsName": "",
+                        "materialDisplayName": "",
+                        "materialGUID": 0,
                         "meshDisplayName": "Cube",
                         "meshGUID": 17470227938033865898,
                         "tcs": 0,
@@ -78,7 +102,8 @@
                         "vsName": "Base.VS"
                     },
                     "id": 1,
-                    "type": "MeshComponent"
+                    "type": "MeshComponent",
+                    "updateWhilePaused": true
                 },
                 {
                     "active": true,
@@ -99,7 +124,8 @@
                         "scaleTriggersWithNode": true
                     },
                     "id": 5,
-                    "type": "TriggerComponent"
+                    "type": "TriggerComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
@@ -113,16 +139,18 @@
                         "zone": 1
                     },
                     "id": 4,
-                    "type": "HazardComponent"
+                    "type": "HazardComponent",
+                    "updateWhilePaused": false
                 },
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"temperatureChangeRate\":2,\"temperatureScaling\":0.050000000745058,\"outsideTemp\":100,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"damageScaling\":5,\"overlayGracePeriod\":0.10000000149012}",
+                        "data": "{\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":1,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"temperatureChangeRate\":2,\"overlayGracePeriod\":0.10000000149012,\"damageScaling\":5,\"outsideTemp\":100}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
-                    "type": "ScriptComponent"
+                    "type": "ScriptComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 1,
@@ -145,7 +173,8 @@
                     3.9999992847442627,
                     0.9999998807907104
                 ]
-            }
+            },
+            "worldSpace": false
         },
         {
             "active": true,
@@ -164,6 +193,10 @@
                             0.0,
                             0.0
                         ],
+                        "aspectRange": [
+                            1.0,
+                            1.0
+                        ],
                         "billboardOffset": [
                             0.0,
                             0.0
@@ -174,6 +207,9 @@
                                 "time": 0.07500000298023224
                             }
                         ],
+                        "collisionLayerMask": 65535,
+                        "collisionRaycastEnabled": false,
+                        "collisionRaycastFrequency": 10.0,
                         "colorOverLifetime": [
                             {
                                 "color": [
@@ -195,7 +231,6 @@
                             }
                         ],
                         "coneAngle": 25.0,
-                        "debugDraw": false,
                         "direction": [
                             0.0,
                             1.0,
@@ -213,13 +248,10 @@
                         "emissionShape": 0,
                         "fsDisplayName": "Particle.FS",
                         "fsGUID": 1836046263311467133,
+                        "gpuSimulation": false,
                         "gravityModifier": 0.0,
                         "gsDisplayName": "Particle.GS",
                         "gsGUID": 698209572438075209,
-                        "heightRange": [
-                            0.10000000149011612,
-                            0.10000000149011612
-                        ],
                         "inheritVelocity": 0.0,
                         "lifetimeRange": [
                             1.0,
@@ -227,11 +259,22 @@
                         ],
                         "looping": true,
                         "maxParticles": 1000,
+                        "minBoundsExtents": [
+                            0.10000000149011612,
+                            0.10000000149011612,
+                            0.10000000149011612
+                        ],
+                        "minBoundsOffset": [
+                            0.0,
+                            0.0,
+                            0.0
+                        ],
                         "orbitPoints": [],
                         "particleSheet": false,
+                        "pauseIfUnseen": true,
                         "playOnAwake": true,
-                        "randomSeed": 220246503,
-                        "randomSeedEachPlay": false,
+                        "randomSeed": 224917997,
+                        "randomSeedEachPlay": true,
                         "randomizeEmissionRate": false,
                         "rotationOverLifetime": {
                             "points": [
@@ -278,7 +321,7 @@
                         "shapeRadius": 1.0,
                         "sheetColumns": 1,
                         "sheetRows": 1,
-                        "simulationSpace": 1,
+                        "simulationSpace": 0,
                         "sizeOverLifetime": {
                             "points": [
                                 {
@@ -326,6 +369,11 @@
                             ],
                             "type": 0
                         },
+                        "sizeRange": [
+                            0.10000000149011612,
+                            0.10000000149011612
+                        ],
+                        "sortIterations": 10,
                         "speedRange": [
                             5.0,
                             5.0
@@ -398,14 +446,11 @@
                             "type": 0
                         },
                         "vsDisplayName": "Particle.VS",
-                        "vsGUID": 697027261207849031,
-                        "widthRange": [
-                            0.10000000149011612,
-                            0.10000000149011612
-                        ]
+                        "vsGUID": 697027261207849031
                     },
                     "id": 1,
-                    "type": "ParticleEmitterComponent"
+                    "type": "ParticleEmitterComponent",
+                    "updateWhilePaused": false
                 }
             ],
             "drawLayer": 1,
@@ -428,30 +473,32 @@
                     0.5819863080978394,
                     0.5820001363754272
                 ]
-            }
+            },
+            "worldSpace": false
         }
     ],
     "collisionLayerMask": 1,
     "components": [],
     "drawLayer": 1,
-    "id": 62,
+    "id": 10410,
     "name": "VolcanoWeak",
     "transform": {
         "position": [
-            18.166839599609375,
-            13.856181144714355,
-            22.920074462890625
+            0.0,
+            0.0,
+            0.0
         ],
         "rotation": [
-            0.13817110657691956,
-            -0.6556265354156494,
-            0.7327091693878174,
-            0.11916305124759674
+            1.0,
+            0.0,
+            0.0,
+            0.0
         ],
         "scale": [
             0.8001198172569275,
             0.8000102639198303,
             0.8000101447105408
         ]
-    }
+    },
+    "worldSpace": false
 }
