@@ -1,7 +1,5 @@
 #include "Math/Bounds/Intersection.hpp"
-#include <glm/gtx/closest_point.hpp>
-#include <glm/gtx/intersect.hpp>
-#include <glm/gtx/extended_min_max.hpp>
+#include "Math/Bounds/Conversion.hpp"
 #include <algorithm>
 #include <array>
 #include <limits>
@@ -37,20 +35,9 @@ namespace
 
 	[[nodiscard]] std::array<glm::vec3, 8> GetCorners(const OBB &p_obb)
 	{
-		glm::vec3 axisX = p_obb.orientation[0] * p_obb.extents.x;
-		glm::vec3 axisY = p_obb.orientation[1] * p_obb.extents.y;
-		glm::vec3 axisZ = p_obb.orientation[2] * p_obb.extents.z;
-
-		return {
-			p_obb.center - axisX - axisY - axisZ,
-			p_obb.center + axisX - axisY - axisZ,
-			p_obb.center - axisX + axisY - axisZ,
-			p_obb.center + axisX + axisY - axisZ,
-			p_obb.center - axisX - axisY + axisZ,
-			p_obb.center + axisX - axisY + axisZ,
-			p_obb.center - axisX + axisY + axisZ,
-			p_obb.center + axisX + axisY + axisZ,
-		};
+		std::array<glm::vec3, 8> corners;
+		p_obb.GetCorners(corners.data());
+		return corners;
 	}
 
 	[[nodiscard]] bool IntersectThreePlanes(const Plane &p_p0, const Plane &p_p1, const Plane &p_p2, glm::vec3 &p_outPoint)
@@ -132,89 +119,90 @@ namespace
 		return true;
 	}
 
-	[[nodiscard]] OBB ToOBB(const AABB &p_aabb)
+	[[nodiscard]] bool IsOBBInsideAABB(const AABB &p_aabb, const OBB &p_obb)
 	{
-		return OBB(p_aabb.center, p_aabb.extents, glm::mat3(1.0f));
-	}
-
-	[[nodiscard]] bool IntersectsOBBs(const OBB &p_a, const OBB &p_b)
-	{
-		constexpr float SAT_EPSILON = 1e-6f;
-
-		glm::vec3 aAxis[3] = {
-			glm::normalize(p_a.orientation[0]),
-			glm::normalize(p_a.orientation[1]),
-			glm::normalize(p_a.orientation[2]),
-		};
-
-		glm::vec3 bAxis[3] = {
-			glm::normalize(p_b.orientation[0]),
-			glm::normalize(p_b.orientation[1]),
-			glm::normalize(p_b.orientation[2]),
-		};
-
-		float r[3][3]{};
-		float absR[3][3]{};
-
-		for (int i = 0; i < 3; ++i)
+		glm::vec3 centerOffset = p_obb.center - p_aabb.center;
+		for (int axis = 0; axis < 3; ++axis)
 		{
-			for (int j = 0; j < 3; ++j)
-			{
-				r[i][j] = glm::dot(aAxis[i], bAxis[j]);
-				absR[i][j] = glm::abs(r[i][j]) + SAT_EPSILON;
-			}
-		}
+			float projectedRadius =
+				glm::abs(p_obb.orientation[0][axis]) * p_obb.extents.x +
+				glm::abs(p_obb.orientation[1][axis]) * p_obb.extents.y +
+				glm::abs(p_obb.orientation[2][axis]) * p_obb.extents.z;
 
-		glm::vec3 delta = p_b.center - p_a.center;
-		glm::vec3 t(
-			glm::dot(delta, aAxis[0]),
-			glm::dot(delta, aAxis[1]),
-			glm::dot(delta, aAxis[2])
-		);
-
-		float ra, rb;
-
-		for (int i = 0; i < 3; ++i)
-		{
-			ra = p_a.extents[i];
-			rb = p_b.extents[0] * absR[i][0] + p_b.extents[1] * absR[i][1] + p_b.extents[2] * absR[i][2];
-
-			if (glm::abs(t[i]) > ra + rb)
+			if (glm::abs(centerOffset[axis]) + projectedRadius > p_aabb.extents[axis] + EPSILON)
 			{
 				return false;
-			}
-		}
-
-		for (int j = 0; j < 3; ++j)
-		{
-			ra = p_a.extents[0] * absR[0][j] + p_a.extents[1] * absR[1][j] + p_a.extents[2] * absR[2][j];
-			rb = p_b.extents[j];
-
-			if (glm::abs(t[0] * r[0][j] + t[1] * r[1][j] + t[2] * r[2][j]) > ra + rb)
-			{
-				return false;
-			}
-		}
-
-		for (int i = 0; i < 3; ++i)
-		{
-			for (int j = 0; j < 3; ++j)
-			{
-				ra = p_a.extents[(i + 1) % 3] * absR[(i + 2) % 3][j] + p_a.extents[(i + 2) % 3] * absR[(i + 1) % 3][j];
-				rb = p_b.extents[(j + 1) % 3] * absR[i][(j + 2) % 3] + p_b.extents[(j + 2) % 3] * absR[i][(j + 1) % 3];
-
-				if (glm::abs(t[(i + 2) % 3] * r[(i + 1) % 3][j] - t[(i + 1) % 3] * r[(i + 2) % 3][j]) > ra + rb)
-				{
-					return false;
-				}
 			}
 		}
 
 		return true;
 	}
 
+	[[nodiscard]] bool IsAABBInsideOBB(const OBB &p_obb, const AABB &p_aabb)
+	{
+		glm::vec3 centerOffset = p_aabb.center - p_obb.center;
+		for (int axis = 0; axis < 3; ++axis)
+		{
+			const glm::vec3 &obbAxis = p_obb.orientation[axis];
+			float projectedRadius = glm::dot(glm::abs(obbAxis), p_aabb.extents);
+			if (glm::abs(glm::dot(centerOffset, obbAxis)) + projectedRadius > p_obb.extents[axis] + EPSILON)
+			{
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	[[nodiscard]] bool IsOBBInsideOBB(const OBB &p_container, const OBB &p_other)
+	{
+		glm::vec3 centerOffset = p_other.center - p_container.center;
+		for (int axis = 0; axis < 3; ++axis)
+		{
+			const glm::vec3 &containerAxis = p_container.orientation[axis];
+			float projectedRadius =
+				p_other.extents.x * glm::abs(glm::dot(containerAxis, p_other.orientation[0])) +
+				p_other.extents.y * glm::abs(glm::dot(containerAxis, p_other.orientation[1])) +
+				p_other.extents.z * glm::abs(glm::dot(containerAxis, p_other.orientation[2]));
+
+			if (glm::abs(glm::dot(centerOffset, containerAxis)) + projectedRadius > p_container.extents[axis] + EPSILON)
+			{
+				return false;
+			}
+		}
+
+		return true;
+	}
+
+	[[nodiscard]] bool IsAABBInsideSphere(const AABB &p_aabb, const Sphere &p_sphere)
+	{
+		glm::vec3 farthestOffset = glm::abs(p_aabb.center - p_sphere.center) + p_aabb.extents;
+		return glm::dot(farthestOffset, farthestOffset) <= p_sphere.radius * p_sphere.radius + EPSILON;
+	}
+
+	[[nodiscard]] bool IsOBBInsideSphere(const OBB &p_obb, const Sphere &p_sphere)
+	{
+		glm::vec3 localCenter = glm::transpose(p_obb.orientation) * (p_sphere.center - p_obb.center);
+		glm::vec3 farthestOffset = glm::abs(localCenter) + p_obb.extents;
+		return glm::dot(farthestOffset, farthestOffset) <= p_sphere.radius * p_sphere.radius + EPSILON;
+	}
+
+	[[nodiscard]] JPH::AABox Expand(const JPH::AABox &p_box, float p_amount)
+	{
+		JPH::AABox expanded = p_box;
+		JPH::Vec3 amount = JPH::Vec3::sReplicate(p_amount);
+		expanded.mMin -= amount;
+		expanded.mMax += amount;
+		return expanded;
+	}
+
 	[[nodiscard]] bool RaycastAABBInternal(const glm::vec3 &p_rayOrigin, const glm::vec3 &p_rayDir, const AABB &p_aabb, float &p_hitT, glm::vec3 &p_normal)
 	{
+		if (glm::dot(p_rayDir, p_rayDir) == 0.0f)
+		{
+			return false;
+		}
+
 		glm::vec3 min = p_aabb.GetMin();
 		glm::vec3 max = p_aabb.GetMax();
 
@@ -226,7 +214,7 @@ namespace
 
 		for (int axis = 0; axis < 3; ++axis)
 		{
-			if (glm::abs(p_rayDir[axis]) < EPSILON)
+			if (p_rayDir[axis] == 0.0f)
 			{
 				if (p_rayOrigin[axis] < min[axis] || p_rayOrigin[axis] > max[axis])
 				{
@@ -293,17 +281,26 @@ RayHit Droplet::Math::Raycast(const Ray &p_ray, const Plane &p_plane)
 {
 	ZoneScoped;
 
-	float intersectionDistance;
-	bool result = glm::intersectRayPlane(p_ray.pos, p_ray.dir, p_plane.GetOrigin(), p_plane.normal, intersectionDistance);
-
 	RayHit hit{};
-	hit.didHit = result;
-	hit.distance = intersectionDistance;
-	hit.point = p_ray.pos + p_ray.dir * intersectionDistance;
+	float denominator = glm::dot(p_plane.normal, p_ray.dir);
+	if (denominator == 0.0f)
+	{
+		return hit;
+	}
+
+	float hitT = (p_plane.distance - glm::dot(p_plane.normal, p_ray.pos)) / denominator;
+	if (hitT < 0.0f)
+	{
+		return hit;
+	}
+
+	hit.didHit = true;
+	hit.point = p_ray.pos + p_ray.dir * hitT;
+	hit.distance = hitT * glm::length(p_ray.dir);
 	hit.normal = p_plane.normal;
 
 	// Flip the normal if the ray is coming from behind the plane
-	if (glm::dot(p_ray.dir, p_plane.normal) > 0.0f)
+	if (denominator > 0.0f)
 	{
 		hit.normal = -p_plane.normal;
 	}
@@ -327,7 +324,7 @@ RayHit Droplet::Math::Raycast(const Ray &p_ray, const AABB &p_aabb)
 	hit.didHit = true;
 	hit.point = p_ray.pos + p_ray.dir * hitT;
 	hit.normal = normal;
-	hit.distance = glm::length(hit.point - p_ray.pos);
+	hit.distance = hitT * glm::length(p_ray.dir);
 	return hit;
 }
 
@@ -350,7 +347,7 @@ RayHit Droplet::Math::Raycast(const Ray &p_ray, const OBB &p_obb)
 	hit.didHit = true;
 	hit.point = p_ray.pos + p_ray.dir * hitT;
 	hit.normal = glm::normalize(p_obb.orientation * localNormal);
-	hit.distance = glm::length(hit.point - p_ray.pos);
+	hit.distance = hitT * glm::length(p_ray.dir);
 	return hit;
 }
 
@@ -358,16 +355,38 @@ RayHit Droplet::Math::Raycast(const Ray &p_ray, const Sphere &p_sphere)
 {
 	ZoneScoped;
 
-	glm::vec3 intersectionPoint;
-	glm::vec3 intersectionNormal;
-	bool result = glm::intersectRaySphere(p_ray.pos, p_ray.dir, p_sphere.center, p_sphere.radius * p_sphere.radius, intersectionPoint, intersectionNormal);
-
 	RayHit hit{};
-	hit.didHit = result;
-	hit.distance = glm::length(intersectionPoint - p_ray.pos);
-	hit.point = intersectionPoint;
-	hit.normal = intersectionNormal;
+	float directionLengthSquared = glm::dot(p_ray.dir, p_ray.dir);
+	if (directionLengthSquared == 0.0f || p_sphere.radius < 0.0f)
+	{
+		return hit;
+	}
 
+	glm::vec3 offset = p_ray.pos - p_sphere.center;
+	float halfB = glm::dot(offset, p_ray.dir);
+	float discriminant = halfB * halfB - directionLengthSquared * (glm::dot(offset, offset) - p_sphere.radius * p_sphere.radius);
+	if (discriminant < 0.0f)
+	{
+		return hit;
+	}
+
+	float root = glm::sqrt(discriminant);
+	float hitT = (-halfB - root) / directionLengthSquared;
+	if (hitT < 0.0f)
+	{
+		hitT = (-halfB + root) / directionLengthSquared;
+	}
+	if (hitT < 0.0f)
+	{
+		return hit;
+	}
+
+	hit.didHit = true;
+	hit.point = p_ray.pos + p_ray.dir * hitT;
+	hit.distance = hitT * glm::sqrt(directionLengthSquared);
+	glm::vec3 normal = hit.point - p_sphere.center;
+	float normalLengthSquared = glm::dot(normal, normal);
+	hit.normal = normalLengthSquared > 0.0f ? normal / glm::sqrt(normalLengthSquared) : glm::vec3(0.0f);
 	return hit;
 }
 
@@ -375,51 +394,59 @@ RayHit Droplet::Math::Raycast(const Ray &p_ray, const Frustum &p_frustum)
 {
 	ZoneScoped;
 
-	RayHit closestHit{};
-	closestHit.distance = std::numeric_limits<float>::max();
-
-	const Plane *const cardinalPlanes[3][4] = {
-		{ &p_frustum.GetTop(), &p_frustum.GetBottom(), &p_frustum.GetNear(), &p_frustum.GetFar() },		// Left-Right
-		{ &p_frustum.GetLeft(), &p_frustum.GetRight(), &p_frustum.GetNear(), &p_frustum.GetFar() },		// Top-Bottom
-		{ &p_frustum.GetLeft(), &p_frustum.GetRight(), &p_frustum.GetTop(), &p_frustum.GetBottom() },	// Near-Far
-	};
+	RayHit hit{};
+	float enterT = -std::numeric_limits<float>::infinity();
+	float exitT = std::numeric_limits<float>::infinity();
+	glm::vec3 enterNormal(0.0f);
+	glm::vec3 exitNormal(0.0f);
 
 	for (int i = 0; i < 6; ++i)
 	{
-		RayHit hit = Raycast(p_ray, p_frustum.GetPlane(i));
+		const Plane &plane = p_frustum.GetPlane(i);
+		float signedDistance = SignedDistanceToPlane(plane, p_ray.pos);
+		float denominator = glm::dot(plane.normal, p_ray.dir);
 
-		if (!hit.didHit || hit.distance < 0.0f)
+		if (denominator == 0.0f)
 		{
+			if (signedDistance < -EPSILON)
+			{
+				return hit;
+			}
 			continue;
 		}
 
-		// Check if the hit point is beneath all four planes cardinal to this plane
-		bool allInside = true;
-
-		int cardinalIndex = i / 2;
-		for (int j = 0; j < 4; ++j)
+		float planeT = (-EPSILON - signedDistance) / denominator;
+		if (denominator > 0.0f)
 		{
-			const Plane *testPlane = cardinalPlanes[cardinalIndex][j];
-
-			if (!testPlane->IsBeneath(hit.point))
+			if (planeT > enterT)
 			{
-				allInside = false;
-				break;
+				enterT = planeT;
+				enterNormal = -plane.normal;
 			}
 		}
-
-		if (!allInside)
+		else if (planeT < exitT)
 		{
-			continue;
+			exitT = planeT;
+			exitNormal = plane.normal;
 		}
 
-		if (!closestHit.didHit || hit.distance < closestHit.distance)
+		if (enterT > exitT)
 		{
-			closestHit = hit;
+			return hit;
 		}
 	}
 
-	return closestHit;
+	float hitT = enterT >= 0.0f ? enterT : exitT;
+	if (hitT < 0.0f || !std::isfinite(hitT))
+	{
+		return hit;
+	}
+
+	hit.didHit = true;
+	hit.point = p_ray.pos + p_ray.dir * hitT;
+	hit.distance = hitT * glm::length(p_ray.dir);
+	hit.normal = enterT >= 0.0f ? enterNormal : exitNormal;
+	return hit;
 }
 
 
@@ -434,74 +461,40 @@ IntersectType Droplet::Math::Intersects(const AABB &p_this, const Plane &p_other
 {
 	ZoneScoped;
 
-	float signedDistance = SignedDistanceToPlane(p_other, p_this.center);
-	float radius = glm::dot(glm::abs(p_other.normal), p_this.extents);
-
-	if (glm::abs(signedDistance) <= radius + EPSILON)
-	{
-		return IntersectType::Intersects;
-	}
-
-	return IntersectType::None;
+	return Expand(ToJPH(p_this), EPSILON).Overlaps(ToJPH(p_other)) ? IntersectType::Intersects : IntersectType::None;
 }
 
 IntersectType Droplet::Math::Intersects(const AABB &p_this, const AABB &p_other)
 {
 	ZoneScoped;
 
-	glm::vec3 thisMin = p_this.GetMin();
-	glm::vec3 thisMax = p_this.GetMax();
-	glm::vec3 otherMin = p_other.GetMin();
-	glm::vec3 otherMax = p_other.GetMax();
-
-	bool overlaps =
-		thisMin.x <= otherMax.x + EPSILON && thisMax.x >= otherMin.x - EPSILON &&
-		thisMin.y <= otherMax.y + EPSILON && thisMax.y >= otherMin.y - EPSILON &&
-		thisMin.z <= otherMax.z + EPSILON && thisMax.z >= otherMin.z - EPSILON;
-
-	if (!overlaps)
+	JPH::AABox thisBox = Expand(ToJPH(p_this), EPSILON);
+	JPH::AABox otherBox = ToJPH(p_other);
+	if (!thisBox.Overlaps(otherBox))
 	{
 		return IntersectType::None;
 	}
 
-	bool contains =
-		thisMin.x <= otherMin.x + EPSILON && thisMax.x >= otherMax.x - EPSILON &&
-		thisMin.y <= otherMin.y + EPSILON && thisMax.y >= otherMax.y - EPSILON &&
-		thisMin.z <= otherMin.z + EPSILON && thisMax.z >= otherMax.z - EPSILON;
-
-	return contains ? IntersectType::Contains : IntersectType::Intersects;
+	return thisBox.Contains(otherBox) ? IntersectType::Contains : IntersectType::Intersects;
 }
 
 IntersectType Droplet::Math::Intersects(const AABB &p_this, const OBB &p_other)
 {
 	ZoneScoped;
 
-	if (!IntersectsOBBs(ToOBB(p_this), p_other))
+	if (!ToJPH(p_other).Overlaps(Expand(ToJPH(p_this), EPSILON), EPSILON))
 	{
 		return IntersectType::None;
 	}
 
-	std::array<glm::vec3, 8> obbCorners = GetCorners(p_other);
-
-	for (const glm::vec3 &corner : obbCorners)
-	{
-		if (!Contains(p_this, corner))
-		{
-			return IntersectType::Intersects;
-		}
-	}
-
-	return IntersectType::Contains;
+	return IsOBBInsideAABB(p_this, p_other) ? IntersectType::Contains : IntersectType::Intersects;
 }
 
 IntersectType Droplet::Math::Intersects(const AABB &p_this, const Sphere &p_other)
 {
 	ZoneScoped;
 
-	glm::vec3 closestPoint = glm::clamp(p_other.center, p_this.GetMin(), p_this.GetMax());
-	glm::vec3 delta = p_other.center - closestPoint;
-
-	if (glm::dot(delta, delta) > p_other.radius * p_other.radius + EPSILON)
+	if (!ToJPH(p_other).Overlaps(Expand(ToJPH(p_this), EPSILON)))
 	{
 		return IntersectType::None;
 	}
@@ -527,18 +520,9 @@ IntersectType Droplet::Math::Intersects(const AABB &p_this, const Frustum &p_oth
 	for (int i = 0; i < 6; ++i)
 	{
 		const Plane &plane = p_other.GetPlane(i);
-
-		bool allOutside = true;
-		for (const glm::vec3 &corner : aabbCorners)
-		{
-			if (SignedDistanceToPlane(plane, corner) >= -EPSILON)
-			{
-				allOutside = false;
-				break;
-			}
-		}
-
-		if (allOutside)
+		float radius = glm::dot(glm::abs(plane.normal), p_this.extents);
+		float signedDistance = ToJPH(plane).SignedDistance(ToJPH(p_this.center));
+		if (signedDistance + radius < -EPSILON)
 		{
 			return IntersectType::None;
 		}
@@ -596,44 +580,24 @@ IntersectType Droplet::Math::Intersects(const OBB &p_this, const AABB &p_other)
 {
 	ZoneScoped;
 
-	if (!IntersectsOBBs(p_this, ToOBB(p_other)))
+	if (!ToJPH(p_this).Overlaps(ToJPH(p_other), EPSILON))
 	{
 		return IntersectType::None;
 	}
 
-	std::array<glm::vec3, 8> aabbCorners = GetCorners(p_other);
-
-	for (const glm::vec3 &corner : aabbCorners)
-	{
-		if (!Contains(p_this, corner))
-		{
-			return IntersectType::Intersects;
-		}
-	}
-
-	return IntersectType::Contains;
+	return IsAABBInsideOBB(p_this, p_other) ? IntersectType::Contains : IntersectType::Intersects;
 }
 
 IntersectType Droplet::Math::Intersects(const OBB &p_this, const OBB &p_other)
 {
 	ZoneScoped;
 
-	if (!IntersectsOBBs(p_this, p_other))
+	if (!ToJPH(p_this).Overlaps(ToJPH(p_other), EPSILON))
 	{
 		return IntersectType::None;
 	}
 
-	std::array<glm::vec3, 8> otherCorners = GetCorners(p_other);
-
-	for (const glm::vec3 &corner : otherCorners)
-	{
-		if (!Contains(p_this, corner))
-		{
-			return IntersectType::Intersects;
-		}
-	}
-
-	return IntersectType::Contains;
+	return IsOBBInsideOBB(p_this, p_other) ? IntersectType::Contains : IntersectType::Intersects;
 }
 
 IntersectType Droplet::Math::Intersects(const OBB &p_this, const Sphere &p_other)
@@ -641,11 +605,9 @@ IntersectType Droplet::Math::Intersects(const OBB &p_this, const Sphere &p_other
 	ZoneScoped;
 
 	glm::vec3 localCenter = glm::transpose(p_this.orientation) * (p_other.center - p_this.center);
-	glm::vec3 clamped = glm::clamp(localCenter, -p_this.extents, p_this.extents);
-	glm::vec3 closestWorld = p_this.center + p_this.orientation * clamped;
-	glm::vec3 delta = p_other.center - closestWorld;
-
-	if (glm::dot(delta, delta) > p_other.radius * p_other.radius + EPSILON)
+	JPH::AABox localBox(ToJPH(-p_this.extents), ToJPH(p_this.extents));
+	JPH::Sphere localSphere(ToJPH(localCenter), p_other.radius);
+	if (!localSphere.Overlaps(Expand(localBox, EPSILON)))
 	{
 		return IntersectType::None;
 	}
@@ -711,7 +673,7 @@ IntersectType Droplet::Math::Intersects(const Sphere &p_this, const Plane &p_oth
 {
 	ZoneScoped;
 
-	float distance = glm::abs(SignedDistanceToPlane(p_other, p_this.center));
+	float distance = glm::abs(ToJPH(p_other).SignedDistance(ToJPH(p_this.center)));
 
 	return (distance <= p_this.radius + EPSILON) ? IntersectType::Intersects : IntersectType::None;
 }
@@ -720,25 +682,12 @@ IntersectType Droplet::Math::Intersects(const Sphere &p_this, const AABB &p_othe
 {
 	ZoneScoped;
 
-	glm::vec3 closestPoint = glm::clamp(p_this.center, p_other.GetMin(), p_other.GetMax());
-	glm::vec3 delta = p_this.center - closestPoint;
-
-	if (glm::dot(delta, delta) > p_this.radius * p_this.radius + EPSILON)
+	if (!ToJPH(p_this).Overlaps(Expand(ToJPH(p_other), EPSILON)))
 	{
 		return IntersectType::None;
 	}
 
-	std::array<glm::vec3, 8> aabbCorners = GetCorners(p_other);
-
-	for (const glm::vec3 &corner : aabbCorners)
-	{
-		if (!Contains(p_this, corner))
-		{
-			return IntersectType::Intersects;
-		}
-	}
-
-	return IntersectType::Contains;
+	return IsAABBInsideSphere(p_other, p_this) ? IntersectType::Contains : IntersectType::Intersects;
 }
 
 IntersectType Droplet::Math::Intersects(const Sphere &p_this, const OBB &p_other)
@@ -746,45 +695,29 @@ IntersectType Droplet::Math::Intersects(const Sphere &p_this, const OBB &p_other
 	ZoneScoped;
 
 	glm::vec3 localCenter = glm::transpose(p_other.orientation) * (p_this.center - p_other.center);
-	glm::vec3 clamped = glm::clamp(localCenter, -p_other.extents, p_other.extents);
-	glm::vec3 closestWorld = p_other.center + p_other.orientation * clamped;
-	glm::vec3 delta = p_this.center - closestWorld;
-
-	if (glm::dot(delta, delta) > p_this.radius * p_this.radius + EPSILON)
+	JPH::AABox localBox(ToJPH(-p_other.extents), ToJPH(p_other.extents));
+	JPH::Sphere localSphere(ToJPH(localCenter), p_this.radius);
+	if (!localSphere.Overlaps(Expand(localBox, EPSILON)))
 	{
 		return IntersectType::None;
 	}
 
-	std::array<glm::vec3, 8> obbCorners = GetCorners(p_other);
-
-	for (const glm::vec3 &corner : obbCorners)
-	{
-		if (!Contains(p_this, corner))
-		{
-			return IntersectType::Intersects;
-		}
-	}
-
-	return IntersectType::Contains;
+	return IsOBBInsideSphere(p_other, p_this) ? IntersectType::Contains : IntersectType::Intersects;
 }
 
 IntersectType Droplet::Math::Intersects(const Sphere &p_this, const Sphere &p_other)
 {
 	ZoneScoped;
 
-	glm::vec3 delta = p_other.center - p_this.center;
-
-	float distSquared = glm::dot(delta, delta);
-	float radiusSum = p_this.radius + p_other.radius;
-
-	if (distSquared > radiusSum * radiusSum + EPSILON)
+	JPH::Sphere thisSphere(ToJPH(p_this.GetCenter()), p_this.GetRadius() + EPSILON);
+	if (!thisSphere.Overlaps(ToJPH(p_other)))
 	{
 		return IntersectType::None;
 	}
 
-	float distance = glm::sqrt(glm::max(distSquared, 0.0f));
-
-	if (distance + p_other.radius <= p_this.radius + EPSILON)
+	float radiusDifference = p_this.radius - p_other.radius + EPSILON;
+	glm::vec3 centerOffset = p_other.center - p_this.center;
+	if (radiusDifference >= 0.0f && glm::dot(centerOffset, centerOffset) <= radiusDifference * radiusDifference)
 	{
 		return IntersectType::Contains;
 	}
@@ -798,7 +731,7 @@ IntersectType Droplet::Math::Intersects(const Sphere &p_this, const Frustum &p_o
 
 	for (int i = 0; i < 6; ++i)
 	{
-		float signedDistance = SignedDistanceToPlane(p_other.GetPlane(i), p_this.center);
+		float signedDistance = ToJPH(p_other.GetPlane(i)).SignedDistance(ToJPH(p_this.center));
 
 		if (signedDistance < -p_this.radius - EPSILON)
 		{
@@ -807,7 +740,6 @@ IntersectType Droplet::Math::Intersects(const Sphere &p_this, const Frustum &p_o
 	}
 
 	std::array<glm::vec3, 8> frustumCorners{};
-
 	if (!GetFrustumCorners(p_other, frustumCorners))
 	{
 		return IntersectType::Intersects;
@@ -865,99 +797,74 @@ IntersectType Droplet::Math::Intersects(const Frustum &p_this, const AABB &p_oth
 {
 	ZoneScoped;
 
-	std::array<glm::vec3, 8> aabbCorners = GetCorners(p_other);
+	bool contains = true;
 
 	for (int i = 0; i < 6; ++i)
 	{
-		const Plane &plane = p_this.GetPlane(i);
-		bool allOutside = true;
-
-		for (const glm::vec3 &corner : aabbCorners)
-		{
-			if (SignedDistanceToPlane(plane, corner) >= -EPSILON)
-			{
-				allOutside = false;
-				break;
-			}
-		}
-
-		if (allOutside)
+		JPH::Plane plane = ToJPH(p_this.GetPlane(i));
+		float signedDistance = plane.SignedDistance(ToJPH(p_other.center));
+		float radius = glm::dot(glm::abs(p_this.GetPlane(i).normal), p_other.extents);
+		if (signedDistance + radius < -EPSILON)
 		{
 			return IntersectType::None;
 		}
-	}
 
-	for (const glm::vec3 &corner : aabbCorners)
-	{
-		if (!Contains(p_this, corner))
+		if (signedDistance < radius - EPSILON)
 		{
-			return IntersectType::Intersects;
+			contains = false;
 		}
 	}
 
-	return IntersectType::Contains;
+	return contains ? IntersectType::Contains : IntersectType::Intersects;
 }
 
 IntersectType Droplet::Math::Intersects(const Frustum &p_this, const OBB &p_other)
 {
 	ZoneScoped;
 
-	std::array<glm::vec3, 8> obbCorners = GetCorners(p_other);
-
+	bool contains = true;
 	for (int i = 0; i < 6; ++i)
 	{
 		const Plane &plane = p_this.GetPlane(i);
-		bool allOutside = true;
+		float signedDistance = SignedDistanceToPlane(plane, p_other.center);
+		float radius =
+			p_other.extents.x * glm::abs(glm::dot(plane.normal, p_other.orientation[0])) +
+			p_other.extents.y * glm::abs(glm::dot(plane.normal, p_other.orientation[1])) +
+			p_other.extents.z * glm::abs(glm::dot(plane.normal, p_other.orientation[2]));
 
-		for (const glm::vec3 &corner : obbCorners)
-		{
-			if (SignedDistanceToPlane(plane, corner) >= -EPSILON)
-			{
-				allOutside = false;
-				break;
-			}
-		}
-
-		if (allOutside)
+		if (signedDistance < -radius - EPSILON)
 		{
 			return IntersectType::None;
 		}
-	}
-
-	for (const glm::vec3 &corner : obbCorners)
-	{
-		if (!Contains(p_this, corner))
+		if (signedDistance < radius - EPSILON)
 		{
-			return IntersectType::Intersects;
+			contains = false;
 		}
 	}
 
-	return IntersectType::Contains;
+	return contains ? IntersectType::Contains : IntersectType::Intersects;
 }
 
 IntersectType Droplet::Math::Intersects(const Frustum &p_this, const Sphere &p_other)
 {
 	ZoneScoped;
 
+	bool contains = true;
 	for (int i = 0; i < 6; ++i)
 	{
-		float signedDistance = SignedDistanceToPlane(p_this.GetPlane(i), p_other.center);
+		float signedDistance = ToJPH(p_this.GetPlane(i)).SignedDistance(ToJPH(p_other.center));
 
 		if (signedDistance < -p_other.radius - EPSILON)
 		{
 			return IntersectType::None;
 		}
-	}
-
-	for (int i = 0; i < 6; ++i)
-	{
-		if (SignedDistanceToPlane(p_this.GetPlane(i), p_other.center) < p_other.radius - EPSILON)
+		if (signedDistance < p_other.radius - EPSILON)
 		{
-			return IntersectType::Intersects;
+			contains = false;
 		}
 	}
 
-	return IntersectType::Contains;
+	return contains ? IntersectType::Contains : IntersectType::Intersects;
 }
 
 IntersectType Droplet::Math::Intersects(const Frustum &p_this, const Frustum &p_other)
