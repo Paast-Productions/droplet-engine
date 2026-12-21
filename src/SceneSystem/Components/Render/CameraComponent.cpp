@@ -289,6 +289,8 @@ std::vector<std::weak_ptr<Node>> CameraComponent::GetOverlayCameras() const
 
 void CameraComponent::StartImpl()
 {
+    m_camera.SetOwner(weak_from_this());
+
     // store target id case meshes refer to it
     ClaimTargetId();
 

@@ -98,6 +98,8 @@ void ParticleEmitterComponent::SortAlongVector(const glm::vec3 &p_vec, int p_ite
 
 bool ParticleEmitterComponent::OnSeenByCamera(const Droplet::Common::Camera &p_camera)
 {
+	m_observingCamerasTemp.push_back(p_camera);
+
 	if (!m_wasSeenLastFrame)
 	{
 		m_wasSeenLastFrame = true;
@@ -1390,6 +1392,8 @@ void ParticleEmitterComponent::QueueRenderImpl()
 		GetOwner()->GetScene()->QueueRenderable(shared_from_this());
 	}
 
+	m_observingCameras = m_observingCamerasTemp;
+	m_observingCamerasTemp.clear();
 	m_wasSeenLastFrame = false;
 }
 
@@ -2504,6 +2508,38 @@ void ParticleEmitterComponent::RenderUIImpl()
 		Text("Number of particles: %zu / %zu", m_particles.size(), m_maxParticles);
 
 		Text("Culled: %s", m_culledDbg ? "Yes" : "No");
+
+		if (TreeNode("Observing Cameras"))
+		{
+			for (const auto &camera : m_observingCameras)
+			{
+				BeginGroup();
+				if (auto camComp = camera.GetOwner().lock())
+				{
+					std::string camName = camComp->GetOwner()->GetName();
+					Text("Camera: %s", camName.c_str());
+				}
+				else
+				{
+					TextDisabled("Non-Component Camera");
+				}
+				EndGroup();
+
+				// On hovering text, show camera info like position and direction
+				if (IsItemHovered())
+				{
+					glm::vec3 camPos = camera.GetPosition();
+					glm::vec3 camDir = camera.GetForward();
+
+					ImGui::BeginTooltip();
+					ImGui::Text("Position: (%.2f, %.2f, %.2f)", camPos.x, camPos.y, camPos.z);
+					ImGui::Text("Direction: (%.2f, %.2f, %.2f)", camDir.x, camDir.y, camDir.z);
+					ImGui::EndTooltip();
+				}
+			}
+
+			TreePop();
+		}
 
 		OBB maxBounds = OBB(m_largestRecordedBoundsOffset, m_largestRecordedBoundsExtents, glm::quat(1.0f, 0.0f, 0.0f, 0.0f));
 		maxBounds = OBB::Transform(maxBounds, GetTransform().GetMatrix(Transform::Space::World));

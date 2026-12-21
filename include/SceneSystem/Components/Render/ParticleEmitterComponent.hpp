@@ -454,5 +454,8 @@ namespace Droplet::Scene
 		std::string m_fsDisplayName = "None";
 
 		std::shared_ptr<const Common::DynamicMeshData> m_particleMesh{};
+
+		std::vector<Droplet::Common::Camera> m_observingCamerasTemp;
+		std::vector<Droplet::Common::Camera> m_observingCameras;
 	};
 }
