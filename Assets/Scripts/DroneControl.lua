@@ -55,6 +55,8 @@ local pulseRedirect = 0.4            -- how much old velocity survives a pulse (
 
 local pulseDirection = WORLD_UP
 local hasLatchedDirection = false
+local uncontrolledVelocityDecayMultiplier = 3.0
+local uncontrolledBoostDecayMultiplier = 2.0
 
 -- Camera FOV effects
 local cameraComponent = nil
@@ -95,6 +97,10 @@ local MovementModifiers = require("MovementModifiers")
 --
 -- Member Functions
 --
+local function HasDroneControl()
+    return MovementModifiers.GetHasControl() and not MovementModifiers.GetDroneLock()
+end
+
 function Clamp(value, minValue, maxValue)
     return math.max(minValue, math.min(maxValue, value))
 end
@@ -168,7 +174,7 @@ function GetInputDirection()
         direction = GLM.V3Sub(direction, WORLD_UP)
     end
 
-    if not MovementModifiers.GetHasControl() then
+    if not HasDroneControl() then
         direction = Vec3.new(0.0, 0.0, 0.0)
     end
 
@@ -179,7 +185,7 @@ function GetMouseDelta()
     local dx = Input:GetDeltaMouseX()
     local dy = Input:GetDeltaMouseY()
 
-    if not MovementModifiers.GetHasControl() then
+    if not HasDroneControl() then
         dx, dy = 0.0, 0.0
     end
 
@@ -278,24 +284,40 @@ end
 function UpdatePulseJet(dt)
     pulseChargeTime = pulseChargeTime + dt
 
-    if not MovementModifiers.GetAllowPulse() then
-        return
-    end
-
-    local pulseHeld = Input:KeyHeld(pulseKey) and MovementModifiers.GetHasControl()
-
     -- Cooldown
     if currentPulseCooldown > 0.0 then
         currentPulseCooldown = math.max(0.0, currentPulseCooldown - dt)
     end
 
     local pulseFailDecayModifier = pulseChargeFailed and 1.5 or 1.0
+    local boostDecayMultiplier = HasDroneControl() and 1.0 or uncontrolledBoostDecayMultiplier
 
     -- Decay the boost on its own curve (frame-rate independent)
-    boostVelocity = GLM.V3MulF(boostVelocity, math.exp(-(boostDrag * pulseFailDecayModifier) * dt))
+    boostVelocity = GLM.V3MulF(
+        boostVelocity,
+        math.exp(-(boostDrag * pulseFailDecayModifier * boostDecayMultiplier) * dt)
+    )
     if GLM.V3Length(boostVelocity) < 0.05 then
         boostVelocity = Vec3.new(0.0, 0.0, 0.0)
     end
+
+    local hasControl = HasDroneControl()
+
+    if pulseCharging and not hasControl then
+        pulseCharging = false
+        pulseChargeTime = 0.0
+        hasLatchedDirection = false
+        disableChargeSoundTimer = 0.0
+        if pulseChargeSound ~= nil and pulseChargeSound:IsPlaying() then
+            pulseChargeSound:Stop()
+        end
+    end
+
+    if not MovementModifiers.GetAllowPulse() then
+        return
+    end
+
+    local pulseHeld = Input:KeyHeld(pulseKey) and hasControl
 
     -- Start charging
     if pulseHeld and not pulseCharging and currentPulseCooldown <= 0.0 then
@@ -390,7 +412,8 @@ function UpdateMovement(dt)
     -- snapping your speed.
     local effectiveMaxSpeed = maxSpeed * speedModifier
     local effectiveAcceleration = acceleration * speedModifier * chargeMovementMultiplier
-    local effectiveDeceleration = deceleration * handlingModifier
+    local controlDecayMultiplier = HasDroneControl() and 1.0 or uncontrolledVelocityDecayMultiplier
+    local effectiveDeceleration = deceleration * handlingModifier * controlDecayMultiplier
     local effectiveBraking = braking * handlingModifier
 
     -- Normalize only if the direction is longer than 1
@@ -529,30 +552,6 @@ function OnStart()
 end
 
 function OnUpdate(dt)
-    if (MovementModifiers.GetDroneLock()) then
-        if engineSound ~= nil then
-            if engineSound:IsPlaying() then
-                engineSound:Stop()
-            end
-        end
-        if pulseChargeSound ~= nil then
-            if pulseChargeSound:IsPlaying() then
-                pulseChargeSound:Stop()
-            end
-        end
-        if pulseJetSound ~= nil then
-            if pulseJetSound:IsPlaying() then
-                pulseJetSound:Stop()
-            end
-        end
-        if pulseFailSound ~= nil then
-            if pulseFailSound:IsPlaying() then
-                pulseFailSound:Stop()
-            end
-        end
-        return
-    end
-
     if trans == nil then
         trans = self:GetTransform()
         if trans == nil then
@@ -574,9 +573,86 @@ function OnUpdate(dt)
         return
     end
 
-    ApplyMouseLook(dt)
+    if HasDroneControl() then
+        ApplyMouseLook(dt)
+    else
+        smoothDX = 0.0
+        smoothDY = 0.0
+    end
     UpdateMovement(dt)
     UpdateCamera(dt)
+end
+
+local function FindPodComponent(node)
+    while node ~= nil do
+        local podComponent = node:GetPodComponent()
+        if podComponent ~= nil then
+            return podComponent
+        end
+        node = node:GetParent()
+    end
+
+    return nil
+end
+
+local function HandlePulseJetPodCollision(otherNode)
+    if boostVelocity == nil or GLM.V3Length(boostVelocity) < 0.1 then
+        return
+    end
+
+    local collidedPod = FindPodComponent(otherNode)
+    if collidedPod == nil then
+        return
+    end
+
+    local podBehaviour = self:GetPodBehaviour()
+    if podBehaviour == nil then
+        print("No PodBehaviour found in DroneControl.lua")
+        return
+    end
+
+    local playerPod = podBehaviour:GetPodInScene("PodScene")
+    if playerPod == nil then
+        print("No player pod found in PodScene")
+        return
+    end
+
+    local monitorNode = playerPod:GetMonitorNode()
+    if monitorNode == nil then
+        print("No monitor node found in PodScene")
+        return
+    end
+
+    local monitorScript = monitorNode:GetScriptComponent("PodMonitor.lua")
+    if monitorScript == nil then
+        print("No PodMonitor script found in PodScene")
+        return
+    end
+
+    local impactVelocity = GLM.V3Add(velocity, boostVelocity)
+    local impactSpeed = GLM.V3Length(impactVelocity)
+    local impactDirection = trans:GetForward(TransformSpace.World)
+    if impactSpeed > 0.001 then
+        impactDirection = GLM.V3MulF(impactVelocity, 1.0 / impactSpeed)
+    end
+
+    -- Pass the hit direction in the collided pod's local basis for the PodScene to reuse.
+    local podOwner = collidedPod:GetOwner()
+    if podOwner == nil then
+        print("Collided pod has no owner in DroneControl.lua")
+        return
+    end
+    local podTransform = podOwner:GetTransform()
+    impactDirection = Vec3.new(
+        GLM.V3Dot(impactDirection, podTransform:GetRight(TransformSpace.World)),
+        GLM.V3Dot(impactDirection, podTransform:GetUp(TransformSpace.World)),
+        GLM.V3Dot(impactDirection, podTransform:GetForward(TransformSpace.World))
+    )
+    monitorScript:Call("OnPodRammed", impactSpeed, impactDirection)
+end
+
+function OnCollisionEnter(dt, otherNode, info)
+    HandlePulseJetPodCollision(otherNode)
 end
 
 function OnCollisionStay(dt, otherNode, info)

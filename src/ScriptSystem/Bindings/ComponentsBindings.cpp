@@ -1278,6 +1278,7 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
         "GetTargetSceneName", &Scene::PodComponent::GetTargetSceneName,
         "GetPlayerNode", &Scene::PodComponent::GetPlayerNodeShared,
         "GetDroneNode", &Scene::PodComponent::GetDroneNodeShared,
+        "GetMonitorNode", &Scene::PodComponent::GetMonitorNodeShared,
         "GetOwner", &Scene::PodComponent::GetOwner,
         "OnTransitionFromThisPod", &Scene::PodComponent::OnTransitionFromThisPod,
 		"TriggerDeath", [](Scene::PodComponent &component, Scene::Node *drone)
@@ -1303,6 +1304,7 @@ void Bindings::RegisterPodComponent(sol::state_view p_luaState)
         { "GetTargetSceneName", "string", {} },
         { "GetPlayerNode", "Node", {} },
         { "GetDroneNode", "Node", {} },
+        { "GetMonitorNode", "Node", {} },
 		{ "GetOwner", "Node",{} },
 		{ "OnTransitionFromThisPod", "void",{} },
         { "TriggerDeath", "void",{{"drone","Node"}} },
