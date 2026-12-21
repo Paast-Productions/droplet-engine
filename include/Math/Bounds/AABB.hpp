@@ -69,6 +69,11 @@ namespace Droplet::Math
 		/// @return An AABB that encompasses all the given points.
 		[[nodiscard]] static inline AABB FromPoints(const glm::vec3 *p_points, std::size_t p_count)
 		{
+			if (p_count == 0)
+			{
+				return AABB();
+			}
+
 			glm::vec3 min = p_points[0];
 			glm::vec3 max = p_points[0];
 
@@ -104,11 +109,11 @@ namespace Droplet::Math
 		{
 			glm::vec3 newCenter = glm::vec3(p_mat * glm::vec4(p_aabb.center, 1.0f));
 
-			glm::vec3 newExtents = glm::vec3(
-				glm::length(glm::vec3(p_mat[0]) * p_aabb.extents.x) +
-				glm::length(glm::vec3(p_mat[1]) * p_aabb.extents.y) +
-				glm::length(glm::vec3(p_mat[2]) * p_aabb.extents.z)
-			);
+			glm::mat3 linearTransform(p_mat);
+			glm::vec3 newExtents =
+				glm::abs(linearTransform[0]) * p_aabb.extents.x +
+				glm::abs(linearTransform[1]) * p_aabb.extents.y +
+				glm::abs(linearTransform[2]) * p_aabb.extents.z;
 
 			return AABB(newCenter, newExtents);
 		}

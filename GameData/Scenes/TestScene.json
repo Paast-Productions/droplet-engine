@@ -75,7 +75,7 @@
                 }
             ],
             "drawLayer": 1,
-            "id": 33,
+            "id": 28,
             "name": "Plane",
             "transform": {
                 "position": [
@@ -101,25 +101,20 @@
             "active": true,
             "collisionLayerMask": 1,
             "drawLayer": 1,
-            "id": 34,
+            "id": 29,
             "name": "BasePlayer",
             "overrides": [
                 {
                     "op": "replace",
-                    "path": "/children/2/transform/position/1",
-                    "value": 0.5
-                },
-                {
-                    "op": "replace",
                     "path": "/children/4/children/6/components/0/data/targetId",
-                    "value": 5336519762657425378
+                    "value": 8667602128620294719
                 }
             ],
             "prefab": "BasePlayer.json",
             "transform": {
                 "position": [
                     0.0,
-                    0.0,
+                    0.5,
                     0.0
                 ],
                 "rotation": [
