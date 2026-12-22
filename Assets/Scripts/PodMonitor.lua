@@ -26,6 +26,7 @@ local stopDistance = 0.15      -- how far in front of the screen the camera stop
 local currentPlayer = nil
 local sitePod = nil
 local pod = nil
+local podThudPlayer = nil
 
 local returnDuration = 1.0
 local returnTimer = 0.0
@@ -424,6 +425,15 @@ local function StartRammedStagger(impactSpeed, impactDirection)
     movementModifiers.SetCameraLock(true)
     movementModifiers.SetDroneLock(true)
     self:GetPauseBehaviour():EnablePausing(false)
+
+    if podThudPlayer == nil then
+        podThudPlayer = self:GetAudioPlayer("PodThud")
+    end
+    
+    if podThudPlayer ~= nil and not podThudPlayer:IsPlaying() then
+        podThudPlayer:SetStereoPan(lateralImpact * 0.35)
+        podThudPlayer:Play()
+    end
 end
 
 function OnPodRammed(impactSpeed, impactDirection)

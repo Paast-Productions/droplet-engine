@@ -1,0 +1,14 @@
+{
+    "resources": [
+        {
+            "displayName": "PodThud",
+            "guid": 5635713876785685523,
+            "loadFlags": 1,
+            "loadSettings": {
+                "sound_type": 0
+            },
+            "sourceName": "PodThud",
+            "type": 8
+        }
+    ]
+}

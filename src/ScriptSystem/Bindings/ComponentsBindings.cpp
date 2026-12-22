@@ -1232,6 +1232,7 @@ void Bindings::RegisterAudioPlayerComponent(sol::state_view p_luaState)
         {"IsPlaying", "bool", {}},
         {"SetStartTimeSeconds", "void", {{"Seconds", "float"}}},
         {"SetVolumeDb", "void", {{"volume", "float"}}},
+		{"SetStereoPan", "void", {{"pan", "float"}}},
         {"SetPitch", "void", {{"pitch", "float"}}},
         {"SetLooping", "void", {{"islooping", "bool"}}},
         {"GetStartTimeSeconds", "float", {}},

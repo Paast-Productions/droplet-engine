@@ -1272,7 +1272,7 @@ void SceneViewWindow::RenderGameView()
 	if (camera && gameViewHovered && !m_hoveringPlayButton)
 	{
 		Common::DisplayedTargets::Show(camera->GetTarget().id, {
-			.min = { camViewRectMin.x, camViewRectMin.y },
+			.min = { camViewRectMin.x, camViewRectMin.y },	
 			.max = { camViewRectMax.x, camViewRectMax.y }
 			});
 		
