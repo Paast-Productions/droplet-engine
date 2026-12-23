@@ -21,6 +21,8 @@
 #include <print>
 #include <Compute/ComputeSystem.hpp>
 #include <NodeSlot.hpp>
+#include <Core/ThreadPool.hpp>
+#include <unordered_set>
 
 using namespace Droplet;
 using namespace Droplet::Math;
@@ -277,6 +279,7 @@ void ParticleEmitterComponent::Emit(uint32_t count)
 
 void ParticleEmitterComponent::AddVelocity(const glm::vec3 &velocity)
 {
+	ReadParticleUpdateFromWorker();
 	for (Particle &particle : m_particles)
 	{
 		particle.velocity += velocity;
@@ -285,6 +288,7 @@ void ParticleEmitterComponent::AddVelocity(const glm::vec3 &velocity)
 
 void ParticleEmitterComponent::AddVelocityTowardsPoint(const glm::vec3 &point, float strength)
 {
+	ReadParticleUpdateFromWorker();
 	for (Particle &particle : m_particles)
 	{
 		glm::vec3 direction = glm::normalize(point - particle.position);
@@ -294,6 +298,7 @@ void ParticleEmitterComponent::AddVelocityTowardsPoint(const glm::vec3 &point, f
 
 void ParticleEmitterComponent::SetCollisionRaycastEnabled(bool enabled)
 {
+	ReadParticleUpdateFromWorker();
 	if (m_collisionRaycastEnabled == enabled)
 		return;
 
@@ -303,6 +308,7 @@ void ParticleEmitterComponent::SetCollisionRaycastEnabled(bool enabled)
 }
 void ParticleEmitterComponent::SetCollisionRaycastFrequency(float raycastsPerSecond)
 {
+	ReadParticleUpdateFromWorker();
 	m_collisionRaycastFrequency = std::max(0.01f, raycastsPerSecond);
 	if (m_collisionRaycastEnabled)
 	{
@@ -720,6 +726,8 @@ float ParticleEmitterComponent::EvaluateCurve(const ScalarCurve &curve, float no
 
 void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 {
+	ReadParticleUpdateFromWorker();
+
 	m_skipSeenCullingTime += deltaTime;
 	bool skipUnseen = m_culledDbg = m_pauseIfUnseen && !m_wasSeenLastFrame;
 	if (skipUnseen && m_skipSeenCullingTime > 1.0f)
@@ -895,6 +903,68 @@ void ParticleEmitterComponent::UpdateParticles(float deltaTime)
 
 	if (!onGpu)
 	{
+		if (!m_collisionRaycastEnabled && m_workerThreadUpdates && !m_particles.empty())
+		{
+			m_workerParticleIds.clear();
+			m_workerParticleIds.reserve(m_particles.size());
+			for (const Particle &particle : m_particles)
+				m_workerParticleIds.push_back(particle.id);
+
+			auto task = std::make_shared<std::packaged_task<std::vector<Particle>()>>(
+				[particles = m_particles,
+				 deltaTime,
+				 acceleration,
+				 turbulenceTime,
+				 turbulenceStrength,
+				 turbulenceFrequency,
+				 orbits = std::move(orbits),
+				 velocityCurve = m_velocityOverLifetime,
+				 sizeCurve = m_sizeOverLifetime,
+				 rotationCurve = m_rotationOverLifetime,
+				 colorStops = m_colorOverLifetime]() mutable
+				{
+					const auto evaluateCurve = [](const ScalarCurve &curve, float normalizedTime)
+					{
+						if (curve.points.empty())
+							return 0.0f;
+						if (curve.points.size() == 1)
+							return curve.points.front().position.y;
+						normalizedTime = std::clamp(normalizedTime, 0.0f, 1.0f);
+						return curve.IsInjective() ? curve.SampleInjective(normalizedTime) : curve.SamplePoint(normalizedTime).y;
+					};
+
+					std::vector<Particle> updatedParticles;
+					updatedParticles.reserve(particles.size());
+					for (Particle &particle : particles)
+					{
+						particle.age += deltaTime;
+						if (particle.age >= particle.lifetime)
+							continue;
+
+						const float normalizedLife = std::clamp(particle.age / particle.lifetime, 0.0f, 1.0f);
+						const float velocityMultiplier = evaluateCurve(velocityCurve, normalizedLife);
+						particle.velocity += acceleration * deltaTime;
+						if (turbulenceStrength > 0.0f)
+							particle.velocity += SampleTurbulence(particle.position, turbulenceTime, turbulenceFrequency) * (turbulenceStrength * deltaTime);
+						for (const OrbitSample &orbit : orbits)
+							ApplyOrbit(orbit, particle.position, particle.velocity, deltaTime);
+
+						particle.position += particle.velocity * velocityMultiplier * deltaTime;
+						particle.size = particle.baseSize * evaluateCurve(sizeCurve, normalizedLife);
+						particle.color = particle.baseColor * EvaluateGradient(colorStops, normalizedLife);
+						particle.rotation += particle.angularVelocity * deltaTime + evaluateCurve(rotationCurve, normalizedLife) * deltaTime;
+						updatedParticles.push_back(std::move(particle));
+					}
+					return updatedParticles;
+				});
+			m_workerParticleUpdate = task->get_future();
+			ThreadPool::GetInstance().PushTask([task]()
+			{
+				(*task)();
+			});
+			return;
+		}
+
 		//#pragma omp parallel for schedule(static)
 		for (std::ptrdiff_t i = 0; i < static_cast<std::ptrdiff_t>(m_particles.size()); ++i)
 		{
@@ -965,6 +1035,48 @@ void ParticleEmitterComponent::UpdateParticles(float deltaTime)
 	if (onGpu)
 		LaunchParticleUpdateOnGpu(deltaTime, acceleration, turbulenceTime, turbulenceStrength, turbulenceFrequency, simRotation, simOrigin);
 
+	m_regenMesh = true;
+}
+
+void ParticleEmitterComponent::ReadParticleUpdateFromWorker()
+{
+	if (!m_workerParticleUpdate.valid())
+		return;
+
+	std::vector<Particle> updatedParticles;
+	try
+	{
+		updatedParticles = m_workerParticleUpdate.get();
+	}
+	catch (...)
+	{
+		m_workerParticleIds.clear();
+		throw;
+	}
+
+	std::unordered_set<uint64_t> sourceIds(m_workerParticleIds.begin(), m_workerParticleIds.end());
+	std::unordered_map<uint64_t, Particle> updatedById;
+	updatedById.reserve(updatedParticles.size());
+	for (Particle &particle : updatedParticles)
+		updatedById.emplace(particle.id, std::move(particle));
+
+	std::vector<Particle> mergedParticles;
+	mergedParticles.reserve(m_particles.size());
+	// Particles emitted while the task ran were not in its snapshot and must remain untouched.
+	for (const Particle &particle : m_particles)
+	{
+		if (!sourceIds.contains(particle.id))
+		{
+			mergedParticles.push_back(particle);
+			continue;
+		}
+
+		if (auto updated = updatedById.find(particle.id); updated != updatedById.end())
+			mergedParticles.push_back(std::move(updated->second));
+	}
+
+	m_particles = std::move(mergedParticles);
+	m_workerParticleIds.clear();
 	m_regenMesh = true;
 }
 
@@ -1494,6 +1606,7 @@ nlohmann::json ParticleEmitterComponent::SerializeImpl()
 	json["coneAngle"] = m_coneAngle;
 	json["transparent"] = m_transparent;
 	json["gpuSimulation"] = m_gpuSimulation;
+	json["workerThreadUpdates"] = m_workerThreadUpdates;
 	json["billboardOffset"] = { m_billboardOffset.x, m_billboardOffset.y };
 	json["textureGUID"] = GetTextureGUID();
 	json["textureDisplayName"] = m_textureDisplayName;
@@ -1611,6 +1724,7 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	if (p_compJson.contains("coneAngle")) SetConeAngle(p_compJson["coneAngle"].get<float>());
 	if (p_compJson.contains("transparent")) m_transparent = p_compJson["transparent"].get<bool>();
 	if (p_compJson.contains("gpuSimulation")) SetGpuSimulation(p_compJson["gpuSimulation"].get<bool>());
+	if (p_compJson.contains("workerThreadUpdates")) SetWorkerThreadUpdates(p_compJson["workerThreadUpdates"].get<bool>());
 	if (p_compJson.contains("billboardOffset"))
 	{
 		const auto &v = p_compJson["billboardOffset"];
@@ -2452,6 +2566,10 @@ void ParticleEmitterComponent::RenderUIImpl()
 			SetGpuSimulation(gpuSimulation);
 		SetItemTooltip("Particles are simulated on the GPU instead of the CPU. This is faster for large numbers of particles, but some features are not available.");
 		ResetOnRightClick(__LINE__, [&] { m_gpuSimulation = false; });
+
+		Checkbox("Worker Thread Updates", &m_workerThreadUpdates);
+		SetItemTooltip("Run CPU particle simulation in the background and apply its results on the next frame. GPU simulation and collision raycasts remain synchronous.");
+		ResetOnRightClick(__LINE__, [&] { m_workerThreadUpdates = false; });
 
 		glm::vec2 billboardOffset = m_billboardOffset;
 		if (DragFloat2("Billboard Offset", &billboardOffset.x, 0.005f))

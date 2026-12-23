@@ -10,6 +10,7 @@
 
 #include <glm/glm.hpp>
 #include <algorithm>
+#include <future>
 #include <random>
 #include <vector>
 
@@ -148,6 +149,10 @@ namespace Droplet::Scene
 		/// The GPU runs while the rest of the update does its work: its results are applied one update later.
 		void SetGpuSimulation(bool p_enabled);
 		[[nodiscard]] bool GetGpuSimulation() const { return m_gpuSimulation; }
+		/// @brief Runs CPU particle integration in the background and applies the result on the next update.
+		/// GPU simulation and collision raycasts remain synchronous.
+		void SetWorkerThreadUpdates(bool enabled) { m_workerThreadUpdates = enabled; }
+		[[nodiscard]] bool GetWorkerThreadUpdates() const { return m_workerThreadUpdates; }
 
 		void SetPlaying(bool playing);
 		[[nodiscard]] bool IsPlaying() const { return m_playing; }
@@ -161,6 +166,7 @@ namespace Droplet::Scene
 		[[nodiscard]] float GetDuration() const { return m_duration; }
 		[[nodiscard]] bool GetLooping() const { return m_looping; }
 		[[nodiscard]] bool GetPlayOnAwake() const { return m_playOnAwake; }
+		[[nodiscard]] bool GetClearOnStop() const { return m_clearOnStop; }
 		[[nodiscard]] bool GetPauseIfUnseen() const { return m_pauseIfUnseen; }
 		[[nodiscard]] float GetStartDelay() const { return m_startDelay; }
 		[[nodiscard]] float GetTimeScale() const { return m_timeScale; }
@@ -183,6 +189,7 @@ namespace Droplet::Scene
 		void SetCollisionLayerMask(CollisionLayer layerMask) { m_collisionLayerMask = layerMask; }
 		void SetLooping(bool looping);
 		void SetPlayOnAwake(bool playOnAwake);
+		void SetClearOnStop(bool clearOnStop) { m_clearOnStop = clearOnStop; }
 		void SetPauseIfUnseen(bool pauseIfUnseen) { m_pauseIfUnseen = pauseIfUnseen; }
 		void SetStartDelay(float startDelay);
 		void SetMaxParticles(uint32_t maxParticles);
@@ -327,6 +334,7 @@ namespace Droplet::Scene
 		void SpawnParticle();
 		void UpdateEmitter(float deltaTime);
 		void UpdateParticles(float deltaTime);
+		void ReadParticleUpdateFromWorker();
 		/// @brief Whether the GPU path can run: the ParticleUpdate shader is loaded.
 		[[nodiscard]] bool IsParticleUpdateShaderReady() const;
 		/// @brief Launches the particle update on the GPU with the current particles. Does nothing while a job is in flight.
@@ -348,10 +356,12 @@ namespace Droplet::Scene
 
 		bool m_playing = false;
 		bool m_paused = false;
+		bool m_playInEditor = false;
 		bool m_playOnAwake = false;
 		bool m_looping = true;
 		bool m_transparent = true;
 		bool m_pauseIfUnseen = false;
+		bool m_clearOnStop = false;
 		glm::vec2 m_billboardOffset = glm::vec2(0.0f);
 		bool m_uiSelected = false;
 		float m_duration = 5.0f;
@@ -396,6 +406,9 @@ namespace Droplet::Scene
 		glm::vec3 m_largestRecordedBoundsOffset = glm::vec3(0.0f);
 
 		bool m_gpuSimulation = false;
+		bool m_workerThreadUpdates = false;
+		std::future<std::vector<Particle>> m_workerParticleUpdate;
+		std::vector<uint64_t> m_workerParticleIds;
 		StaticResourceHandle<ShaderResource> m_particleUpdateShader{}; ///< ParticleUpdate.CS, loaded by SetGpuSimulation
 		std::shared_ptr<Compute::ComputeJob> m_particleJob; ///< Launched by one update, read by the next
 		std::vector<uint64_t> m_particleJobIds;              ///< Particle ids in the job's order
