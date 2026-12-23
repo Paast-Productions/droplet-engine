@@ -79,21 +79,26 @@ local pulseChargeSound = nil
 local pulseFailSound = nil
 
 -- Camera settings
-local mouseSensitivity = 0.0015   -- radians per pixel
+local mouseSensitivity = 0.0012   -- radians per pixel
 local maxPitch = math.rad(80.0)      -- pitch limit up/down
 local invertY = false
 
-local chargeSensMultiplier = 0.6     -- mouse sensitivity while charging
+local chargeSensMultiplier = 0.5     -- mouse sensitivity while charging
 local sensBlendSpeed = 12.0          -- how quickly sensitivity eases in/out
 local sensMultiplier = 1.0
 
-local mouseSmoothTime = 0.04         -- seconds, 0 = raw input
+local mouseSmoothFactor = 11
+local mouseSmoothTime = 0.8         -- seconds, 0 = raw input
+local softMaxMouseDelta = 100.0
+local hardMaxMouseDelta = 150.0
+local mouseDeltaSmoothingFalloff = 50
 local smoothDX = 0.0
 local smoothDY = 0.0
 
 local pulseChargeTime = 0
 
 local MovementModifiers = require("MovementModifiers")
+local GameMath = require("Include/GameMath")
 --
 -- Member Functions
 --
@@ -207,14 +212,13 @@ function ApplyMouseLook(dt)
 
     local dx, dy = GetMouseDelta()
 
+    --dx = GameMath.softClamp(dx, -hardMaxMouseDelta, -softMaxMouseDelta, softMaxMouseDelta, hardMaxMouseDelta, mouseDeltaSmoothingFalloff)
+    --dy = GameMath.softClamp(dy, -hardMaxMouseDelta, -softMaxMouseDelta, softMaxMouseDelta, hardMaxMouseDelta, mouseDeltaSmoothingFalloff)
+
     -- Frame-rate independent one-pole filter. Total rotation is preserved,
     -- it's just spread over a few frames.
-    local a = 1.0
-    if mouseSmoothTime > 0.0001 then
-        a = 1.0 - math.exp(-dt / mouseSmoothTime)
-    end
-    smoothDX = smoothDX + (dx - smoothDX) * a
-    smoothDY = smoothDY + (dy - smoothDY) * a
+    smoothDX = GameMath.expDecay(smoothDX, dx, mouseSmoothFactor, dt)
+    smoothDY = GameMath.expDecay(smoothDY, dy, mouseSmoothFactor, dt)
 
     -- Keep running until the tail has decayed, then stop
     if math.abs(smoothDX) < 0.001 and math.abs(smoothDY) < 0.001 then

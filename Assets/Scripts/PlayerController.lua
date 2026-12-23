@@ -2,7 +2,7 @@
 local trans = nil
 
 -- Mouse
-local mouseSensitivity = 0.0025   -- radians per pixel
+local mouseSensitivity = 0.0015   -- radians per pixel
 
 -- Movement
 local moveSpeed = 5.0

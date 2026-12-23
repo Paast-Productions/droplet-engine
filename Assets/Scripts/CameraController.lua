@@ -5,7 +5,7 @@ local trans = nil
 -- local parent = nil
 -- local parentTransform = nil
 
-local mouseSensitivity = 0.0025   -- radians per pixel
+local mouseSensitivity = 0.0015   -- radians per pixel
 local maxSine = 0.95   -- pitch limit up/down
 
 

@@ -125,8 +125,6 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 	p_luaState.new_usertype<Scene::Node>(
 		"Node",
 		"GetName", &Scene::Node::GetName,
-		"GetHealthComponent", &Scene::Node::GetHealthComponent,
-		"GetPlayerComponent", &Scene::Node::GetPlayerComponent,
 		"GetID", &Scene::Node::GetID,
 		"GetTransform", static_cast<Scene::Transform & (Scene::Node:: *)()>(&Scene::Node::GetTransform),
 		"GetParent",
@@ -220,11 +218,6 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		{
 			return p_node.GetComponent<Scene::LightComponent>();
 		},
-		"GetScriptComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::ScriptComponent>();
-		},
 		"GetPlayerBehaviour",
 		[](Scene::Node &node) -> std::shared_ptr<Scene::PlayerBehaviour>
 		{
@@ -274,18 +267,12 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 			return node.GetComponent<Scene::LadderComponent>();
 		},
 		"GetCollectibleTypeComponent",
-		[](Scene::Node &node)
+		[](Scene::Node &node) -> std::shared_ptr<Scene::CollectibleTypeComponent>
 		{
-			return node.GetComponent<Scene::CollectibleTypeComponent>();
-		},
-		"GetInteractableComponent",
-		[](Scene::Node &node)
-		{
-			return node.GetComponent<Scene::InteractableComponent>();
-		},
-		"GetCollectibleTypeComponent",
-		[](Scene::Node &node)
-		{
+			auto scene = node.GetScene();
+			if (!scene)
+				return nullptr;
+
 			return node.GetComponent<Scene::CollectibleTypeComponent>();
 		},
 		"GetPauseBehaviour",
@@ -354,15 +341,6 @@ void LuaBindings::RegisterNode(sol::state_view p_luaState)
 		[](Scene::Node &node)
 		{
 			return node.GetUIButtonComponent();
-		},
-		"GetPodBehaviour",
-		[](Scene::Node &node) -> std::shared_ptr<Scene::PodBehaviour>
-		{
-			auto scene = node.GetScene();
-			if (!scene)
-				return nullptr;
-
-			return scene->GetBehaviour<Scene::PodBehaviour>();
 		}
 	);
 

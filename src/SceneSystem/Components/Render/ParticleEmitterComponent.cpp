@@ -723,7 +723,9 @@ void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 	m_skipSeenCullingTime += deltaTime;
 	bool skipUnseen = m_culledDbg = m_pauseIfUnseen && !m_wasSeenLastFrame;
 	if (skipUnseen && m_skipSeenCullingTime > 1.0f)
-		return;
+	{
+		//return;
+	}
 
 	m_updateAccumulator += deltaTime;
 	const float updateInterval = m_updateRate > 0.0f ? 1.0f / m_updateRate : 0.0f;
@@ -893,7 +895,7 @@ void ParticleEmitterComponent::UpdateParticles(float deltaTime)
 
 	if (!onGpu)
 	{
-		#pragma omp parallel for schedule(static)
+		//#pragma omp parallel for schedule(static)
 		for (std::ptrdiff_t i = 0; i < static_cast<std::ptrdiff_t>(m_particles.size()); ++i)
 		{
 			Particle &particle = m_particles[static_cast<std::size_t>(i)];
@@ -2650,7 +2652,14 @@ void ParticleEmitterComponent::GenerateParticleMesh()
 		.vertexData = { bytes.begin(), bytes.end() },
 		.indices = std::move(indices),
 		.topology = Common::MeshTopology::Points
-	}); 
+	});
+
+	// If bounds is empty, set it to a small box around the emitter so that the mesh is still visible
+	if (m_particles.size() <= 0 || min.x >= max.x - 1.0e-6f || min.y >= max.y - 1.0e-6f || min.z >= max.z - 1.0e-6f)
+	{
+		min = m_minBoundsOffset - m_minBoundsExtents;
+		max = m_minBoundsOffset + m_minBoundsExtents;
+	}
 	
 	if (m_pauseIfUnseen)
 	{
@@ -2658,23 +2667,11 @@ void ParticleEmitterComponent::GenerateParticleMesh()
 		if (inEditor)
 			inEditor = !EngineFlagsOwner::IsUpdateFlagSet(UpdateFlags::InPlayMode);
 
-		if (!inEditor)
+		if (!inEditor &&!m_wasSeenLastFrame)
 		{
-			if (!m_wasSeenLastFrame)
-			{
-				// If the emitter was not seen last frame, use the largest recorded bounds instead of the current bounds to avoid popping in/out of view
-				min = glm::min(m_largestRecordedBoundsOffset - m_largestRecordedBoundsExtents, min);
-				max = glm::max(m_largestRecordedBoundsOffset + m_largestRecordedBoundsExtents, max);
-			}
-			else
-			{
-				// If bounds is empty, set it to a small box around the emitter so that the mesh is still visible
-				if (m_particles.size() <= 0 || min.x >= max.x - 1.0e-6f || min.y >= max.y - 1.0e-6f || min.z >= max.z - 1.0e-6f)
-				{
-					min = m_minBoundsOffset - m_minBoundsExtents;
-					max = m_minBoundsOffset + m_minBoundsExtents;
-				}
-			}
+			// If the emitter was not seen last frame, use the largest recorded bounds instead of the current bounds to avoid popping in/out of view
+			min = glm::min(m_largestRecordedBoundsOffset - m_largestRecordedBoundsExtents, min);
+			max = glm::max(m_largestRecordedBoundsOffset + m_largestRecordedBoundsExtents, max);
 		}
 	}
 
