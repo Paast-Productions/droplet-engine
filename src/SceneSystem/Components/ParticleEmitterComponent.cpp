@@ -878,7 +878,10 @@ void ParticleEmitterComponent::UpdateParticles(float deltaTime)
 		}
 	}
 
-	#pragma omp parallel for schedule(static)
+	// #pragma omp parallel for schedule(static)
+	// this caps the CPU at maximum threads and never lets them sleep, resulting in very high CPU usage
+	// as soon as a single particler emitter is present (Start the .exe for the released game where one is in the background and check task manager)
+	// should be fine to run this on the main thread.
 	for (std::ptrdiff_t i = 0; i < static_cast<std::ptrdiff_t>(m_particles.size()); ++i)
 	{
 		Particle &particle = m_particles[static_cast<std::size_t>(i)];
