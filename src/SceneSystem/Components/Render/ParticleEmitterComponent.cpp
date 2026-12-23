@@ -724,7 +724,7 @@ void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 	bool skipUnseen = m_culledDbg = m_pauseIfUnseen && !m_wasSeenLastFrame;
 	if (skipUnseen && m_skipSeenCullingTime > 1.0f)
 	{
-		//return;
+		return;
 	}
 
 	m_updateAccumulator += deltaTime;
