@@ -595,7 +595,7 @@ local function FindPodComponent(node)
     return nil
 end
 
-local function HandlePulseJetPodCollision(otherNode)
+local function HandlePulseJetPodCollision(otherNode, info)
     if boostVelocity == nil or GLM.V3Length(boostVelocity) < 0.1 then
         return
     end
@@ -631,7 +631,13 @@ local function HandlePulseJetPodCollision(otherNode)
 
     local impactVelocity = GLM.V3Add(velocity, boostVelocity)
     local impactSpeed = GLM.V3Length(impactVelocity)
-    local impactDirection = trans:GetForward(TransformSpace.World)
+    local impactDirection = info.normal
+
+    if impactDirection == nil or GLM.V3Length(impactDirection) < 0.001 then
+        print("Impact direction is invalid, using forward direction instead")
+        impactDirection = trans:GetForward(TransformSpace.World)
+    end
+
     if impactSpeed > 0.001 then
         impactDirection = GLM.V3MulF(impactVelocity, 1.0 / impactSpeed)
     end
@@ -643,16 +649,16 @@ local function HandlePulseJetPodCollision(otherNode)
         return
     end
     local podTransform = podOwner:GetTransform()
-    impactDirection = Vec3.new(
+    impactDirection = GLM.V3Normalize(Vec3.new(
         GLM.V3Dot(impactDirection, podTransform:GetRight(TransformSpace.World)),
-        GLM.V3Dot(impactDirection, podTransform:GetUp(TransformSpace.World)),
+        GLM.V3Dot(impactDirection, podTransform:GetUp(TransformSpace.World)) * 0.5,
         GLM.V3Dot(impactDirection, podTransform:GetForward(TransformSpace.World))
-    )
+    ))
     monitorScript:Call("OnPodRammed", impactSpeed, impactDirection)
 end
 
 function OnCollisionEnter(dt, otherNode, info)
-    HandlePulseJetPodCollision(otherNode)
+    HandlePulseJetPodCollision(otherNode, info)
 end
 
 function OnCollisionStay(dt, otherNode, info)

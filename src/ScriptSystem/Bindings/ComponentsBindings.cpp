@@ -478,6 +478,13 @@ void Bindings::RegisterPhysicsComponent(sol::state_view p_luaState)
 		}
 	);
 
+	p_luaState.new_usertype<Physics::CollisionInfo>(
+		"CollisionInfo",
+		"normal", &Physics::CollisionInfo::normal,
+		"penetrationDepth", &Physics::CollisionInfo::penetrationDepth,
+		"contactPoints", &Physics::CollisionInfo::contactPoints
+	);
+
     p_luaState.new_usertype<PhysicsComponent>(
         "PhysicsComponent",
 
