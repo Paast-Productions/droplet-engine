@@ -33,6 +33,7 @@ namespace Droplet::Graphics::Render
         PipelineHandle pipeline;  ///< the object's shader (or the default one), for the view's attachment formats
         MeshHandle mesh;          ///< the object's mesh, or the placeholder cube
         ImageBinding texture;    ///< an image texture or a render target/history
+        std::uint32_t material { 0 }; ///< index into materials vector, leave as 0 for default material
     };
 
     /// @brief A run of PreparedFrame's packed dynamic geometry, drawn with one call
@@ -108,7 +109,9 @@ namespace Droplet::Graphics::Render
 
         std::vector<Common::GlyphInstance> glyphInstances;
 
-        // lighting
+        /// lights that are part of this frame
         std::vector<Common::LightData> lights;
+        /// materials used this frame. [0] should be the default that can be used as a fallback.
+        std::vector<Common::MaterialData> materials;
     };
 }

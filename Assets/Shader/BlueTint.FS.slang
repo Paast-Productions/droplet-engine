@@ -1,14 +1,6 @@
 import "Modules/PushConstants.md.slang"; // Push Constants
 import "Modules/View.md.slang"; // the view's camera, time and lights
 
-struct ViewProjection
-{
-    float4x4 view;
-    float4x4 proj;
-    float4 clearColor;
-};
-
-[[vk::binding(0, 0)]] ConstantBuffer<ViewProjection> viewProjection;
 
 struct FSInput 
 {
@@ -33,10 +25,10 @@ float4 main(FSInput vertIn) : SV_TARGET
     color.xyz *= saturate((viewDotNormal + 1.0.rrr) / 2.0);
 
     const float tintRange = max(pc.effectStrength, 0.0f);
-    const float tintAmount = tintRange > 0.0f;
+    const float tintAmount = tintRange > 0.0f
         ? saturate(length(camera.position.xyz - vertIn.wPos.xyz) / tintRange)
         : 0.0f;
-    float4 blueTintcolour = lerp(color, camera.clearColor * pc.color, tintAmount);
+    float4 blueTintColour = lerp(color, camera.clearColor * pc.color, tintAmount);
 
     return blueTintColour;
 }
