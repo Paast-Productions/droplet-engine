@@ -1776,43 +1776,18 @@
                     "name": "VolcanoSmallWeak",
                     "overrides": [
                         {
-                            "op": "add",
-                            "path": "/children/5283/components/0/updateWhilePaused",
-                            "value": true
-                        },
-                        {
-                            "op": "add",
-                            "path": "/children/5283/components/1/updateWhilePaused",
-                            "value": false
-                        },
-                        {
-                            "op": "add",
-                            "path": "/children/5284/components/0/updateWhilePaused",
-                            "value": false
-                        },
-                        {
-                            "op": "add",
-                            "path": "/children/5284/components/1/updateWhilePaused",
-                            "value": false
+                            "op": "replace",
+                            "path": "/children/5284/components/2/data/data",
+                            "value": "{\"inactiveTimeMax\":0,\"outsideTemp\":100,\"overlayGracePeriod\":0.10000000149012,\"damageScaling\":5,\"temperatureChangeRate\":1,\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":1,\"inactiveTime\":0,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0}"
                         },
                         {
                             "op": "replace",
-                            "path": "/children/5284/components/2/data/data",
-                            "value": "{\"damageScaling\":5,\"overlayGracePeriod\":0.10000000149012,\"temperatureChangeRate\":1,\"temperatureScaling\":0.050000000745058,\"outsideTemp\":100,\"activeTime\":1,\"inactiveTime\":0,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"useRandomTiming\":true}"
+                            "path": "/children/5285/components/0/data/randomSeed",
+                            "value": 1548945951
                         },
                         {
                             "op": "add",
-                            "path": "/children/5284/components/2/updateWhilePaused",
-                            "value": false
-                        },
-                        {
-                            "op": "add",
-                            "path": "/children/5285/components/0/updateWhilePaused",
-                            "value": false
-                        },
-                        {
-                            "op": "add",
-                            "path": "/children/5286/components/0/updateWhilePaused",
+                            "path": "/children/5285/components/0/data/workerThreadUpdates",
                             "value": false
                         }
                     ],
@@ -2397,43 +2372,18 @@
                     "name": "VolcanoSmallWeak",
                     "overrides": [
                         {
-                            "op": "add",
-                            "path": "/children/5283/components/0/updateWhilePaused",
-                            "value": true
-                        },
-                        {
-                            "op": "add",
-                            "path": "/children/5283/components/1/updateWhilePaused",
-                            "value": false
-                        },
-                        {
-                            "op": "add",
-                            "path": "/children/5284/components/0/updateWhilePaused",
-                            "value": false
-                        },
-                        {
-                            "op": "add",
-                            "path": "/children/5284/components/1/updateWhilePaused",
-                            "value": false
+                            "op": "replace",
+                            "path": "/children/5284/components/2/data/data",
+                            "value": "{\"inactiveTimeMax\":0,\"outsideTemp\":100,\"overlayGracePeriod\":0.10000000149012,\"damageScaling\":5,\"temperatureChangeRate\":1,\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":1,\"inactiveTime\":0,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0}"
                         },
                         {
                             "op": "replace",
-                            "path": "/children/5284/components/2/data/data",
-                            "value": "{\"damageScaling\":5,\"overlayGracePeriod\":0.10000000149012,\"temperatureChangeRate\":1,\"temperatureScaling\":0.050000000745058,\"outsideTemp\":100,\"activeTime\":1,\"inactiveTime\":0,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"useRandomTiming\":true}"
+                            "path": "/children/5285/components/0/data/randomSeed",
+                            "value": 1818795059
                         },
                         {
                             "op": "add",
-                            "path": "/children/5284/components/2/updateWhilePaused",
-                            "value": false
-                        },
-                        {
-                            "op": "add",
-                            "path": "/children/5285/components/0/updateWhilePaused",
-                            "value": false
-                        },
-                        {
-                            "op": "add",
-                            "path": "/children/5286/components/0/updateWhilePaused",
+                            "path": "/children/5285/components/0/data/workerThreadUpdates",
                             "value": false
                         }
                     ],

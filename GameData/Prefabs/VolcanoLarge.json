@@ -95,7 +95,7 @@
                         "numObb": 1,
                         "numSphere": 0,
                         "obbExtX0": 7.0,
-                        "obbExtY0": 35.0,
+                        "obbExtY0": 28.0,
                         "obbExtZ0": 7.0,
                         "obbOffX0": 0.0,
                         "obbOffY0": 0.0,
@@ -127,7 +127,7 @@
                 {
                     "active": true,
                     "data": {
-                        "data": "{\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0,\"inactiveTimeMax\":0,\"temperatureChangeRate\":5,\"overlayGracePeriod\":0.10000000149012,\"damageScaling\":7,\"outsideTemp\":150}",
+                        "data": "{\"inactiveTimeMax\":0,\"outsideTemp\":150,\"overlayGracePeriod\":0.10000000149012,\"damageScaling\":20,\"temperatureChangeRate\":5,\"temperatureScaling\":0.050000000745058,\"useRandomTiming\":true,\"activeTime\":5,\"inactiveTime\":15,\"activeTimeMin\":7,\"activeTimeMax\":7,\"inactiveTimeMin\":0}",
                         "filepath": "Heat.lua"
                     },
                     "id": 6,
@@ -159,7 +159,7 @@
             "transform": {
                 "position": [
                     0.0,
-                    35.0,
+                    28.028236389160156,
                     0.0
                 ],
                 "rotation": [
