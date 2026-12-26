@@ -929,6 +929,8 @@ void Node::ActiveChanged(bool p_active)
 		Start();
 	}
 
+	m_transform.MakePhysicsDirty();
+
 	for (const auto &component : m_components)
 	{
 		if (component->IsActiveSelf())

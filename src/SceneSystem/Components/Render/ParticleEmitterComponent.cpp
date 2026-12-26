@@ -21,6 +21,8 @@
 #include <print>
 #include <Compute/ComputeSystem.hpp>
 #include <NodeSlot.hpp>
+#include <Core/ThreadPool.hpp>
+#include <unordered_set>
 
 using namespace Droplet;
 using namespace Droplet::Math;
@@ -277,6 +279,7 @@ void ParticleEmitterComponent::Emit(uint32_t count)
 
 void ParticleEmitterComponent::AddVelocity(const glm::vec3 &velocity)
 {
+	ReadParticleUpdateFromWorker();
 	for (Particle &particle : m_particles)
 	{
 		particle.velocity += velocity;
@@ -285,6 +288,7 @@ void ParticleEmitterComponent::AddVelocity(const glm::vec3 &velocity)
 
 void ParticleEmitterComponent::AddVelocityTowardsPoint(const glm::vec3 &point, float strength)
 {
+	ReadParticleUpdateFromWorker();
 	for (Particle &particle : m_particles)
 	{
 		glm::vec3 direction = glm::normalize(point - particle.position);
@@ -294,6 +298,7 @@ void ParticleEmitterComponent::AddVelocityTowardsPoint(const glm::vec3 &point, f
 
 void ParticleEmitterComponent::SetCollisionRaycastEnabled(bool enabled)
 {
+	ReadParticleUpdateFromWorker();
 	if (m_collisionRaycastEnabled == enabled)
 		return;
 
@@ -303,6 +308,7 @@ void ParticleEmitterComponent::SetCollisionRaycastEnabled(bool enabled)
 }
 void ParticleEmitterComponent::SetCollisionRaycastFrequency(float raycastsPerSecond)
 {
+	ReadParticleUpdateFromWorker();
 	m_collisionRaycastFrequency = std::max(0.01f, raycastsPerSecond);
 	if (m_collisionRaycastEnabled)
 	{
@@ -720,6 +726,8 @@ float ParticleEmitterComponent::EvaluateCurve(const ScalarCurve &curve, float no
 
 void ParticleEmitterComponent::UpdateEmitter(float deltaTime)
 {
+	ReadParticleUpdateFromWorker();
+
 	m_skipSeenCullingTime += deltaTime;
 	bool skipUnseen = m_culledDbg = m_pauseIfUnseen && !m_wasSeenLastFrame;
 	if (skipUnseen && m_skipSeenCullingTime > 1.0f)
@@ -966,6 +974,7 @@ void ParticleEmitterComponent::UpdateParticles(float deltaTime)
 		LaunchParticleUpdateOnGpu(deltaTime, acceleration, turbulenceTime, turbulenceStrength, turbulenceFrequency, simRotation, simOrigin);
 
 	m_regenMesh = true;
+	//GenerateParticleMesh();
 }
 
 namespace
@@ -1494,6 +1503,7 @@ nlohmann::json ParticleEmitterComponent::SerializeImpl()
 	json["coneAngle"] = m_coneAngle;
 	json["transparent"] = m_transparent;
 	json["gpuSimulation"] = m_gpuSimulation;
+	json["workerThreadUpdates"] = m_workerThreadUpdates;
 	json["billboardOffset"] = { m_billboardOffset.x, m_billboardOffset.y };
 	json["textureGUID"] = GetTextureGUID();
 	json["textureDisplayName"] = m_textureDisplayName;
@@ -1611,6 +1621,7 @@ void ParticleEmitterComponent::DeserializeImpl(const nlohmann::json p_compJson)
 	if (p_compJson.contains("coneAngle")) SetConeAngle(p_compJson["coneAngle"].get<float>());
 	if (p_compJson.contains("transparent")) m_transparent = p_compJson["transparent"].get<bool>();
 	if (p_compJson.contains("gpuSimulation")) SetGpuSimulation(p_compJson["gpuSimulation"].get<bool>());
+	if (p_compJson.contains("workerThreadUpdates")) SetWorkerThreadUpdates(p_compJson["workerThreadUpdates"].get<bool>());
 	if (p_compJson.contains("billboardOffset"))
 	{
 		const auto &v = p_compJson["billboardOffset"];
@@ -2452,6 +2463,10 @@ void ParticleEmitterComponent::RenderUIImpl()
 			SetGpuSimulation(gpuSimulation);
 		SetItemTooltip("Particles are simulated on the GPU instead of the CPU. This is faster for large numbers of particles, but some features are not available.");
 		ResetOnRightClick(__LINE__, [&] { m_gpuSimulation = false; });
+
+		Checkbox("Worker Thread Updates", &m_workerThreadUpdates);
+		SetItemTooltip("Run CPU particle simulation in the background and apply its results on the next frame. GPU simulation and collision raycasts remain synchronous.");
+		ResetOnRightClick(__LINE__, [&] { m_workerThreadUpdates = false; });
 
 		glm::vec2 billboardOffset = m_billboardOffset;
 		if (DragFloat2("Billboard Offset", &billboardOffset.x, 0.005f))

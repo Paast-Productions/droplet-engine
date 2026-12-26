@@ -5,6 +5,12 @@
 #include <Math/Bounds/Frustum.hpp>
 #include <Math/Bounds/Ray.hpp>
 
+namespace Droplet::Scene
+{
+	// Forward declarations
+	class Component;
+}
+
 namespace Droplet::Common
 {
 	/// Projection type for a camera
@@ -47,6 +53,9 @@ namespace Droplet::Common
 			float p_yOffset,
 			glm::vec3 p_up = glm::vec3(0,1,0),
 			bool p_constrainPitch = true);
+
+		void SetOwner(std::weak_ptr<Droplet::Scene::Component> p_owner) { m_owner = p_owner; }
+		[[nodiscard]] std::weak_ptr<Droplet::Scene::Component> GetOwner() const { return m_owner; }
 
 		/// @brief Get the camera position
 		/// @returns glm::vec3 camera position
@@ -182,6 +191,8 @@ namespace Droplet::Common
 		Projection m_projection { Projection::Perspective };
 		float m_orthographicHeight { 10.0f }; ///< in world units
 		glm::vec4 m_clearColor{ 0.0f, 0.0f, 0.0f, 1.0f };
+
+		std::weak_ptr<Droplet::Scene::Component> m_owner{};
 
 		/// @brief Updates the cameras direction vectors
 		void UpdateCameraVectors();

@@ -10,6 +10,7 @@
 
 #include <glm/glm.hpp>
 #include <algorithm>
+#include <future>
 #include <random>
 #include <vector>
 
@@ -148,6 +149,10 @@ namespace Droplet::Scene
 		/// The GPU runs while the rest of the update does its work: its results are applied one update later.
 		void SetGpuSimulation(bool p_enabled);
 		[[nodiscard]] bool GetGpuSimulation() const { return m_gpuSimulation; }
+		/// @brief Runs CPU particle integration in the background and applies the result on the next update.
+		/// GPU simulation and collision raycasts remain synchronous.
+		void SetWorkerThreadUpdates(bool enabled) { m_workerThreadUpdates = enabled; }
+		[[nodiscard]] bool GetWorkerThreadUpdates() const { return m_workerThreadUpdates; }
 
 		void SetPlaying(bool playing);
 		[[nodiscard]] bool IsPlaying() const { return m_playing; }
@@ -162,6 +167,7 @@ namespace Droplet::Scene
 		[[nodiscard]] bool GetLooping() const { return m_looping; }
 		[[nodiscard]] bool GetClearOnStop() const { return m_clearOnStop; }
 		[[nodiscard]] bool GetPlayOnAwake() const { return m_playOnAwake; }
+		[[nodiscard]] bool GetClearOnStop() const { return m_clearOnStop; }
 		[[nodiscard]] bool GetPauseIfUnseen() const { return m_pauseIfUnseen; }
 		[[nodiscard]] float GetStartDelay() const { return m_startDelay; }
 		[[nodiscard]] float GetTimeScale() const { return m_timeScale; }
@@ -329,6 +335,7 @@ namespace Droplet::Scene
 		void SpawnParticle();
 		void UpdateEmitter(float deltaTime);
 		void UpdateParticles(float deltaTime);
+		void ReadParticleUpdateFromWorker();
 		/// @brief Whether the GPU path can run: the ParticleUpdate shader is loaded.
 		[[nodiscard]] bool IsParticleUpdateShaderReady() const;
 		/// @brief Launches the particle update on the GPU with the current particles. Does nothing while a job is in flight.
@@ -400,6 +407,9 @@ namespace Droplet::Scene
 		glm::vec3 m_largestRecordedBoundsOffset = glm::vec3(0.0f);
 
 		bool m_gpuSimulation = false;
+		bool m_workerThreadUpdates = false;
+		std::future<std::vector<Particle>> m_workerParticleUpdate;
+		std::vector<uint64_t> m_workerParticleIds;
 		StaticResourceHandle<ShaderResource> m_particleUpdateShader{}; ///< ParticleUpdate.CS, loaded by SetGpuSimulation
 		std::shared_ptr<Compute::ComputeJob> m_particleJob; ///< Launched by one update, read by the next
 		std::vector<uint64_t> m_particleJobIds;              ///< Particle ids in the job's order
@@ -431,7 +441,7 @@ namespace Droplet::Scene
 		ScalarCurve m_sizeOverLifetime = MakeDefaultCurve(1.0f);
 		ScalarCurve m_velocityOverLifetime = MakeDefaultCurve(1.0f);
 		ScalarCurve m_rotationOverLifetime = MakeDefaultCurve(0.0f);
-		std::vector<ColorStop> m_colorOverLifetime{ { 0.0f, glm::vec4(1.0f) }, { 1.0f, glm::vec4(1.0f) } };
+		std::vector<ColorStop> m_colorOverLifetime{ { 0.0f, glm::vec4(1.0f) },{ 1.0f, glm::vec4(1.0f) } };
 
 		std::vector<Burst> m_bursts;
 		std::vector<OrbitPoint> m_orbitPoints;
@@ -458,5 +468,8 @@ namespace Droplet::Scene
 		std::string m_fsDisplayName = "None";
 
 		std::shared_ptr<const Common::DynamicMeshData> m_particleMesh{};
+
+		std::vector<Droplet::Common::Camera> m_observingCamerasTemp;
+		std::vector<Droplet::Common::Camera> m_observingCameras;
 	};
 }

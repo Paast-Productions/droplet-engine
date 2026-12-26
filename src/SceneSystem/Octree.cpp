@@ -721,6 +721,11 @@ void Octree::AddToTreeNode(const std::weak_ptr<Node> &p_node, const std::unique_
 		return;
 	}
 
+	if (!nodePtr->IsActive())
+	{
+		return;
+	}
+
 	if (p_treeNode == nullptr)
 	{
 		return;
