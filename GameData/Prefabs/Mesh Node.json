@@ -1,0 +1,88 @@
+{
+    "active": true,
+    "children": [],
+    "collisionLayerMask": 1,
+    "components": [
+        {
+            "active": true,
+            "data": {
+                "color": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    1.0
+                ],
+                "colorOverrideEnabled": true,
+                "effectStrength": 1.0,
+                "effectStrengthOverrideEnabled": true,
+                "fs": 0,
+                "fsName": "",
+                "gs": 0,
+                "gsName": "",
+                "materialDisplayName": "",
+                "materialGUID": 0,
+                "meshDisplayName": "Cube",
+                "meshGUID": 17470227938033865898,
+                "tcs": 0,
+                "tcsName": "",
+                "tes": 0,
+                "tesName": "",
+                "textureDisplayName": "",
+                "textureGUID": 0,
+                "textureIsRenderTarget": false,
+                "transparent": false,
+                "vs": 0,
+                "vsName": ""
+            },
+            "id": 1,
+            "type": "MeshComponent",
+            "updateWhilePaused": true
+        },
+        {
+            "active": true,
+            "data": {
+                "friction": 0.20000000298023224,
+                "gravityFactor": 1.0,
+                "h": 0.0,
+                "halfExtentsX": 1.0,
+                "halfExtentsY": 1.0,
+                "halfExtentsZ": 1.0000004768371582,
+                "layer": 1,
+                "mass": 1.0,
+                "meshGUID": 0,
+                "motionType": 2,
+                "offsetX": 0.0,
+                "offsetY": 0.0,
+                "offsetZ": 4.76837158203125e-07,
+                "r": 0.0,
+                "restitution": 0.0,
+                "shapeType": 1
+            },
+            "id": 2,
+            "type": "PhysicsComponent",
+            "updateWhilePaused": false
+        }
+    ],
+    "drawLayer": 1,
+    "id": 73,
+    "name": "Mesh Node",
+    "transform": {
+        "position": [
+            1.599942684173584,
+            0.0,
+            -2.8882813453674316
+        ],
+        "rotation": [
+            -0.29921138286590576,
+            0.0,
+            0.9541868567466736,
+            0.0
+        ],
+        "scale": [
+            0.5,
+            0.5,
+            0.5
+        ]
+    },
+    "worldSpace": false
+}

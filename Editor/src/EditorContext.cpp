@@ -1,4 +1,6 @@
 #include <EditorContext.hpp>
+#include <SceneSystem/Behaviour.hpp>
+#include <SceneSystem/Component.hpp>
 #include <SceneSystem/Node.hpp>
 #include <Debug/Logger.hpp>
 #include <EditorConfig.hpp>
@@ -41,37 +43,57 @@ EditorContext::EditorContext(Droplet::Engine &p_engine)
 	  m_undoRecorder(m_undoStack, m_interactionState),
 	  m_editorCameraController(m_editorCamera)
 {
-	m_editorCamera.SetFOV(75.0f);
-
-	std::string prevScene = EditorConfig::LoadString("Editor.MainScene", "");
-	std::string activeScene = "";
-		
-	if (prevScene.empty())
+	auto &sceneManager = m_engine.GetSceneManager();
+	if (sceneManager.GetEditorContext())
 	{
-		m_engine.GetSceneManager().LoadScene("TestScene");
-		activeScene = "TestScene";
+		throw std::runtime_error("An editor context is already registered with this engine.");
 	}
-	else
+	sceneManager.SetEditorContext(this);
+
+	try
 	{
-		try
-		{
-			LoadFromFile(ROOT_PATH "/GameData/Scenes/" + prevScene + ".json");
-			activeScene = prevScene;
-		}
-		catch (...)
+		m_editorCamera.SetFOV(75.0f);
+
+		std::string prevScene = EditorConfig::LoadString("Editor.MainScene", "");
+		std::string activeScene = "";
+
+		if (prevScene.empty())
 		{
 			m_engine.GetSceneManager().LoadScene("TestScene");
 			activeScene = "TestScene";
 		}
-	}
-	SetActiveScene(activeScene);
+		else
+		{
+			try
+			{
+				LoadFromFile(ROOT_PATH "/GameData/Scenes/" + prevScene + ".json");
+				activeScene = prevScene;
+			}
+			catch (...)
+			{
+				m_engine.GetSceneManager().LoadScene("TestScene");
+				activeScene = "TestScene";
+			}
+		}
+		SetActiveScene(activeScene);
 
-	Common::DrawLayer drawLayerMask = static_cast<Common::DrawLayer>(EditorConfig::LoadInt("Camera.DrawLayerMask", static_cast<uint16_t>(Common::DrawLayer::All)));
-	m_editorCamera.SetDrawLayerMask(drawLayerMask);
+		Common::DrawLayer drawLayerMask = static_cast<Common::DrawLayer>(EditorConfig::LoadInt("Camera.DrawLayerMask", static_cast<uint16_t>(Common::DrawLayer::All)));
+		m_editorCamera.SetDrawLayerMask(drawLayerMask);
+	}
+	catch (...)
+	{
+		sceneManager.SetEditorContext(nullptr);
+		throw;
+	}
 }
 
 EditorContext::~EditorContext()
 {
+	auto &sceneManager = m_engine.GetSceneManager();
+	if (sceneManager.GetEditorContext() == this)
+	{
+		sceneManager.SetEditorContext(nullptr);
+	}
 	EditorConfig::StoreInt("Camera.DrawLayerMask", static_cast<uint16_t>(m_editorCamera.GetDrawLayerMask()));
 }
 
@@ -79,6 +101,7 @@ void EditorContext::SetActiveScene(std::string p_sceneName)
 {
 	// Cleared first, so the nodes of scenes that are about to be unloaded are released while their scenes still exist
 	m_interactionState.ClearNodeSelection();
+	m_sceneViewMouseRay.reset();
 	ClearUndoHistory();
 
 	auto &sceneManager = m_engine.GetSceneManager();
@@ -288,6 +311,18 @@ Scene::EditorCamera &EditorContext::GetEditorCamera()
 Scene::EditorCameraController &EditorContext::GetEditorCameraController()
 {
 	return m_editorCameraController;
+}
+
+Droplet::Editor::EditorContext *Droplet::Scene::Component::GetEditorContext() const
+{
+	const auto scene = TryGetScene();
+	const auto sceneManager = scene ? scene->GetSceneManager() : nullptr;
+	return sceneManager ? sceneManager->GetEditorContext() : nullptr;
+}
+
+Droplet::Editor::EditorContext *Droplet::Scene::Behaviour::GetEditorContext() const
+{
+	return m_sceneManager ? m_sceneManager->GetEditorContext() : nullptr;
 }
 
 std::weak_ptr<Droplet::Scene::Scene> EditorContext::GetActiveScene()

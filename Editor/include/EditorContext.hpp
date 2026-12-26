@@ -9,6 +9,9 @@
 #include <SceneSerializer.hpp>
 #include <Undo/UndoStack.hpp>
 #include <Undo/UndoRecorder.hpp>
+#include <Math/Bounds/Ray.hpp>
+
+#include <optional>
 
 namespace Droplet::Scene
 {
@@ -55,6 +58,21 @@ namespace Droplet::Editor
 		/// @brief Get the active scene
 		/// @returns A scene from scenemanager
 		[[nodiscard]] std::weak_ptr<Droplet::Scene::Scene> GetActiveScene();
+
+		/// @brief Gets the scene currently focused by the editor.
+		/// @return The focused scene, or an empty weak pointer if none is available.
+		[[nodiscard]] std::weak_ptr<Droplet::Scene::Scene> GetFocusedScene() { return GetActiveScene(); }
+
+		/// @brief Gets the nodes currently selected in the editor.
+		/// @return The selected nodes.
+		[[nodiscard]] std::vector<std::weak_ptr<Droplet::Scene::Node>> GetSelectedNodes() const
+		{
+			return m_interactionState.GetSelectedNodes();
+		}
+
+		/// @brief Gets the most recent mouse ray over the editor scene view.
+		[[nodiscard]] std::optional<Math::Ray> GetSceneViewMouseRay() const { return m_sceneViewMouseRay; }
+		void SetSceneViewMouseRay(std::optional<Math::Ray> p_ray) { m_sceneViewMouseRay = p_ray; }
 
 		/// @brief Get the mixer
 		/// @return the mixer
@@ -178,6 +196,7 @@ namespace Droplet::Editor
 		std::weak_ptr<Droplet::Scene::CameraComponent> m_gameCamera{};
 
 		std::vector<Common::CameraRenderData> m_camsToRender;
+		std::optional<Math::Ray> m_sceneViewMouseRay;
 
 		std::weak_ptr<Droplet::Scene::Node> m_scrollFocusNode;
 		std::weak_ptr<Droplet::Scene::Node> m_inspectedNode;
