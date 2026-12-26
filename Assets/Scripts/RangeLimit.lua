@@ -46,6 +46,7 @@ local sampleCount = 128
 
 -- Editor/debug visualization settings
 local drawAreas = true
+local drawOnlyPreviewRange = false
 local showLockedAreas = true
 local previewRange = 0
 
@@ -300,6 +301,11 @@ end
 -- Draw the designated areas
 local function DrawAreas(currentRange)
     for _, area in ipairs(GetAreas(math.huge)) do
+
+        if drawOnlyPreviewRange and area.requiredRange ~= previewRange then
+            goto continue
+        end
+
         local unlocked = currentRange >= area.requiredRange
 
         if unlocked or showLockedAreas then
@@ -319,6 +325,7 @@ local function DrawAreas(currentRange)
                 true
             )
         end
+        ::continue::
     end
 end
 
@@ -381,8 +388,9 @@ function RenderUI()
     ImGui.Text("Range Progression")
 
     
-    _, previewRange = ImGui.DragInt("Preview range", previewRange, 1.0, 0, 100)
+    _, previewRange = ImGui.DragInt("Preview range", previewRange, 0.1, 0, 100)
     _, drawAreas = ImGui.Checkbox("Draw areas", drawAreas)
+    _, drawOnlyPreviewRange = ImGui.Checkbox("Draw only preview range", drawOnlyPreviewRange)
     _, showLockedAreas = ImGui.Checkbox("Show locked areas", showLockedAreas)
     
     ImGui.Separator()

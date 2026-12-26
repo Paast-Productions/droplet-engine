@@ -28,6 +28,7 @@ float4 main(FSInput vertIn) : SV_TARGET
     float4 color = textureArr[pc.sampler].Sample(float2(vertIn.fragTexCoord.x, 1.0 - vertIn.fragTexCoord.y)) * pc.color;
 
     clip(color.w - 0.5);
+    color.w = 1.0;
     
     const float tintRange = max(pc.effectStrength, 0.0f);
     const float tintAmount = tintRange > 0.0f ? pow(length(camera.position.xyz - vertIn.wPos.xyz) / tintRange, 1.0) : 0.0f;

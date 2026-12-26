@@ -17,8 +17,9 @@ float4 main(FSInput vertIn) : SV_TARGET
     float2 uv = float2(vertIn.fragTexCoord.x, vertIn.wPos.y);
     
     float4 color = textureArr[pc.sampler].Sample(uv);
-    
+
     clip(color.w - 0.5);
+    color.w = 1.0;
 
     float3 camToFrag = normalize(camera.position.xyz - vertIn.wPos.xyz);
 
