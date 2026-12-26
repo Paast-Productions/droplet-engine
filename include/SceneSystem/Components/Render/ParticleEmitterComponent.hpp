@@ -167,7 +167,6 @@ namespace Droplet::Scene
 		[[nodiscard]] bool GetLooping() const { return m_looping; }
 		[[nodiscard]] bool GetClearOnStop() const { return m_clearOnStop; }
 		[[nodiscard]] bool GetPlayOnAwake() const { return m_playOnAwake; }
-		[[nodiscard]] bool GetClearOnStop() const { return m_clearOnStop; }
 		[[nodiscard]] bool GetPauseIfUnseen() const { return m_pauseIfUnseen; }
 		[[nodiscard]] float GetStartDelay() const { return m_startDelay; }
 		[[nodiscard]] float GetTimeScale() const { return m_timeScale; }
