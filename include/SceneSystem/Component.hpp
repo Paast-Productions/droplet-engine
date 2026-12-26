@@ -5,6 +5,7 @@
 #include <string_view>
 #include <SceneSystem/Bounds/NodeBounds.hpp>
 #include <Common/RenderData.hpp>
+#include <IconFontCppHeaders/IconsLucide.h>
 
 namespace Droplet
 {
