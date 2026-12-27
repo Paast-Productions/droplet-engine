@@ -151,6 +151,9 @@ namespace Droplet::Graphics::Vulkan
         /// @brief Whether the device was created with the tessellation stages
         [[nodiscard]] bool HasTessellationShader() const noexcept { return m_hasTessellationShader; }
 
+        /// @brief Whether the device supports non-solid polygon fill modes
+        [[nodiscard]] bool HasNonSolidFillMode() const noexcept { return m_hasNonSolidFillMode; }
+
         /// @brief 
         [[nodiscard]] bool HasCalibratedTimestamps()const { return m_calibratedTimestamps; }
         
@@ -187,5 +190,6 @@ namespace Droplet::Graphics::Vulkan
         bool m_calibratedTimestamps{false}; ///< Set by CreateLogicalDevice
         bool m_hasGeometryShader{false}; ///< Set by CreateLogicalDevice
         bool m_hasTessellationShader{false}; ///< Set by CreateLogicalDevice
+        bool m_hasNonSolidFillMode{false}; ///< Set by CreateLogicalDevice
     };
 }

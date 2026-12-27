@@ -53,6 +53,20 @@ void RenderSettings::RenderImpl()
     ShaderOverride::SetVertexFlag(vFlag);
     ShaderOverride::SetFragmentFlag(fFlag);
 
+    SeparatorText("Rasterization");
+
+    bool wireframe = ShaderOverride::GetWireframe();
+    if (Checkbox("Wireframe", &wireframe))
+    {
+        ShaderOverride::SetWireframe(wireframe);
+    }
+
+    bool overdraw = ShaderOverride::GetOverdraw();
+    if (Checkbox("Overdraw Visualization", &overdraw))
+    {
+        ShaderOverride::SetOverdraw(overdraw);
+    }
+
     SeparatorText("Clear Color");
 
     ImGuiColorEditFlags colorEdiFlags =

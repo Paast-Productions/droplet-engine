@@ -266,6 +266,7 @@ namespace
         const std::unordered_map<GUID, Render::TargetHandle>& targetHandles;
         const std::unordered_map<const Common::DynamicMeshData*, PackedDynamicDraw>& packedStreamed;
         Vulkan::ShaderGroup defaultShaders;
+        Vulkan::DrawPass::RenderModeState renderMode;
         bool vertexColorReady = false; ///< the vertex colour shader is compiled
     };
 
@@ -354,7 +355,8 @@ namespace
         const Common::CameraRenderData& rData,
         const Render::ViewPlan& plan,
         Render::TargetHandle target,
-        Vulkan::GpuResourceManager& gpu)
+        Vulkan::GpuResourceManager& gpu,
+        bool overdraw)
     {
         const auto settings = std::ranges::find(world.viewSettings, rData.target.id, &Render::ViewSettings::targetId);
 
@@ -364,7 +366,7 @@ namespace
                         : std::format("Camera {:016x}", rData.target.id),
             .view           = rData.camera.GetViewMatrix(),
             .proj           = rData.camera.GetProjectionMatrix(),
-            .clearColor     = rData.clearColor,
+            .clearColor     = overdraw ? glm::vec4(0.0f, 0.0f, 0.0f, 1.0f) : rData.clearColor,
             .cameraPosition = rData.camera.GetPosition(),
             .cameraForward  = glm::normalize(rData.camera.GetForward()),
             .target         = target,
@@ -372,9 +374,11 @@ namespace
                            ? gpu.GetOrCreateHistory(target)
                            : Render::TargetHandle{},
             .stacked = plan.stacked,
-            .effects = settings != world.viewSettings.end() && !settings->effects.empty()
-                           ? settings->effects
-                           : rData.postEffects,
+            .effects = overdraw
+                           ? std::vector<Common::PostEffectDesc>{}
+                           : (settings != world.viewSettings.end() && !settings->effects.empty()
+                                  ? settings->effects
+                                  : rData.postEffects),
         };
     }
 
@@ -473,6 +477,11 @@ namespace
         ViewInProgress& view)
     {
         ZoneScopedN("Text / PrepareDraw")
+
+        if (inputs.renderMode.overdraw)
+        {
+            return;
+        }
 
         const Vulkan::PrepareContext& context = inputs.context;
         const Common::TextData& text          = *source.textData;
@@ -581,15 +590,22 @@ namespace
         {
             return;
         }
+        Vulkan::ShaderGroup pipelineShaders = shaders;
+        if (inputs.renderMode.overdraw)
+        {
+            pipelineShaders.fragment = Vulkan::DrawPass::OVERDRAW_SHADER;
+        }
 
         const Render::ImageBinding texture = vertexColor
                                                  ? Render::ImageBinding{ context.gpu.WhiteTexture() }
                                                  : SampledImage(source.texData, inputs, view);
         const Vulkan::PipelineKey key{
-            .shaders      = shaders,
+            .shaders      = pipelineShaders,
             .vertexLayout = LayoutKey(mesh),
             .colorFormat  = view.colorFormat,
             .depthFormat  = context.depthFormat,
+            .polygonMode  = inputs.renderMode.polygonMode,
+            .overdraw     = inputs.renderMode.overdraw,
             .transparent  = source.transparent
         };
         const Render::PipelineHandle pipeline = context.pipelines.GetOrCreate(
@@ -597,11 +613,13 @@ namespace
             [&]
             {
                 return context.scenePass.MakeMeshPipelineDesc(
-                    shaders,
+                    pipelineShaders,
                     mesh,
                     view.colorFormat,
                     context.depthFormat,
-                    source.transparent
+                    source.transparent,
+                    inputs.renderMode.overdraw,
+                    key.polygonMode
                 );
             }
         );
@@ -668,10 +686,18 @@ namespace
     {
         const Vulkan::PrepareContext& context = inputs.context;
 
+        Vulkan::ShaderGroup pipelineShaders = shaders;
+        if (inputs.renderMode.overdraw)
+        {
+            pipelineShaders.fragment = Vulkan::DrawPass::OVERDRAW_SHADER;
+        }
+
         const Vulkan::PipelineKey key{
-            .shaders     = shaders,
+            .shaders     = pipelineShaders,
             .colorFormat = view.colorFormat,
             .depthFormat = context.depthFormat,
+            .polygonMode = inputs.renderMode.polygonMode,
+            .overdraw    = inputs.renderMode.overdraw,
             .transparent = transparent
         };
         return context.pipelines.GetOrCreate(
@@ -679,10 +705,12 @@ namespace
             [&]
             {
                 return context.scenePass.MakePipelineDesc(
-                    shaders,
+                    pipelineShaders,
                     view.colorFormat,
                     context.depthFormat,
-                    transparent
+                    transparent,
+                    inputs.renderMode.overdraw,
+                    key.polygonMode
                 );
             }
         );
@@ -774,6 +802,14 @@ Render::PreparedFrame Vulkan::Prepare(
 
     GpuResourceManager& gpu = context.gpu;
 
+    Vulkan::DrawPass::RenderModeState renderMode = context.scenePass.GetRenderMode();
+    if (renderMode.overdraw &&
+        !context.shaders.GetOrCreate(Vulkan::DrawPass::OVERDRAW_SHADER, Vulkan::DrawPass::OverdrawShaderAsset()))
+    {
+        std::println("Prepare: overdraw visualization shader could not be compiled; using normal rendering.");
+        renderMode.overdraw = false;
+    }
+
     Render::PreparedFrame frame;
     frame.time   = world.time;
     frame.lights = world.lights;    
@@ -794,6 +830,7 @@ Render::PreparedFrame Vulkan::Prepare(
         .targetHandles    = targetHandles,
         .packedStreamed   = packedStreamed,
         .defaultShaders   = defaultShaders,
+        .renderMode       = renderMode,
         .vertexColorReady = PrepareVertexColorShader(world, context) // fallback
     };
 
@@ -816,7 +853,7 @@ Render::PreparedFrame Vulkan::Prepare(
             ViewInProgress view
             {
                 .colorFormat = gpuTarget->target.Format(),
-                .list        = MakeDrawList(world, camera, plan, target, gpu)
+                .list        = MakeDrawList(world, camera, plan, target, gpu, renderMode.overdraw)
             };
             
             // resolve presentation
