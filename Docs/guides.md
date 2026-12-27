@@ -7,6 +7,7 @@ of the Droplet Engine and Editor.
 
 - \subpage generate-doxygen "Generate Doxygen"
 - \subpage markdown-examples "Markdown Examples"
+- \subpage editor-scripting "Editor Scripting"
 
 ## Architecture
 

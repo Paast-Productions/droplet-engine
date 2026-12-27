@@ -3,6 +3,11 @@
 #include <SceneSystem/BehaviourFactory.hpp>
 #include <json/json.hpp>
 
+namespace Droplet::Editor
+{
+    class EditorContext;
+}
+
 namespace Droplet::Scene
 {
     /// @brief Base class for game-level behaviours.
@@ -69,6 +74,12 @@ namespace Droplet::Scene
         ///
 		/// @return Pointer to the SceneManager associated with the Behaviour.
 		[[nodiscard]] SceneManager *GetSceneManager() const { return m_sceneManager; }
+
+#ifdef _EDITOR
+		/// @brief Gets the editor context associated with this behaviour's SceneManager.
+		/// @return The editor context, or nullptr if no editor context is available.
+		[[nodiscard]] Droplet::Editor::EditorContext *GetEditorContext() const;
+#endif
 
         /// @brief Serializes the behaviour to a JSON object.
         /// @return A JSON object representing the behaviour's state.

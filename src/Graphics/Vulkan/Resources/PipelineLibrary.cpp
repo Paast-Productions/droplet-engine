@@ -329,6 +329,8 @@ namespace Droplet::Graphics::Vulkan
         combine(key.shaders.geometry);
         combine(key.shaders.fragment);
         combine(static_cast<std::uint64_t>(key.colorFormat) << 32 | static_cast<std::uint32_t>(key.depthFormat));
+        combine(static_cast<std::uint64_t>(key.polygonMode));
+        combine(key.overdraw ? 1u : 0u);
         combine(key.transparent ? 1u : 0u);
         return static_cast<std::size_t>(seed);
     }

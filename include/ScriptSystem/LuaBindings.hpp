@@ -28,6 +28,9 @@ namespace Droplet::Script::Bindings
 		/// registered.
 		static void RegisterBindings(sol::state_view p_luaState, Droplet::Scene::SceneManager &p_sceneManager);
 
+		/// @brief Regenerates the Lua API definition from the currently registered binding metadata.
+		static bool GenerateApiDefinition();
+
 		/// @brief Pushes a LuaGlobalFunctionDefinition to the internal vector.
 		/// This function is used to add a new global function definition to the
 		/// internal collection of global functions that will be registered with Lua.

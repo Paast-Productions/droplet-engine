@@ -1,6 +1,9 @@
 #include "ScriptsWindow.hpp"
+#include "EditorScriptRunner.hpp"
 
+#include <Debug/Logger.hpp>
 #include <ScriptSystem/ScriptSystem.hpp>
+#include <exception>
 #include <filesystem>
 #include <fstream>
 #include <string>
@@ -20,11 +23,23 @@
 
 using namespace Droplet::Editor;
 
+namespace
+{
+	bool IsEditorScript(const std::filesystem::path &p_relativePath)
+	{
+		const std::filesystem::path normalizedPath = p_relativePath.lexically_normal();
+		const auto firstComponent = normalizedPath.begin();
+		return firstComponent != normalizedPath.end() && *firstComponent == "Editor";
+	}
+}
+
 ScriptsWindow::ScriptsWindow(EditorContext *p_editorContext) : EditorWindow(p_editorContext)
 {
 	m_scriptPath = Droplet::Script::ScriptSystem::Get().GetScriptPath();
 	RefreshScripts();
 }
+
+ScriptsWindow::~ScriptsWindow() = default;
 
 void ScriptsWindow::InitImpl()
 {
@@ -40,12 +55,28 @@ void ScriptsWindow::RenderToolbar()
 	}
 	ImGui::Separator();
 
-	if (ImGui::MenuItem("Add+"))
+	if (ImGui::BeginMenu("Add"))
 	{
-		ImGui::OpenPopup("Create Lua Script");
+		if (ImGui::MenuItem("Component Script"))
+		{
+			ImGui::OpenPopup("Create Lua Script");
+		}
+
+		if (ImGui::MenuItem("Add Editor Script"))
+		{
+			ImGui::OpenPopup("Create Editor Script");
+		}
+
+		ImGui::EndMenu();
 	}
 
 	RenderAddScript();
+	RenderAddEditorScript();
+
+	if (IsEditorScript(std::filesystem::path(m_selectedScript)) && ImGui::MenuItem("Run Selected"))
+	{
+		RunEditorScript(std::filesystem::path(m_selectedScript));
+	}
 
 	ImGui::Separator();
 
@@ -63,12 +94,14 @@ void ScriptsWindow::RenderImpl()
 	if (!m_refreshError.empty())
 	{
 		ImGui::TextWrapped("Could not read scripts: %s", m_refreshError.c_str());
+		RenderEditorScriptSettings();
 		return;
 	}
 
 	if (m_scriptTree.empty())
 	{
 		ImGui::TextDisabled("No Lua scripts found in this folder.");
+		RenderEditorScriptSettings();
 		return;
 	}
 
@@ -76,6 +109,8 @@ void ScriptsWindow::RenderImpl()
 	{
 		RenderTreeHelper(node);
 	}
+
+	RenderEditorScriptSettings();
 
 }
 
@@ -125,6 +160,12 @@ void ScriptsWindow::RenderTreeHelper(const ScriptTreeNode &p_node)
 
 			if (ImGui::BeginPopupContextItem("ScriptContextMenu"))
 			{
+				if (IsEditorScript(p_node.relativePath) && ImGui::MenuItem("Run in Editor"))
+				{
+					m_selectedScript = path;
+					RunEditorScript(p_node.relativePath);
+				}
+
 				if (ImGui::MenuItem("Rename"))
 				{
 					m_selectedScript = path;
@@ -418,6 +459,219 @@ end
 		RefreshScripts();
 		m_needsRefresh = false;
 	}
+}
+
+void ScriptsWindow::RenderAddEditorScript()
+{
+	if (ImGui::BeginPopupModal("Create Editor Script", nullptr, ImGuiWindowFlags_AlwaysAutoResize))
+	{
+		const std::string scriptTemplate = R"lua(
+-- Called when Run in Editor is chosen, or after the settings are applied.
+function OnRun()
+
+end
+
+-- Optional. Omit this function to run immediately without opening a settings menu.
+function RenderSettings()
+	ImGui.Text("Configure this editor tool before applying it.")
+end
+)lua";
+
+		if (ImGui::IsWindowAppearing())
+		{
+			ImGui::SetKeyboardFocusHere();
+		}
+		const bool enterPressed = ImGui::InputText(
+			"Filename",
+			&m_editorScriptFilename,
+			ImGuiInputTextFlags_EnterReturnsTrue);
+
+		if (ImGui::Button("Create") || enterPressed)
+		{
+			std::string name = m_editorScriptFilename;
+			if (name.empty())
+			{
+				m_editorScriptCreateError = "Enter filename";
+			}
+			else
+			{
+				if (std::filesystem::path(name).extension() != ".lua")
+				{
+					name += ".lua";
+				}
+
+				if (std::filesystem::path(name).filename() != name || name == "." || name == "..")
+				{
+					m_editorScriptCreateError = "Invalid filename";
+				}
+				else if (m_scriptPath.empty())
+				{
+					m_editorScriptCreateError = "The script directory has not been configured.";
+				}
+				else
+				{
+					const std::filesystem::path editorScriptDirectory = m_scriptPath / "Editor";
+					std::error_code error;
+					m_editorScriptCreateError.clear();
+					std::filesystem::create_directories(editorScriptDirectory, error);
+					if (error)
+					{
+						m_editorScriptCreateError = "Could not create the editor script directory: " + error.message();
+					}
+					else
+					{
+						const std::filesystem::path scriptPath = editorScriptDirectory / name;
+						if (std::filesystem::exists(scriptPath, error))
+						{
+							m_editorScriptCreateError = "A script with this name already exists";
+						}
+						else if (error)
+						{
+							m_editorScriptCreateError = "Could not check the destination path: " + error.message();
+						}
+						else
+						{
+							std::ofstream file(scriptPath);
+							file << scriptTemplate;
+							if (!file)
+							{
+								m_editorScriptCreateError = "Failed to create the file";
+							}
+							else
+							{
+								m_editorScriptFilename.clear();
+								m_editorScriptCreateError.clear();
+								ImGui::CloseCurrentPopup();
+								RefreshScripts();
+							}
+						}
+					}
+				}
+			}
+		}
+
+		ImGui::SameLine();
+		if (ImGui::Button("Cancel"))
+		{
+			m_editorScriptFilename.clear();
+			m_editorScriptCreateError.clear();
+			ImGui::CloseCurrentPopup();
+		}
+
+		if (!m_editorScriptCreateError.empty())
+		{
+			ImGui::TextWrapped("%s", m_editorScriptCreateError.c_str());
+		}
+
+		ImGui::EndPopup();
+	}
+}
+
+void ScriptsWindow::RenderEditorScriptSettings()
+{
+	if (m_openEditorScriptSettings)
+	{
+		ImGui::OpenPopup("Editor Script Settings");
+		m_openEditorScriptSettings = false;
+	}
+
+	if (!ImGui::BeginPopupModal("Editor Script Settings", nullptr, ImGuiWindowFlags_AlwaysAutoResize))
+	{
+		return;
+	}
+
+	if (m_editorScriptRunner)
+	{
+		ImGui::TextWrapped("%s", m_editorScriptRunner->GetScriptPath().filename().string().c_str());
+		const bool settingsRendered = m_editorScriptRunner->RenderSettings();
+		if (!settingsRendered)
+		{
+			LogEditorScriptError(m_editorScriptRunner->GetError());
+		}
+
+		ImGui::BeginDisabled(!m_editorScriptRunner->GetError().empty());
+		const bool applyPressed = ImGui::Button("Apply");
+		ImGui::EndDisabled();
+		if (applyPressed)
+		{
+			if (m_editorScriptRunner->Apply())
+			{
+				ImGui::CloseCurrentPopup();
+			}
+			else
+			{
+				LogEditorScriptError(m_editorScriptRunner->GetError());
+			}
+		}
+	}
+
+	ImGui::SameLine();
+	if (ImGui::Button("Cancel"))
+	{
+		ImGui::CloseCurrentPopup();
+	}
+
+	ImGui::EndPopup();
+}
+
+void ScriptsWindow::RunEditorScript(const std::filesystem::path &p_relativePath)
+{
+	m_lastLoggedEditorScriptError.clear();
+	m_openEditorScriptSettings = false;
+
+	if (!IsEditorScript(p_relativePath))
+	{
+		LogEditorScriptError("Only scripts in the Editor folder can be run in the editor.");
+		return;
+	}
+
+	try
+	{
+		if (!m_editorScriptRunner)
+		{
+			m_editorScriptRunner = std::make_unique<EditorScriptRunner>(*m_editorContext);
+		}
+
+		if (!m_editorScriptRunner->Start(m_scriptPath / p_relativePath))
+		{
+			LogEditorScriptError(m_editorScriptRunner->GetError());
+			return;
+		}
+
+		if (m_editorScriptRunner->HasSettings())
+		{
+			m_openEditorScriptSettings = true;
+		}
+		else
+		{
+			if (!m_editorScriptRunner->Apply())
+			{
+				LogEditorScriptError(m_editorScriptRunner->GetError());
+			}
+		}
+	}
+	catch (const std::exception &error)
+	{
+		m_editorScriptRunner.reset();
+		LogEditorScriptError(error.what());
+	}
+}
+
+void ScriptsWindow::LogEditorScriptError(const std::string &p_error)
+{
+	if (p_error.empty() || p_error == m_lastLoggedEditorScriptError)
+	{
+		return;
+	}
+
+	m_lastLoggedEditorScriptError = p_error;
+	std::string message = "Editor script error";
+	if (!m_selectedScript.empty())
+	{
+		message += " in '" + m_selectedScript + "'";
+	}
+	message += ": " + p_error;
+	Droplet::Debug::Log(Droplet::Debug::LogType::Error, message);
 }
 
 void ScriptsWindow::DeleteSelectedScript()

@@ -649,6 +649,17 @@ void SceneViewWindow::RenderEditorView()
 	ImVec2 imageMax = ImGui::GetItemRectMax();
 
 	EditorCamera &camera = m_editorContext->GetEditorCamera();
+	const ImVec2 viewSize = { imageMax.x - imageMin.x, imageMax.y - imageMin.y };
+	if (m_hoveringSceneView && viewSize.x > 0.0f && viewSize.y > 0.0f)
+	{
+		const ImVec2 mousePos = ImGui::GetIO().MousePos;
+		const glm::vec2 mousePosInView = {
+			(mousePos.x - imageMin.x) / viewSize.x,
+			(mousePos.y - imageMin.y) / viewSize.y
+		};
+		m_editorContext->SetSceneViewMouseRay(camera.GetViewRay(mousePosInView));
+	}
+
 	bool prefabPreviewHovered = false;
 
 	if (ImGui::BeginDragDropTarget())

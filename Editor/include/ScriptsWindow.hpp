@@ -4,17 +4,20 @@
 #include "InteractionState.hpp"
 
 #include <filesystem>
+#include <memory>
 
 namespace Droplet::Editor
 {
+	class EditorScriptRunner;
+
 	/// @brief Editor window for browsing and opening Lua scripts.
 	/// ScriptsWindow displays scripts and directories in a tree structure,
-	/// allowing developers to navigate the script directory and select
-	/// scripts to open in the editor.
+	/// allowing developers to navigate the script directory and open or run scripts.
 	class ScriptsWindow : public EditorWindow
 	{
 	public:
 		ScriptsWindow(EditorContext *p_editorContext);
+		~ScriptsWindow();
 
 	protected:
 		void InitImpl() override;
@@ -51,6 +54,10 @@ namespace Droplet::Editor
 
 		/// @brief Renders the "Add Script" popup for creating new scripts.
 		void RenderAddScript();
+		void RenderAddEditorScript();
+		void RenderEditorScriptSettings();
+		void RunEditorScript(const std::filesystem::path &p_relativePath);
+		void LogEditorScriptError(const std::string &p_error);
 		
 		/// @brief Help function for deleting the selected script file.
 		void DeleteSelectedScript();
@@ -92,5 +99,10 @@ namespace Droplet::Editor
 		bool m_openDelete = false;
 
 		std::string m_searchFilter = "";
+		std::string m_editorScriptFilename;
+		std::string m_editorScriptCreateError;
+		std::string m_lastLoggedEditorScriptError;
+		std::unique_ptr<EditorScriptRunner> m_editorScriptRunner;
+		bool m_openEditorScriptSettings = false;
 	};
 }

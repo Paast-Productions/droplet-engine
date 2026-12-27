@@ -228,8 +228,10 @@ namespace Droplet::Graphics::Vulkan
         // geometry and tessellation stages are optional too: particles need the geometry stage
         const bool hasGeometryShader = m_physicalDevice.getFeatures().geometryShader == vk::True;
         const bool hasTessellationShader = m_physicalDevice.getFeatures().tessellationShader == vk::True;
+        const bool hasNonSolidFillMode = m_physicalDevice.getFeatures().fillModeNonSolid == vk::True;
         m_hasGeometryShader = hasGeometryShader;
         m_hasTessellationShader = hasTessellationShader;
+        m_hasNonSolidFillMode = hasNonSolidFillMode;
 
         // features to enable, checked by IsDeviceSuitable
         const vk::StructureChain<
@@ -241,6 +243,7 @@ namespace Droplet::Graphics::Vulkan
             {.features = {.geometryShader = hasGeometryShader ? vk::True : vk::False,
                           .tessellationShader = hasTessellationShader ? vk::True : vk::False,
                           .wideLines = hasWideLines ? vk::True : vk::False,
+                          .fillModeNonSolid = hasNonSolidFillMode ? vk::True : vk::False,
                           .samplerAnisotropy = hasSamplerAnisotropy ? vk::True : vk::False}}, // Features2
             {.shaderDrawParameters = vk::True}, // vk::PhysicalDeviceVulkan11Features
             {

@@ -15,6 +15,13 @@ namespace Droplet
 	{
 		class Camera;
 	}
+
+#ifdef _EDITOR
+	namespace Editor
+	{
+		class EditorContext;
+	}
+#endif
 }
 
 namespace Droplet::Scene
@@ -205,6 +212,12 @@ namespace Droplet::Scene
         /// @brief Gets the Scene of the owning Node without throwing.
         /// @return The Scene, or nullptr if the component has no owner yet.
         std::shared_ptr<Scene> TryGetScene() const;
+
+#ifdef _EDITOR
+        /// @brief Gets the editor context associated with this component's scene.
+        /// @return The editor context, or nullptr if the component has no scene or editor context.
+        [[nodiscard]] Droplet::Editor::EditorContext *GetEditorContext() const;
+#endif
 
     	/// @brief Set whether the component should update when paused
     	/// @param p_updateWhilePaused The desired behavior

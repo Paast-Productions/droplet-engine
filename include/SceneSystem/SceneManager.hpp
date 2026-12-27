@@ -22,6 +22,11 @@ namespace Droplet::Game
     class ItemRegistry; 
 }
 
+namespace Droplet::Editor
+{
+	class EditorContext;
+}
+
 namespace Droplet::Scene
 {
     class Scene;
@@ -194,6 +199,11 @@ namespace Droplet::Scene
         [[nodiscard]] std::weak_ptr<CameraComponent> GetMainCamera() const;
 
         [[nodiscard]] const std::unordered_map<std::string, std::shared_ptr<Scene>> &GetScenes() const { return m_scenes; }
+
+#ifdef _EDITOR
+		void SetEditorContext(Droplet::Editor::EditorContext *p_editorContext) { m_editorContext = p_editorContext; }
+		[[nodiscard]] Droplet::Editor::EditorContext *GetEditorContext() const { return m_editorContext; }
+#endif
         
         // HACK: Game system hardcoded into engine
         void SetItemRegistry(const Droplet::Game::ItemRegistry *p_reg) { m_itemRegistry = p_reg; }
@@ -203,6 +213,7 @@ namespace Droplet::Scene
         std::unordered_map<std::string, std::shared_ptr<Scene>> m_scenes;
         std::vector<std::weak_ptr<Scene>> m_activeScenes;
         const Droplet::Game::ItemRegistry *m_itemRegistry = nullptr;
+		Droplet::Editor::EditorContext *m_editorContext = nullptr;
 
 		mutable std::recursive_mutex m_behavioursMutex;
 		std::vector<std::shared_ptr<Behaviour>> m_behaviours;

@@ -95,6 +95,7 @@ namespace Droplet::Graphics::Vulkan
         [[nodiscard]] float GetMaxLineWidth() const noexcept { return m_device.GetMaxLineWidth(); }
         [[nodiscard]] bool HasGeometryShader() const noexcept { return m_device.HasGeometryShader(); }
         [[nodiscard]] bool HasTessellationShader() const noexcept { return m_device.HasTessellationShader(); }
+        [[nodiscard]] bool HasNonSolidFillMode() const noexcept { return m_device.HasNonSolidFillMode(); }
 
         /// @brief The VMA allocator.
         [[nodiscard]] const vma::raii::Allocator& GetAllocator() const noexcept { return m_allocator; }

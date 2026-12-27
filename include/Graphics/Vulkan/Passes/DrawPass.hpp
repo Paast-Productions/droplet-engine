@@ -46,6 +46,12 @@ namespace Droplet::Graphics::Vulkan
     class DrawPass
     {
     public:
+        struct RenderModeState
+        {
+            bool overdraw = false;
+            vk::PolygonMode polygonMode = vk::PolygonMode::eFill;
+        };
+
         /// @brief The built-in shader interface a dynamic mesh's vertex layout fits
         enum class MeshInterface : std::uint8_t
         {
@@ -67,19 +73,30 @@ namespace Droplet::Graphics::Vulkan
          */
         DrawPass(const Context& context, RenderDevice& device, const DrawPassCreateInfo& info);
 
+        /// @brief Snapshots the editor render mode, falling back to fill when wireframe is unsupported
+        [[nodiscard]] RenderModeState GetRenderMode() const noexcept;
+
+        /// The renderer's fragment shader for overdraw visualization
+        static constexpr GUID OVERDRAW_SHADER = GuidFromName("shader/built-in-overdraw");
+        [[nodiscard]] static Common::ShaderDesc OverdrawShaderAsset();
+
         /**
          * @brief The pipeline description for objects drawn with the scene layout
          * @param shaders A group of shader GUIDs
          * @param colorFormat The view's colour format
          * @param depthFormat The view's depth format
          * @param transparent Alpha blended without depth writes
+         * @param overdraw Accumulate a fixed color contribution for every fragment
+         * @param polygonMode The rasterization mode for this frame
          * @returns A description for PipelineLibrary::GetOrCreate
          */
         [[nodiscard]] GraphicsPipelineDesc MakePipelineDesc(
             const ShaderGroup &shaders,
             vk::Format colorFormat, 
             vk::Format depthFormat, 
-            bool transparent = false) const;
+            bool transparent,
+            bool overdraw,
+            vk::PolygonMode polygonMode) const;
 
         /**
          * @brief The built-in shader interface a mesh's vertex layout fits
@@ -95,12 +112,15 @@ namespace Droplet::Graphics::Vulkan
          * @param colorFormat The view's colour format
          * @param depthFormat The view's depth format
          * @param transparent Alpha blended without depth writes (vertex-colour meshes always blend)
+         * @param overdraw Accumulate a fixed color contribution for every fragment
+         * @param polygonMode The rasterization mode for this frame
          * @returns A description for PipelineLibrary::GetOrCreate
          */
         [[nodiscard]] GraphicsPipelineDesc MakeMeshPipelineDesc(
 			const ShaderGroup &shaders,
             const Common::DynamicMeshData& mesh,
-            vk::Format colorFormat, vk::Format depthFormat, bool transparent) const;
+            vk::Format colorFormat, vk::Format depthFormat, bool transparent, bool overdraw,
+            vk::PolygonMode polygonMode) const;
 
         /// @brief Writes every view's ViewBuffer and the frame's packed dynamic geometry. @pre the GPU is done with `frameSlot`'s last frame
         void BeginFrame(std::uint32_t frameSlot, const Render::PreparedFrame& frame);

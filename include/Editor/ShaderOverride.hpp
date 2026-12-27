@@ -1,7 +1,17 @@
 #pragma once
 
+#include <atomic>
+#include <cstdint>
+
 namespace Droplet::Editor::Graphics
 {
+	enum class RenderMode : std::uint8_t
+	{
+		Fill,
+		Wireframe,
+		Overdraw
+	};
+
 	/// @brief FragmentFlag is used to override the fragment shaders while in Editor mode.
 	/// @details Only one shader can override each type at a time
 	/// The shaders are simple and should Input/Output matching values to avoid validation errors.
@@ -33,12 +43,30 @@ namespace Droplet::Editor::Graphics
 
 		static void SetVertexFlag(VertexFlag p_vFlag) { m_vFlag = p_vFlag; }
 		static void SetFragmentFlag(FragmentFlag p_fFlag) { m_fFlag = p_fFlag; }
+		static void SetWireframe(bool p_wireframe) { SetRenderMode(p_wireframe, RenderMode::Wireframe); }
+		static void SetOverdraw(bool p_overdraw) { SetRenderMode(p_overdraw, RenderMode::Overdraw); }
 
 		[[nodiscard]] static VertexFlag GetVertexFlag() { return m_vFlag; }
 		[[nodiscard]] static FragmentFlag GetFragmentFlag() { return m_fFlag;  }
+		[[nodiscard]] static RenderMode GetRenderMode() { return m_renderMode.load(std::memory_order_relaxed); }
+		[[nodiscard]] static bool GetWireframe() { return GetRenderMode() == RenderMode::Wireframe; }
+		[[nodiscard]] static bool GetOverdraw() { return GetRenderMode() == RenderMode::Overdraw; }
 
 	private:
+		static void SetRenderMode(bool p_enabled, RenderMode p_mode)
+		{
+			if (p_enabled)
+			{
+				m_renderMode.store(p_mode, std::memory_order_relaxed);
+				return;
+			}
+
+			RenderMode expected = p_mode;
+			m_renderMode.compare_exchange_strong(expected, RenderMode::Fill, std::memory_order_relaxed);
+		}
+
 		static VertexFlag m_vFlag;
 		static FragmentFlag m_fFlag;
+		static std::atomic<RenderMode> m_renderMode;
 	};
 }

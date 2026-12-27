@@ -146,6 +146,8 @@ namespace Droplet::Graphics::Vulkan
         std::uint64_t vertexLayout{ 0 }; ///< 0, pass's own vertex layout, else a hash of mesh's own layout
         vk::Format colorFormat{ vk::Format::eUndefined };
         vk::Format depthFormat{ vk::Format::eUndefined };
+        vk::PolygonMode polygonMode{ vk::PolygonMode::eFill };
+        bool overdraw{ false };
         bool transparent{ false };
 
         friend bool operator==(const PipelineKey&, const PipelineKey&) = default;

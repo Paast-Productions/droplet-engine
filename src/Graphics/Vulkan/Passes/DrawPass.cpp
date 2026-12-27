@@ -6,6 +6,10 @@
 #include "Graphics/Vulkan/Context/Context.hpp"
 #include "Graphics/Vulkan/Frame/RenderDevice.hpp"
 
+#ifdef _EDITOR
+#include "Editor/ShaderOverride.hpp"
+#endif
+
 #include <algorithm>
 #include <array>
 #include <cstddef>
@@ -140,6 +144,36 @@ namespace Droplet::Graphics::Vulkan
         m_dynamicIndexBuffers.resize(info.framesInFlight);
     }
 
+    DrawPass::RenderModeState DrawPass::GetRenderMode() const noexcept
+    {
+#ifdef _EDITOR
+        switch (Droplet::Editor::Graphics::ShaderOverride::GetRenderMode())
+        {
+        case Droplet::Editor::Graphics::RenderMode::Wireframe:
+            if (m_context->HasNonSolidFillMode())
+            {
+                return { .polygonMode = vk::PolygonMode::eLine };
+            }
+            break;
+        case Droplet::Editor::Graphics::RenderMode::Overdraw:
+            return { .overdraw = true };
+        case Droplet::Editor::Graphics::RenderMode::Fill:
+            break;
+        }
+#endif
+        return {};
+    }
+
+    Common::ShaderDesc DrawPass::OverdrawShaderAsset()
+    {
+        return {
+            .moduleName = "overdraw",
+            .sourcePath = ROOT_PATH "/Assets/Shader/overdraw.slang",
+            .vertexEntry = "vMain",
+            .fragmentEntry = "fMain"
+        };
+    }
+
     Common::ShaderDesc DrawPass::VertexColorShaderAsset()
     {
         return {
@@ -244,14 +278,16 @@ namespace Droplet::Graphics::Vulkan
         const ShaderGroup& shaders,
         vk::Format colorFormat,
         vk::Format depthFormat,
-        bool transparent) const
+        bool transparent,
+        bool overdraw,
+        vk::PolygonMode polygonMode) const
     {
         ZoneScoped
         constexpr auto binding = Vertex::P3N3UV2::GetBindingDescription();
         constexpr auto attributes = Vertex::P3N3UV2::GetAttributeDescription();
 
         // Depth range 0..1, cleared to 1.0, so "less" keeps the nearest fragment
-        const bool hasDepth = depthFormat != vk::Format::eUndefined;
+        const bool hasDepth = depthFormat != vk::Format::eUndefined && !overdraw;
         return GraphicsPipelineDesc{
             .shaders = shaders,
             .layout = *m_pipelineLayout,
@@ -264,7 +300,7 @@ namespace Droplet::Graphics::Vulkan
                             ? vk::PrimitiveTopology::ePatchList
                             : vk::PrimitiveTopology::eTriangleList,
             .raster = RasterState{
-                .polygonMode = vk::PolygonMode::eFill,
+                .polygonMode = polygonMode,
                 .cullMode = vk::CullModeFlagBits::eBack,
                 .frontFace = vk::FrontFace::eCounterClockwise // the viewport's Y is flipped
             },
@@ -274,7 +310,8 @@ namespace Droplet::Graphics::Vulkan
                 .compareOp = vk::CompareOp::eLess
             },
             .colorFormats = {colorFormat},
-            .colorBlend = {transparent ? BlendMode::AlphaBlend : BlendMode::Opaque},
+            .colorBlend = {overdraw ? BlendMode::Additive
+                                    : (transparent ? BlendMode::AlphaBlend : BlendMode::Opaque)},
             // No stencil: the pass attaches depth only, and the pipeline's formats must match the rendering info.
             .depthFormat = depthFormat,
             .samples = vk::SampleCountFlagBits::e1
@@ -331,7 +368,9 @@ namespace Droplet::Graphics::Vulkan
         const Common::DynamicMeshData& mesh,
         vk::Format colorFormat,
         vk::Format depthFormat,
-        bool transparent) const
+        bool transparent,
+        bool overdraw,
+        vk::PolygonMode polygonMode) const
     {
         ZoneScoped
         const MeshInterface meshInterface = InterfaceOf(mesh);
@@ -341,7 +380,9 @@ namespace Droplet::Graphics::Vulkan
             shaders,
             colorFormat,
             depthFormat,
-            transparent || vertexColor || particle
+            transparent || vertexColor || particle,
+            overdraw,
+            polygonMode
         );
 
         desc.vertexLayout.bindings = {

@@ -73,6 +73,10 @@ void LuaBindings::RegisterBindings(sol::state_view p_luaState, Droplet::Scene::S
 {
 	ZoneScoped;
 
+	m_luaGlobalDefinitions.clear();
+	m_luaClassDefinitions.clear();
+	m_luaEnumDefinitions.clear();
+
 	RegisterGlobalFunctions();
 	RegisterNode(p_luaState);
 	RegisterTransform(p_luaState);
@@ -86,10 +90,14 @@ void LuaBindings::RegisterBindings(sol::state_view p_luaState, Droplet::Scene::S
 	RegisterComponents(p_luaState);
 	RegisterOctree(p_luaState);
 
-	std::filesystem::path scriptDirectory = std::filesystem::absolute(ROOT_PATH) / "Assets" / "Scripts";
+	GenerateApiDefinition();
+}
 
+bool LuaBindings::GenerateApiDefinition()
+{
+	std::filesystem::path scriptDirectory = std::filesystem::absolute(ROOT_PATH) / "Assets" / "Scripts";
 	std::filesystem::path path = scriptDirectory / "LuaHelper.d.lua";
-	LuaApiGenerator::Generate(path, m_luaGlobalDefinitions, m_luaClassDefinitions, m_luaEnumDefinitions);
+	return LuaApiGenerator::Generate(path, m_luaGlobalDefinitions, m_luaClassDefinitions, m_luaEnumDefinitions);
 }
 
 void LuaBindings::RegisterGlobalFunctions()
